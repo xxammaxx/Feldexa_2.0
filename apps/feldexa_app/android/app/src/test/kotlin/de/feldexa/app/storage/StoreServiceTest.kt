@@ -666,6 +666,43 @@ class StoreServiceTest {
         assertTemplateVersionEquals(secondVersion, latest["version"])
         assertEquals(secondVersionId, (latest["head"] as Map<*, *>)["revisionId"])
         assertArrayEquals(source, latest["sourceBytes"] as ByteArray)
+
+        val latestMeta = latest["meta"] as Map<*, *>
+        val pointers = latestMeta["versions"] as List<*>
+        assertEquals(2, pointers.size)
+        val newest = pointers[0] as Map<*, *>
+        val older = pointers[1] as Map<*, *>
+        assertEquals(secondVersionId, newest["versionId"])
+        assertEquals(2, (newest["versionNumber"] as Number).toInt())
+        assertEquals(firstVersionId, older["versionId"])
+        assertEquals(1, (older["versionNumber"] as Number).toInt())
+        assertTrue(
+            (newest["versionNumber"] as Number).toLong() >
+                (older["versionNumber"] as Number).toLong(),
+        )
+        assertEquals(newest, latestMeta["latestVersion"])
+        assertEquals(
+            sha256(CanonicalJson.encode(secondVersion)),
+            (latest["head"] as Map<*, *>)["plaintextSha256"],
+        )
+        assertEquals(
+            sha256(CanonicalJson.encode(firstVersion)),
+            (pinned["head"] as Map<*, *>)["plaintextSha256"],
+        )
+
+        // A version object that is not listed in meta.versions must fail
+        // closed even though the ciphertext exists.
+        val unlisted = newId()
+        store.commitObjectForTest(
+            TemplateVersionObject(
+                AggregateRef(AggregateKind.TEMPLATE, templateId),
+                unlisted,
+            ),
+            CanonicalJson.encode(templateVersion()),
+        )
+        assertThrows(CorruptDataException::class.java) {
+            store.loadTemplate(templateId, unlisted)
+        }
     }
 
     @Test

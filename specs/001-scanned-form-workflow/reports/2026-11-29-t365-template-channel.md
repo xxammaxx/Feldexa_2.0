@@ -119,7 +119,7 @@ Rules added beside the table:
 | Format | `dart format` on changed Dart files | 3 files, 2 changed; 0 unformatted |
 | Analyze | `flutter analyze --no-pub` | 0 issues |
 | Adapter host tests | `flutter test packages/feldexa_adapters_android` | 25/25 passed |
-| Native JVM | `:app:testDebugUnitTest` (JDK 21, `--offline`) | 442/442 passed |
+| Native JVM | `:app:testDebugUnitTest` (JDK 21, `--offline`) | 446/446 passed |
 | App host tests | `flutter test apps/feldexa_app/test` | 722/722 passed |
 | App aggregate invocation | `flutter test apps/feldexa_app` | 751 passed / 24 failed; all failures are `integration_test/` device-driver suites started without a driver/device, not host unit tests (the `test/` lane above is the app host result) |
 | Repo guards | `python3 -m unittest discover -s tools/repo -p 'test_*.py'` | 19/19 passed |
@@ -156,6 +156,51 @@ snapshot). No instrumented assertion was executed. The added journey
 saveTemplateVersion → latest/pinned load, including source bytes) is committed
 and ready for a stable device run; it is **not** claimed as passed. Host/JVM
 evidence above is the required baseline for this slice.
+
+## Correction round (PR #385 reviews A/B)
+
+**P1 (crash window) — recovery repair chosen.** `saveTemplateVersion` still
+promotes the head before `meta.fx1`, but the store now reconciles that window:
+whenever a template is opened (including `store.list` and startup recovery),
+`recoverAggregate` verifies the head's version object against
+`head.plaintextSha256`; if the head is not listed in `meta.versions`, it appends
+a pointer (`versionNumber = latestVersion.versionNumber + 1`, clamped
+`createdAt`), commits `meta.fx1` atomically and reads it back. An undecodable
+meta or an unverifiable repair marks the aggregate unreadable (`SAVE-003`)
+instead of returning a head the client cannot join. This repair is preferred
+over meta-before-head because it also heals a crash that leaves meta-new/head-
+old.
+
+**P2 — meta rollback.** `saveTemplateVersion` snapshots the raw `meta.fx1`
+ciphertext before promotion; the shared `restoreRaw` helper restores **both**
+the head and the meta bytes on any meta-commit failure, including a
+`PROMOTE_FSYNC`/directory-fsync failure after the rename. The fault test fails
+the third promote (meta) and asserts both files are byte-identical to their
+pre-save bytes.
+
+**P2 — pinned-load listing.** `loadTemplate` decodes `TemplateMeta` first: a
+requested `versionId` must be listed in `meta.versions`; the `null` path
+resolves `meta.latestVersion` and additionally requires it to equal the
+verified head. An unlisted but decryptable version object now fails as
+`CorruptDataException` → `SAVE-003`/`template.notFound` before the Dart client
+can see a `FormatException`.
+
+**P2 — instrumented Int/Long.** The device journey compares
+`CanonicalJson.encode(version)` against the returned map and pins
+`meta.versions[0]/[1]`, `latestVersion`, and the head hash. The test is
+runnable; the device lane remains `NOT_RUN`.
+
+**P3 — invariants and clock.** The JVM test pins the two-version pointer order,
+descending `versionNumber`, `latestVersion == versions[0]`, both head hashes,
+and an unlisted-version load failure. Pointer timestamps are clamped to the
+previous newest pointer, so a backwards wall-clock step cannot violate the
+newest-first meta invariant.
+
+Correction-round lanes: Format 0, Analyze 0, adapters 25/25, JVM 446/446
+(including the new crash-window, rollback, listing, pointer, and clock
+tests), app host 722/722, repo guards 19/19, instrumented `NOT_RUN`.
+`compileDebugAndroidTestKotlin` succeeds, so the device journey is
+compilable; it remains unexecuted until a stable AVD exists.
 
 ## Residual risks / notes
 

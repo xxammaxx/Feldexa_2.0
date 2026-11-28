@@ -492,7 +492,21 @@ class FeldexaPluginInstrumentedTest {
                 withSchema(mapOf("templateId" to templateId, "versionId" to null)),
             )["data"] as Map<*, *>
             assertEquals(secondVersionId, (latest["head"] as Map<*, *>)["revisionId"])
-            assertEquals(version, latest["version"])
+            val latestMeta = latest["meta"] as Map<*, *>
+            val pointers = latestMeta["versions"] as List<*>
+            assertEquals(secondVersionId, (pointers[0] as Map<*, *>)["versionId"])
+            assertEquals(2, ((pointers[0] as Map<*, *>)["versionNumber"] as Number).toInt())
+            assertEquals(firstVersionId, (pointers[1] as Map<*, *>)["versionId"])
+            assertEquals(1, ((pointers[1] as Map<*, *>)["versionNumber"] as Number).toInt())
+            assertEquals(pointers[0], latestMeta["latestVersion"])
+            assertEquals(
+                sha256(CanonicalJson.encode(version)),
+                (latest["head"] as Map<*, *>)["plaintextSha256"],
+            )
+            assertArrayEquals(
+                CanonicalJson.encode(version),
+                CanonicalJson.encode(latest["version"] as Map<String, Any?>),
+            )
             assertArrayEquals(source, latest["sourceBytes"] as ByteArray)
 
             val pinned = invoke(
@@ -502,7 +516,14 @@ class FeldexaPluginInstrumentedTest {
                 ),
             )["data"] as Map<*, *>
             assertEquals(firstVersionId, (pinned["head"] as Map<*, *>)["revisionId"])
-            assertEquals(version, pinned["version"])
+            assertEquals(
+                sha256(CanonicalJson.encode(version)),
+                (pinned["head"] as Map<*, *>)["plaintextSha256"],
+            )
+            assertArrayEquals(
+                CanonicalJson.encode(version),
+                CanonicalJson.encode(pinned["version"] as Map<String, Any?>),
+            )
         } finally {
             runCatching {
                 templateId?.let {
