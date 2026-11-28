@@ -2244,15 +2244,24 @@ private class MethodCatalog(private val limits: ChannelLimits) {
         MethodSpec(
             "store.createTemplate",
             listOf(
-                MapRule("template"),
-                MapRule("revision", limits.maxRevisionBytes, PlatformFailure::invalidSavedData),
+                StringRule("title", limits.maxTitleLength),
+                MapRule("source", 64L * 1024L),
+                MapRule(
+                    "version",
+                    limits.maxRevisionBytes,
+                    PlatformFailure::invalidSavedData,
+                ),
             ),
         ),
         MethodSpec(
             "store.saveTemplateVersion",
             listOf(
                 UuidRule("templateId"),
-                MapRule("version"),
+                MapRule(
+                    "version",
+                    limits.maxRevisionBytes,
+                    PlatformFailure::invalidSavedData,
+                ),
                 UuidRule("expectedHead", required = false, nullable = true),
             ),
         ),

@@ -8,9 +8,10 @@
 // The client never fabricates metadata. `createDocument` returns the
 // `StoredMeta` the native store projected from the committed readable
 // aggregate; `saveRevision` returns metadata only after the native receipt and
-// the subsequent `store.list` agree on the committed head. Template channel
-// payloads are not normatively specified yet, so those methods fail closed
-// instead of inventing a second contract.
+// the subsequent `store.list` agree on the committed head. Template payloads
+// follow `contracts/platform-channel.md` §4; the native store generates the
+// template/version identities the DTOs do not carry and returns the verified
+// committed metadata read model.
 
 import 'package:crypto/crypto.dart' as crypto;
 
@@ -427,22 +428,163 @@ final class AndroidStoreClient implements SecureStorePort {
   }
 
   // ------------------------------------------------------------------
-  // Template surface stays fail-closed
+  // Templates
   // ------------------------------------------------------------------
 
   @override
-  Future<StoredMeta> createTemplate(CreateTemplateRequest request) {
-    throw UnsupportedOperationException();
+  Future<StoredMeta> createTemplate(CreateTemplateRequest request) async {
+    // `CreateTemplateRequest` carries no identity; the native store generates
+    // both the template and first-version UUIDs and returns the committed
+    // StoredMeta (same pattern as `saveRevision`'s revision id).
+    final Map<String, Object?> data = androidMap(
+      await _invokeAsync('store.createTemplate', <String, Object?>{
+        'title': request.title,
+        'source': request.source.toJson(),
+        'version': _templateVersionContent(
+          pages: request.pages,
+          fields: request.fields,
+          fieldOrder: request.fieldOrder,
+        ),
+      }),
+      'template create result',
+    );
+    final StoredMeta meta = _storedMeta(data);
+    if (meta.kind != StoreKind.template ||
+        !meta.readable ||
+        meta.latestRevisionId == null) {
+      throw const FormatException('Created template metadata is not valid');
+    }
+    return meta;
   }
 
   @override
-  Future<StoredMeta> saveTemplateVersion(SaveTemplateVersionRequest request) {
-    throw UnsupportedOperationException();
+  Future<StoredMeta> saveTemplateVersion(
+    SaveTemplateVersionRequest request,
+  ) async {
+    // `SaveTemplateVersionRequest` has no version id and no field order: the
+    // version identity is generated natively and the order is the snapshot's
+    // contiguous field order, exactly like the simulated adapter.
+    final List<ConfirmedField> fields = request.fieldSnapshot.toList()
+      ..sort(
+        (ConfirmedField a, ConfirmedField b) => a.order.compareTo(b.order),
+      );
+    final Map<String, Object?> receipt = androidMap(
+      await _invokeAsync('store.saveTemplateVersion', <String, Object?>{
+        'templateId': request.templateId,
+        'version': _templateVersionContent(
+          pages: request.pageSnapshot,
+          fields: fields,
+          fieldOrder: fields.map((ConfirmedField field) => field.id),
+        ),
+        'expectedHead': request.expectedHead,
+      }),
+      'template version receipt',
+    );
+    if (receipt['verified'] != true) {
+      throw const FormatException('Template version receipt is not verified');
+    }
+    final String versionId = androidUuid(receipt['versionId'], 'versionId');
+    final Object? versionNumber = receipt['versionNumber'];
+    if (versionNumber is! int || versionNumber < 1) {
+      throw const FormatException('Invalid template version number');
+    }
+    final List<StoredMeta> templates = await list(StoreKind.template);
+    final List<StoredMeta> matching = templates
+        .where((StoredMeta item) => item.id == request.templateId)
+        .toList();
+    if (matching.length != 1) {
+      throw StateError('Saved template metadata is unavailable');
+    }
+    final StoredMeta meta = matching.single;
+    if (meta.latestRevisionId != versionId || !meta.readable) {
+      throw StateError('Stored template head changed after save');
+    }
+    return meta;
   }
 
   @override
-  Future<LoadedTemplate> loadTemplate(String templateId, {String? versionId}) {
-    throw UnsupportedOperationException();
+  Future<LoadedTemplate> loadTemplate(
+    String templateId, {
+    String? versionId,
+  }) async {
+    final Map<String, Object?> data = androidEnvelopeData(
+      await _invoke('store.loadTemplate', <String, Object?>{
+        'templateId': templateId,
+        'versionId': versionId,
+      }),
+      method: 'store.loadTemplate',
+    );
+    final TemplateMeta meta = TemplateMeta.fromJson(
+      androidMap(data['meta'], 'meta'),
+    );
+    final TemplateVersionContent content = TemplateVersionContent.fromJson(
+      androidMap(data['version'], 'version'),
+    );
+    final Map<String, Object?> head = androidMap(data['head'], 'head');
+    final String loadedVersionId = androidUuid(
+      head['revisionId'],
+      'head.revisionId',
+    );
+    final String expectedVersionId = versionId ?? loadedVersionId;
+    if (loadedVersionId != expectedVersionId) {
+      throw const FormatException('Loaded template head does not match');
+    }
+    TemplateVersionPointer? pointer;
+    for (final TemplateVersionPointer candidate in meta.versions) {
+      if (candidate.versionId == expectedVersionId) {
+        pointer = candidate;
+        break;
+      }
+    }
+    if (pointer == null) {
+      throw const FormatException('Loaded template version is not listed');
+    }
+    final String computedSha = _sha256(canonicalJsonBytes(content.toJson()));
+    final String headSha = androidSha256(
+      head['plaintextSha256'],
+      'head.plaintextSha256',
+    );
+    if (computedSha != headSha) {
+      throw const FormatException(
+        'Loaded template version does not match head',
+      );
+    }
+    final TemplateVersion version = TemplateVersion(
+      id: expectedVersionId,
+      templateId: meta.id,
+      versionNumber: pointer.versionNumber,
+      createdAt: pointer.createdAt,
+      fieldSnapshot: content.fieldSnapshot,
+      pageSnapshot: content.pageSnapshot,
+      sha256: computedSha,
+    );
+    final StoredTemplate stored;
+    try {
+      stored = StoredTemplate(meta: meta, version: version, content: content);
+    } on ArgumentError {
+      throw const FormatException('Loaded template is inconsistent');
+    }
+    final Uint8List? sourceBytes = androidBytes(data['sourceBytes']);
+    if (sourceBytes == null || sourceBytes.isEmpty) {
+      throw const FormatException('Invalid template source bytes');
+    }
+    return LoadedTemplate(
+      template: stored,
+      sourceBytes: sourceBytes,
+      evidence: _evidence,
+    );
+  }
+
+  Map<String, Object?> _templateVersionContent({
+    required Iterable<Page> pages,
+    required Iterable<ConfirmedField> fields,
+    required Iterable<String> fieldOrder,
+  }) {
+    return TemplateVersionContent(
+      pageSnapshot: pages,
+      fieldSnapshot: fields,
+      fieldOrder: fieldOrder,
+    ).toJson();
   }
 
   // ------------------------------------------------------------------

@@ -1202,7 +1202,7 @@ class EncryptedStoreTest {
         val firstVersion = newId()
         val created = store.createTemplate(
             templateId,
-            meta("Vorlage"),
+            templateMeta("Vorlage", templateId, firstVersion),
             newId(),
             source,
             firstVersion,
@@ -1386,6 +1386,27 @@ class EncryptedStoreTest {
     private fun meta(title: String): ByteArray =
         ("{\"createdAt\":\"2026-11-15T00:00:00.000Z\",\"title\":\"$title\"}")
             .toByteArray()
+
+    /**
+     * Schema-shaped `TemplateMeta` with one version pointer
+     * (`contracts/storage-format.md` §3.3). A version save appends to
+     * `versions`, so the meta must list the first pointer.
+     */
+    private fun templateMeta(title: String, templateId: String, versionId: String): ByteArray =
+        (
+            "{\"id\":\"$templateId\",\"kind\":\"template\",\"title\":\"$title\"," +
+                "\"createdAt\":\"2026-11-15T00:00:00.000Z\"," +
+                "\"updatedAt\":\"2026-11-15T00:00:00.000Z\"," +
+                "\"source\":{\"id\":\"${newId()}\",\"sha256\":\"${"a".repeat(64)}\"," +
+                "\"sizeBytes\":1,\"pageCount\":1," +
+                "\"importedAt\":\"2026-11-15T00:00:00.000Z\"," +
+                "\"integrity\":\"verified\"}," +
+                "\"latestVersion\":{\"versionId\":\"$versionId\",\"versionNumber\":1," +
+                "\"createdAt\":\"2026-11-15T00:00:00.000Z\"}," +
+                "\"versions\":[{\"versionId\":\"$versionId\",\"versionNumber\":1," +
+                "\"createdAt\":\"2026-11-15T00:00:00.000Z\"}]," +
+                "\"readable\":true,\"unreadableReasonCode\":null}"
+            ).toByteArray()
 
     private fun revision(value: Int): ByteArray =
         ("{\"pageCount\":$value,\"schemaVersion\":1}").toByteArray()
