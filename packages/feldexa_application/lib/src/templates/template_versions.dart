@@ -183,16 +183,23 @@ final class UseTemplateResult {
 ///
 /// [documentId] and [initialRevisionId] must be fresh lowercase UUIDv4 ids
 /// from the caller's id port. [source] is the template aggregate's immutable
-/// source reference; the caller must have staged the source bytes under
-/// `source.id` (the import port stages; this use case stages nothing).
+/// source reference. When [sourceStaging] is supplied, this use case stages
+/// the loaded template's decrypted [LoadedTemplate.sourceBytes] under
+/// [documentId] exactly once, with `source.id` and `source.sha256`, and only
+/// after the staging receipt was verified does it call `createDocument`.
+/// Without [sourceStaging], the caller/store owns staging (the Android client
+/// cannot create without it; the simulated store creates its aggregate-owned
+/// copy inside `createDocument`).
 /// [createdAt] must be UTC.
 ///
 /// The [documentId] or title input is validated before any port call, so a
 /// programmer error throws [ArgumentError] and performs no I/O; it is never
-/// converted to `SAVE-003`. Load failures surface their exact catalog code;
-/// any other thrown object maps to `SAVE-003`.
+/// converted to `SAVE-003`. A staging failure surfaces its exact catalog code
+/// and never reaches `createDocument`; load failures surface their exact
+/// catalog code; any other thrown object maps to `SAVE-003`.
 Future<UseTemplateResult> useTemplate({
   required SecureStorePort store,
+  SourceStagingPort? sourceStaging,
   required String templateId,
   String? versionId,
   required String documentId,
@@ -255,6 +262,18 @@ Future<UseTemplateResult> useTemplate({
           .toString(),
       content: content,
     );
+    // The new document owns its source copy. On Android the aggregate becomes
+    // visible only after this staging read-back; the simulated store performs
+    // its own aggregate-owned copy inside createDocument. Exactly one staging
+    // call precedes exactly one create call.
+    if (sourceStaging != null) {
+      await sourceStaging.stageSource(
+        documentId: checkedDocumentId,
+        sourceId: source.id,
+        bytes: loaded.sourceBytes,
+        sha256: source.sha256,
+      );
+    }
     final StoredMeta meta = await store.createDocument(
       CreateDocumentRequest(
         documentId: checkedDocumentId,

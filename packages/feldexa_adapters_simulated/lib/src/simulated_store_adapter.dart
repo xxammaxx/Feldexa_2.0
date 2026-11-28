@@ -65,7 +65,15 @@ final class SimulatedInvalidDataException extends FeldexaException {
 }
 
 /// In-memory deterministic `SecureStorePort` substitute.
-final class SimulatedSecureStoreAdapter implements SecureStorePort {
+///
+/// It also implements the narrow [SourceStagingPort]. The simulated backend
+/// has no per-aggregate source directory: `createDocument` creates the
+/// aggregate-owned copy itself. The staging capability therefore proves the
+/// same receipt discipline as Android (the source plaintext is readable and
+/// hashes to the caller's digest) and fails closed; it never aliases the
+/// template's source into the new document.
+final class SimulatedSecureStoreAdapter
+    implements SecureStorePort, SourceStagingPort {
   /// Creates the store adapter.
   ///
   /// [maxTotalBytes] optionally configures the logical object-byte cap on the
@@ -167,6 +175,30 @@ final class SimulatedSecureStoreAdapter implements SecureStorePort {
       totalBytes: totalBytes,
       evidence: evidence,
     );
+  }
+
+  @override
+  Future<void> stageSource({
+    required String documentId,
+    required String sourceId,
+    required Uint8List bytes,
+    required String sha256,
+  }) async {
+    _ensureGlobalKey();
+    final SimulatedStagedSource? staged = backend.stagedSource(sourceId);
+    if (staged == null ||
+        staged.sha256 != sha256 ||
+        staged.bytes.length != bytes.length) {
+      throw CorruptDataException();
+    }
+    // Read back through the verified path (hash-checked, copy-owned) so a
+    // damaged source is `SAVE-003` here, before createDocument can run.
+    final Uint8List? readBack = backend.readStagedSource(sourceId);
+    if (readBack == null ||
+        readBack.length != bytes.length ||
+        sha256Hex(readBack) != sha256) {
+      throw CorruptDataException();
+    }
   }
 
   @override

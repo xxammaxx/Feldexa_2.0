@@ -64,7 +64,12 @@ final class AndroidRecoveryReport {
 }
 
 /// Android `SecureStorePort` implementation backed by the T026 store.
-final class AndroidStoreClient implements SecureStorePort {
+///
+/// The class also implements the narrow [SourceStagingPort]: the T038 import
+/// flow and the T117 "use a template" flow both stage the source before their
+/// single `createDocument` call. Staging is not a `SecureStorePort` operation
+/// because the import workflow owns picker/preflight.
+final class AndroidStoreClient implements SecureStorePort, SourceStagingPort {
   AndroidStoreClient({
     MethodChannel? channel,
     AndroidOperationClient? operations,
@@ -251,7 +256,15 @@ final class AndroidStoreClient implements SecureStorePort {
   ///
   /// This is the T027 bridge for the SAF import service (T038) and the
   /// prerequisite for `createDocument`; it is deliberately not part of
-  /// `SecureStorePort` because the import workflow owns picker/preflight.
+  /// `SecureStorePort` because the import workflow owns picker/preflight. It
+  /// is exposed through the narrow [SourceStagingPort], which T117's
+  /// `useTemplate` consumes before its single `createDocument` call.
+  ///
+  /// The channel receipt must prove that the native store read back the
+  /// staged object under [documentId]: `verified`, the same [sourceId], the
+  /// same plaintext [sha256], and the same size. Any disagreement throws a
+  /// [FormatException] and no document may be created from it.
+  @override
   Future<void> stageSource({
     required String documentId,
     required String sourceId,
@@ -269,7 +282,8 @@ final class AndroidStoreClient implements SecureStorePort {
     );
     if (data['verified'] != true ||
         data['sourceId'] != sourceId ||
-        data['sha256'] != sha256) {
+        data['sha256'] != sha256 ||
+        data['sizeBytes'] != bytes.length) {
       throw const FormatException('Invalid staged source receipt');
     }
   }

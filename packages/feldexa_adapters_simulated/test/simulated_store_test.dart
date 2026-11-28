@@ -29,6 +29,49 @@ void main() {
     expect(descriptor.adapterId, simulatedStoreAdapterId);
   });
 
+  test('the narrow staging capability verifies the source receipt', () async {
+    final world = await SimulatedTestWorld.create();
+    final imported = await world.importFixture('sf-001');
+    final Uint8List? bytes = world.backend.readStagedSource(imported.sourceId);
+    expect(bytes, isNotNull);
+    await world.storeAdapter.stageSource(
+      documentId: world.backend.context.newId(),
+      sourceId: imported.sourceId,
+      bytes: bytes!,
+      sha256: imported.sha256,
+    );
+  });
+
+  test(
+    'staging fails closed on a damaged read-back before any document',
+    () async {
+      final world = await SimulatedTestWorld.create();
+      final imported = await world.importFixture('sf-001');
+      final Uint8List? bytes = world.backend.readStagedSource(
+        imported.sourceId,
+      );
+      expect(bytes, isNotNull);
+      final String documentId = world.backend.context.newId();
+      world.backend.corruptNextStagedReadBack();
+      await expectLater(
+        world.storeAdapter.stageSource(
+          documentId: documentId,
+          sourceId: imported.sourceId,
+          bytes: bytes!,
+          sha256: imported.sha256,
+        ),
+        throwsA(
+          isA<CorruptDataException>().having(
+            (CorruptDataException e) => e.code,
+            'code',
+            'SAVE-003',
+          ),
+        ),
+      );
+      expect(world.backend.document(documentId), isNull);
+    },
+  );
+
   test('creates, saves, and loads a verified document revision', () async {
     final world = await SimulatedTestWorld.create();
     final imported = await world.importFixture('sf-001');
