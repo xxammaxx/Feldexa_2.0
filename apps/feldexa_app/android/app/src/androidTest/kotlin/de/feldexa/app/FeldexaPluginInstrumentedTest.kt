@@ -380,6 +380,174 @@ class FeldexaPluginInstrumentedTest {
     }
 
     @Test
+    fun realStoreTemplateChannelCommitsVersionsAndLoadsThem() {
+        val context = instrumentation.targetContext
+        val root = File(context.filesDir, "t365-template-" + UUID.randomUUID())
+        val keystore = KeystoreService.forAndroid(context)
+        val store = EncryptedStore(root, keystore)
+        store.ensureLayout()
+        plugin.registerService("store", StoreService(store))
+        val documentId = UUID.randomUUID().toString()
+        val sourceId = UUID.randomUUID().toString()
+        val revisionId = UUID.randomUUID().toString()
+        val source = "%PDF-1.7\nT365 synthetic template source\n".toByteArray()
+        val sourceSha = sha256(source)
+        val content = mapOf<String, Any?>("pageCount" to 1)
+        val version = mapOf<String, Any?>(
+            "schemaVersion" to 1,
+            "pageSnapshot" to listOf(mapOf("index" to 0)),
+            "fieldSnapshot" to emptyList<Any?>(),
+            "fieldOrder" to emptyList<Any?>(),
+        )
+        var templateId: String? = null
+        try {
+            listenResults()
+            invoke(
+                "store.stageSource",
+                withSchema(
+                    mapOf(
+                        "documentId" to documentId,
+                        "sourceId" to sourceId,
+                        "bytes" to source,
+                        "sha256" to sourceSha,
+                    ),
+                ),
+            )
+            invoke(
+                "store.createDocument",
+                withSchema(
+                    mapOf(
+                        "documentId" to documentId,
+                        "title" to "T365 Dokument",
+                        "source" to mapOf(
+                            "id" to sourceId,
+                            "sha256" to sourceSha,
+                            "sizeBytes" to source.size,
+                            "pageCount" to 1,
+                            "importedAt" to "2026-11-16T12:00:00.000Z",
+                            "integrity" to "verified",
+                        ),
+                        "initialRevision" to mapOf(
+                            "id" to revisionId,
+                            "documentId" to documentId,
+                            "parentRevisionId" to null,
+                            "kind" to "explicit",
+                            "createdAt" to "2026-11-16T12:00:00.000Z",
+                            "plaintextSha256" to sha256(CanonicalJson.encode(content)),
+                            "content" to content,
+                        ),
+                    ),
+                ),
+            )
+
+            val createStart = invoke(
+                "store.createTemplate",
+                withSchema(
+                    mapOf(
+                        "title" to "T365 Vorlage",
+                        "source" to mapOf(
+                            "id" to sourceId,
+                            "sha256" to sourceSha,
+                            "sizeBytes" to source.size,
+                            "pageCount" to 1,
+                            "importedAt" to "2026-11-16T12:00:00.000Z",
+                            "integrity" to "verified",
+                        ),
+                        "version" to version,
+                    ),
+                ),
+            )
+            val createdResult = awaitResult(startOperationId(createStart))
+            assertEquals(true, createdResult["ok"])
+            val createdMeta = createdResult["data"] as Map<*, *>
+            assertEquals("template", createdMeta["kind"])
+            assertEquals(true, createdMeta["readable"])
+            templateId = createdMeta["id"] as String
+            val firstVersionId = createdMeta["latestRevisionId"] as String
+
+            val listed = invoke("store.list", withSchema(mapOf("kind" to "template")))
+            val items = (listed["data"] as Map<*, *>)["items"] as List<*>
+            assertEquals(1, items.size)
+            assertEquals(firstVersionId, (items.single() as Map<*, *>)["latestRevisionId"])
+
+            val saveStart = invoke(
+                "store.saveTemplateVersion",
+                withSchema(
+                    mapOf(
+                        "templateId" to templateId,
+                        "version" to version,
+                        "expectedHead" to firstVersionId,
+                    ),
+                ),
+            )
+            val saveResult = awaitResult(startOperationId(saveStart))
+            assertEquals(true, saveResult["ok"])
+            val receipt = saveResult["data"] as Map<*, *>
+            assertEquals(true, receipt["verified"])
+            assertEquals(2, receipt["versionNumber"])
+            val secondVersionId = receipt["versionId"] as String
+
+            val latest = invoke(
+                "store.loadTemplate",
+                withSchema(mapOf("templateId" to templateId, "versionId" to null)),
+            )["data"] as Map<*, *>
+            assertEquals(secondVersionId, (latest["head"] as Map<*, *>)["revisionId"])
+            val latestMeta = latest["meta"] as Map<*, *>
+            val pointers = latestMeta["versions"] as List<*>
+            assertEquals(secondVersionId, (pointers[0] as Map<*, *>)["versionId"])
+            assertEquals(2, ((pointers[0] as Map<*, *>)["versionNumber"] as Number).toInt())
+            assertEquals(firstVersionId, (pointers[1] as Map<*, *>)["versionId"])
+            assertEquals(1, ((pointers[1] as Map<*, *>)["versionNumber"] as Number).toInt())
+            assertEquals(pointers[0], latestMeta["latestVersion"])
+            assertEquals(
+                sha256(CanonicalJson.encode(version)),
+                (latest["head"] as Map<*, *>)["plaintextSha256"],
+            )
+            assertArrayEquals(
+                CanonicalJson.encode(version),
+                CanonicalJson.encode(latest["version"] as Map<String, Any?>),
+            )
+            assertArrayEquals(source, latest["sourceBytes"] as ByteArray)
+
+            val pinned = invoke(
+                "store.loadTemplate",
+                withSchema(
+                    mapOf("templateId" to templateId, "versionId" to firstVersionId),
+                ),
+            )["data"] as Map<*, *>
+            assertEquals(firstVersionId, (pinned["head"] as Map<*, *>)["revisionId"])
+            assertEquals(
+                sha256(CanonicalJson.encode(version)),
+                (pinned["head"] as Map<*, *>)["plaintextSha256"],
+            )
+            assertArrayEquals(
+                CanonicalJson.encode(version),
+                CanonicalJson.encode(pinned["version"] as Map<String, Any?>),
+            )
+        } finally {
+            runCatching {
+                templateId?.let {
+                    store.delete(
+                        AggregateKind.TEMPLATE,
+                        it,
+                        DeleteConfirmation(acknowledged = true, title = "T365 Vorlage"),
+                        "Nicht lesbar",
+                    )
+                }
+            }
+            runCatching {
+                store.delete(
+                    AggregateKind.DOCUMENT,
+                    documentId,
+                    DeleteConfirmation(acknowledged = true, title = "T365 Dokument"),
+                    "Nicht lesbar",
+                )
+            }
+            runCatching { root.deleteRecursively() }
+        }
+    }
+
+    @Test
     fun realStoreSignaturePngValidationThroughChannel() {
         val context = instrumentation.targetContext
         val root = File(context.filesDir, "t027-signature-" + UUID.randomUUID())
@@ -1035,12 +1203,30 @@ class FeldexaPluginInstrumentedTest {
             "kind" to "autosave",
         ),
         "store.createTemplate" to mapOf(
-            "template" to mapOf("title" to "T"),
-            "revision" to mapOf("value" to "x"),
+            "title" to "Vorlage",
+            "source" to mapOf(
+                "id" to assetId,
+                "sha256" to "a".repeat(64),
+                "sizeBytes" to 1,
+                "pageCount" to 1,
+                "importedAt" to "2026-11-16T12:00:00.000Z",
+                "integrity" to "verified",
+            ),
+            "version" to mapOf(
+                "schemaVersion" to 1,
+                "pageSnapshot" to listOf(mapOf("index" to 0)),
+                "fieldSnapshot" to emptyList<Any?>(),
+                "fieldOrder" to emptyList<Any?>(),
+            ),
         ),
         "store.saveTemplateVersion" to mapOf(
             "templateId" to templateId,
-            "version" to mapOf("value" to "x"),
+            "version" to mapOf(
+                "schemaVersion" to 1,
+                "pageSnapshot" to listOf(mapOf("index" to 0)),
+                "fieldSnapshot" to emptyList<Any?>(),
+                "fieldOrder" to emptyList<Any?>(),
+            ),
             "expectedHead" to null,
         ),
         "store.loadDocument" to mapOf("documentId" to documentId),

@@ -3,6 +3,7 @@ package de.feldexa.app.storage
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.security.MessageDigest
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
@@ -1202,7 +1203,7 @@ class EncryptedStoreTest {
         val firstVersion = newId()
         val created = store.createTemplate(
             templateId,
-            meta("Vorlage"),
+            templateMeta("Vorlage", templateId, firstVersion),
             newId(),
             source,
             firstVersion,
@@ -1223,6 +1224,148 @@ class EncryptedStoreTest {
         assertEquals(secondVersion, second.head.revisionId)
         assertEquals("Vorlage", titleOf(second.metaPlaintext))
         assertArrayEquals(source, second.sourceBytes)
+    }
+
+    @Test
+    fun templateHeadMissingFromMetaIsRepairedOnOpen() {
+        val templateId = newId()
+        val firstVersion = newId()
+        val source = "%PDF-1.7 template".toByteArray()
+        store.createTemplate(
+            templateId,
+            templateMeta("Vorlage", templateId, firstVersion),
+            newId(),
+            source,
+            firstVersion,
+            revision(1),
+        )
+        val ref = AggregateRef(AggregateKind.TEMPLATE, templateId)
+        val secondVersion = newId()
+        val secondBytes = revision(2)
+        store.commitObjectForTest(
+            TemplateVersionObject(ref, secondVersion),
+            secondBytes,
+        )
+        store.commitHeadForTest(
+            ref,
+            CommittedHead(
+                revisionId = secondVersion,
+                plaintextSha256 = sha256Of(secondBytes),
+                committedAt = "2026-11-15T00:00:01.000Z",
+                parentRevisionId = firstVersion,
+                kind = RevisionKindWire.EXPLICIT,
+                history = emptyList(),
+            ),
+        )
+
+        // The crash window: verified head, stale meta pointer list.
+        val loaded = store.loadTemplate(templateId)
+        assertEquals(secondVersion, loaded.head.revisionId)
+        assertArrayEquals(secondBytes, loaded.revisionPlaintext)
+        assertArrayEquals(source, loaded.sourceBytes)
+
+        val meta = CanonicalJson.parse(loaded.metaPlaintext) as Map<*, *>
+        val versions = meta["versions"] as List<*>
+        assertEquals(secondVersion, (versions.first() as Map<*, *>)["versionId"])
+        assertEquals(2L, (versions.first() as Map<*, *>)["versionNumber"])
+        assertEquals(secondVersion, (meta["latestVersion"] as Map<*, *>)["versionId"])
+        // The repair is durable: a second open reads the rewritten meta.
+        val reopened = store.loadTemplate(templateId)
+        assertEquals(secondVersion, reopened.head.revisionId)
+    }
+
+    @Test
+    fun templateWithUnrepairableMetaFailsClosedOnOpen() {
+        val templateId = newId()
+        val versionId = newId()
+        store.createTemplate(
+            templateId,
+            meta("Vorlage"),
+            newId(),
+            "%PDF-1.7 template".toByteArray(),
+            versionId,
+            revision(1),
+        )
+
+        assertThrows(CorruptDataException::class.java) {
+            store.loadTemplate(templateId)
+        }
+        val listed = store.list(AggregateKind.TEMPLATE).single()
+        assertFalse(listed.readable)
+        assertEquals("SAVE-003", listed.unreadableReasonCode)
+    }
+
+    @Test
+    fun templatePointerTimestampDoesNotRegressWithTheClock() {
+        now.set(1_760_000_000_000L)
+        val templateId = newId()
+        val firstVersion = newId()
+        store.createTemplate(
+            templateId,
+            templateMeta("Vorlage", templateId, firstVersion),
+            newId(),
+            "%PDF-1.7 template".toByteArray(),
+            firstVersion,
+            revision(1),
+        )
+        val secondVersion = newId()
+        store.saveTemplateVersion(templateId, secondVersion, revision(2), firstVersion)
+
+        // A backwards wall-clock step must not write an older newest pointer.
+        now.set(1_700_000_000_000L)
+        val thirdVersion = newId()
+        store.saveTemplateVersion(templateId, thirdVersion, revision(3), secondVersion)
+
+        val loaded = store.loadTemplate(templateId)
+        assertEquals(thirdVersion, loaded.head.revisionId)
+        val meta = CanonicalJson.parse(loaded.metaPlaintext) as Map<*, *>
+        val versions = meta["versions"] as List<*>
+        val newest = versions[0] as Map<*, *>
+        val previous = versions[1] as Map<*, *>
+        val newestAt = newest["createdAt"] as String
+        val previousAt = previous["createdAt"] as String
+        assertTrue(newestAt >= previousAt)
+        assertEquals(newest, meta["latestVersion"])
+    }
+
+    @Test
+    fun templateFallbackLoadToleratesStaleLatestPointer() {
+        val templateId = newId()
+        val firstVersion = newId()
+        store.createTemplate(
+            templateId,
+            templateMeta("Vorlage", templateId, firstVersion),
+            newId(),
+            "%PDF-1.7 template".toByteArray(),
+            firstVersion,
+            revision(1),
+        )
+        val secondVersion = newId()
+        store.saveTemplateVersion(
+            templateId,
+            secondVersion,
+            revision(2),
+            firstVersion,
+        )
+
+        // SAVE-004 state: the newest version object is corrupt, so recovery
+        // adopts v1 as head while meta.latestVersion still names v2.
+        val newestFile = File(storeRoot, "templates/$templateId/ver/$secondVersion.fx1")
+        newestFile.writeBytes(byteArrayOf(1, 2, 3, 4))
+
+        val stamp = store.recoveryStamp(AggregateKind.TEMPLATE, templateId)
+        assertTrue(stamp.fellBackToOlderRevision)
+        assertEquals(firstVersion, stamp.verifiedRevisionId)
+
+        val loaded = store.loadTemplate(templateId)
+        assertEquals(firstVersion, loaded.head.revisionId)
+        assertArrayEquals(revision(1), loaded.revisionPlaintext)
+        assertEquals(sha256Of(revision(1)), loaded.head.plaintextSha256)
+        assertTrue(store.list(AggregateKind.TEMPLATE).single().readable)
+
+        val meta = CanonicalJson.parse(loaded.metaPlaintext) as Map<*, *>
+        val latestVersionId = (meta["latestVersion"] as Map<*, *>)["versionId"]
+        assertEquals(secondVersion, latestVersionId)
     }
 
     @Test
@@ -1387,8 +1530,34 @@ class EncryptedStoreTest {
         ("{\"createdAt\":\"2026-11-15T00:00:00.000Z\",\"title\":\"$title\"}")
             .toByteArray()
 
+    /**
+     * Schema-shaped `TemplateMeta` with one version pointer
+     * (`contracts/storage-format.md` §3.3). A version save appends to
+     * `versions`, so the meta must list the first pointer.
+     */
+    private fun templateMeta(title: String, templateId: String, versionId: String): ByteArray =
+        (
+            "{\"id\":\"$templateId\",\"kind\":\"template\",\"title\":\"$title\"," +
+                "\"createdAt\":\"2026-11-15T00:00:00.000Z\"," +
+                "\"updatedAt\":\"2026-11-15T00:00:00.000Z\"," +
+                "\"source\":{\"id\":\"${newId()}\",\"sha256\":\"${"a".repeat(64)}\"," +
+                "\"sizeBytes\":1,\"pageCount\":1," +
+                "\"importedAt\":\"2026-11-15T00:00:00.000Z\"," +
+                "\"integrity\":\"verified\"}," +
+                "\"latestVersion\":{\"versionId\":\"$versionId\",\"versionNumber\":1," +
+                "\"createdAt\":\"2026-11-15T00:00:00.000Z\"}," +
+                "\"versions\":[{\"versionId\":\"$versionId\",\"versionNumber\":1," +
+                "\"createdAt\":\"2026-11-15T00:00:00.000Z\"}]," +
+                "\"readable\":true,\"unreadableReasonCode\":null}"
+            ).toByteArray()
+
     private fun revision(value: Int): ByteArray =
         ("{\"pageCount\":$value,\"schemaVersion\":1}").toByteArray()
+
+    private fun sha256Of(bytes: ByteArray): String =
+        MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") {
+            "%02x".format(it.toInt() and 0xFF)
+        }
 
     private fun titleOf(meta: ByteArray): String? {
         val parsed = CanonicalJson.parse(meta) as? Map<*, *> ?: return null

@@ -18,6 +18,8 @@ const String _documentId = '123e4567-e89b-42d3-a456-426614174000';
 const String _sourceId = '123e4567-e89b-42d3-a456-426614174001';
 const String _revisionId = '123e4567-e89b-42d3-a456-426614174002';
 const String _assetId = '123e4567-e89b-42d3-a456-426614174003';
+const String _templateId = '123e4567-e89b-42d3-a456-426614174010';
+const String _templateVersionId = '123e4567-e89b-42d3-a456-426614174011';
 const String _sha =
     'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
 
@@ -315,6 +317,194 @@ void main() {
       expect(report.orphanAliasesRemoved, 1);
     },
   );
+
+  test('createTemplate carries the §4 title/source/version payload', () async {
+    final StreamController<Object?> results = StreamController<Object?>();
+    handler = (MethodCall call) {
+      expect(call.method, 'store.createTemplate');
+      final Map<Object?, Object?> payload =
+          call.arguments as Map<Object?, Object?>;
+      expect(payload['schemaVersion'], 1);
+      expect(payload['title'], 'Vorlage');
+      final Map<Object?, Object?> source =
+          payload['source']! as Map<Object?, Object?>;
+      expect(source['id'], _sourceId);
+      expect(source['sha256'], _sha);
+      final Map<Object?, Object?> version =
+          payload['version']! as Map<Object?, Object?>;
+      expect(version['schemaVersion'], 1);
+      expect((version['pageSnapshot']! as List<Object?>).length, 1);
+      expect(version['fieldSnapshot'], isEmpty);
+      expect(version['fieldOrder'], isEmpty);
+      return _envelope(<String, Object?>{'operationId': _assetId});
+    };
+    final AndroidOperationClient operations = AndroidOperationClient(
+      channel: channel,
+      results: results.stream,
+    );
+    final client = AndroidStoreClient(channel: channel, operations: operations);
+    final Future<StoredMeta> future = client.createTemplate(
+      CreateTemplateRequest(
+        title: 'Vorlage',
+        source: _source(),
+        pages: <Page>[_page()],
+        fieldOrder: const <String>[],
+      ),
+    );
+    await Future<void>.delayed(Duration.zero);
+    results.add(<String, Object?>{
+      'schemaVersion': 1,
+      'event': 'operation.result',
+      'operationId': _assetId,
+      'ok': true,
+      'data': _templateStoredMeta(),
+    });
+    final StoredMeta meta = await future;
+    expect(meta.kind, StoreKind.template);
+    expect(meta.id, _templateId);
+    expect(meta.latestRevisionId, _templateVersionId);
+    expect(meta.readable, isTrue);
+    await operations.dispose();
+    await results.close();
+  });
+
+  test(
+    'saveTemplateVersion returns the committed head and version number',
+    () async {
+      final StreamController<Object?> results = StreamController<Object?>();
+      const String newVersionId = '123e4567-e89b-42d3-a456-42661417400a';
+      handler = (MethodCall call) {
+        if (call.method == 'store.list') {
+          return _envelope(<String, Object?>{
+            'items': <Object?>[
+              _templateStoredMeta(latestVersionId: newVersionId),
+            ],
+          });
+        }
+        expect(call.method, 'store.saveTemplateVersion');
+        final Map<Object?, Object?> payload =
+            call.arguments as Map<Object?, Object?>;
+        expect(payload['templateId'], _templateId);
+        expect(payload['expectedHead'], _templateVersionId);
+        final Map<Object?, Object?> version =
+            payload['version']! as Map<Object?, Object?>;
+        expect(version['schemaVersion'], 1);
+        expect((version['pageSnapshot']! as List<Object?>).length, 1);
+        return _envelope(<String, Object?>{'operationId': _assetId});
+      };
+      final AndroidOperationClient operations = AndroidOperationClient(
+        channel: channel,
+        results: results.stream,
+      );
+      final client = AndroidStoreClient(
+        channel: channel,
+        operations: operations,
+      );
+      final Future<StoredMeta> future = client.saveTemplateVersion(
+        SaveTemplateVersionRequest(
+          templateId: _templateId,
+          expectedHead: _templateVersionId,
+          pageSnapshot: <Page>[_page()],
+        ),
+      );
+      await Future<void>.delayed(Duration.zero);
+      results.add(<String, Object?>{
+        'schemaVersion': 1,
+        'event': 'operation.result',
+        'operationId': _assetId,
+        'ok': true,
+        'data': <String, Object?>{
+          'versionId': newVersionId,
+          'versionNumber': 2,
+          'verified': true,
+        },
+      });
+      final StoredMeta meta = await future;
+      expect(meta.id, _templateId);
+      expect(meta.latestRevisionId, newVersionId);
+      await operations.dispose();
+      await results.close();
+    },
+  );
+
+  test('loadTemplate composes the verified version and source bytes', () async {
+    final Map<String, Object?> versionJson = _templateContent().toJson();
+    final String versionSha = _sha256(versionJson);
+    handler = (MethodCall call) {
+      expect(call.method, 'store.loadTemplate');
+      final Map<Object?, Object?> payload =
+          call.arguments as Map<Object?, Object?>;
+      expect(payload['templateId'], _templateId);
+      expect(payload['versionId'], _templateVersionId);
+      return _envelope(<String, Object?>{
+        'meta': _templateMetaJson(),
+        'version': versionJson,
+        'head': <String, Object?>{
+          'revisionId': _templateVersionId,
+          'plaintextSha256': versionSha,
+          'committedAt': '2026-11-16T12:00:00.000Z',
+          'parentRevisionId': null,
+          'kind': 'explicit',
+          'history': <Object?>[],
+        },
+        'sourceBytes': Uint8List.fromList(<int>[1, 2, 3]),
+      });
+    };
+    final client = AndroidStoreClient(channel: channel);
+    final LoadedTemplate loaded = await client.loadTemplate(
+      _templateId,
+      versionId: _templateVersionId,
+    );
+    expect(loaded.template.meta.id, _templateId);
+    expect(loaded.template.version.id, _templateVersionId);
+    expect(loaded.template.version.versionNumber, 1);
+    expect(loaded.template.version.sha256, versionSha);
+    expect(loaded.template.content.pageSnapshot.length, 1);
+    expect(loaded.sourceBytes, <int>[1, 2, 3]);
+  });
+
+  test('createTemplate maps TPL-001 to the exact catalog code', () async {
+    final StreamController<Object?> results = StreamController<Object?>();
+    handler = (MethodCall call) =>
+        _envelope(<String, Object?>{'operationId': _assetId});
+    final AndroidOperationClient operations = AndroidOperationClient(
+      channel: channel,
+      results: results.stream,
+    );
+    final client = AndroidStoreClient(channel: channel, operations: operations);
+    final Future<StoredMeta> future = client.createTemplate(
+      CreateTemplateRequest(
+        title: 'Vorlage',
+        source: _source(),
+        pages: <Page>[_page()],
+        fieldOrder: const <String>[],
+      ),
+    );
+    await Future<void>.delayed(Duration.zero);
+    results.add(<String, Object?>{
+      'schemaVersion': 1,
+      'event': 'operation.result',
+      'operationId': _assetId,
+      'ok': false,
+      'error': <String, Object?>{
+        'code': 'TPL-001',
+        'message': 'template.invalid',
+        'details': <String, Object?>{'category': 'invalidData'},
+      },
+    });
+    await expectLater(
+      future,
+      throwsA(
+        isA<AndroidTemplateException>().having(
+          (AndroidTemplateException e) => e.code,
+          'code',
+          'TPL-001',
+        ),
+      ),
+    );
+    await operations.dispose();
+    await results.close();
+  });
 }
 
 CreateDocumentRequest _createRequest() {
@@ -394,4 +584,56 @@ Map<String, Object?> _binaryEnvelope(Uint8List data) {
 
 String _sha256(Map<String, Object?> content) {
   return crypto.sha256.convert(canonicalJsonBytes(content)).toString();
+}
+
+Page _page() {
+  return Page(
+    index: 0,
+    geometry: PageGeometry(mediaBox: Rect.fromLTWH(0, 0, 595, 842)),
+  );
+}
+
+TemplateVersionContent _templateContent() {
+  return TemplateVersionContent(
+    pageSnapshot: <Page>[_page()],
+    fieldOrder: const <String>[],
+  );
+}
+
+Map<String, Object?> _templateMetaJson({
+  String latestVersionId = _templateVersionId,
+}) {
+  final Map<String, Object?> pointer = <String, Object?>{
+    'versionId': latestVersionId,
+    'versionNumber': 1,
+    'createdAt': '2026-11-16T12:00:00.000Z',
+  };
+  return <String, Object?>{
+    'id': _templateId,
+    'kind': 'template',
+    'title': 'Vorlage',
+    'createdAt': '2026-11-16T12:00:00.000Z',
+    'updatedAt': '2026-11-16T12:00:00.000Z',
+    'source': _source().toJson(),
+    'latestVersion': pointer,
+    'versions': <Object?>[pointer],
+    'readable': true,
+    'unreadableReasonCode': null,
+  };
+}
+
+Map<String, Object?> _templateStoredMeta({
+  String latestVersionId = _templateVersionId,
+}) {
+  return <String, Object?>{
+    'id': _templateId,
+    'kind': 'template',
+    'title': 'Vorlage',
+    'createdAt': '2026-11-16T12:00:00.000Z',
+    'updatedAt': '2026-11-16T12:00:00.000Z',
+    'latestRevisionId': latestVersionId,
+    'lastDurableAt': '2026-11-16T12:00:00.000Z',
+    'readable': true,
+    'unreadableReasonCode': null,
+  };
 }

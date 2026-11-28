@@ -1077,6 +1077,23 @@ class EncryptedStore(
             )
         }
 
+        val metaObject = MetaObject(ref)
+        val metaFile = fileFor(metaObject)
+        // Snapshot the raw ciphertext as well: promote() can fail after the
+        // rename, so a failed save must restore both halves of the two-object
+        // commit, not just the head.
+        val previousMetaRaw = io.readAll(metaFile)
+        val previousMeta = readContainer(metaObject, metaFile)
+        val meta = decodeTemplateMeta(previousMeta)
+        val currentVersions = meta["versions"] as? List<*>
+            ?: throw CorruptDataException()
+        val latestPointer = meta["latestVersion"] as? Map<*, *>
+            ?: throw CorruptDataException()
+        val latestNumber = (latestPointer["versionNumber"] as? Number)?.toInt()
+            ?: throw CorruptDataException()
+        val versionNumber = latestNumber + 1
+        if (versionNumber < 1) throw CorruptDataException()
+
         val head = CommittedHead(
             revisionId = versionId,
             plaintextSha256 = sha256Hex(versionJson),
@@ -1085,12 +1102,59 @@ class EncryptedStore(
             kind = RevisionKindWire.EXPLICIT,
             history = emptyList(),
         )
+        val headFile = fileFor(HeadObject(ref))
+        // Snapshot the verified head so a meta commit failure can restore the
+        // previous version head instead of leaving a half-applied save.
+        val previousHead = if (io.exists(headFile)) io.readAll(headFile) else null
         commitHead(ref, head, txn)
+
+        // `contracts/storage-format.md` §3.3: `meta.fx1` lists the newest-first
+        // version pointers. The channel read model composes `TemplateVersion`
+        // from the pointer + verified content hash, so a save must append its
+        // pointer; otherwise the new head would not be a loadable version.
+        // Clamp the timestamp to the previous newest pointer so a wall-clock
+        // step backwards cannot violate the newest-first invariant.
+        val latestCreatedAt = latestPointer["createdAt"] as? String
+        val pointerCreatedAt = if (latestCreatedAt != null && latestCreatedAt > head.committedAt) {
+            latestCreatedAt
+        } else {
+            head.committedAt
+        }
+        val previousUpdatedAt = meta["updatedAt"] as? String
+        val updatedAt = if (previousUpdatedAt != null && previousUpdatedAt > pointerCreatedAt) {
+            previousUpdatedAt
+        } else {
+            pointerCreatedAt
+        }
+        val pointer = linkedMapOf<String, Any?>(
+            "versionId" to versionId,
+            "versionNumber" to versionNumber,
+            "createdAt" to pointerCreatedAt,
+        )
+        val updatedMeta = LinkedHashMap<String, Any?>(meta)
+        updatedMeta["versions"] = listOf(pointer) + currentVersions
+        updatedMeta["latestVersion"] = pointer
+        updatedMeta["updatedAt"] = updatedAt
+        val updatedMetaBytes = try {
+            CanonicalJson.encode(updatedMeta)
+        } catch (failure: IllegalArgumentException) {
+            throw CorruptDataException()
+        }
+        try {
+            commitObject(metaObject, updatedMetaBytes, newTxnId(), TMP_SUFFIX_PART)
+        } catch (failure: Throwable) {
+            restoreRaw(headFile, previousHead)
+            restoreRaw(metaFile, previousMetaRaw)
+            if (failure is Error) throw failure
+            throw failure
+        }
 
         val readHead = readHeadStrict(ref)
         val readVersion = verifyContainer(versionObject, versionFile)
+        val readMeta = readContainer(metaObject, metaFile)
         if (readHead != head ||
-            readVersion.plaintextSha256 != head.plaintextSha256
+            readVersion.plaintextSha256 != head.plaintextSha256 ||
+            !readMeta.contentEquals(updatedMetaBytes)
         ) {
             throw CorruptDataException()
         }
@@ -1103,9 +1167,23 @@ class EncryptedStore(
             committedAt = head.committedAt,
             revisionKind = RevisionKindWire.EXPLICIT,
             revisionFileBytes = versionFile.length(),
-            headFileBytes = fileFor(HeadObject(ref)).length(),
+            headFileBytes = headFile.length(),
             readBackVerified = true,
+            versionNumber = versionNumber,
         )
+    }
+
+    /** Decodes a persisted template metadata envelope. */
+    private fun decodeTemplateMeta(metaBytes: ByteArray): Map<String, Any?> {
+        val parsed = try {
+            CanonicalJson.parse(metaBytes)
+        } catch (failure: StorageException) {
+            throw failure
+        } catch (failure: Throwable) {
+            throw CorruptDataException()
+        }
+        @Suppress("UNCHECKED_CAST")
+        return parsed as? Map<String, Any?> ?: throw CorruptDataException()
     }
 
     /** Loads a document only after meta, head, revision, and source verify. */
@@ -1161,19 +1239,38 @@ class EncryptedStore(
             throw health.toException()
         }
         val head = health.head ?: throw CorruptDataException()
+        val metaBytes = readContainer(MetaObject(ref), fileFor(MetaObject(ref)))
+        val meta = decodeTemplateMeta(metaBytes)
+        val versions = meta["versions"] as? List<*> ?: throw CorruptDataException()
+        val latestPointer = meta["latestVersion"] as? Map<*, *>
+            ?: throw CorruptDataException()
+        val latestVersionId = latestPointer["versionId"] as? String
+            ?: throw CorruptDataException()
+        val listed = versions.mapNotNull { entry ->
+            (entry as? Map<*, *>)?.get("versionId") as? String
+        }.toSet()
         val requested = versionId ?: head.revisionId
+        // A requested version must be listed. The null path loads the verified
+        // head; an SAVE-004 fallback may leave `meta.latestVersion` on the
+        // corrupt newest version, so only its listing is checked — not
+        // equality with the adopted older head.
+        if (requested !in listed) throw CorruptDataException()
+        if (versionId == null && latestVersionId !in listed) throw CorruptDataException()
         val versionObject = TemplateVersionObject(ref, requested)
         val version = readContainer(versionObject, fileFor(versionObject))
-        if (versionId == null && sha256Hex(version) != head.plaintextSha256) {
+        val versionSha = sha256Hex(version)
+        if (versionId == null && versionSha != head.plaintextSha256) {
             throw CorruptDataException()
         }
-        val meta = readContainer(MetaObject(ref), fileFor(MetaObject(ref)))
         val source = readSingleSource(ref)
         return LoadedAggregate(
             aggregateId = templateId,
             aggregateKind = AggregateKind.TEMPLATE,
-            metaPlaintext = meta,
-            head = head.copy(revisionId = requested),
+            metaPlaintext = metaBytes,
+            // A pinned load describes the requested version, not the current
+            // head: the hash must match the bytes returned so the channel
+            // client can verify the loaded version content.
+            head = head.copy(revisionId = requested, plaintextSha256 = versionSha),
             revisionPlaintext = version,
             sourceBytes = source,
             fellBackToOlderRevision = health.fellBackToOlderRevision,
@@ -2006,7 +2103,7 @@ class EncryptedStore(
         } catch (failure: Throwable) {
             // Never report success with an unverified head. Restore the exact
             // previous ciphertext when one existed; recovery handles the rest.
-            restoreHead(headFile, previous)
+            restoreRaw(headFile, previous)
             if (failure is CorruptDataException ||
                 failure is SchemaTooNewException ||
                 failure is KeyUnavailableException ||
@@ -2800,10 +2897,10 @@ class EncryptedStore(
         return unique.values.toList().takeLast(MAX_HEAD_HISTORY)
     }
 
-    private fun restoreHead(headFile: File, previous: ByteArray?) {
+    private fun restoreRaw(file: File, previous: ByteArray?) {
         try {
             if (previous == null) {
-                io.delete(headFile)
+                io.delete(file)
             } else {
                 val txn = newTxnId()
                 val restore = tmpFile(txn, TMP_SUFFIX_RESTORE)
@@ -2814,11 +2911,11 @@ class EncryptedStore(
                 } finally {
                     channel.close()
                 }
-                io.atomicMove(restore, headFile)
-                io.fsyncDirectory(headFile.parentFile!!)
+                io.atomicMove(restore, file)
+                io.fsyncDirectory(file.parentFile!!)
             }
         } catch (failure: Exception) {
-            // Recovery on the next start handles a head that could not be
+            // Recovery on the next start handles an object that could not be
             // restored; never mask the original failure.
         }
     }
@@ -2885,6 +2982,14 @@ class EncryptedStore(
         if (head != null) {
             val revisionSha = revisionSha(ref, head.revisionId)
             if (revisionSha != null && revisionSha == head.plaintextSha256) {
+                // A template save promotes the head before `meta.fx1`. If the
+                // process died in that window, the verified head is missing
+                // from the pointer list: repair it here (or fail closed).
+                if (ref.kind == AggregateKind.TEMPLATE &&
+                    !reconcileTemplateHead(ref, head)
+                ) {
+                    return unreadable(SAVE_003)
+                }
                 return AggregateHealth(
                     readable = true,
                     reasonCode = null,
@@ -2973,6 +3078,102 @@ class EncryptedStore(
             throw failure
         } catch (failure: Throwable) {
             null
+        }
+    }
+
+    /**
+     * Repairs the crash window between head promotion and `meta.fx1` in
+     * [saveTemplateVersionUnlocked]: when the verified head is not listed in
+     * `meta.versions`, append its pointer atomically and read it back. Returns
+     * false when the meta cannot be decoded or the repair cannot be verified;
+     * the caller then reports the aggregate unreadable instead of handing out
+     * a head the client cannot join.
+     */
+    private fun reconcileTemplateHead(ref: AggregateRef, head: CommittedHead): Boolean {
+        val metaObject = MetaObject(ref)
+        val metaFile = fileFor(metaObject)
+        val previousMetaRaw = try {
+            io.readAll(metaFile)
+        } catch (failure: KeyUnavailableException) {
+            throw failure
+        } catch (failure: KeystoreUnavailableException) {
+            throw failure
+        } catch (failure: Error) {
+            throw failure
+        } catch (failure: Throwable) {
+            return false
+        }
+        val previousMeta = try {
+            readContainer(metaObject, metaFile)
+        } catch (failure: KeyUnavailableException) {
+            throw failure
+        } catch (failure: KeystoreUnavailableException) {
+            throw failure
+        } catch (failure: Error) {
+            throw failure
+        } catch (failure: Throwable) {
+            return false
+        }
+        val meta = try {
+            decodeTemplateMeta(previousMeta)
+        } catch (failure: KeyUnavailableException) {
+            throw failure
+        } catch (failure: KeystoreUnavailableException) {
+            throw failure
+        } catch (failure: Error) {
+            throw failure
+        } catch (failure: Throwable) {
+            return false
+        }
+        val versions = meta["versions"] as? List<*> ?: return false
+        val listed = versions.any { entry ->
+            (entry as? Map<*, *>)?.get("versionId") == head.revisionId
+        }
+        if (listed) return true
+        val latestPointer = meta["latestVersion"] as? Map<*, *> ?: return false
+        val latestNumber = (latestPointer["versionNumber"] as? Number)?.toInt()
+            ?: return false
+        val versionNumber = latestNumber + 1
+        if (versionNumber < 1) return false
+        val latestCreatedAt = latestPointer["createdAt"] as? String
+        val createdAt = if (latestCreatedAt != null && latestCreatedAt > head.committedAt) {
+            latestCreatedAt
+        } else {
+            head.committedAt
+        }
+        val previousUpdatedAt = meta["updatedAt"] as? String
+        val updatedAt = if (previousUpdatedAt != null && previousUpdatedAt > createdAt) {
+            previousUpdatedAt
+        } else {
+            createdAt
+        }
+        val pointer = linkedMapOf<String, Any?>(
+            "versionId" to head.revisionId,
+            "versionNumber" to versionNumber,
+            "createdAt" to createdAt,
+        )
+        val updatedMeta = LinkedHashMap<String, Any?>(meta)
+        updatedMeta["versions"] = listOf(pointer) + versions
+        updatedMeta["latestVersion"] = pointer
+        updatedMeta["updatedAt"] = updatedAt
+        val updatedBytes = try {
+            CanonicalJson.encode(updatedMeta)
+        } catch (failure: IllegalArgumentException) {
+            return false
+        }
+        return try {
+            commitObject(metaObject, updatedBytes, newTxnId(), TMP_SUFFIX_PART)
+            val readBack = readContainer(metaObject, metaFile)
+            readBack.contentEquals(updatedBytes)
+        } catch (failure: KeyUnavailableException) {
+            throw failure
+        } catch (failure: KeystoreUnavailableException) {
+            throw failure
+        } catch (failure: Error) {
+            throw failure
+        } catch (failure: Throwable) {
+            restoreRaw(metaFile, previousMetaRaw)
+            false
         }
     }
 
@@ -3459,6 +3660,8 @@ data class CommitReceipt(
     val headFileBytes: Long,
     val readBackVerified: Boolean,
     val prunedRevisions: Int = 0,
+    /** One-based number assigned to a committed template version, if any. */
+    val versionNumber: Int? = null,
 )
 
 /** New aggregate receipt after source, revision, head, and meta read-back. */

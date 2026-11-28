@@ -4,6 +4,7 @@ import java.io.File
 import java.io.IOException
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicLong
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -243,6 +244,46 @@ class EncryptedStoreFaultTest {
         assertTrue(store.list(AggregateKind.DOCUMENT).isEmpty())
     }
 
+    @Test
+    fun templateMetaPromoteFsyncFailureRestoresHeadAndMeta() {
+        val templateId = newId()
+        val firstVersion = newId()
+        store.createTemplate(
+            templateId,
+            templateMeta("Vorlage", templateId, firstVersion),
+            newId(),
+            "%PDF-1.7 template".toByteArray(),
+            firstVersion,
+            revision(1),
+        )
+        val metaFile = File(storeRoot, "templates/$templateId/meta.fx1")
+        val headFile = File(storeRoot, "templates/$templateId/head.fx1")
+        val metaBefore = metaFile.readBytes()
+        val headBefore = headFile.readBytes()
+
+        // The third promote is `meta.fx1`; it fails after the rename, so the
+        // save must roll back both the head and the meta ciphertext.
+        val faultStore = storeWith(
+            Faults(StoreFaultPoint.PROMOTE_FSYNC, occurrence = 3) {
+                throw IOException("directory fsync failed")
+            },
+        )
+        assertFailure("SAVE-003") {
+            faultStore.saveTemplateVersion(
+                templateId,
+                newId(),
+                revision(2),
+                firstVersion,
+            )
+        }
+
+        assertArrayEquals(metaBefore, metaFile.readBytes())
+        assertArrayEquals(headBefore, headFile.readBytes())
+        val loaded = store.loadTemplate(templateId)
+        assertEquals(firstVersion, loaded.head.revisionId)
+        assertArrayEquals(revision(1), loaded.revisionPlaintext)
+    }
+
     // ------------------------------------------------------------------
     // Helpers
     // ------------------------------------------------------------------
@@ -272,6 +313,22 @@ class EncryptedStoreFaultTest {
     private fun meta(title: String): ByteArray =
         ("{\"createdAt\":\"2026-11-15T00:00:00.000Z\",\"title\":\"$title\"}")
             .toByteArray()
+
+    private fun templateMeta(title: String, templateId: String, versionId: String): ByteArray =
+        (
+            "{\"id\":\"$templateId\",\"kind\":\"template\",\"title\":\"$title\"," +
+                "\"createdAt\":\"2026-11-15T00:00:00.000Z\"," +
+                "\"updatedAt\":\"2026-11-15T00:00:00.000Z\"," +
+                "\"source\":{\"id\":\"${newId()}\",\"sha256\":\"${"a".repeat(64)}\"," +
+                "\"sizeBytes\":1,\"pageCount\":1," +
+                "\"importedAt\":\"2026-11-15T00:00:00.000Z\"," +
+                "\"integrity\":\"verified\"}," +
+                "\"latestVersion\":{\"versionId\":\"$versionId\",\"versionNumber\":1," +
+                "\"createdAt\":\"2026-11-15T00:00:00.000Z\"}," +
+                "\"versions\":[{\"versionId\":\"$versionId\",\"versionNumber\":1," +
+                "\"createdAt\":\"2026-11-15T00:00:00.000Z\"}]," +
+                "\"readable\":true,\"unreadableReasonCode\":null}"
+            ).toByteArray()
 
     private fun revision(value: Int): ByteArray =
         ("{\"pageCount\":$value,\"schemaVersion\":1}").toByteArray()

@@ -43,6 +43,22 @@ final class AndroidInvalidDataException extends FeldexaException {
       );
 }
 
+/// Adapter-local failure for a catalog-only template code (`TPL-*`).
+///
+/// `contracts/ports.md` §3 has no template-specific exception class, but the
+/// template channel must surface the exact catalog code instead of collapsing
+/// it into `SAVE-003`. This type carries the code and a content-free key.
+final class AndroidTemplateException extends FeldexaException {
+  AndroidTemplateException(String code, String message)
+    : super(
+        code: code,
+        messageKey: code,
+        message: message,
+        retryable: false,
+        severity: ErrorSeverity.warning,
+      );
+}
+
 /// Adapter-local failure for a user-cancelled operation (`PLT-004`).
 ///
 /// Import cancellation keeps its dedicated `ImportCancelledException`; this
@@ -128,6 +144,8 @@ Never throwAndroidChannelError(Object error) {
       throw ExportFailedException();
     case 'PLT-001':
       throw UnsupportedOperationException();
+    case 'TPL-001':
+      throw AndroidTemplateException('TPL-001', 'template.invalid');
     case 'PLT-002':
       throw SecurityException();
     case 'PLT-004':
@@ -183,6 +201,9 @@ Map<String, Object?> _stringKeyed(Object? value, String method) {
 /// Recursively normalises codec maps and lists to `Map<String, Object?>` and
 /// `List<Object?>`, which is what the canonical `fromJson` decoders require.
 Object? _deepValue(Object? value) {
+  // A binary payload nested in a response map must stay typed data; expanding
+  // it into `List<Object?>` would make `androidBytes` reject it.
+  if (value is Uint8List) return value;
   if (value is Map) {
     final Map<String, Object?> result = <String, Object?>{};
     for (final MapEntry<Object?, Object?> entry in value.entries) {

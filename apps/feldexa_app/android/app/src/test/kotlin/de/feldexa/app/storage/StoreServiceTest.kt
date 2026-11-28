@@ -568,6 +568,308 @@ class StoreServiceTest {
         assertEquals(false, report["deadlineReached"])
     }
 
+    @Test
+    fun createLoadAndVersionATemplateThroughTheService() {
+        val documentId = newId()
+        val sourceId = newId()
+        val revisionId = newId()
+        val source = "%PDF-1.7 template source".toByteArray()
+        val content = linkedMapOf<String, Any?>("pageCount" to 1)
+        handle(
+            "store.stageSource",
+            linkedMapOf(
+                "documentId" to documentId,
+                "sourceId" to sourceId,
+                "bytes" to source,
+                "sha256" to sha256(source),
+            ),
+        )
+        createDocument(
+            documentId,
+            sourceId,
+            revisionId,
+            sha256(source),
+            source.size,
+            sha256(CanonicalJson.encode(content)),
+            content,
+        )
+
+        val firstVersion = linkedMapOf<String, Any?>(
+            "schemaVersion" to 1,
+            "pageSnapshot" to listOf(linkedMapOf<String, Any?>("index" to 0)),
+            "fieldSnapshot" to emptyList<Any?>(),
+            "fieldOrder" to emptyList<Any?>(),
+        )
+        val created = handle(
+            "store.createTemplate",
+            linkedMapOf(
+                "title" to "Vorlage",
+                "source" to linkedMapOf(
+                    "id" to sourceId,
+                    "sha256" to sha256(source),
+                    "sizeBytes" to source.size,
+                    "pageCount" to 1,
+                    "importedAt" to "2026-11-16T12:00:00.000Z",
+                    "integrity" to "verified",
+                ),
+                "version" to firstVersion,
+            ),
+        ) as Map<*, *>
+        val templateId = created["id"] as String
+        val firstVersionId = created["latestRevisionId"] as String
+        assertEquals("template", created["kind"])
+        assertEquals(true, created["readable"])
+
+        val listed = handle("store.list", linkedMapOf("kind" to "template")) as Map<*, *>
+        assertEquals(1, (listed["items"] as List<*>).size)
+
+        val loaded = handle(
+            "store.loadTemplate",
+            linkedMapOf("templateId" to templateId, "versionId" to null),
+        ) as Map<*, *>
+        assertEquals(templateId, (loaded["meta"] as Map<*, *>)["id"])
+        assertTemplateVersionEquals(firstVersion, loaded["version"])
+        assertEquals(firstVersionId, (loaded["head"] as Map<*, *>)["revisionId"])
+        assertArrayEquals(source, loaded["sourceBytes"] as ByteArray)
+
+        val secondVersion = linkedMapOf<String, Any?>(
+            "schemaVersion" to 1,
+            "pageSnapshot" to listOf(linkedMapOf<String, Any?>("index" to 0)),
+            "fieldSnapshot" to emptyList<Any?>(),
+            "fieldOrder" to emptyList<Any?>(),
+            "label" to "zweite Fassung",
+        )
+        val receipt = handle(
+            "store.saveTemplateVersion",
+            linkedMapOf(
+                "templateId" to templateId,
+                "version" to secondVersion,
+                "expectedHead" to firstVersionId,
+            ),
+        ) as Map<*, *>
+        assertEquals(2, (receipt["versionNumber"] as Number).toInt())
+        assertEquals(true, receipt["verified"])
+        val secondVersionId = receipt["versionId"] as String
+        assertTrue(secondVersionId != firstVersionId)
+
+        val pinned = handle(
+            "store.loadTemplate",
+            linkedMapOf("templateId" to templateId, "versionId" to firstVersionId),
+        ) as Map<*, *>
+        assertTemplateVersionEquals(firstVersion, pinned["version"])
+        assertEquals(firstVersionId, (pinned["head"] as Map<*, *>)["revisionId"])
+
+        val latest = handle(
+            "store.loadTemplate",
+            linkedMapOf("templateId" to templateId, "versionId" to null),
+        ) as Map<*, *>
+        assertTemplateVersionEquals(secondVersion, latest["version"])
+        assertEquals(secondVersionId, (latest["head"] as Map<*, *>)["revisionId"])
+        assertArrayEquals(source, latest["sourceBytes"] as ByteArray)
+
+        val latestMeta = latest["meta"] as Map<*, *>
+        val pointers = latestMeta["versions"] as List<*>
+        assertEquals(2, pointers.size)
+        val newest = pointers[0] as Map<*, *>
+        val older = pointers[1] as Map<*, *>
+        assertEquals(secondVersionId, newest["versionId"])
+        assertEquals(2, (newest["versionNumber"] as Number).toInt())
+        assertEquals(firstVersionId, older["versionId"])
+        assertEquals(1, (older["versionNumber"] as Number).toInt())
+        assertTrue(
+            (newest["versionNumber"] as Number).toLong() >
+                (older["versionNumber"] as Number).toLong(),
+        )
+        assertEquals(newest, latestMeta["latestVersion"])
+        assertEquals(
+            sha256(CanonicalJson.encode(secondVersion)),
+            (latest["head"] as Map<*, *>)["plaintextSha256"],
+        )
+        assertEquals(
+            sha256(CanonicalJson.encode(firstVersion)),
+            (pinned["head"] as Map<*, *>)["plaintextSha256"],
+        )
+
+        // A version object that is not listed in meta.versions must fail
+        // closed even though the ciphertext exists.
+        val unlisted = newId()
+        store.commitObjectForTest(
+            TemplateVersionObject(
+                AggregateRef(AggregateKind.TEMPLATE, templateId),
+                unlisted,
+            ),
+            CanonicalJson.encode(templateVersion()),
+        )
+        assertThrows(CorruptDataException::class.java) {
+            store.loadTemplate(templateId, unlisted)
+        }
+    }
+
+    @Test
+    fun templateVersionConflictKeepsTheVerifiedHead() {
+        val templateId = createTemplateFromDocument()
+        val firstHead = (handle(
+            "store.loadTemplate",
+            linkedMapOf("templateId" to templateId, "versionId" to null),
+        ) as Map<*, *>)["head"] as Map<*, *>
+        val firstVersionId = firstHead["revisionId"] as String
+
+        val failure = assertThrows(PlatformFailure::class.java) {
+            handle(
+                "store.saveTemplateVersion",
+                linkedMapOf(
+                    "templateId" to templateId,
+                    "version" to templateVersion(),
+                    "expectedHead" to newId(),
+                ),
+            )
+        }
+        assertEquals("SAVE-006", failure.code)
+        assertEquals("template.versionConflict", failure.machineMessage)
+
+        val unchanged = handle(
+            "store.loadTemplate",
+            linkedMapOf("templateId" to templateId, "versionId" to null),
+        ) as Map<*, *>
+        assertEquals(firstVersionId, (unchanged["head"] as Map<*, *>)["revisionId"])
+    }
+
+    @Test
+    fun templateCreateWithoutAStagedSourceIsTpl001() {
+        val failure = assertThrows(PlatformFailure::class.java) {
+            handle(
+                "store.createTemplate",
+                linkedMapOf(
+                    "title" to "Vorlage",
+                    "source" to linkedMapOf(
+                        "id" to newId(),
+                        "sha256" to "a".repeat(64),
+                        "sizeBytes" to 1,
+                        "pageCount" to 1,
+                        "importedAt" to "2026-11-16T12:00:00.000Z",
+                        "integrity" to "verified",
+                    ),
+                    "version" to templateVersion(),
+                ),
+            )
+        }
+        assertEquals("TPL-001", failure.code)
+        assertEquals("template.invalid", failure.machineMessage)
+    }
+
+    @Test
+    fun templatePageCountMustMatchTheStagedSource() {
+        val documentId = newId()
+        val sourceId = newId()
+        val source = "%PDF-1.7 template source".toByteArray()
+        val content = linkedMapOf<String, Any?>("pageCount" to 1)
+        handle(
+            "store.stageSource",
+            linkedMapOf(
+                "documentId" to documentId,
+                "sourceId" to sourceId,
+                "bytes" to source,
+                "sha256" to sha256(source),
+            ),
+        )
+        createDocument(
+            documentId,
+            sourceId,
+            newId(),
+            sha256(source),
+            source.size,
+            sha256(CanonicalJson.encode(content)),
+            content,
+        )
+        val twoPages = linkedMapOf<String, Any?>(
+            "schemaVersion" to 1,
+            "pageSnapshot" to listOf(
+                linkedMapOf<String, Any?>("index" to 0),
+                linkedMapOf<String, Any?>("index" to 1),
+            ),
+            "fieldSnapshot" to emptyList<Any?>(),
+            "fieldOrder" to emptyList<Any?>(),
+        )
+        val failure = assertThrows(PlatformFailure::class.java) {
+            handle(
+                "store.createTemplate",
+                linkedMapOf(
+                    "title" to "Vorlage",
+                    "source" to linkedMapOf(
+                        "id" to sourceId,
+                        "sha256" to sha256(source),
+                        "sizeBytes" to source.size,
+                        "pageCount" to 1,
+                        "importedAt" to "2026-11-16T12:00:00.000Z",
+                        "integrity" to "verified",
+                    ),
+                    "version" to twoPages,
+                ),
+            )
+        }
+        assertEquals("TPL-001", failure.code)
+        assertEquals("template.invalid", failure.machineMessage)
+    }
+
+    private fun createTemplateFromDocument(): String {
+        val documentId = newId()
+        val sourceId = newId()
+        val source = "%PDF-1.7 template source".toByteArray()
+        val content = linkedMapOf<String, Any?>("pageCount" to 1)
+        handle(
+            "store.stageSource",
+            linkedMapOf(
+                "documentId" to documentId,
+                "sourceId" to sourceId,
+                "bytes" to source,
+                "sha256" to sha256(source),
+            ),
+        )
+        createDocument(
+            documentId,
+            sourceId,
+            newId(),
+            sha256(source),
+            source.size,
+            sha256(CanonicalJson.encode(content)),
+            content,
+        )
+        val created = handle(
+            "store.createTemplate",
+            linkedMapOf(
+                "title" to "Vorlage",
+                "source" to linkedMapOf(
+                    "id" to sourceId,
+                    "sha256" to sha256(source),
+                    "sizeBytes" to source.size,
+                    "pageCount" to 1,
+                    "importedAt" to "2026-11-16T12:00:00.000Z",
+                    "integrity" to "verified",
+                ),
+                "version" to templateVersion(),
+            ),
+        ) as Map<*, *>
+        return created["id"] as String
+    }
+
+    private fun templateVersion(): Map<String, Any?> = linkedMapOf(
+        "schemaVersion" to 1,
+        "pageSnapshot" to listOf(linkedMapOf<String, Any?>("index" to 0)),
+        "fieldSnapshot" to emptyList<Any?>(),
+        "fieldOrder" to emptyList<Any?>(),
+    )
+
+    /**
+     * Compares a stored version payload by canonical bytes: `CanonicalJson`
+     * parses integers as `Long`, so `Map.equals` would reject an otherwise
+     * identical payload.
+     */
+    private fun assertTemplateVersionEquals(expected: Map<String, Any?>, actual: Any?) {
+        @Suppress("UNCHECKED_CAST")
+        val actualMap = actual as? Map<String, Any?> ?: throw AssertionError("no version")
+        assertArrayEquals(CanonicalJson.encode(expected), CanonicalJson.encode(actualMap))
+    }
+
     private fun createDocument(
         documentId: String,
         sourceId: String,

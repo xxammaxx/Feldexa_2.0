@@ -50,15 +50,9 @@ class StoreService(
                 "store.delete" -> delete(request)
                 "store.recoveryStamp" -> recoveryStamp(request)
                 "store.startupRecovery" -> startupRecovery(request)
-                // The template channel payload is not normatively specified by
-                // `contracts/platform-channel.md` §4 (it only shows `{…}`), and
-                // `CreateTemplateRequest` carries no template id. Inventing a
-                // wire shape here would create a second, untraceable contract.
-                // Template methods stay fail-closed until their task defines it.
-                "store.createTemplate",
-                "store.saveTemplateVersion",
-                "store.loadTemplate",
-                -> throw PlatformFailure.unsupported()
+                "store.createTemplate" -> createTemplate(request, context)
+                "store.saveTemplateVersion" -> saveTemplateVersion(request, context)
+                "store.loadTemplate" -> loadTemplate(request)
                 else -> throw PlatformFailure.unsupported()
             }
         } catch (failure: PlatformFailure) {
@@ -123,6 +117,198 @@ class StoreService(
         val documentId = requireUuid(request.string("documentId"), "documentId")
         val assetId = requireUuid(request.string("assetId"), "assetId")
         return store.readSignature(documentId, assetId)
+    }
+
+    // ------------------------------------------------------------------
+    // Templates
+    // ------------------------------------------------------------------
+
+    private fun createTemplate(
+        request: PlatformRequest,
+        context: OperationContext,
+    ): Map<String, Any?> {
+        val title = requireTitle(request.string("title"))
+        val source = requireMap(request.map("source"), "source")
+        val sourceId = requireUuid(source["id"] as? String, "source.id")
+        val sourceSha = requireSha256(source["sha256"] as? String, "source.sha256")
+        val sourceSize = requireLong(source["sizeBytes"], "source.sizeBytes", 1L, MAX_SOURCE_BYTES)
+        val sourcePageCount = requireLong(source["pageCount"], "source.pageCount", 1L, 100L)
+        val importedAt = requireCanonicalInstant(source["importedAt"], "source.importedAt")
+        requireVerifiedIntegrity(source["integrity"])
+        val version = requireTemplateVersion(request.map("version"))
+        val pageSnapshot = version["pageSnapshot"] as List<*>
+        if (pageSnapshot.size.toLong() != sourcePageCount) {
+            // `contracts/storage-format.md` §3.3: the version's page snapshot
+            // must be the template source's page set, not an arbitrary list.
+            throw PlatformFailure("TPL-001", "invalidData", false, "template.invalid")
+        }
+        context.checkCancelled()
+        val sourceBytes = resolveStagedSourceBytes(sourceId, sourceSha, sourceSize)
+        context.checkCancelled()
+
+        val templateId = newUuid()
+        val versionId = newUuid()
+        // The template owns a fresh encrypted source copy (§3.3); the caller's
+        // SourceFileRef keeps its identity but the aggregate does not alias
+        // another aggregate's source object.
+        val aggregateSourceId = newUuid()
+        val now = nowIso()
+        val normalizedSource = LinkedHashMap<String, Any?>(source)
+        normalizedSource["id"] = aggregateSourceId
+        normalizedSource["sha256"] = sourceSha
+        normalizedSource["sizeBytes"] = sourceSize
+        normalizedSource["pageCount"] = sourcePageCount
+        normalizedSource["importedAt"] = importedAt
+        normalizedSource["integrity"] = "verified"
+
+        val pointer = linkedMapOf<String, Any?>(
+            "versionId" to versionId,
+            "versionNumber" to 1,
+            "createdAt" to now,
+        )
+        val meta = linkedMapOf<String, Any?>(
+            "id" to templateId,
+            "kind" to "template",
+            "title" to title,
+            "createdAt" to now,
+            "updatedAt" to now,
+            "source" to normalizedSource,
+            "latestVersion" to pointer,
+            "versions" to listOf(pointer),
+            "readable" to true,
+            "unreadableReasonCode" to null,
+        )
+        store.createTemplate(
+            templateId = templateId,
+            metaJson = canonicalBytes(meta),
+            sourceId = aggregateSourceId,
+            sourceBytes = sourceBytes,
+            versionId = versionId,
+            versionJson = canonicalBytes(version),
+        )
+        val created = store.list(AggregateKind.TEMPLATE)
+            .firstOrNull { it.aggregateId == templateId }
+            ?: throw CorruptDataException()
+        if (!created.readable) throw CorruptDataException()
+        return projectListing(created)
+    }
+
+    private fun saveTemplateVersion(
+        request: PlatformRequest,
+        context: OperationContext,
+    ): Map<String, Any?> {
+        val templateId = requireUuid(request.string("templateId"), "templateId")
+        val version = requireTemplateVersion(request.map("version"))
+        val expectedHead = optionalUuid(request.payload["expectedHead"], "expectedHead")
+        if (store.list(AggregateKind.TEMPLATE).none { it.aggregateId == templateId }) {
+            throw PlatformFailure("SAVE-003", "corruptData", false, "template.notFound")
+        }
+        context.checkCancelled()
+        val versionId = newUuid()
+        val receipt = try {
+            store.saveTemplateVersion(
+                templateId = templateId,
+                versionId = versionId,
+                versionJson = canonicalBytes(version),
+                expectedHead = expectedHead,
+            )
+        } catch (failure: ConcurrentSaveException) {
+            // Optimistic concurrency on the version head: the caller re-reads
+            // and retries; the previous version head is preserved.
+            throw PlatformFailure(
+                "SAVE-006", "concurrentWrite", true, "template.versionConflict",
+            )
+        }
+        val versionNumber = receipt.versionNumber
+            ?: throw PlatformFailure.internal()
+        return linkedMapOf(
+            "versionId" to receipt.revisionId,
+            "versionNumber" to versionNumber,
+            "verified" to receipt.readBackVerified,
+        )
+    }
+
+    private fun loadTemplate(request: PlatformRequest): Map<String, Any?> {
+        val templateId = requireUuid(request.string("templateId"), "templateId")
+        val versionId = optionalUuid(request.payload["versionId"], "versionId")
+        if (store.list(AggregateKind.TEMPLATE).none { it.aggregateId == templateId }) {
+            throw PlatformFailure("SAVE-003", "corruptData", false, "template.notFound")
+        }
+        val loaded = try {
+            store.loadTemplate(templateId, versionId)
+        } catch (failure: CorruptDataException) {
+            // A missing template version is not a corrupt store; it is a
+            // read miss the caller reports as "not found" without content.
+            throw PlatformFailure("SAVE-003", "corruptData", false, "template.notFound")
+        }
+        return linkedMapOf(
+            "meta" to parseObject(loaded.metaPlaintext),
+            "version" to parseObject(loaded.revisionPlaintext),
+            "head" to headMap(loaded.head),
+            "sourceBytes" to loaded.sourceBytes,
+        )
+    }
+
+    private fun requireTemplateVersion(value: Map<String, Any?>?): Map<String, Any?> {
+        if (value == null) throw PlatformFailure.invalidPayload("platform.invalidMap")
+        val schemaVersion = (value["schemaVersion"] as? Number)?.toInt()
+        if (schemaVersion != 1) {
+            throw PlatformFailure.invalidPayload("platform.invalidEnum")
+        }
+        val pages = value["pageSnapshot"] as? List<*>
+            ?: throw PlatformFailure.invalidPayload("platform.invalidMap")
+        if (pages.isEmpty() || pages.any { it !is Map<*, *> }) {
+            throw PlatformFailure("TPL-001", "invalidData", false, "template.invalid")
+        }
+        val fields = value["fieldSnapshot"] as? List<*>
+            ?: throw PlatformFailure.invalidPayload("platform.invalidMap")
+        if (fields.any { it !is Map<*, *> }) {
+            throw PlatformFailure.invalidPayload("platform.invalidMap")
+        }
+        val order = value["fieldOrder"] as? List<*>
+            ?: throw PlatformFailure.invalidPayload("platform.invalidMap")
+        if (order.any { it !is String }) {
+            throw PlatformFailure.invalidPayload("platform.invalidMap")
+        }
+        return value
+    }
+
+    /**
+     * Resolves the plaintext of a source already staged under [sourceId] by the
+     * import flow. Android stages a source inside its document aggregate, so
+     * the lookup scans the committed document metadata; every candidate is
+     * decrypted through the authenticated path and must match the caller's
+     * SHA-256 and byte count before it can seed a template copy.
+     */
+    private fun resolveStagedSourceBytes(
+        sourceId: String,
+        sourceSha256: String,
+        sourceSize: Long,
+    ): ByteArray {
+        for (listing in store.list(AggregateKind.DOCUMENT)) {
+            if (!listing.readable) continue
+            val meta = listing.metaPlaintext?.let {
+                runCatching { parseObject(it) }.getOrNull()
+            } ?: continue
+            val source = meta["source"] as? Map<*, *> ?: continue
+            if (source["id"] != sourceId) continue
+            val bytes = runCatching { store.loadDocument(listing.aggregateId).sourceBytes }
+                .getOrNull() ?: continue
+            if (bytes.size.toLong() == sourceSize &&
+                sha256Hex(bytes) == sourceSha256
+            ) {
+                return bytes
+            }
+        }
+        throw PlatformFailure("TPL-001", "unreadable", false, "template.invalid")
+    }
+
+    private fun newUuid(): String {
+        val candidate = idGenerator()
+        if (!UUID_V4.matches(candidate.lowercase(Locale.ROOT))) {
+            throw PlatformFailure.internal()
+        }
+        return candidate
     }
 
     private fun recoveryStamp(request: PlatformRequest): Map<String, Any?> {

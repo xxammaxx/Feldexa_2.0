@@ -78,12 +78,30 @@ class FeldexaPluginTest {
                 "kind" to "autosave",
             ),
             "store.createTemplate" to mapOf(
-                "template" to mapOf("title" to "T"),
-                "revision" to mapOf("value" to "x"),
+                "title" to "Vorlage",
+                "source" to mapOf(
+                    "id" to templateId,
+                    "sha256" to "a".repeat(64),
+                    "sizeBytes" to 1,
+                    "pageCount" to 1,
+                    "importedAt" to "2026-11-16T12:00:00.000Z",
+                    "integrity" to "verified",
+                ),
+                "version" to mapOf(
+                    "schemaVersion" to 1,
+                    "pageSnapshot" to listOf(mapOf("index" to 0)),
+                    "fieldSnapshot" to emptyList<Any?>(),
+                    "fieldOrder" to emptyList<Any?>(),
+                ),
             ),
             "store.saveTemplateVersion" to mapOf(
                 "templateId" to templateId,
-                "version" to mapOf("value" to "x"),
+                "version" to mapOf(
+                    "schemaVersion" to 1,
+                    "pageSnapshot" to listOf(mapOf("index" to 0)),
+                    "fieldSnapshot" to emptyList<Any?>(),
+                    "fieldOrder" to emptyList<Any?>(),
+                ),
                 "expectedHead" to null,
             ),
             "store.loadDocument" to mapOf("documentId" to documentId),
