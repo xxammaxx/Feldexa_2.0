@@ -318,6 +318,39 @@ void main() {
     },
   );
 
+  test(
+    'stageSource is the narrow capability and rejects a bad receipt',
+    () async {
+      final Uint8List bytes = Uint8List.fromList(<int>[1, 2, 3]);
+      expect(AndroidStoreClient(channel: channel), isA<SourceStagingPort>());
+      handler = (MethodCall call) {
+        expect(call.method, 'store.stageSource');
+        final Map<Object?, Object?> payload =
+            call.arguments as Map<Object?, Object?>;
+        expect(payload['documentId'], _documentId);
+        expect(payload['sourceId'], _sourceId);
+        expect(payload['bytes'], bytes);
+        expect(payload['sha256'], _sha);
+        return _envelope(<String, Object?>{
+          'sourceId': _sourceId,
+          'sha256': _sha,
+          'sizeBytes': 4,
+          'verified': true,
+        });
+      };
+      final AndroidStoreClient client = AndroidStoreClient(channel: channel);
+      await expectLater(
+        client.stageSource(
+          documentId: _documentId,
+          sourceId: _sourceId,
+          bytes: bytes,
+          sha256: _sha,
+        ),
+        throwsA(isA<FormatException>()),
+      );
+    },
+  );
+
   test('createTemplate carries the §4 title/source/version payload', () async {
     final StreamController<Object?> results = StreamController<Object?>();
     handler = (MethodCall call) {

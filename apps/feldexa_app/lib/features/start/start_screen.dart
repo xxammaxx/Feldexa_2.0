@@ -298,7 +298,8 @@ class _StartScreenState extends State<StartScreen> {
   }
 
   /// T117 FR-059: creates a new independent document from the tapped
-  /// template's latest version and opens it in the editor. The template
+  /// template's loaded version (the latest, or the verified fallback head
+  /// after an SAVE-004 recovery) and opens it in the editor. The template
   /// aggregate is never mutated (FR-060); the derived document pins the
   /// loaded version (FR-104) with empty values and copied source pages
   /// (FR-059). Success is verified by the T117 use case before the editor
@@ -343,10 +344,17 @@ class _StartScreenState extends State<StartScreen> {
       await reset();
       return;
     }
+    final SourceStagingPort? sourceStaging = store is SourceStagingPort
+        ? store as SourceStagingPort
+        : null;
     final versions.UseTemplateResult? result = await showUseTemplateSheet(
       context,
       templateTitle: loaded.template.meta.title,
-      versionNumber: loaded.template.meta.latestVersion.versionNumber,
+      // The loaded/pinned version, not `meta.latestVersion`: after an SAVE-004
+      // fallback the newest pointer may name the corrupt version while the
+      // verified head (and therefore the version the document will pin) is an
+      // older one.
+      versionNumber: loaded.template.version.versionNumber,
       onCreate: () async {
         // One runtime per creation attempt; a superseded one is disposed
         // before the next attempt and never leaked on the failure path.
@@ -354,6 +362,11 @@ class _StartScreenState extends State<StartScreen> {
         created = runtime.createEditorRuntime();
         return versions.useTemplate(
           store: store,
+          // Android must stage the template's source under the new document
+          // aggregate before createDocument; the simulated store reports the
+          // same capability and owns its copy inside createDocument. Stores
+          // without the narrow capability keep the previous behavior.
+          sourceStaging: sourceStaging,
           templateId: templateId,
           documentId: created!.ids.newId(),
           initialRevisionId: created!.ids.newId(),

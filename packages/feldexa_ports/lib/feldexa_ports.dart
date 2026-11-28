@@ -35,4 +35,5 @@ export 'src/ports/ocr_port.dart';
 export 'src/ports/page_raster_port.dart';
 export 'src/ports/pdf_export_port.dart';
 export 'src/ports/secure_store_port.dart';
+export 'src/ports/source_staging_port.dart';
 export 'src/registry.dart';

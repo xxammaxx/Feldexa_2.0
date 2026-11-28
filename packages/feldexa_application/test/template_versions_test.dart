@@ -285,4 +285,195 @@ void main() {
     );
     expect(backend.documents, isEmpty);
   });
+
+  test('the template source is staged once under the new document before the '
+      'single createDocument (T117 follow-up)', () async {
+    final LoadedTemplate loaded = await store.loadTemplate(template.id);
+    final SourceFileRef templateSource = loaded.template.meta.source;
+    expect(templateSource.id, isNot(source.id));
+    final List<String> events = <String>[];
+    final _RecordingStore recordingStore = _RecordingStore(store, events);
+    final _RecordingStaging staging = _RecordingStaging(events);
+    final String documentId = backend.context.newId();
+
+    final UseTemplateResult used = await useTemplate(
+      store: recordingStore,
+      sourceStaging: staging,
+      templateId: template.id,
+      documentId: documentId,
+      initialRevisionId: backend.context.newId(),
+      initialKind: RevisionKind.explicit,
+      title: 'Aus Vorlage',
+      createdAt: backend.context.nowUtc(),
+      source: templateSource,
+    );
+
+    expect(used.isSuccess, isTrue);
+    expect(events, <String>['stage', 'create']);
+    expect(staging.calls, 1);
+    expect(staging.documentId, documentId);
+    expect(staging.sourceId, templateSource.id);
+    expect(staging.sha256, templateSource.sha256);
+    expect(staging.bytes, orderedEquals(loaded.sourceBytes));
+    expect(recordingStore.createCalls, 1);
+    final LoadedDocument derived = await store.loadDocument(used.meta!.id);
+    expect(
+      derived.content.templateOrigin!.templateVersionId,
+      loaded.template.version.id,
+    );
+  });
+
+  test(
+    'without the staging capability the createDocument path is unchanged',
+    () async {
+      final List<String> events = <String>[];
+      final _RecordingStore recordingStore = _RecordingStore(store, events);
+
+      final UseTemplateResult used = await useTemplate(
+        store: recordingStore,
+        templateId: template.id,
+        documentId: backend.context.newId(),
+        initialRevisionId: backend.context.newId(),
+        initialKind: RevisionKind.explicit,
+        title: 'Ohne Staging',
+        createdAt: backend.context.nowUtc(),
+        source: source,
+      );
+
+      expect(used.isSuccess, isTrue);
+      expect(events, <String>['create']);
+      expect(recordingStore.createCalls, 1);
+    },
+  );
+
+  test(
+    'a failed staging maps to SAVE-003 and never reaches createDocument',
+    () async {
+      final List<String> events = <String>[];
+      final _RecordingStore recordingStore = _RecordingStore(store, events);
+
+      final UseTemplateResult used = await useTemplate(
+        store: recordingStore,
+        sourceStaging: _ThrowingStaging(),
+        templateId: template.id,
+        documentId: backend.context.newId(),
+        initialRevisionId: backend.context.newId(),
+        initialKind: RevisionKind.explicit,
+        title: 'Staging-Fehler',
+        createdAt: backend.context.nowUtc(),
+        source: source,
+      );
+
+      expect(used.isSuccess, isFalse);
+      expect(used.errorCode, 'SAVE-003');
+      expect(used.meta, isNull);
+      expect(events, isEmpty);
+      expect(recordingStore.createCalls, 0);
+      expect(backend.documents, isEmpty);
+    },
+  );
+}
+
+/// Records the exact operation order while delegating every port call.
+final class _RecordingStore implements SecureStorePort {
+  _RecordingStore(this._delegate, this._events);
+
+  final SecureStorePort _delegate;
+  final List<String> _events;
+  int createCalls = 0;
+
+  @override
+  CapabilityDescriptor get descriptor => _delegate.descriptor;
+
+  @override
+  Future<StoredMeta> createDocument(CreateDocumentRequest request) {
+    createCalls++;
+    _events.add('create');
+    return _delegate.createDocument(request);
+  }
+
+  @override
+  Future<StoredMeta> createTemplate(CreateTemplateRequest request) =>
+      _delegate.createTemplate(request);
+
+  @override
+  Future<void> delete(
+    StoreKind kind,
+    String id,
+    DeleteConfirmation confirmation,
+  ) => _delegate.delete(kind, id, confirmation);
+
+  @override
+  Future<List<StoredMeta>> list(StoreKind kind) => _delegate.list(kind);
+
+  @override
+  Future<LoadedDocument> loadDocument(String documentId) =>
+      _delegate.loadDocument(documentId);
+
+  @override
+  Future<LoadedTemplate> loadTemplate(String templateId, {String? versionId}) =>
+      _delegate.loadTemplate(templateId, versionId: versionId);
+
+  @override
+  Future<Uint8List> readSignature(String documentId, String assetId) =>
+      _delegate.readSignature(documentId, assetId);
+
+  @override
+  Future<RecoveryStamp> recoveryStamp(String id, StoreKind kind) =>
+      _delegate.recoveryStamp(id, kind);
+
+  @override
+  Future<StoredMeta> saveRevision(SaveRevisionRequest request) =>
+      _delegate.saveRevision(request);
+
+  @override
+  Future<StoredMeta> saveTemplateVersion(SaveTemplateVersionRequest request) =>
+      _delegate.saveTemplateVersion(request);
+
+  @override
+  Future<StoreStatus> status() => _delegate.status();
+
+  @override
+  Future<void> writeSignature(WriteSignatureRequest request) =>
+      _delegate.writeSignature(request);
+}
+
+/// Captures the staged source arguments and the ordering marker.
+final class _RecordingStaging implements SourceStagingPort {
+  _RecordingStaging(this._events);
+
+  final List<String> _events;
+  int calls = 0;
+  String? documentId;
+  String? sourceId;
+  Uint8List? bytes;
+  String? sha256;
+
+  @override
+  Future<void> stageSource({
+    required String documentId,
+    required String sourceId,
+    required Uint8List bytes,
+    required String sha256,
+  }) async {
+    calls++;
+    _events.add('stage');
+    this.documentId = documentId;
+    this.sourceId = sourceId;
+    this.bytes = bytes;
+    this.sha256 = sha256;
+  }
+}
+
+/// A staging implementation that fails before createDocument.
+final class _ThrowingStaging implements SourceStagingPort {
+  @override
+  Future<void> stageSource({
+    required String documentId,
+    required String sourceId,
+    required Uint8List bytes,
+    required String sha256,
+  }) async {
+    throw StateError('staging unavailable');
+  }
 }
