@@ -119,7 +119,7 @@ Rules added beside the table:
 | Format | `dart format` on changed Dart files | 3 files, 2 changed; 0 unformatted |
 | Analyze | `flutter analyze --no-pub` | 0 issues |
 | Adapter host tests | `flutter test packages/feldexa_adapters_android` | 25/25 passed |
-| Native JVM | `:app:testDebugUnitTest` (JDK 21, `--offline`) | 446/446 passed |
+| Native JVM | `:app:testDebugUnitTest` (JDK 21, `--offline`) | 447/447 passed |
 | App host tests | `flutter test apps/feldexa_app/test` | 722/722 passed |
 | App aggregate invocation | `flutter test apps/feldexa_app` | 751 passed / 24 failed; all failures are `integration_test/` device-driver suites started without a driver/device, not host unit tests (the `test/` lane above is the app host result) |
 | Repo guards | `python3 -m unittest discover -s tools/repo -p 'test_*.py'` | 19/19 passed |
@@ -167,9 +167,12 @@ whenever a template is opened (including `store.list` and startup recovery),
 a pointer (`versionNumber = latestVersion.versionNumber + 1`, clamped
 `createdAt`), commits `meta.fx1` atomically and reads it back. An undecodable
 meta or an unverifiable repair marks the aggregate unreadable (`SAVE-003`)
-instead of returning a head the client cannot join. This repair is preferred
-over meta-before-head because it also heals a crash that leaves meta-new/head-
-old.
+instead of returning a head the client cannot join. The null load path loads
+the verified head and only requires the newest pointer to be listed, so an
+SAVE-004 fallback (newest version missing/corrupt, older verified version
+adopted as head, `meta.latestVersion` still naming the corrupt version) stays
+loadable; the repair itself covers only an **unlisted** verified head, not a
+stale `latestVersion` pointer.
 
 **P2 — meta rollback.** `saveTemplateVersion` snapshots the raw `meta.fx1`
 ciphertext before promotion; the shared `restoreRaw` helper restores **both**
@@ -194,11 +197,16 @@ runnable; the device lane remains `NOT_RUN`.
 descending `versionNumber`, `latestVersion == versions[0]`, both head hashes,
 and an unlisted-version load failure. Pointer timestamps are clamped to the
 previous newest pointer, so a backwards wall-clock step cannot violate the
-newest-first meta invariant.
+newest-first meta invariant. A dedicated SAVE-004 test corrupts the newest
+`ver/<id>.fx1`, observes the fallback to v1, and asserts that
+`loadTemplate(templateId)` returns v1 with the correct head hash while
+`meta.latestVersion` still names the corrupt v2 and `store.list` stays
+readable.
 
-Correction-round lanes: Format 0, Analyze 0, adapters 25/25, JVM 446/446
-(including the new crash-window, rollback, listing, pointer, and clock
-tests), app host 722/722, repo guards 19/19, instrumented `NOT_RUN`.
+Correction-round lanes: Format 0, Analyze 0, adapters 25/25, JVM 447/447
+(including the new crash-window, rollback, listing, pointer, clock, and
+SAVE-004 fallback tests), app host 722/722, repo guards 19/19, instrumented
+`NOT_RUN`.
 `compileDebugAndroidTestKotlin` succeeds, so the device journey is
 compilable; it remains unexecuted until a stable AVD exists.
 

@@ -1329,6 +1329,46 @@ class EncryptedStoreTest {
     }
 
     @Test
+    fun templateFallbackLoadToleratesStaleLatestPointer() {
+        val templateId = newId()
+        val firstVersion = newId()
+        store.createTemplate(
+            templateId,
+            templateMeta("Vorlage", templateId, firstVersion),
+            newId(),
+            "%PDF-1.7 template".toByteArray(),
+            firstVersion,
+            revision(1),
+        )
+        val secondVersion = newId()
+        store.saveTemplateVersion(
+            templateId,
+            secondVersion,
+            revision(2),
+            firstVersion,
+        )
+
+        // SAVE-004 state: the newest version object is corrupt, so recovery
+        // adopts v1 as head while meta.latestVersion still names v2.
+        val newestFile = File(storeRoot, "templates/$templateId/ver/$secondVersion.fx1")
+        newestFile.writeBytes(byteArrayOf(1, 2, 3, 4))
+
+        val stamp = store.recoveryStamp(AggregateKind.TEMPLATE, templateId)
+        assertTrue(stamp.fellBackToOlderRevision)
+        assertEquals(firstVersion, stamp.verifiedRevisionId)
+
+        val loaded = store.loadTemplate(templateId)
+        assertEquals(firstVersion, loaded.head.revisionId)
+        assertArrayEquals(revision(1), loaded.revisionPlaintext)
+        assertEquals(sha256Of(revision(1)), loaded.head.plaintextSha256)
+        assertTrue(store.list(AggregateKind.TEMPLATE).single().readable)
+
+        val meta = CanonicalJson.parse(loaded.metaPlaintext) as Map<*, *>
+        val latestVersionId = (meta["latestVersion"] as Map<*, *>)["versionId"]
+        assertEquals(secondVersion, latestVersionId)
+    }
+
+    @Test
     fun existingSignatureAssetIsNeverReplacedAndPriorStateIsPreserved() {
         val created = createDoc()
         val assetId = newId()

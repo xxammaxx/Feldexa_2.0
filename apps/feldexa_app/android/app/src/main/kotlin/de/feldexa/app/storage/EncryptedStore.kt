@@ -1249,15 +1249,13 @@ class EncryptedStore(
         val listed = versions.mapNotNull { entry ->
             (entry as? Map<*, *>)?.get("versionId") as? String
         }.toSet()
-        val requested = versionId ?: latestVersionId
-        // §4: a requested version must be listed in `meta.versions`. The
-        // null path additionally requires the pointer list to agree with the
-        // verified head; anything else fails closed instead of letting the
-        // client discover an inconsistent aggregate.
+        val requested = versionId ?: head.revisionId
+        // A requested version must be listed. The null path loads the verified
+        // head; an SAVE-004 fallback may leave `meta.latestVersion` on the
+        // corrupt newest version, so only its listing is checked — not
+        // equality with the adopted older head.
         if (requested !in listed) throw CorruptDataException()
-        if (versionId == null && requested != head.revisionId) {
-            throw CorruptDataException()
-        }
+        if (versionId == null && latestVersionId !in listed) throw CorruptDataException()
         val versionObject = TemplateVersionObject(ref, requested)
         val version = readContainer(versionObject, fileFor(versionObject))
         val versionSha = sha256Hex(version)
