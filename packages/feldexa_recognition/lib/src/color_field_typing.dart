@@ -73,11 +73,13 @@
 // review flag is the signal and there is no silent guess.
 //
 // Label ownership. A printed label belongs to exactly one field. When several
-// fields select the same best observation, only the highest-ranked field keeps
-// it; the others stay unlabelled instead of silently taking their second-best
-// label. The documented exception is an explicit checkbox row/column group:
-// checkboxes that overlap each other on one axis may share one label. A label
-// is never duplicated onto unrelated fields.
+// fields select the same best observation, only the highest-ranked field by the
+// documented total order above (position class first, then score and the rest)
+// keeps it, with input order as the last resort; the others stay unlabelled
+// instead of silently taking their second-best label. The documented exception
+// is an explicit checkbox row/column group: checkboxes that overlap each other
+// on one axis may share one label. A label is never duplicated onto unrelated
+// fields.
 //
 // Typing. Only the matched (owned) label text is classified, using the §3.1
 // lexicon v1 through `SuggestionSchema.keywordLexiconV1` and the keyword→type
@@ -85,9 +87,14 @@
 // restated here. The §3.2 precedence is:
 //  1. checkbox-kind candidate → `checkbox` (geometry, no semantics needed);
 //  2. a forced keyword type: `date`, `number`, `text` (numeric-looking or
-//     date-guarded), `signature`;
-//  3. neutral or unmatched label text → `text`;
-//  4. no owned label → no type (`null`, untyped), never a guess.
+//     date-guarded), `signature`. The keyword class wins over a date mask in
+//     the same label block, exactly as §3.2 orders steps 2 and 4: `Betrag` on
+//     a masked row stays `number`, `Unterschrift` stays `signature`, `PLZ`
+//     stays `text`; the mask then only contributes `date_context`;
+//  3. a credible date mask that belongs to the field's own label block (see
+//     below) → `date`, but only when no keyword class above typed the field;
+//  4. neutral or unmatched label text → `text`;
+//  5. no evidence at all → no type (`null`, untyped), never a guess.
 // The date-guard keys `monat`, `zeitraum`, `von`, `bis` suppress a date
 // keyword that appears in the same label, exactly as §3.2 requires.
 //
@@ -106,6 +113,12 @@
 // PASS C ranks and owns its labels itself; the PASS C regression test pins it
 // on a coloured page.
 //
+// The mask is evidence, not a label. A field that owns no label is still typed
+// `date` (with `date_context` and `labelText: null`) when a credible mask sits
+// on the field's own row or in its label block directly above it in the field's
+// column; that is the T389H case where the printed mask is the field's only
+// label. A field with neither a label nor an own credible mask stays untyped.
+//
 // Invariants. Output ids are exactly the input inventory ids in input order
 // (`output.fieldIds ⊆ input.fieldIds`, no new ids, no removed ids); OCR
 // observations can never create, merge, or move a field; duplicate candidates
@@ -119,10 +132,17 @@
 // the content-free [ColorFieldPageReason]. The integration switch
 // [ColorFieldTypingConfig.colorPathEnabled] defaults to `false`: until T264P
 // schema provenance lands, the colour path stays behind a non-default switch.
-// Native PDF form fields are reported as primary metadata
-// ([ColorTypingPlan.nativePdfFieldsPrimary]) and colour suggestions as
-// additive ([ColorTypingPlan.colorSuggestionsAdditive]) so T389E can refuse to
-// overwrite them; this library never merges native fields itself.
+// The switch gates the assignments themselves, not only the reported plan:
+// with the production configuration every assignment is untyped, so a caller
+// that ignores `plan` still gets no colour suggestions. Page suitability stays
+// visible in the plan (a monochrome page reports `monochrome` even when the
+// switch is also off) and remains the caller's second gate. Native PDF form
+// fields are reported as primary metadata
+// ([ColorTypingPlan.nativePdfFieldsPrimary]) so T389E can keep them; colour
+// suggestions are additive by policy
+// ([ColorTypingPlan.colorSuggestionsAdditive] is always `true`), which means
+// they may never overwrite a native field whether or not one exists. This
+// library never merges native fields itself.
 library;
 
 import 'dart:math' as math;
@@ -305,9 +325,11 @@ final class ColorFieldTypingConfig {
 
 /// The assignment and type derived for one frozen PASS A candidate.
 ///
-/// [proposedType] is one of [SuggestionSchema.proposedTypes], or `null` when no
-/// label was owned and the field stays untyped. An unlabelled checkbox still
-/// carries `checkbox` because PASS A's geometry is evidence, not a guess.
+/// [proposedType] is one of [SuggestionSchema.proposedTypes], or `null` when
+/// the field has neither a label nor an own date mask. An unlabelled checkbox
+/// still carries `checkbox` because PASS A's geometry is evidence, not a guess;
+/// an unlabelled field with its own credible date mask carries `date`. When the
+/// colour path is switched off the assignment is entirely untyped.
 final class ColorFieldAssignment {
   ColorFieldAssignment._({
     required this.id,
@@ -415,6 +437,10 @@ final class ColorTypingPlan {
   final bool nativePdfFieldsPrimary;
 
   /// Colour suggestions are additive and must never overwrite native fields.
+  ///
+  /// This is a policy flag and is `true` whenever a plan is built; `false` must
+  /// never be read as "the colour path may replace native fields". Whether
+  /// native fields exist is reported by [nativePdfFieldsPrimary].
   final bool colorSuggestionsAdditive;
 
   /// Whether the colour path may run.
@@ -507,6 +533,10 @@ final class ColorFieldTyping {
   /// [nativePdfFieldsPresent] only feeds the [plan] data for T389E; it never
   /// changes the assignments.
   ///
+  /// With the production configuration ([ColorFieldTypingConfig.production],
+  /// the default) the colour path is switched off and every assignment is
+  /// untyped: the switch gates the suggestions themselves, not only the plan.
+  ///
   /// Throws a content-free [ArgumentError] for an observation from another
   /// page, a non-finite/out-of-range confidence, or a rectangle outside the
   /// page.
@@ -517,6 +547,24 @@ final class ColorFieldTyping {
     ColorFieldTypingConfig config = ColorFieldTypingConfig.production,
   }) {
     _validateObservations(inventory, observations);
+
+    final ColorTypingPlan plan = ColorFieldTyping.plan(
+      inventory: inventory,
+      config: config,
+      nativePdfFieldsPresent: nativePdfFieldsPresent,
+    );
+    if (!config.colorPathEnabled) {
+      return ColorFieldTypingResult._(
+        pageIndex: inventory.pageIndex,
+        pageWidthPt: inventory.pageWidthPt,
+        pageHeightPt: inventory.pageHeightPt,
+        plan: plan,
+        fields: <ColorFieldAssignment>[
+          for (final ColorFieldCandidate candidate in inventory.fields)
+            _untypedAssignment(candidate),
+        ],
+      );
+    }
 
     final List<ColorFieldCandidate> candidates = inventory.fields;
     final List<List<_RankedLabel>> ranked = <List<_RankedLabel>>[
@@ -549,11 +597,7 @@ final class ColorFieldTyping {
       pageIndex: inventory.pageIndex,
       pageWidthPt: inventory.pageWidthPt,
       pageHeightPt: inventory.pageHeightPt,
-      plan: plan(
-        inventory: inventory,
-        config: config,
-        nativePdfFieldsPresent: nativePdfFieldsPresent,
-      ),
+      plan: plan,
       fields: fields,
     );
   }
@@ -570,35 +614,29 @@ final class ColorFieldTyping {
     ColorFieldTypingConfig config = ColorFieldTypingConfig.production,
     bool nativePdfFieldsPresent = false,
   }) {
-    if (!inventory.isApplicable) {
+    ColorTypingPlan fallback(ColorTypingFallbackReason reason) {
       return ColorTypingPlan(
         path: ColorTypingPath.existing,
-        reason: _fallbackReason(inventory.assessment.reason),
+        reason: reason,
         nativePdfFieldsPrimary: nativePdfFieldsPresent,
-        colorSuggestionsAdditive: nativePdfFieldsPresent,
+        colorSuggestionsAdditive: true,
       );
+    }
+
+    if (!inventory.isApplicable) {
+      return fallback(_fallbackReason(inventory.assessment.reason));
     }
     if (inventory.fields.isEmpty) {
-      return ColorTypingPlan(
-        path: ColorTypingPath.existing,
-        reason: ColorTypingFallbackReason.noFieldCandidates,
-        nativePdfFieldsPrimary: nativePdfFieldsPresent,
-        colorSuggestionsAdditive: nativePdfFieldsPresent,
-      );
+      return fallback(ColorTypingFallbackReason.noFieldCandidates);
     }
     if (!config.colorPathEnabled) {
-      return ColorTypingPlan(
-        path: ColorTypingPath.existing,
-        reason: ColorTypingFallbackReason.disabled,
-        nativePdfFieldsPrimary: nativePdfFieldsPresent,
-        colorSuggestionsAdditive: nativePdfFieldsPresent,
-      );
+      return fallback(ColorTypingFallbackReason.disabled);
     }
     return ColorTypingPlan(
       path: ColorTypingPath.colorMask,
       reason: ColorTypingFallbackReason.none,
       nativePdfFieldsPrimary: nativePdfFieldsPresent,
-      colorSuggestionsAdditive: nativePdfFieldsPresent,
+      colorSuggestionsAdditive: true,
     );
   }
 
@@ -843,14 +881,15 @@ final class ColorFieldTyping {
     if (ranked.length < 2) {
       return false;
     }
-    final _RankedLabel best = ranked[0];
-    final _RankedLabel second = ranked[1];
-    if (best.position == second.position &&
-        (best.score - second.score).abs() <=
-            config.ambiguityScoreMargin + 1e-9) {
+    // Any two plausible labels with contradictory semantics are ambiguous, not
+    // just the top two: a third contradicting label must not be ignored.
+    if (_hasSemanticConflict(ranked)) {
       return true;
     }
-    return _semanticType(best.text) != _semanticType(second.text);
+    final _RankedLabel best = ranked[0];
+    final _RankedLabel second = ranked[1];
+    return best.position == second.position &&
+        (best.score - second.score).abs() <= config.ambiguityScoreMargin + 1e-9;
   }
 
   static bool _hasSemanticConflict(List<_RankedLabel> ranked) {
@@ -891,11 +930,15 @@ final class ColorFieldTyping {
       }
       final List<int> sorted = List<int>.of(owners)
         ..sort((int first, int second) {
-          final int byScore = ranked[second].first.score.compareTo(
-            ranked[first].first.score,
+          // The documented total order is position-primary; a left label on
+          // one field's row outranks a higher-scoring above label, exactly as
+          // the per-field ranking does.
+          final int byRank = _compareRanked(
+            ranked[first].first,
+            ranked[second].first,
           );
-          if (byScore != 0) {
-            return byScore;
+          if (byRank != 0) {
+            return byRank;
           }
           return first.compareTo(second);
         });
@@ -941,6 +984,27 @@ final class ColorFieldTyping {
     return rowsOverlap || columnsOverlap;
   }
 
+  static ColorFieldAssignment _untypedAssignment(
+    ColorFieldCandidate candidate,
+  ) {
+    return ColorFieldAssignment._(
+      id: candidate.id,
+      pageIndex: candidate.pageIndex,
+      kind: candidate.kind,
+      rect: candidate.rect,
+      proposedType: null,
+      labelText: null,
+      labelRect: null,
+      labelPosition: null,
+      labelConfidence: null,
+      assignmentConfidence: 0,
+      labelScore: null,
+      labelGapPt: null,
+      ambiguousLabel: false,
+      addedCues: const <String>[],
+    );
+  }
+
   static ColorFieldAssignment _buildAssignment({
     required ColorFieldCandidate candidate,
     required _RankedLabel? label,
@@ -950,6 +1014,13 @@ final class ColorFieldTyping {
     required ColorFieldTypingConfig config,
   }) {
     if (label == null) {
+      // The mask is evidence, not a label: a field whose only evidence is its
+      // own credible `TT.MM.JJJJ` is typed `date` (T389H parity). A checkbox
+      // keeps its geometry type, and everything else stays untyped.
+      final bool hasDateMask = _hasOwnDateMask(candidate, observations, config);
+      if (!hasDateMask && candidate.kind != ColorFieldKind.checkbox) {
+        return _untypedAssignment(candidate);
+      }
       return ColorFieldAssignment._(
         id: candidate.id,
         pageIndex: candidate.pageIndex,
@@ -957,7 +1028,7 @@ final class ColorFieldTyping {
         rect: candidate.rect,
         proposedType: candidate.kind == ColorFieldKind.checkbox
             ? 'checkbox'
-            : null,
+            : 'date',
         labelText: null,
         labelRect: null,
         labelPosition: null,
@@ -966,7 +1037,9 @@ final class ColorFieldTyping {
         labelScore: null,
         labelGapPt: null,
         ambiguousLabel: false,
-        addedCues: const <String>[],
+        addedCues: hasDateMask
+            ? const <String>['date_context']
+            : const <String>[],
       );
     }
 
@@ -1078,6 +1151,55 @@ final class ColorFieldTyping {
     return false;
   }
 
+  /// True when a credible mask is the field's own evidence without a label.
+  ///
+  /// Covers the T389H case where the printed mask is the field's only label:
+  /// the mask sits on the field's row, or in the field's label block directly
+  /// above it in the field's column (the same relative gap as an above label).
+  /// Bare masks are never labels ([_isBareDateMask]), so this is evidence, not
+  /// ownership.
+  static bool _hasOwnDateMask(
+    ColorFieldCandidate candidate,
+    List<ColorTextObservation> observations,
+    ColorFieldTypingConfig config,
+  ) {
+    final DisplayRect field = candidate.rect;
+    for (final ColorTextObservation observation in observations) {
+      if (observation.confidence + 1e-9 < config.minLabelConfidence) {
+        continue;
+      }
+      if (!_containsDateMask(observation.text)) {
+        continue;
+      }
+      final DisplayRect mask = observation.rect;
+      if (_rowsOverlap(mask, field)) {
+        return true;
+      }
+      final double maskBottom = mask.y + mask.height;
+      if (maskBottom > field.y + config.rowTolerancePt) {
+        continue;
+      }
+      final double horizontalOverlap = _overlap(
+        mask.x,
+        mask.x + mask.width,
+        field.x,
+        field.x + field.width,
+      );
+      final double narrowerWidth = math.min(mask.width, field.width);
+      if (horizontalOverlap + 1e-9 <
+          config.columnOverlapFraction * narrowerWidth) {
+        continue;
+      }
+      final double gap = math.max(0, field.y - maskBottom);
+      final double maxGap =
+          config.maxGapHeightFactor * math.max(mask.height, field.height);
+      if (gap <= maxGap + 1e-9) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   static _Semantics _semantics(String text, bool hasDateMask) {
     final List<String> keys = _matchedKeys(text);
     final List<String> cues = <String>[
@@ -1089,9 +1211,9 @@ final class ColorFieldTyping {
     };
     final bool dateGuarded = keys.any(_dateGuardKeys.contains);
     final String? type;
-    if (hasDateMask && !dateGuarded) {
-      type = 'date';
-    } else if (forcedTypes.contains('date') && !dateGuarded) {
+    // §3.2 precedence: the keyword class (step 2) wins over the date mask
+    // (step 4). A mask only types a field that no keyword class already typed.
+    if (forcedTypes.contains('date') && !dateGuarded) {
       type = 'date';
     } else if (forcedTypes.contains('number')) {
       type = 'number';
@@ -1099,6 +1221,8 @@ final class ColorFieldTyping {
       type = 'text';
     } else if (forcedTypes.contains('signature')) {
       type = 'signature';
+    } else if (hasDateMask && !dateGuarded) {
+      type = 'date';
     } else {
       type = 'text';
     }

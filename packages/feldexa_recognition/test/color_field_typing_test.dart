@@ -321,6 +321,118 @@ void main() {
       expect(result.fields.single.labelText, isNull);
       expect(result.fields.single.ambiguousLabel, isFalse);
     });
+
+    test('assigns a below label and prefers above over below', () {
+      final ColorFieldInventory inventory = _inventory(_textPage());
+      final ColorFieldCandidate field = _onlyText(inventory);
+
+      final ColorFieldAssignment below = _assign(
+        inventory,
+        <ColorTextObservation>[
+          _observation('Unterschrift', _belowOf(field.rect, 'Unterschrift')),
+        ],
+      ).fields.single;
+      expect(below.labelText, 'Unterschrift');
+      expect(below.labelPosition, ColorFieldLabelPosition.below);
+      expect(below.proposedType, 'signature');
+      expect(below.addedCues, contains('label_below'));
+
+      final ColorFieldAssignment both = _assign(
+        inventory,
+        <ColorTextObservation>[
+          _observation('Betrag', _aboveOf(field.rect, 'Betrag')),
+          _observation('Unterschrift', _belowOf(field.rect, 'Unterschrift')),
+        ],
+      ).fields.single;
+      expect(both.labelPosition, ColorFieldLabelPosition.above);
+      expect(both.labelText, 'Betrag');
+    });
+
+    test('a low-confidence label is not credible', () {
+      final ColorFieldInventory inventory = _inventory(_textPage());
+      final ColorFieldCandidate field = _onlyText(inventory);
+      final ColorFieldTypingResult result = _assign(
+        inventory,
+        <ColorTextObservation>[
+          _observation('Name', _leftOf(field.rect, 'Name'), confidence: 0.4),
+        ],
+      );
+
+      expect(result.fields.single.labelText, isNull);
+      expect(result.fields.single.proposedType, isNull);
+    });
+
+    test('a bare date mask is evidence, not a label', () {
+      final ColorFieldInventory inventory = _inventory(_textPage());
+      final ColorFieldCandidate field = _onlyText(inventory);
+      final ColorFieldTypingResult result = _assign(
+        inventory,
+        <ColorTextObservation>[
+          _observation('TT.MM.JJJJ', _leftOf(field.rect, 'TT.MM.JJJJ')),
+        ],
+      );
+
+      final ColorFieldAssignment assignment = result.fields.single;
+      // Removing the bare-mask filter would attach `TT.MM.JJJJ` as a left
+      // label and add the alignment cue.
+      expect(assignment.labelText, isNull);
+      expect(assignment.labelPosition, isNull);
+      expect(assignment.addedCues, isNot(contains('ocr_alignment_right')));
+      // The mask is still the field's own row evidence (T389H parity).
+      expect(assignment.proposedType, 'date');
+      expect(assignment.addedCues, contains('date_context'));
+    });
+
+    test('field content is never a label', () {
+      final ColorFieldInventory inventory = _inventory(_textPage());
+      final ColorFieldCandidate field = _onlyText(inventory);
+      // A tight OCR box in the 2 pt row-tolerance band with its centre inside
+      // the field. Without the field-content filter the classifier would accept
+      // it as an above label.
+      final DisplayRect content = DisplayRect(
+        x: field.rect.x + field.rect.width * 0.2,
+        y: field.rect.y - 1.5,
+        width: field.rect.width * 0.6,
+        height: 3.4,
+      );
+      final ColorFieldTypingResult result = _assign(
+        inventory,
+        <ColorTextObservation>[_observation('Betrag', content)],
+      );
+
+      expect(result.fields.single.labelText, isNull);
+      expect(result.fields.single.proposedType, isNull);
+    });
+  });
+
+  group('label ownership', () {
+    test('a left label on the own row outranks a higher-scoring above label', () {
+      final _Page page = _Page()
+        ..fillRectPt(300, 100, 150, 20, _white)
+        ..fillRectPt(100, 130, 150, 20, _white);
+      final ColorFieldInventory inventory = _inventory(page);
+      expect(inventory.fields, hasLength(2));
+      final ColorFieldCandidate ownRow = inventory.fields[0];
+      final ColorFieldCandidate lower = inventory.fields[1];
+      expect(ownRow.rect.y, lessThan(lower.rect.y));
+      // The same observation is `ownRow`'s left label (20 pt gap) and
+      // `lower`'s above label (closer, so a higher score). The documented rank
+      // is position-primary: the left claim wins.
+      final DisplayRect shared = DisplayRect(
+        x: lower.rect.x,
+        y: ownRow.rect.y + ownRow.rect.height / 2 - 4,
+        width: ownRow.rect.x - 20 - lower.rect.x,
+        height: 8,
+      );
+      final ColorFieldTypingResult result = _assign(
+        inventory,
+        <ColorTextObservation>[_observation('Name', shared)],
+      );
+
+      expect(result.fields[0].labelText, 'Name');
+      expect(result.fields[0].labelPosition, ColorFieldLabelPosition.left);
+      expect(result.fields[1].labelText, isNull);
+    });
   });
 
   group('ambiguity', () {
@@ -375,6 +487,26 @@ void main() {
       expect(assignment.proposedType, isNot('date'));
       expect(assignment.proposedType, isNot('number'));
       expect(result.ambiguousCount, 1);
+    });
+
+    test('a third contradictory label is flagged', () {
+      final ColorFieldInventory inventory = _inventory(_textPage());
+      final ColorFieldCandidate field = _onlyText(inventory);
+      final ColorFieldTypingResult result = _assign(
+        inventory,
+        <ColorTextObservation>[
+          _observation('Betrag', _leftOf(field.rect, 'Betrag')),
+          _observation('Summe', _leftOf(field.rect, 'Summe', gapPt: 40)),
+          _observation('Datum', _aboveOf(field.rect, 'Datum')),
+        ],
+      );
+
+      final ColorFieldAssignment assignment = result.fields.single;
+      // The top two labels are both `number`; only the third one (`date`)
+      // contradicts them. A top-2-only check would miss it.
+      expect(assignment.labelText, 'Betrag');
+      expect(assignment.ambiguousLabel, isTrue);
+      expect(assignment.proposedType, 'text');
     });
 
     test('one label is not shared by two text fields', () {
@@ -471,6 +603,81 @@ void main() {
       expect(assignLabel('IBAN').fields.single.proposedType, 'number');
       expect(assignLabel('PLZ').fields.single.proposedType, 'text');
       expect(assignLabel('Monat Datum').fields.single.proposedType, 'text');
+    });
+
+    test('a keyword class outranks the own date mask', () {
+      ColorFieldTypingResult assignMasked(String label) {
+        final ColorFieldInventory inventory = _inventory(_textPage());
+        final ColorFieldCandidate field = _onlyText(inventory);
+        // A credible mask in another column of the field's own row: row-band
+        // evidence (§3.2 step 4), never a label.
+        final DisplayRect ownRowMask = DisplayRect(
+          x: field.rect.x + field.rect.width + 6,
+          y: field.rect.y + (field.rect.height - 8) / 2,
+          width: 70,
+          height: 8,
+        );
+        return _assign(inventory, <ColorTextObservation>[
+          _observation(label, _leftOf(field.rect, label)),
+          _observation('TT.MM.JJJJ', ownRowMask),
+        ]);
+      }
+
+      final ColorFieldAssignment betrag = assignMasked('Betrag').fields.single;
+      expect(betrag.proposedType, 'number');
+      expect(betrag.addedCues, contains('keyword_betrag'));
+      expect(betrag.addedCues, contains('numeric_context'));
+      expect(betrag.addedCues, contains('date_context'));
+
+      expect(
+        assignMasked('Unterschrift').fields.single.proposedType,
+        'signature',
+      );
+      final ColorFieldAssignment plz = assignMasked('PLZ').fields.single;
+      expect(plz.proposedType, 'text');
+      expect(plz.addedCues, contains('date_context'));
+
+      expect(assignMasked('Datum').fields.single.proposedType, 'date');
+      expect(assignMasked('Monat').fields.single.proposedType, 'text');
+    });
+
+    test('a mask-only field is typed date with date_context', () {
+      final ColorFieldInventory inventory = _inventory(_textPage());
+      final ColorFieldCandidate field = _onlyText(inventory);
+
+      // The mask is the field's only printed evidence, on its own row.
+      final DisplayRect ownRow = DisplayRect(
+        x: field.rect.x + field.rect.width + 6,
+        y: field.rect.y + (field.rect.height - 8) / 2,
+        width: 70,
+        height: 8,
+      );
+      final ColorFieldAssignment onRow = _assign(
+        inventory,
+        <ColorTextObservation>[_observation('TT.MM.JJJJ', ownRow)],
+      ).fields.single;
+      expect(onRow.proposedType, 'date');
+      expect(onRow.labelText, isNull);
+      expect(onRow.addedCues, contains('date_context'));
+
+      // The mask is the field's only printed label above its column.
+      final ColorFieldAssignment above = _assign(
+        inventory,
+        <ColorTextObservation>[
+          _observation('TT.MM.JJJJ', _aboveOf(field.rect, 'TT.MM.JJJJ')),
+        ],
+      ).fields.single;
+      expect(above.proposedType, 'date');
+      expect(above.labelText, isNull);
+      expect(above.addedCues, contains('date_context'));
+
+      // No label and no mask evidence stays untyped.
+      final ColorFieldAssignment none = _assign(
+        inventory,
+        const <ColorTextObservation>[],
+      ).fields.single;
+      expect(none.proposedType, isNull);
+      expect(none.addedCues, isEmpty);
     });
   });
 
@@ -687,6 +894,47 @@ void main() {
       expect(result.fields.single.addedCues, contains('date_context'));
     });
 
+    test('a mask on the own label line counts only over the field column', () {
+      final ColorFieldInventory inventory = _inventory(_textPage());
+      final ColorFieldCandidate field = _onlyText(inventory);
+      final DisplayRect label = _aboveOf(field.rect, 'Angabe');
+
+      // The mask shares the neutral label's line and covers the field column.
+      final ColorFieldAssignment overColumn = _assign(
+        inventory,
+        <ColorTextObservation>[
+          _observation('Angabe', label),
+          _observation(
+            'TT.MM.JJJJ',
+            DisplayRect(
+              x: field.rect.x + field.rect.width * 0.7,
+              y: label.y,
+              width: 60,
+              height: label.height,
+            ),
+          ),
+        ],
+      ).fields.single;
+      expect(overColumn.labelText, 'Angabe');
+      expect(overColumn.proposedType, 'date');
+      expect(overColumn.addedCues, contains('date_context'));
+
+      // The same line, but the mask does not cover the field column.
+      final ColorFieldAssignment beside = _assign(
+        inventory,
+        <ColorTextObservation>[
+          _observation('Angabe', label),
+          _observation(
+            'TT.MM.JJJJ',
+            DisplayRect(x: 10, y: label.y, width: 60, height: label.height),
+          ),
+        ],
+      ).fields.single;
+      expect(beside.labelText, 'Angabe');
+      expect(beside.proposedType, 'text');
+      expect(beside.addedCues, isNot(contains('date_context')));
+    });
+
     test('a below-threshold mask does not type a field as date', () {
       final ColorFieldInventory inventory = _inventory(_textPage());
       final ColorFieldCandidate field = _onlyText(inventory);
@@ -722,6 +970,9 @@ void main() {
       expect(plan.fallsBackToExisting, isFalse);
       expect(plan.reason, ColorTypingFallbackReason.none);
       expect(plan.nativePdfFieldsPrimary, isFalse);
+      // Policy flag: colour suggestions are additive even without native
+      // fields, so `false` can never be read as "may overwrite".
+      expect(plan.colorSuggestionsAdditive, isTrue);
     });
 
     test('monochrome page falls back to the existing path', () {
@@ -736,6 +987,63 @@ void main() {
 
       expect(plan.path, ColorTypingPath.existing);
       expect(plan.reason, ColorTypingFallbackReason.monochrome);
+      expect(plan.colorSuggestionsAdditive, isTrue);
+    });
+
+    test('monochrome is reported before the disabled switch', () {
+      final ColorFieldInventory inventory = _inventory(
+        _Page(background: _white),
+      );
+      final ColorTypingPlan plan = ColorFieldTyping.plan(inventory: inventory);
+
+      expect(plan.path, ColorTypingPath.existing);
+      expect(plan.reason, ColorTypingFallbackReason.monochrome);
+    });
+
+    test('an applicable page without candidates reports noFieldCandidates', () {
+      final ColorFieldInventory inventory = _inventory(_Page());
+      expect(inventory.isApplicable, isTrue);
+      expect(inventory.fields, isEmpty);
+      final ColorTypingPlan plan = ColorFieldTyping.plan(
+        inventory: inventory,
+        config: ColorFieldTypingConfig.enabled,
+      );
+
+      expect(plan.path, ColorTypingPath.existing);
+      expect(plan.reason, ColorTypingFallbackReason.noFieldCandidates);
+    });
+
+    test('competing background panels report mixedBackground', () {
+      final _Page page = _Page()
+        ..fillRectPt(0, 0, _pageWidthPt, 420, <int>[16, 16, 120]);
+      final ColorFieldInventory inventory = _inventory(page);
+      expect(inventory.isApplicable, isFalse);
+      expect(inventory.assessment.reason, ColorFieldPageReason.mixedBackground);
+      final ColorTypingPlan plan = ColorFieldTyping.plan(
+        inventory: inventory,
+        config: ColorFieldTypingConfig.enabled,
+      );
+
+      expect(plan.path, ColorTypingPath.existing);
+      expect(plan.reason, ColorTypingFallbackReason.mixedBackground);
+    });
+
+    test('a coloured logo on white paper reports lowBackgroundSupport', () {
+      final _Page page = _Page(background: _white)
+        ..fillRectPt(40, 40, 120, 40, _ocher);
+      final ColorFieldInventory inventory = _inventory(page);
+      expect(inventory.isApplicable, isFalse);
+      expect(
+        inventory.assessment.reason,
+        ColorFieldPageReason.lowBackgroundSupport,
+      );
+      final ColorTypingPlan plan = ColorFieldTyping.plan(
+        inventory: inventory,
+        config: ColorFieldTypingConfig.enabled,
+      );
+
+      expect(plan.path, ColorTypingPath.existing);
+      expect(plan.reason, ColorTypingFallbackReason.lowBackgroundSupport);
     });
 
     test('the non-default switch reports disabled', () {
@@ -749,6 +1057,25 @@ void main() {
         observations: const <ColorTextObservation>[],
       );
       expect(result.plan.path, ColorTypingPath.existing);
+      expect(result.plan.reason, ColorTypingFallbackReason.disabled);
+    });
+
+    test('the disabled switch gates the assignments themselves', () {
+      final ColorFieldInventory inventory = _inventory(_textPage());
+      final ColorFieldCandidate field = _onlyText(inventory);
+      final ColorFieldTypingResult result = ColorFieldTyping.assign(
+        inventory: inventory,
+        observations: <ColorTextObservation>[
+          _observation('Betrag', _leftOf(field.rect, 'Betrag')),
+        ],
+      );
+
+      final ColorFieldAssignment assignment = result.fields.single;
+      expect(assignment.id, field.id);
+      expect(assignment.labelText, isNull);
+      expect(assignment.proposedType, isNull);
+      expect(assignment.addedCues, isEmpty);
+      expect(result.untypedCount, 1);
       expect(result.plan.reason, ColorTypingFallbackReason.disabled);
     });
 
