@@ -13,7 +13,7 @@ Conventions:
 
 **Shared types** used in signatures come from `feldexa_core` (`Rect`, `PageGeometry`, `Page`, `SourceFileRef`, `PageFailure`, `ConfirmedField`, `DocumentMeta`, `RevisionContent`, `RevisionKind`, `StoredTemplate`) and `feldexa_export` (`ExportPlan`, `ExportValidation`, `ExportArtifact`, `ArtifactVerification`). `feldexa_ports` depends only on those two pure packages; `feldexa_export` depends on `feldexa_core`; neither core nor export imports `feldexa_ports`; adapter packages depend on ports and platform SDKs.
 
-**Type ownership (normative).** `feldexa_core` owns every canonical model type above; `feldexa_export` owns the four export contract types above. `packages/feldexa_ports/lib/src/evidence.dart` (T014) owns `EvidenceClass` and `CapabilityEvidence`. `packages/feldexa_ports/lib/src/errors.dart` (T014) owns `FeldexaException`, every typed exception in §3, and `ImportRejectionKind`. `packages/feldexa_ports/lib/src/descriptor.dart` (T013) owns `CapabilityKind`, `CapabilityDescriptor`, and `PlatformCapability`. `packages/feldexa_ports/lib/src/ports/` and `lib/src/dto/` (T013) own all 10 port interfaces, `AdapterRegistry`, and every remaining request/result DTO and enum in §2 and §4. T014 precedes T013; canonical core/export types precede both. No task may declare a second copy of a type owned by another task.
+**Type ownership (normative).** `feldexa_core` owns every canonical model type above; `feldexa_export` owns the four export contract types above. `packages/feldexa_ports/lib/src/evidence.dart` (T014) owns `EvidenceClass` and `CapabilityEvidence`. `packages/feldexa_ports/lib/src/errors.dart` (T014) owns `FeldexaException`, every typed exception in §3, and `ImportRejectionKind`. `packages/feldexa_ports/lib/src/descriptor.dart` (T013) owns `CapabilityKind`, `CapabilityDescriptor`, and `PlatformCapability`. `packages/feldexa_ports/lib/src/ports/` and `lib/src/dto/` (T013) own the ten registry port interfaces, the narrow structural `SourceStagingPort` in §2.4a, `AdapterRegistry`, and every remaining request/result DTO and enum in §2 and §4. T014 precedes T013; canonical core/export types precede both. No task may declare a second copy of a type owned by another task.
 
 ---
 
@@ -252,6 +252,26 @@ final class RecoveryStamp {
 - `loadDocument`/`loadTemplate` fail with `KeyUnavailableException` (`SAVE-002`), `KeystoreUnavailableException` (`SAVE-008`), or `CorruptDataException` (`SAVE-003`) for the requested aggregate. With `SAVE-002`, every other aggregate remains loadable; with `SAVE-008`, the whole stored set is reported as globally unavailable. An unreadable aggregate is listed with `readable=false`, the matching `unreadableReasonCode`, and the "Nicht lesbar" placeholder title.
 - Storage exhaustion throws `StorageFullException`; the last durable head is untouched (FR-074/FR-075).
 - No method accepts an arbitrary path. Object names are server-side (adapter-side) generated.
+
+### 2.4a `SourceStagingPort` (structural, not a registry capability)
+
+```dart
+abstract interface class SourceStagingPort {
+  Future<void> stageSource({
+    required String documentId,
+    required String sourceId,
+    required Uint8List bytes,
+    required String sha256,
+  });
+}
+```
+
+A narrow, store-specific capability detected structurally (`store is SourceStagingPort`), not resolved through `AdapterRegistry` and without a `CapabilityDescriptor`. "Use a template" (FR-059/FR-104) must stage the loaded template's already-verified plaintext under the new document's aggregate before the single `createDocument`; picking and preflighting the source belong to the import workflow, so the method is deliberately not part of `SecureStorePort`.
+
+**Contract**
+- Implementations hash `bytes` and fail closed when it disagrees with `sha256`, then verify the read-back receipt. On a per-aggregate store (Android channel) the read-back is the object staged under `documentId`; the native invalid-data code is `SAVE-007`. The simulated store has no per-aggregate source directory: it verifies the existing verified source (`CorruptDataException`/`SAVE-003` on any disagreement) and materializes the aggregate-owned copy inside `createDocument`.
+- Exactly one successful staging receipt precedes exactly one `createDocument`; a failure maps to the caller's stable catalog code and leaves no visible document. A store without the capability keeps the previous behavior and owns its staging inside `createDocument`.
+- `documentId` and `sourceId` are lowercase UUIDv4 values; `sha256` is the lowercase SHA-256 of the plaintext `bytes`.
 
 ### 2.5 `PdfExportPort`
 
@@ -502,6 +522,7 @@ abstract interface class AdapterRegistry {
 | `PageRasterPort` | FR-003, FR-010, FR-018, FR-024, FR-034, FR-086, FR-089 |
 | `OcrPort` | FR-011, FR-013, FR-019, FR-079 |
 | `SecureStorePort` | FR-043…FR-053, FR-056…FR-060, FR-074…FR-077, FR-097…FR-106 |
+| `SourceStagingPort` (structural) | FR-059, FR-104 (supporting; staging precedes the single create) |
 | `PdfExportPort` | FR-062…FR-073 |
 | `DeliveryPort` | FR-070, FR-071 |
 | `LifecyclePort` | FR-045, FR-046, FR-051 |

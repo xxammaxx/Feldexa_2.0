@@ -25,6 +25,9 @@ export 'src/dto/lifecycle_dto.dart';
 export 'src/dto/ocr_dto.dart';
 export 'src/dto/raster_dto.dart';
 export 'src/dto/store_dto.dart';
+// The one title rule the store DTOs enforce; consumers that must reject a
+// programmer-invalid title before any port call validate with the same code.
+export 'src/dto/validation.dart' show requireTitle;
 export 'src/ports/clock_port.dart';
 export 'src/ports/delivery_port.dart';
 export 'src/ports/diagnostics_port.dart';

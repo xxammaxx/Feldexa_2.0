@@ -130,6 +130,31 @@ class StoreServiceTest {
     }
 
     @Test
+    fun stageSourceRejectsCallerHashMismatchBeforeAnyAggregate() {
+        val documentId = newId()
+        val sourceId = newId()
+        val source = "%PDF-1.7 mismatched source".toByteArray()
+        val failure = assertThrows(PlatformFailure::class.java) {
+            handle(
+                "store.stageSource",
+                linkedMapOf(
+                    "documentId" to documentId,
+                    "sourceId" to sourceId,
+                    "bytes" to source,
+                    "sha256" to "0".repeat(64),
+                ),
+            )
+        }
+        assertEquals("SAVE-007", failure.code)
+        // The hash check runs before the aggregate lock, key creation and the
+        // directory: nothing is materialized and no KEK is generated.
+        assertFalse(File(File(store.root, "docs"), documentId).exists())
+        assertTrue(backend.generated.isEmpty())
+        val listed = handle("store.list", linkedMapOf("kind" to "document")) as Map<*, *>
+        assertEquals(0, (listed["items"] as List<*>).size)
+    }
+
+    @Test
     fun duplicateVisibleCreateIsRefusedAndOriginalRemainsReadable() {
         val documentId = newId()
         val sourceId = newId()

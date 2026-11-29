@@ -72,6 +72,37 @@ void main() {
     },
   );
 
+  test(
+    'staging rejects a caller bytes/sha256 disagreement before any document',
+    () async {
+      final world = await SimulatedTestWorld.create();
+      final imported = await world.importFixture('sf-001');
+      final Uint8List? stored = world.backend.readStagedSource(
+        imported.sourceId,
+      );
+      expect(stored, isNotNull);
+      final Uint8List tampered = Uint8List.fromList(stored!);
+      tampered[0] = tampered[0] ^ 0xFF;
+      final String documentId = world.backend.context.newId();
+      await expectLater(
+        world.storeAdapter.stageSource(
+          documentId: documentId,
+          sourceId: imported.sourceId,
+          bytes: tampered,
+          sha256: imported.sha256,
+        ),
+        throwsA(
+          isA<CorruptDataException>().having(
+            (CorruptDataException e) => e.code,
+            'code',
+            'SAVE-003',
+          ),
+        ),
+      );
+      expect(world.backend.document(documentId), isNull);
+    },
+  );
+
   test('creates, saves, and loads a verified document revision', () async {
     final world = await SimulatedTestWorld.create();
     final imported = await world.importFixture('sf-001');

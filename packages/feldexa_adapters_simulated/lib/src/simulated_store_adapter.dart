@@ -185,6 +185,11 @@ final class SimulatedSecureStoreAdapter
     required String sha256,
   }) async {
     _ensureGlobalKey();
+    // The caller's own plaintext must match the digest it supplied; a
+    // disagreement is corrupt input even when the stored source is intact.
+    if (sha256Hex(bytes) != sha256) {
+      throw CorruptDataException();
+    }
     final SimulatedStagedSource? staged = backend.stagedSource(sourceId);
     if (staged == null ||
         staged.sha256 != sha256 ||

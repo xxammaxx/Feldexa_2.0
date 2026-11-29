@@ -1,9 +1,11 @@
 // Shared T013 validation helpers for port-local DTOs.
 //
-// This file is internal to `feldexa_ports` and is deliberately not exported by
-// `package:feldexa_ports/feldexa_ports.dart`. It contains no canonical model
-// type and no second DTO: the helpers only validate the request/result values
-// that `contracts/ports.md` §2 and §2.10 assign to T013.
+// This file is internal to `feldexa_ports`; the package export deliberately
+// lists only `requireTitle` (the exact rule the store DTOs enforce), so a
+// caller that must reject a programmer-invalid title before any port call
+// validates with the same code. It contains no canonical model type and no
+// second DTO: the helpers only validate the request/result values that
+// `contracts/ports.md` §2 and §2.10 assign to T013.
 //
 // Every validator runs at runtime, not only inside assertions, and every error
 // message is a fixed rule description. A rejected value is never echoed,

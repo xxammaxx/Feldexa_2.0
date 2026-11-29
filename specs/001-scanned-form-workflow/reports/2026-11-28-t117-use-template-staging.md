@@ -119,6 +119,7 @@ instead of `meta.latestVersion.versionNumber`.
 | Analyze | `flutter analyze --no-pub` | 0 issues |
 | Focused use case | `flutter test packages/feldexa_application/test/template_versions_test.dart` | 10/10 passed |
 | Application suite | `flutter test packages/feldexa_application` | 230/230 passed |
+| Ports (host) | `flutter test packages/feldexa_ports` | 138/138 passed (re-measured in the 2026-11-29 P3 round; the PR body reported this lane, this table had omitted it) |
 | Android adapters | `flutter test packages/feldexa_adapters_android` | 26/26 passed |
 | Simulated adapters | `flutter test packages/feldexa_adapters_simulated` | 115 passed, 6 skipped (documented pre-existing skips) |
 | App host | `flutter test apps/feldexa_app/test` | 724/724 passed |
@@ -132,9 +133,10 @@ unstable in PR #385 (boot never completed; the device disappeared from
 `adb devices`). The change is host-proven at the channel boundary with a fake
 `de.feldexa/platform` channel that orders `stageSource` before
 `createDocument`; the native `stageSource`/`createDocumentFromStagedSource`
-implementation is unchanged and was already covered by the JVM and
-instrumented tests from PR #385. The product journey on a stable device is
-still required for Android runtime acceptance and remains **not claimed**.
+implementation is unchanged and is covered by PR #385's JVM store tests. The
+instrumented lane was `NOT_RUN` in PR #385 and is not claimed here. The product
+journey on a stable device is still required for Android runtime acceptance and
+remains **not claimed**.
 
 ## Residual risks / notes
 
@@ -142,7 +144,8 @@ still required for Android runtime acceptance and remains **not claimed**.
   second physical copy under `documentId`; its `createDocument` already stages
   the aggregate-owned copy. This is intentional and documented in the adapter.
 - The Android fake-channel test pins the client-side ordering and payload; the
-  native aggregate ownership was verified in PR #385's JVM/instrumented store
-  tests and is unchanged here.
+  native aggregate ownership is covered by PR #385's JVM store tests and is
+  unchanged here. The instrumented lane remains `NOT_RUN` (no device evidence
+  is claimed for T117).
 - No template, document, or port schema changed; the appended `SourceStagingPort`
   is additive and optional.
