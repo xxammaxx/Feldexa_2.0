@@ -286,8 +286,9 @@ void main() {
       expect(find.text(_de.templateEditorVersionLabel(2)), findsNothing);
       expect(tester.takeException(), isNull);
 
-      // Cancel first: the sheet closes without any store interaction (the
-      // previous coverage of this path must not be lost to the confirm test).
+      // Cancel first: the sheet closes without any staging/create interaction
+      // (the previous coverage of this path must not be lost to the confirm
+      // test; the list's own loadTemplate call precedes the sheet).
       await tester.tap(
         find.byKey(const ValueKey<String>(useTemplateCancelKey)),
       );
