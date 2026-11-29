@@ -34,3 +34,9 @@
 # decoded; if one were, the absent codec fails exactly as it does without this
 # rule. No class is added to or kept out of the APK.
 -dontwarn com.gemalto.jp2.JP2Decoder
+# The same optional codec's encoder is referenced by `JPXFilter.encode` (R8
+# full mode on the release bundle). Feldexa only writes PDFs without JPX
+# filtering, so the encode path is never reached; an absent class is the same
+# defined, unreachable path as the decoder above. Suppress the R8 full-mode
+# warning without adding or keeping any class.
+-dontwarn com.gemalto.jp2.JP2Encoder
