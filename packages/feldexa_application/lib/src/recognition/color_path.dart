@@ -360,7 +360,7 @@ final class ColorPathStageReport {
   ColorPathStageReport withFault(ColorPathFault fault) {
     return ColorPathStageReport(
       plan: plan,
-      applied: applied,
+      applied: applied && fault == ColorPathFault.none,
       fault: fault,
       colorSuggestionCount: colorSuggestionCount,
       replacedExistingCount: replacedExistingCount,

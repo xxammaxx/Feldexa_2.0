@@ -1700,6 +1700,7 @@ void main() {
         result.colorPathReports[0]!.fault,
         ColorPathFault.envelopeRejected,
       );
+      expect(result.colorPathReports[0]!.applied, isFalse);
     },
   );
 
