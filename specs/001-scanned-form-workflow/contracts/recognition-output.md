@@ -121,7 +121,7 @@ Keyword lexicon v1 (case-insensitive, German, umlaut-normalized for matching, or
 1. Explicit closed cue: `small_square` → `checkbox`; `signature_area` → `signature`.
 2. Label keyword: date keywords → `date`; numeric keywords (`betrag`, `summe`, `iban`, `steuernummer`, `plz`, `telefon`) → `number` except `plz`/`telefon`, which remain `text` (leading zeros, formatting); signature keywords → `signature`.
 3. Geometry: height ≥ 2.2 × single-line median and width ≥ 80 pt → `multiline`; aspect ratio 0.75–1.33 and height ≤ 20 pt → `checkbox`; single-line otherwise.
-4. OCR content of a printed sample in the field's own label block (e.g., `TT.MM.JJJJ`) → `date`. A sample on a neighbouring row belongs to that row's field and never types this candidate (#335).
+4. OCR content of a printed sample in the field's own label block (e.g., `TT.MM.JJJJ`) → `date`. A sample on a neighbouring row belongs to that row's field and never types a candidate that has its own label; a field without any label can still be typed from the nearest credible sample by the existing ambiguity rule (report T389H §6).
 5. Default → `text`.
 
 `date` is never forced on a region labelled `Monat`, `Zeitraum`, `von`, `bis`; those remain `text` so the user is not forced into a fake date (spec assumption).

@@ -601,7 +601,7 @@ void main() {
       expect(vorname.proposedType, 'text');
       expect(vorname.addedCues, isNot(contains('date_context')));
 
-      final TypeInferenceResult geburtsort = inferAt(249.75);
+      final TypeInferenceResult geburtsort = inferAt(249.5);
       expect(geburtsort.labelText, 'Geburtsort');
       expect(geburtsort.proposedType, 'text');
       expect(geburtsort.addedCues, isNot(contains('date_context')));

@@ -698,8 +698,8 @@ final class TypeInference {
   ///    above or below the field).
   ///
   /// A mask on a neighbouring row is that row's mask. On `sf-001` the
-  /// `TT.MM.JJJJ` beside `Geburtsdatum` is 21.25 pt above `Vorname` and
-  /// 20.35 pt below `Geburtsort` — inside the proximity radius but on another
+  /// `TT.MM.JJJJ` beside `Geburtsdatum` is 21.25 pt below `Vorname` and
+  /// 20.1 pt above `Geburtsort` — inside the proximity radius but on another
   /// row — and must not type those fields (#335, T389H).
   static bool _hasOwnDateMask(
     DisplayRect candidate,
