@@ -8,60 +8,92 @@
 // page buffer, the page geometry, and the configuration. There is no I/O, no
 // clock, no random source, no OCR, and no new dependency.
 //
-// Input contract. The page is an upright, rectified render as delivered by the
-// documented pipeline (orientation and de-skew happen before PASS A). The
+// Input contract. The buffer is the upright page render delivered by the
+// existing pipeline: orientation from the document's /Rotate is applied by the
+// renderer, but skew is NOT corrected. The pipeline records `skewDegrees: 0`
+// as a constant placeholder (`raster_page_stage.dart`) and
+// `recognition-output.md` §3.5 preserves the original appearance; PASS A
+// therefore segments the un-deskewed raster. With the default thresholds a
+// solid 300 x 18 pt field rotated by about 3.4 degrees falls below the 0.5 IoU
+// match threshold, and beyond about 4.3 degrees its bounding-box fill drops
+// below `minFillRatio` (0.45), so it is not emitted. The suitability check
+// (T389E) must flag `pageUncertain` for larger skew; PASS A cannot compensate.
+// No additional warp, rotation, or perspective correction is applied. The
 // buffer is non-premultiplied 8-bit RGBA, row-major, stride `4 * widthPx`, no
-// padding, alpha opaque; alpha is ignored because the render is composited
-// onto paper. No additional warp, rotation, or perspective correction is
-// applied here.
+// padding, alpha opaque (validated here; translucent renders must be
+// composited onto white first).
 //
 // Algorithm (PASS A).
-//  1. Background estimate: the median colour of the outer border bands (each
-//     band `backgroundBandFraction` of the shorter page side) is the paper
-//     background. This is adaptive: no fixed ocher/white value is assumed, and
-//     a field that reaches into the border is a minority in the band.
-//  2. Light-neutral mask: a pixel is a fillable pixel when it is neutral
-//     enough (`saturation <= min(60, max(12, backgroundSaturation - 20))`),
-//     clearly lighter than the measured background
+//  1. Background estimate, in two layers. The median colour of the outer
+//     border bands (`backgroundBandFraction` of the shorter side) is the paper
+//     colour. The interior (inside `printMarginPt`) is sampled for a chromatic
+//     cluster; when at least `formBackgroundMinShare` of the interior samples
+//     are chromatic, that cluster's median is the *form background*. This is
+//     what keeps a white paper margin around a coloured form from becoming the
+//     background. Otherwise the paper border is used and the page assessment
+//     reports `pageBorder`, so callers can tell "no form background found"
+//     from a genuinely empty form. No fixed ocher/white value is assumed.
+//  2. Light-neutral mask: a pixel is fillable when it is neutral enough
+//     (`saturation <= min(60, max(12, backgroundSaturation - 20))`), clearly
+//     lighter than the measured background
 //     (`luminance >= max(170, backgroundLuminance + 14)`), and measurably
 //     different from the background colour (RGB Euclidean distance >= 18).
-//     The absolute floor of 170 keeps dark pages from treating their whole
-//     surface as light; the distance floor keeps a nearly uniform light page
-//     from becoming one giant "field". All three thresholds are configuration
-//     constants with the rationale recorded on the fields below.
 //  3. Conservative morphology: one-pixel opening (erode then dilate with a
 //     square structuring element, outside = empty). Opening removes isolated
-//     raster noise and one-pixel halos; it cannot bridge the gap between two
-//     neighbouring fields, so close neighbours stay separate. Closing is
-//     deliberately omitted because it would fuse such neighbours.
+//     raster noise and one-pixel bridges; it cannot bridge a real gap between
+//     two fields, so close neighbours stay separate. Closing is deliberately
+//     omitted because it would fuse them.
 //  4. Connected components: iterative flood fill over 4-connectivity, scanning
-//     row-major, labels assigned in scan order. Traversal order never affects
-//     the measured bounding box, pixel count, or distance sum.
+//     row-major, labels assigned in scan order. The traversal order is fixed,
+//     so bounding boxes, pixel counts, and the floating-point distance sum are
+//     reproducible for equal input.
 //  5. Component filters (fixed order, first failure excludes the component):
-//     print-margin band, decorative frame / page-sized background leak,
-//     over-wide or over-tall region, minimum side, maximum aspect, minimum
-//     fill ratio (irregular leak), and ink dominance (a light area whose
-//     bounding box is mostly covered by dark printed ink is a printed label
-//     or note box, not an empty field). A checkbox is a near-square component
-//     with both sides in 4..20 pt and aspect <= 1.35.
-//  6. Deterministic ids: components sort by (y, x, height, width, kind) in page
-//     points and receive `c_p<page>_<0001>` in that order. The output list is
-//     frozen.
+//     wholly-inside print margin (T264 parity), decorative page-sized area,
+//     minimum side, maximum aspect, minimum fill ratio, ink dominance (text
+//     fields 3 %, checkbox parity 12 %, see below), an immediate surrounding
+//     ring that must match the form background, and an enclosed light "hole"
+//     that marks a printed glyph counter or logo. A checkbox is a near-square
+//     component with both sides in 4..20 pt and aspect <= 1.35.
+//  6. Deterministic collapse: bounding boxes with IoU >= 0.5 or containment
+//     >= 0.8 are the same physical place after a printed line split the light
+//     area. The representative is chosen by fill ratio, confidence, area, and
+//     scan order, and records how many duplicates it absorbed.
+//  7. Deterministic ids: survivors sort in reading order (y rounded to
+//     `readingOrderRowTolerancePt`, then x at the same tolerance, then raw
+//     y/x/size/kind) and receive `c_p<page>_<0001>`. The output list is frozen.
+//
+// Ink thresholds and T264. T264 marks a checkbox with more than 12 % interior
+// ink as a filled region and never offers it as empty; PASS A uses the same
+// 12 % for checkboxes (`maxCheckboxInkFraction`) so both paths agree on a
+// filled box. Text fields are stricter (3 %): an empty input area carries no
+// printed ink, and 3 % sits above anti-aliasing/JPEG noise while rejecting a
+// two-line note box measured at 3.9-4.9 % ink across DPIs. Filled text fields are expected
+// to be handled by the suitability/fallback path (T389E), not emitted as empty.
+//
+// Applicability. PASS A is the *colour* path. A page whose interior has no
+// reliable chromatic form cluster (white/monochrome paper, black labels and
+// underlines only, as in the committed sf-001 fixture) reports
+// `hasFormBackground == false` / `isApplicable == false` even when the page
+// border fallback happened to segment something. The suitability layer
+// (T389E) must then use the existing path instead of treating an empty or weak
+// colour inventory as a confirmed empty form. White paper margins around a
+// coloured form are *not* monochrome pages: the interior cluster supplies the
+// form background and the page is applicable.
 //
 // Confidence. Confidence is not a probability. It is a documented monotone
 // combination of three measured signals, all in 0..1:
 //
 //   contrast = clamp(backgroundDistance / 120, 0, 1)
 //   fill     = clamp((fillRatio - minFillRatio) / (1 - minFillRatio), 0, 1)
-//   clean    = clamp(1 - inkFraction / maxFieldInkFraction, 0, 1)
+//   clean    = clamp(1 - inkFraction / appliedInkLimit, 0, 1)
 //   confidence = 0.45 * contrast + 0.35 * fill + 0.20 * clean, capped at 0.99
 //
 // A component that survives the filters therefore has a measurable distance
 // from the page background, a rectangular fill, and little interior ink.
 //
-// Non-goals. No line/rectangle detection, no OCR, no type inference beyond the
-// text/checkbox distinction, no field labels, no conflicts, no app or Android
-// wiring, and no schema change.
+// Non-goals. No line/rectangle detection as a prerequisite, no OCR, no type
+// inference beyond text/checkbox, no field labels, no conflicts, no app or
+// Android wiring, and no schema change.
 library;
 
 import 'dart:math' as math;
@@ -78,6 +110,69 @@ enum ColorFieldKind {
   checkbox,
 }
 
+/// Where the segmentation background came from.
+enum ColorFieldBackgroundSource {
+  /// A chromatic interior cluster, i.e. the coloured form area was found.
+  formCluster,
+
+  /// No chromatic form cluster reached the support threshold; the page border
+  /// was used. A page with no candidates and this source reports "no form
+  /// background found" to the suitability layer.
+  pageBorder,
+}
+
+/// Page-level evidence that tells an empty result from an unsuitable page.
+final class ColorFieldAssessment {
+  const ColorFieldAssessment({
+    required this.backgroundSource,
+    required this.backgroundRed,
+    required this.backgroundGreen,
+    required this.backgroundBlue,
+    required this.paperRed,
+    required this.paperGreen,
+    required this.paperBlue,
+    required this.formBackgroundShare,
+  });
+
+  /// Which background layer was used for the mask.
+  final ColorFieldBackgroundSource backgroundSource;
+
+  /// The background colour actually used, 0..255 per channel.
+  final int backgroundRed;
+  final int backgroundGreen;
+  final int backgroundBlue;
+
+  /// The paper/border colour before the interior refinement, for diagnostics.
+  final int paperRed;
+  final int paperGreen;
+  final int paperBlue;
+
+  /// Share of interior samples that were chromatic (0..1).
+  final double formBackgroundShare;
+
+  /// Whether a coloured form background was found.
+  bool get hasFormBackground =>
+      backgroundSource == ColorFieldBackgroundSource.formCluster;
+
+  /// Whether PASS A is applicable to this page. Only a found chromatic form
+  /// cluster qualifies; monochrome pages must use the existing path.
+  bool get isApplicable => hasFormBackground;
+
+  /// A report-ready summary of this assessment.
+  Map<String, Object?> toJson() => <String, Object?>{
+    'backgroundSource': backgroundSource.name,
+    'hasFormBackground': hasFormBackground,
+    'isApplicable': isApplicable,
+    'backgroundRgb': <String, int>{
+      'r': backgroundRed,
+      'g': backgroundGreen,
+      'b': backgroundBlue,
+    },
+    'paperRgb': <String, int>{'r': paperRed, 'g': paperGreen, 'b': paperBlue},
+    'formBackgroundShare': formBackgroundShare,
+  };
+}
+
 /// Thresholds and sizes for [ColorFieldInventoryBuilder].
 ///
 /// Every value is a general segmentation constant, not a fixture-derived
@@ -88,6 +183,8 @@ final class ColorFieldInventoryConfig {
   const ColorFieldInventoryConfig({
     this.printMarginPt = 18,
     this.backgroundBandFraction = 0.02,
+    this.formChromaMin = 12,
+    this.formBackgroundMinShare = 0.10,
     this.luminanceContrastMin = 14,
     this.absoluteLightLuminanceMin = 170,
     this.neutralSaturationCap = 60,
@@ -100,14 +197,22 @@ final class ColorFieldInventoryConfig {
     this.maxCheckboxSidePt = 20,
     this.maxCheckboxAspect = 1.35,
     this.minFillRatio = 0.45,
-    this.maxFieldInkFraction = 0.30,
-    this.decorativeSpanFraction = 0.8,
+    this.maxFieldInkFraction = 0.03,
+    this.maxCheckboxInkFraction = 0.12,
+    this.minEnclosedHoleAreaPt2 = 9,
+    this.ringBandPt = 2,
+    this.ringBackgroundTolerance = 60,
+    this.ringBackgroundMinFraction = 0.60,
     this.decorativeAreaFraction = 0.25,
-    this.maxFieldSpanFraction = 0.9,
     this.maxFieldAspect = 40,
     this.inkLuminanceCeiling = 128,
+    this.overlapIou = 0.5,
+    this.nestedContainment = 0.8,
+    this.readingOrderRowTolerancePt = 0.5,
   }) : assert(printMarginPt >= 0),
        assert(backgroundBandFraction > 0 && backgroundBandFraction < 0.25),
+       assert(formChromaMin >= 0 && formChromaMin <= 255),
+       assert(formBackgroundMinShare > 0 && formBackgroundMinShare <= 1),
        assert(luminanceContrastMin >= 0),
        assert(
          absoluteLightLuminanceMin >= 0 && absoluteLightLuminanceMin <= 255,
@@ -126,24 +231,37 @@ final class ColorFieldInventoryConfig {
        assert(maxCheckboxAspect >= 1),
        assert(minFillRatio >= 0 && minFillRatio < 1),
        assert(maxFieldInkFraction > 0 && maxFieldInkFraction <= 1),
-       assert(decorativeSpanFraction > 0 && decorativeSpanFraction <= 1),
+       assert(maxCheckboxInkFraction > 0 && maxCheckboxInkFraction <= 1),
+       assert(minEnclosedHoleAreaPt2 > 0),
+       assert(ringBandPt > 0),
+       assert(ringBackgroundTolerance >= 0),
+       assert(ringBackgroundMinFraction > 0 && ringBackgroundMinFraction <= 1),
        assert(decorativeAreaFraction > 0 && decorativeAreaFraction <= 1),
-       assert(maxFieldSpanFraction > 0 && maxFieldSpanFraction <= 1),
        assert(maxFieldAspect >= 1),
-       assert(inkLuminanceCeiling >= 0 && inkLuminanceCeiling <= 255);
+       assert(inkLuminanceCeiling >= 0 && inkLuminanceCeiling <= 255),
+       assert(overlapIou > 0 && overlapIou <= 1),
+       assert(nestedContainment > 0 && nestedContainment <= 1),
+       assert(readingOrderRowTolerancePt > 0);
 
-  /// Page-edge band inside which a light region is treated as print margin.
+  /// Page-edge band inside which a light region is *wholly* print margin.
   ///
-  /// 18 pt matches the existing geometry inventory's margin so both paths
-  /// agree on what "inside the page" means; scanner borders and registration
-  /// marks live there and are not fields.
+  /// 18 pt matches T264's margin. T264 excludes a region only when the whole
+  /// region lies inside the band; a field that merely touches the band remains
+  /// a candidate. PASS A uses the same predicate so the two paths agree on
+  /// which fields near the paper edge survive.
   final double printMarginPt;
 
-  /// Fraction of the shorter page side sampled as background on each edge.
-  ///
-  /// 2 % is wide enough to contain hundreds of paper pixels at 150-300 DPI and
-  /// narrow enough that a form's fill areas are normally not part of it.
+  /// Fraction of the shorter page side sampled as paper background on each
+  /// edge.
   final double backgroundBandFraction;
+
+  /// Saturation (max channel minus min channel) above which an interior pixel
+  /// supports the chromatic form-background cluster.
+  final double formChromaMin;
+
+  /// Share of interior samples that must be chromatic before the interior
+  /// cluster replaces the paper border as the background.
+  final double formBackgroundMinShare;
 
   /// Extra luminance above the measured background required for a fill pixel.
   ///
@@ -158,86 +276,91 @@ final class ColorFieldInventoryConfig {
   final double absoluteLightLuminanceMin;
 
   /// Largest saturation (max channel minus min channel) of a fill pixel.
-  ///
-  /// White and light grey have saturation 0; ocher, blue and green papers are
-  /// well above 60. The cap is reduced further relative to the measured
-  /// background saturation below.
   final double neutralSaturationCap;
 
   /// Smallest saturation tolerance kept even for a grey background.
-  ///
-  /// A grey page has background saturation 0; real white fields still carry a
-  /// few levels of colour noise after JPEG, so 12 is allowed rather than 0.
   final double minNeutralSaturationTolerance;
 
   /// Margin below the measured background saturation still accepted as fill.
-  ///
-  /// A pale tinted paper can be close to neutral; 20 levels of separation keep
-  /// the paper itself out while admitting white fields.
   final double saturationMargin;
 
   /// Smallest RGB Euclidean distance from the background colour.
   ///
   /// Prevents a nearly uniform light page (white paper with no visible fill
-  /// areas) from being segmented into one giant region. 18 is a visible tint,
-  /// about 7 % of the maximum RGB distance.
+  /// areas) from being segmented into one giant region.
   final double backgroundDistanceMin;
 
   /// Opening radius in pixels.
   ///
-  /// One pixel removes isolated raster noise at 150-300 DPI without eroding a
-  /// 4 pt checkbox (8-17 px per side) or narrowing a real field.
+  /// One pixel removes isolated raster noise and one-pixel bridges at
+  /// 150-300 DPI without eroding a 4 pt checkbox (8-17 px per side). It is
+  /// kept in pixels because it describes raster noise, not field geometry.
   final int morphologyRadiusPx;
 
   /// Smallest side of a non-checkbox fill area.
   ///
-  /// 6 pt is above glyph counters and punctuation holes (typically below 4 pt)
-  /// and below any usable input height.
+  /// Comparisons allow one raster pixel of quantization slack, so a nominal
+  /// 6 pt field measured as 5.9 pt at low DPI still passes.
   final double minFieldSidePt;
 
-  /// Smallest side of a checkbox.
+  /// Smallest side of a checkbox; one raster pixel of slack is applied.
   final double minCheckboxSidePt;
 
-  /// Largest side of a checkbox.
+  /// Largest side of a checkbox; one raster pixel of slack is applied.
   final double maxCheckboxSidePt;
 
   /// Largest equal-side ratio of a checkbox.
   final double maxCheckboxAspect;
 
   /// Smallest fraction of the bounding box that must be filled.
-  ///
-  /// A true rectangle is near 1.0. 0.45 admits JPEG erosion of corners while
-  /// rejecting L-shaped or speckled leaks that fill less than half their box.
   final double minFillRatio;
 
-  /// Largest dark-ink fraction inside a candidate's bounding box.
+  /// Largest dark-ink fraction inside a text candidate's bounding box.
   ///
-  /// A printed note box or a label area has its light background covered by
-  /// text; above 30 % ink it is printed content, not an empty field. Empty
-  /// input fields measure 0 %; a signature may later add ink, but PASS A sees
-  /// the empty page.
+  /// 3 % is above edge/JPEG noise in an empty field and below the 3.9-4.9 %
+  /// measured for a thin two-line printed note box across 100-200 DPI. This is deliberately
+  /// stricter than T264's 12 % filled-checkbox gate because a text input area
+  /// is expected to be empty on the page PASS A sees.
   final double maxFieldInkFraction;
 
-  /// Both-axis page span above which a region is a decorative frame.
-  final double decorativeSpanFraction;
+  /// Largest dark-ink fraction inside a checkbox, matching T264's
+  /// `filledInkFraction` (12 %) so a filled checkbox is not offered as empty.
+  final double maxCheckboxInkFraction;
+
+  /// Smallest enclosed light hole that marks printed content (glyph counter,
+  /// ring, logo interior), in square points.
+  ///
+  /// 9 pt² is a 3 x 3 pt hole; small letter counters stay below it, while a
+  /// 14 x 14 pt counter inside a printed ring is far above.
+  final double minEnclosedHoleAreaPt2;
+
+  /// Width of the ring sampled immediately outside a candidate.
+  final double ringBandPt;
+
+  /// Largest RGB distance from the form background still counted as ring
+  /// match; 60 tolerates JPEG noise and moderate illumination drift.
+  final double ringBackgroundTolerance;
+
+  /// Share of the surrounding ring that must match the form background.
+  final double ringBackgroundMinFraction;
 
   /// Page-area fraction above which a region is a decorative background leak.
   final double decorativeAreaFraction;
 
-  /// Largest fraction of a page axis a field may span.
-  final double maxFieldSpanFraction;
-
   /// Largest aspect ratio (long side / short side) of a text field.
-  ///
-  /// 40 permits wide one-line fields but rejects one-pixel scan lines that
-  /// survived morphology.
   final double maxFieldAspect;
 
   /// Absolute luminance below which a pixel counts as printed/filled ink.
-  ///
-  /// The effective ceiling is further reduced for dark backgrounds (see the
-  /// builder); 128 is the conventional halftone midpoint.
   final double inkLuminanceCeiling;
+
+  /// IoU at or above which two bounding boxes are the same physical place.
+  final double overlapIou;
+
+  /// Containment fraction at or above which one box is nested in another.
+  final double nestedContainment;
+
+  /// Row tolerance for the deterministic reading-order sort.
+  final double readingOrderRowTolerancePt;
 
   /// The production configuration.
   static const ColorFieldInventoryConfig production =
@@ -260,12 +383,13 @@ final class ColorFieldCandidate {
     required this.fillRatio,
     required this.inkFraction,
     required this.componentAreaPx,
+    required this.collapsedDuplicateCount,
   });
 
   /// Source token for every candidate: the colour mask pass.
   static const String source = 'color-mask';
 
-  /// Stable id `c_p<page>_<ordinal>` in deterministic order.
+  /// Stable id `c_p<page>_<ordinal>` in deterministic reading order.
   final String id;
 
   /// Zero-based page index.
@@ -292,8 +416,11 @@ final class ColorFieldCandidate {
   /// Dark-ink fraction inside the bounding box, 0..1.
   final double inkFraction;
 
-  /// Raw component pixel count before conversion to points.
+  /// Component pixel count after the one-pixel opening (not raw pre-opening).
   final int componentAreaPx;
+
+  /// Number of overlapping/nested candidates collapsed into this one.
+  final int collapsedDuplicateCount;
 
   /// A report-ready summary of this candidate.
   Map<String, Object?> toJson() => <String, Object?>{
@@ -318,6 +445,7 @@ final class ColorFieldCandidate {
     'fillRatio': fillRatio,
     'inkFraction': inkFraction,
     'componentAreaPx': componentAreaPx,
+    'collapsedDuplicateCount': collapsedDuplicateCount,
   };
 }
 
@@ -327,6 +455,7 @@ final class ColorFieldInventory {
     required this.pageIndex,
     required this.pageWidthPt,
     required this.pageHeightPt,
+    required this.assessment,
     required List<ColorFieldCandidate> fields,
   }) : fields = List<ColorFieldCandidate>.unmodifiable(fields);
 
@@ -339,8 +468,17 @@ final class ColorFieldInventory {
   /// Page height in display points.
   final double pageHeightPt;
 
+  /// Background/form evidence for the suitability layer.
+  final ColorFieldAssessment assessment;
+
   /// All candidates in deterministic order; frozen.
   final List<ColorFieldCandidate> fields;
+
+  /// Whether a coloured form background was found.
+  bool get hasFormBackground => assessment.hasFormBackground;
+
+  /// Whether the colour path is applicable; false for monochrome pages.
+  bool get isApplicable => assessment.isApplicable;
 
   /// Candidates classified as general text-shaped fill areas.
   List<ColorFieldCandidate> get textFields =>
@@ -367,6 +505,7 @@ final class ColorFieldInventory {
       'width': pageWidthPt,
       'height': pageHeightPt,
     },
+    'assessment': assessment.toJson(),
     'fields': <Map<String, Object?>>[
       for (final ColorFieldCandidate candidate in fields) candidate.toJson(),
     ],
@@ -380,8 +519,8 @@ final class ColorFieldInventoryBuilder {
   /// Segments one upright RGBA page and returns its colour-based inventory.
   ///
   /// Throws a content-free [ArgumentError] for invalid dimensions, a buffer
-  /// length different from `4 * widthPx * heightPx`, a negative page index, or
-  /// non-finite / non-positive page metrics.
+  /// length different from `4 * widthPx * heightPx`, a non-opaque alpha byte,
+  /// a negative page index, or non-finite / non-positive page metrics.
   static ColorFieldInventory build({
     required Uint8List rgba,
     required int widthPx,
@@ -412,14 +551,13 @@ final class ColorFieldInventoryBuilder {
             'RGBA raster (four bytes per pixel, no padding)',
       );
     }
-    if (pixelCount == 0) {
-      throw StateError('unreachable: positive dimensions imply pixels');
-    }
 
     final _ImageStats stats = _measureImage(
       rgba: rgba,
       width: widthPx,
       height: heightPx,
+      pageWidthPt: pageWidthPt,
+      pageHeightPt: pageHeightPt,
       config: config,
     );
 
@@ -474,12 +612,22 @@ final class ColorFieldInventoryBuilder {
       mask[i] = 1;
     }
 
+    final Uint8List inkMask = Uint8List(pixelCount);
+    for (int i = 0; i < pixelCount; i++) {
+      if (stats.luminance[i] < inkCeiling) {
+        inkMask[i] = 1;
+      }
+    }
+
     final Uint8List opened = _open(
       mask,
       widthPx,
       heightPx,
       config.morphologyRadiusPx,
     );
+    final Int32List labels = Int32List(pixelCount);
+    labels.fillRange(0, pixelCount, -1);
+    final Int32List stack = Int32List(pixelCount);
     final List<_Component> components = _components(
       opened,
       widthPx,
@@ -488,29 +636,61 @@ final class ColorFieldInventoryBuilder {
       stats.backgroundRed,
       stats.backgroundGreen,
       stats.backgroundBlue,
+      labels,
+      stack,
     );
 
+    final double pixelsPerPtX = widthPx / pageWidthPt;
+    final double pixelsPerPtY = heightPx / pageHeightPt;
+    final double pixelSlackPt = 1 / math.min(pixelsPerPtX, pixelsPerPtY);
+    final int ringPixels = math.max(
+      1,
+      (config.ringBandPt * math.min(pixelsPerPtX, pixelsPerPtY)).round(),
+    );
+    final int minHoleAreaPx = math.max(
+      1,
+      (config.minEnclosedHoleAreaPt2 * pixelsPerPtX * pixelsPerPtY).ceil(),
+    );
+    int markValue = components.length + 1;
     final List<_Measurement> measurements = <_Measurement>[];
     for (final _Component component in components) {
       final _Measurement? measurement = _measureComponent(
         component: component,
+        rgba: rgba,
         lum: stats.luminance,
+        inkMask: inkMask,
+        marks: labels,
+        queue: stack,
+        markValue: markValue,
         widthPx: widthPx,
         heightPx: heightPx,
         pageWidthPt: pageWidthPt,
         pageHeightPt: pageHeightPt,
+        minHoleAreaPx: minHoleAreaPx,
+        ringPixels: ringPixels,
+        pixelSlackPt: pixelSlackPt,
+        backgroundRed: stats.backgroundRed,
+        backgroundGreen: stats.backgroundGreen,
+        backgroundBlue: stats.backgroundBlue,
         inkCeiling: inkCeiling,
         config: config,
       );
+      markValue++;
       if (measurement != null) {
         measurements.add(measurement);
       }
     }
 
-    measurements.sort(_compareMeasurements);
+    final List<_Measurement> survivors = _collapseDuplicates(
+      measurements,
+      config,
+    );
+    survivors.sort((_Measurement a, _Measurement b) {
+      return _compareMeasurements(a, b, config);
+    });
     final List<ColorFieldCandidate> candidates = <ColorFieldCandidate>[
-      for (int i = 0; i < measurements.length; i++)
-        measurements[i].toCandidate(
+      for (int i = 0; i < survivors.length; i++)
+        survivors[i].toCandidate(
           id: 'c_p${pageIndex}_${(i + 1).toString().padLeft(4, '0')}',
           pageIndex: pageIndex,
           pageWidthPt: pageWidthPt,
@@ -522,17 +702,38 @@ final class ColorFieldInventoryBuilder {
       pageIndex: pageIndex,
       pageWidthPt: pageWidthPt,
       pageHeightPt: pageHeightPt,
+      assessment: ColorFieldAssessment(
+        backgroundSource: stats.backgroundSource,
+        backgroundRed: stats.backgroundRed,
+        backgroundGreen: stats.backgroundGreen,
+        backgroundBlue: stats.backgroundBlue,
+        paperRed: stats.paperRed,
+        paperGreen: stats.paperGreen,
+        paperBlue: stats.paperBlue,
+        formBackgroundShare: stats.formBackgroundShare,
+      ),
       fields: candidates,
     );
   }
 
   static _Measurement? _measureComponent({
     required _Component component,
+    required Uint8List rgba,
     required Uint8List lum,
+    required Uint8List inkMask,
+    required Int32List marks,
+    required Int32List queue,
+    required int markValue,
     required int widthPx,
     required int heightPx,
     required double pageWidthPt,
     required double pageHeightPt,
+    required int minHoleAreaPx,
+    required int ringPixels,
+    required double pixelSlackPt,
+    required int backgroundRed,
+    required int backgroundGreen,
+    required int backgroundBlue,
     required int inkCeiling,
     required ColorFieldInventoryConfig config,
   }) {
@@ -545,39 +746,33 @@ final class ColorFieldInventoryBuilder {
     final double widthPt = boxWidthPx * pageWidthPt / widthPx;
     final double heightPt = boxHeightPx * pageHeightPt / heightPx;
 
-    if (xPt < config.printMarginPt ||
-        yPt < config.printMarginPt ||
-        xPt + widthPt > pageWidthPt - config.printMarginPt ||
-        yPt + heightPt > pageHeightPt - config.printMarginPt) {
+    // T264 parity: only a region wholly inside the print band is margin.
+    if (xPt + widthPt <= config.printMarginPt ||
+        yPt + heightPt <= config.printMarginPt ||
+        xPt >= pageWidthPt - config.printMarginPt ||
+        yPt >= pageHeightPt - config.printMarginPt) {
       return null;
     }
 
-    final double spanX = widthPt / pageWidthPt;
-    final double spanY = heightPt / pageHeightPt;
     final double pageArea = pageWidthPt * pageHeightPt;
     final double areaFraction = (widthPt * heightPt) / pageArea;
-    if ((spanX >= config.decorativeSpanFraction &&
-            spanY >= config.decorativeSpanFraction) ||
-        areaFraction >= config.decorativeAreaFraction) {
-      return null;
-    }
-    if (spanX >= config.maxFieldSpanFraction ||
-        spanY >= config.maxFieldSpanFraction) {
+    if (areaFraction >= config.decorativeAreaFraction) {
       return null;
     }
 
     final double shortSidePt = math.min(widthPt, heightPt);
     final double longSidePt = math.max(widthPt, heightPt);
+    // One raster pixel of slack: a 4 pt box at 200 DPI measures 11 px, which
+    // maps back to 3.96 pt without the slack and would miss its own gate.
     final bool checkboxShaped =
-        shortSidePt >= config.minCheckboxSidePt &&
-        longSidePt <= config.maxCheckboxSidePt &&
+        shortSidePt + pixelSlackPt >= config.minCheckboxSidePt &&
+        longSidePt - pixelSlackPt <= config.maxCheckboxSidePt &&
         longSidePt / shortSidePt <= config.maxCheckboxAspect &&
         fillRatio >= config.minFillRatio;
-
-    final double minSide = checkboxShaped
+    final double minimumSidePt = checkboxShaped
         ? config.minCheckboxSidePt
         : config.minFieldSidePt;
-    if (shortSidePt < minSide) {
+    if (shortSidePt + pixelSlackPt < minimumSidePt) {
       return null;
     }
     if (longSidePt / shortSidePt > config.maxFieldAspect) {
@@ -597,7 +792,40 @@ final class ColorFieldInventoryBuilder {
       }
     }
     final double inkFraction = inkCount / boxAreaPx;
-    if (inkFraction > config.maxFieldInkFraction) {
+    final double appliedInkLimit = checkboxShaped
+        ? config.maxCheckboxInkFraction
+        : config.maxFieldInkFraction;
+    if (inkFraction > appliedInkLimit) {
+      return null;
+    }
+
+    if (!_ringMatchesBackground(
+      component: component,
+      rgba: rgba,
+      widthPx: widthPx,
+      heightPx: heightPx,
+      ringPixels: ringPixels,
+      backgroundRed: backgroundRed,
+      backgroundGreen: backgroundGreen,
+      backgroundBlue: backgroundBlue,
+      toleranceSquared:
+          (config.ringBackgroundTolerance * config.ringBackgroundTolerance)
+              .round(),
+      minFraction: config.ringBackgroundMinFraction,
+    )) {
+      return null;
+    }
+
+    if (inkCount > 0 &&
+        _hasEnclosedHole(
+          component: component,
+          inkMask: inkMask,
+          marks: marks,
+          queue: queue,
+          markValue: markValue,
+          widthPx: widthPx,
+          minHoleAreaPx: minHoleAreaPx,
+        )) {
       return null;
     }
 
@@ -608,8 +836,10 @@ final class ColorFieldInventoryBuilder {
           0.0,
           1.0,
         );
-    final double cleanTerm = (1 - inkFraction / config.maxFieldInkFraction)
-        .clamp(0.0, 1.0);
+    final double cleanTerm = (1 - inkFraction / appliedInkLimit).clamp(
+      0.0,
+      1.0,
+    );
     final double confidence =
         (0.45 * contrastTerm + 0.35 * fillTerm + 0.20 * cleanTerm).clamp(
           0.0,
@@ -630,8 +860,201 @@ final class ColorFieldInventoryBuilder {
     );
   }
 
-  static int _compareMeasurements(_Measurement a, _Measurement b) {
-    int result = a.yPt.compareTo(b.yPt);
+  static bool _ringMatchesBackground({
+    required _Component component,
+    required Uint8List rgba,
+    required int widthPx,
+    required int heightPx,
+    required int ringPixels,
+    required int backgroundRed,
+    required int backgroundGreen,
+    required int backgroundBlue,
+    required int toleranceSquared,
+    required double minFraction,
+  }) {
+    final int left = math.max(0, component.minX - ringPixels);
+    final int top = math.max(0, component.minY - ringPixels);
+    final int right = math.min(widthPx - 1, component.maxX + ringPixels);
+    final int bottom = math.min(heightPx - 1, component.maxY + ringPixels);
+    int total = 0;
+    int matching = 0;
+    for (int y = top; y <= bottom; y++) {
+      final int row = y * widthPx;
+      for (int x = left; x <= right; x++) {
+        if (x >= component.minX &&
+            x <= component.maxX &&
+            y >= component.minY &&
+            y <= component.maxY) {
+          continue;
+        }
+        final int index = row + x;
+        total++;
+        final int offset = index * 4;
+        final int dr = rgba[offset] - backgroundRed;
+        final int dg = rgba[offset + 1] - backgroundGreen;
+        final int db = rgba[offset + 2] - backgroundBlue;
+        if (dr * dr + dg * dg + db * db <= toleranceSquared) {
+          matching++;
+        }
+      }
+    }
+    if (total == 0) {
+      return false;
+    }
+    return matching / total >= minFraction;
+  }
+
+  static bool _hasEnclosedHole({
+    required _Component component,
+    required Uint8List inkMask,
+    required Int32List marks,
+    required Int32List queue,
+    required int markValue,
+    required int widthPx,
+    required int minHoleAreaPx,
+  }) {
+    int top = 0;
+    void push(int index) {
+      if (inkMask[index] == 0 && marks[index] != markValue) {
+        marks[index] = markValue;
+        queue[top++] = index;
+      }
+    }
+
+    for (int x = component.minX; x <= component.maxX; x++) {
+      push(component.minY * widthPx + x);
+      if (component.maxY != component.minY) {
+        push(component.maxY * widthPx + x);
+      }
+    }
+    for (int y = component.minY + 1; y < component.maxY; y++) {
+      push(y * widthPx + component.minX);
+      if (component.maxX != component.minX) {
+        push(y * widthPx + component.maxX);
+      }
+    }
+    while (top > 0) {
+      final int index = queue[--top];
+      final int x = index % widthPx;
+      final int y = index ~/ widthPx;
+      if (x > component.minX) {
+        push(index - 1);
+      }
+      if (x < component.maxX) {
+        push(index + 1);
+      }
+      if (y > component.minY) {
+        push(index - widthPx);
+      }
+      if (y < component.maxY) {
+        push(index + widthPx);
+      }
+    }
+
+    int holeArea = 0;
+    for (int y = component.minY; y <= component.maxY; y++) {
+      final int row = y * widthPx;
+      for (int x = component.minX; x <= component.maxX; x++) {
+        final int index = row + x;
+        if (inkMask[index] == 0 && marks[index] != markValue) {
+          holeArea++;
+        }
+      }
+    }
+    return holeArea >= minHoleAreaPx;
+  }
+
+  static List<_Measurement> _collapseDuplicates(
+    List<_Measurement> measurements,
+    ColorFieldInventoryConfig config,
+  ) {
+    if (measurements.length < 2) {
+      return measurements;
+    }
+    final List<_Measurement> ordered = measurements.toList()
+      ..sort((_Measurement a, _Measurement b) {
+        int result = b.fillRatio.compareTo(a.fillRatio);
+        if (result != 0) {
+          return result;
+        }
+        result = b.confidence.compareTo(a.confidence);
+        if (result != 0) {
+          return result;
+        }
+        result = (b.widthPt * b.heightPt).compareTo(a.widthPt * a.heightPt);
+        if (result != 0) {
+          return result;
+        }
+        return _compareMeasurements(a, b, config);
+      });
+
+    final List<_Measurement> kept = <_Measurement>[];
+    for (final _Measurement measurement in ordered) {
+      _Measurement? overlapping;
+      for (final _Measurement representative in kept) {
+        if (_overlaps(representative, measurement, config)) {
+          overlapping = representative;
+          break;
+        }
+      }
+      if (overlapping != null) {
+        overlapping.collapsedDuplicateCount++;
+      } else {
+        kept.add(measurement);
+      }
+    }
+    return kept;
+  }
+
+  static bool _overlaps(
+    _Measurement a,
+    _Measurement b,
+    ColorFieldInventoryConfig config,
+  ) {
+    final double intersectionWidth = math.min(
+      a.xPt + a.widthPt,
+      b.xPt + b.widthPt,
+    );
+    final double left = math.max(a.xPt, b.xPt);
+    final double intersectionHeight = math.min(
+      a.yPt + a.heightPt,
+      b.yPt + b.heightPt,
+    );
+    final double top = math.max(a.yPt, b.yPt);
+    final double width = intersectionWidth - left;
+    final double height = intersectionHeight - top;
+    if (width <= 0 || height <= 0) {
+      return false;
+    }
+    final double intersection = width * height;
+    final double areaA = a.widthPt * a.heightPt;
+    final double areaB = b.widthPt * b.heightPt;
+    final double union = areaA + areaB - intersection;
+    final double iou = intersection / union;
+    if (iou >= config.overlapIou) {
+      return true;
+    }
+    final double containment = intersection / math.min(areaA, areaB);
+    return containment >= config.nestedContainment;
+  }
+
+  static int _compareMeasurements(
+    _Measurement a,
+    _Measurement b,
+    ColorFieldInventoryConfig config,
+  ) {
+    final double tolerance = config.readingOrderRowTolerancePt;
+    int result = (a.yPt / tolerance).round().compareTo(
+      (b.yPt / tolerance).round(),
+    );
+    if (result != 0) {
+      return result;
+    }
+    result = (a.xPt / tolerance).round().compareTo((b.xPt / tolerance).round());
+    if (result != 0) {
+      return result;
+    }
+    result = a.yPt.compareTo(b.yPt);
     if (result != 0) {
       return result;
     }
@@ -654,6 +1077,8 @@ final class ColorFieldInventoryBuilder {
     required Uint8List rgba,
     required int width,
     required int height,
+    required double pageWidthPt,
+    required double pageHeightPt,
     required ColorFieldInventoryConfig config,
   }) {
     final int shorterSide = math.min(width, height);
@@ -664,70 +1089,121 @@ final class ColorFieldInventoryBuilder {
     if (band > (shorterSide - 1) ~/ 2) {
       band = math.max(1, (shorterSide - 1) ~/ 2);
     }
-    final Int32List redHistogram = Int32List(256);
-    final Int32List greenHistogram = Int32List(256);
-    final Int32List blueHistogram = Int32List(256);
-    final Int32List luminanceHistogram = Int32List(256);
-    int samples = 0;
-
-    void sample(int x, int y) {
-      final int offset = (y * width + x) * 4;
-      final int red = rgba[offset];
-      final int green = rgba[offset + 1];
-      final int blue = rgba[offset + 2];
-      redHistogram[red]++;
-      greenHistogram[green]++;
-      blueHistogram[blue]++;
-      luminanceHistogram[_luminance601(red, green, blue)]++;
-      samples++;
+    int insetX = (config.printMarginPt / pageWidthPt * width).round();
+    int insetY = (config.printMarginPt / pageHeightPt * height).round();
+    if (insetX < 0) {
+      insetX = 0;
+    }
+    if (insetY < 0) {
+      insetY = 0;
+    }
+    if (insetX > width ~/ 2) {
+      insetX = width ~/ 2;
+    }
+    if (insetY > height ~/ 2) {
+      insetY = height ~/ 2;
     }
 
-    for (int y = 0; y < band; y++) {
+    final Int32List paperRedHistogram = Int32List(256);
+    final Int32List paperGreenHistogram = Int32List(256);
+    final Int32List paperBlueHistogram = Int32List(256);
+    final Int32List paperLuminanceHistogram = Int32List(256);
+    final Int32List formRedHistogram = Int32List(256);
+    final Int32List formGreenHistogram = Int32List(256);
+    final Int32List formBlueHistogram = Int32List(256);
+    final Int32List formLuminanceHistogram = Int32List(256);
+    int paperSamples = 0;
+    int interiorSamples = 0;
+    int formSamples = 0;
+    final int formChromaMin = config.formChromaMin.round();
+    final Uint8List luminance = Uint8List(width * height);
+
+    for (int y = 0; y < height; y++) {
+      final int row = y * width;
+      final bool borderRow = y < band || y >= height - band;
+      final bool interiorRow = y >= insetY && y < height - insetY;
       for (int x = 0; x < width; x++) {
-        sample(x, y);
-      }
-    }
-    for (int y = height - band; y < height; y++) {
-      for (int x = 0; x < width; x++) {
-        sample(x, y);
-      }
-    }
-    for (int y = band; y < height - band; y++) {
-      for (int x = 0; x < band; x++) {
-        sample(x, y);
-      }
-      for (int x = width - band; x < width; x++) {
-        sample(x, y);
+        final int index = row + x;
+        final int offset = index * 4;
+        final int red = rgba[offset];
+        final int green = rgba[offset + 1];
+        final int blue = rgba[offset + 2];
+        final int alpha = rgba[offset + 3];
+        if (alpha != 255) {
+          throw ArgumentError(
+            'rgba alpha must be 255 (opaque); composite onto white first',
+          );
+        }
+        final int pixelLuminance = _luminance601(red, green, blue);
+        luminance[index] = pixelLuminance;
+        final int saturation =
+            math.max(red, math.max(green, blue)) -
+            math.min(red, math.min(green, blue));
+        if (borderRow || x < band || x >= width - band) {
+          paperRedHistogram[red]++;
+          paperGreenHistogram[green]++;
+          paperBlueHistogram[blue]++;
+          paperLuminanceHistogram[pixelLuminance]++;
+          paperSamples++;
+        }
+        if (interiorRow &&
+            x >= insetX &&
+            x < width - insetX &&
+            y >= insetY &&
+            y < height - insetY) {
+          interiorSamples++;
+          if (saturation > formChromaMin) {
+            formRedHistogram[red]++;
+            formGreenHistogram[green]++;
+            formBlueHistogram[blue]++;
+            formLuminanceHistogram[pixelLuminance]++;
+            formSamples++;
+          }
+        }
       }
     }
 
-    final int backgroundRed = _histogramMedian(redHistogram, samples);
-    final int backgroundGreen = _histogramMedian(greenHistogram, samples);
-    final int backgroundBlue = _histogramMedian(blueHistogram, samples);
-    final int backgroundLuminance = _histogramMedian(
-      luminanceHistogram,
-      samples,
+    final int paperRed = _histogramMedian(paperRedHistogram, paperSamples);
+    final int paperGreen = _histogramMedian(paperGreenHistogram, paperSamples);
+    final int paperBlue = _histogramMedian(paperBlueHistogram, paperSamples);
+    final int paperLuminance = _histogramMedian(
+      paperLuminanceHistogram,
+      paperSamples,
     );
+    final double formBackgroundShare = interiorSamples == 0
+        ? 0
+        : formSamples / interiorSamples;
+    ColorFieldBackgroundSource source = ColorFieldBackgroundSource.pageBorder;
+    int backgroundRed = paperRed;
+    int backgroundGreen = paperGreen;
+    int backgroundBlue = paperBlue;
+    int backgroundLuminance = paperLuminance;
+    if (formSamples > 0 &&
+        formBackgroundShare >= config.formBackgroundMinShare) {
+      source = ColorFieldBackgroundSource.formCluster;
+      backgroundRed = _histogramMedian(formRedHistogram, formSamples);
+      backgroundGreen = _histogramMedian(formGreenHistogram, formSamples);
+      backgroundBlue = _histogramMedian(formBlueHistogram, formSamples);
+      backgroundLuminance = _histogramMedian(
+        formLuminanceHistogram,
+        formSamples,
+      );
+    }
     final int backgroundSaturation =
         math.max(backgroundRed, math.max(backgroundGreen, backgroundBlue)) -
         math.min(backgroundRed, math.min(backgroundGreen, backgroundBlue));
 
-    final Uint8List luminance = Uint8List(width * height);
-    for (int i = 0; i < luminance.length; i++) {
-      final int offset = i * 4;
-      luminance[i] = _luminance601(
-        rgba[offset],
-        rgba[offset + 1],
-        rgba[offset + 2],
-      );
-    }
-
     return _ImageStats(
+      paperRed: paperRed,
+      paperGreen: paperGreen,
+      paperBlue: paperBlue,
+      backgroundSource: source,
       backgroundRed: backgroundRed,
       backgroundGreen: backgroundGreen,
       backgroundBlue: backgroundBlue,
       backgroundLuminance: backgroundLuminance.toDouble(),
       backgroundSaturation: backgroundSaturation.toDouble(),
+      formBackgroundShare: formBackgroundShare,
       luminance: luminance,
     );
   }
@@ -861,11 +1337,9 @@ final class ColorFieldInventoryBuilder {
     int backgroundRed,
     int backgroundGreen,
     int backgroundBlue,
+    Int32List labels,
+    Int32List stack,
   ) {
-    final int pixelCount = width * height;
-    final Int32List labels = Int32List(pixelCount);
-    labels.fillRange(0, pixelCount, -1);
-    final Int32List stack = Int32List(pixelCount);
     final List<_Component> components = <_Component>[];
 
     for (int startY = 0; startY < height; startY++) {
@@ -961,19 +1435,29 @@ final class ColorFieldInventoryBuilder {
 
 final class _ImageStats {
   const _ImageStats({
+    required this.paperRed,
+    required this.paperGreen,
+    required this.paperBlue,
+    required this.backgroundSource,
     required this.backgroundRed,
     required this.backgroundGreen,
     required this.backgroundBlue,
     required this.backgroundLuminance,
     required this.backgroundSaturation,
+    required this.formBackgroundShare,
     required this.luminance,
   });
 
+  final int paperRed;
+  final int paperGreen;
+  final int paperBlue;
+  final ColorFieldBackgroundSource backgroundSource;
   final int backgroundRed;
   final int backgroundGreen;
   final int backgroundBlue;
   final double backgroundLuminance;
   final double backgroundSaturation;
+  final double formBackgroundShare;
   final Uint8List luminance;
 }
 
@@ -996,7 +1480,7 @@ final class _Component {
 }
 
 final class _Measurement {
-  const _Measurement({
+  _Measurement({
     required this.xPt,
     required this.yPt,
     required this.widthPt,
@@ -1019,6 +1503,7 @@ final class _Measurement {
   final double fillRatio;
   final double inkFraction;
   final int componentAreaPx;
+  int collapsedDuplicateCount = 0;
 
   ColorFieldCandidate toCandidate({
     required String id,
@@ -1042,6 +1527,7 @@ final class _Measurement {
       fillRatio: fillRatio,
       inkFraction: inkFraction,
       componentAreaPx: componentAreaPx,
+      collapsedDuplicateCount: collapsedDuplicateCount,
     );
   }
 }
