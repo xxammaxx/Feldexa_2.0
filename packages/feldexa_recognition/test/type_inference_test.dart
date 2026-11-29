@@ -557,20 +557,104 @@ void main() {
       }
     });
 
-    test(
-      'any credible adjacent mask counts; the nearest label is displayed',
-      () {
-        final TypeInferenceResult result = _infer(
-          labels: <LabelObservation>[
-            _label('Name', y: 90, height: 10),
-            _label('TT.MM.JJJJ', y: 80, height: 10),
-          ],
-        );
-        expect(result.labelText, 'Name');
-        expect(result.proposedType, 'date');
-        expect(result.addedCues, contains('date_context'));
-      },
-    );
+    test('a mask on a neighbouring row is not this candidate\'s mask', () {
+      // The mask is one printed row above the field's own `Name` label and
+      // still within the 24 pt credibility radius, but it belongs to the row
+      // above. Only the field whose own label block carries the mask may
+      // become `date` (#335 / T389H).
+      final TypeInferenceResult result = _infer(
+        labels: <LabelObservation>[
+          _label('Name', y: 90, height: 10),
+          _label('TT.MM.JJJJ', y: 80, height: 10),
+        ],
+      );
+      expect(result.labelText, 'Name');
+      expect(result.proposedType, 'text');
+      expect(result.addedCues, isNot(contains('date_context')));
+    });
+
+    test('the sf-001 arrangement types only the mask\'s own row as date', () {
+      // Page points of `sf-001` page 1: the `TT.MM.JJJJ` mask sits on the
+      // `Geburtsdatum` row, 7 pt right of that field. Its 21.25 pt / 20.1 pt
+      // row gaps to `Vorname` and `Geburtsort` are inside the 24 pt radius, so
+      // rule 4 used to type those two fields as date (#335). The fields are
+      // wide enough that the mask column (497 pt) lies beyond all three field
+      // rects (right edge 490 pt).
+      const double pageWidthPt = 595.28;
+      const double pageHeightPt = 841.89;
+      final List<LabelObservation> labels = <LabelObservation>[
+        _label('Vorname', x: 56.7, y: 184, width: 41.2, height: 12),
+        _label('Geburtsdatum', x: 56.7, y: 218, width: 67.2, height: 12),
+        _label('Geburtsort', x: 56.7, y: 252, width: 53.4, height: 12),
+        _label('TT.MM.JJJJ', x: 497, y: 221, width: 43.68, height: 8.4),
+      ];
+
+      TypeInferenceResult inferAt(double y) => _infer(
+        candidate: _candidate(rect: _rect(190.125, y, 299.875, 18)),
+        labels: labels,
+        pageWidthPt: pageWidthPt,
+        pageHeightPt: pageHeightPt,
+      );
+
+      final TypeInferenceResult vorname = inferAt(181.75);
+      expect(vorname.labelText, 'Vorname');
+      expect(vorname.proposedType, 'text');
+      expect(vorname.addedCues, isNot(contains('date_context')));
+
+      final TypeInferenceResult geburtsort = inferAt(249.5);
+      expect(geburtsort.labelText, 'Geburtsort');
+      expect(geburtsort.proposedType, 'text');
+      expect(geburtsort.addedCues, isNot(contains('date_context')));
+
+      final TypeInferenceResult geburtsdatum = inferAt(215.625);
+      expect(geburtsdatum.labelText, 'Geburtsdatum');
+      expect(geburtsdatum.proposedType, 'date');
+      expect(geburtsdatum.addedCues, contains('date_context'));
+    });
+
+    test('a mask on the field\'s own label line belongs to the field', () {
+      // The field's label and the mask share one printed line above the field
+      // and the mask covers the field's column: that is the field's own label
+      // block, not a neighbouring row.
+      final TypeInferenceResult ownBlock = _infer(
+        candidate: _candidate(rect: _rect(100, 300, 200, 18)),
+        labels: <LabelObservation>[
+          _label('Wohnort', x: 100, y: 280, width: 50, height: 12),
+          _label('TT.MM.JJJJ', x: 160, y: 280, width: 43.68, height: 8.4),
+        ],
+      );
+      expect(ownBlock.labelText, 'Wohnort');
+      expect(ownBlock.proposedType, 'date');
+      expect(ownBlock.addedCues, contains('date_context'));
+
+      // The same mask on that line but outside the field's column belongs to
+      // a field of another column.
+      final TypeInferenceResult otherColumn = _infer(
+        candidate: _candidate(rect: _rect(100, 300, 200, 18)),
+        labels: <LabelObservation>[
+          _label('Wohnort', x: 100, y: 280, width: 50, height: 12),
+          _label('TT.MM.JJJJ', x: 320, y: 280, width: 43.68, height: 8.4),
+        ],
+      );
+      expect(otherColumn.labelText, 'Wohnort');
+      expect(otherColumn.proposedType, 'text');
+      expect(otherColumn.addedCues, isNot(contains('date_context')));
+    });
+
+    test('a mask inside the field\'s own label text belongs to the field', () {
+      // The label line is above the field (off-row), but the mask is part of
+      // this field's own label text. The keyword class still outranks the
+      // mask: `Betrag` keeps `number`, the mask only adds `date_context`.
+      final TypeInferenceResult result = _infer(
+        candidate: _candidate(rect: _rect(100, 300, 200, 18)),
+        labels: <LabelObservation>[
+          _label('Betrag TT.MM.JJJJ', x: 100, y: 280, width: 80, height: 12),
+        ],
+      );
+      expect(result.labelText, 'Betrag TT.MM.JJJJ');
+      expect(result.proposedType, 'number');
+      expect(result.addedCues, contains('date_context'));
+    });
 
     test('a non-credible mask is ignored', () {
       final TypeInferenceResult result = _infer(
