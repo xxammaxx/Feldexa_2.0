@@ -1,0 +1,6 @@
+index=3
+verdict=NOT_APPLICABLE
+reason=artifact 3 exports the AcroForm fixture unchanged (T334_ACROFORM_LEG_START, log line 113): the leg confirms and fills nothing, draws no value, and prints no field rect; there is no placement to measure
+field_rect_marker=none_for_this_leg
+field_rect_markers_total_before=1 after=1; drawn_value_legs=1,2,4
+artifact_sha256=6a0bdc75a2dc8b755166b280e61532605e45d197821d93911854fd24d25a42b6

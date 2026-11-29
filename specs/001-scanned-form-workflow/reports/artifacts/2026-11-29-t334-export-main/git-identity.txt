@@ -1,0 +1,8 @@
+head=b2467c0f3370799fee266d2fccacd525d764b8f9
+tree=55f5b335af69e75486256c644d6e75ce2b089746
+branch=
+subject=Merge pull request #390 from xxammaxx/xxammaxx/e2-value-leg
+status_porcelain:
+test_sha256=ce7680df04755c10deefc12ee2a9dd83c8acb782e4a7e4a140d982088682d6be
+driver_sha256=3cfd3363a793f18d78e33fea4d0c6991aba87836710c597524bfe649e0dc009b
+flutter=Flutter 3.47.7 • channel stable • https://github.com/flutter/flutter.git
