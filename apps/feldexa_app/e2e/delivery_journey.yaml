@@ -19,12 +19,13 @@
 # therefore the saved file itself plus the untouched preview.
 #
 # System surfaces are *real*: the SAF picker, the share chooser, and the print
-# preview are the platform's own UIs, and they are addressed by their
-# en-locale labels (`Show roots`, `Open from`, `Downloads`, `SAVE`, `Share`,
-# `Save as PDF`). Dismissing the chooser and the print UI is an honest
-# `completed: false`/cancel path — it is evidence that the surface opened, not
-# that a target app received the file. No share target and no printer is
-# faked, and no app state is scripted from outside.
+# preview are the platform's own UIs, addressed by their en-locale labels
+# (`Show roots`, `Open from`/`Save to`, `Downloads`, `SAVE`). Dismissing the
+# chooser and the print UI proves the surfaces opened; the delivery port
+# returns `completed: true` as soon as the system UI starts
+# (`DeliveryService.share/print`, `startActivity` without a result callback),
+# so no cancel outcome is claimed. No share target and no printer is faked,
+# and no app state is scripted from outside.
 #
 # The save target name is fixed: `feldexa-p5-save.pdf` in `/sdcard/Download`.
 # The flow erases the suggested name (`Feldexa_Dokument.pdf`), types this name,
