@@ -1,0 +1,403 @@
+### recognition colour modules :: flutter test test/color_field_inventory_test.dart test/color_field_typing_test.dart test/color_text_mask_test.dart
+00:00 +0: loading /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart
+00:00 +0: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: label assignment by position assigns a left label on the field row
+00:01 +1: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: finds borderless white fields on a full-bleed ocher form
+00:01 +2: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: finds borderless white fields on a full-bleed ocher form
+00:01 +3: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: label assignment by position a text field does not take a right-hand label
+00:02 +4: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: finds fields when a white paper margin surrounds the coloured form
+00:02 +5: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: label assignment by position a checkbox takes a right-hand label
+00:02 +6: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: detects fields on other background colours
+00:02 +7: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: detects fields on other background colours
+00:02 +8: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: detects fields on other background colours
+00:03 +9: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: label assignment by position assigns a below label and prefers above over below
+00:03 +10: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: pins the relative light threshold at 175 on ocher
+00:03 +11: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: pins the relative light threshold at 175 on ocher
+00:03 +12: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: label assignment by position a bare date mask is evidence, not a label
+00:03 +13: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: pins the absolute-light floor at 170 on dark paper
+00:04 +14: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: pins the absolute-light floor at 170 on dark paper
+00:04 +15: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: label ownership a left label on the own row outranks a higher-scoring above label
+00:04 +16: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: pins the luminance-contrast threshold independently of the floor
+00:04 +17: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: pins the luminance-contrast threshold independently of the floor
+00:04 +18: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: ambiguity contradictory label semantics are flagged and stay conservative
+00:04 +19: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: pins the neutral-saturation cap at 60 on ocher
+00:05 +20: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: ambiguity a third contradictory label is flagged
+00:05 +21: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: pins the saturation margin at 20 on pale tinted paper
+00:05 +22: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: pins the saturation margin at 20 on pale tinted paper
+00:05 +23: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: ambiguity aligned checkboxes may share one label (documented group)
+00:05 +24: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: pins the colour-distance floor on very light paper
+00:06 +25: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: pins the colour-distance floor on very light paper
+00:06 +26: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: pins the colour-distance floor on very light paper
+00:06 +27: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: typing semantics signature, number, numeric text and date guards
+00:07 +28: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: typing semantics signature, number, numeric text and date guards
+00:07 +29: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: reports a monochrome page as unsuitable, not as an empty form
+00:07 +30: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: typing semantics a keyword class outranks the own date mask
+00:07 +31: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: typing semantics a keyword class outranks the own date mask
+00:07 +32: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: typing semantics a keyword class outranks the own date mask
+00:08 +33: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: typing semantics a keyword class outranks the own date mask
+00:08 +34: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: applies T264 print-margin semantics on all four edges
+00:08 +35: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: typing semantics a mask-only field is typed date with date_context
+00:09 +36: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: opening removes a one-pixel bridge between close neighbours
+00:09 +37: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: opening removes a one-pixel bridge between close neighbours
+00:09 +38: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: invariants ids are stable and the page index is preserved
+00:09 +39: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: classifies checkbox boundaries and aspect
+00:09 +40: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: invariants assignment is deterministic and the inputs are untouched
+00:09 +41: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: excludes a filled checkbox using the T264 12 % ink gate
+00:10 +42: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: excludes a filled checkbox using the T264 12 % ink gate
+00:10 +43: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: #335 own-label date mask a neighbouring date mask does not type Vorname or Geburtsort
+00:10 +44: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: accepts a light checkmark below the 12 % checkbox limit
+00:10 +45: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: accepts a light checkmark below the 12 % checkbox limit
+00:11 +46: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: #335 own-label date mask a mask on the own label line counts only over the field column
+00:11 +47: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: excludes a thin printed note box above the 3 % text-ink gate
+00:11 +48: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: excludes a thin printed note box above the 3 % text-ink gate
+00:11 +49: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: suitability and fallback data applicable page with the switch on uses the colour path
+00:11 +50: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: rejects glyph counters and printed logo panels
+00:12 +51: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: rejects glyph counters and printed logo panels
+00:12 +52: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: rejects glyph counters and printed logo panels
+00:12 +53: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: suitability and fallback data an applicable page without candidates reports noFieldCandidates
+00:12 +54: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: does not propose dense printed text as a field
+00:12 +55: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: does not propose dense printed text as a field
+00:12 +56: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: suitability and fallback data a coloured logo on white paper reports lowBackgroundSupport
+00:13 +57: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: rejects a partial horizontal printed line through a field
+00:13 +58: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: suitability and fallback data the non-default switch reports disabled
+00:13 +59: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: collapses a diagonal printed-line split into one candidate
+00:13 +60: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: collapses a diagonal printed-line split into one candidate
+00:13 +61: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_typing_test.dart: suitability and fallback data native PDF fields stay primary and colour suggestions additive
+00:14 +62: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: rejects overlapping duplicate candidates independently of ink
+00:14 +63: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: rejects a decorative page-sized light region
+00:15 +64: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_text_mask_test.dart: masks field interiors white and keeps labels readable end-to-end
+00:16 +65: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_text_mask_test.dart: masks field interiors white and keeps labels readable end-to-end
+00:16 +66: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_text_mask_test.dart: masks field interiors white and keeps labels readable end-to-end
+00:17 +67: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_text_mask_test.dart: masks field interiors white and keeps labels readable end-to-end
+00:17 +68: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_text_mask_test.dart: masks field interiors white and keeps labels readable end-to-end
+00:18 +69: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: pins the documented neutral-gradient limit
+00:19 +70: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_text_mask_test.dart: masks only the given rectangles with a stable coordinate roundtrip
+00:19 +71: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: keeps page index and ids stable for a second page
+00:19 +72: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_text_mask_test.dart: normalises a dark header locally without inverting the page
+00:20 +73: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: sorts near-equal rows deterministically by x, not scan order
+00:20 +74: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_text_mask_test.dart: returns the normalised original text page for an empty inventory
+00:21 +75: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: produces the same page geometry at 150, 200 and 300 DPI
+00:21 +76: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: produces the same page geometry at 150, 200 and 300 DPI
+00:22 +77: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: produces the same page geometry at 150, 200 and 300 DPI
+00:22 +78: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: produces the same page geometry at 150, 200 and 300 DPI
+00:22 +79: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_text_mask_test.dart: does not invert a mid-grey table cell above the raw dark threshold
+00:22 +80: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: maps pixel bounds to page points and back exactly
+00:22 +81: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_text_mask_test.dart: is not the simple inverse of the field mask (labels survive)
+00:23 +82: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: serialises a meaningful inventory and is deterministic/frozen
+00:23 +83: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_text_mask_test.dart: is deterministic and immutable and exposes the OCR input shape
+00:23 +84: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_text_mask_test.dart: is deterministic and immutable and exposes the OCR input shape
+00:23 +85: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_text_mask_test.dart: is deterministic and immutable and exposes the OCR input shape
+00:25 +85: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_field_inventory_test.dart: segments a synthetic A4 page and reports warm-run p50
+PASS A A4 1654x2339 warm runs: [296, 303, 306] ms, p50 303ms, process maxRss 272.9 MiB
+00:25 +86: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_text_mask_test.dart: is deterministic and immutable and exposes the OCR input shape
+00:27 +87: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_text_mask_test.dart: rejects invalid dimensions, alpha, geometry and identity content-free
+00:27 +88: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_text_mask_test.dart: includes checkbox-sized fields in the masked interior
+00:27 +89: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_text_mask_test.dart: keeps field interiors white inside a dark header band
+00:28 +90: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_text_mask_test.dart: keeps light knockout print on a dark form above the anchor gate
+00:28 +91: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_recognition/test/color_text_mask_test.dart: counts the dark-band gate on tile area, not dark pixels
+00:28 +92: All tests passed!
+### exit=0
+
+### application colour composition + analysis + harness :: flutter test test/color_path_test.dart test/analyze_document_test.dart test/t389_ab_core_test.dart
+00:00 +0: loading /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart
+00:00 +0: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/analyze_document_test.dart: an underline page with a Betrag label yields one typed suggestion
+00:00 +1: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +2: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +3: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +4: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +5: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +6: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +7: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +8: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +9: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +10: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +11: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +12: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +13: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +14: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +15: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +16: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +17: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +18: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +19: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +20: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +21: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +22: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the disabled switch returns the existing suggestions unchanged
+00:00 +23: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/analyze_document_test.dart: a token flipped before page two leaves page one byte-identical and page two unanalysed
+00:00 +24: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: a monochrome page falls back to the existing path
+00:00 +25: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: a monochrome page falls back to the existing path
+00:01 +26: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/analyze_document_test.dart: a page whose stage outlives the deadline fails closed while the next page stays byte-identical to its baseline
+00:01 +27: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: a weakly supported colour page falls back as low background support
+00:01 +28: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: a weakly supported colour page falls back as low background support
+00:01 +29: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/analyze_document_test.dart: a timed-out page carries the ordinary internal failure envelope
+00:01 +30: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: an applicable page without candidates reports no field candidates
+00:01 +31: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: an applicable page without candidates reports no field candidates
+00:01 +32: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: an applicable page without candidates reports no field candidates
+00:01 +33: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: an applicable page without candidates reports no field candidates
+00:01 +34: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/analyze_document_test.dart: analysis never logs label text
+00:01 +35: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: an injected left label yields one typed colour suggestion
+00:01 +36: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: an injected left label yields one typed colour suggestion
+00:01 +37: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: an injected left label yields one typed colour suggestion
+00:01 +38: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: an injected left label yields one typed colour suggestion
+00:01 +39: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: an injected left label yields one typed colour suggestion
+00:01 +40: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: an injected left label yields one typed colour suggestion
+00:01 +41: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: an injected left label yields one typed colour suggestion
+00:01 +42: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: an injected left label yields one typed colour suggestion
+00:02 +43: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/analyze_document_test.dart: the enabled colour path adds its suggestion to the envelope
+00:02 +44: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: a Geburtsdatum label types the colour field as date
+00:02 +45: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: a Geburtsdatum label types the colour field as date
+00:02 +46: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: a Geburtsdatum label types the colour field as date
+00:02 +47: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: a Geburtsdatum label types the colour field as date
+00:02 +48: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: a checkbox candidate is typed from its geometry
+00:03 +49: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: a colour suggestion replaces its covered heuristic suggestion
+00:03 +50: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: a colour suggestion replaces its covered heuristic suggestion
+00:03 +51: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: a colour suggestion replaces its covered heuristic suggestion
+00:03 +52: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: a colour suggestion replaces its covered heuristic suggestion
+00:03 +53: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: a colour suggestion replaces its covered heuristic suggestion
+00:03 +54: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: a colour suggestion replaces its covered heuristic suggestion
+00:03 +55: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: a colour suggestion replaces its covered heuristic suggestion
+00:03 +56: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: native PDF fields are primary and suppress both origins
+00:03 +57: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the merge is deterministic for shuffled observations
+00:04 +58: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: without OCR evidence a text candidate yields no colour suggestion
+00:04 +59: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: an observation outside the page fails content-free
+00:05 +60: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: a native field outside the page fails content-free
+00:05 +61: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: an invalid RGBA buffer fails content-free
+00:05 +62: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: an unlabelled checkbox still carries its geometric type
+00:05 +63: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: native field presence is reported even when the switch is off
+00:05 +64: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: a candidate reaching a non-eighth paper edge stays inside the page
+00:05 +65: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: a checkbox centred in a big heuristic field replaces it
+00:06 +66: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: only an exact duplicate of one pass and type is suppressed
+00:06 +67: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: ocrUsed false drops OCR-dependent cues but keeps the suggestion
+00:06 +68: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/packages/feldexa_application/test/color_path_test.dart: the label is capped at 200 characters and never summarised
+00:07 +69: All tests passed!
+### exit=0
+
+### app analysis surfaces :: flutter test test/editor_analysis_test.dart test/recognition_honesty_test.dart
+/usr/bin/which: no vswhere.exe in (/home/xxammaxx/.local/bin:/home/xxammaxx/.opencode/bin:/home/xxammaxx/.local/bin:/home/xxammaxx/.config/orca/linux-orca-cli-shim:/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/lib/jvm/default/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl:/home/xxammaxx/.volta/bin:/home/xxammaxx/.asdf/shims:/home/xxammaxx/.fnm/aliases/default/bin:/home/xxammaxx/.local/share/mise/shims:/home/xxammaxx/.local/share/pnpm:/home/xxammaxx/.yarn/bin:/home/xxammaxx/.bun/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/snap/bin:/home/linuxbrew/.linuxbrew/bin:/nix/var/nix/profiles/default/bin:/home/xxammaxx/bin:/home/xxammaxx/.nix-profile/bin:/home/xxammaxx/.vite-plus/bin:/home/xxammaxx/.grok/bin)
+
+
+No Visual Studio installation found with the requested Microsoft.VisualStudio.Component.VC.Tools.x86.x64 component.
+
+00:00 +0: loading /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart
+00:00 +0: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: loads, analyzes, and saves the first suggestion revision with symmetric conflicts
+00:00 +1: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: loads, analyzes, and saves the first suggestion revision with symmetric conflicts
+00:00 +2: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: loads, analyzes, and saves the first suggestion revision with symmetric conflicts
+00:00 +3: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: loads, analyzes, and saves the first suggestion revision with symmetric conflicts
+00:00 +4: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: loads, analyzes, and saves the first suggestion revision with symmetric conflicts
+[EMULATOR] T071A_DIAG_LOAD_START
+00:02 +5: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: loads, analyzes, and saves the first suggestion revision with symmetric conflicts
+00:02 +6: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: loads, analyzes, and saves the first suggestion revision with symmetric conflicts
+00:02 +7: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: loads, analyzes, and saves the first suggestion revision with symmetric conflicts
+00:02 +8: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: loads, analyzes, and saves the first suggestion revision with symmetric conflicts
+00:02 +9: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: loads, analyzes, and saves the first suggestion revision with symmetric conflicts
+00:02 +10: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: loads, analyzes, and saves the first suggestion revision with symmetric conflicts
+00:02 +11: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: loads, analyzes, and saves the first suggestion revision with symmetric conflicts
+00:02 +12: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: loads, analyzes, and saves the first suggestion revision with symmetric conflicts
+00:02 +13: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: loads, analyzes, and saves the first suggestion revision with symmetric conflicts
+T071A_DIAG_VIEW_OPEN_START
+[EMULATOR] T071A_DIAG_LOAD_OK:PAGES=1:BYTES=1:SUGGESTIONS=0
+[EMULATOR] T071A_DIAG_CONTENT_SET:PAGES=1:SUGGESTIONS=0:STRIP=1
+[EMULATOR] T071A_DIAG_ANALYSIS_START:PAGES=1:UNREADABLE=0:SOURCE_BYTES=1:OCR=1
+T071A_DIAG_VIEW_BYTES:PRESENT=1
+T071A_DIAG_VIEW_OPEN_OK:PAGES=1:EXPECTED=1
+[EMULATOR] T071A_DIAG_ANALYSIS_RESULT:PAGES=1:CANCELLED=0
+[EMULATOR] T071A_DIAG_ANALYSIS_PAGE:P=0:STATUS=complete:SUGGESTIONS=2:UNCERTAIN=0
+[EMULATOR] T071A_DIAG_ANALYSIS_APPLIED:PAGES=1:SUGGESTIONS=2:UNCERTAIN=0
+[EMULATOR] T071A_DIAG_ANALYSIS_SAVE_START
+[EMULATOR] T071A_DIAG_ANALYSIS_SAVE_OK
+[EMULATOR] T071A_DIAG_ANALYSIS_STATE:ready
+00:03 +14: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: an existing suggestion set is skipped without analysis or a write
+[EMULATOR] T071A_DIAG_LOAD_START
+T071A_DIAG_VIEW_OPEN_START
+[EMULATOR] T071A_DIAG_LOAD_OK:PAGES=1:BYTES=1:SUGGESTIONS=1
+[EMULATOR] T071A_DIAG_CONTENT_SET:PAGES=1:SUGGESTIONS=1:STRIP=1
+[EMULATOR] T071A_DIAG_ANALYSIS_STATE:skipped:PERSISTED=1
+T071A_DIAG_VIEW_BYTES:PRESENT=1
+T071A_DIAG_VIEW_OPEN_OK:PAGES=1:EXPECTED=1
+00:03 +15: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: a completed zero-suggestion run is durable across reopen
+[EMULATOR] T071A_DIAG_LOAD_START
+T071A_DIAG_VIEW_OPEN_START
+[EMULATOR] T071A_DIAG_LOAD_OK:PAGES=1:BYTES=1:SUGGESTIONS=0
+[EMULATOR] T071A_DIAG_CONTENT_SET:PAGES=1:SUGGESTIONS=0:STRIP=1
+[EMULATOR] T071A_DIAG_ANALYSIS_START:PAGES=1:UNREADABLE=0:SOURCE_BYTES=1:OCR=0
+T071A_DIAG_VIEW_BYTES:PRESENT=1
+T071A_DIAG_VIEW_OPEN_OK:PAGES=1:EXPECTED=1
+[EMULATOR] T071A_DIAG_ANALYSIS_RESULT:PAGES=1:CANCELLED=0
+[EMULATOR] T071A_DIAG_ANALYSIS_PAGE:P=0:STATUS=complete:SUGGESTIONS=0:UNCERTAIN=0
+[EMULATOR] T071A_DIAG_ANALYSIS_APPLIED:PAGES=1:SUGGESTIONS=0:UNCERTAIN=0
+[EMULATOR] T071A_DIAG_ANALYSIS_SAVE_START
+[EMULATOR] T071A_DIAG_ANALYSIS_SAVE_OK
+[EMULATOR] T071A_DIAG_ANALYSIS_STATE:ready
+[EMULATOR] T071A_DIAG_LOAD_START
+T071A_DIAG_VIEW_OPEN_START
+[EMULATOR] T071A_DIAG_LOAD_OK:PAGES=1:BYTES=1:SUGGESTIONS=0
+[EMULATOR] T071A_DIAG_CONTENT_SET:PAGES=1:SUGGESTIONS=0:STRIP=1
+[EMULATOR] T071A_DIAG_ANALYSIS_STATE:skipped:PERSISTED=1
+T071A_DIAG_VIEW_BYTES:PRESENT=1
+T071A_DIAG_VIEW_OPEN_OK:PAGES=1:EXPECTED=1
+00:03 +16: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: a partially unreadable first import still analyzes readable pages
+[EMULATOR] T071A_DIAG_LOAD_START
+T071A_DIAG_VIEW_OPEN_START
+[EMULATOR] T071A_DIAG_LOAD_OK:PAGES=2:BYTES=1:SUGGESTIONS=0
+[EMULATOR] T071A_DIAG_CONTENT_SET:PAGES=2:SUGGESTIONS=0:STRIP=2
+[EMULATOR] T071A_DIAG_ANALYSIS_START:PAGES=1:UNREADABLE=1:SOURCE_BYTES=1:OCR=0
+T071A_DIAG_VIEW_BYTES:PRESENT=1
+T071A_DIAG_VIEW_OPEN_OK:PAGES=2:EXPECTED=2
+[EMULATOR] T071A_DIAG_ANALYSIS_RESULT:PAGES=1:CANCELLED=0
+[EMULATOR] T071A_DIAG_ANALYSIS_PAGE:P=0:STATUS=complete:SUGGESTIONS=1:UNCERTAIN=0
+[EMULATOR] T071A_DIAG_ANALYSIS_APPLIED:PAGES=2:SUGGESTIONS=1:UNCERTAIN=0
+[EMULATOR] T071A_DIAG_ANALYSIS_SAVE_START
+[EMULATOR] T071A_DIAG_ANALYSIS_SAVE_OK
+[EMULATOR] T071A_DIAG_ANALYSIS_STATE:ready
+00:03 +17: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: divergent loaded geometry fails before analysis or save
+[EMULATOR] T071A_DIAG_LOAD_START
+T071A_DIAG_VIEW_OPEN_START
+[EMULATOR] T071A_DIAG_LOAD_OK:PAGES=1:BYTES=1:SUGGESTIONS=0
+[EMULATOR] T071A_DIAG_LOAD_REJECT:IDENTITY=1:PAGES=1:GEOMETRY=0
+[EMULATOR] T071A_DIAG_ANALYSIS_STATE:failed:REASON=load-reject
+T071A_DIAG_VIEW_BYTES:PRESENT=1
+T071A_DIAG_VIEW_OPEN_OK:PAGES=1:EXPECTED=1
+00:04 +18: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: a loaded/source page-count mismatch fails before analysis
+[EMULATOR] T071A_DIAG_LOAD_START
+T071A_DIAG_VIEW_OPEN_START
+[EMULATOR] T071A_DIAG_LOAD_OK:PAGES=1:BYTES=1:SUGGESTIONS=0
+[EMULATOR] T071A_DIAG_LOAD_REJECT:IDENTITY=1:PAGES=0:GEOMETRY=0
+[EMULATOR] T071A_DIAG_ANALYSIS_STATE:failed:REASON=load-reject
+T071A_DIAG_VIEW_BYTES:PRESENT=1
+T071A_DIAG_VIEW_OPEN_OK:PAGES=2:EXPECTED=2
+00:04 +19: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: same-size different rotation fails before analysis
+[EMULATOR] T071A_DIAG_LOAD_START
+T071A_DIAG_VIEW_OPEN_START
+[EMULATOR] T071A_DIAG_LOAD_OK:PAGES=1:BYTES=1:SUGGESTIONS=0
+[EMULATOR] T071A_DIAG_LOAD_REJECT:IDENTITY=1:PAGES=1:GEOMETRY=0
+[EMULATOR] T071A_DIAG_ANALYSIS_STATE:failed:REASON=load-reject
+T071A_DIAG_VIEW_BYTES:PRESENT=1
+T071A_DIAG_VIEW_OPEN_OK:PAGES=1:EXPECTED=1
+00:04 +20: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: quantized geometry within 0.001 pt per edge is accepted
+[EMULATOR] T071A_DIAG_LOAD_START
+T071A_DIAG_VIEW_OPEN_START
+[EMULATOR] T071A_DIAG_LOAD_OK:PAGES=1:BYTES=1:SUGGESTIONS=0
+[EMULATOR] T071A_DIAG_CONTENT_SET:PAGES=1:SUGGESTIONS=0:STRIP=1
+[EMULATOR] T071A_DIAG_ANALYSIS_START:PAGES=1:UNREADABLE=0:SOURCE_BYTES=1:OCR=0
+T071A_DIAG_VIEW_BYTES:PRESENT=1
+T071A_DIAG_VIEW_OPEN_OK:PAGES=1:EXPECTED=1
+[EMULATOR] T071A_DIAG_ANALYSIS_RESULT:PAGES=1:CANCELLED=0
+[EMULATOR] T071A_DIAG_ANALYSIS_PAGE:P=0:STATUS=complete:SUGGESTIONS=1:UNCERTAIN=0
+[EMULATOR] T071A_DIAG_ANALYSIS_APPLIED:PAGES=1:SUGGESTIONS=1:UNCERTAIN=0
+[EMULATOR] T071A_DIAG_ANALYSIS_SAVE_START
+[EMULATOR] T071A_DIAG_ANALYSIS_SAVE_OK
+[EMULATOR] T071A_DIAG_ANALYSIS_STATE:ready
+00:04 +21: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: a page failure is isolated while the healthy page is saved
+[EMULATOR] T071A_DIAG_LOAD_START
+T071A_DIAG_VIEW_OPEN_START
+[EMULATOR] T071A_DIAG_LOAD_OK:PAGES=2:BYTES=1:SUGGESTIONS=0
+[EMULATOR] T071A_DIAG_CONTENT_SET:PAGES=2:SUGGESTIONS=0:STRIP=2
+[EMULATOR] T071A_DIAG_ANALYSIS_START:PAGES=2:UNREADABLE=0:SOURCE_BYTES=1:OCR=0
+T071A_DIAG_VIEW_BYTES:PRESENT=1
+T071A_DIAG_VIEW_OPEN_OK:PAGES=2:EXPECTED=2
+[EMULATOR] T071A_DIAG_ANALYSIS_RESULT:PAGES=2:CANCELLED=0
+[EMULATOR] T071A_DIAG_ANALYSIS_PAGE:P=0:STATUS=complete:SUGGESTIONS=1:UNCERTAIN=0
+[EMULATOR] T071A_DIAG_ANALYSIS_PAGE:P=1:STATUS=failed:CATEGORY=rasterization:KEY=PAGE-001
+[EMULATOR] T071A_DIAG_ANALYSIS_APPLIED:PAGES=2:SUGGESTIONS=1:UNCERTAIN=0
+[EMULATOR] T071A_DIAG_ANALYSIS_SAVE_START
+[EMULATOR] T071A_DIAG_ANALYSIS_SAVE_OK
+[EMULATOR] T071A_DIAG_ANALYSIS_STATE:ready
+00:04 +22: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: the viewer and strip stay available while analysis runs
+[EMULATOR] T071A_DIAG_LOAD_START
+T071A_DIAG_VIEW_OPEN_START
+[EMULATOR] T071A_DIAG_LOAD_OK:PAGES=1:BYTES=1:SUGGESTIONS=0
+[EMULATOR] T071A_DIAG_CONTENT_SET:PAGES=1:SUGGESTIONS=0:STRIP=1
+[EMULATOR] T071A_DIAG_ANALYSIS_START:PAGES=1:UNREADABLE=0:SOURCE_BYTES=1:OCR=0
+T071A_DIAG_VIEW_BYTES:PRESENT=1
+T071A_DIAG_VIEW_OPEN_OK:PAGES=1:EXPECTED=1
+[EMULATOR] T071A_DIAG_ANALYSIS_RESULT:PAGES=1:CANCELLED=0
+[EMULATOR] T071A_DIAG_ANALYSIS_PAGE:P=0:STATUS=complete:SUGGESTIONS=1:UNCERTAIN=0
+[EMULATOR] T071A_DIAG_ANALYSIS_APPLIED:PAGES=1:SUGGESTIONS=1:UNCERTAIN=0
+[EMULATOR] T071A_DIAG_ANALYSIS_SAVE_START
+[EMULATOR] T071A_DIAG_ANALYSIS_SAVE_OK
+[EMULATOR] T071A_DIAG_ANALYSIS_STATE:ready
+00:04 +23: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: a save failure keeps the viewer and the in-memory result
+[EMULATOR] T071A_DIAG_LOAD_START
+T071A_DIAG_VIEW_OPEN_START
+[EMULATOR] T071A_DIAG_LOAD_OK:PAGES=1:BYTES=1:SUGGESTIONS=0
+[EMULATOR] T071A_DIAG_CONTENT_SET:PAGES=1:SUGGESTIONS=0:STRIP=1
+[EMULATOR] T071A_DIAG_ANALYSIS_START:PAGES=1:UNREADABLE=0:SOURCE_BYTES=1:OCR=0
+T071A_DIAG_VIEW_BYTES:PRESENT=1
+T071A_DIAG_VIEW_OPEN_OK:PAGES=1:EXPECTED=1
+[EMULATOR] T071A_DIAG_ANALYSIS_RESULT:PAGES=1:CANCELLED=0
+[EMULATOR] T071A_DIAG_ANALYSIS_PAGE:P=0:STATUS=complete:SUGGESTIONS=1:UNCERTAIN=0
+[EMULATOR] T071A_DIAG_ANALYSIS_APPLIED:PAGES=1:SUGGESTIONS=1:UNCERTAIN=0
+[EMULATOR] T071A_DIAG_ANALYSIS_SAVE_START
+[EMULATOR] T071A_DIAG_ANALYSIS_SAVE_FAIL:CODE=SAVE-003
+[EMULATOR] T071A_DIAG_ANALYSIS_STATE:failed:REASON=save-error
+00:05 +24: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: the viewer receives the single protected load without a second store read
+[EMULATOR] T071A_DIAG_LOAD_START
+T071A_DIAG_VIEW_OPEN_START
+[EMULATOR] T071A_DIAG_LOAD_OK:PAGES=1:BYTES=1:SUGGESTIONS=0
+[EMULATOR] T071A_DIAG_CONTENT_SET:PAGES=1:SUGGESTIONS=0:STRIP=1
+[EMULATOR] T071A_DIAG_ANALYSIS_START:PAGES=1:UNREADABLE=0:SOURCE_BYTES=1:OCR=0
+T071A_DIAG_VIEW_BYTES:PRESENT=1
+T071A_DIAG_VIEW_OPEN_OK:PAGES=1:EXPECTED=1
+[EMULATOR] T071A_DIAG_ANALYSIS_RESULT:PAGES=1:CANCELLED=0
+[EMULATOR] T071A_DIAG_ANALYSIS_PAGE:P=0:STATUS=complete:SUGGESTIONS=1:UNCERTAIN=0
+[EMULATOR] T071A_DIAG_ANALYSIS_APPLIED:PAGES=1:SUGGESTIONS=1:UNCERTAIN=0
+[EMULATOR] T071A_DIAG_ANALYSIS_SAVE_START
+[EMULATOR] T071A_DIAG_ANALYSIS_SAVE_OK
+[EMULATOR] T071A_DIAG_ANALYSIS_STATE:ready
+00:05 +25: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: a hung protected load becomes analysis-failed without a second read
+[EMULATOR] T071A_DIAG_LOAD_START
+T071A_DIAG_VIEW_OPEN_START
+[EMULATOR] T071A_DIAG_LOAD_FAIL:TYPE=timeout
+[EMULATOR] T071A_DIAG_ANALYSIS_STATE:failed:REASON=load-timeout
+T071A_DIAG_VIEW_BYTES:PRESENT=0
+T071A_DIAG_VIEW_FAIL:CODE=sourceUnavailable
+00:05 +26: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: a hung analysis becomes analysis-failed without losing loaded content
+[EMULATOR] T071A_DIAG_LOAD_START
+T071A_DIAG_VIEW_OPEN_START
+[EMULATOR] T071A_DIAG_LOAD_OK:PAGES=1:BYTES=1:SUGGESTIONS=0
+[EMULATOR] T071A_DIAG_CONTENT_SET:PAGES=1:SUGGESTIONS=0:STRIP=1
+[EMULATOR] T071A_DIAG_ANALYSIS_START:PAGES=1:UNREADABLE=0:SOURCE_BYTES=1:OCR=0
+T071A_DIAG_VIEW_BYTES:PRESENT=1
+T071A_DIAG_VIEW_OPEN_OK:PAGES=1:EXPECTED=1
+[EMULATOR] T071A_DIAG_ANALYSIS_FAIL:CODE=timeout
+[EMULATOR] T071A_DIAG_ANALYSIS_STATE:failed:REASON=analysis-timeout
+00:05 +27: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: confirm, reject, and undo save with the advancing revision head
+[EMULATOR] T071A_DIAG_LOAD_START
+T071A_DIAG_VIEW_OPEN_START
+[EMULATOR] T071A_DIAG_LOAD_OK:PAGES=1:BYTES=1:SUGGESTIONS=2
+[EMULATOR] T071A_DIAG_CONTENT_SET:PAGES=1:SUGGESTIONS=2:STRIP=1
+[EMULATOR] T071A_DIAG_ANALYSIS_STATE:skipped:PERSISTED=1
+T071A_DIAG_VIEW_BYTES:PRESENT=1
+T071A_DIAG_VIEW_OPEN_OK:PAGES=1:EXPECTED=1
+00:06 +28: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: undo after an analysis apply keeps the analysis suggestions
+[EMULATOR] T071A_DIAG_LOAD_START
+T071A_DIAG_VIEW_OPEN_START
+[EMULATOR] T071A_DIAG_LOAD_OK:PAGES=1:BYTES=1:SUGGESTIONS=0
+[EMULATOR] T071A_DIAG_CONTENT_SET:PAGES=1:SUGGESTIONS=0:STRIP=1
+[EMULATOR] T071A_DIAG_ANALYSIS_START:PAGES=1:UNREADABLE=0:SOURCE_BYTES=1:OCR=0
+T071A_DIAG_VIEW_BYTES:PRESENT=1
+T071A_DIAG_VIEW_OPEN_OK:PAGES=1:EXPECTED=1
+[EMULATOR] T071A_DIAG_ANALYSIS_RESULT:PAGES=1:CANCELLED=0
+[EMULATOR] T071A_DIAG_ANALYSIS_PAGE:P=0:STATUS=complete:SUGGESTIONS=1:UNCERTAIN=0
+[EMULATOR] T071A_DIAG_ANALYSIS_APPLIED:PAGES=1:SUGGESTIONS=1:UNCERTAIN=0
+[EMULATOR] T071A_DIAG_ANALYSIS_SAVE_START
+[EMULATOR] T071A_DIAG_ANALYSIS_SAVE_OK
+[EMULATOR] T071A_DIAG_ANALYSIS_STATE:ready
+00:06 +29: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: a review save failure keeps the viewer, panel, and prior revision
+[EMULATOR] T071A_DIAG_LOAD_START
+T071A_DIAG_VIEW_OPEN_START
+[EMULATOR] T071A_DIAG_LOAD_OK:PAGES=1:BYTES=1:SUGGESTIONS=2
+[EMULATOR] T071A_DIAG_CONTENT_SET:PAGES=1:SUGGESTIONS=2:STRIP=1
+[EMULATOR] T071A_DIAG_ANALYSIS_STATE:skipped:PERSISTED=1
+T071A_DIAG_VIEW_BYTES:PRESENT=1
+T071A_DIAG_VIEW_OPEN_OK:PAGES=1:EXPECTED=1
+00:06 +30: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: applyDocumentAnalysis leaves the base revision immutable on success
+00:07 +31: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: applyDocumentAnalysis rejects existing suggestions without mutating the base revision
+00:07 +32: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: every recognition failure category maps to the core contract
+00:07 +33: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: cancelled pages stay pending and contribute no suggestions
+00:07 +34: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: ImportRuntime returns the unavailable runtime for a throwing factory
+00:07 +35: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: the evidence label is a deterministic build-mode label
+00:07 +36: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: the structured log prefix derives from the port vocabulary (T129)
+00:07 +37: /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-f/apps/feldexa_app/test/editor_analysis_test.dart: the simulated web build reports SIMULATED, never emulator (T129)
+00:07 +38: All tests passed!
+### exit=0
+
