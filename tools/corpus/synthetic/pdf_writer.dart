@@ -15,6 +15,24 @@ import 'dart:typed_data';
 
 import 'crypto.dart';
 
+/// A deterministic RGB colour for synthetic form surfaces.
+///
+/// Values are 0..255 per channel and are rendered as PDF `rg` operators. The
+/// default grey path is untouched, so fixtures that do not pass a colour emit
+/// exactly the same bytes as before.
+class PdfColor {
+  const PdfColor(this.red, this.green, this.blue)
+    : assert(red >= 0 && red <= 255),
+      assert(green >= 0 && green <= 255),
+      assert(blue >= 0 && blue <= 255);
+
+  final int red;
+  final int green;
+  final int blue;
+
+  static const PdfColor white = PdfColor(255, 255, 255);
+}
+
 /// One page of a synthetic PDF.
 class PdfPage {
   PdfPage({required this.widthPt, required this.heightPt, this.rotation = 0}) {
@@ -52,6 +70,7 @@ class PdfPage {
     required String text,
     bool bold = false,
     double gray = 0,
+    PdfColor? colour,
   }) {
     if (size <= 0) {
       throw ArgumentError('font size must be positive');
@@ -60,8 +79,9 @@ class PdfPage {
     final _Point origin = _displayToPdf(x, baseline);
     final String matrix = _textMatrix(origin);
     final String font = bold ? '/F2' : '/F1';
+    final String paint = colour == null ? _color(gray) : _rgbColor(colour);
     _operations.add(
-      '${_color(gray)} BT $font ${_n(size)} Tf $matrix '
+      '$paint BT $font ${_n(size)} Tf $matrix '
       '(${_pdfString(text)}) Tj ET',
     );
   }
@@ -101,6 +121,42 @@ class PdfPage {
     } else {
       _operations.add('${_color(gray)} ${_n(strokeWidth)} w $path S');
     }
+  }
+
+  /// Fills a display-space rectangle with [colour] and no stroke.
+  ///
+  /// This is the coloured form-surface primitive. It emits one `q ... f Q`
+  /// pair, so a white fill can erase a coloured band beneath a borderless
+  /// input field without any extra state leaking into later operations.
+  void fillRect(
+    double x,
+    double y,
+    double width,
+    double height,
+    PdfColor colour,
+  ) {
+    final _PdfRect pdfRect = _displayRectToPdf(x, y, width, height);
+    _operations.add(
+      'q ${_rgbColor(colour)} ${_n(pdfRect.x)} ${_n(pdfRect.y)} '
+      '${_n(pdfRect.width)} ${_n(pdfRect.height)} re f Q',
+    );
+  }
+
+  /// Strokes a display-space rectangle with [colour] and no fill.
+  void strokeRect(
+    double x,
+    double y,
+    double width,
+    double height,
+    PdfColor colour, {
+    double widthPt = 0.6,
+  }) {
+    final _PdfRect pdfRect = _displayRectToPdf(x, y, width, height);
+    _operations.add(
+      '${_rgbColor(colour)} ${_n(widthPt)} w '
+      '${_n(pdfRect.x)} ${_n(pdfRect.y)} ${_n(pdfRect.width)} '
+      '${_n(pdfRect.height)} re S',
+    );
   }
 
   /// Builds the page's content stream bytes.
@@ -317,6 +373,11 @@ List<int> _ascii(String value) {
 
 String _color(double gray) {
   return '${_n(gray)} g';
+}
+
+String _rgbColor(PdfColor colour) {
+  return '${_n(colour.red / 255)} ${_n(colour.green / 255)} '
+      '${_n(colour.blue / 255)} rg';
 }
 
 String _n(double value) {

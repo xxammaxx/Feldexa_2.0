@@ -36,7 +36,7 @@ Generated outputs:
 - `tools/corpus/synthetic/sf-*.pdf` (byte-identical copies for `adb push`)
 
 The canonical files are the source of truth. The integrity test requires all
-three copies to match; `--check` verifies all 37 generated files (the number is
+three copies to match; `--check` verifies all 42 generated files (the number is
 the one `dart run tools/corpus/synthetic/generate.dart --check` reports).
 Because the canonical directory is not declared under `flutter.assets`, no
 fixture bytes can enter a production Android APK/AAB.
@@ -46,6 +46,29 @@ by `make_acroform_fixture.py` and registered in the separate
 `apps/feldexa_app/assets/fixtures/catalog-acroform.json` (checked by
 `apps/feldexa_app/test/acroform_fixture_catalog_test.dart`), so the byte-checked
 generated catalogue and its per-entry pins stay untouched.
+
+## Colour-path fixture (T389G)
+
+`sf-006` is the additive synthetic colour-path form for PASS A/B/E/F. It uses
+the same deterministic writer with two small primitives added for RGB form
+surfaces (`PdfPage.fillRect`, `PdfPage.strokeRect`, and an optional `colour` on
+`PdfPage.text`). The default grey path is unchanged, so every earlier fixture
+keeps its bytes and SHA-256 pin.
+
+The layout is deliberately shaped for the recognition contracts documented in
+`reports/t389/CORPUS-REALITY.md`:
+
+- a strong ocher header band covers at least 25 % of the A4 interior after the
+  white fields are subtracted (PASS A applicability boundary);
+- a muted ocher section band stays within PASS A's colour-cluster distance, so
+  the page has one coherent form background;
+- every ground-truth input is a white, borderless rectangle surrounded by
+  ocher, so the PASS A ring filter and PASS B field masking both apply;
+- a visible white paper margin surrounds the coloured surfaces (PASS A F1 /
+  PASS B P1 regression case);
+- a neutral mid-grey table header carries dark text but is not a field (PASS B
+  raw-luminance case);
+- a visible `SIMULATED` marker appears in the masthead and footer.
 
 ## Web runtime check
 

@@ -178,7 +178,7 @@ void main() {
     });
 
     test(
-      'catalogue contains the four editor forms and three failure fixtures',
+      'catalogue contains the six valid forms and three failure fixtures',
       () {
         final Set<String> ids = _fixtures
             .map((Map<String, dynamic> fixture) => fixture['id'] as String)
@@ -190,6 +190,8 @@ void main() {
             'sf-002',
             'sf-003',
             'sf-004',
+            'sf-005',
+            'sf-006',
             'sf-protected',
             'sf-truncated',
             'sf-not-a-pdf',
@@ -231,9 +233,9 @@ void main() {
         .toList(growable: false);
 
     test(
-      'four valid forms cover every field type, rotation, and page-count need',
+      'six valid forms cover every field type, rotation, and page-count need',
       () {
-        expect(valid.length, 5);
+        expect(valid.length, 6);
         expect(
           valid.map((Map<String, dynamic> f) => f['role'] as String).toSet(),
           <String>{'editor', 'navigation', 'geometry', 'fields'},

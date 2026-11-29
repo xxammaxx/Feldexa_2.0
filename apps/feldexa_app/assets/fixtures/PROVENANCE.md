@@ -1,6 +1,6 @@
 # Fixture provenance and rights record (T009)
 
-- **Catalog version**: `fixtures-1.1.0` (adds `sf-005` in T263; `fixtures-1.0.0` fixture bytes and SHA-256 pins are unchanged)
+- **Catalog version**: `fixtures-1.2.0` (adds `sf-006` in T389G and `sf-005` in T263; `fixtures-1.0.0`/`fixtures-1.1.0` fixture bytes and SHA-256 pins are unchanged)
 - **Generator**: `tools/corpus/synthetic/generate.dart` version `1.0.0`, seed `0`
 - **Generation date**: 2026-11-12 (fixed for byte reproducibility)
 - **Evidence class**: `SIMULATED` development input only
@@ -13,7 +13,7 @@
 | --- | --- |
 | Content origin | Fictional forms authored in `tools/corpus/synthetic/fixtures.dart` and rendered by the repository's own PDF writer. |
 | Third-party content | None. No scanned form, photograph, logo, map, or illustration is included. |
-| Third-party font outlines | `sf-001`…`sf-004`, `sf-protected`, `sf-truncated`, and `sf-not-a-pdf` reference the base-14 Helvetica family by name; no TTF is embedded. `sf-005` embeds the project-bundled **Noto Sans Regular** (`apps/feldexa_app/assets/fonts/NotoSans-Regular.ttf`, SHA-256 `97eaf07030b89da4eceace86b12f4d7debb3cb212082c3938803eac7111221c9`) verbatim as a Type0/CIDFontType2 font, which is covered by SIL OFL 1.1 and by `apps/feldexa_app/assets/fonts/PROVENANCE.md`. |
+| Third-party font outlines | `sf-001`…`sf-004`, `sf-006`, `sf-protected`, `sf-truncated`, and `sf-not-a-pdf` reference the base-14 Helvetica family by name; no TTF is embedded. `sf-005` embeds the project-bundled **Noto Sans Regular** (`apps/feldexa_app/assets/fonts/NotoSans-Regular.ttf`, SHA-256 `97eaf07030b89da4eceace86b12f4d7debb3cb212082c3938803eac7111221c9`) verbatim as a Type0/CIDFontType2 font, which is covered by SIL OFL 1.1 and by `apps/feldexa_app/assets/fonts/PROVENANCE.md`. |
 | Personal data | None. All field values are blank; names, authorities, and addresses are invented (`Musterstadt`, `Musteramt für Bürgerdienste`). |
 | Rights status | Project-generated synthetic content; cleared for repository and product development use. No reliance on § 5 UrhG or any real authority's form licence. |
 | Visible marker | Every page carries `SYNTHETISCHES TESTDOKUMENT – kein amtliches Formular` and a footer with `keine personenbezogenen Daten`. |
@@ -39,6 +39,20 @@ T263 Unicode/Label regression suite (issue #263).
 | Ground truth | `tools/corpus/de-ocr/reference-de.ground-truth.json` (generated from the same declaration): per printed line the verbatim NFC text, NFD spelling, display-space rectangle, role, and special-character inventory, plus the declared label/field roles |
 | Expected OCR | `sf-005.expected-ocr.json` — declared SIMULATED expectations only, not ML Kit output |
 | Changed existing pins | None. `sf-001` remains `22c939cc…`, `sf-004` remains `009c3bab…`; only the catalogue version and the new entries changed |
+
+## Colour-path fixture (`sf-006`, T389G)
+
+`sf-006.pdf` is the additive synthetic colour-path form used by the T389 PASS
+A/B/E/F work and by the colour-vs-existing-path measurement (issue #389).
+
+| Item | Value |
+| --- | --- |
+| Purpose | Exercise PASS A's coloured-form applicability and white-field inventory, PASS B's field masking and raw-luminance handling, and the GT-driven A/B scorer on a colour form the repository owns |
+| Writer | `tools/corpus/synthetic/fixtures.dart` / `pdf_writer.dart`; deterministic RGB fills (`rg`) and base-14 Helvetica, no embedded outline |
+| Design | Strong ocher A4 header band (≥ 25 % of the interior after subtracting the white fields), muted ocher section band inside the same colour cluster, borderless white fields on colour, visible white paper margin, neutral mid-grey table header with dark text, visible `SIMULATED` markers |
+| Ground truth | `catalog.json` entry `sf-006`: 11 display-space field rectangles (text, date with `TT.MM.JJJJ` mask, number, three checkboxes, signature, multiline) |
+| Expected OCR | `sf-006.expected-ocr.json` — declared SIMULATED expectations from the same layout declaration, not ML Kit output |
+| Changed existing pins | None. `sf-001` remains `22c939cc…`, `sf-004` remains `009c3bab…`, and `sf-005` remains `671dd6b8…` |
 
 ## Protected fixture disclosure
 

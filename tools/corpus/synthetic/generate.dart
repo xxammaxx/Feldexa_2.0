@@ -30,13 +30,16 @@ import 'fixtures.dart';
 import 'pdf_writer.dart';
 
 const String generatorVersion = '1.0.0';
-const String catalogVersion = 'fixtures-1.1.0';
+const String catalogVersion = 'fixtures-1.2.0';
 const String generatorPath = 'tools/corpus/synthetic/generate.dart';
 const String generationDate = '2026-11-12';
 
-/// Catalog revision note for the additive German OCR reference (T263).
+/// Catalog revision note for the additive fixtures.
 const String catalogRevisionNote =
-    'fixtures-1.1.0 (2026-11-22, T263): adds sf-005, the German OCR '
+    'fixtures-1.2.0 (2026-11-29, T389G): adds sf-006, the synthetic '
+    'colour-path form with ocher header and section bands, borderless white '
+    'fields on colour, a mid-grey table header, and PASS A/B ground truth. '
+    'fixtures-1.1.0 (2026-11-22, T263) added sf-005, the German OCR '
     'special-character reference with an embedded Noto Sans font and per-line '
     'ground truth. Existing fixture bytes and SHA-256 pins are unchanged.';
 const String canonicalDirectory = 'apps/feldexa_app/assets/fixtures';
@@ -443,8 +446,10 @@ _Outputs _buildOutputs(Directory root) {
           'No real person, real authority form, scan, or font outline is '
           'included. The forms use base-14 Helvetica, except sf-005 which '
           'embeds the project-bundled Noto Sans Regular (SIL OFL 1.1) so the '
-          'real ẞ/€/m²/m³ glyphs exist; every page carries a visible '
-          'synthetic marker.',
+          'real ẞ/€/m²/m³ glyphs exist. sf-006 adds deterministic RGB form '
+          'surfaces (ocher header and section bands, white borderless fields, '
+          'a neutral mid-grey table header) drawn with base-14 Helvetica. '
+          'Every page carries a visible SIMULATED/synthetic marker.',
     },
     'generator': <String, Object?>{
       'path': generatorPath,
