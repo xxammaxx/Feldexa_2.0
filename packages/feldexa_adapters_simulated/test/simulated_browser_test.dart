@@ -107,7 +107,9 @@ void main() {
     'runs the six SIMULATED adapters in Chrome with SIMULATED evidence',
     () async {
       final SimulatedFixtureCatalog catalog = await _loadCatalog();
-      expect(catalog.fixtures.length, 8);
+      // T028 evidence lane: the committed fixtures-1.2.0 catalog carries nine
+      // fixtures (sf-001…sf-006 plus the three failure fixtures).
+      expect(catalog.fixtures.length, 9);
 
       final SimulatedBackend backend = SimulatedBackend();
       final SimulatedDocumentImportAdapter importAdapter =

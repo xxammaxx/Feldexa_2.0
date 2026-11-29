@@ -178,23 +178,24 @@ void main() {
     });
 
     test(
-      'catalogue contains the four editor forms and three failure fixtures',
+      'catalogue contains the six valid forms and three failure fixtures',
       () {
-        final Set<String> ids = _fixtures
+        final List<String> ids = _fixtures
             .map((Map<String, dynamic> fixture) => fixture['id'] as String)
-            .toSet();
-        expect(
-          ids,
-          containsAll(<String>[
-            'sf-001',
-            'sf-002',
-            'sf-003',
-            'sf-004',
-            'sf-protected',
-            'sf-truncated',
-            'sf-not-a-pdf',
-          ]),
-        );
+            .toList(growable: false);
+        // Catalog order is contractual: the generator writes sf-001…sf-006 and
+        // only then the three failure fixtures.
+        expect(ids, <String>[
+          'sf-001',
+          'sf-002',
+          'sf-003',
+          'sf-004',
+          'sf-005',
+          'sf-006',
+          'sf-protected',
+          'sf-truncated',
+          'sf-not-a-pdf',
+        ]);
         expect(_catalog['fixtureCount'], _fixtures.length);
         final Set<String> roles = _fixtures
             .map((Map<String, dynamic> fixture) => fixture['role'] as String)
@@ -231,9 +232,9 @@ void main() {
         .toList(growable: false);
 
     test(
-      'four valid forms cover every field type, rotation, and page-count need',
+      'six valid forms cover every field type, rotation, and page-count need',
       () {
-        expect(valid.length, 5);
+        expect(valid.length, 6);
         expect(
           valid.map((Map<String, dynamic> f) => f['role'] as String).toSet(),
           <String>{'editor', 'navigation', 'geometry', 'fields'},
@@ -292,6 +293,27 @@ void main() {
         expect(text, isNot(contains('/ModDate')));
         expect(text, isNot(contains('/Producer')));
         expect(text, isNot(contains('/Creator')));
+
+        if (id == 'sf-006') {
+          // strokeRect must paint with the stroking colour (`RG`), bracket the
+          // state in q/Q, and never stroke with the nonstroking fill colour.
+          final RegExp frame = RegExp(
+            r'\bq ([\d.]+) ([\d.]+) ([\d.]+) RG [\d.]+ w '
+            r'[\d.]+ [\d.]+ [\d.]+ [\d.]+ re S Q\b',
+          );
+          final List<RegExpMatch> frames = frame.allMatches(text).toList();
+          expect(frames, hasLength(2));
+          for (final RegExpMatch match in frames) {
+            expect(match.group(1), '0.7216');
+            expect(match.group(2), '0.5725');
+            expect(match.group(3), '0.2588');
+          }
+          expect(
+            RegExp(r'\bre S(?! Q)').hasMatch(text),
+            isFalse,
+            reason: 'strokeRect must not stroke with the fill colour',
+          );
+        }
 
         final RegExp pageMarker = RegExp(r'/Type\s*/Page\b');
         final int pdfPageCount = pageMarker.allMatches(text).length;

@@ -36,7 +36,7 @@ Generated outputs:
 - `tools/corpus/synthetic/sf-*.pdf` (byte-identical copies for `adb push`)
 
 The canonical files are the source of truth. The integrity test requires all
-three copies to match; `--check` verifies all 37 generated files (the number is
+three copies to match; `--check` verifies all 42 generated files (the number is
 the one `dart run tools/corpus/synthetic/generate.dart --check` reports).
 Because the canonical directory is not declared under `flutter.assets`, no
 fixture bytes can enter a production Android APK/AAB.
@@ -46,6 +46,38 @@ by `make_acroform_fixture.py` and registered in the separate
 `apps/feldexa_app/assets/fixtures/catalog-acroform.json` (checked by
 `apps/feldexa_app/test/acroform_fixture_catalog_test.dart`), so the byte-checked
 generated catalogue and its per-entry pins stay untouched.
+
+## Colour-path fixture (T389G)
+
+`sf-006` is the additive synthetic colour-path form for PASS A/B/E/F. It uses
+the same deterministic writer with two small primitives added for RGB form
+surfaces (`PdfPage.fillRect`, `PdfPage.strokeRect`, and an optional `colour` on
+`PdfPage.text`). The default grey path is unchanged, so every earlier fixture
+keeps its bytes and SHA-256 pin.
+
+The layout is deliberately shaped for the recognition contracts; the numbers
+below are the PASS A defaults in
+`packages/feldexa_recognition/lib/src/color_field_inventory.dart`
+(`formBackgroundMinShare = 0.25`, `formClusterCoherenceDistance = 48`,
+`absoluteLightLuminanceMin = 170`) and PASS B's documented raw dark-band
+threshold (Rec.601 luminance 140, compared with a strict `<`). They are
+reproducible from the committed PDF, so a reader can verify the design without
+a run-local report:
+
+| Constraint | Value in `sf-006` |
+| --- | --- |
+| White paper margin | 36 pt on every side; the header band is `x = 36…559.28`, `y = 36…344` |
+| Coherent coloured header | Header `#C8A24A` (200,162,74) covers 30.2 % of the A4 interior after subtracting the white fields; the whole chromatic form surface is 43.3 % (page 1) / 35.0 % (page 2), above the 25 % floor, at 98.7 % / 99.0 % cluster coherence |
+| Colour cluster | Section band `#B89242` (184,146,66) is 24 RGB units from the header colour, inside the 48 RGB cluster distance |
+| Borderless white fields on colour | All 11 ground-truth inputs are `#FFFFFF` `fillRect` surfaces without a stroke; each sits inside an ocher band, so the PASS A ring filter and PASS B field masking both apply |
+| Mid-grey raw cell | Table header `#999999` (153) carries dark text; it is above the 140 dark-band threshold and below the 170 light-mask floor, so it is not a light field |
+| Dark-band gap | Header luminance 163 and section-band luminance 148 leave a margin of 23 / 8 levels above the 140 dark-band threshold; no surface is darker than 140, so PASS B's strict `< 140` inversion test stays false |
+| Info box | `#F0F0F0` tint with an 0.8 pt ocher `RG` frame (`strokeRect` emits `q … S Q`), 110 pt tall, so all five note lines stay inside the frame |
+| Visible marker | `SIMULATED` appears in the masthead and footer on both pages |
+
+`fillRect` emits the nonstroking `rg` operator; `strokeRect` emits the stroking
+`RG` operator and brackets the state in `q … Q`, so frames render in the
+declared ocher instead of the PDF default black.
 
 ## Web runtime check
 
