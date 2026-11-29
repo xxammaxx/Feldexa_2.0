@@ -141,61 +141,7 @@ _Outputs _buildOutputs(Directory root) {
   final List<Map<String, Object?>> fixtures = <Map<String, Object?>>[];
 
   for (final FormFixture form in forms) {
-    final Uint8List pdf = form.document().build();
-    final String sha256 = sha256Hex(pdf);
-    final Map<String, Object?> ocr = <String, Object?>{
-      'schemaVersion': 1,
-      'fixtureId': form.id,
-      'language': 'de',
-      'evidenceClass': 'simulated',
-      'generatorVersion': generatorVersion,
-      'pages': form.ocrPages().map((OcrPage page) => page.toJson()).toList(),
-    };
-    final Uint8List ocrBytes = _jsonBytes(ocr);
-    final int blockCount = form.ocrPages().fold<int>(
-      0,
-      (int total, OcrPage page) => total + page.blocks.length,
-    );
-
-    files['$canonicalDirectory/${form.id}.pdf'] = pdf;
-    files['$corpusDirectory/${form.id}.pdf'] = pdf;
-    files['$canonicalDirectory/${form.id}.expected-ocr.json'] = ocrBytes;
-
-    fixtures.add(<String, Object?>{
-      'id': form.id,
-      'kind': 'synthetic',
-      'role': form.role,
-      'status': 'valid',
-      'title': form.title,
-      'description': form.description,
-      'path': '${form.id}.pdf',
-      'assetPath': '$canonicalDirectory/${form.id}.pdf',
-      'corpusPath': '$corpusDirectory/${form.id}.pdf',
-      'sha256': sha256,
-      'sizeBytes': pdf.length,
-      'pageCount': form.pages.length,
-      'provenance': _provenance(form.title),
-      'synthetic': _synthetic(),
-      'strata': form.strata,
-      'pages': _pageJson(form),
-      'groundTruth': <String, Object?>{
-        'notes':
-            'Explicit display-space rectangles; independent of the generator '
-            'layout estimate. Rects are the blank input regions, not labels.',
-        'fields': form.pages
-            .expand((FormPage page) => page.fields)
-            .map((GtField field) => field.toJson())
-            .toList(),
-      },
-      'expectedOcr': <String, Object?>{
-        'path': '${form.id}.expected-ocr.json',
-        'schemaVersion': 1,
-        'language': 'de',
-        'pageCount': form.pages.length,
-        'blockCount': blockCount,
-      },
-      'expectedError': null,
-    });
+    _appendFormFixture(form, files, fixtures);
   }
 
   // T263: additive German OCR special-character reference (`sf-005`).
@@ -282,6 +228,11 @@ _Outputs _buildOutputs(Directory root) {
     },
     'expectedError': null,
   });
+
+  // T389G: sf-006 is appended after the T263 sf-005 reference so the catalog
+  // keeps the documented ID order sf-001…sf-006.
+  final FormFixture colourForm = buildColourFormFixture();
+  _appendFormFixture(colourForm, files, fixtures);
 
   final _ProtectedFixture protected = _buildProtectedFixture();
   final Uint8List protectedPdf = protected.document.build();
@@ -494,8 +445,76 @@ _Outputs _buildOutputs(Directory root) {
     files['$webDirectory/$name'] = entry.value;
   }
 
-  _verifyDeterminism(forms, protected, primaryPdf, truncated, notPdf);
+  _verifyDeterminism(
+    <FormFixture>[...forms, colourForm],
+    protected,
+    primaryPdf,
+    truncated,
+    notPdf,
+  );
   return _Outputs(files, catalogBytes);
+}
+
+void _appendFormFixture(
+  FormFixture form,
+  Map<String, Uint8List> files,
+  List<Map<String, Object?>> fixtures,
+) {
+  final Uint8List pdf = form.document().build();
+  final String sha256 = sha256Hex(pdf);
+  final Map<String, Object?> ocr = <String, Object?>{
+    'schemaVersion': 1,
+    'fixtureId': form.id,
+    'language': 'de',
+    'evidenceClass': 'simulated',
+    'generatorVersion': generatorVersion,
+    'pages': form.ocrPages().map((OcrPage page) => page.toJson()).toList(),
+  };
+  final Uint8List ocrBytes = _jsonBytes(ocr);
+  final int blockCount = form.ocrPages().fold<int>(
+    0,
+    (int total, OcrPage page) => total + page.blocks.length,
+  );
+
+  files['$canonicalDirectory/${form.id}.pdf'] = pdf;
+  files['$corpusDirectory/${form.id}.pdf'] = pdf;
+  files['$canonicalDirectory/${form.id}.expected-ocr.json'] = ocrBytes;
+
+  fixtures.add(<String, Object?>{
+    'id': form.id,
+    'kind': 'synthetic',
+    'role': form.role,
+    'status': 'valid',
+    'title': form.title,
+    'description': form.description,
+    'path': '${form.id}.pdf',
+    'assetPath': '$canonicalDirectory/${form.id}.pdf',
+    'corpusPath': '$corpusDirectory/${form.id}.pdf',
+    'sha256': sha256,
+    'sizeBytes': pdf.length,
+    'pageCount': form.pages.length,
+    'provenance': _provenance(form.title),
+    'synthetic': _synthetic(),
+    'strata': form.strata,
+    'pages': _pageJson(form),
+    'groundTruth': <String, Object?>{
+      'notes':
+          'Explicit display-space rectangles; independent of the generator '
+          'layout estimate. Rects are the blank input regions, not labels.',
+      'fields': form.pages
+          .expand((FormPage page) => page.fields)
+          .map((GtField field) => field.toJson())
+          .toList(),
+    },
+    'expectedOcr': <String, Object?>{
+      'path': '${form.id}.expected-ocr.json',
+      'schemaVersion': 1,
+      'language': 'de',
+      'pageCount': form.pages.length,
+      'blockCount': blockCount,
+    },
+    'expectedError': null,
+  });
 }
 
 void _verifyDeterminism(

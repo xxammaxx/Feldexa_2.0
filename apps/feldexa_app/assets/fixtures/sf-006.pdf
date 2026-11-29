@@ -16,7 +16,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Rotate 0 /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 3482 >>
+<< /Length 3486 >>
 stream
 q 0.7843 0.6353 0.2902 rg 36 497.89 523.28 308 re f Q
 0.15 g 0.9 w 56.7 759.89 m 538.58 759.89 l S
@@ -37,7 +37,7 @@ q 1 1 1 rg 180 585.89 200 20 re f Q
 0.1098 0.1098 0.1098 rg BT /F1 10 Tf 1 0 0 1 56.7 558.89 Tm (Geburtsort) Tj ET
 q 1 1 1 rg 180 551.89 348.58 20 re f Q
 0.1098 0.1098 0.1098 rg BT /F1 8 Tf 1 0 0 1 56.7 523.49 Tm (Bitte in Druckbuchstaben ausf\374llen \226 die wei\337en Felder sind rahmenlos.) Tj ET
-q 0.6902 0.5412 0.2353 rg 36 331.89 523.28 150 re f Q
+q 0.7216 0.5725 0.2588 rg 36 331.89 523.28 150 re f Q
 0.1098 0.1098 0.1098 rg BT /F2 11 Tf 1 0 0 1 56.7 461.09 Tm (2. Betrag und Zahlungsart) Tj ET
 0.1098 0.1098 0.1098 rg BT /F1 10 Tf 1 0 0 1 56.7 432.89 Tm (Betrag in \200) Tj ET
 q 1 1 1 rg 180 425.89 160 20 re f Q
@@ -50,8 +50,8 @@ q 1 1 1 rg 450 399.89 12 12 re f Q
 0.1098 0.1098 0.1098 rg BT /F1 9 Tf 1 0 0 1 468 405.69 Tm (Lastschrift) Tj ET
 0.1098 0.1098 0.1098 rg BT /F1 10 Tf 1 0 0 1 56.7 359.89 Tm (Unterschrift) Tj ET
 q 1 1 1 rg 180 341.89 348.58 36 re f Q
-q 0.9412 0.9412 0.9412 rg 36 211.89 523.28 100 re f Q
-0.6902 0.5412 0.2353 rg 0.8 w 36 211.89 523.28 100 re S
+q 0.9412 0.9412 0.9412 rg 36 201.89 523.28 110 re f Q
+q 0.7216 0.5725 0.2588 RG 0.8 w 36 201.89 523.28 110 re S Q
 0.1098 0.1098 0.1098 rg BT /F2 10 Tf 1 0 0 1 56.7 289.89 Tm (Hinweise zum Musterformular) Tj ET
 0.1098 0.1098 0.1098 rg BT /F1 9 Tf 1 0 0 1 56.7 270.69 Tm (Dieses Dokument ist ein synthetisches Testformular \(SIMULATED\).) Tj ET
 0.1098 0.1098 0.1098 rg BT /F1 9 Tf 1 0 0 1 56.7 254.69 Tm (Es enth\344lt keine personenbezogenen Daten und bildet kein amtliches) Tj ET
@@ -68,7 +68,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Rotate 0 /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
 endobj
 8 0 obj
-<< /Length 2778 >>
+<< /Length 2782 >>
 stream
 q 0.7843 0.6353 0.2902 rg 36 497.89 523.28 308 re f Q
 0.15 g 0.9 w 56.7 759.89 m 538.58 759.89 l S
@@ -83,11 +83,11 @@ q 0.7843 0.6353 0.2902 rg 36 497.89 523.28 308 re f Q
 q 1 1 1 rg 180 593.89 348.58 80 re f Q
 0.1098 0.1098 0.1098 rg BT /F1 10 Tf 1 0 0 1 56.7 558.89 Tm (Aktenzeichen) Tj ET
 q 1 1 1 rg 180 551.89 200 20 re f Q
-q 0.6902 0.5412 0.2353 rg 36 421.89 523.28 60 re f Q
+q 0.7216 0.5725 0.2588 rg 36 421.89 523.28 60 re f Q
 0.1098 0.1098 0.1098 rg BT /F2 11 Tf 1 0 0 1 56.7 459.09 Tm (4. Aufstellung der Kosten \(fiktiv\)) Tj ET
 0.1098 0.1098 0.1098 rg BT /F1 8 Tf 1 0 0 1 440 459.49 Tm (Betr\344ge in Euro) Tj ET
 q 0.6 0.6 0.6 rg 36 363.89 523.28 28 re f Q
-0.6902 0.5412 0.2353 rg 0.8 w 36 285.89 523.28 106 re S
+q 0.7216 0.5725 0.2588 RG 0.8 w 36 285.89 523.28 106 re S Q
 0.25 g 0.6 w 126 391.89 m 126 285.89 l S
 0.25 g 0.6 w 439.28 391.89 m 439.28 285.89 l S
 0.25 g 0.6 w 36 363.89 m 559.28 363.89 l S
@@ -122,10 +122,10 @@ xref
 0000000245 00000 n 
 0000000347 00000 n 
 0000000499 00000 n 
-0000004033 00000 n 
-0000004185 00000 n 
+0000004037 00000 n 
+0000004189 00000 n 
 trailer
 << /Size 9 /Root 1 0 R /ID [<46454C44455841464958545552453031> <46454C44455841464958545552453031>] >>
 startxref
-7015
+7023
 %%EOF

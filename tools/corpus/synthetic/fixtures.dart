@@ -321,17 +321,9 @@ class FormPage {
     double maskSize = 8,
   }) {
     if (type == 'checkbox' || type == 'signature') {
-      throw ArgumentError(
-        'use colourCheckbox()/colourSignature() for $type',
-      );
+      throw ArgumentError('use colourCheckbox()/colourSignature() for $type');
     }
-    text(
-      label,
-      labelX,
-      labelY ?? y + 5,
-      size: labelSize,
-      colour: labelColour,
-    );
+    text(label, labelX, labelY ?? y + 5, size: labelSize, colour: labelColour);
     page.fillRect(x, y, width, height, PdfColor.white);
     fields.add(
       GtField(
@@ -454,15 +446,23 @@ class FormFixture {
 const double a4Width = 595.28;
 const double a4Height = 841.89;
 
-/// Builds the four representative Web-development forms.
+/// Builds the four representative Web-development forms (`sf-001`…`sf-004`).
+///
+/// `sf-006` (T389G) is generated separately by [buildColourFormFixture] and
+/// appended after the T263 `sf-005` reference, so the catalog keeps the
+/// documented ID order `sf-001`…`sf-006`.
 List<FormFixture> buildFormFixtures() {
   return <FormFixture>[
     _buildMeldebescheinigung(),
     _buildMerkblatt(),
     _buildGeometryReference(),
     _buildFieldReference(),
-    _buildColourForm(),
   ];
+}
+
+/// Builds the additive colour-path form `sf-006` (T389G).
+FormFixture buildColourFormFixture() {
+  return _buildColourForm();
 }
 
 FormFixture _buildMeldebescheinigung() {
@@ -928,23 +928,28 @@ FormFixture _buildFieldReference() {
 
 /// The additive colour-path fixture (T389G, PASS A/B/E/F).
 ///
-/// Design constraints come from `reports/t389/CORPUS-REALITY.md` and the
-/// PASS A/B contracts:
+/// The verifiable design constraints are recorded in
+/// `tools/corpus/synthetic/README.md` ("Colour-path fixture") and
+/// `apps/feldexa_app/assets/fixtures/PROVENANCE.md`; the numeric limits come
+/// from the PASS A defaults in
+/// `packages/feldexa_recognition/lib/src/color_field_inventory.dart`:
 ///
 /// * a strong ocher header band covers at least 25 % of the A4 interior after
 ///   the borderless white fields are subtracted, so PASS A reports a form
 ///   background instead of a monochrome page;
-/// * a muted ocher section band stays inside PASS A's colour-cluster distance,
-///   so the page keeps one coherent form background;
+/// * a muted ocher section band stays inside PASS A's 48 RGB colour-cluster
+///   distance, so the page keeps one coherent form background;
 /// * every ground-truth input is a white, borderless rectangle surrounded by
 ///   ocher, so PASS A's ring test and PASS B's field masking both apply;
-/// * the ocher luminance stays above PASS B's raw dark-band threshold, so the
-///   form is not inverted, while a neutral mid-grey table header exercises the
-///   raw-luminance case with dark text on grey;
+/// * the header (#C8A24A, Rec.601 L 163) and the section band (#B89242,
+///   Rec.601 L 148) stay above PASS B's raw dark-band threshold (140), while
+///   the neutral mid-grey table header (#999999, L 153) sits below the 170
+///   light-mask floor, so the fixture exercises both sides of the dark-band
+///   gap with dark text on grey;
 /// * a visible white paper margin remains around every coloured surface.
 FormFixture _buildColourForm() {
   const PdfColor headerOcher = PdfColor(200, 162, 74);
-  const PdfColor sectionOcher = PdfColor(176, 138, 60);
+  const PdfColor sectionOcher = PdfColor(184, 146, 66);
   const PdfColor ink = PdfColor(28, 28, 28);
   const PdfColor paperTint = PdfColor(240, 240, 240);
   const PdfColor midGrey = PdfColor(153, 153, 153);
@@ -1128,8 +1133,8 @@ FormFixture _buildColourForm() {
     labelColour: ink,
   );
 
-  page1.page.fillRect(36, 530, bandWidth, 100, paperTint);
-  page1.page.strokeRect(36, 530, bandWidth, 100, sectionOcher, widthPt: 0.8);
+  page1.page.fillRect(36, 530, bandWidth, 110, paperTint);
+  page1.page.strokeRect(36, 530, bandWidth, 110, sectionOcher, widthPt: 0.8);
   page1.text(
     'Hinweise zum Musterformular',
     56.7,
@@ -1158,14 +1163,7 @@ FormFixture _buildColourForm() {
   );
   paintBand(page2);
   paintMasthead(page2, 'Seite 2 – Bemerkung und Kostenaufstellung');
-  page2.text(
-    '3. Bemerkung',
-    56.7,
-    150,
-    size: 11,
-    bold: true,
-    colour: ink,
-  );
+  page2.text('3. Bemerkung', 56.7, 150, size: 11, bold: true, colour: ink);
   page2.colourField(
     id: 'p1-bemerkung',
     label: 'Bemerkung',
@@ -1273,12 +1271,7 @@ FormFixture _buildColourForm() {
   for (int row = 0; row < rows.length; row++) {
     final double y = tableTop + headerRowHeight + row * dataRowHeight + 8;
     page2.text(rows[row][0], tableLeft + 8, y, size: 9);
-    page2.text(
-      rows[row][1],
-      tableLeft + firstColumn + 8,
-      y,
-      size: 9,
-    );
+    page2.text(rows[row][1], tableLeft + firstColumn + 8, y, size: 9);
     page2.text(
       rows[row][2],
       tableLeft + firstColumn + secondColumn + 8,

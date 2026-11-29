@@ -16,7 +16,7 @@
 | Third-party font outlines | `sf-001`…`sf-004`, `sf-006`, `sf-protected`, `sf-truncated`, and `sf-not-a-pdf` reference the base-14 Helvetica family by name; no TTF is embedded. `sf-005` embeds the project-bundled **Noto Sans Regular** (`apps/feldexa_app/assets/fonts/NotoSans-Regular.ttf`, SHA-256 `97eaf07030b89da4eceace86b12f4d7debb3cb212082c3938803eac7111221c9`) verbatim as a Type0/CIDFontType2 font, which is covered by SIL OFL 1.1 and by `apps/feldexa_app/assets/fonts/PROVENANCE.md`. |
 | Personal data | None. All field values are blank; names, authorities, and addresses are invented (`Musterstadt`, `Musteramt für Bürgerdienste`). |
 | Rights status | Project-generated synthetic content; cleared for repository and product development use. No reliance on § 5 UrhG or any real authority's form licence. |
-| Visible marker | Every page carries `SYNTHETISCHES TESTDOKUMENT – kein amtliches Formular` and a footer with `keine personenbezogenen Daten`. |
+| Visible marker | Every page carries a `SIMULATED`/synthetic marker and a footer with `keine personenbezogenen Daten`; `sf-006` uses `SIMULATED – Synthetisches Testdokument – kein amtliches Formular – keine personenbezogenen Daten`. |
 | Legal basis recorded in catalog | `synthetic; project-generated fictional content, no third-party work.` |
 
 No real German authority form is mimicked closely enough to create a rights or
@@ -49,7 +49,7 @@ A/B/E/F work and by the colour-vs-existing-path measurement (issue #389).
 | --- | --- |
 | Purpose | Exercise PASS A's coloured-form applicability and white-field inventory, PASS B's field masking and raw-luminance handling, and the GT-driven A/B scorer on a colour form the repository owns |
 | Writer | `tools/corpus/synthetic/fixtures.dart` / `pdf_writer.dart`; deterministic RGB fills (`rg`) and base-14 Helvetica, no embedded outline |
-| Design | Strong ocher A4 header band (≥ 25 % of the interior after subtracting the white fields), muted ocher section band inside the same colour cluster, borderless white fields on colour, visible white paper margin, neutral mid-grey table header with dark text, visible `SIMULATED` markers |
+| Design | Strong ocher A4 header band (`#C8A24A`, ≥ 25 % of the interior after subtracting the white fields), muted ocher section band (`#B89242`, 24 RGB from the header, inside the 48 RGB cluster), borderless white fields on colour, visible 36 pt white paper margin, neutral mid-grey table header (`#999999`, above the 140 dark-band threshold and below the 170 light-mask floor) with dark text, visible `SIMULATED` markers. Constraints and numbers: `tools/corpus/synthetic/README.md` §Colour-path fixture |
 | Ground truth | `catalog.json` entry `sf-006`: 11 display-space field rectangles (text, date with `TT.MM.JJJJ` mask, number, three checkboxes, signature, multiline) |
 | Expected OCR | `sf-006.expected-ocr.json` — declared SIMULATED expectations from the same layout declaration, not ML Kit output |
 | Changed existing pins | None. `sf-001` remains `22c939cc…`, `sf-004` remains `009c3bab…`, and `sf-005` remains `671dd6b8…` |

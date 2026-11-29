@@ -17,9 +17,9 @@ import 'crypto.dart';
 
 /// A deterministic RGB colour for synthetic form surfaces.
 ///
-/// Values are 0..255 per channel and are rendered as PDF `rg` operators. The
-/// default grey path is untouched, so fixtures that do not pass a colour emit
-/// exactly the same bytes as before.
+/// Values are 0..255 per channel and are rendered as PDF `rg` (fill) or `RG`
+/// (stroke) operators. The default grey path is untouched, so fixtures that do
+/// not pass a colour emit exactly the same bytes as before.
 class PdfColor {
   const PdfColor(this.red, this.green, this.blue)
     : assert(red >= 0 && red <= 255),
@@ -143,6 +143,11 @@ class PdfPage {
   }
 
   /// Strokes a display-space rectangle with [colour] and no fill.
+  ///
+  /// `S` paints with the *stroking* colour, so this emits `RG`, not the
+  /// nonstroking `rg` used by fills and text. The operation is wrapped in
+  /// `q ... S Q`, so neither the colour nor the line width leaks into later
+  /// operations.
   void strokeRect(
     double x,
     double y,
@@ -153,9 +158,9 @@ class PdfPage {
   }) {
     final _PdfRect pdfRect = _displayRectToPdf(x, y, width, height);
     _operations.add(
-      '${_rgbColor(colour)} ${_n(widthPt)} w '
+      'q ${_rgbStrokeColor(colour)} ${_n(widthPt)} w '
       '${_n(pdfRect.x)} ${_n(pdfRect.y)} ${_n(pdfRect.width)} '
-      '${_n(pdfRect.height)} re S',
+      '${_n(pdfRect.height)} re S Q',
     );
   }
 
@@ -378,6 +383,11 @@ String _color(double gray) {
 String _rgbColor(PdfColor colour) {
   return '${_n(colour.red / 255)} ${_n(colour.green / 255)} '
       '${_n(colour.blue / 255)} rg';
+}
+
+String _rgbStrokeColor(PdfColor colour) {
+  return '${_n(colour.red / 255)} ${_n(colour.green / 255)} '
+      '${_n(colour.blue / 255)} RG';
 }
 
 String _n(double value) {
