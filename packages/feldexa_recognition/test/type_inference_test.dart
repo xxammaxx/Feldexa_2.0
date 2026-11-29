@@ -575,7 +575,7 @@ void main() {
 
     test('the sf-001 arrangement types only the mask\'s own row as date', () {
       // Page points of `sf-001` page 1: the `TT.MM.JJJJ` mask sits on the
-      // `Geburtsdatum` row, 7 pt right of that field. Its 21.25 pt / 20.35 pt
+      // `Geburtsdatum` row, 7 pt right of that field. Its 21.25 pt / 20.1 pt
       // row gaps to `Vorname` and `Geburtsort` are inside the 24 pt radius, so
       // rule 4 used to type those two fields as date (#335). The fields are
       // wide enough that the mask column (497 pt) lies beyond all three field
