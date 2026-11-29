@@ -1,0 +1,8 @@
+head=a3ff61688fe696bc0c66e2aa4f001c6d4cb7ee40
+tree=a691f9c08f92562bdcc937bc6d70f0f7a92ad81d
+branch=xxammaxx/t389-pass-f
+subject=test(t389): add the T389F A/B measurement harness
+status_porcelain:
+test_sha256=ce7680df04755c10deefc12ee2a9dd83c8acb782e4a7e4a140d982088682d6be
+driver_sha256=3cfd3363a793f18d78e33fea4d0c6991aba87836710c597524bfe649e0dc009b
+flutter=Flutter 3.47.7 • channel stable • https://github.com/flutter/flutter.git

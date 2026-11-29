@@ -1,0 +1,4 @@
+{"compute_slot": "ACQUIRED", "resources": ["/tmp/orca-maintainer-heavy-1000.lock", "/tmp/pi-maintainer-io-1000.lock"], "uid": 1000}
+Analyzing t389_ab_core.dart, t389_ab_measurement.dart, t389_ab_core_test.dart...
+No issues found!
+{"compute_slot": "SETTLED", "exit_code": 0, "launcher_exit_code": 0, "adopted_failures": []}

@@ -1,0 +1,1146 @@
+{
+  "tool": "tools/evaluation/t389_ab_measurement.dart",
+  "issue": 389,
+  "task": "T389F",
+  "evidenceClass": "NONE (host: one Poppler 200 DPI rendering per page, productive stage and colour composition, committed fixture OCR injected as a measurement stand-in for ML Kit)",
+  "mode": "both",
+  "repeat": 5,
+  "dpi": 200,
+  "rule": {
+    "strictIou": 0.5,
+    "bestPerField": "highest IoU at or above strictIou, id tie-break",
+    "strictType": "chosen suggestion proposedType == declared type",
+    "strictFp": "every suggestion that is not a strict match",
+    "bestCase": "any suggestion at IoU >= strictIou with the declared type"
+  },
+  "inputs": {
+    "catalogSha256": "cb232e59292b06831c648e6948fa0299dff5cd51d76d380f1267c9a30c075e38",
+    "ocrSha256": {
+      "sf-001": "7acc4192582f2e75841de1b25370d6968fd4e713e364f96e02e37cc6ad6b31e5",
+      "sf-006": "f969f91380623c10dd19968035455c371da3faf213cc3a74a352ec40477355a8"
+    },
+    "pages": {
+      "sf-001": [
+        {
+          "sha256": "132827ff3dffffd9ae90e3a9aa284ab45a344520bc6f5c52191d450bf6c78d98"
+        },
+        {
+          "sha256": "4235673d5117d1f8af85d63fc88c34802ad37ba0ccbf03ded0efaa5bcfdd0f62"
+        }
+      ],
+      "sf-006": [
+        {
+          "sha256": "5545f0b17caf7ba448b01b03617389f69a9d49c66ea1cfae130e76297b30e558"
+        },
+        {
+          "sha256": "b6560ce71051af56ff3d6b905632d29b2c20d53a57852e4b2301a048656f5ce0"
+        }
+      ]
+    }
+  },
+  "process": {
+    "isolated": true,
+    "production": {
+      "isolated": false,
+      "currentRssBytes": 325902336,
+      "maxRssBytes": 365105152
+    },
+    "color": {
+      "isolated": false,
+      "currentRssBytes": 360136704,
+      "maxRssBytes": 410595328
+    }
+  },
+  "fixtures": [
+    {
+      "id": "sf-001",
+      "pages": [
+        {
+          "pageIndex": 0,
+          "raster": {
+            "width": 1654,
+            "height": 2339,
+            "ppmSha256": "132827ff3dffffd9ae90e3a9aa284ab45a344520bc6f5c52191d450bf6c78d98",
+            "graySha256": "a94a398f022629ef2c10cd77d5cf2ffa2b1f0677e5013774bd08eb0f4e80a841"
+          },
+          "paths": {
+            "production": {
+              "suggestions": 18,
+              "suggestionsSha256": "b847aabbb71fc2c342baa0127aa8895c54e3ffb958096cf2f550131f30061be2",
+              "runtimeP50Ms": 303.88,
+              "runtimeSamplesMs": [
+                551.233,
+                437.417,
+                295.549,
+                303.88,
+                286.802
+              ],
+              "score": {
+                "suggestions": 18,
+                "strict": {
+                  "tp": 12,
+                  "fn": 1,
+                  "fp": 6,
+                  "bestCase": 12,
+                  "precision": 0.666667,
+                  "recall": 0.923077,
+                  "f1": 0.774194
+                },
+                "label": {
+                  "correct": 9,
+                  "total": 12,
+                  "accuracy": 0.75
+                },
+                "position": {
+                  "meanIouStrict": 0.932753,
+                  "meanIouMatched": 0.907137,
+                  "matchedFields": 13
+                },
+                "duplicates": 0,
+                "fields": [
+                  {
+                    "id": "p0-familienname",
+                    "declaredType": "text",
+                    "suggestionId": "s_p0_0004",
+                    "suggestionType": "text",
+                    "iou": 0.958792,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-vorname",
+                    "declaredType": "text",
+                    "suggestionId": "s_p0_0005",
+                    "suggestionType": "text",
+                    "iou": 0.972203,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-geburtsdatum",
+                    "declaredType": "date",
+                    "suggestionId": "s_p0_0006",
+                    "suggestionType": "date",
+                    "iou": 0.958792,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-geburtsort",
+                    "declaredType": "text",
+                    "suggestionId": "s_p0_0007",
+                    "suggestionType": "text",
+                    "iou": 0.945562,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-staatsangehoerigkeit",
+                    "declaredType": "text",
+                    "suggestionId": "s_p0_0008",
+                    "suggestionType": "text",
+                    "iou": 0.958792,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-strasse",
+                    "declaredType": "text",
+                    "suggestionId": "s_p0_0009",
+                    "suggestionType": "text",
+                    "iou": 0.945562,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-plz",
+                    "declaredType": "text",
+                    "suggestionId": "s_p0_0010",
+                    "suggestionType": "text",
+                    "iou": 0.972203,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-ort",
+                    "declaredType": "text",
+                    "suggestionId": "s_p0_0011",
+                    "suggestionType": "text",
+                    "iou": 0.945562,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-geschlecht-weiblich",
+                    "declaredType": "checkbox",
+                    "suggestionId": "s_p0_0013",
+                    "suggestionType": "checkbox",
+                    "iou": 0.855625,
+                    "strict": true,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p0-geschlecht-maennlich",
+                    "declaredType": "checkbox",
+                    "suggestionId": "s_p0_0014",
+                    "suggestionType": "checkbox",
+                    "iou": 0.867188,
+                    "strict": true,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p0-geschlecht-divers",
+                    "declaredType": "checkbox",
+                    "suggestionId": "s_p0_0015",
+                    "suggestionType": "checkbox",
+                    "iou": 0.867188,
+                    "strict": true,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p0-datum",
+                    "declaredType": "date",
+                    "suggestionId": "s_p0_0016",
+                    "suggestionType": "date",
+                    "iou": 0.945562,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-unterschrift",
+                    "declaredType": "signature",
+                    "suggestionId": "s_p0_0017",
+                    "suggestionType": "text",
+                    "iou": 0.59975,
+                    "strict": false,
+                    "labelMatch": false
+                  }
+                ]
+              }
+            },
+            "color": {
+              "suggestions": 18,
+              "suggestionsSha256": "b847aabbb71fc2c342baa0127aa8895c54e3ffb958096cf2f550131f30061be2",
+              "runtimeP50Ms": 544.899,
+              "runtimeSamplesMs": [
+                1107.319,
+                798.319,
+                544.899,
+                541.757,
+                542.546
+              ],
+              "score": {
+                "suggestions": 18,
+                "strict": {
+                  "tp": 12,
+                  "fn": 1,
+                  "fp": 6,
+                  "bestCase": 12,
+                  "precision": 0.666667,
+                  "recall": 0.923077,
+                  "f1": 0.774194
+                },
+                "label": {
+                  "correct": 9,
+                  "total": 12,
+                  "accuracy": 0.75
+                },
+                "position": {
+                  "meanIouStrict": 0.932753,
+                  "meanIouMatched": 0.907137,
+                  "matchedFields": 13
+                },
+                "duplicates": 0,
+                "fields": [
+                  {
+                    "id": "p0-familienname",
+                    "declaredType": "text",
+                    "suggestionId": "s_p0_0004",
+                    "suggestionType": "text",
+                    "iou": 0.958792,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-vorname",
+                    "declaredType": "text",
+                    "suggestionId": "s_p0_0005",
+                    "suggestionType": "text",
+                    "iou": 0.972203,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-geburtsdatum",
+                    "declaredType": "date",
+                    "suggestionId": "s_p0_0006",
+                    "suggestionType": "date",
+                    "iou": 0.958792,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-geburtsort",
+                    "declaredType": "text",
+                    "suggestionId": "s_p0_0007",
+                    "suggestionType": "text",
+                    "iou": 0.945562,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-staatsangehoerigkeit",
+                    "declaredType": "text",
+                    "suggestionId": "s_p0_0008",
+                    "suggestionType": "text",
+                    "iou": 0.958792,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-strasse",
+                    "declaredType": "text",
+                    "suggestionId": "s_p0_0009",
+                    "suggestionType": "text",
+                    "iou": 0.945562,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-plz",
+                    "declaredType": "text",
+                    "suggestionId": "s_p0_0010",
+                    "suggestionType": "text",
+                    "iou": 0.972203,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-ort",
+                    "declaredType": "text",
+                    "suggestionId": "s_p0_0011",
+                    "suggestionType": "text",
+                    "iou": 0.945562,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-geschlecht-weiblich",
+                    "declaredType": "checkbox",
+                    "suggestionId": "s_p0_0013",
+                    "suggestionType": "checkbox",
+                    "iou": 0.855625,
+                    "strict": true,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p0-geschlecht-maennlich",
+                    "declaredType": "checkbox",
+                    "suggestionId": "s_p0_0014",
+                    "suggestionType": "checkbox",
+                    "iou": 0.867188,
+                    "strict": true,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p0-geschlecht-divers",
+                    "declaredType": "checkbox",
+                    "suggestionId": "s_p0_0015",
+                    "suggestionType": "checkbox",
+                    "iou": 0.867188,
+                    "strict": true,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p0-datum",
+                    "declaredType": "date",
+                    "suggestionId": "s_p0_0016",
+                    "suggestionType": "date",
+                    "iou": 0.945562,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-unterschrift",
+                    "declaredType": "signature",
+                    "suggestionId": "s_p0_0017",
+                    "suggestionType": "text",
+                    "iou": 0.59975,
+                    "strict": false,
+                    "labelMatch": false
+                  }
+                ]
+              },
+              "plan": {
+                "path": "existing",
+                "reason": "monochrome",
+                "usesColorMask": false,
+                "fallsBackToExisting": true,
+                "nativePdfFieldsPrimary": false,
+                "colorSuggestionsAdditive": true
+              },
+              "applied": false,
+              "fault": "none",
+              "colorSuggestions": 0,
+              "replacedExisting": 0
+            }
+          },
+          "identicalOutput": true,
+          "fallbackConfirmed": true
+        },
+        {
+          "pageIndex": 1,
+          "raster": {
+            "width": 1654,
+            "height": 2339,
+            "ppmSha256": "4235673d5117d1f8af85d63fc88c34802ad37ba0ccbf03ded0efaa5bcfdd0f62",
+            "graySha256": "50d7a5a404a56487a6e899ff90f8e93525fa81931a5232afafb23773f8638364"
+          },
+          "paths": {
+            "production": {
+              "suggestions": 37,
+              "suggestionsSha256": "d9eaf467496b2f5d1090770f42ec3e2a993f48967d284cc7bc5f066f655cdce8",
+              "runtimeP50Ms": 297.6,
+              "runtimeSamplesMs": [
+                297.6,
+                292.697,
+                303.73,
+                304.342,
+                293.914
+              ],
+              "score": {
+                "suggestions": 37,
+                "strict": {
+                  "tp": 6,
+                  "fn": 4,
+                  "fp": 31,
+                  "bestCase": 7,
+                  "precision": 0.162162,
+                  "recall": 0.6,
+                  "f1": 0.255319
+                },
+                "label": {
+                  "correct": 4,
+                  "total": 6,
+                  "accuracy": 0.666667
+                },
+                "position": {
+                  "meanIouStrict": 0.916868,
+                  "meanIouMatched": 0.86996,
+                  "matchedFields": 10
+                },
+                "duplicates": 4,
+                "fields": [
+                  {
+                    "id": "p1-grund",
+                    "declaredType": "multiline",
+                    "suggestionId": "s_p1_0003",
+                    "suggestionType": "multiline",
+                    "iou": 0.992696,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p1-betrag-1",
+                    "declaredType": "number",
+                    "suggestionId": "s_p1_0013",
+                    "suggestionType": "number",
+                    "iou": 0.858065,
+                    "strict": true,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p1-betrag-2",
+                    "declaredType": "number",
+                    "suggestionId": "s_p1_0018",
+                    "suggestionType": "text",
+                    "iou": 0.846154,
+                    "strict": false,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p1-betrag-3",
+                    "declaredType": "number",
+                    "suggestionId": "s_p1_0024",
+                    "suggestionType": "text",
+                    "iou": 0.882353,
+                    "strict": false,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p1-betrag-4",
+                    "declaredType": "number",
+                    "suggestionId": "s_p1_0029",
+                    "suggestionType": "text",
+                    "iou": 0.87013,
+                    "strict": false,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p1-zahlung-bar",
+                    "declaredType": "checkbox",
+                    "suggestionId": "s_p1_0030",
+                    "suggestionType": "checkbox",
+                    "iou": 0.867188,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p1-zahlung-ueberweisung",
+                    "declaredType": "checkbox",
+                    "suggestionId": "s_p1_0031",
+                    "suggestionType": "checkbox",
+                    "iou": 0.878906,
+                    "strict": true,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p1-ort",
+                    "declaredType": "text",
+                    "suggestionId": "s_p1_0033",
+                    "suggestionType": "text",
+                    "iou": 0.958792,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p1-datum",
+                    "declaredType": "date",
+                    "suggestionId": "s_p1_0035",
+                    "suggestionType": "date",
+                    "iou": 0.945562,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p1-unterschrift",
+                    "declaredType": "signature",
+                    "suggestionId": "s_p1_0036",
+                    "suggestionType": "text",
+                    "iou": 0.59975,
+                    "strict": false,
+                    "labelMatch": false
+                  }
+                ]
+              }
+            },
+            "color": {
+              "suggestions": 37,
+              "suggestionsSha256": "d9eaf467496b2f5d1090770f42ec3e2a993f48967d284cc7bc5f066f655cdce8",
+              "runtimeP50Ms": 609.991,
+              "runtimeSamplesMs": [
+                557.882,
+                619.526,
+                595.584,
+                609.991,
+                675.662
+              ],
+              "score": {
+                "suggestions": 37,
+                "strict": {
+                  "tp": 6,
+                  "fn": 4,
+                  "fp": 31,
+                  "bestCase": 7,
+                  "precision": 0.162162,
+                  "recall": 0.6,
+                  "f1": 0.255319
+                },
+                "label": {
+                  "correct": 4,
+                  "total": 6,
+                  "accuracy": 0.666667
+                },
+                "position": {
+                  "meanIouStrict": 0.916868,
+                  "meanIouMatched": 0.86996,
+                  "matchedFields": 10
+                },
+                "duplicates": 4,
+                "fields": [
+                  {
+                    "id": "p1-grund",
+                    "declaredType": "multiline",
+                    "suggestionId": "s_p1_0003",
+                    "suggestionType": "multiline",
+                    "iou": 0.992696,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p1-betrag-1",
+                    "declaredType": "number",
+                    "suggestionId": "s_p1_0013",
+                    "suggestionType": "number",
+                    "iou": 0.858065,
+                    "strict": true,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p1-betrag-2",
+                    "declaredType": "number",
+                    "suggestionId": "s_p1_0018",
+                    "suggestionType": "text",
+                    "iou": 0.846154,
+                    "strict": false,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p1-betrag-3",
+                    "declaredType": "number",
+                    "suggestionId": "s_p1_0024",
+                    "suggestionType": "text",
+                    "iou": 0.882353,
+                    "strict": false,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p1-betrag-4",
+                    "declaredType": "number",
+                    "suggestionId": "s_p1_0029",
+                    "suggestionType": "text",
+                    "iou": 0.87013,
+                    "strict": false,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p1-zahlung-bar",
+                    "declaredType": "checkbox",
+                    "suggestionId": "s_p1_0030",
+                    "suggestionType": "checkbox",
+                    "iou": 0.867188,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p1-zahlung-ueberweisung",
+                    "declaredType": "checkbox",
+                    "suggestionId": "s_p1_0031",
+                    "suggestionType": "checkbox",
+                    "iou": 0.878906,
+                    "strict": true,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p1-ort",
+                    "declaredType": "text",
+                    "suggestionId": "s_p1_0033",
+                    "suggestionType": "text",
+                    "iou": 0.958792,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p1-datum",
+                    "declaredType": "date",
+                    "suggestionId": "s_p1_0035",
+                    "suggestionType": "date",
+                    "iou": 0.945562,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p1-unterschrift",
+                    "declaredType": "signature",
+                    "suggestionId": "s_p1_0036",
+                    "suggestionType": "text",
+                    "iou": 0.59975,
+                    "strict": false,
+                    "labelMatch": false
+                  }
+                ]
+              },
+              "plan": {
+                "path": "existing",
+                "reason": "monochrome",
+                "usesColorMask": false,
+                "fallsBackToExisting": true,
+                "nativePdfFieldsPrimary": false,
+                "colorSuggestionsAdditive": true
+              },
+              "applied": false,
+              "fault": "none",
+              "colorSuggestions": 0,
+              "replacedExisting": 0
+            }
+          },
+          "identicalOutput": true,
+          "fallbackConfirmed": true
+        }
+      ],
+      "totals": {
+        "production": {
+          "suggestions": 55,
+          "tp": 18,
+          "fn": 5,
+          "fp": 37,
+          "bestCase": 19,
+          "labelCorrect": 13,
+          "matchedFields": 23,
+          "duplicates": 4,
+          "precision": 0.327,
+          "recall": 0.783,
+          "f1": 0.462,
+          "labelAccuracy": 0.722,
+          "meanIouStrict": 0.927,
+          "meanIouMatched": 0.891,
+          "runtimeP50Ms": 297.6
+        },
+        "color": {
+          "suggestions": 55,
+          "tp": 18,
+          "fn": 5,
+          "fp": 37,
+          "bestCase": 19,
+          "labelCorrect": 13,
+          "matchedFields": 23,
+          "duplicates": 4,
+          "precision": 0.327,
+          "recall": 0.783,
+          "f1": 0.462,
+          "labelAccuracy": 0.722,
+          "meanIouStrict": 0.927,
+          "meanIouMatched": 0.891,
+          "runtimeP50Ms": 544.899
+        }
+      }
+    },
+    {
+      "id": "sf-006",
+      "pages": [
+        {
+          "pageIndex": 0,
+          "raster": {
+            "width": 1654,
+            "height": 2339,
+            "ppmSha256": "5545f0b17caf7ba448b01b03617389f69a9d49c66ea1cfae130e76297b30e558",
+            "graySha256": "28ef0293246877b0997a7d2ecd8db3e39fe3188f86912440dedfed16167a6340"
+          },
+          "paths": {
+            "production": {
+              "suggestions": 14,
+              "suggestionsSha256": "bfff767280e2c0c4dbbf0311a5b345367b12ef2bc6e58280f8f00521bec96159",
+              "runtimeP50Ms": 318.375,
+              "runtimeSamplesMs": [
+                326.069,
+                318.375,
+                323.125,
+                314.874,
+                313.155
+              ],
+              "score": {
+                "suggestions": 14,
+                "strict": {
+                  "tp": 0,
+                  "fn": 9,
+                  "fp": 14,
+                  "bestCase": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "label": {
+                  "correct": 0,
+                  "total": 0,
+                  "accuracy": 0.0
+                },
+                "position": {
+                  "meanIouStrict": 0.0,
+                  "meanIouMatched": 0.0,
+                  "matchedFields": 0
+                },
+                "duplicates": 0,
+                "fields": [
+                  {
+                    "id": "p0-familienname",
+                    "declaredType": "text",
+                    "suggestionId": null,
+                    "suggestionType": null,
+                    "iou": 0.0,
+                    "strict": false,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p0-vorname",
+                    "declaredType": "text",
+                    "suggestionId": null,
+                    "suggestionType": null,
+                    "iou": 0.0,
+                    "strict": false,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p0-geburtsdatum",
+                    "declaredType": "date",
+                    "suggestionId": null,
+                    "suggestionType": null,
+                    "iou": 0.0,
+                    "strict": false,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p0-geburtsort",
+                    "declaredType": "text",
+                    "suggestionId": null,
+                    "suggestionType": null,
+                    "iou": 0.0,
+                    "strict": false,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p0-betrag",
+                    "declaredType": "number",
+                    "suggestionId": null,
+                    "suggestionType": null,
+                    "iou": 0.0,
+                    "strict": false,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p0-zahlung-bar",
+                    "declaredType": "checkbox",
+                    "suggestionId": null,
+                    "suggestionType": null,
+                    "iou": 0.0,
+                    "strict": false,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p0-zahlung-ueberweisung",
+                    "declaredType": "checkbox",
+                    "suggestionId": null,
+                    "suggestionType": null,
+                    "iou": 0.0,
+                    "strict": false,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p0-zahlung-lastschrift",
+                    "declaredType": "checkbox",
+                    "suggestionId": null,
+                    "suggestionType": null,
+                    "iou": 0.0,
+                    "strict": false,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p0-unterschrift",
+                    "declaredType": "signature",
+                    "suggestionId": null,
+                    "suggestionType": null,
+                    "iou": 0.0,
+                    "strict": false,
+                    "labelMatch": false
+                  }
+                ]
+              }
+            },
+            "color": {
+              "suggestions": 23,
+              "suggestionsSha256": "7e9c872a594c186e78cc5dc8b03ddb53ec54f049339cb4e5022b107b782502d2",
+              "runtimeP50Ms": 1100.957,
+              "runtimeSamplesMs": [
+                1558.518,
+                1846.933,
+                1100.957,
+                859.102,
+                938.933
+              ],
+              "score": {
+                "suggestions": 23,
+                "strict": {
+                  "tp": 7,
+                  "fn": 2,
+                  "fp": 16,
+                  "bestCase": 7,
+                  "precision": 0.304348,
+                  "recall": 0.777778,
+                  "f1": 0.4375
+                },
+                "label": {
+                  "correct": 4,
+                  "total": 7,
+                  "accuracy": 0.571429
+                },
+                "position": {
+                  "meanIouStrict": 0.977656,
+                  "meanIouMatched": 0.981015,
+                  "matchedFields": 9
+                },
+                "duplicates": 0,
+                "fields": [
+                  {
+                    "id": "p0-familienname",
+                    "declaredType": "text",
+                    "suggestionId": "s_p0_0005",
+                    "suggestionType": "text",
+                    "iou": 0.986919,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-vorname",
+                    "declaredType": "text",
+                    "suggestionId": "s_p0_0006",
+                    "suggestionType": "text",
+                    "iou": 0.987081,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-geburtsdatum",
+                    "declaredType": "date",
+                    "suggestionId": "s_p0_0008",
+                    "suggestionType": "date",
+                    "iou": 0.9875,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-geburtsort",
+                    "declaredType": "text",
+                    "suggestionId": "s_p0_0009",
+                    "suggestionType": "text",
+                    "iou": 0.993208,
+                    "strict": true,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-betrag",
+                    "declaredType": "number",
+                    "suggestionId": "s_p0_0014",
+                    "suggestionType": "text",
+                    "iou": 0.98613,
+                    "strict": false,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p0-zahlung-bar",
+                    "declaredType": "checkbox",
+                    "suggestionId": "s_p0_0016",
+                    "suggestionType": "checkbox",
+                    "iou": 0.969594,
+                    "strict": true,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p0-zahlung-ueberweisung",
+                    "declaredType": "checkbox",
+                    "suggestionId": "s_p0_0017",
+                    "suggestionType": "checkbox",
+                    "iou": 0.969594,
+                    "strict": true,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p0-zahlung-lastschrift",
+                    "declaredType": "checkbox",
+                    "suggestionId": "s_p0_0018",
+                    "suggestionType": "checkbox",
+                    "iou": 0.949695,
+                    "strict": true,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p0-unterschrift",
+                    "declaredType": "signature",
+                    "suggestionId": "s_p0_0019",
+                    "suggestionType": "text",
+                    "iou": 0.999412,
+                    "strict": false,
+                    "labelMatch": true
+                  }
+                ]
+              },
+              "plan": {
+                "path": "colorMask",
+                "reason": "none",
+                "usesColorMask": true,
+                "fallsBackToExisting": false,
+                "nativePdfFieldsPrimary": false,
+                "colorSuggestionsAdditive": true
+              },
+              "applied": true,
+              "fault": "none",
+              "colorSuggestions": 9,
+              "replacedExisting": 0
+            }
+          },
+          "identicalOutput": false,
+          "fallbackConfirmed": false
+        },
+        {
+          "pageIndex": 1,
+          "raster": {
+            "width": 1654,
+            "height": 2339,
+            "ppmSha256": "b6560ce71051af56ff3d6b905632d29b2c20d53a57852e4b2301a048656f5ce0",
+            "graySha256": "aacec5c0762417cf43a001e989124598642a94903e008725651130d986f9116b"
+          },
+          "paths": {
+            "production": {
+              "suggestions": 18,
+              "suggestionsSha256": "55db6924f536498aa6d50038acb96c8502559e8bf8bff70582fe0153d66cd077",
+              "runtimeP50Ms": 287.266,
+              "runtimeSamplesMs": [
+                287.238,
+                281.052,
+                287.266,
+                294.563,
+                291.609
+              ],
+              "score": {
+                "suggestions": 18,
+                "strict": {
+                  "tp": 0,
+                  "fn": 2,
+                  "fp": 18,
+                  "bestCase": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "label": {
+                  "correct": 0,
+                  "total": 0,
+                  "accuracy": 0.0
+                },
+                "position": {
+                  "meanIouStrict": 0.0,
+                  "meanIouMatched": 0.0,
+                  "matchedFields": 0
+                },
+                "duplicates": 0,
+                "fields": [
+                  {
+                    "id": "p1-bemerkung",
+                    "declaredType": "multiline",
+                    "suggestionId": null,
+                    "suggestionType": null,
+                    "iou": 0.0,
+                    "strict": false,
+                    "labelMatch": false
+                  },
+                  {
+                    "id": "p1-aktenzeichen",
+                    "declaredType": "text",
+                    "suggestionId": null,
+                    "suggestionType": null,
+                    "iou": 0.0,
+                    "strict": false,
+                    "labelMatch": false
+                  }
+                ]
+              }
+            },
+            "color": {
+              "suggestions": 20,
+              "suggestionsSha256": "8c65cb9f550cc174aedc07373309cac82257a98cc5a7e63b0ffa5f515bcb2719",
+              "runtimeP50Ms": 940.336,
+              "runtimeSamplesMs": [
+                1037.715,
+                1062.28,
+                744.808,
+                940.336,
+                862.266
+              ],
+              "score": {
+                "suggestions": 20,
+                "strict": {
+                  "tp": 1,
+                  "fn": 1,
+                  "fp": 19,
+                  "bestCase": 1,
+                  "precision": 0.05,
+                  "recall": 0.5,
+                  "f1": 0.090909
+                },
+                "label": {
+                  "correct": 1,
+                  "total": 1,
+                  "accuracy": 1.0
+                },
+                "position": {
+                  "meanIouStrict": 0.993789,
+                  "meanIouMatched": 0.99582,
+                  "matchedFields": 2
+                },
+                "duplicates": 0,
+                "fields": [
+                  {
+                    "id": "p1-bemerkung",
+                    "declaredType": "multiline",
+                    "suggestionId": "s_p1_0004",
+                    "suggestionType": "text",
+                    "iou": 0.99785,
+                    "strict": false,
+                    "labelMatch": true
+                  },
+                  {
+                    "id": "p1-aktenzeichen",
+                    "declaredType": "text",
+                    "suggestionId": "s_p1_0006",
+                    "suggestionType": "text",
+                    "iou": 0.993789,
+                    "strict": true,
+                    "labelMatch": true
+                  }
+                ]
+              },
+              "plan": {
+                "path": "colorMask",
+                "reason": "none",
+                "usesColorMask": true,
+                "fallsBackToExisting": false,
+                "nativePdfFieldsPrimary": false,
+                "colorSuggestionsAdditive": true
+              },
+              "applied": true,
+              "fault": "none",
+              "colorSuggestions": 2,
+              "replacedExisting": 0
+            }
+          },
+          "identicalOutput": false,
+          "fallbackConfirmed": false
+        }
+      ],
+      "totals": {
+        "production": {
+          "suggestions": 32,
+          "tp": 0,
+          "fn": 11,
+          "fp": 32,
+          "bestCase": 0,
+          "labelCorrect": 0,
+          "matchedFields": 0,
+          "duplicates": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "labelAccuracy": 0.0,
+          "meanIouStrict": 0.0,
+          "meanIouMatched": 0.0,
+          "runtimeP50Ms": 287.266
+        },
+        "color": {
+          "suggestions": 43,
+          "tp": 8,
+          "fn": 3,
+          "fp": 35,
+          "bestCase": 8,
+          "labelCorrect": 5,
+          "matchedFields": 11,
+          "duplicates": 0,
+          "precision": 0.186,
+          "recall": 0.727,
+          "f1": 0.296,
+          "labelAccuracy": 0.625,
+          "meanIouStrict": 0.98,
+          "meanIouMatched": 0.984,
+          "runtimeP50Ms": 940.336
+        }
+      }
+    }
+  ]
+}

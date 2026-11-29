@@ -1,0 +1,5 @@
+{"compute_slot": "QUEUED", "resource": "/tmp/orca-maintainer-heavy-1000.lock"}
+{"compute_slot": "ACQUIRED", "resources": ["/tmp/orca-maintainer-heavy-1000.lock", "/tmp/pi-maintainer-io-1000.lock"], "uid": 1000}
+Formatted 3 files (0 changed) in 0.28 seconds.
+{"compute_slot": "SETTLED", "exit_code": 0, "launcher_exit_code": 0, "adopted_failures": []}
+exit=0
