@@ -31,7 +31,8 @@
 # `p0-familienname`, a real text field) into view and confirms that row only.
 #
 # The filled-value leg (E4/E2) fills the named text field with the synthetic
-# value "Muster" through the app's own value sheet, asserts the durability
+# value "Zeta" (unique to this flow and not present in the fixture text)
+# through the app's own value sheet, asserts the durability
 # signal before the export, and the reopen leg asserts the filled state
 # ("ausgefüllt") instead of "leer". The exported artifact is verified
 # separately from the pulled PDF text (see `reports/release/e2e-20261129/
@@ -135,7 +136,7 @@ appId: de.feldexa.app
 - extendedWaitUntil:
     visible: "Jetzt speichern"
     timeout: 30000
-- inputText: "Muster"
+- inputText: "Zeta"
 - tapOn: "Jetzt speichern"
 - extendedWaitUntil:
     visible: ".*Gespeichert um .*"
@@ -218,8 +219,7 @@ appId: de.feldexa.app
     visible: "Seiten: 2"
     timeout: 30000
 - takeScreenshot: 09-second-export-preview
-- tapOn: "Schließen"
-- extendedWaitUntil:
-    visible: "PDF exportieren"
-    timeout: 30000
-- takeScreenshot: 10-after-second-preview-close
+# The second preview deliberately stays open: the exported artifact is pulled
+# right after the flow (debug `run-as`) and its text is checked for the filled
+# value. Closing the preview deletes the artifact (`export_preview.dart`
+# `_deleteArtifact`); the first preview close above already covers that action.
