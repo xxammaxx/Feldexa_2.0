@@ -371,6 +371,120 @@ void main() {
     expect(_nonWhiteIn(result, _span(page, inventory.fields.single.rect)), 0);
   });
 
+  test('skips the contrast stretch below the minimum span on a flat page', () {
+    // The 1 %/99 % span is 10, inside 1..15: the stretch must be skipped and
+    // the raw luminance kept. With a `> 0` guard instead of
+    // `>= minimumContrastSpan` the page would stretch (150 -> 0, 160 -> 255)
+    // and these assertions would fail.
+    final _Page page = _Page(dpi: 200, background: const <int>[160, 160, 160]);
+    for (int row = 0; row < 8; row++) {
+      page.fillRectPt(40, 300 + row * 30, 480, 20, const <int>[150, 150, 150]);
+    }
+
+    final ColorFieldInventory inventory = _inventory(page);
+    expect(inventory.hasFormBackground, isFalse);
+
+    final ColorTextMaskResult result = _mask(page, inventory);
+
+    expect(result.contrastStretched, isFalse);
+    expect(result.contrastLowBound, 0);
+    expect(result.contrastHighBound, 255);
+    expect(result.darkTileCount, 0);
+    expect(result.invertedAreaCount, 0);
+    expect(result.luminanceAt(page.pixelX(100), page.pixelY(700)), 160);
+    expect(result.luminanceAt(page.pixelX(100), page.pixelY(310)), 150);
+  });
+
+  test(
+    'keeps a dark label on a coloured form when a white margin is present',
+    () {
+      // PASS A's F1 contract: a white paper margin surrounds the coloured form.
+      // The label is below 1 % of the non-field pixels, so the 1 % percentile
+      // is the form face itself. Stretching with the white margin as the white
+      // point made the form the black point, and the dark-band step then
+      // inverted the whole form and erased the label.
+      final _Page page =
+          _Page(
+              dpi: 200,
+              background: _white,
+              pageWidthPt: 300,
+              pageHeightPt: 400,
+            )
+            ..fillRectPt(30, 30, 240, 340, _ocher)
+            ..fillRectPt(80, 100, 150, 20, _white)
+            ..fillRectPt(80, 140, 150, 20, _white)
+            ..fillRectPt(50, 220, 60, 10, _ink);
+
+      final ColorFieldInventory inventory = _inventory(page);
+      expect(inventory.hasFormBackground, isTrue);
+      expect(inventory.fields, hasLength(2));
+
+      final ColorTextMaskResult result = _mask(page, inventory);
+
+      expect(result.maskedFieldCount, 2);
+      for (final ColorFieldCandidate candidate in inventory.fields) {
+        expect(_nonWhiteIn(result, _span(page, candidate.rect)), 0);
+      }
+      // The label on the form survives as dark print.
+      expect(
+        result.luminanceAt(page.pixelX(55), page.pixelY(225)),
+        lessThan(64),
+      );
+      // The form is not inverted as a whole and stays the light side.
+      expect(result.invertedAreaCount, 0);
+      expect(result.darkTileCount, 0);
+      expect(result.contrastStretched, isFalse);
+      expect(result.contrastLowBound, 0);
+      expect(result.contrastHighBound, 255);
+      expect(
+        result.luminanceAt(page.pixelX(60), page.pixelY(260)),
+        greaterThan(140),
+      );
+      // The white paper margin is clamped to 255.
+      expect(result.luminanceAt(page.pixelX(10), page.pixelY(10)), 255);
+    },
+  );
+
+  test(
+    'does not invert a mid-grey table cell above the raw dark threshold',
+    () {
+      // 100-level print above 1 % of the page binds the black anchor at 100, so
+      // the stretch maps the mid-grey cell (raw 170) to 115 < 140. Classifying
+      // dark tiles on the stretched value would invert the cell and turn its
+      // dark text white; the raw physical threshold keeps the tile share below
+      // the 50 % gate.
+      final _Page page = _Page(dpi: 200, background: _white);
+      for (int row = 0; row < 20; row++) {
+        page.fillRectPt(60, 300 + row * 14, 400, 4, const <int>[100, 100, 100]);
+      }
+      page.fillRectPt(200, 500, 200, 100, const <int>[170, 170, 170]);
+      for (int row = 0; row < 4; row++) {
+        page.fillRectPt(220, 520 + row * 20, 120, 6, const <int>[30, 30, 30]);
+      }
+
+      final ColorFieldInventory inventory = _inventory(page);
+      expect(inventory.fields, isEmpty);
+
+      final ColorTextMaskResult result = _mask(page, inventory);
+
+      expect(result.contrastStretched, isTrue);
+      expect(result.contrastLowBound, 100);
+      expect(result.contrastHighBound, 255);
+      // Dark text on the cell stays dark and nothing is inverted.
+      expect(
+        result.luminanceAt(page.pixelX(250), page.pixelY(523)),
+        lessThan(64),
+      );
+      expect(result.invertedAreaCount, 0);
+      expect(result.darkTileCount, 0);
+      // The cell background keeps its stretched grey value, it does not flip.
+      expect(
+        result.luminanceAt(page.pixelX(210), page.pixelY(560)),
+        inInclusiveRange(100, 140),
+      );
+    },
+  );
+
   test('is not the simple inverse of the field mask (labels survive)', () {
     final _Page page = _Page(dpi: 200, background: _ocher)
       ..fillRectPt(80, 100, 300, 22, _white)
@@ -387,7 +501,13 @@ void main() {
       }
     }
 
-    expect(result.grayBytes, isNot(equals(naiveInverse)));
+    // The non-field background keeps a real grey value after normalisation,
+    // not the binary 0/255 of the naive inverse.
+    final int background = result.luminanceAt(
+      page.pixelX(500),
+      page.pixelY(700),
+    );
+    expect(background, allOf(isNot(0), isNot(255)));
     // The field is white in the real mask but black in the inverse.
     expect(result.luminanceAt(span.left, span.top), 255);
     expect(naiveInverse[span.top * page.widthPx + span.left], 0);
@@ -596,6 +716,27 @@ void main() {
           heightPx: page.heightPx,
           pageWidthPt: page.pageWidthPt,
           pageHeightPt: page.pageHeightPt,
+        );
+      });
+
+      // The 40 000 px extent cap is enforced before any allocation, at both
+      // entry points.
+      _expectContentFreeArgumentError(() {
+        ColorTextMaskBuilder.build(
+          rgba: Uint8List(4),
+          widthPx: maxRasterExtentPx + 1,
+          heightPx: 1,
+          pageWidthPt: page.pageWidthPt,
+          pageHeightPt: page.pageHeightPt,
+          pageIndex: 0,
+          inventory: inventory,
+        );
+      });
+      _expectContentFreeArgumentError(() {
+        ColorTextMaskOcrInput.gray8(
+          bytes: Uint8List(1),
+          width: maxRasterExtentPx + 1,
+          height: 1,
         );
       });
     },

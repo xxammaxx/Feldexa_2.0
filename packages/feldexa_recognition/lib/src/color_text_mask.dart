@@ -35,8 +35,14 @@
 //     (`(299 R + 587 G + 114 B + 500) ~/ 1000`).
 //  4. Robust contrast normalisation. A nearest-rank percentile stretch over
 //     the **non-field** luminance histogram maps the 1st percentile to 0 and
-//     the 99th percentile to 255. Field pixels are excluded from the
-//     histogram and stay white. When the percentile span is below
+//     the form face to 255. The form face is the luminance of the PASS A form
+//     background when one was found (the paper the OCR should read), capped by
+//     the 99th percentile; without a form background it is the dominant
+//     luminance mode of the non-field raw pixels, which is the white paper on
+//     a white page and the form colour on a full-colour page. Brighter pixels
+//     — the white paper margin around a coloured form — are clamped to 255.
+//     Field pixels are excluded from the histogram and stay white. When the
+//     span between the two anchors is below
 //     [ColorTextMaskConfig.minimumContrastSpan] the stretch is skipped (no
 //     noise amplification) and the raw luminance is kept; the applied bounds
 //     and the skipped flag are reported. This is a stretch, never a global
@@ -45,8 +51,10 @@
 //     ([ColorTextMaskConfig.darkTilePx], edges included). A tile is a dark
 //     background tile only when at least half of its pixels are non-field and
 //     at least [ColorTextMaskConfig.darkTileShare] of those are darker than
-//     [ColorTextMaskConfig.darkBackgroundLuminance]. Connected dark-tile
-//     components smaller than
+//     [ColorTextMaskConfig.darkBackgroundLuminance]. The darkness test uses
+//     the **raw** luminance, so the threshold stays the physical luminance of
+//     the config and a mid-grey surface is not re-classified by the stretch.
+//     Connected dark-tile components smaller than
 //     [ColorTextMaskConfig.minimumDarkBandAreaFraction] of the page are dark
 //     print/labels rather than a background band, so they are left alone.
 //     Every non-field pixel in an accepted component is inverted
@@ -77,15 +85,27 @@
 // ```
 //
 // T389E composes that call and the real `OcrPort.recognize`; this file never
-// calls OCR. `toGrayRaster()` reuses the package's existing [GrayRaster] for
-// host-side consumers that already work in that shape.
+// calls OCR. `copyBytes()` copies the mask bytes; the port DTO does not wrap
+// them. `toGrayRaster()` reuses the package's existing [GrayRaster] for
+// host-side consumers that already work in that shape (it copies as well).
 //
-// Limits. The normalisation is global per page (one percentile pair), not an
+// The port composition needs one more step that this package cannot perform:
+// production resolves a `RasterImage`'s page size **by object identity**
+// (`raster.pageSizeOf(image)`), so a freshly constructed image throws
+// `UnsupportedOperationException` until T389E registers a page-size resolver
+// backed by this result's [ColorTextMaskResult.pageWidthPt] and
+// [ColorTextMaskResult.pageHeightPt]. See `toOcrInput()`.
+//
+// Limits. The normalisation is global per page (one anchor pair), not an
 // adaptive local contrast map; a page with both a very dark and a very light
-// half may clip one of them. Dark-band detection is tile-based, so a band
-// boundary can move by one tile, and a dark region smaller than a tile or
-// thinner than the off-pixel share is not inverted. No deskew, no second
-// rendering, no field creation, no line detection, and no OCR model change.
+// half may clip one of them. The white anchor is the form face (or the page's
+// dominant luminance without a form): when a bright paper margin is the
+// page-wide dominant luminance and a coloured form is *not* recognised by
+// PASS A, the form face can still become the black anchor. Dark-band detection
+// is tile-based, so a band boundary can move by one tile, and a dark region
+// smaller than a tile or thinner than the off-pixel share is not inverted. No
+// deskew, no second rendering, no field creation, no line detection, and no
+// OCR model change.
 library;
 
 import 'dart:math' as math;
@@ -123,13 +143,17 @@ final class ColorTextMaskConfig {
          minimumDarkBandAreaFraction > 0 && minimumDarkBandAreaFraction <= 1,
        );
 
-  /// Lower percentile mapped to 0 by the contrast stretch.
+  /// Lower percentile mapped to 0 by the contrast stretch (the ink anchor).
   final double percentileLow;
 
-  /// Upper percentile mapped to 255 by the contrast stretch.
+  /// Upper percentile that caps the white anchor of the contrast stretch.
+  ///
+  /// The anchor itself is the form face (see the library doc); this percentile
+  /// only bounds it by the observed bright population, so a mis-estimated form
+  /// colour cannot sit above the page's actual highlights.
   final double percentileHigh;
 
-  /// Smallest `high - low` percentile span that justifies a stretch.
+  /// Smallest `high - low` anchor span that justifies a stretch.
   ///
   /// A flatter distribution would only amplify raster noise, so the stretch is
   /// skipped and the raw luminance is kept when the span is smaller.
@@ -248,7 +272,7 @@ final class ColorTextMaskOcrInput {
   /// A fresh mutable copy for `RasterImage(bytes: copyBytes(), ...)`.
   Uint8List copyBytes() => Uint8List.fromList(_bytes);
 
-  /// Wraps the same bytes and dimensions as the package's existing
+  /// Copies the same bytes and dimensions into the package's existing
   /// [GrayRaster] (one byte per pixel, no padding).
   GrayRaster toGrayRaster() =>
       GrayRaster.fromGrayBytes(width: width, height: height, bytes: _bytes);
@@ -369,8 +393,16 @@ final class ColorTextMaskResult {
     return _grayBytes[y * widthPx + x];
   }
 
-  /// Wraps the mask as the immutable gray8 input shape the existing OCR port
-  /// consumes. The returned bytes are a fresh copy; OCR is not called here.
+  /// Copies the mask into the immutable gray8 input shape the existing OCR port
+  /// consumes. The returned bytes are a fresh copy, not a view of the mask;
+  /// OCR is not called here.
+  ///
+  /// T389E must compose the port DTO itself (including `evidence` and
+  /// `RasterFormat.gray8`) and, for the newly built `RasterImage`, supply a
+  /// **page-size resolver**: production looks `pageWidthPt`/`pageHeightPt` up
+  /// by object identity (`raster.pageSizeOf(image)`), so a freshly built image
+  /// throws until the resolver is registered from [pageWidthPt] /
+  /// [pageHeightPt].
   ColorTextMaskOcrInput toOcrInput() {
     return ColorTextMaskOcrInput.gray8(
       bytes: _grayBytes,
@@ -379,7 +411,7 @@ final class ColorTextMaskResult {
     );
   }
 
-  /// Wraps the mask as the package's existing [GrayRaster].
+  /// Copies the mask into the package's existing [GrayRaster].
   GrayRaster toGrayRaster() {
     return GrayRaster.fromGrayBytes(
       width: widthPx,
@@ -534,10 +566,14 @@ final class ColorTextMaskBuilder {
         nonFieldPixelCount,
         config.percentileLow,
       );
-      final int high = _percentile(
-        histogram,
-        nonFieldPixelCount,
-        config.percentileHigh,
+      // The white anchor is the form face, not the brightest percentile. On a
+      // coloured form with a white paper margin the 99th percentile is the
+      // margin; using it would make the form face the black anchor and erase
+      // its dark print. The percentile remains an upper bound so a
+      // mis-estimated form colour cannot sit above the page's highlights.
+      final int high = math.min(
+        _percentile(histogram, nonFieldPixelCount, config.percentileHigh),
+        _formFaceLuminance(inventory, histogram),
       );
       contrastLowBound = low;
       contrastHighBound = high;
@@ -598,7 +634,11 @@ final class ColorTextMaskBuilder {
               continue;
             }
             nonField++;
-            if (output[index] < config.darkBackgroundLuminance) {
+            // The configured threshold is a physical luminance, so it is
+            // compared with the raw value: the stretch must not turn a
+            // mid-grey surface (or the page-relative dark side of a flat page)
+            // into a dark band.
+            if (rawLuminance[index] < config.darkBackgroundLuminance) {
               dark++;
             }
           }
@@ -861,6 +901,53 @@ final class ColorTextMaskBuilder {
 
   static int _ceilScaled(double value) {
     return (value - 1e-9).ceil();
+  }
+
+  /// The luminance the contrast stretch maps to white: the mask's paper.
+  ///
+  /// With a PASS A form background that is the form face. Without one it is
+  /// the dominant luminance mode of the non-field raw pixels, which is the
+  /// white paper on a white page and the form colour on a full-colour page.
+  static int _formFaceLuminance(
+    ColorFieldInventory inventory,
+    Int32List histogram,
+  ) {
+    if (inventory.hasFormBackground) {
+      return _luminance601(
+        inventory.assessment.backgroundRed,
+        inventory.assessment.backgroundGreen,
+        inventory.assessment.backgroundBlue,
+      );
+    }
+    return _dominantLuminance(histogram);
+  }
+
+  /// The dominant luminance mode of a histogram.
+  ///
+  /// The peak bucket is refined by a narrow weighted mean (± 3 levels) so
+  /// raster noise spreads a flat background over a few buckets without moving
+  /// the anchor by a bucket.
+  static int _dominantLuminance(Int32List histogram) {
+    int peak = 0;
+    int best = -1;
+    for (int value = 0; value < histogram.length; value++) {
+      if (histogram[value] > best) {
+        best = histogram[value];
+        peak = value;
+      }
+    }
+    if (best <= 0) {
+      return 255;
+    }
+    final int from = math.max(0, peak - 3);
+    final int to = math.min(255, peak + 3);
+    int weighted = 0;
+    int samples = 0;
+    for (int value = from; value <= to; value++) {
+      weighted += value * histogram[value];
+      samples += histogram[value];
+    }
+    return (weighted + samples ~/ 2) ~/ samples;
   }
 
   static int _percentile(Int32List histogram, int count, double percentile) {
