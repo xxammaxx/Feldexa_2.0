@@ -219,9 +219,21 @@ void main() {
     expect(inventory.textFields, hasLength(4));
     expect(inventory.checkboxes, isEmpty);
     expect(inventory.hasFormBackground, isTrue);
+    expect(inventory.isApplicable, isTrue);
     expect(
       inventory.assessment.backgroundSource,
       ColorFieldBackgroundSource.formCluster,
+    );
+    expect(
+      inventory.assessment.reason,
+      ColorFieldPageReason.fieldCandidatesFound,
+    );
+    expect(inventory.assessment.candidateCount, 4);
+    expect(
+      inventory.assessment.candidateCount +
+          inventory.assessment.collapsedCount +
+          inventory.assessment.rejectedCount,
+      inventory.assessment.componentCount,
     );
     expect(inventory.assessment.backgroundRed, closeTo(196, 3));
     expect(inventory.assessment.backgroundGreen, closeTo(157, 3));
@@ -285,7 +297,7 @@ void main() {
     }
   });
 
-  test('pins the absolute-light threshold at 175 on ocher', () {
+  test('pins the relative light threshold at 175 on ocher', () {
     // Ocher background luminance is 161, so lightMin = 161 + 14 = 175 while
     // the absolute floor 170 is not binding here.
     final _Page page = _Page(dpi: 200, background: _ocher)
@@ -297,6 +309,20 @@ void main() {
     expect(inventory.fields, hasLength(1));
     expect(inventory.fields.single.rect.y, closeTo(100, 2));
     _expectInvariants(inventory);
+  });
+
+  test('pins the absolute-light floor at 170 on dark paper', () {
+    // Grey paper has luminance 100, so lightMin = max(114, 170) = 170: the
+    // absolute floor binds and 169 must be rejected while 171 passes.
+    final _Page page = _Page(dpi: 200, background: const <int>[100, 100, 100])
+      ..fillRectPt(80, 100, 200, 20, const <int>[171, 171, 171])
+      ..fillRectPt(80, 160, 200, 20, const <int>[169, 169, 169]);
+
+    final ColorFieldInventory inventory = _inventory(page);
+
+    expect(inventory.fields, hasLength(1));
+    expect(inventory.fields.single.rect.y, closeTo(100, 2));
+    expect(inventory.isApplicable, isFalse);
   });
 
   test('pins the luminance-contrast threshold independently of the floor', () {
@@ -317,6 +343,19 @@ void main() {
     final _Page page = _Page(dpi: 200, background: _ocher)
       ..fillRectPt(80, 100, 200, 20, const <int>[200, 200, 140])
       ..fillRectPt(80, 160, 200, 20, const <int>[200, 200, 139]);
+
+    final ColorFieldInventory inventory = _inventory(page);
+
+    expect(inventory.fields, hasLength(1));
+    expect(inventory.fields.single.rect.y, closeTo(100, 2));
+  });
+
+  test('pins the saturation margin at 20 on pale tinted paper', () {
+    // Background saturation 40, so the neutral tolerance is
+    // min(60, max(12, 40 - 20)) = 20: saturation 19 passes, 25 is rejected.
+    final _Page page = _Page(dpi: 200, background: const <int>[200, 180, 160])
+      ..fillRectPt(80, 100, 200, 20, const <int>[210, 205, 191])
+      ..fillRectPt(80, 160, 200, 20, const <int>[210, 200, 185]);
 
     final ColorFieldInventory inventory = _inventory(page);
 
@@ -351,6 +390,7 @@ void main() {
     expect(blankWhite.fields, isEmpty);
     expect(blankWhite.hasFormBackground, isFalse);
     expect(blankWhite.isApplicable, isFalse);
+    expect(blankWhite.assessment.reason, ColorFieldPageReason.monochrome);
     expect(
       blankWhite.assessment.backgroundSource,
       ColorFieldBackgroundSource.pageBorder,
@@ -361,6 +401,12 @@ void main() {
     );
     expect(blankOcher.fields, isEmpty);
     expect(blankOcher.hasFormBackground, isTrue);
+    expect(blankOcher.isApplicable, isTrue);
+    expect(
+      blankOcher.assessment.reason,
+      ColorFieldPageReason.noFieldCandidates,
+    );
+    expect(blankOcher.assessment.candidateCount, 0);
   });
 
   test('reports a monochrome page as unsuitable, not as an empty form', () {
@@ -379,10 +425,77 @@ void main() {
     expect(inventory.fields, isEmpty);
     expect(inventory.hasFormBackground, isFalse);
     expect(inventory.isApplicable, isFalse);
+    expect(inventory.assessment.reason, ColorFieldPageReason.monochrome);
     expect(
       inventory.assessment.backgroundSource,
       ColorFieldBackgroundSource.pageBorder,
     );
+  });
+
+  test('rejects a coloured letterhead on white paper as not applicable', () {
+    // Review A F6: a coloured logo must not become the form background.
+    final _Page page = _Page(
+      dpi: 200,
+      background: _white,
+      pageWidthPt: 300,
+      pageHeightPt: 400,
+    )..fillRectPt(40, 40, 150, 100, const <int>[40, 80, 160]);
+
+    final ColorFieldInventory inventory = _inventory(page);
+
+    expect(inventory.fields, isEmpty);
+    expect(inventory.isApplicable, isFalse);
+    expect(
+      inventory.assessment.backgroundSource,
+      ColorFieldBackgroundSource.pageBorder,
+    );
+    expect(
+      inventory.assessment.reason,
+      ColorFieldPageReason.lowBackgroundSupport,
+    );
+    expect(inventory.assessment.formBackgroundShare, lessThan(0.25));
+  });
+
+  test('rejects two competing colour panels as ambiguous', () {
+    // Review A F7: the blue left half and ocher right half are both large;
+    // the page must not pass as one applicable form background.
+    final _Page page = _Page(dpi: 200, background: _ocher)
+      ..fillRectPt(0, 0, _pageWidthPt / 2, _pageHeightPt, const <int>[
+        40,
+        80,
+        160,
+      ])
+      ..fillRectPt(360, 100, 150, 20, _white)
+      ..fillRectPt(360, 140, 150, 20, _white);
+
+    final ColorFieldInventory inventory = _inventory(page);
+
+    expect(inventory.fields, isEmpty);
+    expect(inventory.isApplicable, isFalse);
+    expect(
+      inventory.assessment.backgroundSource,
+      ColorFieldBackgroundSource.ambiguous,
+    );
+    expect(inventory.assessment.reason, ColorFieldPageReason.mixedBackground);
+    expect(inventory.assessment.formBackgroundShare, greaterThan(0.25));
+    expect(inventory.assessment.formClusterCoherence, lessThan(0.8));
+  });
+
+  test('reports rejected-by-ring for a framed field but stays applicable', () {
+    final _Page page = _Page(dpi: 200, background: _ocher)
+      ..fillRectPt(80, 100, 200, 20, _white)
+      ..fillRectPt(78, 98, 204, 2, _ink)
+      ..fillRectPt(78, 120, 204, 2, _ink)
+      ..fillRectPt(78, 98, 2, 24, _ink)
+      ..fillRectPt(280, 98, 2, 24, _ink);
+
+    final ColorFieldInventory inventory = _inventory(page);
+
+    expect(inventory.fields, isEmpty);
+    expect(inventory.isApplicable, isTrue);
+    expect(inventory.assessment.reason, ColorFieldPageReason.noFieldCandidates);
+    expect(inventory.assessment.rejectedByRing, greaterThan(0));
+    expect(inventory.assessment.candidateCount, 0);
   });
 
   test('applies T264 print-margin semantics on all four edges', () {
@@ -452,12 +565,33 @@ void main() {
   });
 
   test('excludes a filled checkbox using the T264 12 % ink gate', () {
+    // An 8 x 8 pt ink blob inside a 20 x 20 pt box is 16 % ink and does not
+    // split the light component, so this test exercises the checkbox gate
+    // itself (a plus would fragment the box into 0 %-ink quadrants).
     final _Page page = _Page(dpi: 200, background: _ocher)
       ..fillRectPt(80, 300, 20, 20, _white)
-      ..fillRectPt(80, 309, 20, 2, _ink)
-      ..fillRectPt(89, 300, 2, 20, _ink);
+      ..fillRectPt(86, 306, 8, 8, _ink);
 
-    expect(_inventory(page).fields, isEmpty);
+    final ColorFieldInventory inventory = _inventory(page);
+
+    expect(inventory.fields, isEmpty);
+    expect(inventory.assessment.rejectedByInk, greaterThan(0));
+    expect(inventory.assessment.reason, ColorFieldPageReason.noFieldCandidates);
+  });
+
+  test('accepts a light checkmark below the 12 % checkbox limit', () {
+    // A two-stroke mark at about 4.8 % ink is below T264's 12 % gate; this is
+    // the documented filled-checkbox limit, not a promise to catch every mark.
+    final _Page page = _Page(dpi: 200, background: _ocher)
+      ..fillRectPt(80, 300, 20, 20, _white)
+      ..fillRectPt(85, 309, 10, 1, _ink)
+      ..fillRectPt(88, 305, 1, 10, _ink);
+
+    final ColorFieldInventory inventory = _inventory(page);
+
+    expect(inventory.fields, hasLength(1));
+    expect(inventory.fields.single.kind, ColorFieldKind.checkbox);
+    expect(inventory.fields.single.inkFraction, lessThan(0.12));
   });
 
   test('excludes a thin printed note box above the 3 % text-ink gate', () {
@@ -727,10 +861,33 @@ void main() {
       'backgroundSource',
       'hasFormBackground',
       'isApplicable',
+      'reason',
       'backgroundRgb',
       'paperRgb',
       'formBackgroundShare',
+      'formClusterCoherence',
+      'componentCount',
+      'candidateCount',
+      'collapsedCount',
+      'rejectedCount',
+      'rejectedBy',
     });
+    expect(
+      ((json['assessment']! as Map<String, Object?>)['rejectedBy']!
+              as Map<String, Object?>)
+          .keys
+          .toSet(),
+      <String>{
+        'margin',
+        'decorative',
+        'size',
+        'aspect',
+        'fill',
+        'ink',
+        'ring',
+        'hole',
+      },
+    );
     final List<Object?> fieldsJson = json['fields']! as List<Object?>;
     expect(fieldsJson, hasLength(2));
     final Map<String, Object?> candidateJson =

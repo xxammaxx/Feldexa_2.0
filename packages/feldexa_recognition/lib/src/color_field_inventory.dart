@@ -70,15 +70,23 @@
 // two-line note box measured at 3.9-4.9 % ink across DPIs. Filled text fields are expected
 // to be handled by the suitability/fallback path (T389E), not emitted as empty.
 //
-// Applicability. PASS A is the *colour* path. A page whose interior has no
-// reliable chromatic form cluster (white/monochrome paper, black labels and
-// underlines only, as in the committed sf-001 fixture) reports
-// `hasFormBackground == false` / `isApplicable == false` even when the page
-// border fallback happened to segment something. The suitability layer
-// (T389E) must then use the existing path instead of treating an empty or weak
-// colour inventory as a confirmed empty form. White paper margins around a
-// coloured form are *not* monochrome pages: the interior cluster supplies the
-// form background and the page is applicable.
+// Applicability. PASS A is the *colour* path. A page is applicable only when
+// the interior has a single coherent chromatic form background: the chromatic
+// samples must cover at least `formBackgroundMinShare` (25 %) of the inner
+// area, and at least `formClusterCoherenceMin` (80 %) of those samples must be
+// within `formClusterCoherenceDistance` of the chosen background colour. This
+// rejects a coloured logo/letterhead on white paper (too little support) and
+// two large competing colour panels (`ambiguous`), both of which otherwise
+// produce an applicable-but-empty inventory. White/monochrome paper, e.g. the
+// committed sf-001 fixture, reports `hasFormBackground == false` /
+// `isApplicable == false`; the suitability layer (T389E) must then use the
+// existing path instead of treating an empty colour inventory as a confirmed
+// empty form. White paper margins around a coloured form are *not* monochrome
+// pages: the interior cluster supplies the form background and the page is
+// applicable. An applicable page with zero candidates stays applicable but
+// carries `reason: noFieldCandidates`; the assessment also exposes component,
+// candidate, collapsed and per-filter rejection counts so T389E can tell an
+// empty form from "everything was filtered out".
 //
 // Confidence. Confidence is not a probability. It is a documented monotone
 // combination of three measured signals, all in 0..1:
@@ -119,12 +127,38 @@ enum ColorFieldBackgroundSource {
   /// was used. A page with no candidates and this source reports "no form
   /// background found" to the suitability layer.
   pageBorder,
+
+  /// The interior is chromatic but is split between competing colour clusters
+  /// (for example two large coloured panels). No single form background owns
+  /// the page, so the paper border is kept and the page is not applicable.
+  ambiguous,
+}
+
+/// Content-free outcome token for the suitability layer (T389E).
+enum ColorFieldPageReason {
+  /// A form background was found and at least one field candidate was emitted.
+  fieldCandidatesFound,
+
+  /// A form background was found, but every component was filtered out.
+  noFieldCandidates,
+
+  /// Competing chromatic clusters; the page cannot be assigned one form
+  /// background.
+  mixedBackground,
+
+  /// No chromatic interior samples (white/monochrome paper, e.g. sf-001).
+  monochrome,
+
+  /// Chromatic pixels exist but support the interior too weakly (a coloured
+  /// logo/letterhead on white paper, not a coloured form).
+  lowBackgroundSupport,
 }
 
 /// Page-level evidence that tells an empty result from an unsuitable page.
 final class ColorFieldAssessment {
   const ColorFieldAssessment({
     required this.backgroundSource,
+    required this.reason,
     required this.backgroundRed,
     required this.backgroundGreen,
     required this.backgroundBlue,
@@ -132,10 +166,26 @@ final class ColorFieldAssessment {
     required this.paperGreen,
     required this.paperBlue,
     required this.formBackgroundShare,
+    required this.formClusterCoherence,
+    required this.componentCount,
+    required this.candidateCount,
+    required this.collapsedCount,
+    required this.rejectedCount,
+    required this.rejectedByMargin,
+    required this.rejectedByDecorative,
+    required this.rejectedBySize,
+    required this.rejectedByAspect,
+    required this.rejectedByFill,
+    required this.rejectedByInk,
+    required this.rejectedByRing,
+    required this.rejectedByHole,
   });
 
   /// Which background layer was used for the mask.
   final ColorFieldBackgroundSource backgroundSource;
+
+  /// Content-free outcome token for T389E.
+  final ColorFieldPageReason reason;
 
   /// The background colour actually used, 0..255 per channel.
   final int backgroundRed;
@@ -150,12 +200,54 @@ final class ColorFieldAssessment {
   /// Share of interior samples that were chromatic (0..1).
   final double formBackgroundShare;
 
-  /// Whether a coloured form background was found.
+  /// Share of chromatic samples close to the chosen form-background colour
+  /// (0..1). Low values mean competing colour clusters.
+  final double formClusterCoherence;
+
+  /// Number of connected components considered.
+  final int componentCount;
+
+  /// Number of emitted candidates.
+  final int candidateCount;
+
+  /// Number of candidates absorbed by the overlap/nested collapse.
+  final int collapsedCount;
+
+  /// Number of components rejected before deduplication.
+  final int rejectedCount;
+
+  /// Rejections by the T264-parity print margin.
+  final int rejectedByMargin;
+
+  /// Rejections as decorative page-sized regions.
+  final int rejectedByDecorative;
+
+  /// Rejections by minimum/maximum side.
+  final int rejectedBySize;
+
+  /// Rejections by aspect ratio.
+  final int rejectedByAspect;
+
+  /// Rejections by bounding-box fill ratio.
+  final int rejectedByFill;
+
+  /// Rejections by text/checkbox ink gates.
+  final int rejectedByInk;
+
+  /// Rejections because the surrounding ring did not match the background.
+  final int rejectedByRing;
+
+  /// Rejections because an enclosed light hole marked printed content.
+  final int rejectedByHole;
+
+  /// Whether a single, sufficiently supported coloured form background was
+  /// found.
   bool get hasFormBackground =>
       backgroundSource == ColorFieldBackgroundSource.formCluster;
 
-  /// Whether PASS A is applicable to this page. Only a found chromatic form
-  /// cluster qualifies; monochrome pages must use the existing path.
+  /// Whether PASS A is applicable to this page. Only a coherent, supported
+  /// chromatic form cluster qualifies; monochrome, low-support and mixed pages
+  /// must use the existing path.
   bool get isApplicable => hasFormBackground;
 
   /// A report-ready summary of this assessment.
@@ -163,6 +255,7 @@ final class ColorFieldAssessment {
     'backgroundSource': backgroundSource.name,
     'hasFormBackground': hasFormBackground,
     'isApplicable': isApplicable,
+    'reason': reason.name,
     'backgroundRgb': <String, int>{
       'r': backgroundRed,
       'g': backgroundGreen,
@@ -170,6 +263,21 @@ final class ColorFieldAssessment {
     },
     'paperRgb': <String, int>{'r': paperRed, 'g': paperGreen, 'b': paperBlue},
     'formBackgroundShare': formBackgroundShare,
+    'formClusterCoherence': formClusterCoherence,
+    'componentCount': componentCount,
+    'candidateCount': candidateCount,
+    'collapsedCount': collapsedCount,
+    'rejectedCount': rejectedCount,
+    'rejectedBy': <String, int>{
+      'margin': rejectedByMargin,
+      'decorative': rejectedByDecorative,
+      'size': rejectedBySize,
+      'aspect': rejectedByAspect,
+      'fill': rejectedByFill,
+      'ink': rejectedByInk,
+      'ring': rejectedByRing,
+      'hole': rejectedByHole,
+    },
   };
 }
 
@@ -184,7 +292,9 @@ final class ColorFieldInventoryConfig {
     this.printMarginPt = 18,
     this.backgroundBandFraction = 0.02,
     this.formChromaMin = 12,
-    this.formBackgroundMinShare = 0.10,
+    this.formBackgroundMinShare = 0.25,
+    this.formClusterCoherenceDistance = 48,
+    this.formClusterCoherenceMin = 0.80,
     this.luminanceContrastMin = 14,
     this.absoluteLightLuminanceMin = 170,
     this.neutralSaturationCap = 60,
@@ -213,6 +323,11 @@ final class ColorFieldInventoryConfig {
        assert(backgroundBandFraction > 0 && backgroundBandFraction < 0.25),
        assert(formChromaMin >= 0 && formChromaMin <= 255),
        assert(formBackgroundMinShare > 0 && formBackgroundMinShare <= 1),
+       assert(
+         formClusterCoherenceDistance >= 0 &&
+             formClusterCoherenceDistance <= 441,
+       ),
+       assert(formClusterCoherenceMin > 0 && formClusterCoherenceMin <= 1),
        assert(luminanceContrastMin >= 0),
        assert(
          absoluteLightLuminanceMin >= 0 && absoluteLightLuminanceMin <= 255,
@@ -261,7 +376,20 @@ final class ColorFieldInventoryConfig {
 
   /// Share of interior samples that must be chromatic before the interior
   /// cluster replaces the paper border as the background.
+  ///
+  /// 25 % excludes a coloured logo/letterhead on white paper (a 100 pt A4
+  /// header is about 10 % of the inner area) while a coloured form that fills
+  /// the content area is far above it.
   final double formBackgroundMinShare;
+
+  /// Largest RGB distance from the form-background median that still counts
+  /// as the same colour cluster.
+  final double formClusterCoherenceDistance;
+
+  /// Share of chromatic samples that must be close to the form-background
+  /// median. Two large competing colour panels stay near 0.5 and are rejected
+  /// as ambiguous; one coherent form background is near 1.0.
+  final double formClusterCoherenceMin;
 
   /// Extra luminance above the measured background required for a fill pixel.
   ///
@@ -561,6 +689,42 @@ final class ColorFieldInventoryBuilder {
       config: config,
     );
 
+    if (stats.backgroundSource == ColorFieldBackgroundSource.ambiguous) {
+      // No single form background owns the page. Do not guess from the
+      // majority panel: return an explicit ambiguous assessment with no
+      // candidates so T389E falls back instead of seeing a false success.
+      return ColorFieldInventory._(
+        pageIndex: pageIndex,
+        pageWidthPt: pageWidthPt,
+        pageHeightPt: pageHeightPt,
+        assessment: ColorFieldAssessment(
+          backgroundSource: stats.backgroundSource,
+          reason: ColorFieldPageReason.mixedBackground,
+          backgroundRed: stats.backgroundRed,
+          backgroundGreen: stats.backgroundGreen,
+          backgroundBlue: stats.backgroundBlue,
+          paperRed: stats.paperRed,
+          paperGreen: stats.paperGreen,
+          paperBlue: stats.paperBlue,
+          formBackgroundShare: stats.formBackgroundShare,
+          formClusterCoherence: stats.formClusterCoherence,
+          componentCount: 0,
+          candidateCount: 0,
+          collapsedCount: 0,
+          rejectedCount: 0,
+          rejectedByMargin: 0,
+          rejectedByDecorative: 0,
+          rejectedBySize: 0,
+          rejectedByAspect: 0,
+          rejectedByFill: 0,
+          rejectedByInk: 0,
+          rejectedByRing: 0,
+          rejectedByHole: 0,
+        ),
+        fields: const <ColorFieldCandidate>[],
+      );
+    }
+
     int lightMin = (stats.backgroundLuminance + config.luminanceContrastMin)
         .round();
     final int absoluteFloor = config.absoluteLightLuminanceMin.round();
@@ -652,6 +816,7 @@ final class ColorFieldInventoryBuilder {
       (config.minEnclosedHoleAreaPt2 * pixelsPerPtX * pixelsPerPtY).ceil(),
     );
     int markValue = components.length + 1;
+    final _RejectionTracker rejected = _RejectionTracker();
     final List<_Measurement> measurements = <_Measurement>[];
     for (final _Component component in components) {
       final _Measurement? measurement = _measureComponent(
@@ -674,6 +839,7 @@ final class ColorFieldInventoryBuilder {
         backgroundBlue: stats.backgroundBlue,
         inkCeiling: inkCeiling,
         config: config,
+        rejected: rejected,
       );
       markValue++;
       if (measurement != null) {
@@ -684,6 +850,11 @@ final class ColorFieldInventoryBuilder {
     final List<_Measurement> survivors = _collapseDuplicates(
       measurements,
       config,
+    );
+    final int collapsedCount = survivors.fold<int>(
+      0,
+      (int sum, _Measurement measurement) =>
+          sum + measurement.collapsedDuplicateCount,
     );
     survivors.sort((_Measurement a, _Measurement b) {
       return _compareMeasurements(a, b, config);
@@ -698,12 +869,27 @@ final class ColorFieldInventoryBuilder {
         ),
     ];
 
+    final ColorFieldPageReason reason;
+    switch (stats.backgroundSource) {
+      case ColorFieldBackgroundSource.ambiguous:
+        reason = ColorFieldPageReason.mixedBackground;
+      case ColorFieldBackgroundSource.pageBorder:
+        reason = stats.formBackgroundShare == 0
+            ? ColorFieldPageReason.monochrome
+            : ColorFieldPageReason.lowBackgroundSupport;
+      case ColorFieldBackgroundSource.formCluster:
+        reason = survivors.isEmpty
+            ? ColorFieldPageReason.noFieldCandidates
+            : ColorFieldPageReason.fieldCandidatesFound;
+    }
+
     return ColorFieldInventory._(
       pageIndex: pageIndex,
       pageWidthPt: pageWidthPt,
       pageHeightPt: pageHeightPt,
       assessment: ColorFieldAssessment(
         backgroundSource: stats.backgroundSource,
+        reason: reason,
         backgroundRed: stats.backgroundRed,
         backgroundGreen: stats.backgroundGreen,
         backgroundBlue: stats.backgroundBlue,
@@ -711,6 +897,19 @@ final class ColorFieldInventoryBuilder {
         paperGreen: stats.paperGreen,
         paperBlue: stats.paperBlue,
         formBackgroundShare: stats.formBackgroundShare,
+        formClusterCoherence: stats.formClusterCoherence,
+        componentCount: components.length,
+        candidateCount: survivors.length,
+        collapsedCount: collapsedCount,
+        rejectedCount: rejected.total,
+        rejectedByMargin: rejected.margin,
+        rejectedByDecorative: rejected.decorative,
+        rejectedBySize: rejected.size,
+        rejectedByAspect: rejected.aspect,
+        rejectedByFill: rejected.fill,
+        rejectedByInk: rejected.ink,
+        rejectedByRing: rejected.ring,
+        rejectedByHole: rejected.hole,
       ),
       fields: candidates,
     );
@@ -736,6 +935,7 @@ final class ColorFieldInventoryBuilder {
     required int backgroundBlue,
     required int inkCeiling,
     required ColorFieldInventoryConfig config,
+    required _RejectionTracker rejected,
   }) {
     final int boxWidthPx = component.maxX - component.minX + 1;
     final int boxHeightPx = component.maxY - component.minY + 1;
@@ -751,12 +951,14 @@ final class ColorFieldInventoryBuilder {
         yPt + heightPt <= config.printMarginPt ||
         xPt >= pageWidthPt - config.printMarginPt ||
         yPt >= pageHeightPt - config.printMarginPt) {
+      rejected.margin++;
       return null;
     }
 
     final double pageArea = pageWidthPt * pageHeightPt;
     final double areaFraction = (widthPt * heightPt) / pageArea;
     if (areaFraction >= config.decorativeAreaFraction) {
+      rejected.decorative++;
       return null;
     }
 
@@ -773,12 +975,15 @@ final class ColorFieldInventoryBuilder {
         ? config.minCheckboxSidePt
         : config.minFieldSidePt;
     if (shortSidePt + pixelSlackPt < minimumSidePt) {
+      rejected.size++;
       return null;
     }
     if (longSidePt / shortSidePt > config.maxFieldAspect) {
+      rejected.aspect++;
       return null;
     }
     if (fillRatio < config.minFillRatio) {
+      rejected.fill++;
       return null;
     }
 
@@ -796,6 +1001,7 @@ final class ColorFieldInventoryBuilder {
         ? config.maxCheckboxInkFraction
         : config.maxFieldInkFraction;
     if (inkFraction > appliedInkLimit) {
+      rejected.ink++;
       return null;
     }
 
@@ -813,6 +1019,7 @@ final class ColorFieldInventoryBuilder {
               .round(),
       minFraction: config.ringBackgroundMinFraction,
     )) {
+      rejected.ring++;
       return null;
     }
 
@@ -826,6 +1033,7 @@ final class ColorFieldInventoryBuilder {
           widthPx: widthPx,
           minHoleAreaPx: minHoleAreaPx,
         )) {
+      rejected.hole++;
       return null;
     }
 
@@ -1178,16 +1386,52 @@ final class ColorFieldInventoryBuilder {
     int backgroundGreen = paperGreen;
     int backgroundBlue = paperBlue;
     int backgroundLuminance = paperLuminance;
-    if (formSamples > 0 &&
-        formBackgroundShare >= config.formBackgroundMinShare) {
-      source = ColorFieldBackgroundSource.formCluster;
-      backgroundRed = _histogramMedian(formRedHistogram, formSamples);
-      backgroundGreen = _histogramMedian(formGreenHistogram, formSamples);
-      backgroundBlue = _histogramMedian(formBlueHistogram, formSamples);
-      backgroundLuminance = _histogramMedian(
+    double formClusterCoherence = 0;
+    if (formSamples > 0) {
+      final int formRed = _histogramMedian(formRedHistogram, formSamples);
+      final int formGreen = _histogramMedian(formGreenHistogram, formSamples);
+      final int formBlue = _histogramMedian(formBlueHistogram, formSamples);
+      final int formLuminance = _histogramMedian(
         formLuminanceHistogram,
         formSamples,
       );
+      final int coherenceToleranceSquared =
+          (config.formClusterCoherenceDistance *
+                  config.formClusterCoherenceDistance)
+              .round();
+      int coherentSamples = 0;
+      for (int y = insetY; y < height - insetY; y++) {
+        final int row = y * width;
+        for (int x = insetX; x < width - insetX; x++) {
+          final int offset = (row + x) * 4;
+          final int red = rgba[offset];
+          final int green = rgba[offset + 1];
+          final int blue = rgba[offset + 2];
+          final int saturation =
+              math.max(red, math.max(green, blue)) -
+              math.min(red, math.min(green, blue));
+          if (saturation <= formChromaMin) {
+            continue;
+          }
+          final int dr = red - formRed;
+          final int dg = green - formGreen;
+          final int db = blue - formBlue;
+          if (dr * dr + dg * dg + db * db <= coherenceToleranceSquared) {
+            coherentSamples++;
+          }
+        }
+      }
+      formClusterCoherence = coherentSamples / formSamples;
+      if (formBackgroundShare >= config.formBackgroundMinShare &&
+          formClusterCoherence >= config.formClusterCoherenceMin) {
+        source = ColorFieldBackgroundSource.formCluster;
+        backgroundRed = formRed;
+        backgroundGreen = formGreen;
+        backgroundBlue = formBlue;
+        backgroundLuminance = formLuminance;
+      } else if (formBackgroundShare >= config.formBackgroundMinShare) {
+        source = ColorFieldBackgroundSource.ambiguous;
+      }
     }
     final int backgroundSaturation =
         math.max(backgroundRed, math.max(backgroundGreen, backgroundBlue)) -
@@ -1204,6 +1448,7 @@ final class ColorFieldInventoryBuilder {
       backgroundLuminance: backgroundLuminance.toDouble(),
       backgroundSaturation: backgroundSaturation.toDouble(),
       formBackgroundShare: formBackgroundShare,
+      formClusterCoherence: formClusterCoherence,
       luminance: luminance,
     );
   }
@@ -1445,6 +1690,7 @@ final class _ImageStats {
     required this.backgroundLuminance,
     required this.backgroundSaturation,
     required this.formBackgroundShare,
+    required this.formClusterCoherence,
     required this.luminance,
   });
 
@@ -1458,7 +1704,22 @@ final class _ImageStats {
   final double backgroundLuminance;
   final double backgroundSaturation;
   final double formBackgroundShare;
+  final double formClusterCoherence;
   final Uint8List luminance;
+}
+
+final class _RejectionTracker {
+  int margin = 0;
+  int decorative = 0;
+  int size = 0;
+  int aspect = 0;
+  int fill = 0;
+  int ink = 0;
+  int ring = 0;
+  int hole = 0;
+
+  int get total =>
+      margin + decorative + size + aspect + fill + ink + ring + hole;
 }
 
 final class _Component {
