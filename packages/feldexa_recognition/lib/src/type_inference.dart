@@ -92,15 +92,19 @@
 //  3. geometry: height ≥ 2.2 × single-line median and width ≥ 80 pt →
 //     `multiline`; aspect ratio 0.75-1.33 and height ≤ 20 pt → `checkbox`;
 //     otherwise single-line (no type yet);
-//  4. a credible adjacent label containing the printed date mask
-//     `TT.MM.JJJJ` (case-insensitive) → `date`;
+//  4. a printed date mask `TT.MM.JJJJ` (case-insensitive) in the candidate's
+//     own label block → `date`. A mask on a neighbouring row belongs to that
+//     row's field and never types this candidate (#335: the `Geburtsdatum`
+//     mask typed `Vorname`/`Geburtsort` as dates);
 //  5. default → `text`.
 //
 // Label keywords are resolved in the order date (suppressed by a matched
 // date-guard keyword), number, numeric-formatting text, date-guarded text,
 // signature. A date guard therefore wins over a second date word while still
 // emitting its `keyword_<key>` cue. Neutral keywords never override geometry.
-// The printed date mask is emitted as `date_context`; number and
+// The printed date mask is emitted as `date_context` only when it belongs to
+// the candidate's own label block, the same evidence rule 4 reads; a mask on a
+// neighbouring row is not this field's date context. Number and
 // numeric-formatting keywords add `numeric_context` because §3.1 defines that
 // cue for an adjacent label implying digits. No other cue is invented.
 //
@@ -408,8 +412,10 @@ final class TypeInference {
       }
     }
 
-    final bool hasDateMask = credible.any(
-      (_CredibleLabel label) => _containsDateMask(label.text),
+    final bool hasDateMask = _hasOwnDateMask(
+      candidate.rect,
+      selected,
+      credible,
     );
     if (hasDateMask) {
       addedCues.add(_dateContextCue);
@@ -676,6 +682,65 @@ final class TypeInference {
 
   static bool _containsDateMask(String text) {
     return _dateMaskPattern.hasMatch(_normalizeForMatching(text));
+  }
+
+  /// True when a credible label carrying the printed date mask belongs to
+  /// [candidate]'s own label block.
+  ///
+  /// The mask belongs to the field when
+  ///  * it is part of the selected label's text (the field's own label carries
+  ///    it, as in `Betrag TT.MM.JJJJ`, or the mask is the field's only printed
+  ///    label); or
+  ///  * the mask label's line overlaps the candidate's row (the mask is
+  ///    printed inside the field or beside it on the field's own row); or
+  ///  * the mask line overlaps the selected label's line and the mask covers
+  ///    the candidate's column (the mask is printed next to the field's label
+  ///    above or below the field).
+  ///
+  /// A mask on a neighbouring row is that row's mask. On `sf-001` the
+  /// `TT.MM.JJJJ` beside `Geburtsdatum` is 21.25 pt above `Vorname` and
+  /// 20.35 pt below `Geburtsort` — inside the proximity radius but on another
+  /// row — and must not type those fields (#335, T389H).
+  static bool _hasOwnDateMask(
+    DisplayRect candidate,
+    _CredibleLabel? selected,
+    List<_CredibleLabel> credible,
+  ) {
+    if (selected != null && _containsDateMask(selected.text)) {
+      return true;
+    }
+    for (final _CredibleLabel label in credible) {
+      if (!_containsDateMask(label.text)) {
+        continue;
+      }
+      if (_rowsOverlap(label.rect, candidate)) {
+        return true;
+      }
+      if (selected == null || !_rowsOverlap(label.rect, selected.rect)) {
+        continue;
+      }
+      final double horizontalOverlap = _overlap(
+        label.rect.x,
+        label.rect.x + label.rect.width,
+        candidate.x,
+        candidate.x + candidate.width,
+      );
+      if (horizontalOverlap > _epsilon) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /// True when the vertical bands of [first] and [second] overlap.
+  static bool _rowsOverlap(DisplayRect first, DisplayRect second) {
+    return _overlap(
+          first.y,
+          first.y + first.height,
+          second.y,
+          second.y + second.height,
+        ) >
+        _epsilon;
   }
 
   static final RegExp _dateMaskPattern = RegExp(
