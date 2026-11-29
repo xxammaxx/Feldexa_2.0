@@ -6,9 +6,10 @@
 //  * a binary PPM (`P6`, maxval 255) reader,
 //  * the documented RGB -> grayscale and RGB -> RGBA conversions,
 //  * the strict scoring rule frozen in the T389 baseline
-//    (`reports/2026-11-29-t389-baseline.md`): one best suggestion per declared
-//    field by IoU, strict iff that best suggestion's type equals the declared
-//    type; every suggestion that is not a strict match is a strict FP.
+//    (`reports/2026-11-29-t389-baseline.md`): a one-to-one assignment of
+//    suggestions to declared fields (IoU descending, greedy), strict iff the
+//    assigned suggestion's type equals the declared type; every unassigned
+//    suggestion is a strict FP.
 //
 // The scoring rule must stay exactly the frozen one. In the pre-change
 // baseline `sf-001` had 23 geometry matches, 7 type mismatches, strict TP
@@ -379,79 +380,83 @@ final class AbFieldScore {
 
 /// Applies the frozen strict rule to one page.
 ///
-/// One suggestion per field: the highest IoU at or above [abStrictIou],
-/// tie-broken by suggestion id so the result is deterministic. The chosen
+/// Every (field, suggestion) pair with IoU at or above [abStrictIou] is sorted
+/// by IoU descending (ties by field id, then suggestion id) and assigned
+/// greedily: a field and a suggestion are each used at most once. The assigned
 /// suggestion is strict iff its `proposedType` equals the declared type. Every
-/// suggestion that is not a strict match is a strict FP, exactly as the frozen
-/// baseline counts it.
+/// unassigned suggestion is a strict FP — including a second suggestion for the
+/// same field — and a field without an assignment is a strict FN. Exactly as
+/// the frozen baseline counts it.
 AbScore abScorePage({
   required List<Map<String, Object?>> suggestions,
   required List<AbField> fields,
 }) {
-  final List<AbFieldScore> fieldScores = <AbFieldScore>[];
-  final Map<String, double> bestIou = <String, double>{};
-  final Map<String, Map<String, Object?>> bestSuggestion =
-      <String, Map<String, Object?>>{};
-  final Set<String> claimed = <String>{};
-
-  for (final AbField field in fields) {
-    Map<String, Object?>? best;
-    double bestValue = 0;
+  final List<_AbPair> candidates = <_AbPair>[];
+  for (int fieldIndex = 0; fieldIndex < fields.length; fieldIndex += 1) {
+    final AbField field = fields[fieldIndex];
     for (final Map<String, Object?> suggestion in suggestions) {
-      final Map<String, Object?> rect =
-          (suggestion['rect']! as Map<Object?, Object?>)
-              .cast<String, Object?>();
-      final AbRect candidate = AbRect(
-        (rect['x']! as num).toDouble(),
-        (rect['y']! as num).toDouble(),
-        (rect['width']! as num).toDouble(),
-        (rect['height']! as num).toDouble(),
-      );
-      final double iou = candidate.iou(field.rect);
+      final double iou = _suggestionRect(suggestion).iou(field.rect);
       if (iou < abStrictIou) {
         continue;
       }
-      final bool better = best == null || iou > bestValue;
-      final bool tie = best != null && iou == bestValue;
-      if (better || (tie && _compareIds(suggestion, best) < 0)) {
-        best = suggestion;
-        bestValue = iou;
-      }
+      candidates.add(_AbPair(field, fieldIndex, suggestion, iou));
     }
-    if (best == null) {
-      fieldScores.add(
-        AbFieldScore(
-          id: field.id,
-          declaredType: field.type,
-          suggestionId: null,
-          suggestionType: null,
-          iou: 0,
-          strict: false,
-          labelMatch: false,
-        ),
-      );
+  }
+  candidates.sort((_AbPair a, _AbPair b) {
+    final int byIou = b.iou.compareTo(a.iou);
+    if (byIou != 0) {
+      return byIou;
+    }
+    final int byField = a.field.id.compareTo(b.field.id);
+    if (byField != 0) {
+      return byField;
+    }
+    return (a.suggestion['id']! as String).compareTo(
+      b.suggestion['id']! as String,
+    );
+  });
+
+  final List<AbFieldScore?> assigned = List<AbFieldScore?>.filled(
+    fields.length,
+    null,
+  );
+  final Set<String> claimed = <String>{};
+  for (final _AbPair pair in candidates) {
+    if (assigned[pair.fieldIndex] != null) {
       continue;
     }
-    final String suggestionId = best['id']! as String;
-    final String suggestionType = best['proposedType']! as String;
-    final bool strict = suggestionType == field.type;
-    final String? label = best['labelText'] as String?;
-    final bool labelMatch = _labelsMatch(label, field.label);
+    final String suggestionId = pair.suggestion['id']! as String;
+    if (claimed.contains(suggestionId)) {
+      continue;
+    }
     claimed.add(suggestionId);
-    bestIou[field.id] = bestValue;
-    bestSuggestion[field.id] = best;
-    fieldScores.add(
-      AbFieldScore(
-        id: field.id,
-        declaredType: field.type,
-        suggestionId: suggestionId,
-        suggestionType: suggestionType,
-        iou: bestValue,
-        strict: strict,
-        labelMatch: labelMatch,
+    final String suggestionType = pair.suggestion['proposedType']! as String;
+    assigned[pair.fieldIndex] = AbFieldScore(
+      id: pair.field.id,
+      declaredType: pair.field.type,
+      suggestionId: suggestionId,
+      suggestionType: suggestionType,
+      iou: pair.iou,
+      strict: suggestionType == pair.field.type,
+      labelMatch: _labelsMatch(
+        pair.suggestion['labelText'] as String?,
+        pair.field.label,
       ),
     );
   }
+  final List<AbFieldScore> fieldScores = <AbFieldScore>[
+    for (int index = 0; index < fields.length; index += 1)
+      assigned[index] ??
+          AbFieldScore(
+            id: fields[index].id,
+            declaredType: fields[index].type,
+            suggestionId: null,
+            suggestionType: null,
+            iou: 0,
+            strict: false,
+            labelMatch: false,
+          ),
+  ];
 
   int strictTp = 0;
   int labelCorrect = 0;
@@ -477,16 +482,7 @@ AbScore abScorePage({
   int bestCase = 0;
   for (final AbField field in fields) {
     for (final Map<String, Object?> suggestion in suggestions) {
-      final Map<String, Object?> rect =
-          (suggestion['rect']! as Map<Object?, Object?>)
-              .cast<String, Object?>();
-      final AbRect candidate = AbRect(
-        (rect['x']! as num).toDouble(),
-        (rect['y']! as num).toDouble(),
-        (rect['width']! as num).toDouble(),
-        (rect['height']! as num).toDouble(),
-      );
-      if (candidate.iou(field.rect) >= abStrictIou &&
+      if (_suggestionRect(suggestion).iou(field.rect) >= abStrictIou &&
           suggestion['proposedType'] == field.type) {
         bestCase += 1;
         break;
@@ -500,14 +496,7 @@ AbScore abScorePage({
     if (claimed.contains(id)) {
       continue;
     }
-    final Map<String, Object?> rect =
-        (suggestion['rect']! as Map<Object?, Object?>).cast<String, Object?>();
-    final AbRect candidate = AbRect(
-      (rect['x']! as num).toDouble(),
-      (rect['y']! as num).toDouble(),
-      (rect['width']! as num).toDouble(),
-      (rect['height']! as num).toDouble(),
-    );
+    final AbRect candidate = _suggestionRect(suggestion);
     for (final AbField field in fields) {
       if (candidate.iou(field.rect) >= abStrictIou) {
         duplicates += 1;
@@ -535,8 +524,26 @@ AbScore abScorePage({
 String abCanonicalSuggestions(List<Map<String, Object?>> suggestions) =>
     jsonEncode(suggestions);
 
-int _compareIds(Map<String, Object?> a, Map<String, Object?> b) =>
-    (a['id']! as String).compareTo(b['id']! as String);
+/// One candidate (field, suggestion) pair of the greedy assignment.
+final class _AbPair {
+  const _AbPair(this.field, this.fieldIndex, this.suggestion, this.iou);
+
+  final AbField field;
+  final int fieldIndex;
+  final Map<String, Object?> suggestion;
+  final double iou;
+}
+
+AbRect _suggestionRect(Map<String, Object?> suggestion) {
+  final Map<String, Object?> rect =
+      (suggestion['rect']! as Map<Object?, Object?>).cast<String, Object?>();
+  return AbRect(
+    (rect['x']! as num).toDouble(),
+    (rect['y']! as num).toDouble(),
+    (rect['width']! as num).toDouble(),
+    (rect['height']! as num).toDouble(),
+  );
+}
 
 bool _labelsMatch(String? actual, String expected) {
   if (actual == null) {

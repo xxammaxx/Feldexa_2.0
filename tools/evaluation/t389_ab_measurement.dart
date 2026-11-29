@@ -123,7 +123,7 @@ Map<String, Object?> _measureInProcess(_Options options) {
     options: options,
     structure: structure,
     fixtures: fixtures,
-    process: _processJson(),
+    process: _processJson(isolated: options.isolateRss),
   );
 }
 
@@ -592,11 +592,18 @@ LabelObservation _label(
   );
 }
 
-Map<String, Object?> _processJson() => <String, Object?>{
-  'isolated': false,
-  'currentRssBytes': ProcessInfo.currentRss,
-  'maxRssBytes': ProcessInfo.maxRss,
-};
+/// The process numbers of one measurement run.
+///
+/// [isolated] is true when the path was measured in a process dedicated to it
+/// (the default `--path both` parent runs one child per path); `false` only in
+/// the shared-process `--no-isolate-rss` mode, where the peak belongs to both
+/// paths.
+Map<String, Object?> _processJson({required bool isolated}) =>
+    <String, Object?>{
+      'isolated': isolated,
+      'currentRssBytes': ProcessInfo.currentRss,
+      'maxRssBytes': ProcessInfo.maxRss,
+    };
 
 double _median(List<double> values) {
   if (values.isEmpty) {

@@ -5,18 +5,22 @@
 // test pins the deterministic parts the A/B numbers rest on:
 //
 //  * the PPM reader and the documented Rec.601 gray conversion,
-//  * the frozen strict rule (one best suggestion per field by IoU, strict iff
-//    that suggestion's type matches, every non-strict suggestion is an FP),
+//  * the frozen strict rule (one-to-one assignment by IoU, strict iff the
+//    assigned suggestion's type matches, every unassigned suggestion is an FP),
 //  * the best-case definition (a lower-IoU type-correct alternative),
 //  * duplicate counting and label accuracy,
-//  * deterministic output.
+//  * deterministic output,
+//  * the committed baseline and T389H suggestion lists, scored with the same
+//    rule so the published 16/7/39 and 18/5/37 stay pinned.
 
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../tools/evaluation/t389_ab_core.dart';
+import 'support/package_root.dart';
 
 Uint8List _ppm(List<int> rgb, {int width = 2, int height = 1}) {
   final List<int> header = utf8.encode('P6\n$width $height\n255\n');
@@ -48,6 +52,71 @@ AbField _field(
   int pageIndex = 0,
 }) =>
     AbField(id: id, type: type, label: label, pageIndex: pageIndex, rect: rect);
+
+/// Repository root, independent of the test runner's working directory.
+String get _repositoryRoot => packageRoot.parent.parent.path;
+
+Map<String, Object?> _jsonObject(String path) =>
+    jsonDecode(File(path).readAsStringSync()) as Map<String, Object?>;
+
+Map<String, Object?> _catalogFixture(String id) {
+  final Map<String, Object?> catalog = _jsonObject(
+    '$_repositoryRoot/apps/feldexa_app/assets/fixtures/catalog.json',
+  );
+  return (catalog['fixtures']! as List<Object?>)
+      .cast<Map<String, Object?>>()
+      .firstWhere((Map<String, Object?> entry) => entry['id'] == id);
+}
+
+/// Document totals of a committed suggestion-list JSON, scored page by page
+/// against the catalogue ground truth with [abScorePage].
+({
+  int suggestions,
+  int strictTp,
+  int strictFn,
+  int strictFp,
+  int bestCase,
+  int labelCorrect,
+  int duplicates,
+})
+_documentTotals(String documentPath, Map<String, Object?> fixture) {
+  final Map<String, Object?> document = _jsonObject(documentPath);
+  int suggestions = 0;
+  int strictTp = 0;
+  int strictFn = 0;
+  int strictFp = 0;
+  int bestCase = 0;
+  int labelCorrect = 0;
+  int duplicates = 0;
+  for (final Object? raw in document['pages']! as List<Object?>) {
+    final Map<String, Object?> page = (raw! as Map<Object?, Object?>)
+        .cast<String, Object?>();
+    final AbScore score = abScorePage(
+      suggestions: (page['suggestions']! as List<Object?>)
+          .cast<Map<String, Object?>>(),
+      fields: AbField.fromCatalog(
+        fixture,
+        pageIndex: page['pageIndex']! as int,
+      ),
+    );
+    suggestions += score.suggestions;
+    strictTp += score.strictTp;
+    strictFn += score.strictFn;
+    strictFp += score.strictFp;
+    bestCase += score.bestCase;
+    labelCorrect += score.labelCorrect;
+    duplicates += score.duplicates;
+  }
+  return (
+    suggestions: suggestions,
+    strictTp: strictTp,
+    strictFn: strictFn,
+    strictFp: strictFp,
+    bestCase: bestCase,
+    labelCorrect: labelCorrect,
+    duplicates: duplicates,
+  );
+}
 
 void main() {
   group('PPM and raster conversions', () {
@@ -155,6 +224,83 @@ void main() {
       expect(score.strictFp, 0);
       expect(score.precision, 0);
       expect(score.f1, 0);
+    });
+
+    test(
+      'one suggestion is assigned to at most one of two overlapping fields',
+      () {
+        final List<AbField> overlapping = <AbField>[
+          _field('f1', 'text', const AbRect(0, 0, 100, 20)),
+          _field('f2', 'text', const AbRect(0, 5, 100, 20)),
+        ];
+        final AbScore score = abScorePage(
+          suggestions: <Map<String, Object?>>[
+            _suggestion('s1', 'text', const AbRect(0, 0, 100, 20)),
+          ],
+          fields: overlapping,
+        );
+        // s1 overlaps f1 at IoU 1.0 and f2 at 0.6; it is counted once, so the
+        // second field is an FN rather than a second TP.
+        expect(score.strictTp, 1);
+        expect(score.strictFn, 1);
+        expect(score.strictFp, 0);
+        expect(score.precision, 1.0);
+      },
+    );
+
+    test('a second suggestion for the same field is one FP', () {
+      final List<AbField> single = <AbField>[
+        _field('f1', 'text', const AbRect(0, 0, 100, 20)),
+      ];
+      final List<Map<String, Object?>> twoSuggestions = <Map<String, Object?>>[
+        _suggestion('s1', 'text', const AbRect(0, 0, 100, 20)),
+        _suggestion('s2', 'text', const AbRect(0, 0, 100, 20)),
+      ];
+      final AbScore score = abScorePage(
+        suggestions: twoSuggestions,
+        fields: single,
+      );
+      expect(score.strictTp, 1);
+      expect(score.strictFn, 0);
+      expect(score.strictFp, 1);
+      expect(score.duplicates, 1);
+      expect(score.fields.single.suggestionId, 's1');
+    });
+  });
+
+  group('committed-input reproduction', () {
+    // No new measurement: the committed suggestion lists are scored with the
+    // frozen rule against the catalogue ground truth.
+    final Map<String, Object?> fixture = _catalogFixture('sf-001');
+
+    test('reproduces the frozen baseline strict scores', () {
+      final totals = _documentTotals(
+        '$_repositoryRoot/specs/001-scanned-form-workflow/reports/artifacts/'
+        '2026-11-29-t389-baseline/t335-baseline.json',
+        fixture,
+      );
+      expect(totals.suggestions, 55);
+      expect(totals.strictTp, 16);
+      expect(totals.strictFn, 7);
+      expect(totals.strictFp, 39);
+      expect(totals.bestCase, 17);
+      expect(totals.labelCorrect, 11);
+      expect(totals.duplicates, 4);
+    });
+
+    test('reproduces the T389H after strict scores', () {
+      final totals = _documentTotals(
+        '$_repositoryRoot/specs/001-scanned-form-workflow/reports/artifacts/'
+        '2026-11-29-t389h/after.json',
+        fixture,
+      );
+      expect(totals.suggestions, 55);
+      expect(totals.strictTp, 18);
+      expect(totals.strictFn, 5);
+      expect(totals.strictFp, 37);
+      expect(totals.bestCase, 19);
+      expect(totals.labelCorrect, 13);
+      expect(totals.duplicates, 4);
     });
   });
 }
