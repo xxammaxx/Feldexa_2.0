@@ -30,16 +30,15 @@
 # row of the fixture-declared field „Familienname“ (`fixtures.dart`,
 # `p0-familienname`, a real text field) into view and confirms that row only.
 #
-# Not covered, and deliberately not faked: a *filled* value. Before the reload
-# the flow asserts the named field only through the undo/durability signals
-# (`Rückgängig`, `Gespeichert um`) and the review row title; the confirmed,
-# not yet filled field state ("Feld Familienname, Typ Text, Seite 1, leer,
-# bestätigt") is asserted after the reload through the field overlay label.
-# The `FLD-001` observation of the earlier version belonged to the
-# glyph-interior candidate that #340 now filters out; filling a value and the
-# field geometry of the remaining candidates are *not* judged here. A
-# value-bearing leg is journaled as an open point in
-# `reports/release/reviews/2026-11-25-worker-report-export-evidence.md`.
+# The filled-value leg (E4/E2) fills the named text field with the synthetic
+# value "Muster" through the app's own value sheet, asserts the durability
+# signal before the export, and the reopen leg asserts the filled state
+# ("ausgefüllt") instead of "leer". The exported artifact is verified
+# separately from the pulled PDF text (see `reports/release/e2e-20261129/
+# artifact-check.sh`): the value must appear in the artifact. The `FLD-001`
+# observation of the earlier version belonged to the glyph-interior candidate
+# that #340 filtered out; field geometry of the remaining candidates is *not*
+# judged here.
 #
 # Every app selector is a visible German app string or the localized tooltip of
 # an app-bar action — never a coordinate. The SAF picker is a *system* surface
@@ -127,6 +126,21 @@ appId: de.feldexa.app
     visible: ".*Gespeichert um .*"
     timeout: 60000
 - takeScreenshot: 03-autosave-after-confirm
+# Value leg (E4): fill the confirmed, named field through the app's own value
+# sheet. The overlay semantics node carries the field's page rect, so tapping
+# its label lands on the selection surface and opens the sheet (no screen
+# coordinates). The synthetic value is fixed and contains no personal data.
+- tapOn:
+    text: "Feld Familienname, Typ Text, Seite 1, leer, bestätigt"
+- extendedWaitUntil:
+    visible: "Jetzt speichern"
+    timeout: 30000
+- inputText: "Muster"
+- tapOn: "Jetzt speichern"
+- extendedWaitUntil:
+    visible: ".*Gespeichert um .*"
+    timeout: 60000
+- takeScreenshot: 03b-value-filled
 # Export action of the app bar (localized tooltip).
 - tapOn: "PDF exportieren"
 # Pre-export information (empty fields, unreviewed suggestions) does not block.
@@ -178,12 +192,13 @@ appId: de.feldexa.app
 - takeScreenshot: 07-start-list-after-export
 - tapOn:
     text: "(?s).*sf-001.*"
-# Same accessibility label as before the export: the row's label, the confirmed
-# provenance and the (still empty) value survived the reload, and no unresolved
-# proposal is shown in its place. The label is the page overlay's own
-# announcement of that one named field, not a content dump.
+# Same accessibility label as before the export, now with the filled state: the
+# row's label, the confirmed provenance, the filled value and the durability
+# survived the reload, and no unresolved proposal is shown in its place. The
+# label is the page overlay's own announcement of that one named field, not a
+# content dump (the value itself is asserted in the exported artifact).
 - extendedWaitUntil:
-    visible: "Feld Familienname, Typ Text, Seite 1, leer, bestätigt"
+    visible: "Feld Familienname, Typ Text, Seite 1, ausgefüllt, bestätigt"
     timeout: 180000
 - takeScreenshot: 08-reopened-document
 # Second export of the reopened document: same app-bar action, same pre-export
