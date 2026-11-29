@@ -39,10 +39,14 @@
 //     background when one was found (the paper the OCR should read), capped by
 //     the 99th percentile; without a form background it is the dominant
 //     luminance mode of the non-field raw pixels, which is the white paper on
-//     a white page and the form colour on a full-colour page. Brighter pixels
-//     — the white paper margin around a coloured form — are clamped to 255.
-//     Field pixels are excluded from the histogram and stay white. When the
-//     span between the two anchors is below
+//     a white page and the form colour on a full-colour page. The form face
+//     anchors white only while it is at least
+//     [ColorTextMaskConfig.darkBackgroundLuminance]: below that it is itself a
+//     dark band that step 5 inverts, so the bright end (the 99th percentile —
+//     paper margin or light knockout print) is the anchor instead. Brighter
+//     pixels — the white paper margin around a coloured form — are clamped to
+//     255. Field pixels are excluded from the histogram and stay white. When
+//     the span between the two anchors is below
 //     [ColorTextMaskConfig.minimumContrastSpan] the stretch is skipped (no
 //     noise amplification) and the raw luminance is kept; the applied bounds
 //     and the skipped flag are reported. This is a stretch, never a global
@@ -101,9 +105,19 @@
 // half may clip one of them. The white anchor is the form face (or the page's
 // dominant luminance without a form): when a bright paper margin is the
 // page-wide dominant luminance and a coloured form is *not* recognised by
-// PASS A, the form face can still become the black anchor. Dark-band detection
-// is tile-based, so a band boundary can move by one tile, and a dark region
-// smaller than a tile or thinner than the off-pixel share is not inverted. No
+// PASS A, the form face can still become the black anchor. The form face
+// anchors white only at or above
+// [ColorTextMaskConfig.darkBackgroundLuminance]; below that the anchor is the
+// bright end, which leaves the dark-band boundary intact: a dark form with
+// *dark* print (for example L = 120 with black text) is still inverted
+// physically correctly, so its print is raised, not lowered — the mask does
+// not improve already-low contrast. Dark-band detection is tile-based, so a
+// band boundary can move by one tile, a dark region smaller than a tile or
+// thinner than the off-pixel share is not inverted, and the
+// [ColorTextMaskConfig.minimumDarkBandAreaFraction] gate measures the
+// component's **tile area**, not its dark pixel count, so a label can be
+// accepted up to one tile ring above its printed footprint (on small pages
+// this inflates the effective share; the boundary is pinned by a test). No
 // deskew, no second rendering, no field creation, no line detection, and no
 // OCR model change.
 library;
@@ -146,11 +160,14 @@ final class ColorTextMaskConfig {
   /// Lower percentile mapped to 0 by the contrast stretch (the ink anchor).
   final double percentileLow;
 
-  /// Upper percentile that caps the white anchor of the contrast stretch.
+  /// Upper percentile of the white anchor of the contrast stretch.
   ///
   /// The anchor itself is the form face (see the library doc); this percentile
-  /// only bounds it by the observed bright population, so a mis-estimated form
-  /// colour cannot sit above the page's actual highlights.
+  /// bounds it by the observed bright population, so a mis-estimated form
+  /// colour cannot sit above the page's actual highlights. When the form face
+  /// is below [darkBackgroundLuminance] it is itself a dark band, so this
+  /// percentile becomes the anchor unpinned (not the raw mode: on a
+  /// majority-dark page the mode is the form).
   final double percentileHigh;
 
   /// Smallest `high - low` anchor span that justifies a stretch.
@@ -181,6 +198,11 @@ final class ColorTextMaskConfig {
   /// component is usually well below this threshold (a 35 x 8 pt label is
   /// 0.06 % of an A4 page), while a letterhead band is several percent. The
   /// gate keeps dark *print* from being mistaken for a dark *background*.
+  ///
+  /// The share is measured on the component's **tile area**, not on its count
+  /// of dark pixels, so a small page can accept a label whose printed
+  /// footprint is below the share but whose tile footprint (up to one tile
+  /// beyond each edge) crosses it. That boundary is pinned by a test.
   final double minimumDarkBandAreaFraction;
 
   /// The production configuration.
@@ -210,10 +232,12 @@ final class ColorTextMaskOcrInput {
   /// Copies and validates a gray8 buffer with `width * height` bytes.
   ///
   /// Throws a content-free [ArgumentError] for non-positive dimensions, a
-  /// dimension above [maxRasterExtentPx], or a buffer whose length is not
-  /// exactly `width * height` (one byte per pixel, stride [bytesPerRow], no
-  /// row padding). The constructor always copies, so later changes to [bytes]
-  /// cannot affect this value.
+  /// dimension above [maxRasterExtentPx], a total above [maxRasterPixels], or
+  /// a buffer whose length is not exactly `width * height` (one byte per
+  /// pixel, stride [bytesPerRow], no row padding). The pixel bound mirrors
+  /// [GrayRaster] and is unreachable while both dimensions are capped at
+  /// [maxRasterExtentPx]; it states the shared invariant. The constructor
+  /// always copies, so later changes to [bytes] cannot affect this value.
   factory ColorTextMaskOcrInput.gray8({
     required Uint8List bytes,
     required int width,
@@ -237,6 +261,16 @@ final class ColorTextMaskOcrInput {
         height,
         'height',
         'must not exceed $maxRasterExtentPx',
+      );
+    }
+    // Both dimensions are now at most [maxRasterExtentPx], so this product is
+    // exact; mirror the total-pixel bound of [GrayRaster] so both gray8 entry
+    // points state the same invariant.
+    if (width * height > maxRasterPixels) {
+      throw ArgumentError.value(
+        '$width x $height',
+        'width x height',
+        'exceeds the supported $maxRasterPixels pixels',
       );
     }
     final int expected = width * height;
@@ -571,10 +605,23 @@ final class ColorTextMaskBuilder {
       // margin; using it would make the form face the black anchor and erase
       // its dark print. The percentile remains an upper bound so a
       // mis-estimated form colour cannot sit above the page's highlights.
-      final int high = math.min(
-        _percentile(histogram, nonFieldPixelCount, config.percentileHigh),
-        _formFaceLuminance(inventory, histogram),
+      //
+      // A form face below the dark-background luminance is itself a dark band
+      // that step 5 inverts, so it cannot anchor white: with a dark form, a
+      // black logotype and light knockout print, anchoring at the form would
+      // stretch the form to white, the raw-threshold tiles would still see it
+      // as dark, and the local inversion would map form and print both to 0.
+      // The bright end is the anchor instead. It is the 99th percentile, not
+      // the mode, because on a majority-dark page the mode is the form.
+      final int brightAnchor = _percentile(
+        histogram,
+        nonFieldPixelCount,
+        config.percentileHigh,
       );
+      final int formFace = _formFaceLuminance(inventory, histogram);
+      final int high = formFace >= config.darkBackgroundLuminance
+          ? math.min(brightAnchor, formFace)
+          : brightAnchor;
       contrastLowBound = low;
       contrastHighBound = high;
       contrastStretched = high - low >= config.minimumContrastSpan;

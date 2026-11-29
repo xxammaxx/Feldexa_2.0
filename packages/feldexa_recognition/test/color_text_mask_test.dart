@@ -784,4 +784,70 @@ void main() {
       greaterThan(200),
     );
   });
+
+  test('keeps light knockout print on a dark form above the anchor gate', () {
+    // A form face below the dark threshold is itself a dark band, so it must
+    // not anchor white. Anchoring at navy 38 (L) stretched the form to 255
+    // and the knockout print to 255; the raw-threshold tiles still saw 38
+    // and the local inversion mapped both to 0, erasing the print. The
+    // anchor falls back to the bright end (here the white paper body).
+    final _Page page = _Page(dpi: 200, background: _white)
+      ..fillRectPt(0, 0, _pageWidthPt, 500, _navy)
+      // A black logotype box: >= 1 % of the non-field pixels, so the 1 %
+      // percentile is 0 and the stretch is exercised.
+      ..fillRectPt(40, 40, 120, 60, const <int>[0, 0, 0]);
+    // Light knockout heading on the form: thin bars spaced more than one
+    // classification tile apart, so every tile containing print still has a
+    // dark majority.
+    for (int row = 0; row < 3; row++) {
+      page.fillRectPt(40, 120 + row * 24, 200, 4, _white);
+    }
+
+    final ColorFieldInventory inventory = _inventory(page);
+    expect(inventory.hasFormBackground, isTrue);
+
+    final ColorTextMaskResult result = _mask(page, inventory);
+
+    // The bright end is the anchor, not the dark form face.
+    expect(result.contrastStretched, isTrue);
+    // The form is inverted locally (dark background on white paper): it
+    // comes out light but not whitened, and its knockout print is dark. On
+    // the old anchor both were inverted to 0 (black form, erased print).
+    final int form = result.luminanceAt(page.pixelX(300), page.pixelY(300));
+    expect(form, allOf(greaterThan(200), lessThan(255)));
+    expect(
+      result.luminanceAt(page.pixelX(100), page.pixelY(122)),
+      lessThan(64),
+    );
+    // The anchors pin the mechanism: bright end, not navy 38.
+    expect(result.contrastLowBound, 0);
+    expect(result.contrastHighBound, 255);
+  });
+
+  test('counts the dark-band gate on tile area, not dark pixels', () {
+    // Same 300 x 400 pt coloured-form fixture as the white-margin regression,
+    // whose 60 x 10 pt label stays below the gate (invertedAreaCount == 0).
+    // This 100 x 10 pt label prints 0.83 % of the page, but its dark tiles
+    // cover 22 tiles = 12,672 px = 1.37 % of the page, so the gate sees tile
+    // area rather than dark pixels and inverts the label (erases it). That is
+    // the documented boundary of minimumDarkBandAreaFraction, not a promise.
+    final _Page page =
+        _Page(dpi: 200, background: _white, pageWidthPt: 300, pageHeightPt: 400)
+          ..fillRectPt(30, 30, 240, 340, _ocher)
+          ..fillRectPt(80, 100, 150, 20, _white)
+          ..fillRectPt(80, 140, 150, 20, _white)
+          ..fillRectPt(40, 220, 100, 10, _ink);
+
+    final ColorFieldInventory inventory = _inventory(page);
+    final int pagePixels = page.widthPx * page.heightPx;
+
+    final ColorTextMaskResult result = _mask(page, inventory);
+
+    expect(result.invertedAreaCount / pagePixels, greaterThanOrEqualTo(0.01));
+    expect(result.invertedAreaCount / pagePixels, lessThan(0.05));
+    expect(
+      result.luminanceAt(page.pixelX(90), page.pixelY(225)),
+      greaterThan(200),
+    );
+  });
 }
