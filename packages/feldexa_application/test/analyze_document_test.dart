@@ -31,10 +31,12 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:feldexa_application/src/recognition/analyze_document.dart';
+import 'package:feldexa_application/src/recognition/color_path.dart';
 import 'package:feldexa_application/src/recognition/raster_page_stage_runner.dart'
     show RecognitionExecution;
 import 'package:feldexa_core/feldexa_core.dart';
 import 'package:feldexa_ports/feldexa_ports.dart';
+import 'package:feldexa_recognition/src/color_field_typing.dart';
 import 'package:feldexa_recognition/src/geometry_detector.dart';
 import 'package:feldexa_recognition/src/page_analysis.dart';
 import 'package:feldexa_recognition/src/raster.dart';
@@ -196,6 +198,7 @@ DocumentAnalysisRequest _request({
   required PageRasterPort raster,
   OcrPort? ocr,
   List<DocumentAnalysisPage>? pages,
+  ColorPathOptions? colorPath,
 }) {
   return DocumentAnalysisRequest(
     sourceId: _sourceId,
@@ -204,6 +207,7 @@ DocumentAnalysisRequest _request({
     evidenceClass: _evidenceClass,
     rasterPort: raster,
     ocrPort: ocr,
+    colorPath: colorPath,
   );
 }
 
@@ -253,6 +257,38 @@ OcrBlock _ocrBlock({
     confidence: confidence,
     lines: <OcrLine>[OcrLine(rect: rect, text: text, confidence: confidence)],
   );
+}
+
+/// One opaque 144 x 144 pt RGBA page with an ocher form and one white field.
+///
+/// The 400 x 400 px buffer matches the analysis page size exactly (200 DPI).
+/// PASS A sees a coherent ocher form background and one light fillable area.
+ColorPathPageInput _colourInput() {
+  const int widthPx = _rasterWidth;
+  const int heightPx = _rasterHeight;
+  const double scale = 200 / 72;
+  final Uint8List rgba = Uint8List(widthPx * heightPx * 4);
+  for (int i = 0; i < widthPx * heightPx; i++) {
+    final int offset = i * 4;
+    rgba[offset] = 196;
+    rgba[offset + 1] = 157;
+    rgba[offset + 2] = 86;
+    rgba[offset + 3] = 255;
+  }
+  final int left = (60 * scale).round();
+  final int top = (60 * scale).round();
+  final int right = (80 * scale).round();
+  final int bottom = (70 * scale).round();
+  for (int y = top; y < bottom; y++) {
+    for (int x = left; x < right; x++) {
+      final int offset = (y * widthPx + x) * 4;
+      rgba[offset] = 255;
+      rgba[offset + 1] = 255;
+      rgba[offset + 2] = 255;
+      rgba[offset + 3] = 255;
+    }
+  }
+  return ColorPathPageInput(rgba: rgba, widthPx: widthPx, heightPx: heightPx);
 }
 
 Map<String, Object?> _evidence(Map<String, Object?> suggestion) {
@@ -1475,4 +1511,123 @@ void main() {
       );
     }
   });
+
+  test(
+    'the colour switch off leaves the analysis envelope byte-identical',
+    () async {
+      final _FakeRaster raster = _FakeRaster(<int, _RasterSpec>{
+        0: _underlinePage(),
+      });
+      final _FakeOcr ocr = _FakeOcr(
+        blocksByPage: <int, List<OcrBlock>>{
+          0: <OcrBlock>[
+            _ocrBlock(text: 'Betrag', rect: Rect.fromLTWH(10, 56, 22, 10)),
+          ],
+        },
+      );
+      final DocumentAnalysisResult baseline = await AnalyzeDocument.run(
+        _request(raster: raster, ocr: ocr),
+        execution: RecognitionExecution.inline,
+      );
+      final DocumentAnalysisResult switched = await AnalyzeDocument.run(
+        _request(
+          raster: _FakeRaster(<int, _RasterSpec>{0: _underlinePage()}),
+          ocr: _FakeOcr(
+            blocksByPage: <int, List<OcrBlock>>{
+              0: <OcrBlock>[
+                _ocrBlock(text: 'Betrag', rect: Rect.fromLTWH(10, 56, 22, 10)),
+              ],
+            },
+          ),
+          colorPath: ColorPathOptions(
+            pages: <int, ColorPathPageInput>{
+              0: ColorPathPageInput(
+                // A disabled switch must not validate even an empty buffer.
+                rgba: Uint8List(0),
+                widthPx: 1,
+                heightPx: 1,
+              ),
+            },
+          ),
+        ),
+        execution: RecognitionExecution.inline,
+      );
+
+      expect(baseline.pages, hasLength(1));
+      expect(switched.pages, hasLength(1));
+      expect(
+        switched.pages.single.canonicalJson(),
+        baseline.pages.single.canonicalJson(),
+      );
+    },
+  );
+
+  test('the enabled colour path adds its suggestion to the envelope', () async {
+    final _FakeRaster raster = _FakeRaster(<int, _RasterSpec>{
+      // A blank analysis raster yields no geometry suggestion; the colour
+      // path is the only source of the composed suggestion.
+      0: _RasterSpec(bytes: _Canvas().build()),
+    });
+    final _FakeOcr ocr = _FakeOcr(
+      blocksByPage: <int, List<OcrBlock>>{
+        0: <OcrBlock>[
+          _ocrBlock(text: 'Name', rect: Rect.fromLTWH(24, 60, 30, 10)),
+        ],
+      },
+    );
+    final DocumentAnalysisResult result = await AnalyzeDocument.run(
+      _request(
+        raster: raster,
+        ocr: ocr,
+        colorPath: ColorPathOptions(
+          typingConfig: ColorFieldTypingConfig.enabled,
+          pages: <int, ColorPathPageInput>{0: _colourInput()},
+        ),
+      ),
+      execution: RecognitionExecution.inline,
+    );
+
+    expect(result.pages, hasLength(1));
+    final FieldSuggestionSet set = result.pages.single;
+    expect(set.isComplete, isTrue);
+    expect(set.suggestions, hasLength(1));
+    expect(set.suggestions.single['proposedType'], 'text');
+    expect(set.suggestions.single['labelText'], 'Name');
+  });
+
+  test(
+    'a colour composition fault leaves the existing envelope unchanged',
+    () async {
+      final _RasterSpec blank = _RasterSpec(bytes: _Canvas().build());
+      final _FakeRaster raster = _FakeRaster(<int, _RasterSpec>{0: blank});
+      final DocumentAnalysisResult baseline = await AnalyzeDocument.run(
+        _request(raster: raster),
+        execution: RecognitionExecution.inline,
+      );
+      final DocumentAnalysisResult failedComposition =
+          await AnalyzeDocument.run(
+            _request(
+              raster: _FakeRaster(<int, _RasterSpec>{0: blank}),
+              colorPath: ColorPathOptions(
+                typingConfig: ColorFieldTypingConfig.enabled,
+                pages: <int, ColorPathPageInput>{
+                  0: ColorPathPageInput(
+                    rgba: Uint8List(12),
+                    widthPx: 1,
+                    heightPx: 1,
+                  ),
+                },
+              ),
+            ),
+            execution: RecognitionExecution.inline,
+          );
+
+      expect(failedComposition.pages, hasLength(1));
+      expect(failedComposition.pages.single.isComplete, isTrue);
+      expect(
+        failedComposition.pages.single.canonicalJson(),
+        baseline.pages.single.canonicalJson(),
+      );
+    },
+  );
 }

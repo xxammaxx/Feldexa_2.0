@@ -104,6 +104,7 @@ import 'package:feldexa_recognition/src/suggestion_schema.dart';
 import 'package:feldexa_recognition/src/type_inference.dart'
     show LabelObservation;
 
+import 'color_path.dart';
 import 'raster_page_stage.dart';
 import 'raster_page_stage_runner.dart';
 
@@ -197,6 +198,7 @@ final class DocumentAnalysisRequest {
     required String evidenceClass,
     required PageRasterPort rasterPort,
     OcrPort? ocrPort,
+    ColorPathOptions? colorPath,
   }) {
     if (!_uuidV4Pattern.hasMatch(sourceId)) {
       throw ArgumentError('sourceId must be a lowercase UUIDv4.');
@@ -227,6 +229,7 @@ final class DocumentAnalysisRequest {
       evidenceClass: evidenceClass,
       rasterPort: rasterPort,
       ocrPort: ocrPort,
+      colorPath: colorPath,
     );
   }
 
@@ -237,6 +240,7 @@ final class DocumentAnalysisRequest {
     required this.evidenceClass,
     required this.rasterPort,
     required this.ocrPort,
+    required this.colorPath,
   });
 
   /// UUIDv4 of the immutable encrypted source (`contracts/ports.md` §2.2).
@@ -256,6 +260,18 @@ final class DocumentAnalysisRequest {
 
   /// Existing OCR capability, or null when OCR is unavailable.
   final OcrPort? ocrPort;
+
+  /// Optional additive T389E colour path (issue #389).
+  ///
+  /// Production leaves this null, and
+  /// [ColorFieldTypingConfig.production] keeps the switch off even when options
+  /// are supplied. When the switch is on and the page input is present, the
+  /// page's existing OCR observations and existing suggestion maps are handed
+  /// to [ColorPathComposition]; an applicable colour page replaces the covered
+  /// heuristic suggestions with the colour ones. The existing path is
+  /// unchanged when the options are absent, the switch is off, the page input
+  /// is missing, the page is unsuitable, or the composition fails.
+  final ColorPathOptions? colorPath;
 }
 
 /// The terminal outcome of one document analysis run.
@@ -508,7 +524,34 @@ abstract final class AnalyzeDocument {
         detectMs = _elapsed(clock, detectStart);
         throw outcome.failure!;
       }
-      final List<Map<String, Object?>> suggestions = outcome.suggestions;
+      List<Map<String, Object?>> suggestions = outcome.suggestions;
+      final ColorPathOptions? colorPath = request.colorPath;
+      if (colorPath != null && colorPath.enabled) {
+        final ColorPathPageInput? input = colorPath.pages[page.pageIndex];
+        if (input != null) {
+          try {
+            final ColorPathPageResult composed = ColorPathComposition.compose(
+              rgba: input.rgba,
+              widthPx: input.widthPx,
+              heightPx: input.heightPx,
+              pageWidthPt: page.pageSizePt.width,
+              pageHeightPt: page.pageSizePt.height,
+              pageIndex: page.pageIndex,
+              observations: ocr.labels,
+              ocrUsed: ocr.ocrUsed,
+              existingSuggestions: suggestions,
+              nativePdfFields: input.nativePdfFields,
+              inventoryConfig: colorPath.inventoryConfig,
+              maskConfig: colorPath.maskConfig,
+              typingConfig: colorPath.typingConfig,
+            );
+            suggestions = composed.suggestions;
+          } catch (_) {
+            // The colour path is additive: any composition fault leaves the
+            // existing suggestions in place and never fails the page.
+          }
+        }
+      }
       partialSuggestionCount = suggestions.length;
       final FieldSuggestionSet envelope;
       try {
