@@ -41,13 +41,18 @@ import 'dart:typed_data';
 /// completes; a failure maps to the caller's stable catalog code and leaves no
 /// visible document.
 abstract interface class SourceStagingPort {
-  /// Stages [bytes] under [documentId] as [sourceId].
+  /// Stages [bytes] for the new document aggregate [documentId] as [sourceId].
   ///
   /// [documentId] and [sourceId] are lowercase UUIDv4 values supplied by the
   /// caller. [sha256] is the lowercase SHA-256 of the plaintext [bytes]. The
   /// implementation hashes [bytes] and fails closed when it disagrees with
   /// [sha256] (`CorruptDataException`/`SAVE-003` in the simulated store,
   /// `SAVE-007` on Android), then verifies the read-back receipt.
+  ///
+  /// A store with a per-aggregate source directory (Android) stages and reads
+  /// back the object under [documentId]; the simulated store verifies the
+  /// passed bytes against the existing verified source and materializes the
+  /// aggregate-owned copy inside [SecureStorePort.createDocument].
   Future<void> stageSource({
     required String documentId,
     required String sourceId,

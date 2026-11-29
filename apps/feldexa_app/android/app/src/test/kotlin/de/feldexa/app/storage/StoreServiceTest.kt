@@ -146,6 +146,10 @@ class StoreServiceTest {
             )
         }
         assertEquals("SAVE-007", failure.code)
+        // The hash check runs before the aggregate lock, key creation and the
+        // directory: nothing is materialized and no KEK is generated.
+        assertFalse(File(File(store.root, "docs"), documentId).exists())
+        assertTrue(backend.generated.isEmpty())
         val listed = handle("store.list", linkedMapOf("kind" to "document")) as Map<*, *>
         assertEquals(0, (listed["items"] as List<*>).size)
     }

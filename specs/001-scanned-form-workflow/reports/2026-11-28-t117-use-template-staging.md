@@ -133,9 +133,10 @@ unstable in PR #385 (boot never completed; the device disappeared from
 `adb devices`). The change is host-proven at the channel boundary with a fake
 `de.feldexa/platform` channel that orders `stageSource` before
 `createDocument`; the native `stageSource`/`createDocumentFromStagedSource`
-implementation is unchanged and was already covered by the JVM and
-instrumented tests from PR #385. The product journey on a stable device is
-still required for Android runtime acceptance and remains **not claimed**.
+implementation is unchanged and is covered by PR #385's JVM store tests. The
+instrumented lane was `NOT_RUN` in PR #385 and is not claimed here. The product
+journey on a stable device is still required for Android runtime acceptance and
+remains **not claimed**.
 
 ## Residual risks / notes
 

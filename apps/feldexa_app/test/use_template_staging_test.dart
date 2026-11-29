@@ -286,6 +286,23 @@ void main() {
       expect(find.text(_de.templateEditorVersionLabel(2)), findsNothing);
       expect(tester.takeException(), isNull);
 
+      // Cancel first: the sheet closes without any store interaction (the
+      // previous coverage of this path must not be lost to the confirm test).
+      await tester.tap(
+        find.byKey(const ValueKey<String>(useTemplateCancelKey)),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(
+        find.byKey(const ValueKey<String>(useTemplateSheetKey)),
+        findsNothing,
+      );
+      expect(recorder.events, isEmpty);
+
+      // Re-open the sheet and confirm the wiring/pin path.
+      await tester.tap(entry);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
       await tester.tap(
         find.byKey(const ValueKey<String>(useTemplateConfirmKey)),
       );
@@ -342,15 +359,15 @@ final class _RecordingStagingStore
     required String sourceId,
     required Uint8List bytes,
     required String sha256,
-  }) {
-    events.add('stage');
-    _staged = true;
-    return (_delegate as SourceStagingPort).stageSource(
+  }) async {
+    await (_delegate as SourceStagingPort).stageSource(
       documentId: documentId,
       sourceId: sourceId,
       bytes: bytes,
       sha256: sha256,
     );
+    events.add('stage');
+    _staged = true;
   }
 
   @override
