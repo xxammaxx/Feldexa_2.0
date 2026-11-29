@@ -294,9 +294,13 @@ final class DocumentAnalysisResult {
     required List<FieldSuggestionSet> pages,
     required List<int> cancelledPageIndexes,
     required List<int> timedOutPageIndexes,
+    required Map<int, ColorPathStageReport> colorPathReports,
   }) : pages = List<FieldSuggestionSet>.unmodifiable(pages),
        cancelledPageIndexes = List<int>.unmodifiable(cancelledPageIndexes),
-       timedOutPageIndexes = List<int>.unmodifiable(timedOutPageIndexes);
+       timedOutPageIndexes = List<int>.unmodifiable(timedOutPageIndexes),
+       colorPathReports = Map<int, ColorPathStageReport>.unmodifiable(
+         colorPathReports,
+       );
 
   /// The run id shared by every envelope.
   final String analysisRunId;
@@ -314,6 +318,14 @@ final class DocumentAnalysisResult {
   /// `internal`/REC-002 failure, so a timed-out page looks like any other
   /// internal page fault to a consumer that ignores this list.
   final List<int> timedOutPageIndexes;
+
+  /// Content-free T389E colour-path report per page index.
+  ///
+  /// Empty unless the request carried colour options with the non-default
+  /// switch on and a page input. A page whose composition or composed envelope
+  /// faulted appears here with [ColorPathStageReport.fault]; its envelope stays
+  /// the ordinary complete envelope built from the heuristic suggestions.
+  final Map<int, ColorPathStageReport> colorPathReports;
 
   /// Whether every page reached a terminal outcome.
   bool get isComplete => cancelledPageIndexes.isEmpty;
@@ -360,6 +372,8 @@ abstract final class AnalyzeDocument {
   /// the synchronous T051/T052 work never runs on the calling isolate.
   /// [RecognitionExecution.inline] runs the identical entry on the calling
   /// isolate and is only for harnesses that cannot await a worker isolate.
+  /// The optional T389E colour composition runs inside that same stage, so it
+  /// shares the mode, the per-page deadline, and the cancellation signal.
   ///
   /// [pageDeadline] bounds one page's off-isolate stage run. When it elapses,
   /// the page's worker isolate is killed and joined, and the page receives its
@@ -368,12 +382,17 @@ abstract final class AnalyzeDocument {
   /// own full deadline, so one page cannot spend another page's budget. The
   /// value is a fail-closed diagnostic bound and states nothing about SC-004,
   /// about end-to-end performance, or about any documented analysis budget.
+  ///
+  /// [colorPathComposition] is the T389E composition entry, the same seam the
+  /// bytes-level stage exposes. It exists only to inject a deterministic
+  /// colour-merge fault in isolation tests.
   static Future<DocumentAnalysisResult> run(
     DocumentAnalysisRequest request, {
     PageCancellation? isCancelled,
     Future<void>? cancellation,
     GeometryDetection geometryDetection = GeometryDetector.detect,
     RasterAnalysisBuilder rasterAnalysis = RasterAnalysis.new,
+    ColorPathCompositionRunner colorPathComposition = runColorPathComposition,
     RecognitionExecution execution = RecognitionExecution.offIsolate,
     Duration pageDeadline = defaultPageAnalysisDeadline,
   }) async {
@@ -391,6 +410,8 @@ abstract final class AnalyzeDocument {
     final List<FieldSuggestionSet> pages = <FieldSuggestionSet>[];
     final List<int> cancelled = <int>[];
     final List<int> timedOut = <int>[];
+    final Map<int, ColorPathStageReport> colorPathReports =
+        <int, ColorPathStageReport>{};
     final Stopwatch clock = Stopwatch()..start();
     for (final DocumentAnalysisPage page in ordered) {
       if (watch.requested ||
@@ -399,21 +420,30 @@ abstract final class AnalyzeDocument {
         continue;
       }
       try {
-        final ({FieldSuggestionSet envelope, bool timedOut}) analyzed =
-            await _analyzePage(
-              request,
-              page,
-              isCancelled,
-              watch,
-              geometryDetection,
-              rasterAnalysis,
-              execution,
-              pageDeadline,
-              clock,
-            );
+        final ({
+          FieldSuggestionSet envelope,
+          bool timedOut,
+          ColorPathStageReport? colorPath,
+        })
+        analyzed = await _analyzePage(
+          request,
+          page,
+          isCancelled,
+          watch,
+          geometryDetection,
+          rasterAnalysis,
+          colorPathComposition,
+          execution,
+          pageDeadline,
+          clock,
+        );
         pages.add(analyzed.envelope);
         if (analyzed.timedOut) {
           timedOut.add(page.pageIndex);
+        }
+        final ColorPathStageReport? report = analyzed.colorPath;
+        if (report != null) {
+          colorPathReports[page.pageIndex] = report;
         }
       } on _PageCancelled {
         // The token flipped while this page was already running: the page
@@ -426,16 +456,25 @@ abstract final class AnalyzeDocument {
       pages: pages,
       cancelledPageIndexes: cancelled,
       timedOutPageIndexes: timedOut,
+      colorPathReports: colorPathReports,
     );
   }
 
-  static Future<({FieldSuggestionSet envelope, bool timedOut})> _analyzePage(
+  static Future<
+    ({
+      FieldSuggestionSet envelope,
+      bool timedOut,
+      ColorPathStageReport? colorPath,
+    })
+  >
+  _analyzePage(
     DocumentAnalysisRequest request,
     DocumentAnalysisPage page,
     PageCancellation? isCancelled,
     _CancellationWatch watch,
     GeometryDetection geometryDetection,
     RasterAnalysisBuilder rasterAnalysis,
+    ColorPathCompositionRunner colorPathComposition,
     RecognitionExecution execution,
     Duration pageDeadline,
     Stopwatch clock,
@@ -485,6 +524,11 @@ abstract final class AnalyzeDocument {
       }
 
       final int detectStart = clock.elapsedMilliseconds;
+      final ColorPathOptions? colorOptions = request.colorPath;
+      final ColorPathPageInput? colorInput =
+          colorOptions != null && colorOptions.enabled
+          ? colorOptions.pages[page.pageIndex]
+          : null;
       final RasterPageStageTask task = RasterPageStageTask(
         pageIndex: page.pageIndex,
         pixels: tight.pixels,
@@ -494,12 +538,26 @@ abstract final class AnalyzeDocument {
         pageHeightPt: page.pageSizePt.height,
         labels: ocr.labels,
         ocrUsed: ocr.ocrUsed,
+        // With the switch off (or no page input) the stage task carries no
+        // colour request and the pre-T389E path is byte-identical.
+        colorPath: colorOptions != null && colorInput != null
+            ? ColorPathStageRequest(
+                rgba: colorInput.rgba,
+                widthPx: colorInput.widthPx,
+                heightPx: colorInput.heightPx,
+                nativePdfFields: colorInput.nativePdfFields,
+                inventoryConfig: colorOptions.inventoryConfig,
+                maskConfig: colorOptions.maskConfig,
+                typingConfig: colorOptions.typingConfig,
+              )
+            : null,
       );
       RasterPageStageOutcome work(RasterPageStageTask stageTask) {
         return runRasterPageStage(
           stageTask,
           geometryDetection: geometryDetection,
           rasterAnalysis: rasterAnalysis,
+          colorPathComposition: colorPathComposition,
         );
       }
 
@@ -525,66 +583,59 @@ abstract final class AnalyzeDocument {
         throw outcome.failure!;
       }
       List<Map<String, Object?>> suggestions = outcome.suggestions;
-      final ColorPathOptions? colorPath = request.colorPath;
-      if (colorPath != null && colorPath.enabled) {
-        final ColorPathPageInput? input = colorPath.pages[page.pageIndex];
-        if (input != null) {
-          try {
-            final ColorPathPageResult composed = ColorPathComposition.compose(
-              rgba: input.rgba,
-              widthPx: input.widthPx,
-              heightPx: input.heightPx,
-              pageWidthPt: page.pageSizePt.width,
-              pageHeightPt: page.pageSizePt.height,
-              pageIndex: page.pageIndex,
-              observations: ocr.labels,
-              ocrUsed: ocr.ocrUsed,
-              existingSuggestions: suggestions,
-              nativePdfFields: input.nativePdfFields,
-              inventoryConfig: colorPath.inventoryConfig,
-              maskConfig: colorPath.maskConfig,
-              typingConfig: colorPath.typingConfig,
-            );
-            suggestions = composed.suggestions;
-          } catch (_) {
-            // The colour path is additive: any composition fault leaves the
-            // existing suggestions in place and never fails the page.
-          }
+      ColorPathStageReport? colorPath = outcome.colorPath;
+      partialSuggestionCount = suggestions.length;
+      late FieldSuggestionSet envelope;
+      try {
+        envelope = _completeEnvelope(
+          request,
+          page,
+          suggestions,
+          rasterMs: rasterMs,
+          ocrMs: ocrMs,
+          detectMs: _elapsed(clock, detectStart),
+        );
+      } catch (_) {
+        final List<Map<String, Object?>>? uncomposed =
+            outcome.uncomposedSuggestions;
+        if (uncomposed == null) {
+          detectMs = _elapsed(clock, detectStart);
+          throw PageAnalysisFailure.forCategory(
+            PageAnalysisFailure.internal,
+            suggestionCount: partialSuggestionCount,
+          );
+        }
+        // The colour path is additive. A merged list that the T057 validator
+        // rejects must not turn a valid page into `internal`/REC-002: keep the
+        // heuristic suggestions the page would have had without the colour
+        // path and record the structured reason.
+        suggestions = uncomposed;
+        partialSuggestionCount = suggestions.length;
+        colorPath =
+            (colorPath ??
+                    ColorPathStageReport.faulted(
+                      ColorPathFault.envelopeRejected,
+                    ))
+                .withFault(ColorPathFault.envelopeRejected);
+        try {
+          envelope = _completeEnvelope(
+            request,
+            page,
+            suggestions,
+            rasterMs: rasterMs,
+            ocrMs: ocrMs,
+            detectMs: _elapsed(clock, detectStart),
+          );
+        } catch (_) {
+          detectMs = _elapsed(clock, detectStart);
+          throw PageAnalysisFailure.forCategory(
+            PageAnalysisFailure.internal,
+            suggestionCount: partialSuggestionCount,
+          );
         }
       }
-      partialSuggestionCount = suggestions.length;
-      final FieldSuggestionSet envelope;
-      try {
-        envelope = FieldSuggestionSet.fromJson(<String, Object?>{
-          'schemaVersion': SuggestionSchema.version,
-          'analysisRunId': request.analysisRunId,
-          'pageIndex': page.pageIndex,
-          'pageSizePt': <String, Object?>{
-            'width': page.pageSizePt.width,
-            'height': page.pageSizePt.height,
-          },
-          'rotation': page.rotation,
-          'status': FieldSuggestionSet.statusComplete,
-          'pageUncertain': false,
-          'uncertaintyReason': null,
-          'failure': null,
-          'suggestions': suggestions,
-          'timings': <String, Object?>{
-            'rasterMs': rasterMs,
-            'ocrMs': ocrMs,
-            'detectMs': _elapsed(clock, detectStart),
-          },
-          'evidenceClass': request.evidenceClass,
-        });
-      } catch (_) {
-        detectMs = _elapsed(clock, detectStart);
-        throw PageAnalysisFailure.forCategory(
-          PageAnalysisFailure.internal,
-          suggestionCount: partialSuggestionCount,
-        );
-      }
       detectMs = _elapsed(clock, detectStart);
-      return (envelope: envelope, timedOut: false);
+      return (envelope: envelope, timedOut: false, colorPath: colorPath);
     } on _PageCancelled {
       rethrow;
     } on PageAnalysisFailure catch (failure) {
@@ -596,6 +647,7 @@ abstract final class AnalyzeDocument {
           _timings(rasterMs: rasterMs, ocrMs: ocrMs, detectMs: detectMs),
         ),
         timedOut: timedOut,
+        colorPath: null,
       );
     } catch (_) {
       return (
@@ -609,6 +661,7 @@ abstract final class AnalyzeDocument {
           _timings(rasterMs: rasterMs, ocrMs: ocrMs, detectMs: detectMs),
         ),
         timedOut: timedOut,
+        colorPath: null,
       );
     }
   }
@@ -819,6 +872,38 @@ abstract final class AnalyzeDocument {
       ocrMs: ocrMs < 0 ? 0 : ocrMs,
       detectMs: detectMs < 0 ? 0 : detectMs,
     );
+  }
+
+  /// Builds the complete §1 envelope for one page's suggestion list.
+  static FieldSuggestionSet _completeEnvelope(
+    DocumentAnalysisRequest request,
+    DocumentAnalysisPage page,
+    List<Map<String, Object?>> suggestions, {
+    required int rasterMs,
+    required int ocrMs,
+    required int detectMs,
+  }) {
+    return FieldSuggestionSet.fromJson(<String, Object?>{
+      'schemaVersion': SuggestionSchema.version,
+      'analysisRunId': request.analysisRunId,
+      'pageIndex': page.pageIndex,
+      'pageSizePt': <String, Object?>{
+        'width': page.pageSizePt.width,
+        'height': page.pageSizePt.height,
+      },
+      'rotation': page.rotation,
+      'status': FieldSuggestionSet.statusComplete,
+      'pageUncertain': false,
+      'uncertaintyReason': null,
+      'failure': null,
+      'suggestions': suggestions,
+      'timings': <String, Object?>{
+        'rasterMs': rasterMs,
+        'ocrMs': ocrMs,
+        'detectMs': detectMs,
+      },
+      'evidenceClass': request.evidenceClass,
+    });
   }
 
   static FieldSuggestionSet _failedEnvelope(

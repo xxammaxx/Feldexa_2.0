@@ -1,20 +1,23 @@
-{"compute_slot": "ACQUIRED", "resources": ["/tmp/orca-maintainer-heavy-1000.lock", "/tmp/pi-maintainer-io-1000.lock"], "uid": 1000}
 00:00 +0: loading /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-e/packages/feldexa_application/test/color_path_test.dart
 00:00 +0: the disabled switch returns the existing suggestions unchanged
 00:00 +1: a monochrome page falls back to the existing path
-00:00 +2: a weakly supported colour page falls back as low background support
+00:01 +2: a weakly supported colour page falls back as low background support
 00:01 +3: an applicable page without candidates reports no field candidates
 00:01 +4: an injected left label yields one typed colour suggestion
 00:02 +5: a Geburtsdatum label types the colour field as date
 00:02 +6: a checkbox candidate is typed from its geometry
-00:02 +7: a colour suggestion replaces its covered heuristic suggestion
+00:03 +7: a colour suggestion replaces its covered heuristic suggestion
 00:03 +8: native PDF fields are primary and suppress both origins
-00:03 +9: the merge is deterministic for shuffled observations
+00:04 +9: the merge is deterministic for shuffled observations
 00:04 +10: without OCR evidence a text candidate yields no colour suggestion
-00:04 +11: an observation outside the page fails content-free
-00:04 +12: a native field outside the page fails content-free
-00:04 +13: an invalid RGBA buffer fails content-free
-00:04 +14: an unlabelled checkbox still carries its geometric type
+00:05 +11: an observation outside the page fails content-free
+00:05 +12: a native field outside the page fails content-free
+00:05 +13: an invalid RGBA buffer fails content-free
+00:05 +14: an unlabelled checkbox still carries its geometric type
 00:05 +15: native field presence is reported even when the switch is off
-00:05 +16: All tests passed!
-{"compute_slot": "SETTLED", "exit_code": 0, "launcher_exit_code": 0, "adopted_failures": []}
+00:05 +16: a candidate reaching a non-eighth paper edge stays inside the page
+00:06 +17: a checkbox centred in a big heuristic field replaces it
+00:06 +18: only an exact duplicate of one pass and type is suppressed
+00:06 +19: ocrUsed false drops OCR-dependent cues but keeps the suggestion
+00:07 +20: the label is capped at 200 characters and never summarised
+00:07 +21: All tests passed!

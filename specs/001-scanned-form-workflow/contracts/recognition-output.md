@@ -208,6 +208,16 @@ Rules:
 - Neither candidate is removed, merged, or auto-ranked out. The UI shows both with a conflict badge and requires per-candidate resolution (FR-025).
 - Duplicate suppression is limited to exact duplicates (IoU > 0.98 and same type) produced by the same detector pass; such duplicates are collapsed deterministically, and the collapse is logged as a count in diagnostics (never content).
 
+### 6.1 Cross-pass replacement of the covered printed field (T389E)
+
+The additive colour path is the one sanctioned cross-pass exception to the rule above. The heuristic pass and the colour pass read the same printed field with different evidence; offering both would be an uncontrolled union of two lists (task T389E: origin separated, no uncontrolled union, no duplicate suggestions), not a conflict the user can resolve.
+
+- On a page where the colour path is applicable and switched on, the colour suggestion **replaces** the heuristic printed-field suggestion for the same field. The heuristic candidate is not kept alongside it and is not conflict-ranked; the page reports the replacement count in content-free diagnostics.
+- "Same field" is exactly the relation of this section: `IoU ≥ 0.5`, or one rect contains the other's centre with centres within 4 pt. Replacement is cross-pass only; it is never applied within one pass.
+- Everything else keeps this section unchanged: a heuristic/heuristic overlap remains two conflict-marked candidates, native PDF form fields stay primary and suppress both origins, and only exact duplicates of one pass and type (IoU > 0.98) are collapsed.
+- Provenance stays separated for evaluation: the composed page reports which final suggestion ids came from the colour path and which from the existing path. The replacement is a pre-envelope composition step; it never rewrites a candidate's geometry, type, or confidence.
+
+
 ---
 
 ## 7. History and confirmed fields

@@ -38,9 +38,14 @@ const List<int> _white = <int>[255, 255, 255];
 
 /// A synthetic upright RGBA page at 150 DPI.
 final class _Page {
-  _Page({List<int> background = _ocher})
-    : widthPx = (_pageWidthPt / 72 * 150).round(),
-      heightPx = (_pageHeightPt / 72 * 150).round() {
+  _Page({
+    List<int> background = _ocher,
+    double pageWidthPt = _pageWidthPt,
+    double pageHeightPt = _pageHeightPt,
+  }) : pageWidthPt = pageWidthPt,
+       pageHeightPt = pageHeightPt,
+       widthPx = (pageWidthPt / 72 * 150).round(),
+       heightPx = (pageHeightPt / 72 * 150).round() {
     rgba = Uint8List(widthPx * heightPx * 4);
     for (int i = 0; i < widthPx * heightPx; i++) {
       final int offset = i * 4;
@@ -51,13 +56,15 @@ final class _Page {
     }
   }
 
+  final double pageWidthPt;
+  final double pageHeightPt;
   final int widthPx;
   final int heightPx;
   late final Uint8List rgba;
 
-  int pixelX(double xPt) => (xPt * widthPx / _pageWidthPt).round();
+  int pixelX(double xPt) => (xPt * widthPx / pageWidthPt).round();
 
-  int pixelY(double yPt) => (yPt * heightPx / _pageHeightPt).round();
+  int pixelY(double yPt) => (yPt * heightPx / pageHeightPt).round();
 
   void fillRectPt(
     double xPt,
@@ -90,6 +97,17 @@ _Page _twoTextPage() => _Page()
 
 _Page _checkboxPage() => _Page()..fillRectPt(100, 220, 10, 10, _white);
 
+/// A page whose width (595.32 pt) is not a multiple of 1/8 pt, with a white
+/// field that runs to the right paper edge.
+///
+/// Rounding such a candidate to the nearest 1/8 pt puts `x + width` at
+/// 595.375 pt, which the T057 validator rejects.
+_Page _edgeColumnPage() {
+  final _Page page = _Page(pageWidthPt: 595.32);
+  page.fillRectPt(495, 100, page.pageWidthPt - 495, 20, _white);
+  return page;
+}
+
 _Page _monochromePage() => _Page(background: _white);
 
 _Page _lowSupportPage() =>
@@ -119,8 +137,8 @@ ColorFieldInventory _inventory(_Page page) {
     rgba: page.rgba,
     widthPx: page.widthPx,
     heightPx: page.heightPx,
-    pageWidthPt: _pageWidthPt,
-    pageHeightPt: _pageHeightPt,
+    pageWidthPt: page.pageWidthPt,
+    pageHeightPt: page.pageHeightPt,
     pageIndex: 0,
   );
 }
@@ -142,8 +160,8 @@ ColorPathPageResult _compose({
     rgba: rgba ?? page.rgba,
     widthPx: page.widthPx,
     heightPx: page.heightPx,
-    pageWidthPt: _pageWidthPt,
-    pageHeightPt: _pageHeightPt,
+    pageWidthPt: page.pageWidthPt,
+    pageHeightPt: page.pageHeightPt,
     pageIndex: 0,
     observations: observations,
     ocrUsed: ocrUsed,
@@ -216,24 +234,62 @@ double _iou(Map<String, Object?> first, Map<String, Object?> second) {
   return intersection / union;
 }
 
+/// Whether the §6 centre-containment clause matches the two suggestion rects:
+/// one rect contains the other's centre and the centres are within 4 pt.
+bool _centreContainment(
+  Map<String, Object?> first,
+  Map<String, Object?> second,
+) {
+  final Map<String, Object?> a = _rectOf(first);
+  final Map<String, Object?> b = _rectOf(second);
+  final double ax = (a['x']! as double) + (a['width']! as double) / 2;
+  final double ay = (a['y']! as double) + (a['height']! as double) / 2;
+  final double bx = (b['x']! as double) + (b['width']! as double) / 2;
+  final double by = (b['y']! as double) + (b['height']! as double) / 2;
+  final double dx = ax - bx;
+  final double dy = ay - by;
+  if (math.sqrt(dx * dx + dy * dy) > 4) {
+    return false;
+  }
+  bool contains(Map<String, Object?> rect, double x, double y) {
+    return x >= (rect['x']! as double) &&
+        y >= (rect['y']! as double) &&
+        x <= (rect['x']! as double) + (rect['width']! as double) &&
+        y <= (rect['y']! as double) + (rect['height']! as double);
+  }
+
+  return contains(b, ax, ay) || contains(a, bx, by);
+}
+
 void _expectNoDuplicates(List<Map<String, Object?>> suggestions) {
   for (int first = 0; first < suggestions.length; first++) {
     for (int second = first + 1; second < suggestions.length; second++) {
       expect(
         _iou(suggestions[first], suggestions[second]),
         lessThan(0.5),
-        reason: 'two merged suggestions must not describe one field',
+        reason: 'two merged suggestions must not describe one field by IoU',
+      );
+      expect(
+        _centreContainment(suggestions[first], suggestions[second]),
+        isFalse,
+        reason:
+            'two merged suggestions must not describe one field by the §6 '
+            'centre-containment clause',
       );
     }
   }
 }
 
 /// Wraps the merged maps in the real T057 envelope validator.
-void _expectValidEnvelope(List<Map<String, Object?>> suggestions) {
+void _expectValidEnvelope(
+  List<Map<String, Object?>> suggestions, {
+  double pageWidthPt = _pageWidthPt,
+  double pageHeightPt = _pageHeightPt,
+}) {
   final FieldSuggestionSet set = FieldSuggestionSet(
     pageIndex: 0,
     analysisRunId: _analysisRunId,
-    pageSizePt: PageDisplaySize(_pageWidthPt, _pageHeightPt),
+    pageSizePt: PageDisplaySize(pageWidthPt, pageHeightPt),
     status: FieldSuggestionSet.statusComplete,
     suggestions: suggestions,
     evidenceClass: 'simulated',
@@ -546,5 +602,160 @@ void main() {
     expect(result.plan.reason, ColorTypingFallbackReason.disabled);
     expect(result.plan.nativePdfFieldsPrimary, isTrue);
     expect(result.plan.colorSuggestionsAdditive, isTrue);
+  });
+
+  test(
+    'a candidate reaching a non-eighth paper edge stays inside the page',
+    () {
+      // 595.32 pt is not a multiple of 1/8 pt; the nearest-eighth right edge
+      // would be 595.375 pt and the whole page would fail the §2 range check.
+      final _Page page = _edgeColumnPage();
+      final ColorFieldCandidate field = _inventory(page).fields.single;
+      final ColorPathPageResult result = _compose(
+        page: page,
+        observations: <LabelObservation>[
+          _label('Name', _leftOf(field.rect, 'Name')),
+        ],
+      );
+
+      expect(result.plan.path, ColorTypingPath.colorMask);
+      expect(result.colorSuggestions, hasLength(1));
+      final Map<String, Object?> rect = _rectOf(result.colorSuggestions.single);
+      for (final String key in <String>['x', 'y', 'width', 'height']) {
+        final double value = rect[key]! as double;
+        expect(value * 8, closeTo((value * 8).roundToDouble(), 1e-6));
+      }
+      expect(
+        (rect['x']! as double) + (rect['width']! as double),
+        lessThanOrEqualTo(page.pageWidthPt + 1e-6),
+      );
+      expect(
+        (rect['y']! as double) + (rect['height']! as double),
+        lessThanOrEqualTo(page.pageHeightPt + 1e-6),
+      );
+      _expectValidEnvelope(
+        result.suggestions,
+        pageWidthPt: page.pageWidthPt,
+        pageHeightPt: page.pageHeightPt,
+      );
+    },
+  );
+
+  test('a checkbox centred in a big heuristic field replaces it', () {
+    final _Page page = _checkboxPage();
+    final DisplayRect checkbox = _inventory(page).fields.single.rect;
+    // One field: the big heuristic rect is centred exactly on the checkbox and
+    // has IoU ~0.04 with it. Only the §6 centre-containment clause can match.
+    final DisplayRect big = DisplayRect(
+      x: checkbox.x + checkbox.width / 2 - 60,
+      y: checkbox.y + checkbox.height / 2 - 10,
+      width: 120,
+      height: 20,
+    );
+    final ColorPathPageResult result = _compose(
+      page: page,
+      existing: <Map<String, Object?>>[
+        _suggestion(id: 's_p0_0001', rect: big, labelText: 'Heuristik'),
+      ],
+    );
+
+    expect(result.colorSuggestions.single['proposedType'], 'checkbox');
+    expect(result.replacedExistingCount, 1);
+    expect(result.suggestions, hasLength(1));
+    expect(result.suggestions.single['proposedType'], 'checkbox');
+    expect(
+      _iou(_suggestion(id: 'x', rect: big), result.suggestions.single),
+      lessThan(0.5),
+    );
+    _expectNoDuplicates(result.suggestions);
+    _expectValidEnvelope(result.suggestions);
+  });
+
+  test('only an exact duplicate of one pass and type is suppressed', () {
+    final Map<String, Object?> reference = _suggestion(
+      id: 's_p0_0001',
+      rect: DisplayRect(x: 100, y: 100, width: 100, height: 20),
+    );
+    final Map<String, Object?> identical = _suggestion(
+      id: 's_p0_0002',
+      rect: DisplayRect(x: 100, y: 100, width: 100, height: 20),
+    );
+    // IoU ~0.90: a §6 conflict, never an exact duplicate.
+    final Map<String, Object?> shifted = _suggestion(
+      id: 's_p0_0003',
+      rect: DisplayRect(x: 105, y: 100, width: 100, height: 20),
+    );
+    final Map<String, Object?> retyped = _suggestion(
+      id: 's_p0_0004',
+      rect: DisplayRect(x: 100, y: 100, width: 100, height: 20),
+      proposedType: 'date',
+    );
+
+    expect(ColorPathComposition.exactDuplicate(reference, identical), isTrue);
+    expect(ColorPathComposition.exactDuplicate(reference, shifted), isFalse);
+    expect(ColorPathComposition.exactDuplicate(reference, retyped), isFalse);
+    // The shifted pair is still one field by the §6 conflict relation, which
+    // is why the merge replaces across passes and keeps the pair conflicted
+    // within a pass.
+    expect(
+      ColorPathComposition.sameField(
+        DisplayRect(x: 100, y: 100, width: 100, height: 20),
+        DisplayRect(x: 105, y: 100, width: 100, height: 20),
+      ),
+      isTrue,
+    );
+  });
+
+  test('ocrUsed false drops OCR-dependent cues but keeps the suggestion', () {
+    final _Page page = _textPage();
+    final ColorFieldCandidate field = _inventory(page).fields.single;
+    final ColorPathPageResult result = _compose(
+      page: page,
+      observations: <LabelObservation>[
+        _label('Name', _leftOf(field.rect, 'Name')),
+      ],
+      ocrUsed: false,
+    );
+
+    expect(result.colorSuggestions, hasLength(1));
+    final Map<String, Object?> colour = result.colorSuggestions.single;
+    final Map<String, Object?> evidence =
+        colour['evidence']! as Map<String, Object?>;
+    final List<String> cues = evidence['cues']! as List<String>;
+    expect(cues, contains('whitespace'));
+    expect(cues, isNot(contains('keyword_name')));
+    expect(cues, isNot(contains('ocr_alignment_right')));
+    expect(evidence['ocrUsed'], isFalse);
+    _expectValidEnvelope(result.suggestions);
+  });
+
+  test('the label is capped at 200 characters and never summarised', () {
+    final _Page page = _textPage();
+    final ColorFieldCandidate field = _inventory(page).fields.single;
+    final String label = 'Name ${'x' * 250}GEHEIM';
+    final ColorPathPageResult result = _compose(
+      page: page,
+      observations: <LabelObservation>[
+        _label(
+          label,
+          DisplayRect(
+            x: field.rect.x - 40,
+            y: field.rect.y,
+            width: 34,
+            height: 10,
+          ),
+        ),
+      ],
+    );
+
+    final Map<String, Object?> colour = result.colorSuggestions.single;
+    final String stored = colour['labelText']! as String;
+    expect(stored, hasLength(200));
+    expect(stored, startsWith('Name '));
+    expect(stored, isNot(contains('GEHEIM')));
+    // The report-ready summary carries no label text at all.
+    expect(result.toJson().toString(), isNot(contains('GEHEIM')));
+    expect(result.toJson().toString(), isNot(contains('Name ')));
+    _expectValidEnvelope(result.suggestions);
   });
 }

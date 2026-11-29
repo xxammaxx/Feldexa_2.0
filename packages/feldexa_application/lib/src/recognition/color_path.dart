@@ -41,17 +41,22 @@
 /// physical field. The [ColorTypingPlan.nativePdfFieldsPrimary] flag reports
 /// their presence and [ColorTypingPlan.colorSuggestionsAdditive] stays true.
 ///
-/// Deduplication. Colour suggestions are additive: when a colour candidate and
-/// an existing heuristic suggestion describe the same physical field, the
-/// colour suggestion replaces the heuristic one. "Same field" is the contract
-/// §6 overlap rule (IoU >= 0.5, or one rectangle contains the other's centre
-/// with centres within 4 pt). The rule is used for both native-field
-/// suppression and colour/heuristic deduplication, so the merged list never
-/// contains a colour suggestion and a heuristic suggestion for one field, and
-/// never emits a suggestion over a native field. Pre-existing heuristic/
-/// heuristic overlaps are kept exactly as the existing path produced them and
-/// stay conflict-marked per §6. Defensive colour/colour duplicates
-/// are dropped deterministically (PASS A already collapses them). After the
+/// Replacement, conflicts, and duplicates. §6's rule that a conflict removes
+/// neither candidate governs *conflicts inside one detector pass*. The
+/// additive colour path is the documented cross-pass exception
+/// (`recognition-output.md` §6.1, task T389E "no uncontrolled union, no
+/// duplicate suggestions"): on an applicable page the colour suggestion
+/// replaces the heuristic printed-field suggestion for the same field so the
+/// merged list never offers one field twice and never merges the two lists.
+/// "Same field" is the §6 overlap relation (IoU >= 0.5, or one rectangle
+/// contains the other's centre with centres within 4 pt). The relation is also
+/// used for native-field suppression. Everything else keeps §6: a
+/// heuristic/heuristic overlap survives as two conflict-marked candidates
+/// exactly as the existing path produced it, a colour/colour pair that is
+/// merely an overlap stays conflicted, and only exact duplicates of the same
+/// pass and type (IoU > 0.98) are collapsed. The defensive colour/colour
+/// collapse is kept for a caller-injected inventory and counted; PASS A
+/// already collapses such candidates. After the
 /// merge the surviving suggestions are sorted by the §5.2 order and receive
 /// contiguous `s_p<page>_<ordinal>` ids; conflict links are recomputed
 /// symmetrically. The result exposes which final ids came from the colour path
@@ -231,6 +236,238 @@ final class ColorPathPageResult {
     'assessment': inventory?.assessment.toJson(),
     'mask': mask?.toJson(),
   };
+}
+
+/// Why the colour path did not contribute its composed suggestions.
+enum ColorPathFault {
+  /// No fault; the composition either applied or fell back by design.
+  none,
+
+  /// The composition itself threw; the stage kept the heuristic suggestions.
+  compositionFault,
+
+  /// The composed list was rejected by the envelope validator; the page kept
+  /// the heuristic suggestions instead of failing (REC-002).
+  envelopeRejected,
+}
+
+/// The colour-path page payload that crosses into the off-isolate stage.
+///
+/// It carries only sendable values: the single RGBA rendering, its raster
+/// dimensions, the native-field rectangles, and the three PASS configurations.
+/// The page size, page index, OCR observations, and existing suggestion maps
+/// stay in the stage task where the composition runs.
+final class ColorPathStageRequest {
+  /// Creates the request and copies the native-field rectangles.
+  ColorPathStageRequest({
+    required this.rgba,
+    required this.widthPx,
+    required this.heightPx,
+    Iterable<DisplayRect> nativePdfFields = const <DisplayRect>[],
+    this.inventoryConfig = ColorFieldInventoryConfig.production,
+    this.maskConfig = ColorTextMaskConfig.production,
+    this.typingConfig = ColorFieldTypingConfig.production,
+  }) : nativePdfFields = List<DisplayRect>.unmodifiable(nativePdfFields);
+
+  /// The single upright RGBA page rendering.
+  final Uint8List rgba;
+
+  /// Raster width in pixels.
+  final int widthPx;
+
+  /// Raster height in pixels.
+  final int heightPx;
+
+  /// Page-point rectangles of native PDF form fields.
+  final List<DisplayRect> nativePdfFields;
+
+  /// PASS A configuration.
+  final ColorFieldInventoryConfig inventoryConfig;
+
+  /// PASS B configuration.
+  final ColorTextMaskConfig maskConfig;
+
+  /// PASS C configuration, including the non-default switch.
+  final ColorFieldTypingConfig typingConfig;
+}
+
+/// Content-free colour-path diagnostics for one page.
+///
+/// It reports the plan, whether the colour suggestions became the page's
+/// suggestion list, whether the composition faulted, and the merge counters -
+/// never a label, a pixel, or document content. It is the value that crosses
+/// the worker boundary; the full [ColorPathPageResult] (inventory, mask,
+/// typing rows) stays inside the stage.
+final class ColorPathStageReport {
+  /// Creates a report.
+  const ColorPathStageReport({
+    required this.plan,
+    required this.applied,
+    this.fault = ColorPathFault.none,
+    this.colorSuggestionCount = 0,
+    this.replacedExistingCount = 0,
+    this.suppressedNativeCount = 0,
+    this.duplicateColorCount = 0,
+  });
+
+  /// Builds the report of a completed composition.
+  factory ColorPathStageReport.fromResult(ColorPathPageResult result) {
+    return ColorPathStageReport(
+      plan: result.plan.toJson(),
+      applied: result.usesColorMask,
+      colorSuggestionCount: result.colorSuggestionCount,
+      replacedExistingCount: result.replacedExistingCount,
+      suppressedNativeCount: result.suppressedNativeCount,
+      duplicateColorCount: result.duplicateColorCount,
+    );
+  }
+
+  /// The report of a composition that threw before producing a result.
+  factory ColorPathStageReport.faulted(ColorPathFault fault) {
+    return ColorPathStageReport(
+      plan: const <String, Object?>{},
+      applied: false,
+      fault: fault,
+    );
+  }
+
+  /// The content-free [ColorTypingPlan.toJson] decision.
+  final Map<String, Object?> plan;
+
+  /// Whether the applicable colour path produced this page's suggestion list.
+  ///
+  /// True when the composition ran on an applicable page (`colorMask`); the
+  /// merge itself may still be a no-op when no candidate was typed. False when
+  /// the switch is off, the page is unsuitable, or the composition faulted.
+  final bool applied;
+
+  /// The fault that kept the heuristic suggestions, or [ColorPathFault.none].
+  final ColorPathFault fault;
+
+  /// Number of colour suggestions produced before the merge.
+  final int colorSuggestionCount;
+
+  /// Existing heuristic suggestions replaced by a colour suggestion.
+  final int replacedExistingCount;
+
+  /// Suggestions suppressed by a native PDF field.
+  final int suppressedNativeCount;
+
+  /// Defensive colour/colour exact duplicates dropped.
+  final int duplicateColorCount;
+
+  /// The same report with [fault] recorded.
+  ColorPathStageReport withFault(ColorPathFault fault) {
+    return ColorPathStageReport(
+      plan: plan,
+      applied: applied,
+      fault: fault,
+      colorSuggestionCount: colorSuggestionCount,
+      replacedExistingCount: replacedExistingCount,
+      suppressedNativeCount: suppressedNativeCount,
+      duplicateColorCount: duplicateColorCount,
+    );
+  }
+
+  /// A report-ready summary without label text or pixels.
+  Map<String, Object?> toJson() => <String, Object?>{
+    'plan': plan,
+    'applied': applied,
+    'fault': fault.name,
+    'counts': <String, Object?>{
+      'color': colorSuggestionCount,
+      'replacedExisting': replacedExistingCount,
+      'suppressedNative': suppressedNativeCount,
+      'duplicateColor': duplicateColorCount,
+    },
+  };
+}
+
+/// The inputs of one page's colour composition inside the stage.
+///
+/// [existingSuggestions] are the bytes-level stage's own heuristic suggestions,
+/// so the composition runs after the detector in the same worker isolate and
+/// under the same deadline and cancellation.
+final class ColorPathCompositionInput {
+  /// Creates the composition input.
+  ColorPathCompositionInput({
+    required this.request,
+    required this.pageIndex,
+    required this.pageWidthPt,
+    required this.pageHeightPt,
+    required this.observations,
+    required this.ocrUsed,
+    required this.existingSuggestions,
+  });
+
+  /// The page payload carried by the stage task.
+  final ColorPathStageRequest request;
+
+  /// Zero-based page index.
+  final int pageIndex;
+
+  /// Page display width in points.
+  final double pageWidthPt;
+
+  /// Page display height in points.
+  final double pageHeightPt;
+
+  /// The existing OCR observations for this page.
+  final List<LabelObservation> observations;
+
+  /// Whether the existing stage actually ran OCR.
+  final bool ocrUsed;
+
+  /// The existing heuristic suggestion maps of this page.
+  final List<Map<String, Object?>> existingSuggestions;
+}
+
+/// The composed suggestion list plus its content-free diagnostics.
+final class ColorPathCompositionOutput {
+  /// Creates the output.
+  ColorPathCompositionOutput({required this.suggestions, required this.report});
+
+  /// The page's final suggestion list (composed or the fallback list).
+  final List<Map<String, Object?>> suggestions;
+
+  /// The content-free composition diagnostics.
+  final ColorPathStageReport report;
+}
+
+/// Runs one page's colour composition inside the stage.
+///
+/// The production value is [runColorPathComposition]; the stage takes the
+/// function as a seam so a fault-injection test can substitute a composition
+/// that returns a schema-invalid list and prove the page falls back to the
+/// heuristic suggestions instead of failing.
+typedef ColorPathCompositionRunner = ColorPathCompositionOutput Function(
+  ColorPathCompositionInput input,
+);
+
+/// Composes one page's colour path for the bytes-level stage.
+ColorPathCompositionOutput runColorPathComposition(
+  ColorPathCompositionInput input,
+) {
+  final ColorPathStageRequest request = input.request;
+  final ColorPathPageResult result = ColorPathComposition.compose(
+    rgba: request.rgba,
+    widthPx: request.widthPx,
+    heightPx: request.heightPx,
+    pageWidthPt: input.pageWidthPt,
+    pageHeightPt: input.pageHeightPt,
+    pageIndex: input.pageIndex,
+    observations: input.observations,
+    ocrUsed: input.ocrUsed,
+    existingSuggestions: input.existingSuggestions,
+    nativePdfFields: request.nativePdfFields,
+    inventoryConfig: request.inventoryConfig,
+    maskConfig: request.maskConfig,
+    typingConfig: request.typingConfig,
+  );
+  return ColorPathCompositionOutput(
+    suggestions: result.suggestions,
+    report: ColorPathStageReport.fromResult(result),
+  );
 }
 
 /// Composes PASS A/B/C with the existing OCR observations and suggestion maps.
@@ -467,12 +704,11 @@ abstract final class ColorPathComposition {
         // Provisional id; the merge renumbers the final deterministic order.
         'id': 's_p${pageIndex}_${(900000 + suggestions.length)}',
         'pageIndex': pageIndex,
-        'rect': <String, Object?>{
-          'x': _roundToEighth(field.rect.x),
-          'y': _roundToEighth(field.rect.y),
-          'width': _roundToEighth(field.rect.width),
-          'height': _roundToEighth(field.rect.height),
-        },
+        'rect': _roundedSuggestionRect(
+          field.rect,
+          typing.pageWidthPt,
+          typing.pageHeightPt,
+        ),
         'proposedType': proposedType,
         'confidence': confidence.confidence,
         'uncertainty': confidence.uncertainty,
@@ -548,16 +784,16 @@ abstract final class ColorPathComposition {
     int duplicateColor = 0;
     final List<_Pending> keptColor = <_Pending>[];
     for (final _Pending candidate in colorPending) {
-      if (native.any(
-        (DisplayRect field) => _sameField(candidate.rect, field),
-      )) {
+      if (native.any((DisplayRect field) => sameField(candidate.rect, field))) {
         suppressedNative++;
         continue;
       }
       // PASS A already collapses same-place candidates; this guard keeps the
       // composition honest if a caller injects an inventory from elsewhere.
+      // §6 permits suppressing only an exact duplicate of the same pass and
+      // type (IoU > 0.98), never a mere overlap.
       if (keptColor.any(
-        (_Pending kept) => _sameField(kept.rect, candidate.rect),
+        (_Pending kept) => exactDuplicate(kept.map, candidate.map),
       )) {
         duplicateColor++;
         continue;
@@ -568,14 +804,12 @@ abstract final class ColorPathComposition {
     int replacedExisting = 0;
     final List<_Pending> keptExisting = <_Pending>[];
     for (final _Pending candidate in existingPending) {
-      if (native.any(
-        (DisplayRect field) => _sameField(candidate.rect, field),
-      )) {
+      if (native.any((DisplayRect field) => sameField(candidate.rect, field))) {
         suppressedNative++;
         continue;
       }
       final bool replaced = keptColor.any(
-        (_Pending colour) => _sameField(colour.rect, candidate.rect),
+        (_Pending colour) => sameField(colour.rect, candidate.rect),
       );
       if (replaced) {
         replacedExisting++;
@@ -707,11 +941,30 @@ abstract final class ColorPathComposition {
     throw ArgumentError('suggestion rectangle is missing or invalid');
   }
 
-  static bool _sameField(DisplayRect a, DisplayRect b) {
+  /// The §6 overlap relation: same physical field.
+  ///
+  /// True when the intersection-over-union is at least 0.5, or when one
+  /// rectangle contains the other's centre and the two centres are within
+  /// 4 pt. The merge uses it for native-field suppression and for the
+  /// cross-pass colour/heuristic replacement; conflicts inside one pass keep
+  /// the §6 rule that neither candidate is removed.
+  static bool sameField(DisplayRect a, DisplayRect b) {
     if (_iou(a, b) >= 0.5) {
       return true;
     }
     return _centreContainment(a, b);
+  }
+
+  /// §6 exact duplicate: IoU > 0.98 and the same proposed type.
+  ///
+  /// This is the only relation that may collapse two suggestions of one
+  /// detector pass. The merge applies it to the defensive colour/colour guard;
+  /// a merely overlapping colour pair stays conflicted.
+  static bool exactDuplicate(Map<String, Object?> a, Map<String, Object?> b) {
+    if (a['proposedType'] != b['proposedType']) {
+      return false;
+    }
+    return _iou(_rectOf(a), _rectOf(b)) > 0.98;
   }
 
   static bool _conflicts(DisplayRect a, DisplayRect b) {
@@ -739,6 +992,59 @@ abstract final class ColorPathComposition {
   }
 
   static double _roundToEighth(double value) => (value * 8).round() / 8;
+
+  /// Rounds [rect] to the contract's 1/8 pt grid with both edges inside the
+  /// page.
+  ///
+  /// §2 rejects a suggestion whose `x + width` (or `y + height`) exceeds the
+  /// page display size, and every coordinate must be a 1/8 pt multiple.
+  /// Rounding each field independently can push the right/bottom edge past the
+  /// paper when the page size is not itself a multiple of 1/8 pt (595.32 pt
+  /// rounds to 595.375 pt). Edges are therefore rounded and snapped inward to
+  /// `floor(extent * 8) / 8`, the same rule `geometry_detector.dart` uses, so
+  /// a candidate that reaches the paper edge stays schema-valid.
+  static Map<String, double> _roundedSuggestionRect(
+    DisplayRect rect,
+    double pageWidthPt,
+    double pageHeightPt,
+  ) {
+    const double eighth = 1 / 8;
+    final double pageRight = _eighthFloor(pageWidthPt);
+    final double pageBottom = _eighthFloor(pageHeightPt);
+    double left = _clampEdge(_roundToEighth(rect.x), pageRight);
+    double top = _clampEdge(_roundToEighth(rect.y), pageBottom);
+    double right = _clampEdge(_roundToEighth(rect.x + rect.width), pageRight);
+    double bottom = _clampEdge(
+      _roundToEighth(rect.y + rect.height),
+      pageBottom,
+    );
+    // A candidate narrower than one grid cell can round both edges onto the
+    // same line; keep a strictly positive cell inside the page because §2 and
+    // `DisplayRect` require a positive width and height.
+    if (right <= left) {
+      left = math.max(0, pageRight - eighth);
+      right = left + eighth;
+    }
+    if (bottom <= top) {
+      top = math.max(0, pageBottom - eighth);
+      bottom = top + eighth;
+    }
+    return <String, double>{
+      'x': left,
+      'y': top,
+      'width': right - left,
+      'height': bottom - top,
+    };
+  }
+
+  static double _eighthFloor(double value) => (value * 8).floor() / 8;
+
+  static double _clampEdge(double value, double pageExtent) {
+    if (value < 0) {
+      return 0;
+    }
+    return value > pageExtent ? pageExtent : value;
+  }
 
   static double _iou(DisplayRect a, DisplayRect b) {
     final double left = math.max(a.x, b.x);

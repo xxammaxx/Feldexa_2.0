@@ -1,4 +1,4 @@
-{"compute_slot": "ACQUIRED", "resources": ["/tmp/orca-maintainer-heavy-1000.lock", "/tmp/pi-maintainer-io-1000.lock"], "uid": 1000}
+Waiting for another flutter command to release the startup lock...
 00:00 +0: loading /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-e/packages/feldexa_application/test/analyze_document_test.dart
 00:00 +0: an underline page with a Betrag label yields one typed suggestion
 00:00 +1: page descriptors derive display size and rotation from geometry
@@ -40,5 +40,6 @@
 00:01 +37: the colour switch off leaves the analysis envelope byte-identical
 00:01 +38: the enabled colour path adds its suggestion to the envelope
 00:01 +39: a colour composition fault leaves the existing envelope unchanged
-00:02 +40: All tests passed!
-{"compute_slot": "SETTLED", "exit_code": 0, "launcher_exit_code": 0, "adopted_failures": []}
+00:01 +40: a schema-invalid colour merge falls back to the existing suggestions
+00:01 +41: the enabled colour path composes in the off-isolate stage
+00:02 +42: All tests passed!

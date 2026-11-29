@@ -42,6 +42,8 @@ import 'package:feldexa_recognition/src/raster.dart';
 import 'package:feldexa_recognition/src/suggestion_schema.dart';
 import 'package:feldexa_recognition/src/type_inference.dart';
 
+import 'color_path.dart';
+
 /// The production geometry detection function, replaceable only for
 /// deterministic fault-injection tests of page failure isolation.
 ///
@@ -115,6 +117,7 @@ final class RasterPageStageTask {
     required this.pageHeightPt,
     this.labels = const <LabelObservation>[],
     this.ocrUsed = false,
+    this.colorPath,
   }) {
     if (pageIndex < 0) {
       throw ArgumentError('pageIndex must be non-negative.');
@@ -160,6 +163,14 @@ final class RasterPageStageTask {
 
   /// Whether OCR actually ran for this page.
   final bool ocrUsed;
+
+  /// Optional additive colour path (T389E) for this page.
+  ///
+  /// When non-null the stage composes PASS A/B/C with the heuristic
+  /// suggestions it just produced, inside the same worker isolate and under
+  /// the same per-page deadline and cancellation as the detector. Null keeps
+  /// the stage byte-identical to the pre-T389E path.
+  final ColorPathStageRequest? colorPath;
 }
 
 /// The outcome of one bytes-level geometry/typing stage run.
@@ -176,18 +187,32 @@ final class RasterPageStageOutcome {
     required this.discardedSuggestions,
     required this.timedOut,
     required this.cancelled,
+    this.colorPath,
+    this.uncomposedSuggestions,
   });
 
   /// A complete outcome with the §5.2-ordered suggestion maps.
+  ///
+  /// [colorPath] is the content-free colour-path report when the task carried
+  /// a [RasterPageStageTask.colorPath]; [uncomposedSuggestions] are the
+  /// heuristic suggestions the colour path was merged into, so the caller can
+  /// fall back to them if the composed list is rejected before it becomes an
+  /// envelope.
   factory RasterPageStageOutcome.complete(
-    List<Map<String, Object?>> suggestions,
-  ) {
+    List<Map<String, Object?>> suggestions, {
+    ColorPathStageReport? colorPath,
+    List<Map<String, Object?>>? uncomposedSuggestions,
+  }) {
     return RasterPageStageOutcome._(
       suggestions: List<Map<String, Object?>>.unmodifiable(suggestions),
       failureCategory: null,
       discardedSuggestions: 0,
       timedOut: false,
       cancelled: false,
+      colorPath: colorPath,
+      uncomposedSuggestions: uncomposedSuggestions == null
+          ? null
+          : List<Map<String, Object?>>.unmodifiable(uncomposedSuggestions),
     );
   }
 
@@ -251,6 +276,19 @@ final class RasterPageStageOutcome {
   /// Whether a caller cancellation, not the stage itself, ended this run.
   final bool cancelled;
 
+  /// Content-free colour-path report, or null when the task carried none.
+  ///
+  /// A composition fault keeps [suggestions] at the heuristic list and records
+  /// [ColorPathFault.compositionFault] here instead of failing the page.
+  final ColorPathStageReport? colorPath;
+
+  /// The heuristic suggestions the colour path merged into, or null.
+  ///
+  /// Non-null only when a colour composition ran; it lets the caller replace a
+  /// composed list the envelope validator rejects with the pre-composition
+  /// list instead of failing the page (REC-002).
+  final List<Map<String, Object?>>? uncomposedSuggestions;
+
   /// Whether the stage produced no terminal suggestion set.
   bool get isFailed => failureCategory != null;
 
@@ -299,16 +337,21 @@ typedef RasterPageStageWork = RasterPageStageOutcome Function(
 /// Runs the geometry/typing stage for one page.
 ///
 /// This is the public, isolate-safe bytes-level entry point: it is a pure
-/// function of [task] (plus the two documented fault-injection seams), takes
+/// function of [task] (plus the three documented fault-injection seams), takes
 /// and returns only sendable values, and never throws for a page-level
 /// failure — failures are reported through [RasterPageStageOutcome].
 ///
 /// [geometryDetection] and [rasterAnalysis] are the T052/T051 production
 /// functions; they exist only so a test can inject a deterministic failure.
+/// [colorPathComposition] is the T389E composition, run only when the task
+/// carries a colour request; it exists as a seam so a fault-injection test can
+/// prove that a schema-invalid colour merge falls back to the heuristic
+/// suggestions.
 RasterPageStageOutcome runRasterPageStage(
   RasterPageStageTask task, {
   GeometryDetection geometryDetection = GeometryDetector.detect,
   RasterAnalysisBuilder rasterAnalysis = RasterAnalysis.new,
+  ColorPathCompositionRunner colorPathComposition = runColorPathComposition,
 }) {
   final GrayRaster gray;
   try {
@@ -355,6 +398,7 @@ RasterPageStageOutcome runRasterPageStage(
   }
 
   final List<_SuggestionDraft> drafts = <_SuggestionDraft>[];
+  final List<Map<String, Object?>> suggestions;
   try {
     _buildDrafts(
       candidates: candidates,
@@ -363,15 +407,47 @@ RasterPageStageOutcome runRasterPageStage(
       ocrUsed: task.ocrUsed,
       out: drafts,
     );
-    return RasterPageStageOutcome.complete(
-      _materializeSuggestions(drafts, task.pageIndex),
-    );
+    suggestions = _materializeSuggestions(drafts, task.pageIndex);
   } catch (_) {
     return RasterPageStageOutcome.failed(
       category: PageAnalysisFailure.internal,
       discardedSuggestions: drafts.length,
     );
   }
+
+  final ColorPathStageRequest? colorPath = task.colorPath;
+  if (colorPath == null) {
+    return RasterPageStageOutcome.complete(suggestions);
+  }
+
+  // The additive colour path runs here, after the detector and inside the same
+  // worker isolate, so it shares the page's deadline and cancellation instead
+  // of blocking the caller isolate. A composition fault keeps the heuristic
+  // suggestions and is reported, never a page failure.
+  List<Map<String, Object?>> composed = suggestions;
+  ColorPathStageReport report;
+  try {
+    final ColorPathCompositionOutput output = colorPathComposition(
+      ColorPathCompositionInput(
+        request: colorPath,
+        pageIndex: task.pageIndex,
+        pageWidthPt: task.pageWidthPt,
+        pageHeightPt: task.pageHeightPt,
+        observations: task.labels,
+        ocrUsed: task.ocrUsed,
+        existingSuggestions: suggestions,
+      ),
+    );
+    composed = output.suggestions;
+    report = output.report;
+  } catch (_) {
+    report = ColorPathStageReport.faulted(ColorPathFault.compositionFault);
+  }
+  return RasterPageStageOutcome.complete(
+    composed,
+    colorPath: report,
+    uncomposedSuggestions: suggestions,
+  );
 }
 
 /// Suggestion assembly over the raw detector candidates.

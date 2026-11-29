@@ -1628,6 +1628,111 @@ void main() {
         failedComposition.pages.single.canonicalJson(),
         baseline.pages.single.canonicalJson(),
       );
+      expect(
+        failedComposition.colorPathReports[0]!.fault,
+        ColorPathFault.compositionFault,
+      );
     },
   );
+
+  test(
+    'a schema-invalid colour merge falls back to the existing suggestions',
+    () async {
+      final _RasterSpec blank = _RasterSpec(bytes: _Canvas().build());
+      final DocumentAnalysisResult baseline = await AnalyzeDocument.run(
+        _request(raster: _FakeRaster(<int, _RasterSpec>{0: blank})),
+        execution: RecognitionExecution.inline,
+      );
+      final DocumentAnalysisResult result = await AnalyzeDocument.run(
+        _request(
+          raster: _FakeRaster(<int, _RasterSpec>{0: blank}),
+          colorPath: ColorPathOptions(
+            typingConfig: ColorFieldTypingConfig.enabled,
+            pages: <int, ColorPathPageInput>{0: _colourInput()},
+          ),
+        ),
+        execution: RecognitionExecution.inline,
+        // Fault injection: the composition "succeeds" with a rectangle outside
+        // the 144 pt page, the exact failure Review A reported. The page must
+        // stay complete on the heuristic suggestions, not become `internal`.
+        colorPathComposition: (ColorPathCompositionInput input) {
+          return ColorPathCompositionOutput(
+            suggestions: <Map<String, Object?>>[
+              <String, Object?>{
+                'id': 's_p0_0001',
+                'pageIndex': 0,
+                'rect': <String, Object?>{
+                  'x': 200.0,
+                  'y': 10.0,
+                  'width': 20.0,
+                  'height': 10.0,
+                },
+                'proposedType': 'text',
+                'confidence': 0.5,
+                'uncertainty': 0.5,
+                'labelText': null,
+                'evidence': <String, Object?>{
+                  'cues': <String>['whitespace'],
+                  'cueAgreement': 1,
+                  'skewDegrees': 0.0,
+                  'contrast': 'normal',
+                  'ocrUsed': true,
+                },
+                'conflictsWith': const <String>[],
+                'resolution': 'unresolved',
+              },
+            ],
+            report: const ColorPathStageReport(
+              plan: <String, Object?>{},
+              applied: true,
+            ),
+          );
+        },
+      );
+
+      expect(result.pages, hasLength(1));
+      expect(result.pages.single.isComplete, isTrue);
+      expect(
+        result.pages.single.canonicalJson(),
+        baseline.pages.single.canonicalJson(),
+      );
+      expect(
+        result.colorPathReports[0]!.fault,
+        ColorPathFault.envelopeRejected,
+      );
+    },
+  );
+
+  test('the enabled colour path composes in the off-isolate stage', () async {
+    final DocumentAnalysisResult result = await AnalyzeDocument.run(
+      _request(
+        raster: _FakeRaster(<int, _RasterSpec>{
+          0: _RasterSpec(bytes: _Canvas().build()),
+        }),
+        ocr: _FakeOcr(
+          blocksByPage: <int, List<OcrBlock>>{
+            0: <OcrBlock>[
+              _ocrBlock(text: 'Name', rect: Rect.fromLTWH(24, 60, 30, 10)),
+            ],
+          },
+        ),
+        colorPath: ColorPathOptions(
+          typingConfig: ColorFieldTypingConfig.enabled,
+          pages: <int, ColorPathPageInput>{0: _colourInput()},
+        ),
+      ),
+      // Default RecognitionExecution.offIsolate: the composition runs in the
+      // worker isolate and its report crosses the boundary.
+    );
+
+    expect(result.pages, hasLength(1));
+    final FieldSuggestionSet set = result.pages.single;
+    expect(set.isComplete, isTrue);
+    expect(set.suggestions, hasLength(1));
+    expect(set.suggestions.single['labelText'], 'Name');
+    final ColorPathStageReport report = result.colorPathReports[0]!;
+    expect(report.applied, isTrue);
+    expect(report.fault, ColorPathFault.none);
+    expect(report.plan['path'], 'colorMask');
+  });
 }

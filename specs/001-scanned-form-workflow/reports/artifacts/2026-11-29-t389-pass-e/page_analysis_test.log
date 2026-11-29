@@ -1,4 +1,3 @@
-{"compute_slot": "ACQUIRED", "resources": ["/tmp/orca-maintainer-heavy-1000.lock", "/tmp/pi-maintainer-io-1000.lock"], "uid": 1000}
 00:00 +0: loading /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-e/packages/feldexa_recognition/test/page_analysis_test.dart
 00:00 +0: FieldSuggestionSet section 1 round-trip a complete envelope with suggestions round-trips exactly
 00:00 +1: FieldSuggestionSet section 1 round-trip a failed envelope round-trips with its failure
@@ -78,4 +77,3 @@
 00:00 +75: browser-safe page index bound the sentinel page index falls back to pageCount 1 on build
 00:00 +76: browser-safe page index bound one index below the sentinel derives an exact pageCount
 00:00 +77: All tests passed!
-{"compute_slot": "SETTLED", "exit_code": 0, "launcher_exit_code": 0, "adopted_failures": []}
