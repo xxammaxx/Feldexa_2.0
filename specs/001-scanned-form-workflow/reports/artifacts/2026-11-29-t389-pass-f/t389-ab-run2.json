@@ -8,9 +8,9 @@
   "dpi": 200,
   "rule": {
     "strictIou": 0.5,
-    "bestPerField": "highest IoU at or above strictIou, id tie-break",
+    "bestPerField": "one-to-one greedy by IoU desc at or above strictIou (field id, then suggestion id tie-break); each field and suggestion at most once",
     "strictType": "chosen suggestion proposedType == declared type",
-    "strictFp": "every suggestion that is not a strict match",
+    "strictFp": "every suggestion not assigned to a field in the one-to-one matching",
     "bestCase": "any suggestion at IoU >= strictIou with the declared type"
   },
   "inputs": {

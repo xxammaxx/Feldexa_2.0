@@ -20,9 +20,11 @@
 //    `ColorFieldTypingConfig.enabled` (the non-default switch).
 //
 // Both suggestion lists are scored with the frozen strict rule of the T389
-// baseline (`tools/evaluation/t389_ab_core.dart`): one best suggestion per
-// declared field by IoU >= 0.5, strict iff that suggestion's type equals the
-// declared type, every non-strict suggestion is a strict FP. The report also
+// baseline (`tools/evaluation/t389_ab_core.dart`): one-to-one greedy
+// assignment of (field, suggestion) pairs by IoU >= 0.5 (IoU desc, id
+// tie-break), each field and suggestion used at most once; strict iff the
+// assigned suggestion's type equals the declared type; every unassigned
+// suggestion is a strict FP. The report also
 // carries the best case, label accuracy, position IoU, duplicates, runtime p50
 // and the running process peak RSS.
 //
@@ -500,9 +502,10 @@ Map<String, Object?> _report({
     'dpi': options.dpi,
     'rule': <String, Object?>{
       'strictIou': abStrictIou,
-      'bestPerField': 'highest IoU at or above strictIou, id tie-break',
+      'bestPerField': 'one-to-one greedy by IoU desc at or above strictIou (field id, then suggestion id tie-break); each field and suggestion at most once',
       'strictType': 'chosen suggestion proposedType == declared type',
-      'strictFp': 'every suggestion that is not a strict match',
+      'strictFp':
+          'every suggestion not assigned to a field in the one-to-one matching',
       'bestCase': 'any suggestion at IoU >= strictIou with the declared type',
     },
     'inputs': structure,

@@ -14,7 +14,7 @@
 // The scoring rule must stay exactly the frozen one. In the pre-change
 // baseline `sf-001` had 23 geometry matches, 7 type mismatches, strict TP
 // 16/23, strict FP 39 and best case 17/23; the "best case" counts a field
-// whose best-by-IoU suggestion has the wrong type but another suggestion with
+// whose one-to-one assigned suggestion has the wrong type but another suggestion with
 // IoU >= 0.5 has the correct type (that is `p1-betrag-4` in the baseline).
 library;
 
@@ -255,7 +255,7 @@ final class AbScore {
   /// Total suggestions in the page.
   final int suggestions;
 
-  /// Fields whose best-by-IoU suggestion has IoU >= 0.5 and the declared type.
+  /// Fields whose one-to-one assigned suggestion has IoU >= 0.5 and the declared type.
   final int strictTp;
 
   /// Declared fields without a strict match.
@@ -273,7 +273,7 @@ final class AbScore {
   /// Mean IoU of the strict matches, or 0 when there is none.
   final double meanIouStrict;
 
-  /// Mean IoU of every field's best-by-IoU suggestion, or 0 when none.
+  /// Mean IoU of every field's one-to-one assigned suggestion, or 0 when none.
   final double meanIouMatched;
 
   /// Number of declared fields with a geometry match (IoU >= 0.5).
