@@ -1,0 +1,143 @@
+# T389D PASS C — GREEN gate log (Review A/B correction round, 2026-11-29)
+# Worktree run-tscn02hu/worktrees/t389-pass-c; HEAD 19fdfc5 (code 114d057), origin/main b3761df merged.
+# Command: python3 ~/.agents/skills/pi-maintainer/scripts/compute_slot.py --wait --resource build -- <tool>
+
+== HEAD ==
+19fdfc5 Merge remote-tracking branch 'origin/main' into xxammaxx/t389-pass-c
+114d057 fix(recognition): keyword precedence and mask-only date typing in PASS C
+== dart format --output=none --set-exit-if-changed ==
+Formatted 2 files (0 changed) in 0.07 seconds.
+format_exit=0
+== flutter test test/color_field_typing_test.dart ==
+{"compute_slot": "ACQUIRED", "resources": ["/tmp/orca-maintainer-heavy-1000.lock", "/tmp/pi-maintainer-io-1000.lock"], "uid": 1000}
+00:00 +0: loading /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-c/packages/feldexa_recognition/test/color_field_typing_test.dart
+00:00 +0: label assignment by position assigns a left label on the field row
+00:00 +1: label assignment by position assigns an above label when there is no left label
+00:00 +2: label assignment by position a text field does not take a right-hand label
+00:01 +3: label assignment by position a checkbox takes a right-hand label
+00:01 +4: label assignment by position a left label outranks above and below labels
+00:01 +5: label assignment by position an above label without column alignment is not assigned
+00:01 +6: label assignment by position assigns a below label and prefers above over below
+00:01 +7: label assignment by position a low-confidence label is not credible
+00:01 +8: label assignment by position a bare date mask is evidence, not a label
+00:02 +9: label assignment by position field content is never a label
+00:02 +10: label ownership a left label on the own row outranks a higher-scoring above label
+00:02 +11: ambiguity equal same-position labels are flagged and confidence is halved
+00:02 +12: ambiguity contradictory label semantics are flagged and stay conservative
+00:02 +13: ambiguity a third contradictory label is flagged
+00:03 +14: ambiguity one label is not shared by two text fields
+00:03 +15: ambiguity aligned checkboxes may share one label (documented group)
+00:03 +16: typing semantics unmatched label text is text and no label stays untyped
+00:03 +17: typing semantics checkbox geometry wins over label semantics
+00:03 +18: typing semantics signature, number, numeric text and date guards
+00:04 +19: typing semantics a keyword class outranks the own date mask
+00:05 +20: typing semantics a mask-only field is typed date with date_context
+00:05 +21: invariants OCR observations never create, remove, move or merge fields
+00:05 +22: invariants ids are stable and the page index is preserved
+00:05 +23: invariants assignment is deterministic and the inputs are untouched
+00:06 +24: invariants invalid observations fail content-free
+00:06 +25: #335 own-label date mask a neighbouring date mask does not type Vorname or Geburtsort
+00:06 +26: #335 own-label date mask a mask inside the own label text types date
+00:06 +27: #335 own-label date mask a mask on the own label line counts only over the field column
+00:06 +28: #335 own-label date mask a below-threshold mask does not type a field as date
+00:06 +29: suitability and fallback data applicable page with the switch on uses the colour path
+00:07 +30: suitability and fallback data monochrome page falls back to the existing path
+00:07 +31: suitability and fallback data monochrome is reported before the disabled switch
+00:07 +32: suitability and fallback data an applicable page without candidates reports noFieldCandidates
+00:07 +33: suitability and fallback data competing background panels report mixedBackground
+00:07 +34: suitability and fallback data a coloured logo on white paper reports lowBackgroundSupport
+00:07 +35: suitability and fallback data the non-default switch reports disabled
+00:08 +36: suitability and fallback data the disabled switch gates the assignments themselves
+00:08 +37: suitability and fallback data native PDF fields stay primary and colour suggestions additive
+00:08 +38: All tests passed!
+{"compute_slot": "SETTLED", "exit_code": 0, "launcher_exit_code": 0, "adopted_failures": []}
+test_exit=0
+== flutter test test/page_analysis_test.dart ==
+{"compute_slot": "ACQUIRED", "resources": ["/tmp/orca-maintainer-heavy-1000.lock", "/tmp/pi-maintainer-io-1000.lock"], "uid": 1000}
+00:00 +0: loading /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t389-pass-c/packages/feldexa_recognition/test/page_analysis_test.dart
+00:00 +0: FieldSuggestionSet section 1 round-trip a complete envelope with suggestions round-trips exactly
+00:00 +1: FieldSuggestionSet section 1 round-trip a failed envelope round-trips with its failure
+00:00 +2: FieldSuggestionSet section 1 round-trip an uncertain envelope round-trips for every reason
+00:00 +3: FieldSuggestionSet section 1 round-trip every evidence class round-trips
+00:00 +4: FieldSuggestionSet section 1 round-trip an empty complete envelope is valid
+00:00 +5: FieldSuggestionSet section 1 round-trip toJson exposes exactly the closed section 1 key set
+00:00 +6: FieldSuggestionSet section 1 round-trip fromJson normalizes suggestion order before validation
+00:00 +7: FieldSuggestionSet section 1 round-trip canonical JSON is stable across a round-trip
+00:00 +8: FieldSuggestionSet section 1 round-trip fromJson accepts a decoded JSON map for every status
+00:00 +9: required and forbidden pairings failed requires a failure object
+00:00 +10: required and forbidden pairings complete forbids a failure object
+00:00 +11: required and forbidden pairings a failed envelope forbids suggestions
+00:00 +12: required and forbidden pairings pageUncertain requires an uncertaintyReason
+00:00 +13: required and forbidden pairings a valid reason is retained when pageUncertain is false
+00:00 +14: required and forbidden pairings an invalid uncertainty reason is rejected in both states
+00:00 +15: required and forbidden pairings an invalid status is rejected
+00:00 +16: required and forbidden pairings an invalid rotation is rejected
+00:00 +17: required and forbidden pairings a non-UUID analysisRunId is rejected
+00:00 +18: required and forbidden pairings an invalid evidence class is rejected
+00:00 +19: required and forbidden pairings a negative page index is rejected
+00:00 +20: required and forbidden pairings a schemaVersion other than 1 is rejected
+00:00 +21: required and forbidden pairings an unknown envelope key is rejected content-free
+00:00 +22: required and forbidden pairings an unknown timings key is rejected content-free
+00:00 +23: required and forbidden pairings negative timings are rejected by the model and the parser
+00:00 +24: required and forbidden pairings a numerically equal double timing is rejected
+00:00 +25: required and forbidden pairings a missing timings key is rejected
+00:00 +26: SuggestionSchema adoption an invalid suggestion is rejected by the shared validator
+00:00 +27: SuggestionSchema adoption an unknown suggestion key is reported at a fixed marker
+00:00 +28: SuggestionSchema adoption an unknown failure key is reported at a fixed marker
+00:00 +29: SuggestionSchema adoption an invalid label is not echoed
+00:00 +30: SuggestionSchema adoption the documented PAGE-001 reconciliation is exact
+00:00 +31: PageAnalysisFailure mapping all four categories map to their fixed catalog key
+00:00 +32: PageAnalysisFailure mapping every failure round-trips through fromJson
+00:00 +33: PageAnalysisFailure mapping a mismatched category and key are rejected
+00:00 +34: PageAnalysisFailure mapping an invalid key pattern is rejected content-free
+00:00 +35: PageAnalysisFailure mapping a negative suggestion count is rejected
+00:00 +36: PageAnalysisFailure mapping missing and extra keys are rejected content-free
+00:00 +37: PageAnalysisFailure mapping toString is content-free
+00:00 +38: PageAnalysisFailure mapping cancellation is not a failure category
+00:00 +39: classifyPageAnalysis a clean page is complete with OCR evidence
+00:00 +40: classifyPageAnalysis OCR failure alone stays complete with ocrUsed false
+00:00 +41: classifyPageAnalysis a raster failure is rasterization PAGE-001
+00:00 +42: classifyPageAnalysis a geometry failure is internal REC-002
+00:00 +43: classifyPageAnalysis an unsupported structure is unsupported_structure REC-003
+00:00 +44: classifyPageAnalysis geometry plus OCR failure never yields the ocr category
+00:00 +45: classifyPageAnalysis raster failure wins over a geometry failure
+00:00 +46: classifyPageAnalysis cancellation wins and never produces a failure
+00:00 +47: classifyPageAnalysis the discarded suggestion count flows into the failure
+00:00 +48: classifyPageAnalysis a negative discarded count is rejected
+00:00 +49: PageAnalysisBatch isolation a failing page does not change its neighbours
+00:00 +50: PageAnalysisBatch isolation an exception becomes a zero-timing internal failure
+00:00 +51: PageAnalysisBatch isolation a thrown PageAnalysisFailure preserves category and count
+00:00 +52: PageAnalysisBatch isolation a returned failed envelope preserves its discarded count
+00:00 +53: PageAnalysisBatch isolation a mismatched page index becomes that page internal failure
+00:00 +54: PageAnalysisBatch isolation mismatched run, size, rotation, or evidence class is isolated
+00:00 +55: PageAnalysisBatch isolation cancelled pages are never analyzed and never failed
+00:00 +56: PageAnalysisBatch isolation cancelling every page returns no terminal outcomes
+00:00 +57: PageAnalysisBatch isolation an empty job set returns an empty result
+00:00 +58: PageAnalysisBatch isolation duplicate page indexes are rejected before analysis
+00:00 +59: PageAnalysisBatch isolation a negative page index is rejected before analysis
+00:00 +60: PageAnalysisBatch isolation invalid job identities are rejected before analysis
+00:00 +61: PageAnalysisBatch isolation shuffled job order yields identical deterministic results
+00:00 +62: PageAnalysisBatch isolation the result list is unmodifiable
+00:00 +63: PageAnalysisBatch isolation the batch performs no file I/O and creates no artifacts
+00:00 +64: immutability and determinism caller mutations cannot change a constructed envelope
+00:00 +65: immutability and determinism stored suggestion maps and lists are frozen
+00:00 +66: immutability and determinism toJson returns a fresh mutable copy every time
+00:00 +67: immutability and determinism fromJson does not alias the input maps
+00:00 +68: immutability and determinism equal inputs produce equal canonical JSON under shuffled order
+00:00 +69: immutability and determinism the canonical projection excludes run, timings, and evidence
+00:00 +70: immutability and determinism page and failure fields remain in the canonical projection
+00:00 +71: scope boundaries the module imports only the shared suggestion validator
+00:00 +72: scope boundaries the recognition package declares no core dependency
+00:00 +73: browser-safe page index bound the sentinel is the JavaScript maximum safe integer
+00:00 +74: browser-safe page index bound the sentinel page index falls back to pageCount 1 on parse
+00:00 +75: browser-safe page index bound the sentinel page index falls back to pageCount 1 on build
+00:00 +76: browser-safe page index bound one index below the sentinel derives an exact pageCount
+00:00 +77: All tests passed!
+{"compute_slot": "SETTLED", "exit_code": 0, "launcher_exit_code": 0, "adopted_failures": []}
+page_exit=0
+== ~/flutter/bin/flutter analyze --no-pub ==
+{"compute_slot": "ACQUIRED", "resources": ["/tmp/orca-maintainer-heavy-1000.lock", "/tmp/pi-maintainer-io-1000.lock"], "uid": 1000}
+Analyzing t389-pass-c...                                        
+No issues found! (ran in 245.2s)
+{"compute_slot": "SETTLED", "exit_code": 0, "launcher_exit_code": 0, "adopted_failures": []}
+analyze_exit=0
