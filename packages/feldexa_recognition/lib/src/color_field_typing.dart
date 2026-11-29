@@ -970,7 +970,12 @@ final class ColorFieldTyping {
       );
     }
 
-    final bool hasDateMask = _ownsDateMask(candidate, label, observations);
+    final bool hasDateMask = _ownsDateMask(
+      candidate,
+      label,
+      observations,
+      config,
+    );
     final _Semantics semantics = _semantics(label.text, hasDateMask);
     final String proposedType;
     if (candidate.kind == ColorFieldKind.checkbox) {
@@ -1037,11 +1042,17 @@ final class ColorFieldTyping {
     ColorFieldCandidate candidate,
     _RankedLabel selected,
     List<ColorTextObservation> observations,
+    ColorFieldTypingConfig config,
   ) {
     if (_containsDateMask(selected.text)) {
       return true;
     }
     for (final ColorTextObservation observation in observations) {
+      if (observation.confidence + 1e-9 < config.minLabelConfidence) {
+        // The T389H rule only considers credible OCR lines; an unreadable
+        // mask box must not type a field.
+        continue;
+      }
       if (!_containsDateMask(observation.text)) {
         continue;
       }

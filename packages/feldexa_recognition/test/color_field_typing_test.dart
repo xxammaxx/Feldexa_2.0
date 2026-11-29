@@ -686,6 +686,27 @@ void main() {
       expect(result.fields.single.proposedType, 'date');
       expect(result.fields.single.addedCues, contains('date_context'));
     });
+
+    test('a below-threshold mask does not type a field as date', () {
+      final ColorFieldInventory inventory = _inventory(_textPage());
+      final ColorFieldCandidate field = _onlyText(inventory);
+      final DisplayRect ownRowMask = DisplayRect(
+        x: field.rect.x + field.rect.width + 6,
+        y: field.rect.y + (field.rect.height - 8) / 2,
+        width: 70,
+        height: 8,
+      );
+      final ColorFieldTypingResult result = _assign(
+        inventory,
+        <ColorTextObservation>[
+          _observation('Name', _leftOf(field.rect, 'Name')),
+          _observation('TT.MM.JJJJ', ownRowMask, confidence: 0.4),
+        ],
+      );
+
+      expect(result.fields.single.proposedType, 'text');
+      expect(result.fields.single.addedCues, isNot(contains('date_context')));
+    });
   });
 
   group('suitability and fallback data', () {
