@@ -214,6 +214,7 @@ Future<UseTemplateResult> useTemplate({
     initialRevisionId,
     'initialRevisionId',
   );
+  final String checkedTitle = requireTitle(title);
   _requireUtc(createdAt);
 
   try {
@@ -278,7 +279,7 @@ Future<UseTemplateResult> useTemplate({
       CreateDocumentRequest(
         documentId: checkedDocumentId,
         initialRevision: revision,
-        title: title,
+        title: checkedTitle,
         source: source,
       ),
     );

@@ -286,6 +286,23 @@ void main() {
     expect(backend.documents, isEmpty);
   });
 
+  test('an invalid title is a programmer error before any port call', () {
+    expect(
+      () => useTemplate(
+        store: store,
+        templateId: template.id,
+        documentId: backend.context.newId(),
+        initialRevisionId: backend.context.newId(),
+        initialKind: RevisionKind.explicit,
+        title: '   ',
+        createdAt: backend.context.nowUtc(),
+        source: source,
+      ),
+      throwsArgumentError,
+    );
+    expect(backend.documents, isEmpty);
+  });
+
   test('the template source is staged once under the new document before the '
       'single createDocument (T117 follow-up)', () async {
     final LoadedTemplate loaded = await store.loadTemplate(template.id);
@@ -372,6 +389,33 @@ void main() {
       expect(backend.documents, isEmpty);
     },
   );
+
+  test('a staging FeldexaException surfaces its exact catalog code and never '
+      'reaches createDocument', () async {
+    final List<String> events = <String>[];
+    final _RecordingStore recordingStore = _RecordingStore(store, events);
+
+    final UseTemplateResult used = await useTemplate(
+      store: recordingStore,
+      sourceStaging: _FailingStaging(),
+      templateId: template.id,
+      documentId: backend.context.newId(),
+      initialRevisionId: backend.context.newId(),
+      initialKind: RevisionKind.explicit,
+      title: 'Staging-Fehler',
+      createdAt: backend.context.nowUtc(),
+      source: source,
+    );
+
+    // SAVE-002 (not the generic SAVE-003 fallback) proves the
+    // `on FeldexaException` branch is exercised.
+    expect(used.isSuccess, isFalse);
+    expect(used.errorCode, 'SAVE-002');
+    expect(used.meta, isNull);
+    expect(events, isEmpty);
+    expect(recordingStore.createCalls, 0);
+    expect(backend.documents, isEmpty);
+  });
 }
 
 /// Records the exact operation order while delegating every port call.
@@ -475,5 +519,19 @@ final class _ThrowingStaging implements SourceStagingPort {
     required String sha256,
   }) async {
     throw StateError('staging unavailable');
+  }
+}
+
+/// A staging implementation that fails with a catalog exception whose code is
+/// not the generic `SAVE-003` fallback.
+final class _FailingStaging implements SourceStagingPort {
+  @override
+  Future<void> stageSource({
+    required String documentId,
+    required String sourceId,
+    required Uint8List bytes,
+    required String sha256,
+  }) async {
+    throw KeyUnavailableException();
   }
 }

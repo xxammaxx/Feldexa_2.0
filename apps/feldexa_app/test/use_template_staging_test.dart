@@ -17,17 +17,22 @@ library;
 import 'package:crypto/crypto.dart' as crypto;
 import 'package:feldexa_adapters_android/feldexa_adapters_android.dart';
 import 'package:feldexa_adapters_simulated/feldexa_adapters_simulated.dart';
+import 'package:feldexa_app/features/editor/editor_runtime.dart';
 import 'package:feldexa_app/features/editor/page_view.dart' as viewer;
 import 'package:feldexa_app/features/start/import_runtime.dart';
 import 'package:feldexa_app/features/start/start_screen.dart';
 import 'package:feldexa_app/features/templates/use_template.dart';
 import 'package:feldexa_app/l10n/app_localizations.dart';
+import 'package:feldexa_application/src/recognition/raster_page_stage_runner.dart'
+    show RecognitionExecution;
 import 'package:feldexa_application/src/templates/template_versions.dart';
 import 'package:feldexa_core/feldexa_core.dart' as core;
 import 'package:feldexa_ports/feldexa_ports.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'support/editor_runtime_export_stub.dart';
 
 const String _templateId = '123e4567-e89b-42d3-a456-426614174010';
 const String _templateVersionId = '123e4567-e89b-42d3-a456-426614174011';
@@ -246,10 +251,12 @@ void main() {
       expect(loaded.template.meta.latestVersion.versionNumber, 2);
       expect(loaded.template.version.versionNumber, 1);
 
+      final _RecordingStagingStore recorder = _RecordingStagingStore(store);
       final ImportRuntime runtime = ImportRuntime(
         importPort: _FakeImportPort(),
         readSourceBytes: (String _) async => null,
-        store: store,
+        store: recorder,
+        editorRuntimeFactory: () => _TestEditorRuntime(recorder),
       );
       await tester.pumpWidget(
         MaterialApp(
@@ -280,17 +287,213 @@ void main() {
       expect(tester.takeException(), isNull);
 
       await tester.tap(
-        find.byKey(const ValueKey<String>(useTemplateCancelKey)),
+        find.byKey(const ValueKey<String>(useTemplateConfirmKey)),
       );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 400));
+      // The start surface keeps an indeterminate progress indicator while the
+      // editor route is open, so pump explicitly instead of pumpAndSettle.
+      for (int i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
       expect(
         find.byKey(const ValueKey<String>(useTemplateSheetKey)),
         findsNothing,
       );
+      expect(tester.takeException(), isNull);
+      // Start-screen wiring: the capability is detected and staged before the
+      // single createDocument. Without the pass-through the recorder would
+      // see only 'create' (and this Android-shaped store fails that closed).
+      expect(recorder.events, <String>['stage', 'create']);
+      final List<SimulatedDocumentRecord> documents = backend.documents.values
+          .toList();
+      expect(documents, hasLength(1));
+      final LoadedDocument derived = await store.loadDocument(
+        documents.single.id,
+      );
+      final core.TemplateOrigin origin = derived.content.templateOrigin!;
+      // The derived document pins the loaded/verified head (version 1), never
+      // the stale newest pointer (version 2).
+      expect(origin.templateVersionId, head.version.id);
+      expect(origin.templateVersionNumber, 1);
+      expect(origin.templateVersionId, isNot(stale.id));
     },
   );
 }
+
+/// Delegates every store call while recording the staging/create order.
+///
+/// It also behaves like an Android-shaped store: a create without a prior
+/// staging call fails closed, so the start-screen composition itself (the
+/// capability detection and `sourceStaging` pass-through) is part of what the
+/// test proves rather than only the use case.
+final class _RecordingStagingStore
+    implements SecureStorePort, SourceStagingPort {
+  _RecordingStagingStore(this._delegate);
+
+  final SecureStorePort _delegate;
+  final List<String> events = <String>[];
+  bool _staged = false;
+
+  @override
+  CapabilityDescriptor get descriptor => _delegate.descriptor;
+
+  @override
+  Future<void> stageSource({
+    required String documentId,
+    required String sourceId,
+    required Uint8List bytes,
+    required String sha256,
+  }) {
+    events.add('stage');
+    _staged = true;
+    return (_delegate as SourceStagingPort).stageSource(
+      documentId: documentId,
+      sourceId: sourceId,
+      bytes: bytes,
+      sha256: sha256,
+    );
+  }
+
+  @override
+  Future<StoredMeta> createDocument(CreateDocumentRequest request) {
+    events.add('create');
+    if (!_staged) {
+      throw StateError('createDocument before any stageSource');
+    }
+    return _delegate.createDocument(request);
+  }
+
+  @override
+  Future<StoredMeta> createTemplate(CreateTemplateRequest request) =>
+      _delegate.createTemplate(request);
+
+  @override
+  Future<void> delete(
+    StoreKind kind,
+    String id,
+    DeleteConfirmation confirmation,
+  ) => _delegate.delete(kind, id, confirmation);
+
+  @override
+  Future<List<StoredMeta>> list(StoreKind kind) => _delegate.list(kind);
+
+  @override
+  Future<LoadedDocument> loadDocument(String documentId) =>
+      _delegate.loadDocument(documentId);
+
+  @override
+  Future<LoadedTemplate> loadTemplate(String templateId, {String? versionId}) =>
+      _delegate.loadTemplate(templateId, versionId: versionId);
+
+  @override
+  Future<Uint8List> readSignature(String documentId, String assetId) =>
+      _delegate.readSignature(documentId, assetId);
+
+  @override
+  Future<RecoveryStamp> recoveryStamp(String id, StoreKind kind) =>
+      _delegate.recoveryStamp(id, kind);
+
+  @override
+  Future<StoredMeta> saveRevision(SaveRevisionRequest request) =>
+      _delegate.saveRevision(request);
+
+  @override
+  Future<StoredMeta> saveTemplateVersion(SaveTemplateVersionRequest request) =>
+      _delegate.saveTemplateVersion(request);
+
+  @override
+  Future<StoreStatus> status() => _delegate.status();
+
+  @override
+  Future<void> writeSignature(WriteSignatureRequest request) =>
+      _delegate.writeSignature(request);
+}
+
+/// Minimal editor composition for the start-screen seam: real ids, clock and
+/// store (so the use case can name the document), but a fail-closed revision
+/// load, which the editor handles as `LOAD_UNSUPPORTED`.
+final class _TestEditorRuntime
+    with FakeEditorRuntimeExportStub
+    implements EditorRuntime {
+  _TestEditorRuntime(this._store);
+
+  final SecureStorePort _store;
+  final _TestIds _ids = _TestIds();
+  final _TestClock _clock = _TestClock();
+
+  @override
+  PageRasterPort get raster => throw UnsupportedOperationException();
+
+  @override
+  OcrPort? get ocr => null;
+
+  @override
+  SecureStorePort get store => _store;
+
+  @override
+  IdPort get ids => _ids;
+
+  @override
+  ClockPort get clock => _clock;
+
+  @override
+  RecognitionExecution get recognitionExecution => RecognitionExecution.inline;
+
+  @override
+  Future<LoadedDocument> loadDocument(String documentId) async {
+    throw UnsupportedOperationException();
+  }
+
+  @override
+  Future<StoredMeta> saveRevision(SaveRevisionRequest request) async {
+    throw UnsupportedOperationException();
+  }
+
+  @override
+  Future<void> dispose() async {}
+}
+
+final class _TestIds implements IdPort {
+  int _ordinal = 600;
+
+  @override
+  CapabilityDescriptor get descriptor => _idsDescriptor;
+
+  @override
+  String newId() => _uuid(_ordinal++);
+
+  @override
+  String newIdempotencyKey() => _uuid(_ordinal++);
+}
+
+final class _TestClock implements ClockPort {
+  @override
+  CapabilityDescriptor get descriptor => _clockDescriptor;
+
+  @override
+  DateTime nowUtc() => _at;
+}
+
+final CapabilityDescriptor _idsDescriptor = CapabilityDescriptor(
+  kind: CapabilityKind.ids,
+  adapterId: 'test.t117.ids.v1',
+  version: '1',
+  isSimulated: true,
+  evidence: CapabilityEvidence(
+    evidenceClass: EvidenceClass.none,
+    adapterId: 'test.t117.ids.v1',
+  ),
+);
+
+final CapabilityDescriptor _clockDescriptor = CapabilityDescriptor(
+  kind: CapabilityKind.clock,
+  adapterId: 'test.t117.clock.v1',
+  version: '1',
+  isSimulated: true,
+  evidence: CapabilityEvidence(
+    evidenceClass: EvidenceClass.none,
+    adapterId: 'test.t117.clock.v1',
+  ),
+);
 
 final class _FakeImportPort implements DocumentImportPort {
   static final CapabilityDescriptor _descriptor = CapabilityDescriptor(
