@@ -1,0 +1,188 @@
+# Release blocker P5 — Save / Share / Print of a real exported artifact.
+#
+# Normative sources:
+#   * `specs/001-scanned-form-workflow/contracts/editor-interactions.md` §10
+#     points 4–6 — preview with „Speichern“, „Teilen“, „Drucken“, „Schließen“;
+#   * `specs/001-scanned-form-workflow/contracts/platform-channel.md` §7 —
+#     `delivery.save` is SAF `ACTION_CREATE_DOCUMENT` with a verified
+#     write-back, `delivery.share` is the system chooser, `delivery.print` is
+#     the system print UI; a user cancel is `completed: false`, not an error;
+#   * `apps/feldexa_app/lib/features/export/export_preview.dart` — one delivery
+#     port call per action, `export-preview-save` / `-share` / `-print`.
+#
+# The flow is the value leg of `export_journey.yaml` (import → confirm
+# „Familienname“ → fill „Zeta“ → export) followed by the three delivery
+# actions on that one preview. It stops after leaving the preview; the
+# exported-then-saved PDF is verified on the host (`adb pull` + `pdftotext`),
+# because the app's own catalog has no success sentence for a save (the
+# location hint is deliberately `null`, §11 point 2). The proof of `save` is
+# therefore the saved file itself plus the untouched preview.
+#
+# System surfaces are *real*: the SAF picker, the share chooser, and the print
+# preview are the platform's own UIs, and they are addressed by their
+# en-locale labels (`Show roots`, `Open from`, `Downloads`, `SAVE`, `Share`,
+# `Save as PDF`). Dismissing the chooser and the print UI is an honest
+# `completed: false`/cancel path — it is evidence that the surface opened, not
+# that a target app received the file. No share target and no printer is
+# faked, and no app state is scripted from outside.
+#
+# The save target name is fixed: `feldexa-p5-save.pdf` in `/sdcard/Download`.
+# The flow erases the suggested name (`Feldexa_Dokument.pdf`), types this name,
+# and presses `SAVE`. Remove a stale `/sdcard/Download/feldexa-p5-save.pdf`
+# before the run (otherwise the picker asks to replace it).
+#
+# Evidence note: the editor, the pre-export sheet, and the export route carry
+# `FLAG_SECURE`, so screenshots of them are black frames; the three system
+# surfaces are not app windows and are captured normally. Every wait is an
+# `extendedWaitUntil` with an explicit timeout; the flow contains no `sleep`.
+appId: de.feldexa.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Meine Dokumente"
+    timeout: 60000
+- takeScreenshot: 01-start
+- tapOn: "PDF importieren"
+- extendedWaitUntil:
+    visible: "Show roots"
+    timeout: 30000
+- tapOn: "Show roots"
+- extendedWaitUntil:
+    visible: "Open from"
+    timeout: 15000
+- tapOn: "Downloads"
+- extendedWaitUntil:
+    visible: "sf-001.pdf"
+    timeout: 15000
+- tapOn: "sf-001.pdf"
+- extendedWaitUntil:
+    visible: "Seite 1 von 2, Analyse abgeschlossen"
+    timeout: 180000
+# Review: confirm the named field „Familienname“ (never a positional row).
+- extendedWaitUntil:
+    visible: "Übernehmen"
+    timeout: 30000
+- swipe:
+    from:
+      text: "Seite 1"
+      index: 0
+    direction: UP
+- extendedWaitUntil:
+    visible: "Familienname"
+    timeout: 15000
+- tapOn:
+    text: "Übernehmen"
+    below:
+      text: "Familienname"
+- extendedWaitUntil:
+    visible: "Rückgängig"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: ".*Gespeichert um .*"
+    timeout: 60000
+- takeScreenshot: 02-autosave-after-confirm
+# Value leg: fill the confirmed field through the app's own value sheet.
+- tapOn:
+    text: "Feld Familienname, Typ Text, Seite 1, leer, bestätigt"
+- extendedWaitUntil:
+    visible: "Jetzt speichern"
+    timeout: 30000
+- inputText: "Zeta"
+- tapOn: "Jetzt speichern"
+- extendedWaitUntil:
+    visible: ".*Gespeichert um .*"
+    timeout: 60000
+- takeScreenshot: 03-value-filled
+# Export into the preview that carries the delivery actions.
+- tapOn: "PDF exportieren"
+- extendedWaitUntil:
+    visible: ".*sind noch nicht geprüft.*"
+    timeout: 30000
+- tapOn:
+    text: "PDF exportieren"
+    index: 1
+- extendedWaitUntil:
+    visible: "Vorschau der erzeugten PDF-Datei"
+    timeout: 180000
+- extendedWaitUntil:
+    visible: "Seiten: 2"
+    timeout: 30000
+- takeScreenshot: 04-export-preview
+# --- Save: system document creator ---------------------------------------
+- tapOn: "Speichern"
+- extendedWaitUntil:
+    visible: "SAVE"
+    timeout: 30000
+- takeScreenshot: 05-save-picker
+# Deterministic destination: open the roots drawer and choose Downloads. The
+# picker remembers the last directory, so a hidden navigation would make the
+# host-side pull path depend on earlier runs.
+- tapOn: "Show roots"
+# `ACTION_CREATE_DOCUMENT` labels its roots drawer „Save to“; the
+# `ACTION_OPEN_DOCUMENT` import picker uses „Open from“.
+- extendedWaitUntil:
+    visible: "Save to"
+    timeout: 15000
+- tapOn: "Downloads"
+- extendedWaitUntil:
+    visible: "Files in Downloads"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "SAVE"
+    timeout: 15000
+# Replace the app's suggested name with the fixed proof name.
+- tapOn: "Feldexa_Dokument.pdf"
+- eraseText: 100
+- inputText: "feldexa-p5-save.pdf"
+- hideKeyboard
+- assertVisible: "feldexa-p5-save.pdf"
+- takeScreenshot: 06-save-name
+- tapOn: "SAVE"
+# The picker is gone only after the platform delivered the choice; the
+# verified write happens before the preview reappears. The app's save has no
+# success sentence (location hint is null by contract), so the host proves the
+# bytes and the preview staying intact proves the neutral state.
+- extendedWaitUntil:
+    visible: "Vorschau der erzeugten PDF-Datei"
+    timeout: 60000
+- assertVisible: "Seiten: 2"
+- takeScreenshot: 07-after-save
+# --- Share: system chooser ----------------------------------------------
+- tapOn: "Teilen"
+# Android 15 renders the resolver for a content URI as the „Sharing 1 file“
+# sheet (not the legacy „Share“/“Just once“ dialog). The headline is the
+# chooser's own label; the preview row is the FileProvider artifact.
+- extendedWaitUntil:
+    visible: "Sharing 1 file"
+    timeout: 30000
+- assertVisible: "Sharing 1 file"
+- takeScreenshot: 08-share-sheet
+- back
+- extendedWaitUntil:
+    visible: "Vorschau der erzeugten PDF-Datei"
+    timeout: 30000
+- takeScreenshot: 09-after-share
+# --- Print: system print preview ----------------------------------------
+- tapOn: "Drucken"
+# With no printer configured, the spooler's dialog opens on „Select a printer“
+# and renders the artifact as a two-page preview. That preview is the system's
+# own rendering of the PDF, so it is the assertion that the artifact reached
+# the print UI; no destination is chosen and no job is sent.
+- extendedWaitUntil:
+    visible: "Select a printer"
+    timeout: 90000
+- assertVisible: "Select a printer"
+- assertVisible: "Page 1 of 2"
+- takeScreenshot: 10-print-preview
+- back
+- extendedWaitUntil:
+    visible: "Vorschau der erzeugten PDF-Datei"
+    timeout: 30000
+- takeScreenshot: 11-after-print
+# --- Leave the preview ---------------------------------------------------
+- tapOn: "Schließen"
+- extendedWaitUntil:
+    visible: "PDF exportieren"
+    timeout: 30000
+- takeScreenshot: 12-after-preview-close
