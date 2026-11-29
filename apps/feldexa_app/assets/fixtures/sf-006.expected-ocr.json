@@ -1,0 +1,1213 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "sf-006",
+  "language": "de",
+  "evidenceClass": "simulated",
+  "generatorVersion": "1.0.0",
+  "pages": [
+    {
+      "pageIndex": 0,
+      "widthPt": 595.28,
+      "heightPt": 841.89,
+      "rotation": 0,
+      "blocks": [
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 52.0,
+            "width": 76.83800000000001,
+            "height": 12.0
+          },
+          "text": "MUSTERSTADT",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 52.0,
+                "width": 76.83800000000001,
+                "height": 12.0
+              },
+              "text": "MUSTERSTADT",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 66.0,
+            "width": 127.70999999999997,
+            "height": 10.799999999999999
+          },
+          "text": "Musteramt für Bürgerdienste",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 66.0,
+                "width": 127.70999999999997,
+                "height": 10.799999999999999
+              },
+              "text": "Musteramt für Bürgerdienste",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 370.0,
+            "y": 66.0,
+            "width": 122.00999999999998,
+            "height": 8.4
+          },
+          "text": "SIMULATED – farbiges Testformular",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 370.0,
+                "y": 66.0,
+                "width": 122.00999999999998,
+                "height": 8.4
+              },
+              "text": "SIMULATED – farbiges Testformular",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 94.0,
+            "width": 231.30709999999988,
+            "height": 20.4
+          },
+          "text": "Wohnungsübergabe anmelden",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 94.0,
+                "width": 231.30709999999988,
+                "height": 20.4
+              },
+              "text": "Wohnungsübergabe anmelden",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 117.0,
+            "width": 236.78999999999994,
+            "height": 10.799999999999999
+          },
+          "text": "Musterstadt – fiktives Farbpfad-Formular (PASS A/B)",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 117.0,
+                "width": 236.78999999999994,
+                "height": 10.799999999999999
+              },
+              "text": "Musterstadt – fiktives Farbpfad-Formular (PASS A/B)",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 132.0,
+            "width": 145.11999999999995,
+            "height": 9.6
+          },
+          "text": "Seite 1 – Person, Betrag, Unterschrift",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 132.0,
+                "width": 145.11999999999995,
+                "height": 9.6
+              },
+              "text": "Seite 1 – Person, Betrag, Unterschrift",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 150.0,
+            "width": 116.47240000000001,
+            "height": 13.2
+          },
+          "text": "1. Angaben zur Person",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 150.0,
+                "width": 116.47240000000001,
+                "height": 13.2
+              },
+              "text": "1. Angaben zur Person",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 173.0,
+            "width": 62.5,
+            "height": 12.0
+          },
+          "text": "Familienname",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 173.0,
+                "width": 62.5,
+                "height": 12.0
+              },
+              "text": "Familienname",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 207.0,
+            "width": 41.2,
+            "height": 12.0
+          },
+          "text": "Vorname",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 207.0,
+                "width": 41.2,
+                "height": 12.0
+              },
+              "text": "Vorname",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 241.0,
+            "width": 67.2,
+            "height": 12.0
+          },
+          "text": "Geburtsdatum",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 241.0,
+                "width": 67.2,
+                "height": 12.0
+              },
+              "text": "Geburtsdatum",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 390.0,
+            "y": 241.0,
+            "width": 49.92,
+            "height": 9.6
+          },
+          "text": "TT.MM.JJJJ",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 390.0,
+                "y": 241.0,
+                "width": 49.92,
+                "height": 9.6
+              },
+              "text": "TT.MM.JJJJ",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 275.0,
+            "width": 53.4,
+            "height": 12.0
+          },
+          "text": "Geburtsort",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 275.0,
+                "width": 53.4,
+                "height": 12.0
+              },
+              "text": "Geburtsort",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 312.0,
+            "width": 259.2799999999999,
+            "height": 9.6
+          },
+          "text": "Bitte in Druckbuchstaben ausfüllen – die weißen Felder sind rahmenlos.",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 312.0,
+                "width": 259.2799999999999,
+                "height": 9.6
+              },
+              "text": "Bitte in Druckbuchstaben ausfüllen – die weißen Felder sind rahmenlos.",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 372.0,
+            "width": 136.97969999999998,
+            "height": 13.2
+          },
+          "text": "2. Betrag und Zahlungsart",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 372.0,
+                "width": 136.97969999999998,
+                "height": 13.2
+              },
+              "text": "2. Betrag und Zahlungsart",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 401.0,
+            "width": 51.5,
+            "height": 12.0
+          },
+          "text": "Betrag in €",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 401.0,
+                "width": 51.5,
+                "height": 12.0
+              },
+              "text": "Betrag in €",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 198.0,
+            "y": 429.0,
+            "width": 45.63,
+            "height": 10.799999999999999
+          },
+          "text": "Barzahlung",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 198.0,
+                "y": 429.0,
+                "width": 45.63,
+                "height": 10.799999999999999
+              },
+              "text": "Barzahlung",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 338.0,
+            "y": 429.0,
+            "width": 49.410000000000004,
+            "height": 10.799999999999999
+          },
+          "text": "Überweisung",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 338.0,
+                "y": 429.0,
+                "width": 49.410000000000004,
+                "height": 10.799999999999999
+              },
+              "text": "Überweisung",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 468.0,
+            "y": 429.0,
+            "width": 50.31,
+            "height": 10.799999999999999
+          },
+          "text": "Lastschrift",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 468.0,
+                "y": 429.0,
+                "width": 50.31,
+                "height": 10.799999999999999
+              },
+              "text": "Lastschrift",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 436.0,
+            "width": 55.9,
+            "height": 12.0
+          },
+          "text": "Zahlungsart",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 436.0,
+                "width": 55.9,
+                "height": 12.0
+              },
+              "text": "Zahlungsart",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 474.0,
+            "width": 61.099999999999994,
+            "height": 12.0
+          },
+          "text": "Unterschrift",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 474.0,
+                "width": 61.099999999999994,
+                "height": 12.0
+              },
+              "text": "Unterschrift",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 544.0,
+            "width": 143.27299999999997,
+            "height": 12.0
+          },
+          "text": "Hinweise zum Musterformular",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 544.0,
+                "width": 143.27299999999997,
+                "height": 12.0
+              },
+              "text": "Hinweise zum Musterformular",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 564.0,
+            "width": 286.9199999999999,
+            "height": 10.799999999999999
+          },
+          "text": "Dieses Dokument ist ein synthetisches Testformular (SIMULATED).",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 564.0,
+                "width": 286.9199999999999,
+                "height": 10.799999999999999
+              },
+              "text": "Dieses Dokument ist ein synthetisches Testformular (SIMULATED).",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 580.0,
+            "width": 280.5299999999999,
+            "height": 10.799999999999999
+          },
+          "text": "Es enthält keine personenbezogenen Daten und bildet kein amtliches",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 580.0,
+                "width": 280.5299999999999,
+                "height": 10.799999999999999
+              },
+              "text": "Es enthält keine personenbezogenen Daten und bildet kein amtliches",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 596.0,
+            "width": 270.6299999999999,
+            "height": 10.799999999999999
+          },
+          "text": "Formular ab. Alle Namen, Stellen, Beträge und Adressen sind frei",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 596.0,
+                "width": 270.6299999999999,
+                "height": 10.799999999999999
+              },
+              "text": "Formular ab. Alle Namen, Stellen, Beträge und Adressen sind frei",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 612.0,
+            "width": 284.2199999999999,
+            "height": 10.799999999999999
+          },
+          "text": "erfunden. Die farbigen Flächen dienen ausschließlich der Prüfung des",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 612.0,
+                "width": 284.2199999999999,
+                "height": 10.799999999999999
+              },
+              "text": "erfunden. Die farbigen Flächen dienen ausschließlich der Prüfung des",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 628.0,
+            "width": 276.1199999999999,
+            "height": 10.799999999999999
+          },
+          "text": "Farbpfads. Bitte keine echten Daten in dieses Formular eintragen.",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 628.0,
+                "width": 276.1199999999999,
+                "height": 10.799999999999999
+              },
+              "text": "Farbpfads. Bitte keine echten Daten in dieses Formular eintragen.",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 803.89,
+            "width": 338.03000000000054,
+            "height": 8.4
+          },
+          "text": "SIMULATED – Synthetisches Testdokument – kein amtliches Formular – keine personenbezogenen Daten",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 803.89,
+                "width": 338.03000000000054,
+                "height": 8.4
+              },
+              "text": "SIMULATED – Synthetisches Testdokument – kein amtliches Formular – keine personenbezogenen Daten",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 490.65999999999997,
+            "y": 803.89,
+            "width": 47.91999999999999,
+            "height": 9.6
+          },
+          "text": "Seite 1 von 2",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 490.65999999999997,
+                "y": 803.89,
+                "width": 47.91999999999999,
+                "height": 9.6
+              },
+              "text": "Seite 1 von 2",
+              "confidence": 0.97
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pageIndex": 1,
+      "widthPt": 595.28,
+      "heightPt": 841.89,
+      "rotation": 0,
+      "blocks": [
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 52.0,
+            "width": 76.83800000000001,
+            "height": 12.0
+          },
+          "text": "MUSTERSTADT",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 52.0,
+                "width": 76.83800000000001,
+                "height": 12.0
+              },
+              "text": "MUSTERSTADT",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 66.0,
+            "width": 127.70999999999997,
+            "height": 10.799999999999999
+          },
+          "text": "Musteramt für Bürgerdienste",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 66.0,
+                "width": 127.70999999999997,
+                "height": 10.799999999999999
+              },
+              "text": "Musteramt für Bürgerdienste",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 370.0,
+            "y": 66.0,
+            "width": 122.00999999999998,
+            "height": 8.4
+          },
+          "text": "SIMULATED – farbiges Testformular",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 370.0,
+                "y": 66.0,
+                "width": 122.00999999999998,
+                "height": 8.4
+              },
+              "text": "SIMULATED – farbiges Testformular",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 94.0,
+            "width": 231.30709999999988,
+            "height": 20.4
+          },
+          "text": "Wohnungsübergabe anmelden",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 94.0,
+                "width": 231.30709999999988,
+                "height": 20.4
+              },
+              "text": "Wohnungsübergabe anmelden",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 117.0,
+            "width": 236.78999999999994,
+            "height": 10.799999999999999
+          },
+          "text": "Musterstadt – fiktives Farbpfad-Formular (PASS A/B)",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 117.0,
+                "width": 236.78999999999994,
+                "height": 10.799999999999999
+              },
+              "text": "Musterstadt – fiktives Farbpfad-Formular (PASS A/B)",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 132.0,
+            "width": 160.87999999999994,
+            "height": 9.6
+          },
+          "text": "Seite 2 – Bemerkung und Kostenaufstellung",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 132.0,
+                "width": 160.87999999999994,
+                "height": 9.6
+              },
+              "text": "Seite 2 – Bemerkung und Kostenaufstellung",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 150.0,
+            "width": 71.1524,
+            "height": 13.2
+          },
+          "text": "3. Bemerkung",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 150.0,
+                "width": 71.1524,
+                "height": 13.2
+              },
+              "text": "3. Bemerkung",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 173.0,
+            "width": 51.6,
+            "height": 12.0
+          },
+          "text": "Bemerkung",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 173.0,
+                "width": 51.6,
+                "height": 12.0
+              },
+              "text": "Bemerkung",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 275.0,
+            "width": 61.099999999999994,
+            "height": 12.0
+          },
+          "text": "Aktenzeichen",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 275.0,
+                "width": 61.099999999999994,
+                "height": 12.0
+              },
+              "text": "Aktenzeichen",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 374.0,
+            "width": 178.10759999999993,
+            "height": 13.2
+          },
+          "text": "4. Aufstellung der Kosten (fiktiv)",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 374.0,
+                "width": 178.10759999999993,
+                "height": 13.2
+              },
+              "text": "4. Aufstellung der Kosten (fiktiv)",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 440.0,
+            "y": 376.0,
+            "width": 58.96000000000001,
+            "height": 9.6
+          },
+          "text": "Beträge in Euro",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 440.0,
+                "y": 376.0,
+                "width": 58.96000000000001,
+                "height": 9.6
+              },
+              "text": "Beträge in Euro",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 44.0,
+            "y": 459.0,
+            "width": 34.8552,
+            "height": 10.799999999999999
+          },
+          "text": "Position",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 44.0,
+                "y": 459.0,
+                "width": 34.8552,
+                "height": 10.799999999999999
+              },
+              "text": "Position",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 134.0,
+            "y": 459.0,
+            "width": 37.35810000000001,
+            "height": 10.799999999999999
+          },
+          "text": "Leistung",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 134.0,
+                "y": 459.0,
+                "width": 37.35810000000001,
+                "height": 10.799999999999999
+              },
+              "text": "Leistung",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 447.28,
+            "y": 459.0,
+            "width": 47.647800000000004,
+            "height": 10.799999999999999
+          },
+          "text": "Betrag (€)",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 447.28,
+                "y": 459.0,
+                "width": 47.647800000000004,
+                "height": 10.799999999999999
+              },
+              "text": "Betrag (€)",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 44.0,
+            "y": 486.0,
+            "width": 5.040000000000001,
+            "height": 10.799999999999999
+          },
+          "text": "1",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 44.0,
+                "y": 486.0,
+                "width": 5.040000000000001,
+                "height": 10.799999999999999
+              },
+              "text": "1",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 134.0,
+            "y": 486.0,
+            "width": 118.07999999999994,
+            "height": 10.799999999999999
+          },
+          "text": "Übergabeprotokoll (Muster)",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 134.0,
+                "y": 486.0,
+                "width": 118.07999999999994,
+                "height": 10.799999999999999
+              },
+              "text": "Übergabeprotokoll (Muster)",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 447.28,
+            "y": 486.0,
+            "width": 25.200000000000003,
+            "height": 10.799999999999999
+          },
+          "text": "0,00 €",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 447.28,
+                "y": 486.0,
+                "width": 25.200000000000003,
+                "height": 10.799999999999999
+              },
+              "text": "0,00 €",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 44.0,
+            "y": 512.0,
+            "width": 5.040000000000001,
+            "height": 10.799999999999999
+          },
+          "text": "2",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 44.0,
+                "y": 512.0,
+                "width": 5.040000000000001,
+                "height": 10.799999999999999
+              },
+              "text": "2",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 134.0,
+            "y": 512.0,
+            "width": 76.67999999999998,
+            "height": 10.799999999999999
+          },
+          "text": "Schlüsselübergabe",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 134.0,
+                "y": 512.0,
+                "width": 76.67999999999998,
+                "height": 10.799999999999999
+              },
+              "text": "Schlüsselübergabe",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 447.28,
+            "y": 512.0,
+            "width": 25.200000000000003,
+            "height": 10.799999999999999
+          },
+          "text": "0,00 €",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 447.28,
+                "y": 512.0,
+                "width": 25.200000000000003,
+                "height": 10.799999999999999
+              },
+              "text": "0,00 €",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 44.0,
+            "y": 538.0,
+            "width": 5.040000000000001,
+            "height": 10.799999999999999
+          },
+          "text": "3",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 44.0,
+                "y": 538.0,
+                "width": 5.040000000000001,
+                "height": 10.799999999999999
+              },
+              "text": "3",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 134.0,
+            "y": 538.0,
+            "width": 30.78,
+            "height": 10.799999999999999
+          },
+          "text": "Summe",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 134.0,
+                "y": 538.0,
+                "width": 30.78,
+                "height": 10.799999999999999
+              },
+              "text": "Summe",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 447.28,
+            "y": 538.0,
+            "width": 25.200000000000003,
+            "height": 10.799999999999999
+          },
+          "text": "0,00 €",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 447.28,
+                "y": 538.0,
+                "width": 25.200000000000003,
+                "height": 10.799999999999999
+              },
+              "text": "0,00 €",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 580.0,
+            "width": 397.0800000000001,
+            "height": 10.799999999999999
+          },
+          "text": "Alle Beträge und Positionen sind frei erfunden; das Formular ist SIMULATED und nicht amtlich.",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 580.0,
+                "width": 397.0800000000001,
+                "height": 10.799999999999999
+              },
+              "text": "Alle Beträge und Positionen sind frei erfunden; das Formular ist SIMULATED und nicht amtlich.",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 56.7,
+            "y": 803.89,
+            "width": 338.03000000000054,
+            "height": 8.4
+          },
+          "text": "SIMULATED – Synthetisches Testdokument – kein amtliches Formular – keine personenbezogenen Daten",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 56.7,
+                "y": 803.89,
+                "width": 338.03000000000054,
+                "height": 8.4
+              },
+              "text": "SIMULATED – Synthetisches Testdokument – kein amtliches Formular – keine personenbezogenen Daten",
+              "confidence": 0.97
+            }
+          ]
+        },
+        {
+          "rect": {
+            "x": 490.65999999999997,
+            "y": 803.89,
+            "width": 47.91999999999999,
+            "height": 9.6
+          },
+          "text": "Seite 2 von 2",
+          "confidence": 0.97,
+          "lines": [
+            {
+              "rect": {
+                "x": 490.65999999999997,
+                "y": 803.89,
+                "width": 47.91999999999999,
+                "height": 9.6
+              },
+              "text": "Seite 2 von 2",
+              "confidence": 0.97
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

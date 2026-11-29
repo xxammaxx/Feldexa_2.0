@@ -174,8 +174,16 @@ class FormPage {
     bool bold = false,
     double? confidence,
     bool recordOcr = true,
+    PdfColor? colour,
   }) {
-    page.text(x: x, yTop: yTop, size: size, text: value, bold: bold);
+    page.text(
+      x: x,
+      yTop: yTop,
+      size: size,
+      text: value,
+      bold: bold,
+      colour: colour,
+    );
     if (recordOcr) {
       final double width = approxTextWidth(value, size, bold: bold);
       final PtRect rect = PtRect(x, yTop, width, size * 1.2);
@@ -291,6 +299,99 @@ class FormPage {
     );
   }
 
+  /// A borderless white input area on a coloured form surface.
+  ///
+  /// The surrounding band is painted by the caller; this helper only fills the
+  /// input rectangle and records its ground truth, so the image and the
+  /// catalogue rectangle are the same declaration.
+  void colourField({
+    required String id,
+    required String label,
+    required String type,
+    required double x,
+    required double y,
+    required double width,
+    required double height,
+    required PdfColor labelColour,
+    double labelX = 56.7,
+    double? labelY,
+    double labelSize = 10,
+    String? mask,
+    double? maskX,
+    double maskSize = 8,
+  }) {
+    if (type == 'checkbox' || type == 'signature') {
+      throw ArgumentError('use colourCheckbox()/colourSignature() for $type');
+    }
+    text(label, labelX, labelY ?? y + 5, size: labelSize, colour: labelColour);
+    page.fillRect(x, y, width, height, PdfColor.white);
+    fields.add(
+      GtField(
+        id: id,
+        type: type,
+        pageIndex: pageIndex,
+        rect: PtRect(x, y, width, height),
+        label: label,
+      ),
+    );
+    if (mask != null) {
+      text(
+        mask,
+        maskX ?? x + width + 7,
+        y + 5,
+        size: maskSize,
+        colour: labelColour,
+      );
+    }
+  }
+
+  /// A white checkbox square with an in-band label.
+  void colourCheckbox({
+    required String id,
+    required String label,
+    required double x,
+    required double y,
+    required PdfColor labelColour,
+    double size = 12,
+  }) {
+    page.fillRect(x, y, size, size, PdfColor.white);
+    fields.add(
+      GtField(
+        id: id,
+        type: 'checkbox',
+        pageIndex: pageIndex,
+        rect: PtRect(x, y, size, size),
+        label: label,
+      ),
+    );
+    text(label, x + size + 6, y - 1, size: 9, colour: labelColour);
+  }
+
+  /// A borderless white signature area with an in-band label.
+  void colourSignature({
+    required String id,
+    required String label,
+    required double x,
+    required double y,
+    required double width,
+    required double height,
+    required PdfColor labelColour,
+    double labelX = 56.7,
+    double labelSize = 10,
+  }) {
+    text(label, labelX, y + 10, size: labelSize, colour: labelColour);
+    page.fillRect(x, y, width, height, PdfColor.white);
+    fields.add(
+      GtField(
+        id: id,
+        type: 'signature',
+        pageIndex: pageIndex,
+        rect: PtRect(x, y, width, height),
+        label: label,
+      ),
+    );
+  }
+
   void footer(String pageLabel) {
     page.line(56.7, height - 46, width - 56.7, height - 46, width: 0.6);
     text(
@@ -345,7 +446,11 @@ class FormFixture {
 const double a4Width = 595.28;
 const double a4Height = 841.89;
 
-/// Builds the four representative Web-development forms.
+/// Builds the four representative Web-development forms (`sf-001`…`sf-004`).
+///
+/// `sf-006` (T389G) is generated separately by [buildColourFormFixture] and
+/// appended after the T263 `sf-005` reference, so the catalog keeps the
+/// documented ID order `sf-001`…`sf-006`.
 List<FormFixture> buildFormFixtures() {
   return <FormFixture>[
     _buildMeldebescheinigung(),
@@ -353,6 +458,11 @@ List<FormFixture> buildFormFixtures() {
     _buildGeometryReference(),
     _buildFieldReference(),
   ];
+}
+
+/// Builds the additive colour-path form `sf-006` (T389G).
+FormFixture buildColourFormFixture() {
+  return _buildColourForm();
 }
 
 FormFixture _buildMeldebescheinigung() {
@@ -813,6 +923,390 @@ FormFixture _buildFieldReference() {
       'layout:overflow',
     ],
     pages: <FormPage>[page],
+  );
+}
+
+/// The additive colour-path fixture (T389G, PASS A/B/E/F).
+///
+/// The verifiable design constraints are recorded in
+/// `tools/corpus/synthetic/README.md` ("Colour-path fixture") and
+/// `apps/feldexa_app/assets/fixtures/PROVENANCE.md`; the numeric limits come
+/// from the PASS A defaults in
+/// `packages/feldexa_recognition/lib/src/color_field_inventory.dart`:
+///
+/// * a strong ocher header band covers at least 25 % of the A4 interior after
+///   the borderless white fields are subtracted, so PASS A reports a form
+///   background instead of a monochrome page;
+/// * a muted ocher section band stays inside PASS A's 48 RGB colour-cluster
+///   distance, so the page keeps one coherent form background;
+/// * every ground-truth input is a white, borderless rectangle surrounded by
+///   ocher, so PASS A's ring test and PASS B's field masking both apply;
+/// * the header (#C8A24A, Rec.601 L 163) and the section band (#B89242,
+///   Rec.601 L 148) stay above PASS B's raw dark-band threshold (140), while
+///   the neutral mid-grey table header (#999999, L 153) sits below the 170
+///   light-mask floor, so the fixture exercises both sides of the dark-band
+///   gap with dark text on grey;
+/// * a visible white paper margin remains around every coloured surface.
+FormFixture _buildColourForm() {
+  const PdfColor headerOcher = PdfColor(200, 162, 74);
+  const PdfColor sectionOcher = PdfColor(184, 146, 66);
+  const PdfColor ink = PdfColor(28, 28, 28);
+  const PdfColor paperTint = PdfColor(240, 240, 240);
+  const PdfColor midGrey = PdfColor(153, 153, 153);
+  const double bandLeft = 36;
+  const double bandTop = 36;
+  const double bandWidth = a4Width - 72;
+  const double bandHeight = 308;
+
+  void paintBand(FormPage page) {
+    page.page.fillRect(bandLeft, bandTop, bandWidth, bandHeight, headerOcher);
+    page.page.line(56.7, 82, a4Width - 56.7, 82, width: 0.9, gray: 0.15);
+  }
+
+  void paintMasthead(FormPage page, String subtitle) {
+    page.text('MUSTERSTADT', 56.7, 52, size: 10, bold: true, colour: ink);
+    page.text('Musteramt für Bürgerdienste', 56.7, 66, size: 9, colour: ink);
+    page.text(
+      'SIMULATED – farbiges Testformular',
+      370,
+      66,
+      size: 7,
+      colour: ink,
+    );
+    page.text(
+      'Wohnungsübergabe anmelden',
+      56.7,
+      94,
+      size: 17,
+      bold: true,
+      colour: ink,
+    );
+    page.text(
+      'Musterstadt – fiktives Farbpfad-Formular (PASS A/B)',
+      56.7,
+      117,
+      size: 9,
+      colour: ink,
+    );
+    page.text(subtitle, 56.7, 132, size: 8, colour: ink);
+  }
+
+  void paintFooter(FormPage page, String pageLabel) {
+    page.page.line(
+      56.7,
+      page.height - 46,
+      page.width - 56.7,
+      page.height - 46,
+      width: 0.6,
+      gray: 0.2,
+    );
+    page.text(
+      'SIMULATED – Synthetisches Testdokument – kein amtliches Formular – '
+      'keine personenbezogenen Daten',
+      56.7,
+      page.height - 38,
+      size: 7,
+      colour: ink,
+    );
+    final double labelWidth = approxTextWidth(pageLabel, 8);
+    page.text(
+      pageLabel,
+      page.width - 56.7 - labelWidth,
+      page.height - 38,
+      size: 8,
+      colour: ink,
+    );
+  }
+
+  final FormPage page1 = FormPage(
+    pageIndex: 0,
+    page: PdfPage(widthPt: a4Width, heightPt: a4Height),
+  );
+  paintBand(page1);
+  paintMasthead(page1, 'Seite 1 – Person, Betrag, Unterschrift');
+  page1.text(
+    '1. Angaben zur Person',
+    56.7,
+    150,
+    size: 11,
+    bold: true,
+    colour: ink,
+  );
+  page1.colourField(
+    id: 'p0-familienname',
+    label: 'Familienname',
+    type: 'text',
+    x: 180,
+    y: 168,
+    width: 348.58,
+    height: 20,
+    labelColour: ink,
+  );
+  page1.colourField(
+    id: 'p0-vorname',
+    label: 'Vorname',
+    type: 'text',
+    x: 180,
+    y: 202,
+    width: 348.58,
+    height: 20,
+    labelColour: ink,
+  );
+  page1.colourField(
+    id: 'p0-geburtsdatum',
+    label: 'Geburtsdatum',
+    type: 'date',
+    x: 180,
+    y: 236,
+    width: 200,
+    height: 20,
+    labelColour: ink,
+    mask: 'TT.MM.JJJJ',
+    maskX: 390,
+  );
+  page1.colourField(
+    id: 'p0-geburtsort',
+    label: 'Geburtsort',
+    type: 'text',
+    x: 180,
+    y: 270,
+    width: 348.58,
+    height: 20,
+    labelColour: ink,
+  );
+  page1.text(
+    'Bitte in Druckbuchstaben ausfüllen – die weißen Felder sind rahmenlos.',
+    56.7,
+    312,
+    size: 8,
+    colour: ink,
+  );
+
+  page1.page.fillRect(36, 360, bandWidth, 150, sectionOcher);
+  page1.text(
+    '2. Betrag und Zahlungsart',
+    56.7,
+    372,
+    size: 11,
+    bold: true,
+    colour: ink,
+  );
+  page1.colourField(
+    id: 'p0-betrag',
+    label: 'Betrag in €',
+    type: 'number',
+    x: 180,
+    y: 396,
+    width: 160,
+    height: 20,
+    labelColour: ink,
+  );
+  page1.text('Zahlungsart', 56.7, 436, size: 10, colour: ink);
+  page1.colourCheckbox(
+    id: 'p0-zahlung-bar',
+    label: 'Barzahlung',
+    x: 180,
+    y: 430,
+    labelColour: ink,
+  );
+  page1.colourCheckbox(
+    id: 'p0-zahlung-ueberweisung',
+    label: 'Überweisung',
+    x: 320,
+    y: 430,
+    labelColour: ink,
+  );
+  page1.colourCheckbox(
+    id: 'p0-zahlung-lastschrift',
+    label: 'Lastschrift',
+    x: 450,
+    y: 430,
+    labelColour: ink,
+  );
+  page1.colourSignature(
+    id: 'p0-unterschrift',
+    label: 'Unterschrift',
+    x: 180,
+    y: 464,
+    width: 348.58,
+    height: 36,
+    labelColour: ink,
+  );
+
+  page1.page.fillRect(36, 530, bandWidth, 110, paperTint);
+  page1.page.strokeRect(36, 530, bandWidth, 110, sectionOcher, widthPt: 0.8);
+  page1.text(
+    'Hinweise zum Musterformular',
+    56.7,
+    544,
+    size: 10,
+    bold: true,
+    colour: ink,
+  );
+  const List<String> notes = <String>[
+    'Dieses Dokument ist ein synthetisches Testformular (SIMULATED).',
+    'Es enthält keine personenbezogenen Daten und bildet kein amtliches',
+    'Formular ab. Alle Namen, Stellen, Beträge und Adressen sind frei',
+    'erfunden. Die farbigen Flächen dienen ausschließlich der Prüfung des',
+    'Farbpfads. Bitte keine echten Daten in dieses Formular eintragen.',
+  ];
+  double noteY = 564;
+  for (final String note in notes) {
+    page1.text(note, 56.7, noteY, size: 9, colour: ink);
+    noteY += 16;
+  }
+  paintFooter(page1, 'Seite 1 von 2');
+
+  final FormPage page2 = FormPage(
+    pageIndex: 1,
+    page: PdfPage(widthPt: a4Width, heightPt: a4Height),
+  );
+  paintBand(page2);
+  paintMasthead(page2, 'Seite 2 – Bemerkung und Kostenaufstellung');
+  page2.text('3. Bemerkung', 56.7, 150, size: 11, bold: true, colour: ink);
+  page2.colourField(
+    id: 'p1-bemerkung',
+    label: 'Bemerkung',
+    type: 'multiline',
+    x: 180,
+    y: 168,
+    width: 348.58,
+    height: 80,
+    labelColour: ink,
+  );
+  page2.colourField(
+    id: 'p1-aktenzeichen',
+    label: 'Aktenzeichen',
+    type: 'text',
+    x: 180,
+    y: 270,
+    width: 200,
+    height: 20,
+    labelColour: ink,
+  );
+
+  page2.page.fillRect(36, 360, bandWidth, 60, sectionOcher);
+  page2.text(
+    '4. Aufstellung der Kosten (fiktiv)',
+    56.7,
+    374,
+    size: 11,
+    bold: true,
+    colour: ink,
+  );
+  page2.text('Beträge in Euro', 440, 376, size: 8, colour: ink);
+
+  const double tableLeft = 36;
+  const double tableTop = 450;
+  const double tableWidth = a4Width - 72;
+  const double headerRowHeight = 28;
+  const double dataRowHeight = 26;
+  const double firstColumn = 90;
+  const double secondColumn = 313.28;
+  const int dataRows = 3;
+  final double tableBottom =
+      tableTop + headerRowHeight + dataRows * dataRowHeight;
+  page2.page.fillRect(
+    tableLeft,
+    tableTop,
+    tableWidth,
+    headerRowHeight,
+    midGrey,
+  );
+  page2.page.strokeRect(
+    tableLeft,
+    tableTop,
+    tableWidth,
+    tableBottom - tableTop,
+    sectionOcher,
+    widthPt: 0.8,
+  );
+  page2.page.line(
+    tableLeft + firstColumn,
+    tableTop,
+    tableLeft + firstColumn,
+    tableBottom,
+    width: 0.6,
+    gray: 0.25,
+  );
+  page2.page.line(
+    tableLeft + firstColumn + secondColumn,
+    tableTop,
+    tableLeft + firstColumn + secondColumn,
+    tableBottom,
+    width: 0.6,
+    gray: 0.25,
+  );
+  for (int row = 0; row <= dataRows; row++) {
+    final double y = tableTop + headerRowHeight + row * dataRowHeight;
+    page2.page.line(
+      tableLeft,
+      y,
+      tableLeft + tableWidth,
+      y,
+      width: 0.6,
+      gray: 0.25,
+    );
+  }
+  page2.text('Position', tableLeft + 8, tableTop + 9, size: 9, bold: true);
+  page2.text(
+    'Leistung',
+    tableLeft + firstColumn + 8,
+    tableTop + 9,
+    size: 9,
+    bold: true,
+  );
+  page2.text(
+    'Betrag (€)',
+    tableLeft + firstColumn + secondColumn + 8,
+    tableTop + 9,
+    size: 9,
+    bold: true,
+  );
+  const List<List<String>> rows = <List<String>>[
+    <String>['1', 'Übergabeprotokoll (Muster)', '0,00 €'],
+    <String>['2', 'Schlüsselübergabe', '0,00 €'],
+    <String>['3', 'Summe', '0,00 €'],
+  ];
+  for (int row = 0; row < rows.length; row++) {
+    final double y = tableTop + headerRowHeight + row * dataRowHeight + 8;
+    page2.text(rows[row][0], tableLeft + 8, y, size: 9);
+    page2.text(rows[row][1], tableLeft + firstColumn + 8, y, size: 9);
+    page2.text(
+      rows[row][2],
+      tableLeft + firstColumn + secondColumn + 8,
+      y,
+      size: 9,
+    );
+  }
+  page2.text(
+    'Alle Beträge und Positionen sind frei erfunden; das Formular ist '
+    'SIMULATED und nicht amtlich.',
+    56.7,
+    580,
+    size: 9,
+    colour: ink,
+  );
+  paintFooter(page2, 'Seite 2 von 2');
+
+  return FormFixture(
+    id: 'sf-006',
+    title: 'Wohnungsübergabe (farbiges Farbpfad-Formular, 2 Seiten)',
+    description:
+        'Two-page fictional municipal form with a strong ocher header band, '
+        'a muted ocher section band, borderless white fields inside the '
+        'colour, a date mask, checkbox group, multiline remark, signature '
+        'area, an info box, and a mid-grey table header with dark text. It is '
+        'the PASS A/B colour-path fixture.',
+    role: 'editor',
+    strata: <String>[
+      'colour:ocher-bands',
+      'layout:white-fields-on-colour',
+      'layout:mid-grey-table',
+      'pass:colour-path',
+      'pages:2',
+    ],
+    pages: <FormPage>[page1, page2],
   );
 }
 
