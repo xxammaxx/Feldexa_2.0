@@ -1,4 +1,3 @@
-import java.io.FileInputStream
 import java.util.Properties
 
 plugins {
@@ -13,7 +12,9 @@ plugins {
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
-    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+    keystorePropertiesFile.inputStream().use { stream ->
+        keystoreProperties.load(stream)
+    }
 }
 
 // Kotlin: android.builtInKotlin=false keeps Flutter's supported KGP path.
@@ -50,10 +51,26 @@ android {
     signingConfigs {
         create("releaseUpload") {
             if (keystorePropertiesFile.exists()) {
-                keyAlias = keystoreProperties["keyAlias"] as String
-                keyPassword = keystoreProperties["keyPassword"] as String
-                storeFile = file(keystoreProperties["storeFile"] as String)
-                storePassword = keystoreProperties["storePassword"] as String
+                val storePasswordValue = keystoreProperties["storePassword"] as String?
+                val keyAliasValue = keystoreProperties["keyAlias"] as String?
+                val storeFileValue = keystoreProperties["storeFile"] as String?
+                val missing = listOfNotNull(
+                    "storePassword".takeIf { storePasswordValue.isNullOrBlank() },
+                    "keyAlias".takeIf { keyAliasValue.isNullOrBlank() },
+                    "storeFile".takeIf { storeFileValue.isNullOrBlank() },
+                )
+                require(missing.isEmpty()) {
+                    "android/key.properties is missing required keys: ${missing.joinToString()}"
+                }
+                val expandedStoreFile = if (storeFileValue!!.startsWith("~")) {
+                    System.getProperty("user.home") + storeFileValue.substring(1)
+                } else {
+                    storeFileValue
+                }
+                keyAlias = keyAliasValue
+                keyPassword = (keystoreProperties["keyPassword"] as String?) ?: storePasswordValue
+                storeFile = file(expandedStoreFile)
+                storePassword = storePasswordValue
             }
         }
     }
