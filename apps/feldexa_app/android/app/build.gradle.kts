@@ -1,7 +1,19 @@
+import java.io.FileInputStream
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// T002: the release is signed only when the owner-supplied, untracked
+// `android/key.properties` exists (the upload keystore lives outside the
+// repo). Without it the release stays unsigned; no credentials are committed.
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
 // Kotlin: android.builtInKotlin=false keeps Flutter's supported KGP path.
@@ -35,11 +47,25 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("releaseUpload") {
+            if (keystorePropertiesFile.exists()) {
+                keyAlias = keystoreProperties["keyAlias"] as String
+                keyPassword = keystoreProperties["keyPassword"] as String
+                storeFile = file(keystoreProperties["storeFile"] as String)
+                storePassword = keystoreProperties["storePassword"] as String
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // Intentionally unsigned: T002 configures no release signing identity
-            // and no credentials are committed. Production signing is a later,
-            // owner-supplied integration step; no release-signing claim is made.
+            // T002: signed only when the owner-supplied, untracked
+            // `android/key.properties` exists; otherwise the release is
+            // intentionally unsigned and no release-signing claim is made.
+            if (keystorePropertiesFile.exists()) {
+                signingConfig = signingConfigs.getByName("releaseUpload")
+            }
         }
     }
 }
