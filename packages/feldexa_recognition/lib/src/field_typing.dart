@@ -706,7 +706,7 @@ final class FieldTyping {
   }
 
   /// Maximum vertical gap of a shared table-column header.
-  static const double _tableHeaderMaxGapPt = 120;
+  static const double _tableHeaderMaxGapPt = 300;
 
   /// Minimum number of aligned cells a shared table-column header must cover.
   static const int _tableHeaderMinGroupSize = 2;

@@ -208,6 +208,22 @@ void main() {
     }
   });
 
+  test('a column header may be far above a long table', () {
+    final List<FormFieldCandidate> fields = List<FormFieldCandidate>.of(
+      _fields(_fourFieldPage()),
+    );
+    final FieldTypingResult typing = _assign(fields, <LabelObservation>[
+      _label(
+        'Geburtsdatum',
+        DisplayRect(x: 300, y: 20, width: 150, height: 10),
+      ),
+    ]);
+    for (final FieldAssignment assignment in typing.fields) {
+      expect(assignment.labelText, 'Geburtsdatum');
+      expect(assignment.proposedType, 'date');
+    }
+  });
+
   test('a single cell under a far header stays unlabelled', () {
     final List<FormFieldCandidate> fields = _fields(_textPage());
     final FieldTypingResult typing = _assign(fields, <LabelObservation>[
