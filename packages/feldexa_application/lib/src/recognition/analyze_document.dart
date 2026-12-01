@@ -42,11 +42,13 @@
 ///    inference added a §3.2 type-forcing keyword cue whose forced type equals
 ///    the inferred type. Neutral keywords add their cue family but no keyword
 ///    bonus; this is the conservative reading of §3.3.
-///  * Confidence uses `geometryWithinTypicalBounds = false` because no
-///    typical-bounds estimator exists in Phase A, `skewDegrees = 0` and
-///    `contrast = normal` because Phase A does not estimate either, and
-///    `twoIndependentOcrLinesAgree = false` because Phase A does not run a
-///    second OCR pass. These are deliberate conservative inputs.
+///  * Confidence uses `geometryWithinTypicalBounds = !candidate.uncertain`,
+///    `skewDegrees = 0`, and `twoIndependentOcrLinesAgree = false` because
+///    Phase A does not estimate skew or run a second OCR pass. `contrast` is
+///    the page-level mask contrast (`maskAssessment.contrast < 0.35`), the
+///    same value emitted as `evidence.contrast`; it is not replaced per
+///    candidate, so the two reported suggestions with equal evidence cannot
+///    differ by the §3.3 contrast term.
 ///  * Suggestion ids are assigned after the deterministic §5.2 sort. The
 ///    authoritative sort is the T050 schema order
 ///    `pageIndex → rounded y → rounded x → type ordinal → id`; because ids do
@@ -56,15 +58,12 @@
 ///    order and ordinal ids. The `height → width → cues` phrase in the task
 ///    package cannot be the primary sort: assigning ordinals in that order
 ///    would violate the T050 `order` rule whenever the type ordinal differs.
-///  * OCR receives a tight-row `RasterImage`. When the rendered port image is
-///    already tight (`bytesPerRow == width * bytesPerPixel`), the same object
-///    is passed through so an identity-keyed page-size resolver such as
-///    `AndroidPdfrxRasterClient.pageSizeOf(image)` still resolves it. Only a
-///    padded image is rebuilt, because the OCR adapter contract and the
-///    Android channel read `width × height` grayscale bytes; the rebuild
-///    preserves width, height, gray8 format, and evidence, but deliberately
-///    yields a new identity and therefore fails closed if a page-size resolver
-///    only knows the padded source object.
+///  * OCR receives a `RasterImage` built from the text mask of the same render
+///    (gray8, tight stride, the render's evidence). Because that image is
+///    derived and never rendered by the raster adapter, the page display size
+///    travels with the request (`OcrRequest.pageWidthPt`/`pageHeightPt`) from
+///    the analyzed page; the OCR adapter must never infer it from the image
+///    object or from an adapter-side identity map.
 ///  * Failure mapping is stage-correct: a `renderPage` exception or a
 ///    dimension/format mismatch is `rasterization` (`PAGE-001`); a failure
 ///    while stripping row padding or constructing `RasterAnalysis` after a
@@ -116,6 +115,14 @@ const String _ocrLanguageHint = 'de';
 
 /// Comparison epsilon for page-boundary checks.
 const double _pageEpsilon = 1e-6;
+
+/// Mask contrast below which the page counts as low contrast.
+///
+/// The mask reports a 0..1 contrast term; a page under this value applies the
+/// §3.3 −0.20 contrast penalty to every suggestion and reports
+/// `evidence.contrast = low`. It is a page property, independent of whether
+/// the detector found candidates.
+const double _lowContrastThreshold = 0.35;
 
 /// Scanline stride of the cooperative cancellation checkpoints.
 ///
@@ -515,9 +522,11 @@ abstract final class AnalyzeDocument {
           candidates: detection.fields,
           labels: ocr.labels,
           ocrUsed: ocr.ocrUsed,
+          // The mask contrast is the page signal; it is not gated on the
+          // detection reason, because a page with candidates can still have a
+          // low-contrast mask and must carry the §3.3 penalty.
           pageContrastLow:
-              detection.maskAssessment.contrast < 0.35 &&
-              detection.reason != FormFieldDetectionReason.fieldCandidatesFound,
+              detection.maskAssessment.contrast < _lowContrastThreshold,
         ),
         execution,
         pageDeadline,
@@ -715,6 +724,10 @@ abstract final class AnalyzeDocument {
           image: image,
           pageIndex: page.pageIndex,
           languageHint: _ocrLanguageHint,
+          // The image is the derived text mask, so the page display size is
+          // carried explicitly. An identity-keyed resolver cannot know it.
+          pageWidthPt: page.pageSizePt.width,
+          pageHeightPt: page.pageSizePt.height,
         ),
       );
       return _OcrStage(

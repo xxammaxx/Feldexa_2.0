@@ -15,26 +15,19 @@ import 'android_operation_client.dart';
 // parameter; the explicit initializer is intentional.
 // ignore_for_file: prefer_initializing_formals
 
-/// Resolves the source-page display size for one rendered raster.
-///
-/// `contracts/ports.md` §2.3 does not put the page size in `OcrRequest`, while
-/// `contracts/platform-channel.md` §5 requires `pageWidthPt`/`pageHeightPt`.
-/// The production composition supplies this resolver from the same page
-/// geometry the raster was rendered with. Without it the client fails closed
-/// instead of inventing a page size.
-typedef OcrPageSizeResolver = ({double widthPt, double heightPt}) Function(
-  RasterImage image,
-);
-
 /// Android `OcrPort` channel client.
+///
+/// The source-page display size comes from [OcrRequest.pageWidthPt]/
+/// [OcrRequest.pageHeightPt]: `contracts/platform-channel.md` §5 requires
+/// `pageWidthPt`/`pageHeightPt`, and `contracts/ports.md` §2.3 puts them on the
+/// request. The analysis raster may be the derived text mask, so no adapter may
+/// infer the size from the image object.
 final class AndroidOcrClient implements OcrPort {
   AndroidOcrClient({
     MethodChannel? channel,
     AndroidOperationClient? operations,
     CapabilityEvidence? evidence,
-    OcrPageSizeResolver? pageSizeResolver,
-  }) : _pageSizeResolver = pageSizeResolver,
-       _operations =
+  }) : _operations =
            operations ??
            AndroidOperationClient(
              channel: channel ?? const MethodChannel('de.feldexa/platform'),
@@ -45,7 +38,6 @@ final class AndroidOcrClient implements OcrPort {
 
   final AndroidOperationClient _operations;
   final CapabilityEvidence _evidence;
-  final OcrPageSizeResolver? _pageSizeResolver;
 
   static final CapabilityDescriptor _descriptor = CapabilityDescriptor(
     kind: CapabilityKind.ocr,
@@ -68,13 +60,6 @@ final class AndroidOcrClient implements OcrPort {
 
   @override
   Future<List<OcrBlock>> recognize(OcrRequest request) async {
-    final OcrPageSizeResolver? resolver = _pageSizeResolver;
-    if (resolver == null) {
-      throw UnsupportedOperationException();
-    }
-    final ({double widthPt, double heightPt}) pageSize = resolver(
-      request.image,
-    );
     try {
       final Object? raw = await _operations.invoke(
         'ocr.recognize',
@@ -82,8 +67,8 @@ final class AndroidOcrClient implements OcrPort {
           'pageIndex': request.pageIndex,
           'imageWidth': request.image.width,
           'imageHeight': request.image.height,
-          'pageWidthPt': pageSize.widthPt,
-          'pageHeightPt': pageSize.heightPt,
+          'pageWidthPt': request.pageWidthPt,
+          'pageHeightPt': request.pageHeightPt,
           'format': request.image.format.name,
           'bytes': request.image.bytes,
           'language': request.languageHint,

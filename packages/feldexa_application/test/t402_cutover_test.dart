@@ -10,6 +10,7 @@
 // ignore_for_file: avoid_print
 library;
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
@@ -65,6 +66,19 @@ final class _Render {
   const _Render(this.rgba);
 
   final Uint8List rgba;
+}
+
+/// The same pixels as [rgba] with [padding] junk bytes after every row.
+Uint8List _paddedRgba(Uint8List rgba, {int padding = 64}) {
+  final int tightStride = _rasterWidthPx * 4;
+  final int stride = tightStride + padding;
+  final Uint8List padded = Uint8List(stride * _rasterHeightPx);
+  for (int row = 0; row < _rasterHeightPx; row++) {
+    final int target = row * stride;
+    padded.setRange(target, target + tightStride, rgba, row * tightStride);
+    padded.fillRange(target + tightStride, target + stride, 0x5A);
+  }
+  return padded;
 }
 
 Future<_Render> _loadRender(String fixtureId, int pageIndex) async {
@@ -139,11 +153,32 @@ Rect _rect(Map<String, Object?> raw) {
 }
 
 final class _FixtureRaster implements PageRasterPort {
-  _FixtureRaster(this.renders, {this.failPages = const <int>{}});
+  _FixtureRaster(
+    this.renders, {
+    this.failPages = const <int>{},
+    this.onRendered,
+    this.formatOverride,
+    this.widthOverride,
+    this.strideOverride,
+  });
 
   final Map<int, _Render> renders;
   final Set<int> failPages;
+
+  /// Test hook fired after a page raster was produced; lets a test flip a
+  /// page-cancellation token while the page work is already running.
+  final void Function(int pageIndex)? onRendered;
+
+  /// Optional wrong pixel layout for the rasterization-guard tests.
+  final RasterFormat? formatOverride;
+
+  /// Optional wrong raster width for the rasterization-guard tests.
+  final int? widthOverride;
+
+  /// Optional padded row stride for the row-padding strip test.
+  final int? strideOverride;
   final List<RasterRequest> requests = <RasterRequest>[];
+  final List<RasterImage> renderedImages = <RasterImage>[];
 
   @override
   CapabilityDescriptor get descriptor => _rasterDescriptor;
@@ -162,17 +197,22 @@ final class _FixtureRaster implements PageRasterPort {
       throw RenderException(pageIndex: request.pageIndex);
     }
     final _Render render = renders[request.pageIndex]!;
-    return RasterImage(
+    final int width = widthOverride ?? _rasterWidthPx;
+    final RasterFormat format = formatOverride ?? RasterFormat.rgba8888;
+    final RasterImage image = RasterImage(
       bytes: render.rgba,
-      width: _rasterWidthPx,
+      width: width,
       height: _rasterHeightPx,
-      bytesPerRow: _rasterWidthPx * 4,
-      format: RasterFormat.rgba8888,
+      bytesPerRow: strideOverride ?? width * format.bytesPerPixel,
+      format: format,
       evidence: CapabilityEvidence(
         evidenceClass: EvidenceClass.none,
         adapterId: 'test.raster.v1',
       ),
     );
+    renderedImages.add(image);
+    onRendered?.call(request.pageIndex);
+    return image;
   }
 
   @override
@@ -180,10 +220,17 @@ final class _FixtureRaster implements PageRasterPort {
 }
 
 final class _FixtureOcr implements OcrPort {
-  _FixtureOcr(this.blocksByPage, {this.failPages = const <int>{}});
+  _FixtureOcr(
+    this.blocksByPage, {
+    this.failPages = const <int>{},
+    this.onRecognized,
+  });
 
   final Map<int, List<OcrBlock>> blocksByPage;
   final Set<int> failPages;
+
+  /// Test hook fired while a page is inside the OCR step.
+  final void Function(int pageIndex)? onRecognized;
   final List<OcrRequest> requests = <OcrRequest>[];
 
   @override
@@ -195,7 +242,10 @@ final class _FixtureOcr implements OcrPort {
     if (failPages.contains(request.pageIndex)) {
       throw StateError('ocr failed');
     }
-    return blocksByPage[request.pageIndex] ?? const <OcrBlock>[];
+    final List<OcrBlock> blocks =
+        blocksByPage[request.pageIndex] ?? const <OcrBlock>[];
+    onRecognized?.call(request.pageIndex);
+    return blocks;
   }
 
   @override
@@ -367,6 +417,8 @@ void main() {
 
       int matched = 0;
       final List<String?> matchedTypes = <String?>[];
+      final Map<String, Map<String, Object?>> assignmentById =
+          <String, Map<String, Object?>>{};
       for (final FieldSuggestionSet envelope in result.pages) {
         final List<Map<String, Object?>> suggestions = [
           for (final raw in envelope.suggestions) raw,
@@ -375,6 +427,7 @@ void main() {
           suggestions,
           _groundTruth('sf-001', envelope.pageIndex),
         );
+        assignmentById.addAll(assignment);
         matched += assignment.length;
         for (final MapEntry<String, Map<String, Object?>> entry
             in assignment.entries) {
@@ -400,13 +453,48 @@ void main() {
           isEmpty,
         );
       }
+      final Map<String, String> typeLabel = assignmentById.map(
+        (String key, Map<String, Object?> value) => MapEntry<String, String>(
+          key,
+          "${value['proposedType']}/${value['labelText']}",
+        ),
+      );
       print('sf-001 matched=$matched types=$matchedTypes');
+      print('sf-001 assignment=$typeLabel');
       expect(matched, 23, reason: '23/23 geometry preserved');
       expect(
         matchedTypes.where((String? type) => type == 'checkbox').length,
         5,
         reason: '3 + 2 detected checkboxes keep their geometry type',
       );
+      // The production typing on the monochrome fixture, pinned per field:
+      // keyword/date/signature/multiline types and the owned labels. Without
+      // this map a mask or text-mask change could silently drift every type.
+      expect(typeLabel, <String, String>{
+        'p0-familienname': 'text/Familienname',
+        'p0-vorname': 'text/Vorname',
+        'p0-geburtsdatum': 'date/Geburtsdatum',
+        'p0-geburtsort': 'text/Geburtsort',
+        'p0-staatsangehoerigkeit': 'text/Staatsangehörigkeit',
+        'p0-strasse': 'text/Straße und Hausnummer',
+        'p0-plz': 'text/Postleitzahl',
+        'p0-ort': 'text/Ort',
+        'p0-geschlecht-weiblich': 'checkbox/weiblich',
+        'p0-geschlecht-maennlich': 'checkbox/männlich',
+        'p0-geschlecht-divers': 'checkbox/divers',
+        'p0-datum': 'date/Datum',
+        'p0-unterschrift': 'signature/Unterschrift',
+        'p1-grund': 'multiline/Begründung',
+        'p1-betrag-1': 'text/Meldebescheinigung',
+        'p1-betrag-2': 'text/Beglaubigung einer Kopie',
+        'p1-betrag-3': 'text/Versand mit Rückumschlag',
+        'p1-betrag-4': 'text/Summe',
+        'p1-zahlung-bar': 'checkbox/Barzahlung',
+        'p1-zahlung-ueberweisung': 'checkbox/Überweisung',
+        'p1-ort': 'multiline/Ort',
+        'p1-datum': 'date/Datum',
+        'p1-unterschrift': 'signature/Unterschrift',
+      });
     },
   );
 
@@ -444,17 +532,21 @@ void main() {
       );
       print('sf-006 assignment=$summary');
       expect(assignment, hasLength(11));
-      expect(assignment['p0-betrag']!['proposedType'], 'number');
-      expect(assignment['p0-betrag']!['labelText'], 'Betrag in €');
-      expect(assignment['p0-unterschrift']!['proposedType'], 'signature');
-      expect(assignment['p0-unterschrift']!['labelText'], 'Unterschrift');
-      expect(assignment['p1-bemerkung']!['proposedType'], 'multiline');
-      expect(assignment['p0-zahlung-bar']!['labelText'], 'Barzahlung');
-      expect(
-        assignment['p0-zahlung-ueberweisung']!['labelText'],
-        'Überweisung',
-      );
-      expect(assignment['p0-zahlung-lastschrift']!['labelText'], 'Lastschrift');
+      // The full assembled projection of the colour fixture: every type and
+      // every owned label, so "11/11 types/labels" is pinned and not a claim.
+      expect(summary, <String, String>{
+        'p0-familienname': 'text/Familienname',
+        'p0-vorname': 'text/Vorname',
+        'p0-geburtsdatum': 'date/Geburtsdatum',
+        'p0-geburtsort': 'text/Geburtsort',
+        'p0-betrag': 'number/Betrag in €',
+        'p0-zahlung-bar': 'checkbox/Barzahlung',
+        'p0-zahlung-ueberweisung': 'checkbox/Überweisung',
+        'p0-zahlung-lastschrift': 'checkbox/Lastschrift',
+        'p0-unterschrift': 'signature/Unterschrift',
+        'p1-bemerkung': 'multiline/Bemerkung',
+        'p1-aktenzeichen': 'text/Aktenzeichen',
+      });
     },
   );
 
@@ -473,8 +565,282 @@ void main() {
       expect(request.image.height, _rasterHeightPx);
       expect(request.image.bytes.length, _rasterWidthPx * _rasterHeightPx);
       expect(request.image.bytesPerRow, _rasterWidthPx);
+      // The OCR image is the derived text mask, not the rendered object, and
+      // it keeps the render's evidence label.
+      expect(identical(request.image, raster.renderedImages.single), isFalse);
+      expect(
+        identical(
+          request.image.evidence,
+          raster.renderedImages.single.evidence,
+        ),
+        isTrue,
+      );
+      // P1: a derived image is never a key in an adapter-side identity map,
+      // so the page display size must travel on the request.
+      expect(request.pageWidthPt, _pageWidthPt);
+      expect(request.pageHeightPt, _pageHeightPt);
     },
   );
+
+  test('row padding is stripped before the mask and OCR', () async {
+    final Uint8List padded = _paddedRgba(sf001[0]!.rgba);
+    final _FixtureOcr ocr = _FixtureOcr(sf001Ocr);
+    final DocumentAnalysisResult result = await AnalyzeDocument.run(
+      _request(
+        raster: _FixtureRaster(<int, _Render>{
+          0: _Render(padded),
+        }, strideOverride: _rasterWidthPx * 4 + 64),
+        ocr: ocr,
+        pages: _pages(1),
+      ),
+    );
+    final FieldSuggestionSet envelope = result.pages.single;
+    expect(envelope.status, FieldSuggestionSet.statusComplete);
+    expect(envelope.suggestions, isNotEmpty);
+    final OcrRequest request = ocr.requests.single;
+    expect(request.image.width, _rasterWidthPx);
+    expect(request.image.bytesPerRow, _rasterWidthPx);
+    expect(request.image.bytes.length, _rasterWidthPx * _rasterHeightPx);
+  });
+
+  test(
+    'a padded render and a tight render produce the same envelope',
+    () async {
+      final DocumentAnalysisResult tight = await AnalyzeDocument.run(
+        _request(
+          raster: _FixtureRaster(<int, _Render>{0: sf001[0]!}),
+          ocr: _FixtureOcr(sf001Ocr),
+          pages: _pages(1),
+        ),
+      );
+      final DocumentAnalysisResult padded = await AnalyzeDocument.run(
+        _request(
+          raster: _FixtureRaster(<int, _Render>{
+            0: _Render(_paddedRgba(sf001[0]!.rgba)),
+          }, strideOverride: _rasterWidthPx * 4 + 64),
+          ocr: _FixtureOcr(sf001Ocr),
+          pages: _pages(1),
+        ),
+      );
+      expect(
+        padded.pages.single.canonicalJson(),
+        tight.pages.single.canonicalJson(),
+        reason: 'row padding must not change one byte of the projection',
+      );
+    },
+  );
+
+  test('request validation rejects duplicate pages and invalid ids', () {
+    expect(
+      () => _request(
+        raster: _FixtureRaster(<int, _Render>{0: sf001[0]!}),
+        ocr: _FixtureOcr(const <int, List<OcrBlock>>{}),
+        pages: <DocumentAnalysisPage>[_pages(1).single, _pages(1).single],
+      ),
+      throwsArgumentError,
+    );
+    expect(
+      () => DocumentAnalysisRequest(
+        sourceId: 'not-a-uuid',
+        analysisRunId: _analysisRunId,
+        pages: _pages(1),
+        evidenceClass: 'simulated',
+        rasterPort: _FixtureRaster(<int, _Render>{0: sf001[0]!}),
+      ),
+      throwsArgumentError,
+    );
+    expect(
+      () => DocumentAnalysisRequest(
+        sourceId: _sourceId,
+        analysisRunId: 'not-a-uuid',
+        pages: _pages(1),
+        evidenceClass: 'simulated',
+        rasterPort: _FixtureRaster(<int, _Render>{0: sf001[0]!}),
+      ),
+      throwsArgumentError,
+    );
+    expect(
+      () => DocumentAnalysisRequest(
+        sourceId: _sourceId,
+        analysisRunId: _analysisRunId,
+        pages: _pages(1),
+        evidenceClass: 'device-plus',
+        rasterPort: _FixtureRaster(<int, _Render>{0: sf001[0]!}),
+      ),
+      throwsArgumentError,
+    );
+  });
+
+  test(
+    'the caller page list and the request pages are never mutated',
+    () async {
+      final List<DocumentAnalysisPage> pages = <DocumentAnalysisPage>[
+        _pages(2)[1],
+        _pages(2)[0],
+      ];
+      final List<DocumentAnalysisPage> snapshot = List<DocumentAnalysisPage>.of(
+        pages,
+      );
+      final DocumentAnalysisRequest request = _request(
+        raster: _FixtureRaster(sf001),
+        ocr: _FixtureOcr(sf001Ocr),
+        pages: pages,
+      );
+      final DocumentAnalysisResult result = await AnalyzeDocument.run(request);
+      expect(pages, orderedEquals(snapshot));
+      expect(request.pages, orderedEquals(snapshot));
+      expect(result.pages.map((FieldSuggestionSet set) => set.pageIndex), <int>[
+        0,
+        1,
+      ], reason: 'shuffled input is analysed and returned in page order');
+      expect(() => request.pages.add(snapshot.first), throwsUnsupportedError);
+    },
+  );
+
+  test('cancellation excludes every page and never fails one', () async {
+    final _FixtureRaster raster = _FixtureRaster(sf001);
+    final DocumentAnalysisResult result = await AnalyzeDocument.run(
+      _request(raster: raster, ocr: _FixtureOcr(sf001Ocr), pages: _pages(2)),
+      isCancelled: (int pageIndex) => true,
+    );
+    expect(result.cancelledPageIndexes, <int>[0, 1]);
+    expect(result.pages, isEmpty);
+    expect(result.timedOutPageIndexes, isEmpty);
+    expect(result.isComplete, isFalse);
+    expect(raster.requests, isEmpty, reason: 'no render for a cancelled page');
+  });
+
+  test('a token flipped during render cancels that page only', () async {
+    bool cancelled = false;
+    final _FixtureRaster raster = _FixtureRaster(
+      sf001,
+      onRendered: (int pageIndex) {
+        if (pageIndex == 0) {
+          cancelled = true;
+        }
+      },
+    );
+    final DocumentAnalysisResult result = await AnalyzeDocument.run(
+      _request(raster: raster, ocr: _FixtureOcr(sf001Ocr), pages: _pages(2)),
+      isCancelled: (int pageIndex) => cancelled && pageIndex == 0,
+    );
+    expect(result.cancelledPageIndexes, <int>[0]);
+    expect(result.pages.single.pageIndex, 1);
+    expect(result.pages.single.status, FieldSuggestionSet.statusComplete);
+  });
+
+  test('a token flipped during OCR cancels the page before assembly', () async {
+    bool cancelled = false;
+    final _FixtureOcr ocr = _FixtureOcr(
+      sf001Ocr,
+      onRecognized: (int pageIndex) => cancelled = true,
+    );
+    final DocumentAnalysisResult result = await AnalyzeDocument.run(
+      _request(raster: _FixtureRaster(sf001), ocr: ocr, pages: _pages(1)),
+      isCancelled: (int pageIndex) => cancelled,
+    );
+    expect(result.cancelledPageIndexes, <int>[0]);
+    expect(result.pages, isEmpty);
+  });
+
+  test('a never-completing cancellation signal changes no page', () async {
+    final Completer<void> signal = Completer<void>();
+    final DocumentAnalysisResult plain = await AnalyzeDocument.run(
+      _request(
+        raster: _FixtureRaster(sf001),
+        ocr: _FixtureOcr(sf001Ocr),
+        pages: _pages(2),
+      ),
+    );
+    final DocumentAnalysisResult watched = await AnalyzeDocument.run(
+      _request(
+        raster: _FixtureRaster(sf001),
+        ocr: _FixtureOcr(sf001Ocr),
+        pages: _pages(2),
+      ),
+      cancellation: signal.future,
+    );
+    expect(watched.cancelledPageIndexes, isEmpty);
+    expect(watched.timedOutPageIndexes, isEmpty);
+    for (int index = 0; index < plain.pages.length; index++) {
+      expect(
+        watched.pages[index].canonicalJson(),
+        plain.pages[index].canonicalJson(),
+      );
+    }
+  });
+
+  test('an ambiguous page background is structure-uncertain', () async {
+    // Competing background panels: the mask reports an ambiguous background,
+    // so the page is uncertain with the structural reason even though a
+    // candidate exists. This is the production path for `structure`.
+    const int width = _rasterWidthPx;
+    const int height = _rasterHeightPx;
+    const double pageWidthPt = _pageWidthPt;
+    final double scaleX = width / pageWidthPt;
+    final double scaleY = height / _pageHeightPt;
+    final Uint8List page = Uint8List(width * height * 4)
+      ..fillRange(0, width * height * 4, 255);
+    const List<List<int>> stripes = <List<int>>[
+      <int>[200, 60, 60],
+      <int>[60, 200, 60],
+      <int>[60, 60, 200],
+      <int>[200, 200, 60],
+      <int>[60, 200, 200],
+      <int>[200, 60, 200],
+    ];
+    for (int i = 0; i < 14; i++) {
+      final int left = ((20 + i * 40) * scaleX).round();
+      final int right = ((20 + i * 40 + 40) * scaleX).round();
+      final int top = (20 * scaleY).round();
+      final int bottom = (820 * scaleY).round();
+      final List<int> colour = stripes[i % stripes.length];
+      for (int y = top; y < bottom; y++) {
+        for (int x = left; x < right; x++) {
+          final int offset = (y * width + x) * 4;
+          page[offset] = colour[0];
+          page[offset + 1] = colour[1];
+          page[offset + 2] = colour[2];
+          page[offset + 3] = 255;
+        }
+      }
+    }
+    void paint(double xPt, double yPt, double wPt, double hPt, int value) {
+      final int left = (xPt * scaleX).round();
+      final int right = ((xPt + wPt) * scaleX).round();
+      final int top = (yPt * scaleY).round();
+      final int bottom = ((yPt + hPt) * scaleY).round();
+      for (int y = top; y < bottom; y++) {
+        for (int x = left; x < right; x++) {
+          final int offset = (y * width + x) * 4;
+          page[offset] = value;
+          page[offset + 1] = value;
+          page[offset + 2] = value;
+          page[offset + 3] = 255;
+        }
+      }
+    }
+
+    paint(190, 148, 300, 18, 255);
+    // The 1.5 pt border of the field.
+    paint(190, 148, 300, 1.5, 30);
+    paint(190, 164.5, 300, 1.5, 30);
+    paint(190, 148, 1.5, 18, 30);
+    paint(488.5, 148, 1.5, 18, 30);
+
+    final DocumentAnalysisResult result = await AnalyzeDocument.run(
+      _request(
+        raster: _FixtureRaster(<int, _Render>{0: _Render(page)}),
+        ocr: _FixtureOcr(const <int, List<OcrBlock>>{}),
+        pages: _pages(1),
+      ),
+    );
+    final FieldSuggestionSet envelope = result.pages.single;
+    expect(envelope.status, FieldSuggestionSet.statusComplete);
+    expect(envelope.suggestions, isNotEmpty);
+    expect(envelope.pageUncertain, isTrue);
+    expect(envelope.uncertaintyReason, 'structure');
+  });
 
   test('no OCR: geometry survives as uncertain text, no OCR cue', () async {
     final _FixtureRaster raster = _FixtureRaster(sf001);
@@ -551,19 +917,38 @@ void main() {
 
   test('a non-RGBA render is a rasterization failure', () async {
     final Uint8List gray = Uint8List(_rasterWidthPx * _rasterHeightPx);
-    final _FixtureRaster raster = _FixtureRaster(<int, _Render>{
-      0: _Render(gray),
-    });
     final DocumentAnalysisResult result = await AnalyzeDocument.run(
       _request(
-        raster: raster,
+        raster: _FixtureRaster(<int, _Render>{
+          0: _Render(gray),
+        }, formatOverride: RasterFormat.gray8),
         ocr: _FixtureOcr(const <int, List<OcrBlock>>{}),
         pages: _pages(1),
       ),
     );
-    // The fake ignores the format and returns rgba bytes of the wrong length;
-    // the strip then produces a buffer the mask builder rejects as internal.
-    expect(result.pages.single.status, FieldSuggestionSet.statusFailed);
+    final FieldSuggestionSet envelope = result.pages.single;
+    expect(envelope.status, FieldSuggestionSet.statusFailed);
+    expect(envelope.failure!.category, PageAnalysisFailure.rasterization);
+    expect(envelope.failure!.messageKey, 'PAGE-001');
+    expect(envelope.suggestions, isEmpty);
+  });
+
+  test('a raster dimension mismatch is a rasterization failure', () async {
+    final Uint8List rgba = Uint8List(_rasterWidthPx * _rasterHeightPx * 4);
+    final DocumentAnalysisResult result = await AnalyzeDocument.run(
+      _request(
+        raster: _FixtureRaster(<int, _Render>{
+          0: _Render(rgba),
+        }, widthOverride: _rasterWidthPx - 1),
+        ocr: _FixtureOcr(const <int, List<OcrBlock>>{}),
+        pages: _pages(1),
+      ),
+    );
+    final FieldSuggestionSet envelope = result.pages.single;
+    expect(envelope.status, FieldSuggestionSet.statusFailed);
+    expect(envelope.failure!.category, PageAnalysisFailure.rasterization);
+    expect(envelope.failure!.messageKey, 'PAGE-001');
+    expect(envelope.failure!.suggestionCount, 0);
   });
 
   test('native PDF fields are direct structure, never suppression', () async {
@@ -596,6 +981,10 @@ void main() {
     );
     expect(envelope.suggestions.single['proposedType'], 'text');
     expect(envelope.pageUncertain, isFalse);
+    // The white page carries zero mask contrast, so the page-level §3.3
+    // penalty applies even though a candidate exists. Gating this on
+    // `reason != fieldCandidatesFound` would report `normal` here.
+    expect(_evidenceOf(envelope.suggestions.single)['contrast'], 'low');
   });
 
   test('cancellation excludes only the named page', () async {
@@ -663,22 +1052,38 @@ void main() {
   test(
     'the legacy proposal generator is not reachable from production sources',
     () {
-      final List<File> sources = <File>[
+      final List<String> roots = <String>[
         for (final String package in <String>[
           'feldexa_application',
           'feldexa_recognition',
+          'feldexa_ports',
+          'feldexa_adapters_android',
+          'feldexa_adapters_simulated',
         ])
-          ...Directory('${_repositoryRoot.path}/packages/$package/lib')
+          '${_repositoryRoot.path}/packages/$package/lib',
+        // The app composition is production source too: a legacy import there
+        // would be reachable at runtime even when the packages are clean.
+        '${_repositoryRoot.path}/apps/feldexa_app/lib',
+      ];
+      final List<File> sources = <File>[
+        for (final String root in roots)
+          ...Directory(root)
               .listSync(recursive: true)
               .whereType<File>()
               .where((File file) => file.path.endsWith('.dart')),
       ];
+      expect(sources, isNotEmpty);
       final RegExp forbidden = RegExp(
         r'(_buildDrafts|TypeInference|FieldInventoryBuilder|'
-        r'StructureComparison|PhotometricQuality|GeometryDetector\.detect|'
-        r'ColorPathOptions|ColorPathComposition|replacedExisting|'
-        r'uncomposedSuggestions|type_inference\.dart|field_inventory\.dart|'
-        r'color_path\.dart|color_field_typing\.dart)',
+        r'ColorFieldInventory|StructureComparison|PhotometricQuality|'
+        r'GeometryDetector\.detect|ColorPathOptions|ColorPathComposition|'
+        r'ColorTextMask|ColorFieldTyping|ColorTypingPlan|'
+        r'ExactDuplicateCollapser|replacedExisting|uncomposedSuggestions|'
+        r'type_inference\.dart|field_inventory\.dart|color_path\.dart|'
+        r'color_field_typing\.dart|color_text_mask\.dart|'
+        r'color_field_inventory\.dart|structure_comparison\.dart|'
+        r'photometric_quality\.dart|geometry_metrics\.dart|'
+        r't389_ab_core\.dart)',
       );
       final RegExp comments = RegExp(r'/\*[\s\S]*?\*/|//[^\n]*');
       for (final File file in sources) {

@@ -11,6 +11,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/simulated_world.dart';
 
+/// Source-page display size of the committed sf-001 fixture pages.
+const double _pageWidthPt = 595.28;
+const double _pageHeightPt = 841.89;
+
 void main() {
   late SimulatedFixtureCatalog catalog;
 
@@ -208,7 +212,13 @@ void main() {
       await world.rasterAdapter.evict(imported.sourceId);
       await expectLater(
         world.ocrAdapter.recognize(
-          OcrRequest(image: image, pageIndex: 0, languageHint: 'de'),
+          OcrRequest(
+            image: image,
+            pageIndex: 0,
+            languageHint: 'de',
+            pageWidthPt: _pageWidthPt,
+            pageHeightPt: _pageHeightPt,
+          ),
         ),
         throwsA(isA<OcrUnavailableException>()),
       );
@@ -229,7 +239,13 @@ void main() {
         ),
       );
       final List<OcrBlock> blocks = await world.ocrAdapter.recognize(
-        OcrRequest(image: image, pageIndex: 0, languageHint: 'de'),
+        OcrRequest(
+          image: image,
+          pageIndex: 0,
+          languageHint: 'de',
+          pageWidthPt: _pageWidthPt,
+          pageHeightPt: _pageHeightPt,
+        ),
       );
       final SimulatedOcrPage expected = catalog
           .fixture('sf-001')
@@ -268,6 +284,8 @@ void main() {
       image: image,
       pageIndex: 0,
       languageHint: 'de',
+      pageWidthPt: imported.pages[0].displaySize.width,
+      pageHeightPt: imported.pages[0].displaySize.height,
     );
     final List<OcrBlock> first = await world.ocrAdapter.recognize(request);
     final List<OcrBlock> second = await world.ocrAdapter.recognize(request);
@@ -291,7 +309,13 @@ void main() {
     );
     await expectLater(
       world.ocrAdapter.recognize(
-        OcrRequest(image: image, pageIndex: 0, languageHint: 'en'),
+        OcrRequest(
+          image: image,
+          pageIndex: 0,
+          languageHint: 'en',
+          pageWidthPt: imported.pages[0].displaySize.width,
+          pageHeightPt: imported.pages[0].displaySize.height,
+        ),
       ),
       throwsA(isA<OcrUnavailableException>()),
     );
@@ -305,7 +329,13 @@ void main() {
     );
     await expectLater(
       world.ocrAdapter.recognize(
-        OcrRequest(image: foreign, pageIndex: 0, languageHint: 'de'),
+        OcrRequest(
+          image: foreign,
+          pageIndex: 0,
+          languageHint: 'de',
+          pageWidthPt: imported.pages[0].displaySize.width,
+          pageHeightPt: imported.pages[0].displaySize.height,
+        ),
       ),
       throwsA(isA<OcrUnavailableException>()),
     );
@@ -326,7 +356,13 @@ void main() {
     expect(world.ocrAdapter.isDisposed, isTrue);
     await expectLater(
       world.ocrAdapter.recognize(
-        OcrRequest(image: image, pageIndex: 0, languageHint: 'de'),
+        OcrRequest(
+          image: image,
+          pageIndex: 0,
+          languageHint: 'de',
+          pageWidthPt: _pageWidthPt,
+          pageHeightPt: _pageHeightPt,
+        ),
       ),
       throwsA(isA<OcrUnavailableException>()),
     );

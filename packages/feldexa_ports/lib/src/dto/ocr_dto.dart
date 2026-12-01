@@ -16,23 +16,38 @@ import 'validation.dart';
 final class OcrRequest {
   /// Creates an OCR request.
   ///
-  /// [pageIndex] must be non-negative and [languageHint] a compact language tag
-  /// such as `de`. Production always passes `de`. Invalid values throw a safe
-  /// [ArgumentError].
+  /// [pageIndex] must be non-negative, [languageHint] a compact language tag
+  /// such as `de`, and the page display size positive and finite. The size is
+  /// part of the request because the adapter must map its recognized
+  /// rectangles from raster pixels into display points, and the analysis
+  /// raster may be a derived image (the text mask) that no raster adapter
+  /// rendered itself. Invalid values throw a safe [ArgumentError].
   factory OcrRequest({
     required RasterImage image,
     required int pageIndex,
     required String languageHint,
+    required double pageWidthPt,
+    required double pageHeightPt,
   }) {
     final int checkedPageIndex = requireNonNegativeInt(pageIndex, 'pageIndex');
     final String checkedLanguage = requireLanguageTag(
       languageHint,
       'languageHint',
     );
+    final double checkedWidth = requireFinitePositive(
+      pageWidthPt,
+      'pageWidthPt',
+    );
+    final double checkedHeight = requireFinitePositive(
+      pageHeightPt,
+      'pageHeightPt',
+    );
     return OcrRequest._(
       image: image,
       pageIndex: checkedPageIndex,
       languageHint: checkedLanguage,
+      pageWidthPt: checkedWidth,
+      pageHeightPt: checkedHeight,
     );
   }
 
@@ -40,6 +55,8 @@ final class OcrRequest {
     required this.image,
     required this.pageIndex,
     required this.languageHint,
+    required this.pageWidthPt,
+    required this.pageHeightPt,
   });
 
   /// The analysis raster to recognize.
@@ -51,9 +68,16 @@ final class OcrRequest {
   /// Recognition language hint, `de` in production.
   final String languageHint;
 
+  /// Source-page display width of [image] in points (after `/Rotate`).
+  final double pageWidthPt;
+
+  /// Source-page display height of [image] in points (after `/Rotate`).
+  final double pageHeightPt;
+
   @override
   String toString() {
-    return 'OcrRequest(pageIndex: $pageIndex, languageHint: $languageHint)';
+    return 'OcrRequest(pageIndex: $pageIndex, languageHint: $languageHint, '
+        'pageSizePt: $pageWidthPt x $pageHeightPt)';
   }
 }
 

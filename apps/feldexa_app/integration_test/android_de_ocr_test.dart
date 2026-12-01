@@ -120,7 +120,33 @@ final class _InjectedRasterPort implements PageRasterPort {
     if (image == null) {
       throw StateError('no injected raster for page ${request.pageIndex}');
     }
-    return image;
+    if (request.format == image.format) {
+      return image;
+    }
+    if (request.format != RasterFormat.rgba8888 ||
+        image.format != RasterFormat.gray8) {
+      throw StateError('unsupported injected format conversion');
+    }
+    // The production pipeline renders one RGBA page, so the staged gray8 scan
+    // is expanded to RGBA: r = g = b = luminance, alpha = 255.
+    final int pixels = image.width * image.height;
+    final Uint8List rgba = Uint8List(pixels * 4);
+    for (int pixel = 0; pixel < pixels; pixel++) {
+      final int value = image.bytes[pixel];
+      final int offset = pixel * 4;
+      rgba[offset] = value;
+      rgba[offset + 1] = value;
+      rgba[offset + 2] = value;
+      rgba[offset + 3] = 255;
+    }
+    return RasterImage(
+      bytes: rgba,
+      width: image.width,
+      height: image.height,
+      bytesPerRow: image.width * 4,
+      format: RasterFormat.rgba8888,
+      evidence: image.evidence,
+    );
   }
 
   @override
@@ -173,8 +199,6 @@ Future<void> main() async {
       final double pageHeightPt = (variant['pageHeightPt']! as num).toDouble();
       final bool productionRaster = kind == 'production-raster';
 
-      final Map<RasterImage, ({double widthPt, double heightPt})> sizes =
-          <RasterImage, ({double widthPt, double heightPt})>{};
       final Map<int, RasterImage> injectedImages = <int, RasterImage>{};
       final Map<int, ({double widthPt, double heightPt})> injectedSizes =
           <int, ({double widthPt, double heightPt})>{};
@@ -218,19 +242,10 @@ Future<void> main() async {
         );
       }
 
-      final AndroidOcrClient ocr = AndroidOcrClient(
-        pageSizeResolver: (RasterImage image) {
-          // `AnalyzeDocument` re-renders the page through this same raster port,
-          // so it hands the OCR port a raster instance this test never saw.
-          // Its page display size is still the variant's page size; resoling
-          // from the variant (instead of only from test-rendered instances)
-          // keeps OCR active inside the production pipeline instead of
-          // silently degrading it to the geometry-only fallback.
-          final ({double widthPt, double heightPt}) size =
-              sizes[image] ?? (widthPt: pageWidthPt, heightPt: pageHeightPt);
-          return size;
-        },
-      );
+      // The page display size travels on the request, so the client needs no
+      // resolver: `AnalyzeDocument` hands it the derived text mask, which this
+      // test never rendered, and still reports the variant's page geometry.
+      final AndroidOcrClient ocr = AndroidOcrClient();
 
       final List<Map<String, Object?>> pages = <Map<String, Object?>>[];
       final Map<String, Object?> timings = <String, Object?>{};
@@ -247,11 +262,9 @@ Future<void> main() async {
               format: RasterFormat.gray8,
             ),
           );
-          sizes[image] = pdfrx.pageSizeOf(image)!;
           rasterMs = rasterClock.elapsedMilliseconds;
         } else {
           image = injectedImages[pageIndex]!;
-          sizes[image] = injectedSizes[pageIndex]!;
           rasterMs = 0;
         }
 
@@ -261,6 +274,8 @@ Future<void> main() async {
             image: image,
             pageIndex: pageIndex,
             languageHint: _language,
+            pageWidthPt: pageWidthPt,
+            pageHeightPt: pageHeightPt,
           ),
         );
         final int ocrMs = ocrClock.elapsedMilliseconds;
@@ -272,10 +287,7 @@ Future<void> main() async {
             pages: <DocumentAnalysisPage>[
               DocumentAnalysisPage(
                 pageIndex: pageIndex,
-                pageSizePt: PageDisplaySize(
-                  sizes[image]!.widthPt,
-                  sizes[image]!.heightPt,
-                ),
+                pageSizePt: PageDisplaySize(pageWidthPt, pageHeightPt),
               ),
             ],
             evidenceClass: 'emulator',
@@ -299,8 +311,8 @@ Future<void> main() async {
         ];
         pages.add(<String, Object?>{
           'index': pageIndex,
-          'widthPt': sizes[image]!.widthPt,
-          'heightPt': sizes[image]!.heightPt,
+          'widthPt': pageWidthPt,
+          'heightPt': pageHeightPt,
           'lines': <Object>[
             for (final OcrBlock block in blocks)
               for (final OcrLine line in block.lines)

@@ -6,18 +6,15 @@
 //
 // The startup path needs the real T027 store and the native T026 recovery. It
 // deliberately composes the full `AndroidPlatformRuntime` so it uses the
-// established T027 seam rather than constructing a second adapter set. The
-// raster and OCR resolvers are startup-only placeholders that fail closed:
-// startup owns neither loaded-document bytes nor page geometry, and it never
-// calls those capabilities. They are replaced by the real composition when the
-// editor bootstrap owns them; they are not simulated adapters and are never
-// used to claim startup evidence.
+// established T027 seam rather than constructing a second adapter set. Startup
+// owns neither loaded-document bytes nor page geometry, so its source-bytes
+// resolver fails closed; it never calls rendering or OCR. The editor bootstrap
+// replaces this composition when it owns the loaded document. This is not a
+// simulated adapter and is never used to claim startup evidence.
 
 import 'dart:io';
 
 import 'android_platform_runtime.dart';
-
-import 'package:feldexa_ports/feldexa_ports.dart';
 
 import 'startup_sweep.dart';
 import 'startup_sweep_io.dart';
@@ -28,7 +25,6 @@ import 'startup_sweep_recovery.dart';
 StartupSweep? createAppStartupSweep() {
   final AndroidPlatformRuntime runtime = AndroidPlatformRuntime.create(
     sourceBytes: (String sourceId) async => null,
-    ocrPageSize: (image) => throw UnsupportedOperationException(),
   );
   final NativeStartupRecovery? nativeRecovery = platformStartupRecovery(
     runtime,

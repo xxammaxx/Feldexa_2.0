@@ -742,8 +742,8 @@ final class FieldTyping {
           return first.compareTo(second);
         });
       if (_isAlignedCheckboxGroup(candidates, owners)) {
-        // Documented exception: checkboxes in one row/column group share the
-        // label (e.g. a single "Ja" heading over a checkbox row).
+        // Contract §2 exception: checkboxes that share one heading label (a
+        // single "Ja" above a checkbox row) keep it on every group member.
         continue;
       }
       for (final int loser in sorted.skip(1)) {

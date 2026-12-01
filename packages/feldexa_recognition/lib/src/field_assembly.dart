@@ -68,6 +68,9 @@ abstract final class FieldAssembly {
         ),
       }.toList()..sort();
       final int families = CueFamilyAssignment.distinctFamilies(cues).length;
+      // One contrast input per page, and the same value is emitted as
+      // `evidence.contrast`: the §3.3 penalty is a page signal, so a candidate
+      // that is merely `uncertain` must not look like a low-contrast page.
       final ConfidenceAssessment confidence = ConfidenceModel.evaluate(
         ConfidenceInputs(
           supportingCueFamilies: families,
@@ -77,9 +80,7 @@ abstract final class FieldAssembly {
           ),
           geometryWithinTypicalBounds: !candidate.uncertain,
           skewDegrees: 0,
-          contrast: pageContrastLow || candidate.uncertain
-              ? Contrast.low
-              : Contrast.normal,
+          contrast: pageContrastLow ? Contrast.low : Contrast.normal,
           ocrUsed: ocrUsed,
           twoIndependentOcrLinesAgree: false,
         ),
@@ -93,17 +94,13 @@ abstract final class FieldAssembly {
           cueAgreement: families,
           cues: cues,
           labelText: assignment.labelText,
+          contrast: pageContrastLow ? 'low' : 'normal',
           insertion: index,
         ),
       );
     }
     drafts.sort(_compareDrafts);
-    return _materialize(
-      drafts,
-      pageIndex,
-      ocrUsed: ocrUsed,
-      pageContrastLow: pageContrastLow,
-    );
+    return _materialize(drafts, pageIndex, ocrUsed: ocrUsed);
   }
 
   /// The conservative type default: geometry is evidence, not a hallucination.
@@ -131,7 +128,6 @@ abstract final class FieldAssembly {
     List<_Draft> drafts,
     int pageIndex, {
     required bool ocrUsed,
-    required bool pageContrastLow,
   }) {
     final List<Map<String, Object?>> suggestions = <Map<String, Object?>>[];
     final List<ConflictItem> conflictItems = <ConflictItem>[];
@@ -160,7 +156,7 @@ abstract final class FieldAssembly {
           'cues': draft.cues,
           'cueAgreement': draft.cueAgreement,
           'skewDegrees': 0.0,
-          'contrast': pageContrastLow ? 'low' : 'normal',
+          'contrast': draft.contrast,
           'ocrUsed': ocrUsed,
         },
         'conflictsWith': const <String>[],
@@ -213,6 +209,7 @@ final class _Draft {
     required this.cueAgreement,
     required this.cues,
     required this.labelText,
+    required this.contrast,
     required this.insertion,
   });
 
@@ -223,6 +220,9 @@ final class _Draft {
   final int cueAgreement;
   final List<String> cues;
   final String? labelText;
+
+  /// The page-level contrast the §3.3 model received, emitted verbatim.
+  final String contrast;
 
   /// Zero-based frozen inventory order, used only as the final tie-break.
   final int insertion;

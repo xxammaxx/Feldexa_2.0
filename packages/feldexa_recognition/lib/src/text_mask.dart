@@ -93,12 +93,11 @@
 // them. `toGrayRaster()` reuses the package's existing [GrayRaster] for
 // host-side consumers that already work in that shape (it copies as well).
 //
-// The port composition needs one more step that this package cannot perform:
-// production resolves a `RasterImage`'s page size **by object identity**
-// (`raster.pageSizeOf(image)`), so a freshly constructed image throws
-// `UnsupportedOperationException` until T389E registers a page-size resolver
-// backed by this result's [TextMaskResult.pageWidthPt] and
-// [TextMaskResult.pageHeightPt]. See `toOcrInput()`.
+// The composing layer supplies the page display size on the OCR request
+// (`OcrRequest.pageWidthPt`/`pageHeightPt`) from this result's
+// [TextMaskResult.pageWidthPt] and [TextMaskResult.pageHeightPt]. It must not
+// resolve it by object identity: this image was never rendered by the raster
+// adapter. See `toOcrInput()`.
 //
 // Limits. The normalisation is global per page (one anchor pair), not an
 // adaptive local contrast map; a page with both a very dark and a very light
@@ -432,12 +431,11 @@ final class TextMaskResult {
   /// consumes. The returned bytes are a fresh copy, not a view of the mask;
   /// OCR is not called here.
   ///
-  /// T389E must compose the port DTO itself (including `evidence` and
-  /// `RasterFormat.gray8`) and, for the newly built `RasterImage`, supply a
-  /// **page-size resolver**: production looks `pageWidthPt`/`pageHeightPt` up
-  /// by object identity (`raster.pageSizeOf(image)`), so a freshly built image
-  /// throws until the resolver is registered from [pageWidthPt] /
-  /// [pageHeightPt].
+  /// The composing layer builds the port DTO itself (including `evidence` and
+  /// `RasterFormat.gray8`) and passes the page display size on the OCR request
+  /// (`OcrRequest.pageWidthPt`/`pageHeightPt`), taken from [pageWidthPt] /
+  /// [pageHeightPt]. No resolver and no object identity are involved, because
+  /// this image was never rendered by the raster adapter.
   TextMaskOcrInput toOcrInput() {
     return TextMaskOcrInput.gray8(
       bytes: _grayBytes,

@@ -156,6 +156,8 @@ final class OcrRequest {
   final RasterImage image;
   final int pageIndex;
   final String languageHint;     // 'de' for production
+  final double pageWidthPt;      // source-page display width of `image`
+  final double pageHeightPt;     // source-page display height of `image`
 }
 
 final class OcrBlock {
@@ -173,7 +175,7 @@ abstract interface class OcrPort implements PlatformCapability {
 
 **Contract**
 - Fully on-device; the adapter must not open sockets (verified by instrumentation with radios off).
-- Input is the analysis raster; output rectangles are converted by the adapter using the same page geometry as `PageRasterPort`.
+- Input is the analysis raster; output rectangles are converted by the adapter using `pageWidthPt`/`pageHeightPt` from the request, which carry the same page geometry as `PageRasterPort`. The request always carries the geometry because the analysis raster may be a derived image (the text mask) that no raster adapter rendered, so the adapter must never infer the page size from the image object or from an adapter-side identity map.
 - OCR failure is recoverable: the pipeline continues with geometry-only detection and lowers confidence; the page is not marked failed unless the raster itself failed (FR-017).
 
 ### 2.4 `SecureStorePort`
