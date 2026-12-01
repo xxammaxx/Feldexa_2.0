@@ -413,6 +413,7 @@ final class FieldTyping {
         _hasPositionConflict(ranked[index]),
     ];
     final List<_RankedLabel?> owned = _resolveOwnership(candidates, ranked);
+    _shareColumnHeaders(candidates, observations, owned, config);
 
     final List<FieldAssignment> fields = <FieldAssignment>[
       for (int index = 0; index < candidates.length; index++)
@@ -702,6 +703,126 @@ final class FieldTyping {
       }
     }
     return false;
+  }
+
+  /// Maximum vertical gap of a shared table-column header.
+  static const double _tableHeaderMaxGapPt = 120;
+
+  /// Minimum number of aligned cells a shared table-column header must cover.
+  static const int _tableHeaderMinGroupSize = 2;
+
+  /// A header wider than this factor of a member cell is a section title.
+  static const double _tableHeaderMaxWidthFactor = 2.0;
+
+  /// Shares a printed table-column header with the aligned cells below it.
+  ///
+  /// Contract §2's one-label-per-field rule is relaxed only for a header that
+  /// is printed above a deterministic column group: at least two candidates
+  /// whose x-ranges overlap, whose gap is at most [_tableHeaderMaxGapPt], and
+  /// whose width bound excludes a full-width section title. A cell that
+  /// already owns a nearer label keeps it; only null cells receive the header.
+  /// This is what lets a Word-table form type a `Geburtsdatum` column as
+  /// `date` and a `Betrag` column as `number`.
+  static void _shareColumnHeaders(
+    List<FormFieldCandidate> candidates,
+    List<LabelObservation> observations,
+    List<_RankedLabel?> owned,
+    FieldTypingConfig config,
+  ) {
+    final List<int> order =
+        List<int>.generate(observations.length, (int i) => i)
+          ..sort((int first, int second) {
+            final LabelObservation a = observations[first];
+            final LabelObservation b = observations[second];
+            final int byY = a.rect.y.compareTo(b.rect.y);
+            if (byY != 0) {
+              return byY;
+            }
+            final int byX = a.rect.x.compareTo(b.rect.x);
+            if (byX != 0) {
+              return byX;
+            }
+            final int byText = a.text.compareTo(b.text);
+            if (byText != 0) {
+              return byText;
+            }
+            return first.compareTo(second);
+          });
+    for (final int observationIndex in order) {
+      final LabelObservation observation = observations[observationIndex];
+      final String text = observation.text.trim();
+      if (text.isEmpty ||
+          observation.ocrConfidence + 1e-9 < config.minLabelConfidence ||
+          _isBareDateMask(text)) {
+        continue;
+      }
+      final DisplayRect header = observation.rect;
+      final double headerBottom = header.y + header.height;
+      final List<int> members = <int>[];
+      for (int index = 0; index < candidates.length; index++) {
+        final FormFieldCandidate candidate = candidates[index];
+        final DisplayRect field = candidate.rect;
+        if (headerBottom > field.y + config.rowTolerancePt) {
+          continue;
+        }
+        final double overlap = _overlap(
+          header.x,
+          header.x + header.width,
+          field.x,
+          field.x + field.width,
+        );
+        final double narrower = math.min(header.width, field.width);
+        if (overlap + 1e-9 < config.columnOverlapFraction * narrower) {
+          continue;
+        }
+        if (header.width > _tableHeaderMaxWidthFactor * field.width) {
+          continue;
+        }
+        if (field.y - headerBottom > _tableHeaderMaxGapPt + 1e-9) {
+          continue;
+        }
+        members.add(index);
+      }
+      if (members.length < _tableHeaderMinGroupSize) {
+        continue;
+      }
+      bool aligned = true;
+      for (int first = 0; first < members.length && aligned; first++) {
+        for (int second = first + 1; second < members.length; second++) {
+          final DisplayRect a = candidates[members[first]].rect;
+          final DisplayRect b = candidates[members[second]].rect;
+          final double overlap = _overlap(
+            a.x,
+            a.x + a.width,
+            b.x,
+            b.x + b.width,
+          );
+          final double narrower = math.min(a.width, b.width);
+          if (overlap + 1e-9 < config.columnOverlapFraction * narrower) {
+            aligned = false;
+            break;
+          }
+        }
+      }
+      if (!aligned) {
+        continue;
+      }
+      for (final int index in members) {
+        if (owned[index] != null) {
+          continue;
+        }
+        final DisplayRect field = candidates[index].rect;
+        owned[index] = _RankedLabel(
+          observationIndex: observationIndex,
+          text: text,
+          rect: header,
+          confidence: observation.ocrConfidence,
+          position: FieldLabelPosition.above,
+          gapPt: field.y - headerBottom,
+          score: 0.5,
+        );
+      }
+    }
   }
 
   /// Resolves best-label ownership; returns the owned label per candidate.
