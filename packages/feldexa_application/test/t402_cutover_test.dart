@@ -25,6 +25,7 @@ import 'package:feldexa_ports/feldexa_ports.dart';
 import 'package:feldexa_recognition/src/geometry_detector.dart'
     show DisplayRect;
 import 'package:feldexa_recognition/src/page_analysis.dart';
+import 'package:feldexa_recognition/src/raster.dart' show RasterSize;
 import 'package:feldexa_recognition/src/suggestion_schema.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -160,6 +161,7 @@ final class _FixtureRaster implements PageRasterPort {
     this.formatOverride,
     this.widthOverride,
     this.strideOverride,
+    this.alphaOverride,
   });
 
   final Map<int, _Render> renders;
@@ -177,6 +179,9 @@ final class _FixtureRaster implements PageRasterPort {
 
   /// Optional padded row stride for the row-padding strip test.
   final int? strideOverride;
+
+  /// Optional non-opaque alpha byte for the post-render internal-fault test.
+  final int? alphaOverride;
   final List<RasterRequest> requests = <RasterRequest>[];
   final List<RasterImage> renderedImages = <RasterImage>[];
 
@@ -199,8 +204,15 @@ final class _FixtureRaster implements PageRasterPort {
     final _Render render = renders[request.pageIndex]!;
     final int width = widthOverride ?? _rasterWidthPx;
     final RasterFormat format = formatOverride ?? RasterFormat.rgba8888;
+    Uint8List bytes = render.rgba;
+    if (alphaOverride != null && format == RasterFormat.rgba8888) {
+      bytes = Uint8List.fromList(bytes);
+      for (int offset = 3; offset < width * _rasterHeightPx * 4; offset += 4) {
+        bytes[offset] = alphaOverride!;
+      }
+    }
     final RasterImage image = RasterImage(
-      bytes: render.rgba,
+      bytes: bytes,
       width: width,
       height: _rasterHeightPx,
       bytesPerRow: strideOverride ?? width * format.bytesPerPixel,
@@ -250,6 +262,46 @@ final class _FixtureOcr implements OcrPort {
 
   @override
   Future<void> dispose() async {}
+}
+
+/// Blank opaque page raster at an explicit pixel size.
+///
+/// The fixture renders are portrait letter pages; the rotation test analyses a
+/// rotated display geometry whose expected raster size is different.
+final class _BlankRaster implements PageRasterPort {
+  _BlankRaster({required this.width, required this.height});
+
+  final int width;
+  final int height;
+
+  @override
+  CapabilityDescriptor get descriptor => _rasterDescriptor;
+
+  @override
+  Future<PageGeometry> pageDimensions(String sourceId, int pageIndex) async {
+    return PageGeometry(
+      mediaBox: Rect.fromLTWH(0, 0, _pageWidthPt, _pageHeightPt),
+    );
+  }
+
+  @override
+  Future<RasterImage> renderPage(RasterRequest request) async {
+    final int length = width * height * 4;
+    return RasterImage(
+      bytes: Uint8List(length)..fillRange(0, length, 255),
+      width: width,
+      height: height,
+      bytesPerRow: width * 4,
+      format: RasterFormat.rgba8888,
+      evidence: CapabilityEvidence(
+        evidenceClass: EvidenceClass.none,
+        adapterId: 'test.raster.v1',
+      ),
+    );
+  }
+
+  @override
+  Future<void> evict(String sourceId) async {}
 }
 
 DocumentAnalysisRequest _request({
@@ -951,6 +1003,112 @@ void main() {
     expect(envelope.failure!.suggestionCount, 0);
   });
 
+  test('page geometry rotation reaches the analysis envelope', () async {
+    final PageGeometry geometry = PageGeometry(
+      mediaBox: Rect.fromLTWH(0, 0, 72, 144),
+      rotation: 90,
+    );
+    final DocumentAnalysisPage page = DocumentAnalysisPage.fromGeometry(
+      pageIndex: 0,
+      geometry: geometry,
+    );
+    expect(page.pageSizePt.width, 144);
+    expect(page.pageSizePt.height, 72);
+    expect(page.rotation, 90);
+    final RasterSize size = RasterSize.fromDisplaySize(
+      widthPt: page.pageSizePt.width,
+      heightPt: page.pageSizePt.height,
+    );
+    final DocumentAnalysisResult result = await AnalyzeDocument.run(
+      _request(
+        raster: _BlankRaster(width: size.widthPx, height: size.heightPx),
+        ocr: _FixtureOcr(const <int, List<OcrBlock>>{}),
+        pages: <DocumentAnalysisPage>[page],
+      ),
+    );
+    final FieldSuggestionSet envelope = result.pages.single;
+    expect(envelope.status, FieldSuggestionSet.statusComplete);
+    expect(envelope.rotation, 90);
+    expect(envelope.pageSizePt.width, 144);
+    expect(envelope.pageSizePt.height, 72);
+  });
+
+  test(
+    'a post-render pipeline fault maps to internal, not rasterization',
+    () async {
+      // The port returns an image that satisfies the rasterization guard
+      // (rgba8888, exact display-derived dimensions) but violates the mask
+      // builder's opaque-alpha precondition. The render therefore succeeds and
+      // the fault surfaces after it, in the stage.
+      final DocumentAnalysisResult result = await AnalyzeDocument.run(
+        _request(
+          raster: _FixtureRaster(sf001, alphaOverride: 254),
+          ocr: _FixtureOcr(const <int, List<OcrBlock>>{}),
+          pages: _pages(1),
+        ),
+      );
+      final FieldSuggestionSet envelope = result.pages.single;
+      expect(envelope.status, FieldSuggestionSet.statusFailed);
+      expect(envelope.failure!.category, PageAnalysisFailure.internal);
+      expect(envelope.failure!.messageKey, 'REC-002');
+      expect(envelope.suggestions, isEmpty);
+    },
+  );
+
+  test(
+    'an OCR observation outside the page is rejected, not a failure',
+    () async {
+      final _FixtureRaster raster = _FixtureRaster(sf001);
+      final DocumentAnalysisResult outsideResult = await AnalyzeDocument.run(
+        _request(
+          raster: raster,
+          ocr: _FixtureOcr(<int, List<OcrBlock>>{
+            0: <OcrBlock>[
+              OcrBlock(
+                rect: Rect.fromLTWH(_pageWidthPt, 10, 20, 10),
+                text: 'Betrag',
+                confidence: 0.9,
+              ),
+            ],
+          }),
+          pages: _pages(1),
+        ),
+      );
+      final FieldSuggestionSet outside = outsideResult.pages.single;
+      expect(outside.status, FieldSuggestionSet.statusComplete);
+      expect(outside.suggestions, isNotEmpty);
+      for (final Map<String, Object?> raw in outside.suggestions) {
+        expect(_evidenceOf(raw)['ocrUsed'], isFalse);
+      }
+
+      // The same observation moved inside the page is accepted, so the
+      // difference is the bounds check, not an unrelated OCR failure.
+      final DocumentAnalysisResult insideResult = await AnalyzeDocument.run(
+        _request(
+          raster: _FixtureRaster(sf001),
+          ocr: _FixtureOcr(<int, List<OcrBlock>>{
+            0: <OcrBlock>[
+              OcrBlock(
+                rect: Rect.fromLTWH(10, 10, 20, 10),
+                text: 'Betrag',
+                confidence: 0.9,
+              ),
+            ],
+          }),
+          pages: _pages(1),
+        ),
+      );
+      final FieldSuggestionSet inside = insideResult.pages.single;
+      expect(inside.status, FieldSuggestionSet.statusComplete);
+      expect(
+        inside.suggestions.any(
+          (Map<String, Object?> raw) => _evidenceOf(raw)['ocrUsed'] == true,
+        ),
+        isTrue,
+      );
+    },
+  );
+
   test('native PDF fields are direct structure, never suppression', () async {
     final Uint8List white = Uint8List(_rasterWidthPx * _rasterHeightPx * 4)
       ..fillRange(0, _rasterWidthPx * _rasterHeightPx * 4, 255);
@@ -1054,11 +1212,15 @@ void main() {
     () {
       final List<String> roots = <String>[
         for (final String package in <String>[
-          'feldexa_application',
-          'feldexa_recognition',
+          'feldexa_core',
           'feldexa_ports',
+          'feldexa_recognition',
+          'feldexa_export',
+          'feldexa_application',
           'feldexa_adapters_android',
           'feldexa_adapters_simulated',
+          'feldexa_ui',
+          'feldexa_testkit',
         ])
           '${_repositoryRoot.path}/packages/$package/lib',
         // The app composition is production source too: a legacy import there

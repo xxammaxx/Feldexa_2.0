@@ -7,9 +7,13 @@
 // reproducible for the same request. It intentionally does not claim visual
 // fidelity to the source PDF; that is `SIMULATED`-only development behavior.
 //
-// Every raster registers its deterministic SHA-256 fingerprint with the shared
+// Every raster registers its deterministic SHA-256 fingerprint and page
+// identity (page index, pixel dimensions, display size) with the shared
 // backend so the pre-authored OCR adapter can find the fixture page that
-// produced it. A raster the adapter did not produce cannot be recognized.
+// produced it. A foreign raster cannot be recognized. The production pipeline
+// hands OCR the derived gray8 text mask instead of the render object, so the
+// registered page identity is also what attributes that derived input; the
+// render's bytes are never treated as an identity key.
 library;
 
 import 'dart:math' as math;
@@ -95,6 +99,8 @@ final class SimulatedPageRasterAdapter implements PageRasterPort {
         pageIndex: request.pageIndex,
         width: pixels.width,
         height: pixels.height,
+        pageWidthPt: display.width,
+        pageHeightPt: display.height,
         format: request.format,
       ),
     );

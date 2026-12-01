@@ -249,6 +249,8 @@ final class SimulatedRasterOrigin {
     required this.pageIndex,
     required this.width,
     required this.height,
+    required this.pageWidthPt,
+    required this.pageHeightPt,
     required this.format,
   });
 
@@ -266,6 +268,12 @@ final class SimulatedRasterOrigin {
 
   /// Rendered height in pixels.
   final int height;
+
+  /// Page display width in points that produced [width].
+  final double pageWidthPt;
+
+  /// Page display height in points that produced [height].
+  final double pageHeightPt;
 
   /// Pixel format.
   final RasterFormat format;
@@ -597,6 +605,46 @@ final class SimulatedBackend {
 
   /// Looks up the origin of one raster by digest.
   SimulatedRasterOrigin? rasterOrigin(String digest) => _rasterOrigins[digest];
+
+  /// Looks up the page render that a derived (never rendered) image came from.
+  ///
+  /// The production pipeline hands OCR the gray8 text mask, not the render
+  /// object or its bytes: the mask has no digest of its own. It can still be
+  /// attributed to the render that produced it because the analysis raster is
+  /// the render at the page's display size, so the mask repeats the render's
+  /// page index, pixel dimensions, and page display size.
+  ///
+  /// Returns null when no render matches or when two different fixtures
+  /// registered the same page identity; an ambiguous derived input is never
+  /// silently attributed to one of them.
+  SimulatedRasterOrigin? rasterOriginForPage({
+    required int pageIndex,
+    required int width,
+    required int height,
+    required double pageWidthPt,
+    required double pageHeightPt,
+  }) {
+    SimulatedRasterOrigin? match;
+    for (final SimulatedRasterOrigin origin in _rasterOrigins.values) {
+      if (origin.pageIndex != pageIndex ||
+          origin.width != width ||
+          origin.height != height ||
+          !_samePoints(origin.pageWidthPt, pageWidthPt) ||
+          !_samePoints(origin.pageHeightPt, pageHeightPt)) {
+        continue;
+      }
+      if (match != null && match.fixtureId != origin.fixtureId) {
+        // Two staged fixtures share this page identity; a derived image
+        // carries no key that could choose between them.
+        return null;
+      }
+      match = origin;
+    }
+    return match;
+  }
+
+  static bool _samePoints(double left, double right) =>
+      (left - right).abs() <= 1e-6;
 
   /// Forgets every raster registered for [sourceId].
   void forgetRasterOrigins(String sourceId) {

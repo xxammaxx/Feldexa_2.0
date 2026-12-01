@@ -93,6 +93,14 @@
 // satisfied by the shipped adapters; it stays a reported gap and is not faked
 // here. This test pins exactly what the shipped pipeline returns.
 //
+// With the #402 cutover OCR receives the gray8 text mask derived from the
+// render, not the render object. The SIMULATED OCR adapter resolves that
+// derived input through the render's registered page identity (page index,
+// pixel size, display size); the fixture's expected OCR stays the
+// authoritative block source. The block counts above are therefore measured
+// through the production mask->OCR hand-off, not through a direct
+// render->OCR call. This is still SIMULATED browser evidence only.
+//
 // `dart:html` is used intentionally: this file only compiles for the browser,
 // and the app does not take a dependency on a web interop package.
 

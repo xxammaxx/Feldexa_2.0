@@ -269,6 +269,87 @@ void main() {
     },
   );
 
+  test('OCR resolves the derived text mask of a rendered page', () async {
+    final world = await SimulatedTestWorld.create();
+    final imported = await world.importFixture('sf-001');
+    final RasterImage render = await world.rasterAdapter.renderPage(
+      RasterRequest(
+        sourceId: imported.sourceId,
+        pageIndex: 0,
+        scale: 200 / 72,
+        format: RasterFormat.rgba8888,
+      ),
+    );
+    // The production pipeline hands OCR the text mask, a fresh gray8 buffer
+    // derived from the render. It is neither the rendered object nor one of
+    // its registered byte digests; only the page identity links the two.
+    final int pixelCount = render.width * render.height;
+    final RasterImage mask = RasterImage(
+      bytes: Uint8List(pixelCount)..fillRange(0, pixelCount, 0xFF),
+      width: render.width,
+      height: render.height,
+      bytesPerRow: render.width,
+      format: RasterFormat.gray8,
+      evidence: CapabilityEvidence.simulated(
+        adapterId: simulatedRasterAdapterId,
+      ),
+    );
+    expect(mask.bytes, isNot(equals(render.bytes)));
+
+    final List<OcrBlock> blocks = await world.ocrAdapter.recognize(
+      OcrRequest(
+        image: mask,
+        pageIndex: 0,
+        languageHint: 'de',
+        pageWidthPt: imported.pages[0].displaySize.width,
+        pageHeightPt: imported.pages[0].displaySize.height,
+      ),
+    );
+    final SimulatedOcrPage expected = catalog.fixture('sf-001').expectedOcr[0];
+    expect(blocks.length, expected.blocks.length);
+    expect(blocks.first.text, expected.blocks.first.text);
+    expect(
+      blocks.first.rect.left,
+      closeTo(expected.blocks.first.rect.left, 0.0001),
+    );
+  });
+
+  test('OCR rejects a derived mask for a different page size', () async {
+    final world = await SimulatedTestWorld.create();
+    final imported = await world.importFixture('sf-001');
+    final RasterImage render = await world.rasterAdapter.renderPage(
+      RasterRequest(
+        sourceId: imported.sourceId,
+        pageIndex: 0,
+        scale: 200 / 72,
+        format: RasterFormat.rgba8888,
+      ),
+    );
+    final int pixelCount = render.width * render.height;
+    final RasterImage mask = RasterImage(
+      bytes: Uint8List(pixelCount)..fillRange(0, pixelCount, 0xFF),
+      width: render.width,
+      height: render.height,
+      bytesPerRow: render.width,
+      format: RasterFormat.gray8,
+      evidence: CapabilityEvidence.simulated(
+        adapterId: simulatedRasterAdapterId,
+      ),
+    );
+    await expectLater(
+      world.ocrAdapter.recognize(
+        OcrRequest(
+          image: mask,
+          pageIndex: 0,
+          languageHint: 'de',
+          pageWidthPt: imported.pages[0].displaySize.width + 1,
+          pageHeightPt: imported.pages[0].displaySize.height,
+        ),
+      ),
+      throwsA(isA<OcrUnavailableException>()),
+    );
+  });
+
   test('OCR is deterministic across repeated calls', () async {
     final world = await SimulatedTestWorld.create();
     final imported = await world.importFixture('sf-004');
