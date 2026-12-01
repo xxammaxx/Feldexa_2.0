@@ -41,6 +41,7 @@
 @TestOn('vm')
 library;
 
+import 'package:feldexa_core/feldexa_core.dart';
 import 'package:feldexa_recognition/src/suggestion_schema.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -1957,5 +1958,12 @@ void main() {
         code: SuggestionSchemaCodes.cardinality,
       );
     });
+  });
+
+  test('the recognition keyword list matches the core cue lexicon', () {
+    expect(
+      SuggestionSchema.keywordLexiconV1.toSet(),
+      SuggestionCue.keywordLexiconV1,
+    );
   });
 }
