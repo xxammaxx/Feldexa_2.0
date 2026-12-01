@@ -27,7 +27,7 @@ enum KeywordClass {
   neutral,
 }
 
-/// The documented §3.2 classification of all 36 lexicon entries.
+/// The documented §3.2 classification of the v1 lexicon entries.
 const Map<String, KeywordClass> _keywordClasses = <String, KeywordClass>{
   // Date keywords.
   'geburtsdatum': KeywordClass.date,
@@ -36,6 +36,8 @@ const Map<String, KeywordClass> _keywordClasses = <String, KeywordClass>{
   // Explicit numeric keywords.
   'betrag': KeywordClass.number,
   'summe': KeywordClass.number,
+  'hoehe': KeywordClass.number,
+  'miete': KeywordClass.number,
   'iban': KeywordClass.number,
   'steuernummer': KeywordClass.number,
   // §3.2 names only plz and telefon as numeric-looking text fields.

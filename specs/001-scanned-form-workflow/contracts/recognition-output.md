@@ -114,12 +114,12 @@ One envelope per page per analysis run.
 | `numeric_context` | adjacent label/printed pattern implies digits | OCR |
 | `date_context` | date mask (`TT.MM.JJJJ`) in the field's own label block | OCR |
 
-Keyword lexicon v1 (case-insensitive, German, umlaut-normalized for matching, original text preserved for display): `name`, `vorname`, `nachname`, `familienname`, `geburtsdatum`, `geburtsort`, `datum`, `straße`, `strasse`, `hausnummer`, `plz`, `postleitzahl`, `ort`, `wohnort`, `telefon`, `telefax`, `e-mail`, `email`, `iban`, `bic`, `bank`, `konto`, `steuernummer`, `steuer-id`, `aktenzeichen`, `geschäftszeichen`, `antrag`, `betrag`, `summe`, `unterschrift`, `datum/unterschrift`, `monat`, `jahr`, `zeitraum`, `von`, `bis`.
+Keyword lexicon v1 (case-insensitive, German, umlaut-normalized for matching, original text preserved for display): `name`, `vorname`, `nachname`, `familienname`, `geburtsdatum`, `geburtsort`, `datum`, `straße`, `strasse`, `hausnummer`, `plz`, `postleitzahl`, `ort`, `wohnort`, `telefon`, `telefax`, `e-mail`, `email`, `iban`, `bic`, `bank`, `konto`, `steuernummer`, `steuer-id`, `aktenzeichen`, `geschäftszeichen`, `antrag`, `betrag`, `summe`, `hoehe`, `miete`, `unterschrift`, `datum/unterschrift`, `monat`, `jahr`, `zeitraum`, `von`, `bis`.
 
 ### 3.2 Type inference precedence
 
 1. Explicit closed cue: `small_square` → `checkbox`; `signature_area` → `signature`.
-2. Label keyword: date keywords → `date`; numeric keywords (`betrag`, `summe`, `iban`, `steuernummer`, `plz`, `telefon`) → `number` except `plz`/`telefon`, which remain `text` (leading zeros, formatting); signature keywords → `signature`.
+2. Label keyword: date keywords → `date`; numeric keywords (`betrag`, `summe`, `hoehe`, `miete`, `iban`, `steuernummer`, `plz`, `telefon`) → `number` except `plz`/`telefon`, which remain `text` (leading zeros, formatting); signature keywords → `signature`.
 3. Geometry: height ≥ 2.2 × single-line median and width ≥ 80 pt → `multiline`; aspect ratio 0.75–1.33 and height ≤ 20 pt → `checkbox`; single-line otherwise.
 4. OCR content of a printed sample in the field's own label block (e.g., `TT.MM.JJJJ`) → `date`: only when the sample lies inside the candidate's selected (nearest credible) label, shares the candidate's row band, or shares the selected label's line and covers the candidate's column. A sample on another row types nothing (#335; report T389H §6).
 5. Default → `text`.

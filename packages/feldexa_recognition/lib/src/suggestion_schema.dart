@@ -321,6 +321,8 @@ abstract final class SuggestionSchema {
     'antrag',
     'betrag',
     'summe',
+    'hoehe',
+    'miete',
     'unterschrift',
     'datum/unterschrift',
     'monat',
