@@ -1,0 +1,897 @@
+// One colour-agnostic, geometry-first detector over the unified field mask
+// (Issue #402).
+//
+// Scope. This library consumes exactly one [FormFieldMask] and nothing else:
+// no colour image, no OCR, no labels, no types beyond the geometric
+// text/checkbox split, and no legacy proposal generator. The same detector and
+// the same mask contract run on a coloured and a monochrome fixture. It is
+// additive; it does not modify or call the production pipeline or the legacy
+// suggestion generator.
+//
+// Detection (fixed order)
+// -----------------------
+//  1. Connected components of the white mask pixels, 4-connectivity, row-major
+//     scan with a fixed stack order. Labels and bounding boxes are therefore
+//     deterministic for equal input.
+//  2. Rejections, first failure wins (all counted for reports):
+//     * a component touching the raster border is an open page margin,
+//     * a component wholly inside the print margin is margin (T264 parity),
+//     * a component covering `decorativeAreaFraction` or more of the page is a
+//       background leak,
+//     * a side shorter than the text/checkbox minimum (one raster pixel of
+//       quantization slack),
+//     * an aspect ratio above `maxFieldAspect`,
+//     * a bounding-box fill ratio below `minFillRatio`,
+//     * interior ink above 3 % (12 % for a checkbox, T264 parity).
+//     The ink map comes from the same mask preprocessing, never from OCR.
+//  3. Duplicate collapse: boxes with IoU >= 0.5 or containment >= 0.8 are the
+//     same physical place; the representative is chosen by fill ratio,
+//     confidence, area and scan order, and records how many it absorbed.
+//  4. Deterministic reading order (rounded y, then x, then raw y/x/size/kind)
+//     and ids `f_p<page>_<0001>`. The list is frozen.
+//
+// Geometry. Each component edge maps with `edge * pageWidthPt / widthPx`
+// (and likewise on y), is rounded once to the nearest 1/8 pt (ties away from
+// zero), and the rounded edges are clamped inward to the page. Ink and fill are
+// measured on the exact half-open raster rectangle before rounding, so the
+// reported confidence never depends on display rounding.
+//
+// Confidence. Not a probability. Documented monotone combination of:
+//
+//   contrast = FormFieldMaskAssessment.contrast                 (0..1)
+//   fill     = (fillRatio - minFillRatio) / (1 - minFillRatio)  (0..1)
+//   clean    = 1 - inkFraction / appliedInkLimit                (0..1)
+//   confidence = 0.45 * contrast + 0.35 * fill + 0.20 * clean, capped 0.99
+//
+// A candidate is [FormFieldCandidate.uncertain] below
+// `uncertaintyConfidence`. An empty mask produces an empty detection with
+// `pageUncertain == true`; it never hallucinates a field.
+//
+// Colour independence. The detector has no colour input and no branch on the
+// page background source. It classifies a near-square component between 4 and
+// 20 pt as a checkbox purely from geometry, exactly for both fixtures.
+library;
+
+import 'dart:math' as math;
+import 'dart:typed_data';
+
+import 'form_field_mask.dart';
+import 'geometry_detector.dart' show DisplayRect;
+import 'raster.dart' show PixelRect;
+
+/// The geometric kind of a detected field.
+enum FormFieldKind { text, checkbox }
+
+/// Which mask evidence supports a candidate.
+enum FormFieldCandidateEvidence { photometric, structural, mixed }
+
+/// Content-free page outcome token.
+enum FormFieldDetectionReason {
+  /// At least one candidate survived.
+  fieldCandidatesFound,
+
+  /// The mask carried evidence but every component failed a filter.
+  noAcceptableCandidates,
+
+  /// The mask carried no evidence at all.
+  insufficientEvidence,
+}
+
+/// Thresholds for [FormFieldDetector].
+final class FormFieldDetectorConfig {
+  /// Creates a configuration.
+  const FormFieldDetectorConfig({
+    this.printMarginPt = 18,
+    this.minFieldSidePt = 6,
+    this.minCheckboxSidePt = 4,
+    this.maxCheckboxSidePt = 20,
+    this.maxCheckboxAspect = 1.35,
+    this.minFillRatio = 0.45,
+    this.maxFieldAspect = 40,
+    this.maxFieldInkFraction = 0.03,
+    this.maxCheckboxInkFraction = 0.12,
+    this.decorativeAreaFraction = 0.25,
+    this.overlapIou = 0.5,
+    this.nestedContainment = 0.8,
+    this.readingOrderRowTolerancePt = 0.5,
+    this.uncertaintyConfidence = 0.5,
+  }) : assert(printMarginPt >= 0),
+       assert(minFieldSidePt > 0),
+       assert(minCheckboxSidePt > 0),
+       assert(maxCheckboxSidePt >= minCheckboxSidePt),
+       assert(maxCheckboxAspect >= 1),
+       assert(minFillRatio >= 0 && minFillRatio < 1),
+       assert(maxFieldAspect >= 1),
+       assert(maxFieldInkFraction > 0 && maxFieldInkFraction <= 1),
+       assert(maxCheckboxInkFraction > 0 && maxCheckboxInkFraction <= 1),
+       assert(decorativeAreaFraction > 0 && decorativeAreaFraction <= 1),
+       assert(overlapIou > 0 && overlapIou <= 1),
+       assert(nestedContainment > 0 && nestedContainment <= 1),
+       assert(readingOrderRowTolerancePt > 0),
+       assert(uncertaintyConfidence >= 0 && uncertaintyConfidence <= 1);
+
+  /// Page-edge band inside which an area wholly contained is print margin.
+  final double printMarginPt;
+
+  /// Smallest side of a non-checkbox field.
+  final double minFieldSidePt;
+
+  /// Smallest side of a checkbox.
+  final double minCheckboxSidePt;
+
+  /// Largest side of a checkbox.
+  final double maxCheckboxSidePt;
+
+  /// Largest equal-side ratio of a checkbox.
+  final double maxCheckboxAspect;
+
+  /// Smallest fraction of the bounding box that must be filled.
+  final double minFillRatio;
+
+  /// Largest aspect ratio (long side / short side) of a field.
+  final double maxFieldAspect;
+
+  /// Largest interior ink fraction for a text candidate.
+  final double maxFieldInkFraction;
+
+  /// Largest interior ink fraction for a checkbox (T264 parity).
+  final double maxCheckboxInkFraction;
+
+  /// Page-area fraction above which a component is a background leak.
+  final double decorativeAreaFraction;
+
+  /// IoU at or above which two boxes are the same physical place.
+  final double overlapIou;
+
+  /// Containment fraction at or above which one box is nested in another.
+  final double nestedContainment;
+
+  /// Row tolerance for the deterministic reading-order sort, in points.
+  final double readingOrderRowTolerancePt;
+
+  /// Confidence below which a candidate is flagged uncertain.
+  final double uncertaintyConfidence;
+
+  /// The production configuration.
+  static const FormFieldDetectorConfig production = FormFieldDetectorConfig();
+}
+
+/// One detected field rectangle and its measured evidence.
+final class FormFieldCandidate {
+  const FormFieldCandidate._({
+    required this.id,
+    required this.pageIndex,
+    required this.rect,
+    required this.normalizedRect,
+    required this.kind,
+    required this.evidence,
+    required this.confidence,
+    required this.uncertain,
+    required this.fillRatio,
+    required this.inkFraction,
+    required this.componentAreaPx,
+    required this.collapsedDuplicateCount,
+  });
+
+  /// Stable id `f_p<page>_<ordinal>` in deterministic reading order.
+  final String id;
+
+  /// Zero-based page index.
+  final int pageIndex;
+
+  /// Bounding box in page points, rounded to 1/8 pt and inside the page.
+  final DisplayRect rect;
+
+  /// The same box normalised by page width and height, each component 0..1.
+  final DisplayRect normalizedRect;
+
+  /// Checkbox-sized square or general text-shaped rectangle.
+  final FormFieldKind kind;
+
+  /// Mask evidence supporting the component.
+  final FormFieldCandidateEvidence evidence;
+
+  /// Documented measured confidence in 0..1.
+  final double confidence;
+
+  /// Whether confidence is below the configured uncertainty threshold.
+  final bool uncertain;
+
+  /// Component pixels divided by bounding-box pixels, 0..1.
+  final double fillRatio;
+
+  /// Dark-ink fraction inside the bounding box, 0..1.
+  final double inkFraction;
+
+  /// Component pixel count.
+  final int componentAreaPx;
+
+  /// Number of overlapping/nested components collapsed into this one.
+  final int collapsedDuplicateCount;
+
+  /// A report-ready summary.
+  Map<String, Object?> toJson() => <String, Object?>{
+    'id': id,
+    'pageIndex': pageIndex,
+    'kind': kind.name,
+    'evidence': evidence.name,
+    'rect': <String, double>{
+      'x': rect.x,
+      'y': rect.y,
+      'width': rect.width,
+      'height': rect.height,
+    },
+    'normalizedRect': <String, double>{
+      'x': normalizedRect.x,
+      'y': normalizedRect.y,
+      'width': normalizedRect.width,
+      'height': normalizedRect.height,
+    },
+    'confidence': confidence,
+    'uncertain': uncertain,
+    'fillRatio': fillRatio,
+    'inkFraction': inkFraction,
+    'componentAreaPx': componentAreaPx,
+    'collapsedDuplicateCount': collapsedDuplicateCount,
+  };
+}
+
+/// Frozen detection result of one page.
+final class FormFieldDetection {
+  FormFieldDetection._({
+    required this.pageIndex,
+    required this.pageWidthPt,
+    required this.pageHeightPt,
+    required this.reason,
+    required this.pageUncertain,
+    required this.maskAssessment,
+    required this.rejectedComponents,
+    required this.rejectedByBorder,
+    required this.rejectedByMargin,
+    required this.rejectedByDecorative,
+    required this.rejectedBySize,
+    required this.rejectedByAspect,
+    required this.rejectedByFill,
+    required this.rejectedByInk,
+    required List<FormFieldCandidate> fields,
+  }) : fields = List<FormFieldCandidate>.unmodifiable(fields);
+
+  /// Zero-based page index.
+  final int pageIndex;
+
+  /// Page width in display points.
+  final double pageWidthPt;
+
+  /// Page height in display points.
+  final double pageHeightPt;
+
+  /// Content-free page outcome.
+  final FormFieldDetectionReason reason;
+
+  /// Whether the page results are explicitly uncertain and need manual work.
+  final bool pageUncertain;
+
+  /// The mask evidence this detection was computed from.
+  final FormFieldMaskAssessment maskAssessment;
+
+  /// Total components rejected by a filter.
+  final int rejectedComponents;
+
+  /// Components rejected because they touch the raster border.
+  final int rejectedByBorder;
+
+  /// Components rejected as print margin.
+  final int rejectedByMargin;
+
+  /// Components rejected as decorative background.
+  final int rejectedByDecorative;
+
+  /// Components rejected by a side minimum.
+  final int rejectedBySize;
+
+  /// Components rejected by aspect ratio.
+  final int rejectedByAspect;
+
+  /// Components rejected by bounding-box fill.
+  final int rejectedByFill;
+
+  /// Components rejected by interior ink.
+  final int rejectedByInk;
+
+  /// All candidates in deterministic order; frozen.
+  final List<FormFieldCandidate> fields;
+
+  /// Candidates classified as checkbox-shaped.
+  List<FormFieldCandidate> get checkboxes =>
+      List<FormFieldCandidate>.unmodifiable(
+        fields.where(
+          (FormFieldCandidate field) => field.kind == FormFieldKind.checkbox,
+        ),
+      );
+
+  /// Candidates classified as text-shaped.
+  List<FormFieldCandidate> get textFields =>
+      List<FormFieldCandidate>.unmodifiable(
+        fields.where(
+          (FormFieldCandidate field) => field.kind == FormFieldKind.text,
+        ),
+      );
+
+  /// A report-ready summary.
+  Map<String, Object?> toJson() => <String, Object?>{
+    'pageIndex': pageIndex,
+    'pageSizePt': <String, double>{
+      'width': pageWidthPt,
+      'height': pageHeightPt,
+    },
+    'reason': reason.name,
+    'pageUncertain': pageUncertain,
+    'maskAssessment': maskAssessment.toJson(),
+    'rejected': <String, int>{
+      'total': rejectedComponents,
+      'border': rejectedByBorder,
+      'margin': rejectedByMargin,
+      'decorative': rejectedByDecorative,
+      'size': rejectedBySize,
+      'aspect': rejectedByAspect,
+      'fill': rejectedByFill,
+      'ink': rejectedByInk,
+    },
+    'fields': <Map<String, Object?>>[
+      for (final FormFieldCandidate field in fields) field.toJson(),
+    ],
+  };
+}
+
+/// Stateless, deterministic geometry-first detector over one field mask.
+final class FormFieldDetector {
+  const FormFieldDetector._();
+
+  /// Detects field candidates for one page mask.
+  ///
+  /// The same call and the same thresholds are used for coloured and
+  /// monochrome pages; there is no colour parameter and no branch on the
+  /// background source. The returned list is unmodifiable.
+  static FormFieldDetection detect(
+    FormFieldMask mask, {
+    FormFieldDetectorConfig config = FormFieldDetectorConfig.production,
+  }) {
+    final int width = mask.widthPx;
+    final int height = mask.heightPx;
+    final _Labeled labeled = _connectedComponents(mask.pixels, width, height);
+
+    final double pixelsPerPtX = width / mask.pageWidthPt;
+    final double pixelsPerPtY = height / mask.pageHeightPt;
+    final double pixelSlackPt = 1 / math.min(pixelsPerPtX, pixelsPerPtY);
+    final double pageArea = mask.pageWidthPt * mask.pageHeightPt;
+    final _RejectionTracker rejected = _RejectionTracker();
+    final List<_Measurement> measurements = <_Measurement>[];
+
+    for (final _Component component in labeled.components) {
+      final int boxWidthPx = component.widthPx;
+      final int boxHeightPx = component.heightPx;
+      final int boxAreaPx = boxWidthPx * boxHeightPx;
+      final double fillRatio = component.pixelCount / boxAreaPx;
+
+      if (component.minX == 0 ||
+          component.minY == 0 ||
+          component.maxX == width - 1 ||
+          component.maxY == height - 1) {
+        rejected.border++;
+        continue;
+      }
+
+      final double leftPt = component.minX * mask.pageWidthPt / width;
+      final double topPt = component.minY * mask.pageHeightPt / height;
+      final double rightPt = (component.maxX + 1) * mask.pageWidthPt / width;
+      final double bottomPt = (component.maxY + 1) * mask.pageHeightPt / height;
+      final double widthPt = rightPt - leftPt;
+      final double heightPt = bottomPt - topPt;
+
+      if (leftPt + widthPt <= config.printMarginPt ||
+          topPt + heightPt <= config.printMarginPt ||
+          leftPt >= mask.pageWidthPt - config.printMarginPt ||
+          topPt >= mask.pageHeightPt - config.printMarginPt) {
+        rejected.margin++;
+        continue;
+      }
+
+      if ((widthPt * heightPt) / pageArea >= config.decorativeAreaFraction) {
+        rejected.decorative++;
+        continue;
+      }
+
+      final double shortSidePt = math.min(widthPt, heightPt);
+      final double longSidePt = math.max(widthPt, heightPt);
+      final bool checkboxShaped =
+          shortSidePt + pixelSlackPt >= config.minCheckboxSidePt &&
+          longSidePt - pixelSlackPt <= config.maxCheckboxSidePt &&
+          longSidePt / shortSidePt <= config.maxCheckboxAspect &&
+          fillRatio >= config.minFillRatio;
+      final double minimumSidePt = checkboxShaped
+          ? config.minCheckboxSidePt
+          : config.minFieldSidePt;
+      if (shortSidePt + pixelSlackPt < minimumSidePt) {
+        rejected.size++;
+        continue;
+      }
+      if (longSidePt / shortSidePt > config.maxFieldAspect) {
+        rejected.aspect++;
+        continue;
+      }
+      if (fillRatio < config.minFillRatio) {
+        rejected.fill++;
+        continue;
+      }
+
+      int inkCount = 0;
+      int photometricPixels = 0;
+      int structuralPixels = 0;
+      for (int y = component.minY; y <= component.maxY; y++) {
+        final int row = y * width;
+        for (int x = component.minX; x <= component.maxX; x++) {
+          final int index = row + x;
+          // Ink is measured over the whole bounding box, including pixels that
+          // are not part of the white component (printed text inside a cell).
+          if (mask.inkPixels[index] != 0) {
+            inkCount++;
+          }
+          if (labeled.labels[index] != component.label) {
+            continue;
+          }
+          final int provenance = mask.provenance[index];
+          if ((provenance & 1) != 0) {
+            photometricPixels++;
+          }
+          if ((provenance & 2) != 0) {
+            structuralPixels++;
+          }
+        }
+      }
+      final double inkFraction = inkCount / boxAreaPx;
+      final double appliedInkLimit = checkboxShaped
+          ? config.maxCheckboxInkFraction
+          : config.maxFieldInkFraction;
+      if (inkFraction > appliedInkLimit) {
+        rejected.ink++;
+        continue;
+      }
+
+      final FormFieldCandidateEvidence evidence;
+      if (photometricPixels > 0 && structuralPixels > 0) {
+        evidence = FormFieldCandidateEvidence.mixed;
+      } else if (photometricPixels > 0) {
+        evidence = FormFieldCandidateEvidence.photometric;
+      } else {
+        evidence = FormFieldCandidateEvidence.structural;
+      }
+
+      final double fillTerm =
+          ((fillRatio - config.minFillRatio) / (1 - config.minFillRatio)).clamp(
+            0.0,
+            1.0,
+          );
+      final double cleanTerm = (1 - inkFraction / appliedInkLimit).clamp(
+        0.0,
+        1.0,
+      );
+      final double confidence =
+          (0.45 * mask.assessment.contrast + 0.35 * fillTerm + 0.20 * cleanTerm)
+              .clamp(0.0, 0.99);
+
+      measurements.add(
+        _Measurement(
+          leftPt: leftPt,
+          topPt: topPt,
+          rightPt: rightPt,
+          bottomPt: bottomPt,
+          widthPt: widthPt,
+          heightPt: heightPt,
+          kind: checkboxShaped ? FormFieldKind.checkbox : FormFieldKind.text,
+          evidence: evidence,
+          confidence: confidence,
+          fillRatio: fillRatio,
+          inkFraction: inkFraction,
+          componentAreaPx: component.pixelCount,
+          scanOrder: component.label,
+          uncertain: confidence < config.uncertaintyConfidence,
+        ),
+      );
+    }
+
+    final List<_Measurement> survivors = _collapseDuplicates(
+      measurements,
+      config,
+    );
+    survivors.sort((_Measurement a, _Measurement b) {
+      return _compareMeasurements(a, b, config);
+    });
+    final List<FormFieldCandidate> candidates = <FormFieldCandidate>[
+      for (int i = 0; i < survivors.length; i++)
+        survivors[i].toCandidate(
+          id: 'f_p${mask.pageIndex}_${(i + 1).toString().padLeft(4, '0')}',
+          pageIndex: mask.pageIndex,
+          pageWidthPt: mask.pageWidthPt,
+          pageHeightPt: mask.pageHeightPt,
+        ),
+    ];
+
+    final FormFieldDetectionReason reason;
+    if (mask.assessment.isInsufficientEvidence) {
+      reason = FormFieldDetectionReason.insufficientEvidence;
+    } else if (candidates.isEmpty) {
+      reason = FormFieldDetectionReason.noAcceptableCandidates;
+    } else {
+      reason = FormFieldDetectionReason.fieldCandidatesFound;
+    }
+    final bool anyCertain = candidates.any(
+      (FormFieldCandidate candidate) => !candidate.uncertain,
+    );
+    final bool pageUncertain =
+        reason != FormFieldDetectionReason.fieldCandidatesFound || !anyCertain;
+
+    return FormFieldDetection._(
+      pageIndex: mask.pageIndex,
+      pageWidthPt: mask.pageWidthPt,
+      pageHeightPt: mask.pageHeightPt,
+      reason: reason,
+      pageUncertain: pageUncertain,
+      maskAssessment: mask.assessment,
+      rejectedComponents: rejected.total,
+      rejectedByBorder: rejected.border,
+      rejectedByMargin: rejected.margin,
+      rejectedByDecorative: rejected.decorative,
+      rejectedBySize: rejected.size,
+      rejectedByAspect: rejected.aspect,
+      rejectedByFill: rejected.fill,
+      rejectedByInk: rejected.ink,
+      fields: candidates,
+    );
+  }
+
+  /// Rounds one length to the nearest 1/8 pt (ties away from zero).
+  static double roundToEighth(double value) => (value * 8).round() / 8;
+
+  /// Maps a display-space rectangle to the half-open pixel span it touches.
+  ///
+  /// This delegates to the mask builder so the detector and the mask share one
+  /// coordinate contract.
+  static PixelRect pixelRectForDisplayRect({
+    required DisplayRect rect,
+    required int widthPx,
+    required int heightPx,
+    required double pageWidthPt,
+    required double pageHeightPt,
+  }) {
+    return FormFieldMaskBuilder.pixelRectForDisplayRect(
+      rect: rect,
+      widthPx: widthPx,
+      heightPx: heightPx,
+      pageWidthPt: pageWidthPt,
+      pageHeightPt: pageHeightPt,
+    );
+  }
+
+  /// Maps one half-open pixel span back to display-space points.
+  static DisplayRect displayRectForPixelRect({
+    required PixelRect rect,
+    required int widthPx,
+    required int heightPx,
+    required double pageWidthPt,
+    required double pageHeightPt,
+  }) {
+    return FormFieldMaskBuilder.displayRectForPixelRect(
+      rect: rect,
+      widthPx: widthPx,
+      heightPx: heightPx,
+      pageWidthPt: pageWidthPt,
+      pageHeightPt: pageHeightPt,
+    );
+  }
+
+  static List<_Measurement> _collapseDuplicates(
+    List<_Measurement> measurements,
+    FormFieldDetectorConfig config,
+  ) {
+    if (measurements.length < 2) {
+      return measurements;
+    }
+    final List<_Measurement> ordered = measurements.toList()
+      ..sort((_Measurement a, _Measurement b) {
+        int result = b.fillRatio.compareTo(a.fillRatio);
+        if (result != 0) {
+          return result;
+        }
+        result = b.confidence.compareTo(a.confidence);
+        if (result != 0) {
+          return result;
+        }
+        result = (b.widthPt * b.heightPt).compareTo(a.widthPt * a.heightPt);
+        if (result != 0) {
+          return result;
+        }
+        return a.scanOrder.compareTo(b.scanOrder);
+      });
+    final List<_Measurement> kept = <_Measurement>[];
+    for (final _Measurement measurement in ordered) {
+      _Measurement? overlapping;
+      for (final _Measurement representative in kept) {
+        if (_overlaps(representative, measurement, config)) {
+          overlapping = representative;
+          break;
+        }
+      }
+      if (overlapping != null) {
+        overlapping.collapsedDuplicateCount++;
+      } else {
+        kept.add(measurement);
+      }
+    }
+    return kept;
+  }
+
+  static bool _overlaps(
+    _Measurement a,
+    _Measurement b,
+    FormFieldDetectorConfig config,
+  ) {
+    final double intersectionLeft = math.max(a.leftPt, b.leftPt);
+    final double intersectionTop = math.max(a.topPt, b.topPt);
+    final double intersectionRight = math.min(a.rightPt, b.rightPt);
+    final double intersectionBottom = math.min(a.bottomPt, b.bottomPt);
+    final double width = intersectionRight - intersectionLeft;
+    final double height = intersectionBottom - intersectionTop;
+    if (width <= 0 || height <= 0) {
+      return false;
+    }
+    final double intersection = width * height;
+    final double areaA = a.widthPt * a.heightPt;
+    final double areaB = b.widthPt * b.heightPt;
+    final double union = areaA + areaB - intersection;
+    if (intersection / union >= config.overlapIou) {
+      return true;
+    }
+    return intersection / math.min(areaA, areaB) >= config.nestedContainment;
+  }
+
+  static int _compareMeasurements(
+    _Measurement a,
+    _Measurement b,
+    FormFieldDetectorConfig config,
+  ) {
+    final double tolerance = config.readingOrderRowTolerancePt;
+    int result = (a.topPt / tolerance).round().compareTo(
+      (b.topPt / tolerance).round(),
+    );
+    if (result != 0) {
+      return result;
+    }
+    result = (a.leftPt / tolerance).round().compareTo(
+      (b.leftPt / tolerance).round(),
+    );
+    if (result != 0) {
+      return result;
+    }
+    result = a.topPt.compareTo(b.topPt);
+    if (result != 0) {
+      return result;
+    }
+    result = a.leftPt.compareTo(b.leftPt);
+    if (result != 0) {
+      return result;
+    }
+    result = a.heightPt.compareTo(b.heightPt);
+    if (result != 0) {
+      return result;
+    }
+    result = a.widthPt.compareTo(b.widthPt);
+    if (result != 0) {
+      return result;
+    }
+    return a.kind.index.compareTo(b.kind.index);
+  }
+
+  static _Labeled _connectedComponents(Uint8List mask, int width, int height) {
+    final int pixelCount = width * height;
+    final Int32List labels = Int32List(pixelCount);
+    labels.fillRange(0, pixelCount, -1);
+    final Int32List stack = Int32List(pixelCount);
+    final List<_Component> components = <_Component>[];
+    for (int startY = 0; startY < height; startY++) {
+      final int rowStart = startY * width;
+      for (int startX = 0; startX < width; startX++) {
+        final int start = rowStart + startX;
+        if (mask[start] == 0 || labels[start] != -1) {
+          continue;
+        }
+        final int label = components.length;
+        labels[start] = label;
+        int top = 0;
+        stack[top++] = start;
+        int count = 0;
+        int minX = startX;
+        int maxX = startX;
+        int minY = startY;
+        int maxY = startY;
+        while (top > 0) {
+          final int index = stack[--top];
+          final int x = index % width;
+          final int y = index ~/ width;
+          count++;
+          if (x < minX) {
+            minX = x;
+          }
+          if (x > maxX) {
+            maxX = x;
+          }
+          if (y < minY) {
+            minY = y;
+          }
+          if (y > maxY) {
+            maxY = y;
+          }
+          if (x > 0) {
+            final int next = index - 1;
+            if (mask[next] != 0 && labels[next] == -1) {
+              labels[next] = label;
+              stack[top++] = next;
+            }
+          }
+          if (x + 1 < width) {
+            final int next = index + 1;
+            if (mask[next] != 0 && labels[next] == -1) {
+              labels[next] = label;
+              stack[top++] = next;
+            }
+          }
+          if (y > 0) {
+            final int next = index - width;
+            if (mask[next] != 0 && labels[next] == -1) {
+              labels[next] = label;
+              stack[top++] = next;
+            }
+          }
+          if (y + 1 < height) {
+            final int next = index + width;
+            if (mask[next] != 0 && labels[next] == -1) {
+              labels[next] = label;
+              stack[top++] = next;
+            }
+          }
+        }
+        components.add(
+          _Component(
+            label: label,
+            minX: minX,
+            minY: minY,
+            maxX: maxX,
+            maxY: maxY,
+            pixelCount: count,
+          ),
+        );
+      }
+    }
+    return _Labeled(labels, components);
+  }
+}
+
+final class _Labeled {
+  const _Labeled(this.labels, this.components);
+
+  final Int32List labels;
+  final List<_Component> components;
+}
+
+final class _Component {
+  const _Component({
+    required this.label,
+    required this.minX,
+    required this.minY,
+    required this.maxX,
+    required this.maxY,
+    required this.pixelCount,
+  });
+
+  final int label;
+  final int minX;
+  final int minY;
+  final int maxX;
+  final int maxY;
+  final int pixelCount;
+
+  int get widthPx => maxX - minX + 1;
+
+  int get heightPx => maxY - minY + 1;
+}
+
+final class _RejectionTracker {
+  int border = 0;
+  int margin = 0;
+  int decorative = 0;
+  int size = 0;
+  int aspect = 0;
+  int fill = 0;
+  int ink = 0;
+
+  int get total => border + margin + decorative + size + aspect + fill + ink;
+}
+
+final class _Measurement {
+  _Measurement({
+    required this.leftPt,
+    required this.topPt,
+    required this.rightPt,
+    required this.bottomPt,
+    required this.widthPt,
+    required this.heightPt,
+    required this.kind,
+    required this.evidence,
+    required this.confidence,
+    required this.fillRatio,
+    required this.inkFraction,
+    required this.componentAreaPx,
+    required this.scanOrder,
+    required this.uncertain,
+  });
+
+  final double leftPt;
+  final double topPt;
+  final double rightPt;
+  final double bottomPt;
+  final double widthPt;
+  final double heightPt;
+  final FormFieldKind kind;
+  final FormFieldCandidateEvidence evidence;
+  final double confidence;
+  final double fillRatio;
+  final double inkFraction;
+  final int componentAreaPx;
+  final int scanOrder;
+  final bool uncertain;
+  int collapsedDuplicateCount = 0;
+
+  FormFieldCandidate toCandidate({
+    required String id,
+    required int pageIndex,
+    required double pageWidthPt,
+    required double pageHeightPt,
+  }) {
+    final double roundedLeft = FormFieldDetector.roundToEighth(leftPt);
+    final double roundedTop = FormFieldDetector.roundToEighth(topPt);
+    final double roundedRight = FormFieldDetector.roundToEighth(rightPt);
+    final double roundedBottom = FormFieldDetector.roundToEighth(bottomPt);
+    final double pageMaxX = (pageWidthPt * 8).floor() / 8;
+    final double pageMaxY = (pageHeightPt * 8).floor() / 8;
+    double x = math.min(roundedLeft, pageMaxX);
+    double y = math.min(roundedTop, pageMaxY);
+    double width = roundedRight - roundedLeft;
+    double height = roundedBottom - roundedTop;
+    if (pageMaxX - x < 0.125) {
+      x = math.max(0, pageMaxX - 0.125);
+    }
+    if (pageMaxY - y < 0.125) {
+      y = math.max(0, pageMaxY - 0.125);
+    }
+    width = math.max(0.125, math.min(width, pageMaxX - x));
+    height = math.max(0.125, math.min(height, pageMaxY - y));
+    return FormFieldCandidate._(
+      id: id,
+      pageIndex: pageIndex,
+      rect: DisplayRect(x: x, y: y, width: width, height: height),
+      normalizedRect: DisplayRect(
+        x: x / pageWidthPt,
+        y: y / pageHeightPt,
+        width: width / pageWidthPt,
+        height: height / pageHeightPt,
+      ),
+      kind: kind,
+      evidence: evidence,
+      confidence: confidence,
+      uncertain: uncertain,
+      fillRatio: fillRatio,
+      inkFraction: inkFraction,
+      componentAreaPx: componentAreaPx,
+      collapsedDuplicateCount: collapsedDuplicateCount,
+    );
+  }
+}
