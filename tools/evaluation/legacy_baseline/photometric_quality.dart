@@ -1,3 +1,4 @@
+// ignore_for_file: depend_on_referenced_packages
 // Photometric quality measurement of the unmodified page raster (T264).
 //
 // Normative sources:
@@ -30,7 +31,7 @@ library;
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'raster.dart';
+import 'package:feldexa_recognition/src/raster.dart';
 
 /// Photometric measurements of one unmodified page raster.
 final class PhotometricQuality {

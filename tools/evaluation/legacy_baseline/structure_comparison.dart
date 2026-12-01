@@ -1,3 +1,4 @@
+// ignore_for_file: depend_on_referenced_packages
 // Structure comparison of geometric candidates, typed suggestions, and
 // declared ground truth (T264).
 //
@@ -58,8 +59,9 @@ library;
 
 import 'dart:math' as math;
 
+import 'package:feldexa_recognition/src/geometry_detector.dart';
+
 import 'field_inventory.dart';
-import 'geometry_detector.dart';
 import 'geometry_metrics.dart';
 
 /// One field that the declared ground truth expects.

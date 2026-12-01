@@ -66,8 +66,13 @@ import 'raster.dart' show PixelRect;
 /// The geometric kind of a detected field.
 enum FormFieldKind { text, checkbox }
 
-/// Which mask evidence supports a candidate.
-enum FormFieldCandidateEvidence { photometric, structural, mixed }
+/// Which evidence supports a candidate.
+///
+/// [native] marks a direct-structure rectangle supplied by the PDF form
+/// metadata; it is not a mask component, and it never replaces a detected
+/// field (an overlapping mask candidate wins and the native duplicate is
+/// dropped from the inventory).
+enum FormFieldCandidateEvidence { photometric, structural, mixed, native }
 
 /// Content-free page outcome token.
 enum FormFieldDetectionReason {
@@ -365,6 +370,7 @@ final class FormFieldDetector {
   static FormFieldDetection detect(
     FormFieldMask mask, {
     FormFieldDetectorConfig config = FormFieldDetectorConfig.production,
+    Iterable<DisplayRect> nativePdfFields = const <DisplayRect>[],
   }) {
     final int width = mask.widthPx;
     final int height = mask.heightPx;
@@ -516,6 +522,26 @@ final class FormFieldDetector {
       measurements,
       config,
     );
+    // Native PDF field metadata is reliable direct structure: it is appended
+    // to the frozen inventory, never used as a fallback and never allowed to
+    // remove a mask candidate. A native rectangle that duplicates a detected
+    // field is dropped; the mask instance wins because its geometry and
+    // evidence are measured from the same render.
+    int nativeOrder = 0;
+    for (final DisplayRect native in nativePdfFields) {
+      _validateNativeRect(native, mask.pageWidthPt, mask.pageHeightPt);
+      final _Measurement nativeMeasurement = _nativeMeasurement(
+        native,
+        scanOrder: measurements.length + nativeOrder,
+      );
+      final bool duplicatesDetected = survivors.any(
+        (_Measurement detected) => _nativeOverlaps(detected, nativeMeasurement),
+      );
+      if (!duplicatesDetected) {
+        survivors.add(nativeMeasurement);
+      }
+      nativeOrder++;
+    }
     survivors.sort((_Measurement a, _Measurement b) {
       return _compareMeasurements(a, b, config);
     });
@@ -530,10 +556,10 @@ final class FormFieldDetector {
     ];
 
     final FormFieldDetectionReason reason;
-    if (mask.assessment.isInsufficientEvidence) {
-      reason = FormFieldDetectionReason.insufficientEvidence;
-    } else if (candidates.isEmpty) {
-      reason = FormFieldDetectionReason.noAcceptableCandidates;
+    if (candidates.isEmpty) {
+      reason = mask.assessment.isInsufficientEvidence
+          ? FormFieldDetectionReason.insufficientEvidence
+          : FormFieldDetectionReason.noAcceptableCandidates;
     } else {
       reason = FormFieldDetectionReason.fieldCandidatesFound;
     }
@@ -604,6 +630,68 @@ final class FormFieldDetector {
       pageWidthPt: pageWidthPt,
       pageHeightPt: pageHeightPt,
     );
+  }
+
+  static void _validateNativeRect(
+    DisplayRect rect,
+    double pageWidthPt,
+    double pageHeightPt,
+  ) {
+    const double epsilon = 1e-6;
+    if (!rect.x.isFinite ||
+        !rect.y.isFinite ||
+        !rect.width.isFinite ||
+        !rect.height.isFinite ||
+        rect.width <= 0 ||
+        rect.height <= 0 ||
+        rect.x < -epsilon ||
+        rect.y < -epsilon ||
+        rect.x + rect.width > pageWidthPt + epsilon ||
+        rect.y + rect.height > pageHeightPt + epsilon) {
+      throw ArgumentError('native PDF field rect must be inside the page');
+    }
+  }
+
+  static _Measurement _nativeMeasurement(
+    DisplayRect rect, {
+    required int scanOrder,
+  }) {
+    final double shortSide = math.min(rect.width, rect.height);
+    final double longSide = math.max(rect.width, rect.height);
+    final bool checkbox =
+        shortSide >= 4 && longSide <= 20 && longSide / shortSide <= 1.35;
+    return _Measurement(
+      leftPt: rect.x,
+      topPt: rect.y,
+      rightPt: rect.x + rect.width,
+      bottomPt: rect.y + rect.height,
+      widthPt: rect.width,
+      heightPt: rect.height,
+      kind: checkbox ? FormFieldKind.checkbox : FormFieldKind.text,
+      evidence: FormFieldCandidateEvidence.native,
+      confidence: 1.0,
+      fillRatio: 1.0,
+      inkFraction: 0,
+      componentAreaPx: 0,
+      scanOrder: scanOrder,
+      uncertain: false,
+    );
+  }
+
+  static bool _nativeOverlaps(_Measurement a, _Measurement b) {
+    final double intersectionLeft = math.max(a.leftPt, b.leftPt);
+    final double intersectionTop = math.max(a.topPt, b.topPt);
+    final double intersectionRight = math.min(a.rightPt, b.rightPt);
+    final double intersectionBottom = math.min(a.bottomPt, b.bottomPt);
+    final double width = intersectionRight - intersectionLeft;
+    final double height = intersectionBottom - intersectionTop;
+    if (width <= 0 || height <= 0) {
+      return false;
+    }
+    final double intersection = width * height;
+    final double union =
+        a.widthPt * a.heightPt + b.widthPt * b.heightPt - intersection;
+    return union > 0 && intersection / union >= 0.5;
   }
 
   static List<_Measurement> _collapseDuplicates(

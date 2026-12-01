@@ -1,3 +1,4 @@
+// ignore_for_file: depend_on_referenced_packages
 // Geometry-first field inventory over existing T052 detection output (T264).
 //
 // Normative sources:
@@ -88,7 +89,8 @@ library;
 
 import 'dart:math' as math;
 
-import 'geometry_detector.dart';
+import 'package:feldexa_recognition/src/geometry_detector.dart';
+
 import 'geometry_metrics.dart';
 import 'type_inference.dart';
 

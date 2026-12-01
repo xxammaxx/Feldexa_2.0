@@ -97,14 +97,17 @@ import 'dart:typed_data';
 
 import 'package:feldexa_core/feldexa_core.dart';
 import 'package:feldexa_ports/feldexa_ports.dart';
-import 'package:feldexa_recognition/src/geometry_detector.dart';
+import 'package:feldexa_recognition/src/form_field_detector.dart';
+import 'package:feldexa_recognition/src/form_field_mask.dart'
+    show FormFieldBackgroundSource;
+import 'package:feldexa_recognition/src/geometry_detector.dart'
+    show DisplayRect;
+import 'package:feldexa_recognition/src/label_observation.dart';
 import 'package:feldexa_recognition/src/page_analysis.dart';
 import 'package:feldexa_recognition/src/raster.dart';
 import 'package:feldexa_recognition/src/suggestion_schema.dart';
-import 'package:feldexa_recognition/src/type_inference.dart'
-    show LabelObservation;
+import 'package:feldexa_recognition/src/text_mask.dart';
 
-import 'color_path.dart';
 import 'raster_page_stage.dart';
 import 'raster_page_stage_runner.dart';
 
@@ -146,7 +149,8 @@ final class DocumentAnalysisPage {
     required this.pageIndex,
     required this.pageSizePt,
     this.rotation = 0,
-  }) {
+    Iterable<DisplayRect> nativePdfFields = const <DisplayRect>[],
+  }) : nativePdfFields = List<DisplayRect>.unmodifiable(nativePdfFields) {
     if (pageIndex < 0) {
       throw ArgumentError('pageIndex must be non-negative.');
     }
@@ -179,6 +183,14 @@ final class DocumentAnalysisPage {
 
   /// Page rotation in degrees (`0 | 90 | 180 | 270`).
   final int rotation;
+
+  /// Native PDF form rectangles in page display-space points.
+  ///
+  /// These are reliable direct structure, not a fallback: the detector appends
+  /// a non-overlapping native rectangle to the frozen inventory and never uses
+  /// it to remove a detected field. Production currently supplies none; the
+  /// door is open for an importer that has the metadata.
+  final List<DisplayRect> nativePdfFields;
 }
 
 /// One document analysis run: explicit identity, pages, evidence class, and
@@ -198,7 +210,6 @@ final class DocumentAnalysisRequest {
     required String evidenceClass,
     required PageRasterPort rasterPort,
     OcrPort? ocrPort,
-    ColorPathOptions? colorPath,
   }) {
     if (!_uuidV4Pattern.hasMatch(sourceId)) {
       throw ArgumentError('sourceId must be a lowercase UUIDv4.');
@@ -229,7 +240,6 @@ final class DocumentAnalysisRequest {
       evidenceClass: evidenceClass,
       rasterPort: rasterPort,
       ocrPort: ocrPort,
-      colorPath: colorPath,
     );
   }
 
@@ -240,7 +250,6 @@ final class DocumentAnalysisRequest {
     required this.evidenceClass,
     required this.rasterPort,
     required this.ocrPort,
-    required this.colorPath,
   });
 
   /// UUIDv4 of the immutable encrypted source (`contracts/ports.md` §2.2).
@@ -260,18 +269,6 @@ final class DocumentAnalysisRequest {
 
   /// Existing OCR capability, or null when OCR is unavailable.
   final OcrPort? ocrPort;
-
-  /// Optional additive T389E colour path (issue #389).
-  ///
-  /// Production leaves this null, and
-  /// [ColorFieldTypingConfig.production] keeps the switch off even when options
-  /// are supplied. When the switch is on and the page input is present, the
-  /// page's existing OCR observations and existing suggestion maps are handed
-  /// to [ColorPathComposition]; an applicable colour page replaces the covered
-  /// heuristic suggestions with the colour ones. The existing path is
-  /// unchanged when the options are absent, the switch is off, the page input
-  /// is missing, the page is unsuitable, or the composition fails.
-  final ColorPathOptions? colorPath;
 }
 
 /// The terminal outcome of one document analysis run.
@@ -294,13 +291,9 @@ final class DocumentAnalysisResult {
     required List<FieldSuggestionSet> pages,
     required List<int> cancelledPageIndexes,
     required List<int> timedOutPageIndexes,
-    required Map<int, ColorPathStageReport> colorPathReports,
   }) : pages = List<FieldSuggestionSet>.unmodifiable(pages),
        cancelledPageIndexes = List<int>.unmodifiable(cancelledPageIndexes),
-       timedOutPageIndexes = List<int>.unmodifiable(timedOutPageIndexes),
-       colorPathReports = Map<int, ColorPathStageReport>.unmodifiable(
-         colorPathReports,
-       );
+       timedOutPageIndexes = List<int>.unmodifiable(timedOutPageIndexes);
 
   /// The run id shared by every envelope.
   final String analysisRunId;
@@ -318,14 +311,6 @@ final class DocumentAnalysisResult {
   /// `internal`/REC-002 failure, so a timed-out page looks like any other
   /// internal page fault to a consumer that ignores this list.
   final List<int> timedOutPageIndexes;
-
-  /// Content-free T389E colour-path report per page index.
-  ///
-  /// Empty unless the request carried colour options with the non-default
-  /// switch on and a page input. A page whose composition or composed envelope
-  /// faulted appears here with [ColorPathStageReport.fault]; its envelope stays
-  /// the ordinary complete envelope built from the heuristic suggestions.
-  final Map<int, ColorPathStageReport> colorPathReports;
 
   /// Whether every page reached a terminal outcome.
   bool get isComplete => cancelledPageIndexes.isEmpty;
@@ -363,36 +348,25 @@ abstract final class AnalyzeDocument {
   /// signal is observed at the page checkpoints only, because a single isolate
   /// cannot preempt running work.
   ///
-  /// [geometryDetection] defaults to the production [GeometryDetector.detect]
-  /// and [rasterAnalysis] defaults to `RasterAnalysis.new`; both exist only to
-  /// inject a deterministic failure in isolation tests.
+  /// [execution] selects how the bytes-level mask/detector and typing stages
+  /// run. [RecognitionExecution.offIsolate] is the production mode and the
+  /// default: the synchronous mask, detector and typing work never runs on the
+  /// calling isolate. [RecognitionExecution.inline] runs the identical entries
+  /// on the calling isolate and is only for harnesses that cannot await a
+  /// worker isolate.
   ///
-  /// [execution] selects how the bytes-level geometry/typing stage runs.
-  /// [RecognitionExecution.offIsolate] is the production mode and the default:
-  /// the synchronous T051/T052 work never runs on the calling isolate.
-  /// [RecognitionExecution.inline] runs the identical entry on the calling
-  /// isolate and is only for harnesses that cannot await a worker isolate.
-  /// The optional T389E colour composition runs inside that same stage, so it
-  /// shares the mode, the per-page deadline, and the cancellation signal.
-  ///
-  /// [pageDeadline] bounds one page's off-isolate stage run. When it elapses,
-  /// the page's worker isolate is killed and joined, and the page receives its
-  /// existing `internal`/REC-002 envelope while
+  /// [pageDeadline] bounds each of the two phases of one page's off-isolate
+  /// run. When it elapses, the page's worker isolate is killed and joined, and
+  /// the page receives its existing `internal`/REC-002 envelope while
   /// [DocumentAnalysisResult.timedOutPageIndexes] names it. Every page gets its
-  /// own full deadline, so one page cannot spend another page's budget. The
-  /// value is a fail-closed diagnostic bound and states nothing about SC-004,
-  /// about end-to-end performance, or about any documented analysis budget.
-  ///
-  /// [colorPathComposition] is the T389E composition entry, the same seam the
-  /// bytes-level stage exposes. It exists only to inject a deterministic
-  /// colour-merge fault in isolation tests.
+  /// own full deadline per phase, so one page cannot spend another page's
+  /// budget. The value is a fail-closed diagnostic bound and states nothing
+  /// about SC-004, about end-to-end performance, or about any documented
+  /// analysis budget.
   static Future<DocumentAnalysisResult> run(
     DocumentAnalysisRequest request, {
     PageCancellation? isCancelled,
     Future<void>? cancellation,
-    GeometryDetection geometryDetection = GeometryDetector.detect,
-    RasterAnalysisBuilder rasterAnalysis = RasterAnalysis.new,
-    ColorPathCompositionRunner colorPathComposition = runColorPathComposition,
     RecognitionExecution execution = RecognitionExecution.offIsolate,
     Duration pageDeadline = defaultPageAnalysisDeadline,
   }) async {
@@ -410,8 +384,6 @@ abstract final class AnalyzeDocument {
     final List<FieldSuggestionSet> pages = <FieldSuggestionSet>[];
     final List<int> cancelled = <int>[];
     final List<int> timedOut = <int>[];
-    final Map<int, ColorPathStageReport> colorPathReports =
-        <int, ColorPathStageReport>{};
     final Stopwatch clock = Stopwatch()..start();
     for (final DocumentAnalysisPage page in ordered) {
       if (watch.requested ||
@@ -420,30 +392,19 @@ abstract final class AnalyzeDocument {
         continue;
       }
       try {
-        final ({
-          FieldSuggestionSet envelope,
-          bool timedOut,
-          ColorPathStageReport? colorPath,
-        })
-        analyzed = await _analyzePage(
-          request,
-          page,
-          isCancelled,
-          watch,
-          geometryDetection,
-          rasterAnalysis,
-          colorPathComposition,
-          execution,
-          pageDeadline,
-          clock,
-        );
+        final ({FieldSuggestionSet envelope, bool timedOut}) analyzed =
+            await _analyzePage(
+              request,
+              page,
+              isCancelled,
+              watch,
+              execution,
+              pageDeadline,
+              clock,
+            );
         pages.add(analyzed.envelope);
         if (analyzed.timedOut) {
           timedOut.add(page.pageIndex);
-        }
-        final ColorPathStageReport? report = analyzed.colorPath;
-        if (report != null) {
-          colorPathReports[page.pageIndex] = report;
         }
       } on _PageCancelled {
         // The token flipped while this page was already running: the page
@@ -456,25 +417,14 @@ abstract final class AnalyzeDocument {
       pages: pages,
       cancelledPageIndexes: cancelled,
       timedOutPageIndexes: timedOut,
-      colorPathReports: colorPathReports,
     );
   }
 
-  static Future<
-    ({
-      FieldSuggestionSet envelope,
-      bool timedOut,
-      ColorPathStageReport? colorPath,
-    })
-  >
-  _analyzePage(
+  static Future<({FieldSuggestionSet envelope, bool timedOut})> _analyzePage(
     DocumentAnalysisRequest request,
     DocumentAnalysisPage page,
     PageCancellation? isCancelled,
     _CancellationWatch watch,
-    GeometryDetection geometryDetection,
-    RasterAnalysisBuilder rasterAnalysis,
-    ColorPathCompositionRunner colorPathComposition,
     RecognitionExecution execution,
     Duration pageDeadline,
     Stopwatch clock,
@@ -495,9 +445,9 @@ abstract final class AnalyzeDocument {
           PageAnalysisFailure.rasterization,
         );
       }
-      final _TightRaster tight;
+      final Uint8List tight;
       try {
-        tight = _tightRaster(rendered, isCancelled, page.pageIndex);
+        tight = _tightRgba(rendered, isCancelled, page.pageIndex);
       } on _PageCancelled {
         rethrow;
       } catch (_) {
@@ -508,134 +458,102 @@ abstract final class AnalyzeDocument {
       }
       rasterMs = _elapsed(clock, rasterStart);
 
+      final int detectStart = clock.elapsedMilliseconds;
+      final RasterPageStageOutcome detected = await _runStage(
+        RasterPageStageTask.detect(
+          pageIndex: page.pageIndex,
+          rgba: tight,
+          width: rendered.width,
+          height: rendered.height,
+          pageWidthPt: page.pageSizePt.width,
+          pageHeightPt: page.pageSizePt.height,
+          nativePdfFields: page.nativePdfFields,
+        ),
+        execution,
+        pageDeadline,
+        watch,
+      );
+      if (detected.isCancelled) {
+        throw const _PageCancelled();
+      }
+      timedOut = timedOut || detected.timedOut;
+      detectMs = _elapsed(clock, detectStart);
+      if (detected.isFailed) {
+        throw detected.failure!;
+      }
+      final FormFieldDetection detection = detected.detection!;
+      final TextMaskResult textMask = detected.textMask!;
+
+      if (watch.requested ||
+          (isCancelled != null && isCancelled(page.pageIndex))) {
+        // The field inventory is frozen but OCR has not run; no partial
+        // suggestion exists and the page stays pending.
+        throw const _PageCancelled();
+      }
+
       final int ocrStart = clock.elapsedMilliseconds;
       final _OcrStage ocr = await _runOcr(
         port: request.ocrPort,
-        image: tight.ocrImage,
+        image: _ocrImage(textMask, rendered.evidence),
         page: page,
       );
       ocrMs = _elapsed(clock, ocrStart);
 
       if (watch.requested ||
           (isCancelled != null && isCancelled(page.pageIndex))) {
-        // The page was cancelled during render or OCR; skipping the
-        // geometry/typing stage keeps the synchronous detector off this page.
+        // The page was cancelled during OCR; skipping the assembly keeps the
+        // typed list off this page.
         throw const _PageCancelled();
       }
 
-      final int detectStart = clock.elapsedMilliseconds;
-      final ColorPathOptions? colorOptions = request.colorPath;
-      final ColorPathPageInput? colorInput =
-          colorOptions != null && colorOptions.enabled
-          ? colorOptions.pages[page.pageIndex]
-          : null;
-      final RasterPageStageTask task = RasterPageStageTask(
-        pageIndex: page.pageIndex,
-        pixels: tight.pixels,
-        width: rendered.width,
-        height: rendered.height,
-        pageWidthPt: page.pageSizePt.width,
-        pageHeightPt: page.pageSizePt.height,
-        labels: ocr.labels,
-        ocrUsed: ocr.ocrUsed,
-        // With the switch off (or no page input) the stage task carries no
-        // colour request and the pre-T389E path is byte-identical.
-        colorPath: colorOptions != null && colorInput != null
-            ? ColorPathStageRequest(
-                rgba: colorInput.rgba,
-                widthPx: colorInput.widthPx,
-                heightPx: colorInput.heightPx,
-                nativePdfFields: colorInput.nativePdfFields,
-                inventoryConfig: colorOptions.inventoryConfig,
-                maskConfig: colorOptions.maskConfig,
-                typingConfig: colorOptions.typingConfig,
-              )
-            : null,
+      final int assembleStart = clock.elapsedMilliseconds;
+      final RasterPageStageOutcome assembled = await _runStage(
+        RasterPageStageTask.assemble(
+          pageIndex: page.pageIndex,
+          pageWidthPt: page.pageSizePt.width,
+          pageHeightPt: page.pageSizePt.height,
+          candidates: detection.fields,
+          labels: ocr.labels,
+          ocrUsed: ocr.ocrUsed,
+          pageContrastLow:
+              detection.maskAssessment.contrast < 0.35 &&
+              detection.reason != FormFieldDetectionReason.fieldCandidatesFound,
+        ),
+        execution,
+        pageDeadline,
+        watch,
       );
-      RasterPageStageOutcome work(RasterPageStageTask stageTask) {
-        return runRasterPageStage(
-          stageTask,
-          geometryDetection: geometryDetection,
-          rasterAnalysis: rasterAnalysis,
-          colorPathComposition: colorPathComposition,
-        );
-      }
-
-      final RasterPageStageOutcome outcome;
-      if (execution == RecognitionExecution.inline) {
-        outcome = work(task);
-      } else {
-        outcome = await runRasterPageStageOffIsolate(
-          task,
-          work: work,
-          deadline: pageDeadline,
-          cancellation: watch.signal,
-        );
-      }
-      if (outcome.isCancelled) {
-        // The runner ended the worker as soon as the caller cancelled; the
-        // page stays pending and produces no partial suggestion.
+      if (assembled.isCancelled) {
         throw const _PageCancelled();
       }
-      timedOut = outcome.timedOut;
-      if (outcome.isFailed) {
-        detectMs = _elapsed(clock, detectStart);
-        throw outcome.failure!;
+      timedOut = timedOut || assembled.timedOut;
+      detectMs += _elapsed(clock, assembleStart);
+      if (assembled.isFailed) {
+        throw assembled.failure!;
       }
-      List<Map<String, Object?>> suggestions = outcome.suggestions;
-      ColorPathStageReport? colorPath = outcome.colorPath;
+      final List<Map<String, Object?>> suggestions = assembled.suggestions;
       partialSuggestionCount = suggestions.length;
-      late FieldSuggestionSet envelope;
+      final FieldSuggestionSet envelope;
       try {
         envelope = _completeEnvelope(
           request,
           page,
           suggestions,
+          pageUncertain: detection.pageUncertain,
+          uncertaintyReason: detection.pageUncertain
+              ? _uncertaintyReason(detection)
+              : null,
           rasterMs: rasterMs,
           ocrMs: ocrMs,
-          detectMs: _elapsed(clock, detectStart),
+          detectMs: detectMs,
         );
       } catch (_) {
-        final List<Map<String, Object?>>? uncomposed =
-            outcome.uncomposedSuggestions;
-        if (uncomposed == null) {
-          detectMs = _elapsed(clock, detectStart);
-          throw PageAnalysisFailure.forCategory(
-            PageAnalysisFailure.internal,
-            suggestionCount: partialSuggestionCount,
-          );
-        }
-        // The colour path is additive. A merged list that the T057 validator
-        // rejects must not turn a valid page into `internal`/REC-002: keep the
-        // heuristic suggestions the page would have had without the colour
-        // path and record the structured reason.
-        suggestions = uncomposed;
-        partialSuggestionCount = suggestions.length;
-        colorPath =
-            (colorPath ??
-                    ColorPathStageReport.faulted(
-                      ColorPathFault.envelopeRejected,
-                    ))
-                .withFault(ColorPathFault.envelopeRejected);
-        try {
-          envelope = _completeEnvelope(
-            request,
-            page,
-            suggestions,
-            rasterMs: rasterMs,
-            ocrMs: ocrMs,
-            detectMs: _elapsed(clock, detectStart),
-          );
-        } catch (_) {
-          detectMs = _elapsed(clock, detectStart);
-          throw PageAnalysisFailure.forCategory(
-            PageAnalysisFailure.internal,
-            suggestionCount: partialSuggestionCount,
-          );
-        }
+        throw PageAnalysisFailure.forCategory(
+          PageAnalysisFailure.internal,
+          suggestionCount: partialSuggestionCount,
+        );
       }
-      detectMs = _elapsed(clock, detectStart);
-      return (envelope: envelope, timedOut: false, colorPath: colorPath);
+      return (envelope: envelope, timedOut: timedOut);
     } on _PageCancelled {
       rethrow;
     } on PageAnalysisFailure catch (failure) {
@@ -647,7 +565,6 @@ abstract final class AnalyzeDocument {
           _timings(rasterMs: rasterMs, ocrMs: ocrMs, detectMs: detectMs),
         ),
         timedOut: timedOut,
-        colorPath: null,
       );
     } catch (_) {
       return (
@@ -661,9 +578,56 @@ abstract final class AnalyzeDocument {
           _timings(rasterMs: rasterMs, ocrMs: ocrMs, detectMs: detectMs),
         ),
         timedOut: timedOut,
-        colorPath: null,
       );
     }
+  }
+
+  static Future<RasterPageStageOutcome> _runStage(
+    RasterPageStageTask task,
+    RecognitionExecution execution,
+    Duration pageDeadline,
+    _CancellationWatch watch,
+  ) async {
+    if (execution == RecognitionExecution.inline) {
+      return runRasterPageStage(task);
+    }
+    return runRasterPageStageOffIsolate(
+      task,
+      work: runRasterPageStage,
+      deadline: pageDeadline,
+      cancellation: watch.signal,
+    );
+  }
+
+  /// Builds the gray OCR image from the text mask of the same render.
+  static RasterImage _ocrImage(
+    TextMaskResult textMask,
+    CapabilityEvidence evidence,
+  ) {
+    return RasterImage(
+      bytes: textMask.toOcrInput().copyBytes(),
+      width: textMask.widthPx,
+      height: textMask.heightPx,
+      bytesPerRow: textMask.widthPx,
+      format: RasterFormat.gray8,
+      evidence: evidence,
+    );
+  }
+
+  /// Maps the mask outcome to a §1 uncertainty reason (contract §1).
+  static String _uncertaintyReason(FormFieldDetection detection) {
+    if (detection.maskAssessment.backgroundSource ==
+        FormFieldBackgroundSource.ambiguous) {
+      return 'structure';
+    }
+    if (detection.reason == FormFieldDetectionReason.insufficientEvidence) {
+      return 'low_contrast';
+    }
+    if (detection.reason == FormFieldDetectionReason.noAcceptableCandidates) {
+      return 'structure';
+    }
+    // Candidates exist but every one is below the detector's confidence gate.
+    return 'low_contrast';
   }
 
   /// Renders and validates the page raster. Every failure here is a
@@ -677,14 +641,16 @@ abstract final class AnalyzeDocument {
         sourceId: request.sourceId,
         pageIndex: page.pageIndex,
         scale: rasterScale,
-        format: RasterFormat.gray8,
+        // One render for the mask, the text mask and OCR: colour is an input
+        // signal of the mask, never a second pass.
+        format: RasterFormat.rgba8888,
       ),
     );
     final RasterSize expected = RasterSize.fromDisplaySize(
       widthPt: page.pageSizePt.width,
       heightPt: page.pageSizePt.height,
     );
-    if (image.format != RasterFormat.gray8 ||
+    if (image.format != RasterFormat.rgba8888 ||
         image.width != expected.widthPx ||
         image.height != expected.heightPx) {
       throw PageAnalysisFailure.forCategory(PageAnalysisFailure.rasterization);
@@ -692,33 +658,28 @@ abstract final class AnalyzeDocument {
     return image;
   }
 
-  /// Strips row padding and supplies the tight OCR image.
+  /// Strips row padding from the one RGBA render.
   ///
-  /// A port image that is already tight is passed to OCR unchanged. Passing
-  /// the same object preserves identity-keyed page-size lookups in the Android
-  /// raster adapter. A padded image must be rebuilt because OCR consumes one
-  /// tight grayscale byte per pixel; the new object intentionally has no
-  /// page-size entry, so the composed resolver fails closed instead of
-  /// guessing a page size.
-  ///
-  /// The returned pixels are the bytes-level input of the geometry/typing
-  /// stage, which takes ownership of them; the OCR image keeps its own buffer.
+  /// The tight bytes feed the mask builder and the text-mask builder; OCR
+  /// reads the text mask built from the same render, never a second render.
   ///
   /// The scanline loop consults [isCancelled] once per
   /// [_cancellationScanlineStride] rows and throws [_PageCancelled] between
   /// bands, so a token that flips while this page is already running stops the
   /// conversion instead of after the whole raster.
-  static _TightRaster _tightRaster(
+  static Uint8List _tightRgba(
     RasterImage source,
     PageCancellation? isCancelled,
     int pageIndex,
   ) {
     final int width = source.width;
     final int height = source.height;
-    final Uint8List pixels = Uint8List(width * height);
+    final int bytesPerPixel = source.format.bytesPerPixel;
+    final int tightStride = width * bytesPerPixel;
+    final Uint8List pixels = Uint8List(tightStride * height);
     final Uint8List sourceBytes = source.bytes;
     final int sourceStride = source.bytesPerRow;
-    if (isCancelled == null && sourceStride == width) {
+    if (isCancelled == null && sourceStride == tightStride) {
       // No token to observe and nothing to strip: one range copy.
       pixels.setRange(0, pixels.length, sourceBytes);
     } else {
@@ -728,29 +689,16 @@ abstract final class AnalyzeDocument {
             isCancelled(pageIndex)) {
           throw const _PageCancelled();
         }
-        final int target = row * width;
-        // The source row offset is the padded stride; it equals the tight
-        // width for an already-tight raster.
+        final int target = row * tightStride;
         pixels.setRange(
           target,
-          target + width,
+          target + tightStride,
           sourceBytes,
           row * sourceStride,
         );
       }
     }
-    final int tightBytesPerRow = width * source.format.bytesPerPixel;
-    final RasterImage ocrImage = source.bytesPerRow == tightBytesPerRow
-        ? source
-        : RasterImage(
-            bytes: Uint8List.fromList(pixels),
-            width: width,
-            height: height,
-            bytesPerRow: width,
-            format: RasterFormat.gray8,
-            evidence: source.evidence,
-          );
-    return _TightRaster(pixels, ocrImage);
+    return pixels;
   }
 
   static Future<_OcrStage> _runOcr({
@@ -879,6 +827,8 @@ abstract final class AnalyzeDocument {
     DocumentAnalysisRequest request,
     DocumentAnalysisPage page,
     List<Map<String, Object?>> suggestions, {
+    required bool pageUncertain,
+    required String? uncertaintyReason,
     required int rasterMs,
     required int ocrMs,
     required int detectMs,
@@ -893,8 +843,8 @@ abstract final class AnalyzeDocument {
       },
       'rotation': page.rotation,
       'status': FieldSuggestionSet.statusComplete,
-      'pageUncertain': false,
-      'uncertaintyReason': null,
+      'pageUncertain': pageUncertain,
+      'uncertaintyReason': uncertaintyReason,
       'failure': null,
       'suggestions': suggestions,
       'timings': <String, Object?>{
@@ -923,18 +873,6 @@ abstract final class AnalyzeDocument {
       evidenceClass: request.evidenceClass,
     );
   }
-}
-
-/// Tight grayscale pixels plus the OCR image for one rendered page.
-final class _TightRaster {
-  _TightRaster(this.pixels, this.ocrImage);
-
-  /// Row-major, one byte per pixel, `width * height` bytes, no padding.
-  final Uint8List pixels;
-
-  /// The tight image handed to OCR; identical to the port image when the port
-  /// already delivered a tight raster.
-  final RasterImage ocrImage;
 }
 
 /// OCR labels plus whether OCR actually ran for the page.

@@ -39,10 +39,11 @@ import 'package:crypto/crypto.dart' as crypto;
 import 'package:feldexa_core/feldexa_core.dart' show Rect;
 import 'package:feldexa_recognition/src/confidence.dart';
 import 'package:feldexa_recognition/src/geometry_detector.dart';
-import 'package:feldexa_recognition/src/photometric_quality.dart';
 import 'package:feldexa_recognition/src/raster.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+
+import '../../../tools/evaluation/legacy_baseline/photometric_quality.dart';
 
 /// A4 page display geometry (points), the committed reference geometry.
 const double _pageWidthPt = 595;

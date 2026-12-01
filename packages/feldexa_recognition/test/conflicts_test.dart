@@ -49,10 +49,6 @@ String _snapshot(ConflictGraph graph) {
   return '[$entries]#[$pairs]';
 }
 
-String _representatives(DuplicateCollapseResult result) {
-  return result.representatives.map((ConflictItem item) => item.id).join(',');
-}
-
 void main() {
   group('T055 conflict predicate', () {
     test('IoU of exactly 0.5 conflicts', () {
@@ -260,137 +256,6 @@ void main() {
     });
   });
 
-  group('T055 deterministic duplicate collapse', () {
-    test('same type and pass above IoU 0.98 collapses to the lowest id', () {
-      final ConflictItem a = _item('a', _rect(0, 0, 10, 10));
-      final ConflictItem b = _item('b', _rect(0, 0, 10, 10.125));
-
-      expect(ConflictDetector.iou(a.rect, b.rect), greaterThan(0.98));
-      expect(ExactDuplicateCollapser.areExactDuplicates(a, b), isTrue);
-      expect(ExactDuplicateCollapser.areExactDuplicates(b, a), isTrue);
-
-      final DuplicateCollapseResult result = ExactDuplicateCollapser.collapse(
-        <ConflictItem>[b, a],
-      );
-      expect(_representatives(result), 'a');
-      expect(result.representatives.length, 1);
-      expect(result.collapsedCount, 1);
-    });
-
-    test('a duplicate at exactly IoU 0.98 is retained', () {
-      final ConflictItem a = _item('a', _rect(0, 0, 100, 100));
-      final ConflictItem b = _item('b', _rect(0, 0, 100, 98));
-
-      // 98 / 100 is exactly representable on the 1/8 pt lattice and the
-      // contract threshold is strict: IoU > 0.98, so 0.98 itself is kept.
-      expect(ConflictDetector.iou(a.rect, b.rect), 0.98);
-      expect(ExactDuplicateCollapser.areExactDuplicates(a, b), isFalse);
-
-      final DuplicateCollapseResult result = ExactDuplicateCollapser.collapse(
-        <ConflictItem>[a, b],
-      );
-      expect(_representatives(result), 'a,b');
-      expect(result.collapsedCount, 0);
-    });
-
-    test('duplicates never collapse across types', () {
-      final ConflictItem text = _item('a', _rect(0, 0, 10, 10), type: 'text');
-      final ConflictItem number = _item(
-        'b',
-        _rect(0, 0, 10, 10.125),
-        type: 'number',
-      );
-
-      expect(ExactDuplicateCollapser.areExactDuplicates(text, number), isFalse);
-      final DuplicateCollapseResult result = ExactDuplicateCollapser.collapse(
-        <ConflictItem>[text, number],
-      );
-      expect(result.collapsedCount, 0);
-      expect(result.representatives.length, 2);
-    });
-
-    test('duplicates never collapse across detector passes', () {
-      final ConflictItem firstPass = _item(
-        'a',
-        _rect(0, 0, 10, 10),
-        detectorPass: 0,
-      );
-      final ConflictItem secondPass = _item(
-        'b',
-        _rect(0, 0, 10, 10.125),
-        detectorPass: 1,
-      );
-
-      expect(
-        ExactDuplicateCollapser.areExactDuplicates(firstPass, secondPass),
-        isFalse,
-      );
-      final DuplicateCollapseResult result = ExactDuplicateCollapser.collapse(
-        <ConflictItem>[firstPass, secondPass],
-      );
-      expect(result.collapsedCount, 0);
-      expect(result.representatives.length, 2);
-    });
-
-    test('the representative and count are independent of input order', () {
-      final DisplayRect rect = _rect(0, 0, 10, 10);
-      final List<ConflictItem> items = <ConflictItem>[
-        _item('z', rect),
-        _item('a', rect),
-        _item('m', rect),
-      ];
-
-      final DuplicateCollapseResult forward = ExactDuplicateCollapser.collapse(
-        items,
-      );
-      final DuplicateCollapseResult reversed = ExactDuplicateCollapser.collapse(
-        items.reversed.toList(),
-      );
-
-      expect(_representatives(forward), 'a');
-      expect(forward.collapsedCount, 2);
-      expect(_representatives(reversed), 'a');
-      expect(reversed.collapsedCount, 2);
-      expect(_representatives(forward), _representatives(reversed));
-      expect(() => forward.representatives.clear(), throwsUnsupportedError);
-    });
-
-    test('collapse does not chain through a non-duplicate pair', () {
-      final ConflictItem a = _item('a', _rect(0, 0, 100, 100));
-      final ConflictItem b = _item('b', _rect(0.25, 0, 100, 100));
-      final ConflictItem c = _item('c', _rect(1.125, 0, 100, 100));
-
-      // a~b and b~c are exact duplicates, but a~c is not (IoU <= 0.98).
-      expect(ExactDuplicateCollapser.areExactDuplicates(a, b), isTrue);
-      expect(ExactDuplicateCollapser.areExactDuplicates(b, c), isTrue);
-      expect(ExactDuplicateCollapser.areExactDuplicates(a, c), isFalse);
-
-      final DuplicateCollapseResult result = ExactDuplicateCollapser.collapse(
-        <ConflictItem>[c, b, a],
-      );
-      // The documented greedy rule keeps the lowest id and collapses only
-      // items that directly duplicate a retained representative.
-      expect(_representatives(result), 'a,c');
-      expect(result.collapsedCount, 1);
-    });
-
-    test('empty and single-item collapse results are complete', () {
-      final DuplicateCollapseResult empty = ExactDuplicateCollapser.collapse(
-        <ConflictItem>[],
-      );
-      expect(empty.representatives, isEmpty);
-      expect(empty.collapsedCount, 0);
-
-      final ConflictItem only = _item('only', _rect(0, 0, 10, 10));
-      final DuplicateCollapseResult single = ExactDuplicateCollapser.collapse(
-        <ConflictItem>[only],
-      );
-      expect(single.representatives.length, 1);
-      expect(identical(single.representatives.single, only), isTrue);
-      expect(single.collapsedCount, 0);
-    });
-  });
-
   group('T055 validation and determinism', () {
     test('an empty id is rejected content-free', () {
       expect(
@@ -433,10 +298,6 @@ void main() {
         () => ConflictDetector.detect(<ConflictItem>[first, second]),
         rejection,
       );
-      expect(
-        () => ExactDuplicateCollapser.collapse(<ConflictItem>[first, second]),
-        rejection,
-      );
     });
 
     test('non-finite rect values cannot enter the model', () {
@@ -476,30 +337,6 @@ void main() {
       final ConflictGraph reordered = ConflictDetector.detect(shuffled);
 
       expect(_snapshot(reordered), _snapshot(baseline));
-    });
-
-    test('duplicate collapse is independent of input order', () {
-      final List<ConflictItem> items = <ConflictItem>[
-        _item('d', _rect(0, 0, 10, 10), detectorPass: 1),
-        _item('c', _rect(0, 0, 10, 10)),
-        _item('b', _rect(0, 0, 10, 10.125), type: 'number'),
-        _item('a', _rect(0, 0, 10, 10.125)),
-      ];
-      final List<ConflictItem> shuffled = <ConflictItem>[
-        items[2],
-        items[0],
-        items[3],
-        items[1],
-      ];
-
-      final DuplicateCollapseResult baseline = ExactDuplicateCollapser.collapse(
-        items,
-      );
-      final DuplicateCollapseResult reordered =
-          ExactDuplicateCollapser.collapse(shuffled);
-
-      expect(_representatives(reordered), _representatives(baseline));
-      expect(reordered.collapsedCount, baseline.collapsedCount);
     });
   });
 }

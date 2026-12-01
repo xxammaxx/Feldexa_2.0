@@ -57,12 +57,13 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
-import 'package:feldexa_recognition/src/field_inventory.dart';
 import 'package:feldexa_recognition/src/geometry_detector.dart';
-import 'package:feldexa_recognition/src/photometric_quality.dart';
 import 'package:feldexa_recognition/src/raster.dart';
-import 'package:feldexa_recognition/src/structure_comparison.dart';
-import 'package:feldexa_recognition/src/type_inference.dart';
+
+import 'legacy_baseline/field_inventory.dart';
+import 'legacy_baseline/photometric_quality.dart';
+import 'legacy_baseline/structure_comparison.dart';
+import 'legacy_baseline/type_inference.dart';
 
 const int _schemaVersion = 1;
 const String _corpusId = 'field-inventory-synthetic-v1';

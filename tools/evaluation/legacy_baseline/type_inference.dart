@@ -1,3 +1,4 @@
+// ignore_for_file: depend_on_referenced_packages
 // T053 label proximity and keyword-driven type inference.
 //
 // Normative sources:
@@ -115,8 +116,8 @@ library;
 
 import 'dart:math' as math;
 
-import 'geometry_detector.dart';
-import 'suggestion_schema.dart';
+import 'package:feldexa_recognition/src/geometry_detector.dart';
+import 'package:feldexa_recognition/src/suggestion_schema.dart';
 
 /// Maximum Euclidean gap in points between a credible label and its candidate.
 ///
