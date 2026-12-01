@@ -45,29 +45,44 @@
 // 2. Structural evidence. A page whose paper and field areas share the same
 //    colour (a monochrome form) carries no photometric contrast. There the mask
 //    is built from printed structure: an enclosed light area is a hole of the
-//    dark-ink map, and a standalone horizontal ink rule contributes the blank
-//    band directly above it (the classic underlined field). A long rule that is
-//    part of a connected frame or grid is not treated as an underline, and an
-//    enclosed area that shares its frame with neighbouring cells (a table cell)
-//    is not a field. No line or frame is *required*: a page with neither
-//    photometric nor structural evidence yields an empty mask and an explicit
-//    uncertainty flag instead of a guess.
+//    dark-ink map, a standalone horizontal ink rule contributes the blank band
+//    directly above it (the classic underlined field), and a text run followed
+//    by a wide blank band that ends at further printed ink contributes that
+//    band (a label + whitespace field with no rule or frame). A long rule that
+//    is part of a connected frame or grid is not treated as an underline; an
+//    enclosed area whose frame is shared with different neighbouring holes is
+//    a table cell, and a grid cell is only dropped when its interior carries
+//    printed content (an empty fillable cell stays). Small enclosed glyph
+//    counters are dropped by a shape test. No line or frame is *required*: a
+//    label with whitespace is enough. A page with neither photometric nor
+//    label/whitespace/line structural evidence yields an empty mask and an
+//    explicit uncertainty flag instead of a guess.
 //
-// Colour is therefore an optional enrichment of the same mask: a coloured form
-// is detected photometrically, a monochrome form structurally, and a page
-// carrying both signals unions them.
+// Evidence combination. On a coloured form, photometric evidence is
+// authoritative when it exists (it already separates fillable areas from the
+// form background; the structural guess would add blank gaps inside printed
+// tables). On a paper/grey or ambiguous page the two evidence sources are
+// unioned per pixel, so a page carrying both signals keeps both. `provenance`
+// stores the per-pixel bits (`1` photometric, `2` structural, `3` both), which
+// is what makes `FormFieldCandidateEvidence.mixed` reachable.
 //
 // Filtering in preprocessing (not detection)
 // ------------------------------------------
 // To keep the mask a truthful "potential input area" map, the builder drops
 // evidence that cannot plausibly be fillable:
 //  * photometric components that touch the raster border (open page margins),
-//  * photometric components whose immediate ring does not match the measured
-//    form background (only meaningful for a coloured form; a white page margin
-//    or a table cell surrounded by black rules is dropped this way),
-//  * enclosed components smaller than `minEnclosedHoleAreaPt2` (glyph counters,
-//    raster noise),
-//  * table-cell holes whose frame is shared with a neighbouring hole.
+//  * photometric components whose immediate ring neither matches the measured
+//    form background nor encloses a proven framed field (a thin frame around a
+//    light interior is kept; a table cell is dropped only by the grid rule),
+//  * enclosed components smaller than `minEnclosedHoleAreaPt2` (raster noise),
+//  * small enclosed holes that are not thin rectangular frames (glyph
+//    counters such as o/e/a/0, which otherwise can pass the 4 pt checkbox
+//    gate once their scaled size reaches ~24 pt text),
+//  * grid cells whose interior carries printed content (printed tables);
+//    empty grid cells stay potential input areas,
+//  * whitespace bands that are not anchored by a compact text run on the left
+//    and by compact printed ink on the right, or that are already covered by
+//    hole/underline evidence.
 // All shape/size/aspect/ink decisions, duplicate collapse, ordering and ids are
 // the detector's job, so the same mask can be tested independently.
 //
@@ -75,11 +90,12 @@
 // element and an empty outside, so a 4 pt checkbox (about 11 px per side at
 // 200 DPI) survives while a one-pixel bridge does not.
 //
-// Uncertainty. [FormFieldMaskAssessment.reason] is `insufficientEvidence` when
-// the mask has no white pixel, `ambiguousBackground` when no single background
-// owns the page, and otherwise names the producing evidence. Weak contrast is
-// visible through [FormFieldMaskAssessment.contrast] (0..1); it never silently
-// becomes a field.
+// Uncertainty. [FormFieldMaskAssessment.reason] is `insufficientEvidence` for
+// an empty mask (whatever the background), `ambiguousBackground` for a non-empty
+// mask on a page whose interior is not one coherent form background, and
+// otherwise `fieldAreasFound`. The detector surfaces an ambiguous background as
+// `pageUncertain`. Weak contrast is visible through
+// [FormFieldMaskAssessment.contrast] (0..1); it never silently becomes a field.
 library;
 
 import 'dart:math' as math;
@@ -101,7 +117,10 @@ enum FormFieldBackgroundSource {
 }
 
 /// Which evidence produced the field mask.
-enum FormFieldMaskEvidence { none, photometric, structural }
+///
+/// [mixed] means the page carried both photometric and structural white pixels
+/// (reachable on paper/grey pages, where the two sources are unioned).
+enum FormFieldMaskEvidence { none, photometric, structural, mixed }
 
 /// Content-free outcome token for the assessment.
 enum FormFieldMaskReason {
@@ -148,6 +167,18 @@ final class FormFieldMaskConfig {
     this.minEnclosedHoleAreaPt2 = 9,
     this.gridNeighbourProbePt = 3,
     this.gridNeighbourMinSides = 2,
+    this.gridCellInkMinFraction = 0.005,
+    this.smallHoleMaxAreaPt2 = 400,
+    this.smallHoleRowSpanMinFraction = 0.75,
+    this.whitespaceBandMinWidthPt = 120,
+    this.whitespaceBandMaxWidthPt = 360,
+    this.whitespaceBandMinHeightPt = 12,
+    this.whitespaceRunMaxGapPt = 4,
+    this.whitespaceLabelMaxHeightPt = 22,
+    this.whitespaceLabelMaxWidthPt = 80,
+    this.whitespaceLabelMaxRunWidthPt = 100,
+    this.whitespaceLabelGapPt = 2,
+    this.whitespaceExistingMaskMaxOverlapFraction = 0.5,
     this.lineGapBridgePx = 2,
   }) : assert(printMarginPt >= 0),
        assert(backgroundBandFraction > 0 && backgroundBandFraction < 0.25),
@@ -184,6 +215,23 @@ final class FormFieldMaskConfig {
        assert(minEnclosedHoleAreaPt2 > 0),
        assert(gridNeighbourProbePt >= 1),
        assert(gridNeighbourMinSides >= 1 && gridNeighbourMinSides <= 4),
+       assert(gridCellInkMinFraction >= 0 && gridCellInkMinFraction <= 1),
+       assert(smallHoleMaxAreaPt2 > 0),
+       assert(
+         smallHoleRowSpanMinFraction > 0 && smallHoleRowSpanMinFraction <= 1,
+       ),
+       assert(whitespaceBandMinWidthPt > 0),
+       assert(whitespaceBandMaxWidthPt >= whitespaceBandMinWidthPt),
+       assert(whitespaceBandMinHeightPt > 0),
+       assert(whitespaceRunMaxGapPt >= 0),
+       assert(whitespaceLabelMaxHeightPt > 0),
+       assert(whitespaceLabelMaxWidthPt > 0),
+       assert(whitespaceLabelMaxRunWidthPt > 0),
+       assert(whitespaceLabelGapPt >= 0),
+       assert(
+         whitespaceExistingMaskMaxOverlapFraction >= 0 &&
+             whitespaceExistingMaskMaxOverlapFraction <= 1,
+       ),
        assert(lineGapBridgePx >= 0 && lineGapBridgePx <= 8);
 
   /// Page-edge band inside which an area wholly contained is print margin.
@@ -261,6 +309,52 @@ final class FormFieldMaskConfig {
   /// Number of hole sides that must show a neighbouring hole to drop a grid.
   final int gridNeighbourMinSides;
 
+  /// Minimum interior ink share for a grid cell to count as a printed cell.
+  ///
+  /// A grid cell below this share is an empty, fillable cell and stays in the
+  /// mask; a cell with printed content is a table cell and is dropped.
+  final double gridCellInkMinFraction;
+
+  /// Largest hole area (square points) subjected to the rectangularity test.
+  ///
+  /// Small enclosed areas are where glyph counters live; larger holes are
+  /// fields, table cells or boxes and are not tested this way.
+  final double smallHoleMaxAreaPt2;
+
+  /// Share of rows/columns that must span the hole bounding box for a small
+  /// hole to count as a rectangular (frame-like) area instead of a glyph
+  /// counter.
+  final double smallHoleRowSpanMinFraction;
+
+  /// Smallest label-adjacent whitespace band kept as a field, in points.
+  final double whitespaceBandMinWidthPt;
+
+  /// Largest label-adjacent whitespace band accepted, in points.
+  final double whitespaceBandMaxWidthPt;
+
+  /// Smallest height of a label-adjacent whitespace band, in points.
+  final double whitespaceBandMinHeightPt;
+
+  /// Largest horizontal gap inside one compact text run, in points.
+  final double whitespaceRunMaxGapPt;
+
+  /// Largest height of an ink component that anchors a text run, in points.
+  final double whitespaceLabelMaxHeightPt;
+
+  /// Largest width of an ink component that anchors a text run, in points.
+  final double whitespaceLabelMaxWidthPt;
+
+  /// Largest width of a text run that can anchor a whitespace band, in
+  /// points. A label is short; a sentence or a header row is not.
+  final double whitespaceLabelMaxRunWidthPt;
+
+  /// Gap between a text run and its whitespace band, in points.
+  final double whitespaceLabelGapPt;
+
+  /// Largest share of a whitespace band already covered by hole/underline
+  /// evidence before the band is suppressed as a duplicate.
+  final double whitespaceExistingMaskMaxOverlapFraction;
+
   /// Maximum collinear gap bridged inside one scan row/column, in pixels.
   final int lineGapBridgePx;
 
@@ -290,6 +384,7 @@ final class FormFieldMaskAssessment {
     required this.inkPixelCount,
     required this.enclosedHoleCount,
     required this.underlineCount,
+    required this.whitespaceBandCount,
     required this.pagePixelCount,
   });
 
@@ -336,6 +431,9 @@ final class FormFieldMaskAssessment {
   /// Standalone underline bands kept as potential input areas.
   final int underlineCount;
 
+  /// Label-adjacent whitespace bands kept as potential input areas.
+  final int whitespaceBandCount;
+
   /// Total raster pixel count.
   final int pagePixelCount;
 
@@ -370,6 +468,7 @@ final class FormFieldMaskAssessment {
     'inkPixelCount': inkPixelCount,
     'enclosedHoleCount': enclosedHoleCount,
     'underlineCount': underlineCount,
+    'whitespaceBandCount': whitespaceBandCount,
     'pagePixelCount': pagePixelCount,
   };
 }
@@ -391,9 +490,9 @@ final class FormFieldMask {
     required Uint8List provenance,
     required Uint8List inkPixels,
     required this.assessment,
-  }) : pixels = Uint8List.fromList(pixels),
-       provenance = Uint8List.fromList(provenance),
-       inkPixels = Uint8List.fromList(inkPixels);
+  }) : _pixels = Uint8List.fromList(pixels),
+       _provenance = Uint8List.fromList(provenance),
+       _inkPixels = Uint8List.fromList(inkPixels);
 
   /// Zero-based page index.
   final int pageIndex;
@@ -410,14 +509,18 @@ final class FormFieldMask {
   /// Page height in display points.
   final double pageHeightPt;
 
+  final Uint8List _pixels;
+  final Uint8List _provenance;
+  final Uint8List _inkPixels;
+
   /// Row-major field mask; each byte is `0` or `1`.
-  final Uint8List pixels;
+  late final Uint8List pixels = _pixels.asUnmodifiableView();
 
   /// Row-major evidence provenance; each byte is `0`, `1`, `2` or `3`.
-  final Uint8List provenance;
+  late final Uint8List provenance = _provenance.asUnmodifiableView();
 
   /// Row-major dark-ink map; each byte is `0` or `1`.
-  final Uint8List inkPixels;
+  late final Uint8List inkPixels = _inkPixels.asUnmodifiableView();
 
   /// Page-level evidence.
   final FormFieldMaskAssessment assessment;
@@ -425,8 +528,8 @@ final class FormFieldMask {
   /// Number of white (potential input area) pixels.
   int get fieldPixelCount {
     int count = 0;
-    for (int i = 0; i < pixels.length; i++) {
-      if (pixels[i] != 0) {
+    for (int i = 0; i < _pixels.length; i++) {
+      if (_pixels[i] != 0) {
         count++;
       }
     }
@@ -438,14 +541,15 @@ final class FormFieldMask {
     if (x < 0 || y < 0 || x >= widthPx || y >= heightPx) {
       return false;
     }
-    return pixels[y * widthPx + x] != 0;
+    return _pixels[y * widthPx + x] != 0;
   }
 
   /// A stable, content-free fingerprint of the mask bytes and geometry.
   ///
-  /// FNV-1a over the field mask plus the page geometry and provenance counts.
-  /// Equal inputs produce equal fingerprints; this is an identity aid for
-  /// tests and reports, not a security primitive.
+  /// FNV-1a over the field mask, the provenance, the ink map, the raster and
+  /// display-page geometry and the page index. Equal inputs produce equal
+  /// fingerprints; this is an identity aid for tests and reports, not a
+  /// security primitive.
   int get fingerprint {
     int hash = 0x811c9dc5;
     void mix(int value) {
@@ -453,18 +557,32 @@ final class FormFieldMask {
       hash = (hash * 0x01000193) & 0xffffffff;
     }
 
-    for (final int byte in pixels) {
+    for (final int byte in _pixels) {
       mix(byte);
     }
-    for (final int byte in provenance) {
+    for (final int byte in _provenance) {
       mix(byte);
+    }
+    for (final int byte in _inkPixels) {
+      mix(byte);
+    }
+    final ByteData geometry = ByteData(16)
+      ..setFloat64(0, pageWidthPt)
+      ..setFloat64(8, pageHeightPt);
+    for (int i = 0; i < geometry.lengthInBytes; i++) {
+      mix(geometry.getUint8(i));
     }
     for (final int byte in <int>[
       pageIndex & 0xff,
+      (pageIndex >> 8) & 0xff,
       widthPx & 0xff,
       (widthPx >> 8) & 0xff,
+      (widthPx >> 16) & 0xff,
+      (widthPx >> 24) & 0xff,
       heightPx & 0xff,
       (heightPx >> 8) & 0xff,
+      (heightPx >> 16) & 0xff,
+      (heightPx >> 24) & 0xff,
     ]) {
       mix(byte);
     }
@@ -592,6 +710,7 @@ final class FormFieldMaskBuilder {
     final Uint8List photometricKept = _retainPhotometric(
       photometric,
       rgba: rgba,
+      ink: ink,
       width: widthPx,
       height: heightPx,
       pageWidthPt: pageWidthPt,
@@ -618,28 +737,35 @@ final class FormFieldMaskBuilder {
         photometricCount++;
       }
     }
-    // Photometric evidence is authoritative when it exists: a coloured form
-    // already separates its fillable areas from the form background, and adding
-    // the structural guess would only add blank gaps inside printed tables.
-    // Structural evidence is the adaptive *preprocessing* input for pages where
-    // photometry has no contrast to offer (monochrome paper). It is the same
-    // mask and the same detector in both cases, never a second field generator.
-    final bool useStructural = photometricCount == 0;
+    // On a coloured form with photometric evidence, photometry is
+    // authoritative: it already separates fillable areas from the form
+    // background, and adding the structural guess would only add blank gaps
+    // inside printed tables. Everywhere else (paper, grey, ambiguous) the two
+    // evidence sources are unioned per pixel, so a page carrying both signals
+    // keeps both and `provenance` can be `3` (mixed). This is one mask and one
+    // detector, never a second field generator.
+    final bool colouredForm =
+        stats.backgroundSource == FormFieldBackgroundSource.colouredForm;
+    final bool useStructural = !colouredForm || photometricCount == 0;
     final Uint8List combined = Uint8List(pixelCount);
     final Uint8List provenance = Uint8List(pixelCount);
     int structuralCount = 0;
     for (int i = 0; i < pixelCount; i++) {
       final bool photo = photometricKept[i] != 0;
-      final bool struct = useStructural && structural.pixels[i] != 0;
-      if (struct) {
+      final bool structuralPixel = useStructural && structural.pixels[i] != 0;
+      if (structuralPixel) {
         structuralCount++;
       }
+      int value = 0;
       if (photo) {
+        value |= 1;
+      }
+      if (structuralPixel) {
+        value |= 2;
+      }
+      if (value != 0) {
         combined[i] = 1;
-        provenance[i] = 1;
-      } else if (struct) {
-        combined[i] = 1;
-        provenance[i] = 2;
+        provenance[i] = value;
       }
     }
     final Uint8List pixels = _open(
@@ -658,7 +784,9 @@ final class FormFieldMaskBuilder {
     final bool hasPhoto = photometricCount > 0;
     final bool hasStruct = structuralCount > 0;
     final FormFieldMaskEvidence evidence;
-    if (hasPhoto) {
+    if (hasPhoto && hasStruct) {
+      evidence = FormFieldMaskEvidence.mixed;
+    } else if (hasPhoto) {
       evidence = FormFieldMaskEvidence.photometric;
     } else if (hasStruct) {
       evidence = FormFieldMaskEvidence.structural;
@@ -666,11 +794,15 @@ final class FormFieldMaskBuilder {
       evidence = FormFieldMaskEvidence.none;
     }
 
+    // An empty mask is insufficient evidence whatever the background; an
+    // ambiguous interior only names a *non-empty* mask's uncertainty. The
+    // assessment keeps the background source in both cases, and the detector
+    // propagates an ambiguous background to `pageUncertain`.
     final FormFieldMaskReason reason;
-    if (stats.backgroundSource == FormFieldBackgroundSource.ambiguous) {
-      reason = FormFieldMaskReason.ambiguousBackground;
-    } else if (fieldCount == 0) {
+    if (fieldCount == 0) {
       reason = FormFieldMaskReason.insufficientEvidence;
+    } else if (stats.backgroundSource == FormFieldBackgroundSource.ambiguous) {
+      reason = FormFieldMaskReason.ambiguousBackground;
     } else {
       reason = FormFieldMaskReason.fieldAreasFound;
     }
@@ -708,6 +840,7 @@ final class FormFieldMaskBuilder {
         inkPixelCount: inkCount,
         enclosedHoleCount: structural.holeCount,
         underlineCount: structural.underlineCount,
+        whitespaceBandCount: structural.whitespaceCount,
         pagePixelCount: pixelCount,
       ),
     );
@@ -844,7 +977,37 @@ final class FormFieldMaskBuilder {
     int holeCount = 0;
     for (int label = 0; label < holes.components.length; label++) {
       final _Component component = holes.components[label];
-      if (component.pixelCount < minHoleAreaPx || gridHoles.contains(label)) {
+      if (component.pixelCount < minHoleAreaPx) {
+        continue;
+      }
+      // A grid cell with printed content is a table cell. An empty grid cell
+      // is a fillable table cell and stays: `gridCellInkMinFraction` is the
+      // measured content gate, not a neighbourhood-only verdict.
+      if (gridHoles.contains(label) &&
+          _inkFractionInBox(
+                minX: component.minX,
+                minY: component.minY,
+                maxX: component.maxX,
+                maxY: component.maxY,
+                ink: ink,
+                width: width,
+              ) >=
+              config.gridCellInkMinFraction) {
+        continue;
+      }
+      // Small enclosed areas are glyph counters unless they are rectangular
+      // enough to be a frame. This is the text-size-independent guard against
+      // a 24-32 pt counter passing the detector's 4 pt checkbox gate.
+      final double areaPt2 =
+          component.pixelCount / (pixelsPerPtX * pixelsPerPtY);
+      if (areaPt2 <= config.smallHoleMaxAreaPt2 &&
+          !_spansBoundingBox(
+            component: component,
+            holes: holes,
+            label: label,
+            width: width,
+            minFraction: config.smallHoleRowSpanMinFraction,
+          )) {
         continue;
       }
       holeCount++;
@@ -901,6 +1064,22 @@ final class FormFieldMaskBuilder {
       underlineCount++;
     }
 
+    // Label + whitespace evidence: a compact text run followed by a wide blank
+    // band that ends at further compact printed ink. No line or frame is
+    // involved. Section headers (no right boundary) and table header gaps (a
+    // tall rule as right boundary) are rejected by construction.
+    final int whitespaceCount = _addWhitespaceBands(
+      output: output,
+      ink: ink,
+      inkComponents: inkComponents,
+      luminance: luminance,
+      inkCeiling: inkCeiling,
+      width: width,
+      height: height,
+      minPixelsPerPt: minPixelsPerPt,
+      config: config,
+    );
+
     for (int i = 0; i < pixelCount; i++) {
       if (ink[i] != 0) {
         output[i] = 0;
@@ -910,12 +1089,315 @@ final class FormFieldMaskBuilder {
       pixels: output,
       holeCount: holeCount,
       underlineCount: underlineCount,
+      whitespaceCount: whitespaceCount,
     );
+  }
+
+  /// Adds label-adjacent whitespace bands and returns how many were kept.
+  static int _addWhitespaceBands({
+    required Uint8List output,
+    required Uint8List ink,
+    required _LabeledMask inkComponents,
+    required Uint8List luminance,
+    required int inkCeiling,
+    required int width,
+    required int height,
+    required double minPixelsPerPt,
+    required FormFieldMaskConfig config,
+  }) {
+    final int runGapPx = math.max(
+      0,
+      (config.whitespaceRunMaxGapPt * minPixelsPerPt).round(),
+    );
+    final int labelGapPx = math.max(
+      1,
+      (config.whitespaceLabelGapPt * minPixelsPerPt).round(),
+    );
+    final int minBandWidthPx = math.max(
+      1,
+      (config.whitespaceBandMinWidthPt * minPixelsPerPt).round(),
+    );
+    final int maxBandWidthPx = math.max(
+      minBandWidthPx,
+      (config.whitespaceBandMaxWidthPt * minPixelsPerPt).round(),
+    );
+    final int minBandHeightPx = math.max(
+      1,
+      (config.whitespaceBandMinHeightPt * minPixelsPerPt).round(),
+    );
+    final int maxLabelHeightPx = math.max(
+      1,
+      (config.whitespaceLabelMaxHeightPt * minPixelsPerPt).round(),
+    );
+    final int maxLabelWidthPx = math.max(
+      1,
+      (config.whitespaceLabelMaxWidthPt * minPixelsPerPt).round(),
+    );
+    final int maxRunWidthPx = math.max(
+      1,
+      (config.whitespaceLabelMaxRunWidthPt * minPixelsPerPt).round(),
+    );
+
+    // Compact ink components only: glyphs, short words, checkbox frames.
+    // Horizontal rules are too flat and vertical rules are too tall.
+    final List<_Component> compact = <_Component>[];
+    for (final _Component component in inkComponents.components) {
+      if (component.heightPx > maxLabelHeightPx ||
+          component.widthPx > maxLabelWidthPx) {
+        continue;
+      }
+      compact.add(component);
+    }
+    compact.sort((_Component a, _Component b) {
+      final int byX = a.minX.compareTo(b.minX);
+      return byX != 0 ? byX : a.minY.compareTo(b.minY);
+    });
+
+    // Union components into horizontal text runs: overlapping rows and a
+    // horizontal gap no wider than a word space.
+    final List<int> parent = List<int>.generate(compact.length, (int i) => i);
+    int find(int value) {
+      int root = value;
+      while (parent[root] != root) {
+        root = parent[root];
+      }
+      while (parent[value] != root) {
+        final int next = parent[value];
+        parent[value] = root;
+        value = next;
+      }
+      return root;
+    }
+
+    for (int i = 0; i < compact.length; i++) {
+      final _Component a = compact[i];
+      for (int j = i + 1; j < compact.length; j++) {
+        final _Component b = compact[j];
+        if (b.minX > a.maxX + runGapPx) {
+          break;
+        }
+        if (b.maxX < a.minX - runGapPx) {
+          continue;
+        }
+        final int overlap =
+            (a.maxY < b.maxY ? a.maxY : b.maxY) -
+            (a.minY > b.minY ? a.minY : b.minY) +
+            1;
+        final int shorter = math.min(a.heightPx, b.heightPx);
+        if (overlap * 2 < shorter) {
+          continue;
+        }
+        final int gap = b.minX > a.maxX
+            ? b.minX - a.maxX - 1
+            : (a.minX > b.maxX ? a.minX - b.maxX - 1 : 0);
+        if (gap <= runGapPx) {
+          final int rootA = find(i);
+          final int rootB = find(j);
+          if (rootA != rootB) {
+            parent[rootB] = rootA;
+          }
+        }
+      }
+    }
+
+    // Materialise one run per root.
+    final Map<int, _TextRun> runs = <int, _TextRun>{};
+    final List<int> runOfCompact = List<int>.filled(compact.length, -1);
+    for (int i = 0; i < compact.length; i++) {
+      final _Component component = compact[i];
+      final int root = find(i);
+      runOfCompact[i] = root;
+      final _TextRun? existing = runs[root];
+      if (existing == null) {
+        runs[root] = _TextRun(
+          minX: component.minX,
+          minY: component.minY,
+          maxX: component.maxX,
+          maxY: component.maxY,
+        );
+      } else {
+        existing
+          ..minX = math.min(existing.minX, component.minX)
+          ..minY = math.min(existing.minY, component.minY)
+          ..maxX = math.max(existing.maxX, component.maxX)
+          ..maxY = math.max(existing.maxY, component.maxY);
+      }
+    }
+    // Map an ink component label back to its compact index, so a right-hand
+    // boundary can be resolved to its whole text run.
+    final Map<int, int> compactIndexByLabel = <int, int>{
+      for (int i = 0; i < compact.length; i++) compact[i].label: i,
+    };
+
+    int kept = 0;
+    for (final _TextRun run in runs.values) {
+      if (run.maxX - run.minX + 1 > maxRunWidthPx) {
+        continue;
+      }
+      final int startX = run.maxX + 1 + labelGapPx;
+      if (startX >= width) {
+        continue;
+      }
+      // Right boundary: the first printed ink to the right, searched only in
+      // the text-row band. The label's own descent row cannot create one.
+      int rightEdge = -1;
+      int rightLabel = -1;
+      final int searchEnd = math.min(width - 1, startX + maxBandWidthPx);
+      for (int x = startX; x <= searchEnd; x++) {
+        bool found = false;
+        for (int y = run.minY; y <= run.maxY; y++) {
+          final int index = y * width + x;
+          if (ink[index] != 0) {
+            rightLabel = inkComponents.labels[index];
+            found = true;
+            break;
+          }
+        }
+        if (found) {
+          rightEdge = x;
+          break;
+        }
+      }
+      if (rightEdge < 0 || rightLabel < 0) {
+        continue;
+      }
+      final int bandWidthPx = rightEdge - startX;
+      if (bandWidthPx < minBandWidthPx) {
+        continue;
+      }
+      // The right boundary must be compact printed ink (a unit, a hint or a
+      // checkbox), not a frame/grid side.
+      final _Component boundary = inkComponents.components[rightLabel];
+      if (boundary.heightPx > maxLabelHeightPx ||
+          boundary.widthPx > maxLabelWidthPx) {
+        continue;
+      }
+      final int? boundaryCompact = compactIndexByLabel[rightLabel];
+      if (boundaryCompact == null) {
+        continue;
+      }
+      final _TextRun boundaryRun = runs[runOfCompact[boundaryCompact]]!;
+      if (boundaryRun.maxX - boundaryRun.minX + 1 > maxRunWidthPx) {
+        continue;
+      }
+      final int bandTop = run.minY;
+      final int bandBottom = math.min(
+        height - 1,
+        run.minY +
+            (minBandHeightPx > run.maxY - run.minY + 1
+                ? minBandHeightPx
+                : run.maxY - run.minY + 1) -
+            1,
+      );
+      int blankPixels = 0;
+      int alreadyMasked = 0;
+      bool blocked = false;
+      for (int y = bandTop; y <= bandBottom && !blocked; y++) {
+        final int row = y * width;
+        for (int x = startX; x < rightEdge; x++) {
+          final int index = row + x;
+          if (ink[index] != 0 || luminance[index] < inkCeiling) {
+            blocked = true;
+            break;
+          }
+          blankPixels++;
+          if (output[index] != 0) {
+            alreadyMasked++;
+          }
+        }
+      }
+      if (blocked || blankPixels == 0) {
+        continue;
+      }
+      if (alreadyMasked / blankPixels >
+          config.whitespaceExistingMaskMaxOverlapFraction) {
+        continue;
+      }
+      for (int y = bandTop; y <= bandBottom; y++) {
+        final int row = y * width;
+        for (int x = startX; x < rightEdge; x++) {
+          output[row + x] = 1;
+        }
+      }
+      kept++;
+    }
+    return kept;
+  }
+
+  /// Ink share inside a half-open bounding box.
+  static double _inkFractionInBox({
+    required int minX,
+    required int minY,
+    required int maxX,
+    required int maxY,
+    required Uint8List ink,
+    required int width,
+  }) {
+    final int area = (maxX - minX + 1) * (maxY - minY + 1);
+    if (area <= 0) {
+      return 0;
+    }
+    int inkCount = 0;
+    for (int y = minY; y <= maxY; y++) {
+      final int row = y * width;
+      for (int x = minX; x <= maxX; x++) {
+        if (ink[row + x] != 0) {
+          inkCount++;
+        }
+      }
+    }
+    return inkCount / area;
+  }
+
+  /// Whether a small hole is rectangular enough to be a frame, not a counter.
+  ///
+  /// Rows (and columns) of an axis-aligned rectangle span its bounding box
+  /// almost fully; the rows of an elliptical glyph counter do not.
+  static bool _spansBoundingBox({
+    required _Component component,
+    required _LabeledMask holes,
+    required int label,
+    required int width,
+    required double minFraction,
+  }) {
+    final int boxWidth = component.widthPx;
+    final int boxHeight = component.heightPx;
+    if (boxWidth <= 0 || boxHeight <= 0) {
+      return false;
+    }
+    int spanningRows = 0;
+    for (int y = component.minY; y <= component.maxY; y++) {
+      final int row = y * width;
+      int count = 0;
+      for (int x = component.minX; x <= component.maxX; x++) {
+        if (holes.labels[row + x] == label) {
+          count++;
+        }
+      }
+      if (count >= 0.9 * boxWidth) {
+        spanningRows++;
+      }
+    }
+    int spanningColumns = 0;
+    for (int x = component.minX; x <= component.maxX; x++) {
+      int count = 0;
+      for (int y = component.minY; y <= component.maxY; y++) {
+        if (holes.labels[y * width + x] == label) {
+          count++;
+        }
+      }
+      if (count >= 0.9 * boxHeight) {
+        spanningColumns++;
+      }
+    }
+    return spanningRows / boxHeight >= minFraction &&
+        spanningColumns / boxWidth >= minFraction;
   }
 
   static Uint8List _retainPhotometric(
     Uint8List mask, {
     required Uint8List rgba,
+    required Uint8List ink,
     required int width,
     required int height,
     required double pageWidthPt,
@@ -925,8 +1407,6 @@ final class FormFieldMaskBuilder {
   }) {
     final _LabeledMask labeled = _connectedComponents(mask, width, height);
     final Uint8List kept = Uint8List(mask.length);
-    final bool coloured =
-        stats.backgroundSource == FormFieldBackgroundSource.colouredForm;
     final double pixelsPerPt = math.min(
       width / pageWidthPt,
       height / pageHeightPt,
@@ -938,6 +1418,29 @@ final class FormFieldMaskBuilder {
     final int toleranceSquared =
         (config.ringBackgroundTolerance * config.ringBackgroundTolerance)
             .round();
+    final int maxLineThicknessPx = math.max(
+      1,
+      (config.maxLineThicknessPt * pixelsPerPt).round(),
+    );
+    final int probePx = math.max(
+      1,
+      (config.gridNeighbourProbePt * pixelsPerPt).round(),
+    );
+    // Enclosed ink holes and grid membership are needed on every background,
+    // not only on a coloured form: a white framed field on grey paper must be
+    // distinguished from a white table cell there too.
+    final _LabeledMask holes = _enclosedHoles(ink, width, height);
+    final _LabeledMask inkComponents = _connectedComponents(ink, width, height);
+    final Set<int> gridHoles = _gridHoleIds(
+      holes,
+      width: width,
+      height: height,
+      probePx: probePx,
+      lineThicknessPx: maxLineThicknessPx,
+      minSides: config.gridNeighbourMinSides,
+    );
+    final int frameProbePx = math.max(1, probePx + 2 * maxLineThicknessPx);
+    final int frameMarginPx = 2 * maxLineThicknessPx + 2;
     for (int label = 0; label < labeled.components.length; label++) {
       final _Component component = labeled.components[label];
       if (component.minX <= 0 ||
@@ -946,19 +1449,66 @@ final class FormFieldMaskBuilder {
           component.maxY >= height - 1) {
         continue;
       }
-      if (coloured &&
-          !_ringMatchesBackground(
-            component: component,
-            rgba: rgba,
+      final bool ringMatches = _ringMatchesBackground(
+        component: component,
+        rgba: rgba,
+        width: width,
+        height: height,
+        ringPixels: ringPixels,
+        backgroundRed: stats.backgroundRed,
+        backgroundGreen: stats.backgroundGreen,
+        backgroundBlue: stats.backgroundBlue,
+        toleranceSquared: toleranceSquared,
+        minFraction: config.ringBackgroundMinFraction,
+      );
+      bool keep = ringMatches;
+      if (!ringMatches) {
+        // A framed input area has a light interior enclosed by the ink map;
+        // its ring is the frame, not the form background. Keep it unless the
+        // enclosing structure proves a printed table cell. This is the
+        // frame-vs-cell decision, not "ring must match background".
+        final int holeLabel = _holeLabelAt(
+          component: component,
+          componentLabel: label,
+          labeled: labeled,
+          holes: holes,
+          width: width,
+        );
+        if (holeLabel >= 0) {
+          final _Component hole = holes.components[holeLabel];
+          // The hole must be enclosed by one tight, standalone frame. A table
+          // cell is enclosed by the whole grid, whose ink bounding box is much
+          // larger than the cell; that is the frame-vs-cell decision.
+          final int frameLabel = _enclosingInkLabel(
+            hole: hole,
+            ink: ink,
+            inkComponents: inkComponents,
             width: width,
             height: height,
-            ringPixels: ringPixels,
-            backgroundRed: stats.backgroundRed,
-            backgroundGreen: stats.backgroundGreen,
-            backgroundBlue: stats.backgroundBlue,
-            toleranceSquared: toleranceSquared,
-            minFraction: config.ringBackgroundMinFraction,
-          )) {
+            probePx: frameProbePx,
+          );
+          bool tightFrame = false;
+          if (frameLabel >= 0) {
+            final _Component frame = inkComponents.components[frameLabel];
+            tightFrame =
+                frame.widthPx <= hole.widthPx + 2 * frameMarginPx &&
+                frame.heightPx <= hole.heightPx + 2 * frameMarginPx;
+          }
+          final bool printedGridCell =
+              gridHoles.contains(holeLabel) &&
+              _inkFractionInBox(
+                    minX: hole.minX,
+                    minY: hole.minY,
+                    maxX: hole.maxX,
+                    maxY: hole.maxY,
+                    ink: ink,
+                    width: width,
+                  ) >=
+                  config.gridCellInkMinFraction;
+          keep = tightFrame && !printedGridCell;
+        }
+      }
+      if (!keep) {
         continue;
       }
       for (int y = component.minY; y <= component.maxY; y++) {
@@ -971,6 +1521,92 @@ final class FormFieldMaskBuilder {
       }
     }
     return kept;
+  }
+
+  /// The enclosed-hole label under a photometric component, or `-1`.
+  ///
+  /// Only pixels that belong to the component are inspected: the bounding box
+  /// can contain printed ink and its glyph counters, which are not this
+  /// component's location.
+  static int _holeLabelAt({
+    required _Component component,
+    required int componentLabel,
+    required _LabeledMask labeled,
+    required _LabeledMask holes,
+    required int width,
+  }) {
+    for (int y = component.minY; y <= component.maxY; y++) {
+      final int row = y * width;
+      for (int x = component.minX; x <= component.maxX; x++) {
+        final int index = row + x;
+        if (labeled.labels[index] != componentLabel) {
+          continue;
+        }
+        final int label = holes.labels[index];
+        if (label >= 0) {
+          return label;
+        }
+      }
+    }
+    return -1;
+  }
+
+  /// The single ink component enclosing a hole on all four sides, or `-1`.
+  ///
+  /// A standalone frame touches the hole on every side with the same ink
+  /// component. A hole inside a grid also does, but that component's bounding
+  /// box spans the grid; the caller compares the extents.
+  static int _enclosingInkLabel({
+    required _Component hole,
+    required Uint8List ink,
+    required _LabeledMask inkComponents,
+    required int width,
+    required int height,
+    required int probePx,
+  }) {
+    final int centerX = (hole.minX + hole.maxX) ~/ 2;
+    final int centerY = (hole.minY + hole.maxY) ~/ 2;
+    final List<int> labels = <int>[];
+    void addLabel(int x, int y) {
+      if (x < 0 || y < 0 || x >= width || y >= height) {
+        return;
+      }
+      final int index = y * width + x;
+      if (ink[index] == 0) {
+        return;
+      }
+      final int label = inkComponents.labels[index];
+      if (label >= 0 && !labels.contains(label)) {
+        labels.add(label);
+      }
+    }
+
+    for (int d = 1; d <= probePx; d++) {
+      if (hole.minX - d >= 0 && ink[centerY * width + hole.minX - d] != 0) {
+        addLabel(hole.minX - d, centerY);
+        break;
+      }
+    }
+    for (int d = 1; d <= probePx; d++) {
+      if (hole.maxX + d < width && ink[centerY * width + hole.maxX + d] != 0) {
+        addLabel(hole.maxX + d, centerY);
+        break;
+      }
+    }
+    for (int d = 1; d <= probePx; d++) {
+      if (hole.minY - d >= 0 && ink[(hole.minY - d) * width + centerX] != 0) {
+        addLabel(centerX, hole.minY - d);
+        break;
+      }
+    }
+    for (int d = 1; d <= probePx; d++) {
+      if (hole.maxY + d < height &&
+          ink[(hole.maxY + d) * width + centerX] != 0) {
+        addLabel(centerX, hole.maxY + d);
+        break;
+      }
+    }
+    return labels.length == 1 ? labels.single : -1;
   }
 
   static bool _ringMatchesBackground({
@@ -1296,6 +1932,7 @@ final class FormFieldMaskBuilder {
         }
         components.add(
           _Component(
+            label: label,
             minX: minX,
             minY: minY,
             maxX: maxX,
@@ -1688,6 +2325,7 @@ final class _ImageStats {
 
 final class _Component {
   const _Component({
+    required this.label,
     required this.minX,
     required this.minY,
     required this.maxX,
@@ -1695,6 +2333,7 @@ final class _Component {
     required this.pixelCount,
   });
 
+  final int label;
   final int minX;
   final int minY;
   final int maxX;
@@ -1718,9 +2357,26 @@ final class _StructuralResult {
     required this.pixels,
     required this.holeCount,
     required this.underlineCount,
+    required this.whitespaceCount,
   });
 
   final Uint8List pixels;
   final int holeCount;
   final int underlineCount;
+  final int whitespaceCount;
+}
+
+/// One horizontal run of compact ink components (a label, word or hint).
+final class _TextRun {
+  _TextRun({
+    required this.minX,
+    required this.minY,
+    required this.maxX,
+    required this.maxY,
+  });
+
+  int minX;
+  int minY;
+  int maxX;
+  int maxY;
 }

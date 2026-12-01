@@ -62,7 +62,7 @@ void main() {
       expect(byte == 0 || byte == 1, isTrue);
     }
     for (final int byte in mask.provenance) {
-      expect(byte >= 0 && byte <= 2, isTrue);
+      expect(byte >= 0 && byte <= 3, isTrue);
     }
     expect(mask.isFieldPixel(page.pixelX(340), page.pixelY(156)), isTrue);
     expect(mask.isFieldPixel(page.pixelX(20), page.pixelY(20)), isFalse);
@@ -260,6 +260,240 @@ void main() {
     )..fillRectPt(190, 200, 300, 18, _white);
 
     expect(_mask(first).fingerprint, isNot(_mask(second).fingerprint));
+  });
+
+  test('framed coloured field is accepted, not dropped by the ring', () {
+    final SyntheticFormPage page = SyntheticFormPage(
+      dpi: 150,
+      background: _ocher,
+    )..fillRectPt(190, 148, 300, 18, _white);
+    page.strokeRectPt(190, 148, 300, 18, 1.5, _ink);
+
+    final FormFieldMask mask = _mask(page);
+    final FormFieldDetection detection = _detect(mask);
+
+    expect(
+      mask.assessment.backgroundSource,
+      FormFieldBackgroundSource.colouredForm,
+    );
+    expect(detection.fields, hasLength(1));
+    final FormFieldCandidate field = detection.fields.single;
+    expect(field.evidence, FormFieldCandidateEvidence.photometric);
+    expect(field.kind, FormFieldKind.text);
+    expect(field.rect.x, closeTo(190, 2));
+    expect(field.rect.y, closeTo(148, 2));
+    expect(field.rect.width, closeTo(300, 3));
+    expect(field.rect.height, closeTo(18, 3));
+  });
+
+  test('mixed borderless and framed fields on one coloured form', () {
+    final SyntheticFormPage page = SyntheticFormPage(
+      dpi: 150,
+      background: _navy,
+    )..fillRectPt(190, 148, 300, 18, _white);
+    page
+      ..fillRectPt(190, 200, 300, 18, _white)
+      ..strokeRectPt(190, 200, 300, 18, 1.5, _ink);
+
+    final FormFieldDetection detection = _detect(_mask(page));
+
+    expect(detection.fields, hasLength(2));
+    expect(
+      detection.fields.every(
+        (FormFieldCandidate field) =>
+            field.evidence == FormFieldCandidateEvidence.photometric,
+      ),
+      isTrue,
+    );
+    expect(detection.checkboxes, isEmpty);
+    expect(detection.fields.first.rect.y, closeTo(148, 2));
+    expect(detection.fields.last.rect.y, closeTo(200, 2));
+  });
+
+  test(
+    'monochrome label + whitespace is a field without any line or frame',
+    () {
+      final SyntheticFormPage page = SyntheticFormPage(
+        dpi: 150,
+        background: _white,
+      );
+      // A short label run: six glyph-sized blocks with word gaps.
+      for (int i = 0; i < 6; i++) {
+        page.fillRectPt(190 + i * 10, 150, 8, 8, _ink);
+      }
+      // A compact right boundary (a unit/hint), not a line or frame.
+      page.fillRectPt(500, 150, 8, 8, _ink);
+
+      final FormFieldMask mask = _mask(page);
+      final FormFieldDetection detection = _detect(mask);
+
+      expect(mask.assessment.hasColouredFormBackground, isFalse);
+      expect(mask.assessment.evidence, FormFieldMaskEvidence.structural);
+      expect(mask.assessment.whitespaceBandCount, 1);
+      expect(detection.fields, hasLength(1));
+      final FormFieldCandidate field = detection.fields.single;
+      expect(field.kind, FormFieldKind.text);
+      expect(field.evidence, FormFieldCandidateEvidence.structural);
+      expect(field.rect.x, closeTo(250, 5));
+      expect(field.rect.width, closeTo(250, 6));
+      expect(field.rect.y, closeTo(150, 2));
+    },
+  );
+
+  test('a scaled glyph counter does not pass as a checkbox or text field', () {
+    final SyntheticFormPage page = SyntheticFormPage(
+      dpi: 200,
+      background: _white,
+    )..strokeEllipsePt(300, 200, 8, 12, 2.2, _ink);
+
+    final FormFieldMask mask = _mask(page);
+    final FormFieldDetection detection = _detect(mask);
+
+    expect(mask.assessment.enclosedHoleCount, 0);
+    expect(detection.fields, isEmpty);
+    expect(detection.pageUncertain, isTrue);
+  });
+
+  test('checkbox inside an enclosing frame stays a distinct field', () {
+    final SyntheticFormPage page = SyntheticFormPage(
+      dpi: 200,
+      background: _white,
+    )..strokeRectPt(190, 148, 300, 300, 2, _ink);
+    page.strokeRectPt(330, 288, 20, 20, 2, _ink);
+
+    final FormFieldDetection detection = _detect(_mask(page));
+
+    expect(detection.textFields, hasLength(1));
+    expect(detection.checkboxes, hasLength(1));
+    expect(
+      detection.fields.every(
+        (FormFieldCandidate field) => field.collapsedDuplicateCount == 0,
+      ),
+      isTrue,
+    );
+    expect(detection.pageUncertain, isFalse);
+  });
+
+  test('empty fillable table cells are kept, printed cells are not', () {
+    final SyntheticFormPage page = SyntheticFormPage(
+      dpi: 150,
+      background: _white,
+    )..strokeRectPt(190, 400, 300, 100, 2, _ink);
+    page
+      ..drawLinePt(340, 400, 340, 500, 2, _ink)
+      ..drawLinePt(190, 450, 490, 450, 2, _ink);
+
+    final FormFieldDetection empty = _detect(_mask(page));
+    expect(empty.fields, hasLength(4));
+    expect(empty.checkboxes, isEmpty);
+    expect(empty.pageUncertain, isFalse);
+
+    // Printed cells carry content and are dropped; the empty cell stays.
+    page.fillRectPt(200, 410, 90, 8, _ink);
+    page.fillRectPt(350, 410, 90, 8, _ink);
+    page.fillRectPt(200, 460, 90, 8, _ink);
+    final FormFieldDetection printed = _detect(_mask(page));
+    expect(printed.fields, hasLength(1));
+  });
+
+  test('grey page keeps both photometric and structural evidence', () {
+    final SyntheticFormPage page = SyntheticFormPage(
+      dpi: 150,
+      background: <int>[200, 200, 200],
+    )..fillRectPt(190, 148, 300, 18, _white);
+    page
+      ..drawLinePt(190, 300, 490, 300, 2, _ink)
+      ..fillRectPt(190, 380, 300, 18, _white)
+      ..strokeRectPt(190, 380, 300, 18, 1.5, _ink);
+
+    final FormFieldMask mask = _mask(page);
+    final FormFieldDetection detection = _detect(mask);
+
+    expect(mask.assessment.backgroundSource, FormFieldBackgroundSource.paper);
+    expect(mask.assessment.photometricPixelCount, greaterThan(0));
+    expect(mask.assessment.structuralPixelCount, greaterThan(0));
+    expect(mask.assessment.evidence, FormFieldMaskEvidence.mixed);
+    expect(detection.fields, hasLength(3));
+    expect(detection.pageUncertain, isFalse);
+    final Set<FormFieldCandidateEvidence> evidences = detection.fields
+        .map((FormFieldCandidate field) => field.evidence)
+        .toSet();
+    expect(evidences, contains(FormFieldCandidateEvidence.photometric));
+    expect(evidences, contains(FormFieldCandidateEvidence.structural));
+    expect(evidences, contains(FormFieldCandidateEvidence.mixed));
+  });
+
+  test('ambiguous background is propagated as page uncertainty', () {
+    final SyntheticFormPage page = SyntheticFormPage(
+      dpi: 150,
+      background: <int>[200, 60, 60],
+    );
+    const List<List<int>> stripes = <List<int>>[
+      <int>[200, 60, 60],
+      <int>[60, 200, 60],
+      <int>[60, 60, 200],
+      <int>[200, 200, 60],
+      <int>[60, 200, 200],
+      <int>[200, 60, 200],
+    ];
+    for (int i = 0; i < 14; i++) {
+      page.fillRectPt(20 + i * 40, 20, 40, 800, stripes[i % stripes.length]);
+    }
+    page
+      ..fillRectPt(190, 148, 300, 18, _white)
+      ..strokeRectPt(190, 148, 300, 18, 1.5, _ink);
+
+    final FormFieldMask mask = _mask(page);
+    final FormFieldDetection detection = _detect(mask);
+
+    expect(
+      mask.assessment.backgroundSource,
+      FormFieldBackgroundSource.ambiguous,
+    );
+    expect(mask.assessment.reason, FormFieldMaskReason.ambiguousBackground);
+    expect(detection.fields, isNotEmpty);
+    expect(detection.pageUncertain, isTrue);
+  });
+
+  test('mask buffers are unmodifiable views', () {
+    final SyntheticFormPage page = SyntheticFormPage(
+      dpi: 150,
+      background: _ocher,
+    )..fillRectPt(190, 148, 300, 18, _white);
+    final FormFieldMask mask = _mask(page);
+
+    expect(() => mask.pixels[0] = 1, throwsUnsupportedError);
+    expect(() => mask.provenance[0] = 1, throwsUnsupportedError);
+    expect(() => mask.inkPixels[0] = 1, throwsUnsupportedError);
+  });
+
+  test('fingerprint includes page geometry and the ink map', () {
+    final SyntheticFormPage page = SyntheticFormPage(
+      dpi: 150,
+      background: _white,
+    );
+    final FormFieldMask narrow = _mask(page);
+    final FormFieldMask wide = FormFieldMaskBuilder.build(
+      rgba: page.rgba,
+      widthPx: page.widthPx,
+      heightPx: page.heightPx,
+      pageWidthPt: 612,
+      pageHeightPt: page.pageHeightPt,
+      pageIndex: 0,
+    );
+    expect(narrow.fieldPixelCount, 0);
+    expect(wide.fieldPixelCount, 0);
+    expect(narrow.fingerprint, isNot(wide.fingerprint));
+
+    final SyntheticFormPage inked = SyntheticFormPage(
+      dpi: 150,
+      background: _white,
+    )..drawLinePt(300, 300, 305, 300, 1, _ink);
+    final FormFieldMask clean = _mask(page);
+    final FormFieldMask withInk = _mask(inked);
+    expect(clean.fieldPixelCount, 0);
+    expect(withInk.fieldPixelCount, 0);
+    expect(clean.fingerprint, isNot(withInk.fingerprint));
   });
 
   test('inputs are validated without leaking content', () {

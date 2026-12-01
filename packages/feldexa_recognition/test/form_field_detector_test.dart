@@ -23,7 +23,10 @@ const List<int> _ocher = <int>[196, 157, 86];
 const List<int> _white = <int>[255, 255, 255];
 const List<int> _ink = <int>[28, 28, 28];
 
-FormFieldMask _mask(SyntheticFormPage page) {
+FormFieldMask _mask(
+  SyntheticFormPage page, {
+  FormFieldMaskConfig config = FormFieldMaskConfig.production,
+}) {
   return FormFieldMaskBuilder.build(
     rgba: page.rgba,
     widthPx: page.widthPx,
@@ -31,6 +34,7 @@ FormFieldMask _mask(SyntheticFormPage page) {
     pageWidthPt: page.pageWidthPt,
     pageHeightPt: page.pageHeightPt,
     pageIndex: 0,
+    config: config,
   );
 }
 
@@ -163,13 +167,25 @@ void main() {
     expect(detection.rejectedBySize, greaterThan(0));
   });
 
-  test('an over-long aspect ratio is rejected', () {
+  test('a wide field at the model minimum height is accepted', () {
     final SyntheticFormPage page = SyntheticFormPage(
       dpi: 150,
       background: _ocher,
-    );
-    page.fillRectPt(190, 148, 300, 7, _white);
+    )..fillRectPt(190, 148, 300, 7.1, _white);
     final FormFieldDetection detection = _detect(_mask(page));
+
+    expect(detection.fields, hasLength(1));
+    expect(detection.fields.single.kind, FormFieldKind.text);
+  });
+
+  test('an over-long aspect ratio is still rejected', () {
+    final SyntheticFormPage page = SyntheticFormPage(
+      dpi: 150,
+      background: _ocher,
+    )..fillRectPt(20, 148, 550, 6, _white);
+    final FormFieldDetection detection = _detect(
+      _mask(page, config: const FormFieldMaskConfig(morphologyRadiusPx: 0)),
+    );
 
     expect(detection.fields, isEmpty);
     expect(detection.rejectedByAspect, greaterThan(0));
@@ -182,12 +198,77 @@ void main() {
     );
     page.fillRectPt(190, 148, 300, 40, _white);
     // A solid printed block inside the light area; it does not split the white
-    // region but makes the interior ink fraction exceed 3 %.
+    // region but makes the interior ink fraction exceed the 12 % limit.
     page.fillRectPt(200, 155, 100, 15, _ink);
     final FormFieldDetection detection = _detect(_mask(page));
 
     expect(detection.fields, isEmpty);
     expect(detection.rejectedByInk, greaterThan(0));
+  });
+
+  test('a printed placeholder below the ink limit does not reject a field', () {
+    final SyntheticFormPage page = SyntheticFormPage(
+      dpi: 150,
+      background: _ocher,
+    );
+    page.fillRectPt(190, 148, 300, 40, _white);
+    // 100 x 6 pt = 5 % ink, e.g. a printed date placeholder.
+    page.fillRectPt(200, 160, 100, 6, _ink);
+    final FormFieldDetection detection = _detect(_mask(page));
+
+    expect(detection.fields, hasLength(1));
+    expect(detection.fields.single.inkFraction, lessThan(0.12));
+  });
+
+  test('a mask component on the raster border is rejected as a margin', () {
+    final SyntheticFormPage page = SyntheticFormPage(
+      dpi: 150,
+      background: _white,
+    )..drawLinePt(190, 3, 490, 3, 2, _ink);
+    final FormFieldDetection detection = _detect(_mask(page));
+
+    expect(detection.fields, isEmpty);
+    expect(detection.rejectedByBorder, greaterThan(0));
+    expect(detection.pageUncertain, isTrue);
+  });
+
+  test('a light component over the decorative area limit is rejected', () {
+    final SyntheticFormPage page = SyntheticFormPage(
+      dpi: 150,
+      background: _ocher,
+    )..fillRectPt(90, 120, 400, 600, _white);
+    final FormFieldDetection detection = _detect(_mask(page));
+
+    expect(detection.fields, isEmpty);
+    expect(detection.rejectedByDecorative, greaterThan(0));
+  });
+
+  test('a light component below the fill ratio is rejected', () {
+    final SyntheticFormPage page = SyntheticFormPage(
+      dpi: 150,
+      background: _ocher,
+    )..strokeRectPt(190, 300, 300, 100, 3, _white);
+    final FormFieldDetection detection = _detect(_mask(page));
+
+    expect(detection.fields, isEmpty);
+    expect(detection.rejectedByFill, greaterThan(0));
+  });
+
+  test('an all-uncertain page reports page uncertainty', () {
+    final SyntheticFormPage page = SyntheticFormPage(
+      dpi: 150,
+      background: <int>[200, 200, 200],
+    )..fillRectPt(190, 148, 300, 18, <int>[215, 215, 215]);
+    final FormFieldMask mask = _mask(page);
+    final FormFieldDetection detection = FormFieldDetector.detect(
+      mask,
+      config: const FormFieldDetectorConfig(uncertaintyConfidence: 0.995),
+    );
+
+    expect(detection.fields, hasLength(1));
+    expect(detection.fields.single.uncertain, isTrue);
+    expect(detection.reason, FormFieldDetectionReason.fieldCandidatesFound);
+    expect(detection.pageUncertain, isTrue);
   });
 
   test('empty mask keeps page uncertainty explicit', () {
@@ -249,8 +330,7 @@ void main() {
       expect(
         RegExp(
           r"import\s+'[^']*(field_inventory|suggestion_schema|"
-          r'color_field_inventory|color_text_mask|color_field_typing|'
-          r"type_inference|page_analysis|ocr)[^']*'",
+          r"color_|type_inference|page_analysis|ocr)[^']*'",
           multiLine: true,
         ).hasMatch(contents),
         isFalse,

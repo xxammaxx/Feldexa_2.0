@@ -164,7 +164,12 @@ double intersectionOverUnion(DisplayRect a, DisplayRect b) {
       (a.width * a.height + b.width * b.height - intersection);
 }
 
-/// One-to-one detection score, mirroring the frozen T389 rule.
+/// One-to-one detection score (geometry-only).
+///
+/// This is the frozen one-to-one assignment (IoU >= 0.5, greedy, each field and
+/// candidate used once). It is **not** the T389 strict rule: the detector
+/// assigns no declared type/label, so `GroundTruthField.type` is not compared
+/// here. Kind counts are pinned separately in the fixture test.
 final class FormFixtureScore {
   const FormFixtureScore({
     required this.truePositives,

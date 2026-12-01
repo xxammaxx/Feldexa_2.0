@@ -65,6 +65,18 @@ void main() {
       expect(score.truePositives, detection.fields.length);
       expect(score.falsePositives, 0);
       expect(score.falseNegatives, 0);
+      // Kind classification is pinned per page: 3 + 2 checkbox fields, the
+      // rest text-shaped.
+      expect(
+        detection.checkboxes,
+        hasLength(pageIndex == 0 ? 3 : 2),
+        reason: 'sf-001/$pageIndex checkbox classification',
+      );
+      expect(
+        detection.textFields,
+        hasLength(pageIndex == 0 ? 10 : 8),
+        reason: 'sf-001/$pageIndex text classification',
+      );
     }
 
     final double precision = truePositives / (truePositives + falsePositives);
@@ -78,9 +90,14 @@ void main() {
     expect(precision, 1.0);
     expect(recall, 1.0);
     expect(matchedIoUs, hasLength(23));
-    for (final double iou in matchedIoUs) {
-      expect(iou, greaterThanOrEqualTo(0.70));
-    }
+    final double minimum = matchedIoUs.reduce(
+      (double a, double b) => a < b ? a : b,
+    );
+    final double maximum = matchedIoUs.reduce(
+      (double a, double b) => a > b ? a : b,
+    );
+    expect(minimum, closeTo(0.7018, 0.0005));
+    expect(maximum, closeTo(0.9923, 0.0005));
   });
 
   test('sf-006 colour: 11 declared fields are found by the same detector', () async {
@@ -118,6 +135,16 @@ void main() {
       expect(score.truePositives, detection.fields.length);
       expect(score.falsePositives, 0);
       expect(score.falseNegatives, 0);
+      expect(
+        detection.checkboxes,
+        hasLength(pageIndex == 0 ? 3 : 0),
+        reason: 'sf-006/$pageIndex checkbox classification',
+      );
+      expect(
+        detection.textFields,
+        hasLength(pageIndex == 0 ? 6 : 2),
+        reason: 'sf-006/$pageIndex text classification',
+      );
     }
 
     final double precision = truePositives / (truePositives + falsePositives);
@@ -131,9 +158,14 @@ void main() {
     expect(precision, 1.0);
     expect(recall, 1.0);
     expect(matchedIoUs, hasLength(11));
-    for (final double iou in matchedIoUs) {
-      expect(iou, greaterThanOrEqualTo(0.90));
-    }
+    final double minimum = matchedIoUs.reduce(
+      (double a, double b) => a < b ? a : b,
+    );
+    final double maximum = matchedIoUs.reduce(
+      (double a, double b) => a > b ? a : b,
+    );
+    expect(minimum, closeTo(0.9497, 0.0005));
+    expect(maximum, closeTo(0.9994, 0.0005));
   });
 
   test('both fixtures share one mask contract and one detector call', () async {
@@ -192,7 +224,7 @@ void main() {
   });
 
   test(
-    'expected OCR exists but the detector creates no field from it',
+    'expected OCR artifacts exist, but ids stay geometric ordinals',
     () async {
       expect(hasExpectedOcr('sf-001'), isTrue);
       expect(hasExpectedOcr('sf-006'), isTrue);
@@ -207,11 +239,15 @@ void main() {
       );
       final FormFieldDetection detection = FormFieldDetector.detect(mask);
 
-      // Ids are positional ordinals from the frozen mask, never OCR tokens.
+      // The detector API has no OCR input; ids are positional ordinals from
+      // the frozen mask. The companion negative source scan in
+      // form_field_detector_test.dart is the real guard.
       for (final FormFieldCandidate field in detection.fields) {
         expect(RegExp(r'^f_p0_\d{4}$').hasMatch(field.id), isTrue);
+        final Map<String, Object?> json = field.toJson();
+        expect(json.containsKey('label'), isFalse);
+        expect(json.containsKey('text'), isFalse);
       }
-      expect(detection.toJson()['fields'], hasLength(detection.fields.length));
     },
   );
 }

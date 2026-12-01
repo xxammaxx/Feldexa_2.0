@@ -22,11 +22,15 @@
 //       quantization slack),
 //     * an aspect ratio above `maxFieldAspect`,
 //     * a bounding-box fill ratio below `minFillRatio`,
-//     * interior ink above 3 % (12 % for a checkbox, T264 parity).
+//     * interior ink above 12 % (the existing model/contract limit, T264
+//       parity; the same limit for text and checkbox candidates).
 //     The ink map comes from the same mask preprocessing, never from OCR.
 //  3. Duplicate collapse: boxes with IoU >= 0.5 or containment >= 0.8 are the
-//     same physical place; the representative is chosen by fill ratio,
-//     confidence, area and scan order, and records how many it absorbed.
+//     same physical place **and** their areas differ by less than a factor of
+//     two; a small component inside a much larger one (a checkbox inside a
+//     framed section) is a distinct field and is kept. The representative is
+//     chosen by fill ratio, confidence, area and scan order, and records how
+//     many it absorbed.
 //  4. Deterministic reading order (rounded y, then x, then raw y/x/size/kind)
 //     and ids `f_p<page>_<0001>`. The list is frozen.
 //
@@ -87,8 +91,8 @@ final class FormFieldDetectorConfig {
     this.maxCheckboxSidePt = 20,
     this.maxCheckboxAspect = 1.35,
     this.minFillRatio = 0.45,
-    this.maxFieldAspect = 40,
-    this.maxFieldInkFraction = 0.03,
+    this.maxFieldAspect = 80,
+    this.maxFieldInkFraction = 0.12,
     this.maxCheckboxInkFraction = 0.12,
     this.decorativeAreaFraction = 0.25,
     this.overlapIou = 0.5,
@@ -129,9 +133,15 @@ final class FormFieldDetectorConfig {
   final double minFillRatio;
 
   /// Largest aspect ratio (long side / short side) of a field.
+  ///
+  /// 80 keeps a 479 x 7.1 pt single-line field (the model's minimum value
+  /// height) while still rejecting line-like noise.
   final double maxFieldAspect;
 
   /// Largest interior ink fraction for a text candidate.
+  ///
+  /// 12 %, the existing model/contract limit (T264 parity), so a field with a
+  /// printed placeholder such as `TT.MM.JJJJ` is not rejected.
   final double maxFieldInkFraction;
 
   /// Largest interior ink fraction for a checkbox (T264 parity).
@@ -358,7 +368,10 @@ final class FormFieldDetector {
   }) {
     final int width = mask.widthPx;
     final int height = mask.heightPx;
-    final _Labeled labeled = _connectedComponents(mask.pixels, width, height);
+    final Uint8List maskPixels = mask.pixels;
+    final Uint8List provenance = mask.provenance;
+    final Uint8List inkPixels = mask.inkPixels;
+    final _Labeled labeled = _connectedComponents(maskPixels, width, height);
 
     final double pixelsPerPtX = width / mask.pageWidthPt;
     final double pixelsPerPtY = height / mask.pageHeightPt;
@@ -433,17 +446,17 @@ final class FormFieldDetector {
           final int index = row + x;
           // Ink is measured over the whole bounding box, including pixels that
           // are not part of the white component (printed text inside a cell).
-          if (mask.inkPixels[index] != 0) {
+          if (inkPixels[index] != 0) {
             inkCount++;
           }
           if (labeled.labels[index] != component.label) {
             continue;
           }
-          final int provenance = mask.provenance[index];
-          if ((provenance & 1) != 0) {
+          final int evidenceBits = provenance[index];
+          if ((evidenceBits & 1) != 0) {
             photometricPixels++;
           }
-          if ((provenance & 2) != 0) {
+          if ((evidenceBits & 2) != 0) {
             structuralPixels++;
           }
         }
@@ -527,8 +540,12 @@ final class FormFieldDetector {
     final bool anyCertain = candidates.any(
       (FormFieldCandidate candidate) => !candidate.uncertain,
     );
+    final bool ambiguousBackground =
+        mask.assessment.backgroundSource == FormFieldBackgroundSource.ambiguous;
     final bool pageUncertain =
-        reason != FormFieldDetectionReason.fieldCandidatesFound || !anyCertain;
+        reason != FormFieldDetectionReason.fieldCandidatesFound ||
+        !anyCertain ||
+        ambiguousBackground;
 
     return FormFieldDetection._(
       pageIndex: mask.pageIndex,
@@ -648,10 +665,17 @@ final class FormFieldDetector {
     final double areaA = a.widthPt * a.heightPt;
     final double areaB = b.widthPt * b.heightPt;
     final double union = areaA + areaB - intersection;
+    final double smaller = math.min(areaA, areaB);
+    final double larger = math.max(areaA, areaB);
+    // Distinct components at very different scales are distinct fields: a
+    // checkbox inside a framed section must not be collapsed into the section.
+    if (smaller / larger < 0.5) {
+      return false;
+    }
     if (intersection / union >= config.overlapIou) {
       return true;
     }
-    return intersection / math.min(areaA, areaB) >= config.nestedContainment;
+    return intersection / smaller >= config.nestedContainment;
   }
 
   static int _compareMeasurements(

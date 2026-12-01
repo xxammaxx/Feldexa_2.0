@@ -131,4 +131,38 @@ class SyntheticFormPage {
     drawLinePt(xPt, yPt, xPt, bottom, thicknessPt, color);
     drawLinePt(right, yPt, right, bottom, thicknessPt, color);
   }
+
+  /// Draws an elliptical ring, used to approximate a glyph counter (`o`, `0`)
+  /// at an arbitrary text scale without a font renderer.
+  void strokeEllipsePt(
+    double centerXPt,
+    double centerYPt,
+    double radiusXPt,
+    double radiusYPt,
+    double thicknessPt,
+    List<int> color,
+  ) {
+    final int radius = math.max(
+      1,
+      (thicknessPt * math.min(pixelsPerPtX, pixelsPerPtY) / 2).round(),
+    );
+    final int steps = math.max(
+      32,
+      ((radiusXPt + radiusYPt) * math.min(pixelsPerPtX, pixelsPerPtY)).round(),
+    );
+    final int centerX = pixelX(centerXPt);
+    final int centerY = pixelY(centerYPt);
+    final int rx = (radiusXPt * pixelsPerPtX).round();
+    final int ry = (radiusYPt * pixelsPerPtY).round();
+    for (int i = 0; i < steps; i++) {
+      final double angle = 2 * math.pi * i / steps;
+      final int x = centerX + (rx * math.cos(angle)).round();
+      final int y = centerY + (ry * math.sin(angle)).round();
+      for (int dy = -radius; dy <= radius; dy++) {
+        for (int dx = -radius; dx <= radius; dx++) {
+          setPixel(x + dx, y + dy, color);
+        }
+      }
+    }
+  }
 }
