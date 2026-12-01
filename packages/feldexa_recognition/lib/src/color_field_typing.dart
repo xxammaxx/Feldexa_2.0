@@ -52,24 +52,35 @@
 //     the boxes share the column overlap fraction, and the vertical gap is
 //     within the same relative threshold. This is the last choice.
 //
+// Checkbox orientation (T402). For a checkbox-kind candidate `right` is tried
+// before `left`: the printed label of a checkbox stands to its right, while a
+// same-row box to the left of a checkbox is the right-hand label of the
+// preceding cell (the sf-006 `Barzahlung`/`Überweisung`/`Lastschrift` row
+// shifted one cell left before this rule). A checkbox with no right-hand label
+// still takes its left label; every other kind keeps the strict order above.
+//
 // Ranking and tie-break. Position priority is strict (left before above
-// before right before below), so a field's left label wins over a heading
-// above it. Within one position the order is a total order on
-// score (descending), gap (ascending), label y, label x, trimmed text,
-// label width, label height, confidence (descending). Input list order is
-// never a tie-breaker, so replaying the same observations in another order
-// gives the same assignment.
+// before right before below, with the checkbox right-before-left exception),
+// so a field's left label wins over a heading above it. Within one position
+// the order is a total order on score (descending), gap (ascending), label y,
+// label x, trimmed text, label width, label height, confidence (descending).
+// Input list order is never a tie-breaker, so replaying the same observations
+// in another order gives the same assignment.
 //
 // Ambiguity. A field with two plausible labels is marked
-// [ColorFieldAssignment.ambiguousLabel] when the top two labels have the same
-// position class and their scores differ by at most
-// [ColorFieldTypingConfig.ambiguityScoreMargin], or when any two plausible
-// labels force contradictory semantics (for example `date` and `number`). The
-// assignment confidence is multiplied by
+// [ColorFieldAssignment.ambiguousLabel] when the top two labels share the
+// selected position class and their scores differ by at most
+// [ColorFieldTypingConfig.ambiguityScoreMargin], or when two labels in the
+// selected position class force contradictory semantics (for example `date`
+// and `number`). A label in a lower-priority position class does not compete:
+// strict position priority already decided which label the field owns, so an
+// unrelated heading above or a neighbouring row below cannot demote the
+// owned label's type (T402: `Betrag`, `Unterschrift` and the checkbox row).
+// The assignment confidence is multiplied by
 // [ColorFieldTypingConfig.ambiguousConfidenceFactor] (0.5). The type stays
-// conservative: contradictory semantics never force `date`, `number`, or
-// `signature`; a text-shaped field stays `text` and a checkbox stays
-// `checkbox`. The best label is still reported deterministically, so the
+// conservative: contradictory same-position semantics never force `date`,
+// `number`, or `signature`; a text-shaped field stays `text` and a checkbox
+// stays `checkbox`. The best label is still reported deterministically, so the
 // review flag is the signal and there is no silent guess.
 //
 // Label ownership. A printed label belongs to exactly one field. When several
@@ -87,14 +98,21 @@
 // restated here. The §3.2 precedence is:
 //  1. checkbox-kind candidate → `checkbox` (geometry, no semantics needed);
 //  2. a forced keyword type: `date`, `number`, `text` (numeric-looking or
-//     date-guarded), `signature`. The keyword class wins over a date mask in
-//     the same label block, exactly as §3.2 orders steps 2 and 4: `Betrag` on
-//     a masked row stays `number`, `Unterschrift` stays `signature`, `PLZ`
-//     stays `text`; the mask then only contributes `date_context`;
-//  3. a credible date mask that belongs to the field's own label block (see
-//     below) → `date`, but only when no keyword class above typed the field;
-//  4. neutral or unmatched label text → `text`;
-//  5. no evidence at all → no type (`null`, untyped), never a guess.
+//     date-guarded), `signature`. The keyword class wins over geometry and
+//     over a date mask in the same label block, exactly as §3.2 orders steps
+//     2, 3 and 4: `Betrag` on a masked row stays `number`, `Unterschrift`
+//     stays `signature`, `PLZ` stays `text`; the mask then only contributes
+//     `date_context`;
+//  3. geometry (T402): a non-checkbox field at least 2.2 × the page's
+//     single-line reference height and at least 80 pt wide → `multiline`,
+//     but only when no keyword class above typed the field (the §3.2
+//     geometry rule; the reference is the lower median height of credible
+//     OCR lines, so `Bemerkung` on an 80 pt block becomes `multiline`);
+//  4. a credible date mask that belongs to the field's own label block (see
+//     below) → `date`, but only when no keyword class or geometry above typed
+//     the field;
+//  5. neutral or unmatched label text → `text`;
+//  6. no evidence at all → no type (`null`, untyped), never a guess.
 // The date-guard keys `monat`, `zeitraum`, `von`, `bis` suppress a date
 // keyword that appears in the same label, exactly as §3.2 requires.
 //
@@ -567,6 +585,10 @@ final class ColorFieldTyping {
     }
 
     final List<ColorFieldCandidate> candidates = inventory.fields;
+    final double? singleLineMedianHeightPt = _singleLineMedianHeight(
+      observations,
+      config,
+    );
     final List<List<_RankedLabel>> ranked = <List<_RankedLabel>>[
       for (final ColorFieldCandidate candidate in candidates)
         _rank(candidate, observations, config),
@@ -577,7 +599,7 @@ final class ColorFieldTyping {
     ];
     final List<bool> conflicting = <bool>[
       for (int index = 0; index < candidates.length; index++)
-        _hasSemanticConflict(ranked[index]),
+        _hasPositionConflict(ranked[index]),
     ];
     final List<_RankedLabel?> owned = _resolveOwnership(candidates, ranked);
 
@@ -589,6 +611,7 @@ final class ColorFieldTyping {
           ambiguous: owned[index] != null && ambiguous[index],
           conflict: owned[index] != null && conflicting[index],
           observations: observations,
+          singleLineMedianHeightPt: singleLineMedianHeightPt,
           config: config,
         ),
     ];
@@ -728,7 +751,11 @@ final class ColorFieldTyping {
         plausible.add(ranked);
       }
     }
-    plausible.sort(_compareRanked);
+    plausible.sort(
+      candidate.kind == ColorFieldKind.checkbox
+          ? _compareCheckboxRanked
+          : _compareRanked,
+    );
     return plausible;
   }
 
@@ -762,19 +789,26 @@ final class ColorFieldTyping {
     final double maxGap =
         config.maxGapHeightFactor * math.max(label.height, field.height);
 
-    // 1. Left on the field's own row.
-    if (labelRight <= field.x + config.rowTolerancePt &&
-        verticalOverlap + 1e-9 >= config.rowOverlapFraction * shorterHeight) {
-      final double gap = math.max(0, field.x - labelRight);
+    _RankedLabel ranked(ColorFieldLabelPosition position, double gap) {
       return _RankedLabel(
         observationIndex: observationIndex,
         text: text,
         rect: label,
         confidence: observation.confidence,
-        position: ColorFieldLabelPosition.left,
+        position: position,
         gapPt: gap,
         score: 1 - _gapShare(gap, maxGap) + config.alignmentBonus,
       );
+    }
+
+    final bool isCheckbox = candidate.kind == ColorFieldKind.checkbox;
+
+    // 1. Left on the field's own row. The per-candidate ranking gives a
+    // checkbox's right-hand label priority over this left label.
+    if (labelRight <= field.x + config.rowTolerancePt &&
+        verticalOverlap + 1e-9 >= config.rowOverlapFraction * shorterHeight) {
+      final double gap = math.max(0, field.x - labelRight);
+      return ranked(ColorFieldLabelPosition.left, gap);
     }
 
     // 2. Directly above in the field's column.
@@ -783,32 +817,16 @@ final class ColorFieldTyping {
             config.columnOverlapFraction * narrowerWidth) {
       final double gap = math.max(0, field.y - labelBottom);
       if (gap <= maxGap + 1e-9) {
-        return _RankedLabel(
-          observationIndex: observationIndex,
-          text: text,
-          rect: label,
-          confidence: observation.confidence,
-          position: ColorFieldLabelPosition.above,
-          gapPt: gap,
-          score: 1 - _gapShare(gap, maxGap) + config.alignmentBonus,
-        );
+        return ranked(ColorFieldLabelPosition.above, gap);
       }
     }
 
     // 3. Right of a checkbox (never of a text field).
-    if (candidate.kind == ColorFieldKind.checkbox &&
+    if (isCheckbox &&
         fieldRight <= label.x + config.rowTolerancePt &&
         verticalOverlap + 1e-9 >= config.rowOverlapFraction * shorterHeight) {
       final double gap = math.max(0, label.x - fieldRight);
-      return _RankedLabel(
-        observationIndex: observationIndex,
-        text: text,
-        rect: label,
-        confidence: observation.confidence,
-        position: ColorFieldLabelPosition.right,
-        gapPt: gap,
-        score: 1 - _gapShare(gap, maxGap) + config.alignmentBonus,
-      );
+      return ranked(ColorFieldLabelPosition.right, gap);
     }
 
     // 4. Below, the last choice.
@@ -817,15 +835,7 @@ final class ColorFieldTyping {
             config.columnOverlapFraction * narrowerWidth) {
       final double gap = math.max(0, label.y - fieldBottom);
       if (gap <= maxGap + 1e-9) {
-        return _RankedLabel(
-          observationIndex: observationIndex,
-          text: text,
-          rect: label,
-          confidence: observation.confidence,
-          position: ColorFieldLabelPosition.below,
-          gapPt: gap,
-          score: 1 - _gapShare(gap, maxGap) + config.alignmentBonus,
-        );
+        return ranked(ColorFieldLabelPosition.below, gap);
       }
     }
     return null;
@@ -838,8 +848,35 @@ final class ColorFieldTyping {
     return (gap / maxGap).clamp(0.0, 1.0);
   }
 
-  static int _compareRanked(_RankedLabel first, _RankedLabel second) {
-    int result = first.position.index.compareTo(second.position.index);
+  static int _compareCheckboxRanked(_RankedLabel first, _RankedLabel second) {
+    return _compareRanked(first, second, checkbox: true);
+  }
+
+  /// Position priority; checkboxes rank `right` above `left` (T402).
+  static int _positionPriority(
+    ColorFieldLabelPosition position, {
+    required bool checkbox,
+  }) {
+    if (!checkbox) {
+      return position.index;
+    }
+    return switch (position) {
+      ColorFieldLabelPosition.right => 0,
+      ColorFieldLabelPosition.left => 1,
+      ColorFieldLabelPosition.above => 2,
+      ColorFieldLabelPosition.below => 3,
+    };
+  }
+
+  static int _compareRanked(
+    _RankedLabel first,
+    _RankedLabel second, {
+    bool checkbox = false,
+  }) {
+    int result = _positionPriority(
+      first.position,
+      checkbox: checkbox,
+    ).compareTo(_positionPriority(second.position, checkbox: checkbox));
     if (result != 0) {
       return result;
     }
@@ -881,15 +918,30 @@ final class ColorFieldTyping {
     if (ranked.length < 2) {
       return false;
     }
-    // Any two plausible labels with contradictory semantics are ambiguous, not
-    // just the top two: a third contradicting label must not be ignored.
-    if (_hasSemanticConflict(ranked)) {
+    // Any two plausible labels in the selected position class with
+    // contradictory semantics are ambiguous, not just the top two. A label in
+    // a lower-priority position class does not compete (T402): the strict
+    // position order already chose the owned label.
+    if (_hasPositionConflict(ranked)) {
       return true;
     }
     final _RankedLabel best = ranked[0];
     final _RankedLabel second = ranked[1];
     return best.position == second.position &&
         (best.score - second.score).abs() <= config.ambiguityScoreMargin + 1e-9;
+  }
+
+  /// Contradictory semantics among the labels sharing [ranked]'s best
+  /// position class.
+  static bool _hasPositionConflict(List<_RankedLabel> ranked) {
+    if (ranked.length < 2) {
+      return false;
+    }
+    final ColorFieldLabelPosition position = ranked.first.position;
+    return _hasSemanticConflict(<_RankedLabel>[
+      for (final _RankedLabel label in ranked)
+        if (label.position == position) label,
+    ]);
   }
 
   static bool _hasSemanticConflict(List<_RankedLabel> ranked) {
@@ -1011,6 +1063,7 @@ final class ColorFieldTyping {
     required bool ambiguous,
     required bool conflict,
     required List<ColorTextObservation> observations,
+    required double? singleLineMedianHeightPt,
     required ColorFieldTypingConfig config,
   }) {
     if (label == null) {
@@ -1049,7 +1102,14 @@ final class ColorFieldTyping {
       observations,
       config,
     );
-    final _Semantics semantics = _semantics(label.text, hasDateMask);
+    final bool multilineGeometry =
+        candidate.kind != ColorFieldKind.checkbox &&
+        _isMultilineGeometry(candidate.rect, singleLineMedianHeightPt);
+    final _Semantics semantics = _semantics(
+      label.text,
+      hasDateMask,
+      multilineGeometry: multilineGeometry,
+    );
     final String proposedType;
     if (candidate.kind == ColorFieldKind.checkbox) {
       proposedType = 'checkbox';
@@ -1200,7 +1260,48 @@ final class ColorFieldTyping {
     return false;
   }
 
-  static _Semantics _semantics(String text, bool hasDateMask) {
+  /// Lower median height of the credible OCR lines: the §3.2 single-line
+  /// reference. A bare printed date mask is excluded (its height is mask
+  /// typography, not the page's text line). Null when no credible line
+  /// remains, in which case the geometry rule contributes nothing.
+  static double? _singleLineMedianHeight(
+    List<ColorTextObservation> observations,
+    ColorFieldTypingConfig config,
+  ) {
+    final List<double> heights = <double>[
+      for (final ColorTextObservation observation in observations)
+        if (observation.confidence + 1e-9 >= config.minLabelConfidence &&
+            !_isBareDateMask(observation.text) &&
+            observation.rect.height.isFinite &&
+            observation.rect.height > 0)
+          observation.rect.height,
+    ]..sort();
+    if (heights.isEmpty) {
+      return null;
+    }
+    return heights[(heights.length - 1) ~/ 2];
+  }
+
+  /// §3.2 geometry rule 3: tall and wide enough to hold more than one line.
+  static bool _isMultilineGeometry(
+    DisplayRect rect,
+    double? singleLineMedianHeightPt,
+  ) {
+    if (singleLineMedianHeightPt == null ||
+        !singleLineMedianHeightPt.isFinite ||
+        singleLineMedianHeightPt <= 0) {
+      return false;
+    }
+    return rect.height >=
+            _multilineHeightFactor * singleLineMedianHeightPt - 1e-9 &&
+        rect.width >= _multilineMinWidthPt - 1e-9;
+  }
+
+  static _Semantics _semantics(
+    String text,
+    bool hasDateMask, {
+    bool multilineGeometry = false,
+  }) {
     final List<String> keys = _matchedKeys(text);
     final List<String> cues = <String>[
       for (final String key in keys) 'keyword_$key',
@@ -1211,8 +1312,9 @@ final class ColorFieldTyping {
     };
     final bool dateGuarded = keys.any(_dateGuardKeys.contains);
     final String? type;
-    // §3.2 precedence: the keyword class (step 2) wins over the date mask
-    // (step 4). A mask only types a field that no keyword class already typed.
+    // §3.2 precedence: the keyword class (step 2) wins over geometry (step 3)
+    // and over the date mask (step 4). Geometry then types only a field that
+    // no keyword class typed, and a mask only a field no geometry typed.
     if (forcedTypes.contains('date') && !dateGuarded) {
       type = 'date';
     } else if (forcedTypes.contains('number')) {
@@ -1221,6 +1323,8 @@ final class ColorFieldTyping {
       type = 'text';
     } else if (forcedTypes.contains('signature')) {
       type = 'signature';
+    } else if (multilineGeometry) {
+      type = 'multiline';
     } else if (hasDateMask && !dateGuarded) {
       type = 'date';
     } else {
@@ -1397,6 +1501,12 @@ final class ColorFieldTyping {
 
 /// Maximum displayed label length in Unicode code points (§2).
 const int _maxLabelTextRunes = 200;
+
+/// §3.2 multiline height factor and minimum width, mirrored from
+/// `type_inference.dart` rule 3 so the colour path applies the same geometry
+/// contract (that file keeps its own private constants).
+const double _multilineHeightFactor = 2.2;
+const double _multilineMinWidthPt = 80;
 
 /// §3.2 date-guard keys that suppress a date keyword in the same label.
 const Set<String> _dateGuardKeys = <String>{'monat', 'zeitraum', 'von', 'bis'};

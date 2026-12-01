@@ -85,6 +85,20 @@ _Page _checkboxRowPage() => _Page()
   ..fillRectPt(100, 220, 10, 10, _white)
   ..fillRectPt(150, 220, 10, 10, _white);
 
+_Page _checkboxRow3Page() => _Page()
+  ..fillRectPt(100, 220, 10, 10, _white)
+  ..fillRectPt(220, 220, 10, 10, _white)
+  ..fillRectPt(340, 220, 10, 10, _white);
+
+_Page _tallTextPage() => _Page()..fillRectPt(100, 100, 200, 80, _white);
+
+_Page _signaturePage() => _Page()..fillRectPt(100, 100, 200, 36, _white);
+
+_Page _dateBlockPage() => _Page()
+  ..fillRectPt(100, 100, 200, 20, _white)
+  ..fillRectPt(100, 170, 200, 20, _white)
+  ..fillRectPt(100, 240, 200, 80, _white);
+
 ColorFieldCandidate _onlyText(ColorFieldInventory inventory) {
   expect(
     inventory.fields,
@@ -284,6 +298,64 @@ void main() {
       expect(assignment.labelText, 'Einwilligung');
       expect(assignment.labelPosition, ColorFieldLabelPosition.right);
       expect(assignment.proposedType, 'checkbox');
+    });
+
+    test(
+      'a checkbox row owns each right-hand label, not the left neighbour',
+      () {
+        final ColorFieldInventory inventory = _inventory(_checkboxRow3Page());
+        expect(inventory.fields, hasLength(3));
+        final ColorFieldCandidate first = inventory.fields[0];
+        final ColorFieldCandidate second = inventory.fields[1];
+        final ColorFieldCandidate third = inventory.fields[2];
+        final List<String> inputIds = <String>[
+          for (final ColorFieldCandidate field in inventory.fields) field.id,
+        ];
+        final ColorFieldTypingResult result = _assign(
+          inventory,
+          <ColorTextObservation>[
+            // The section label left of the first cell; before T402 this was
+            // taken by the first checkbox and shifted the whole row by one.
+            _observation('Zahlungsart', _leftOf(first.rect, 'Zahlungsart')),
+            _observation('Barzahlung', _rightOf(first.rect, 'Barzahlung')),
+            _observation('Überweisung', _rightOf(second.rect, 'Überweisung')),
+            _observation('Lastschrift', _rightOf(third.rect, 'Lastschrift')),
+          ],
+        );
+
+        expect(
+          <String>[
+            for (final ColorFieldAssignment field in result.fields)
+              field.labelText!,
+          ],
+          <String>['Barzahlung', 'Überweisung', 'Lastschrift'],
+        );
+        for (final ColorFieldAssignment field in result.fields) {
+          expect(field.labelPosition, ColorFieldLabelPosition.right);
+          expect(field.proposedType, 'checkbox');
+          expect(field.ambiguousLabel, isFalse, reason: field.id);
+        }
+        // OCR never creates a field: the ids are exactly the frozen inventory.
+        expect(<String>[
+          for (final ColorFieldAssignment field in result.fields) field.id,
+        ], inputIds);
+        expect(result.fields, hasLength(inventory.fields.length));
+      },
+    );
+
+    test('an unlabelled checkbox keeps its geometry type and id', () {
+      final ColorFieldInventory inventory = _inventory(_checkboxPage());
+      final ColorFieldCandidate field = _onlyCheckbox(inventory);
+      final ColorFieldTypingResult result = _assign(
+        inventory,
+        const <ColorTextObservation>[],
+      );
+
+      final ColorFieldAssignment assignment = result.fields.single;
+      expect(assignment.id, field.id);
+      expect(assignment.labelText, isNull);
+      expect(assignment.proposedType, 'checkbox');
+      expect(result.untypedCount, 0);
     });
 
     test('a left label outranks above and below labels', () {
@@ -489,15 +561,15 @@ void main() {
       expect(result.ambiguousCount, 1);
     });
 
-    test('a third contradictory label is flagged', () {
+    test('a third contradictory label in the same position is flagged', () {
       final ColorFieldInventory inventory = _inventory(_textPage());
       final ColorFieldCandidate field = _onlyText(inventory);
       final ColorFieldTypingResult result = _assign(
         inventory,
         <ColorTextObservation>[
           _observation('Betrag', _leftOf(field.rect, 'Betrag')),
-          _observation('Summe', _leftOf(field.rect, 'Summe', gapPt: 40)),
-          _observation('Datum', _aboveOf(field.rect, 'Datum')),
+          _observation('Summe', _leftOf(field.rect, 'Summe', gapPt: 20)),
+          _observation('Datum', _leftOf(field.rect, 'Datum', gapPt: 40)),
         ],
       );
 
@@ -507,6 +579,27 @@ void main() {
       expect(assignment.labelText, 'Betrag');
       expect(assignment.ambiguousLabel, isTrue);
       expect(assignment.proposedType, 'text');
+    });
+
+    test('a lower-priority contradicting label does not flag ambiguity', () {
+      final ColorFieldInventory inventory = _inventory(_textPage());
+      final ColorFieldCandidate field = _onlyText(inventory);
+      final ColorFieldTypingResult result = _assign(
+        inventory,
+        <ColorTextObservation>[
+          _observation('Betrag', _leftOf(field.rect, 'Betrag')),
+          _observation('Summe', _leftOf(field.rect, 'Summe', gapPt: 20)),
+          _observation('Datum', _aboveOf(field.rect, 'Datum')),
+        ],
+      );
+
+      final ColorFieldAssignment assignment = result.fields.single;
+      // Strict position priority owns the left labels; the heading above is
+      // not a competitor (T402; before this rule the row became `text`).
+      expect(assignment.labelText, 'Betrag');
+      expect(assignment.labelPosition, ColorFieldLabelPosition.left);
+      expect(assignment.ambiguousLabel, isFalse);
+      expect(assignment.proposedType, 'number');
     });
 
     test('one label is not shared by two text fields', () {
@@ -585,6 +678,103 @@ void main() {
       );
 
       expect(result.fields.single.proposedType, 'checkbox');
+    });
+
+    test('Betrag in € stays number despite a contradicting row below', () {
+      final ColorFieldInventory inventory = _inventory(_textPage());
+      final ColorFieldCandidate field = _onlyText(inventory);
+      // `Barzahlung` sits on the next row (a lower-priority below label). It
+      // must not compete with the owned left label (T402, sf-006 p0-betrag).
+      final ColorFieldTypingResult result = _assign(
+        inventory,
+        <ColorTextObservation>[
+          _observation('Betrag in €', _leftOf(field.rect, 'Betrag in €')),
+          _observation('Barzahlung', _belowOf(field.rect, 'Barzahlung')),
+        ],
+      );
+
+      final ColorFieldAssignment assignment = result.fields.single;
+      expect(assignment.labelText, 'Betrag in €');
+      expect(assignment.labelPosition, ColorFieldLabelPosition.left);
+      expect(assignment.proposedType, 'number');
+      expect(assignment.ambiguousLabel, isFalse);
+      expect(assignment.addedCues, contains('keyword_betrag'));
+      expect(assignment.addedCues, contains('numeric_context'));
+    });
+
+    test(
+      'Unterschrift stays signature among checkbox labels above and notes',
+      () {
+        final ColorFieldInventory inventory = _inventory(_signaturePage());
+        final ColorFieldCandidate field = _onlyText(inventory);
+        final DisplayRect row = field.rect;
+        final ColorFieldTypingResult result = _assign(
+          inventory,
+          <ColorTextObservation>[
+            _observation('Unterschrift', _leftOf(row, 'Unterschrift')),
+            // Checkbox row on the section above the signature block.
+            for (int index = 0; index < 3; index++)
+              _observation(
+                <String>['Barzahlung', 'Überweisung', 'Lastschrift'][index],
+                DisplayRect(
+                  x: row.x + index * 60,
+                  y: row.y - 8 - 10,
+                  width: 58,
+                  height: 10,
+                ),
+              ),
+            // Notes block on the next section below.
+            _observation(
+              'Dieses Dokument ist ein synthetisches Testformular.',
+              _belowOf(
+                row,
+                'Dieses Dokument ist ein synthetisches Testformular.',
+              ),
+            ),
+          ],
+        );
+
+        final ColorFieldAssignment assignment = result.fields.single;
+        expect(assignment.labelText, 'Unterschrift');
+        expect(assignment.proposedType, 'signature');
+        expect(assignment.proposedType, isNot('text'));
+        expect(assignment.ambiguousLabel, isFalse);
+        expect(assignment.addedCues, contains('keyword_unterschrift'));
+      },
+    );
+
+    test('a tall neutral field is multiline by the §3.2 geometry rule', () {
+      final ColorFieldInventory inventory = _inventory(_tallTextPage());
+      final ColorFieldCandidate field = _onlyText(inventory);
+      final ColorFieldTypingResult result = _assign(
+        inventory,
+        <ColorTextObservation>[
+          _observation('Bemerkung', _leftOf(field.rect, 'Bemerkung')),
+        ],
+      );
+
+      final ColorFieldAssignment assignment = result.fields.single;
+      expect(assignment.labelText, 'Bemerkung');
+      expect(assignment.proposedType, 'multiline');
+      expect(assignment.ambiguousLabel, isFalse);
+    });
+
+    test('a keyword class outranks the multiline geometry', () {
+      ColorFieldTypingResult assignTall(String label) {
+        final ColorFieldInventory inventory = _inventory(_tallTextPage());
+        final ColorFieldCandidate field = _onlyText(inventory);
+        return _assign(inventory, <ColorTextObservation>[
+          _observation(label, _leftOf(field.rect, label)),
+        ]);
+      }
+
+      expect(assignTall('Betrag').fields.single.proposedType, 'number');
+      expect(
+        assignTall('Unterschrift').fields.single.proposedType,
+        'signature',
+      );
+      expect(assignTall('Datum').fields.single.proposedType, 'date');
+      expect(assignTall('PLZ').fields.single.proposedType, 'text');
     });
 
     test('signature, number, numeric text and date guards', () {
@@ -790,6 +980,35 @@ void main() {
       );
     });
 
+    test('the checkbox orientation assignment is order-independent', () {
+      final ColorFieldInventory inventory = _inventory(_checkboxRow3Page());
+      final ColorFieldCandidate first = inventory.fields[0];
+      final ColorFieldCandidate second = inventory.fields[1];
+      final ColorFieldCandidate third = inventory.fields[2];
+      final List<ColorTextObservation> observations = <ColorTextObservation>[
+        _observation('Zahlungsart', _leftOf(first.rect, 'Zahlungsart')),
+        _observation('Barzahlung', _rightOf(first.rect, 'Barzahlung')),
+        _observation('Überweisung', _rightOf(second.rect, 'Überweisung')),
+        _observation('Lastschrift', _rightOf(third.rect, 'Lastschrift')),
+      ];
+
+      final Map<String, Object?> firstRun = _assign(
+        inventory,
+        observations,
+      ).toJson();
+      final Map<String, Object?> secondRun = _assign(
+        inventory,
+        observations,
+      ).toJson();
+      final Map<String, Object?> reversed = _assign(
+        inventory,
+        observations.reversed.toList(),
+      ).toJson();
+
+      expect(secondRun, firstRun);
+      expect(reversed, firstRun);
+    });
+
     test('invalid observations fail content-free', () {
       final ColorFieldInventory inventory = _inventory(_textPage());
       const String secret = 'GeheimerLabeltext';
@@ -875,6 +1094,37 @@ void main() {
       expect(result.fields[1].proposedType, 'date');
       expect(result.fields[1].addedCues, contains('date_context'));
       expect(result.fields[3].proposedType, 'date');
+    });
+
+    test('the own-label date rule is unchanged beside a tall block', () {
+      final ColorFieldInventory inventory = _inventory(_dateBlockPage());
+      expect(inventory.fields, hasLength(3));
+      final ColorFieldCandidate vorname = inventory.fields[0];
+      final ColorFieldCandidate geburtsdatum = inventory.fields[1];
+      final DisplayRect ownRowMask = DisplayRect(
+        x: geburtsdatum.rect.x + geburtsdatum.rect.width + 6,
+        y: geburtsdatum.rect.y + (geburtsdatum.rect.height - 10) / 2,
+        width: 70,
+        height: 10,
+      );
+      final ColorFieldTypingResult result = _assign(
+        inventory,
+        <ColorTextObservation>[
+          _observation('Vorname', _leftOf(vorname.rect, 'Vorname')),
+          _observation(
+            'Geburtsdatum',
+            _leftOf(geburtsdatum.rect, 'Geburtsdatum'),
+          ),
+          _observation('TT.MM.JJJJ', ownRowMask),
+        ],
+      );
+
+      // The mask types only its own row; the neighbouring field stays text and
+      // the unlabelled tall block stays untyped (no hallucinated multiline).
+      expect(result.fields[0].proposedType, 'text');
+      expect(result.fields[1].proposedType, 'date');
+      expect(result.fields[1].addedCues, contains('date_context'));
+      expect(result.fields[2].proposedType, isNull);
     });
 
     test('a mask inside the own label text types date', () {

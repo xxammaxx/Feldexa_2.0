@@ -1,0 +1,45 @@
+00:05 +19 -5: typing semantics a tall neutral field is multiline by the §3.2 geometry rule [E]
+  Expected: 'multiline'
+    Actual: 'text'
+     Which: is different.
+            Expected: multiline
+              Actual: text
+                      ^
+             Differ at offset 0
+  
+  package:matcher                                                       expect
+  package:flutter_test/src/widget_tester.dart 473:18                    expect
+  packages/feldexa_recognition/test/color_field_typing_test.dart 747:7  main.<fn>.<fn>
+  
+00:05 +19 -5: typing semantics a keyword class outranks the multiline geometry
+00:06 +20 -5: typing semantics signature, number, numeric text and date guards
+00:06 +21 -5: typing semantics a keyword class outranks the own date mask
+00:07 +22 -5: typing semantics a mask-only field is typed date with date_context
+00:07 +23 -5: invariants OCR observations never create, remove, move or merge fields
+00:08 +24 -5: invariants ids are stable and the page index is preserved
+00:08 +25 -5: invariants assignment is deterministic and the inputs are untouched
+00:08 +26 -5: invariants the checkbox orientation assignment is order-independent
+00:08 +27 -5: invariants invalid observations fail content-free
+00:08 +28 -5: #335 own-label date mask a neighbouring date mask does not type Vorname or Geburtsort
+00:09 +29 -5: #335 own-label date mask the own-label date rule is unchanged beside a tall block
+00:09 +30 -5: #335 own-label date mask a mask inside the own label text types date
+00:09 +31 -5: #335 own-label date mask a mask on the own label line counts only over the field column
+00:09 +32 -5: #335 own-label date mask a below-threshold mask does not type a field as date
+00:09 +33 -5: suitability and fallback data applicable page with the switch on uses the colour path
+00:09 +34 -5: suitability and fallback data monochrome page falls back to the existing path
+00:10 +35 -5: suitability and fallback data monochrome is reported before the disabled switch
+00:10 +36 -5: suitability and fallback data an applicable page without candidates reports noFieldCandidates
+00:10 +37 -5: suitability and fallback data competing background panels report mixedBackground
+00:10 +38 -5: suitability and fallback data a coloured logo on white paper reports lowBackgroundSupport
+00:10 +39 -5: suitability and fallback data the non-default switch reports disabled
+00:10 +40 -5: suitability and fallback data the disabled switch gates the assignments themselves
+00:11 +41 -5: suitability and fallback data native PDF fields stay primary and colour suggestions additive
+00:11 +42 -5: Some tests failed.
+
+Failing tests:
+  /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t402-typing/packages/feldexa_recognition/test/color_field_typing_test.dart: ambiguity a lower-priority contradicting label does not flag ambiguity
+  /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t402-typing/packages/feldexa_recognition/test/color_field_typing_test.dart: label assignment by position a checkbox row owns each right-hand label, not the left neighbour
+  /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t402-typing/packages/feldexa_recognition/test/color_field_typing_test.dart: typing semantics Betrag in € stays number despite a contradicting row below
+  /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t402-typing/packages/feldexa_recognition/test/color_field_typing_test.dart: typing semantics Unterschrift stays signature among checkbox labels above and notes
+  /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/t402-typing/packages/feldexa_recognition/test/color_field_typing_test.dart: typing semantics a tall neutral field is multiline by the §3.2 geometry rule
+{"compute_slot": "SETTLED", "exit_code": 1, "launcher_exit_code": 1, "adopted_failures": []}
