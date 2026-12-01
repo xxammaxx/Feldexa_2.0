@@ -77,7 +77,7 @@ One envelope per page per analysis run.
 | `proposedType` | enum | `text \| number \| date \| checkbox \| multiline \| signature` |
 | `confidence` | double | `0.0 … 1.0`, two decimals |
 | `uncertainty` | double | `1 − confidence`, two decimals |
-| `labelText` | string? | nearest label, trimmed, max 200 chars; null when no label is credible; a printed label belongs to exactly one field, so a label on a shared row is assigned only to the nearest same-row candidate and the others stay null; an exact distance tie keeps the pre-existing deterministic tie order instead of duplicating the label; never logged |
+| `labelText` | string? | nearest label, trimmed, max 200 chars; null when no label is credible; a printed label belongs to exactly one field, so a label on a shared row is assigned only to the nearest same-row candidate and the others stay null; an exact distance tie keeps the pre-existing deterministic tie order instead of duplicating the label; **exception**: checkboxes that share one label because they are the aligned group that label heads (all owners are checkboxes whose rows or columns overlap, e.g. a single „Ja“ heading over a checkbox row) keep it on every member of the group; never logged |
 | `evidence.cues` | string[] | closed vocabulary in §3; sorted, unique |
 | `evidence.cueAgreement` | int | number of independent cue families supporting the candidate, ≥ 1 |
 | `evidence.skewDegrees` | double | estimated page skew, −10…+10 |
@@ -206,16 +206,18 @@ Rules:
 - Conflict when `IoU(a, b) ≥ 0.5`, or when one rect contains the other's center and their centers are within 4 pt.
 - Conflicts are symmetric and recorded in `conflictsWith`.
 - Neither candidate is removed, merged, or auto-ranked out. The UI shows both with a conflict badge and requires per-candidate resolution (FR-025).
-- Duplicate suppression is limited to exact duplicates (IoU > 0.98 and same type) produced by the same detector pass; such duplicates are collapsed deterministically, and the collapse is logged as a count in diagnostics (never content).
+- Duplicate boxes are collapsed **inside the one geometry-first detector**, before the frozen inventory and its stable ids exist (IoU ≥ 0.5 or containment ≥ 0.8, with an area-ratio guard that keeps a checkbox inside a framed section distinct). The suggestion layer never merges, replaces or suppresses a suggestion.
 
-### 6.1 Cross-pass replacement of the covered printed field (T389E)
+### 6.1 One detector, no cross-pass replacement (T402)
 
-The additive colour path is the one sanctioned cross-pass exception to the rule above. The heuristic pass and the colour pass read the same printed field with different evidence; offering both would be an uncontrolled union of two lists (task T389E: origin separated, no uncontrolled union, no duplicate suggestions), not a conflict the user can resolve.
+The former T389E cross-pass composition (heuristic pass plus colour pass, with colour replacing a covered heuristic suggestion) is removed. Production has exactly one geometry-first path:
 
-- On a page where the colour path is applicable and switched on, the colour suggestion **replaces** the heuristic printed-field suggestion for the same field. The heuristic candidate is not kept alongside it and is not conflict-ranked; the page reports the replacement count in content-free diagnostics.
-- "Same field" is exactly the relation of this section: `IoU ≥ 0.5`, or one rect contains the other's centre with centres within 4 pt. Replacement is cross-pass only; it is never applied within one pass.
-- Everything else keeps this section unchanged: a heuristic/heuristic overlap remains two conflict-marked candidates, native PDF form fields stay primary and suppress both origins, and only exact duplicates of one pass and type (IoU > 0.98) are collapsed.
-- Provenance stays separated for evaluation: the composed page reports which final suggestion ids came from the colour path and which from the existing path. The replacement is a pre-envelope composition step; it never rewrites a candidate's geometry, type, or confidence.
+- one original render, one adaptive binary field mask (`FormFieldMaskBuilder`), one colour-agnostic detector (`FormFieldDetector`) and one frozen inventory;
+- the text mask built from that same render and inventory is the OCR input; OCR never creates, moves or renumbers a field id;
+- native PDF form field rectangles are reliable **direct structure**. The detector appends a non-overlapping native rectangle to the frozen inventory; a native rectangle never removes a detected field, and no other source suppresses a suggestion;
+- there is no cross-pass merge, no union of two suggestion lists, no suitability switch and no fallback list. A page whose mask carries no evidence is `pageUncertain` with `low_contrast`/`structure` and an empty or uncertain suggestion list, never a silent return to an older generator.
+
+A mask/detector/typing fault is an ordinary `internal`/REC-002 page failure (`§4`). The §6 conflict rule and the envelope contract are unchanged.
 
 
 ---

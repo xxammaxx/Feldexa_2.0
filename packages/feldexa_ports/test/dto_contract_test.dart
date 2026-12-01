@@ -350,6 +350,8 @@ void main() {
         image: _rasterImage(),
         pageIndex: 0,
         languageHint: 'de',
+        pageWidthPt: 595.28,
+        pageHeightPt: 841.89,
       );
 
       final Rect rect = block.rect;
@@ -357,6 +359,8 @@ void main() {
       expect(block.confidence, 1);
       expect(block.lines.single, same(line));
       expect(request.languageHint, 'de');
+      expect(request.pageWidthPt, 595.28);
+      expect(request.pageHeightPt, 841.89);
       expect(() => block.lines.add(line), throwsUnsupportedError);
     });
 
@@ -379,12 +383,14 @@ void main() {
       }
     });
 
-    test('rejects invalid page indexes and language tags', () {
+    test('rejects invalid page indexes, language tags, and page sizes', () {
       expect(
         () => OcrRequest(
           image: _rasterImage(),
           pageIndex: -1,
           languageHint: 'de',
+          pageWidthPt: 595.28,
+          pageHeightPt: 841.89,
         ),
         throwsArgumentError,
       );
@@ -394,6 +400,35 @@ void main() {
             image: _rasterImage(),
             pageIndex: 0,
             languageHint: invalid,
+            pageWidthPt: 595.28,
+            pageHeightPt: 841.89,
+          ),
+          throwsArgumentError,
+        );
+      }
+      for (final double invalid in <double>[
+        0,
+        -1,
+        double.nan,
+        double.infinity,
+      ]) {
+        expect(
+          () => OcrRequest(
+            image: _rasterImage(),
+            pageIndex: 0,
+            languageHint: 'de',
+            pageWidthPt: invalid,
+            pageHeightPt: 841.89,
+          ),
+          throwsArgumentError,
+        );
+        expect(
+          () => OcrRequest(
+            image: _rasterImage(),
+            pageIndex: 0,
+            languageHint: 'de',
+            pageWidthPt: 595.28,
+            pageHeightPt: invalid,
           ),
           throwsArgumentError,
         );

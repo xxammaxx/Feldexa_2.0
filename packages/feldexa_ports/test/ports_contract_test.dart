@@ -553,7 +553,13 @@ void main() {
 
     test('OcrPort returns blocks with canonical rectangles', () async {
       final List<OcrBlock> blocks = await registry.ocr.recognize(
-        OcrRequest(image: _rasterImage(), pageIndex: 0, languageHint: 'de'),
+        OcrRequest(
+          image: _rasterImage(),
+          pageIndex: 0,
+          languageHint: 'de',
+          pageWidthPt: 595.28,
+          pageHeightPt: 841.89,
+        ),
       );
       await registry.ocr.dispose();
 

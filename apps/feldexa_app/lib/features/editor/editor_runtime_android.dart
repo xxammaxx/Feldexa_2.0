@@ -18,9 +18,9 @@
 //   * `AndroidStoreClient` is the verified revision/source path;
 //   * `AndroidPdfrxRasterClient` renders the analysis raster from source bytes
 //     that were loaded through that store;
-//   * `AndroidOcrClient` receives the same `RasterImage` object when the Phase A
-//     pipeline has a tight raster, so its page-size resolver can use
-//     `AndroidPdfrxRasterClient.pageSizeOf(image)` identity;
+//   * `AndroidOcrClient` receives the page display size on the OCR request, so
+//     it maps the derived text mask into source-page points without any
+//     object-identity lookup;
 //   * `AndroidIdClient` supplies the analysis-run UUIDv4;
 //   * `AndroidPdfExportClient`/`AndroidDeliveryClient` are the export and
 //     delivery ports of the same session, sharing this operation client;
@@ -91,21 +91,10 @@ EditorRuntime createAndroidEditorRuntime({
   raster = AndroidPdfrxRasterClient(
     sourceBytes: (String sourceId) async => sourceBytes[sourceId],
   );
-  final AndroidOcrClient ocr = AndroidOcrClient(
-    operations: operations,
-    pageSizeResolver: (RasterImage image) {
-      // Identity lookup only: the Phase A pipeline passes the rendered object
-      // unchanged for a tight raster. A rebuilt padded raster has no entry, so
-      // the client fails closed instead of inventing a page size.
-      final ({double widthPt, double heightPt})? size = raster.pageSizeOf(
-        image,
-      );
-      if (size == null) {
-        throw UnsupportedOperationException();
-      }
-      return size;
-    },
-  );
+  // The OCR client reads the page display size from the request
+  // (`OcrRequest.pageWidthPt`/`pageHeightPt`), so it needs no resolver and no
+  // object identity: the analysis raster it receives is the derived text mask.
+  final AndroidOcrClient ocr = AndroidOcrClient(operations: operations);
   // One client for the export port and for its progress/cancel seam: the
   // operation id of `export.render` exists only on the client that started it.
   final AndroidPdfExportClient export = AndroidPdfExportClient(

@@ -36,23 +36,18 @@ final class AndroidPlatformRuntime {
 
   /// Builds the Android runtime.
   ///
-  /// [sourceBytes] resolves decrypted source bytes for the PDFium raster port;
-  /// [ocrPageSize] supplies the source-page display size that the T013
-  /// `OcrRequest` DTO does not carry. Both are explicit production seams, not
-  /// simulated substitutes.
+  /// [sourceBytes] resolves decrypted source bytes for the PDFium raster port.
+  /// It is an explicit production seam, not a simulated substitute; the OCR
+  /// page display size travels on `OcrRequest`, so no second seam exists.
   static AndroidPlatformRuntime create({
     required SourceBytesResolver sourceBytes,
-    required OcrPageSizeResolver ocrPageSize,
   }) {
     final AndroidOperationClient operations = AndroidOperationClient();
     final AndroidStoreClient store = AndroidStoreClient(operations: operations);
     final PlatformAdapterSet adapters = PlatformAdapterSet(
       import: AndroidImportClient(operations: operations),
       raster: AndroidPdfrxRasterClient(sourceBytes: sourceBytes),
-      ocr: AndroidOcrClient(
-        operations: operations,
-        pageSizeResolver: ocrPageSize,
-      ),
+      ocr: AndroidOcrClient(operations: operations),
       store: store,
       export: AndroidPdfExportClient(operations: operations),
       delivery: AndroidDeliveryClient(),

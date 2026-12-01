@@ -96,10 +96,6 @@ const int _maxCenterDistancePt = 4;
 const int _maxCenterDistanceSquared =
     _maxCenterDistancePt * 16 * _maxCenterDistancePt * 16;
 
-/// Duplicate threshold denominator and numerator: `IoU > 0.98`.
-const int _duplicateScale = 100;
-const int _duplicateThreshold = 98;
-
 /// One immutable candidate participating in overlap handling.
 ///
 /// [id] is the caller-supplied stable identity (non-empty, compared exactly);
@@ -198,22 +194,6 @@ final class ConflictGraph {
   final List<ConflictPair> pairs;
 }
 
-/// The result of deterministic exact-duplicate collapse.
-///
-/// [representatives] is unmodifiable and sorted by id ascending. It contains
-/// the retained item objects themselves; no item is copied, mutated, or
-/// rewritten. [collapsedCount] is the number of input items that were collapsed
-/// into a representative and is diagnostics-only.
-final class DuplicateCollapseResult {
-  DuplicateCollapseResult._(this.representatives, this.collapsedCount);
-
-  /// Retained representatives, ascending by id.
-  final List<ConflictItem> representatives;
-
-  /// Number of removed input items; never content, ids, or types.
-  final int collapsedCount;
-}
-
 /// The deterministic, pure section 6 conflict detector.
 final class ConflictDetector {
   const ConflictDetector._();
@@ -281,64 +261,6 @@ final class ConflictDetector {
     return ConflictGraph._(
       Map<String, List<String>>.unmodifiable(frozen),
       List<ConflictPair>.unmodifiable(pairs),
-    );
-  }
-}
-
-/// Deterministic exact-duplicate collapse for same-type, same-pass items.
-final class ExactDuplicateCollapser {
-  const ExactDuplicateCollapser._();
-
-  /// Whether [a] and [b] are exact duplicates under section 6.
-  ///
-  /// Requires the same `type`, the same `detectorPass`, and rounded
-  /// `IoU > 0.98`. Nothing else participates.
-  static bool areExactDuplicates(ConflictItem a, ConflictItem b) {
-    if (a.type != b.type || a.detectorPass != b.detectorPass) {
-      return false;
-    }
-    return _iouAboveDuplicateThreshold(
-      _GridRect.fromDisplayRect(a.rect),
-      _GridRect.fromDisplayRect(b.rect),
-    );
-  }
-
-  /// Collapses exact duplicates into their lowest-id representative.
-  ///
-  /// Items are processed in ascending id order. An item is collapsed when it
-  /// directly duplicates an already-retained representative of the same type
-  /// and detector pass; otherwise it is retained. The input list and items are
-  /// not mutated. Throws a content-free [ArgumentError] for duplicate ids.
-  static DuplicateCollapseResult collapse(List<ConflictItem> items) {
-    _checkUniqueIds(items);
-    final List<ConflictItem> sorted = List<ConflictItem>.of(items)
-      ..sort((ConflictItem a, ConflictItem b) => a.id.compareTo(b.id));
-    final List<ConflictItem> representatives = <ConflictItem>[];
-    final List<_GridRect> representativeRects = <_GridRect>[];
-
-    for (final ConflictItem item in sorted) {
-      final _GridRect rounded = _GridRect.fromDisplayRect(item.rect);
-      bool collapsed = false;
-      for (int index = 0; index < representatives.length; index++) {
-        final ConflictItem representative = representatives[index];
-        if (representative.type != item.type ||
-            representative.detectorPass != item.detectorPass) {
-          continue;
-        }
-        if (_iouAboveDuplicateThreshold(representativeRects[index], rounded)) {
-          collapsed = true;
-          break;
-        }
-      }
-      if (!collapsed) {
-        representatives.add(item);
-        representativeRects.add(rounded);
-      }
-    }
-
-    return DuplicateCollapseResult._(
-      List<ConflictItem>.unmodifiable(representatives),
-      items.length - representatives.length,
     );
   }
 }
@@ -436,16 +358,6 @@ bool _iouAtLeastHalf(_GridRect a, _GridRect b) {
   }
   final int union = a.area + b.area - intersection;
   return 2 * intersection >= union;
-}
-
-/// Exact `IoU > 0.98`.
-bool _iouAboveDuplicateThreshold(_GridRect a, _GridRect b) {
-  final int intersection = _intersectionArea(a, b);
-  if (intersection == 0) {
-    return false;
-  }
-  final int union = a.area + b.area - intersection;
-  return _duplicateScale * intersection > _duplicateThreshold * union;
 }
 
 /// Whether [outer] contains [inner]'s centre, inclusive of the rect edges.

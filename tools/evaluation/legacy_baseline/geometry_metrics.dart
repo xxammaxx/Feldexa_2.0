@@ -1,3 +1,4 @@
+// ignore_for_file: depend_on_referenced_packages
 // Exact display-space rectangle metrics on the 1/8 pt lattice (T264).
 //
 // Normative sources:
@@ -32,8 +33,8 @@ library;
 
 import 'dart:math' as math;
 
-import 'conflicts.dart';
-import 'geometry_detector.dart';
+import 'package:feldexa_recognition/src/conflicts.dart';
+import 'package:feldexa_recognition/src/geometry_detector.dart';
 
 /// Lattice units per display-space point.
 const int latticeUnitsPerPoint = 8;

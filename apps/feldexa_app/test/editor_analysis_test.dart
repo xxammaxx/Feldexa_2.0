@@ -135,7 +135,18 @@ final class _Canvas {
     }
   }
 
-  Uint8List build() => Uint8List.fromList(_bytes);
+  Uint8List build() {
+    final Uint8List rgba = Uint8List(_rasterWidth * _rasterHeight * 4);
+    for (int i = 0; i < _bytes.length; i++) {
+      final int value = _bytes[i];
+      final int offset = i * 4;
+      rgba[offset] = value;
+      rgba[offset + 1] = value;
+      rgba[offset + 2] = value;
+      rgba[offset + 3] = 255;
+    }
+    return rgba;
+  }
 }
 
 RasterImage _image({int top = 200}) {
@@ -144,8 +155,8 @@ RasterImage _image({int top = 200}) {
     bytes: canvas.build(),
     width: _rasterWidth,
     height: _rasterHeight,
-    bytesPerRow: _rasterWidth,
-    format: RasterFormat.gray8,
+    bytesPerRow: _rasterWidth * 4,
+    format: RasterFormat.rgba8888,
     evidence: _noneEvidence,
   );
 }
@@ -155,22 +166,33 @@ RasterImage _blankImage() {
     bytes: _Canvas().build(),
     width: _rasterWidth,
     height: _rasterHeight,
-    bytesPerRow: _rasterWidth,
-    format: RasterFormat.gray8,
+    bytesPerRow: _rasterWidth * 4,
+    format: RasterFormat.rgba8888,
     evidence: _noneEvidence,
   );
 }
 
 RasterImage _conflictImage() {
-  final _Canvas canvas = _Canvas()
-    ..fillRect(100, 200, 200, 202)
-    ..fillRect(100, 210, 200, 212);
+  final _Canvas canvas = _Canvas();
+  void frame(int left, int top, int right, int bottom) {
+    canvas
+      ..fillRect(left, top, right, top + 2)
+      ..fillRect(left, bottom - 2, right, bottom)
+      ..fillRect(left, top, left + 2, bottom)
+      ..fillRect(right - 2, top, right, bottom);
+  }
+
+  // A small framed field nested at the exact centre of a large framed field.
+  // The area-ratio guard keeps both detector candidates distinct, and the §6
+  // centre-containment rule makes them a symmetric conflict.
+  frame(100, 100, 300, 300);
+  frame(190, 190, 210, 210);
   return RasterImage(
     bytes: canvas.build(),
     width: _rasterWidth,
     height: _rasterHeight,
-    bytesPerRow: _rasterWidth,
-    format: RasterFormat.gray8,
+    bytesPerRow: _rasterWidth * 4,
+    format: RasterFormat.rgba8888,
     evidence: _noneEvidence,
   );
 }

@@ -1,28 +1,24 @@
-// Deterministic label assignment and typing for the colour field path
-// (Issue #389, PASS C).
+// Deterministic label assignment and typing for the frozen field inventory
+// (Issue #402 cutover; the T402 typing rules).
 //
-// Scope. PASS A (`color_field_inventory.dart`) finds light fillable areas and
-// freezes them with stable ids. PASS B (`color_text_mask.dart`) removes the
-// field interiors from the original rendering so the existing on-device OCR
-// can read the labels around them. This pass takes those two artefacts and
-// assigns each frozen candidate a label and a type. It is additive: it does
-// not change PASS A, PASS B, `type_inference.dart`, the existing gray
-// pipeline, the ports, or the app. There is no I/O, no clock, no random
-// source, no locale-dependent collation, no OCR call, and no new dependency.
-// In particular this library has no `feldexa_ports` dependency (the package
-// boundary test enforces that).
+// Scope. The production path freezes one geometry-first inventory with
+// [FormFieldDetector] and hands the page's OCR lines to this library. This
+// library assigns each frozen candidate a label and a type. It is pure: no
+// I/O, clock, random source, locale-dependent collation, OCR call, or
+// dependency. In particular this library has no `feldexa_ports` dependency
+// (the package boundary test enforces that).
 //
-// Inputs. [ColorFieldInventory] from PASS A for one page and a list of
-// [ColorTextObservation] values. An observation is the value-side stand-in for
-// one OCR box produced from the PASS B mask: page index, page-point rectangle,
-// text, confidence, and a mask-source token. Tests inject the text; this
-// library never runs OCR and never constructs a port DTO. Observations are
-// validated (page identity, confidence, rectangle inside the page) with
-// content-free [ArgumentError]s; the text is never echoed.
+// Inputs. `candidates` is the frozen [FormFieldCandidate] list for one page
+// (ids, rectangles, kinds and page index) and `observations` are the OCR lines
+// read from the text mask. An observation is the value-side stand-in for one
+// OCR box: page-point rectangle, text and confidence. Tests inject the text;
+// this library never runs OCR and never constructs a port DTO. Observations
+// are validated (confidence, rectangle inside the page) with content-free
+// [ArgumentError]s; the text is never echoed.
 //
 // Label candidate. An observation is a *candidate label* for a field when
 //  * its trimmed text is non-empty and its confidence is at least
-//    [ColorFieldTypingConfig.minLabelConfidence] (0.5, the existing contract
+//    [FieldTypingConfig.minLabelConfidence] (0.5, the existing contract
 //    threshold);
 //  * it is not a bare printed date mask (`TT.MM.JJJJ`). A mask is evidence,
 //    not a label; it may type a field through the own-label-block rule below;
@@ -33,16 +29,16 @@
 // converted to pixels. A candidate label is classified into the first
 // applicable position, in the design's preference order:
 //  1. `left`: the label's right edge is at or before the field's left edge
-//     (within [ColorFieldTypingConfig.rowTolerancePt]) and the two boxes share
-//     at least [ColorFieldTypingConfig.rowOverlapFraction] of the shorter
+//     (within [FieldTypingConfig.rowTolerancePt]) and the two boxes share
+//     at least [FieldTypingConfig.rowOverlapFraction] of the shorter
 //     height. The gap is deliberately not distance-capped: a label column is
 //     separated from the field column by the label's own length, so the gap
 //     says nothing about ownership (the T263 same-row rule).
 //  2. `above`: the label's bottom edge is at or before the field's top edge
 //     and the boxes share at least
-//     [ColorFieldTypingConfig.columnOverlapFraction] of the narrower width.
+//     [FieldTypingConfig.columnOverlapFraction] of the narrower width.
 //     The vertical gap must not exceed
-//     [ColorFieldTypingConfig.maxGapHeightFactor] times the taller of the two
+//     [FieldTypingConfig.maxGapHeightFactor] times the taller of the two
 //     boxes. The threshold is relative to field height/line spacing, never a
 //     pixel constant.
 //  3. `right`: only for checkbox-kind candidates (the design allows a checkbox
@@ -68,16 +64,16 @@
 // in another order gives the same assignment.
 //
 // Ambiguity. A field with two plausible labels is marked
-// [ColorFieldAssignment.ambiguousLabel] when the top two labels share the
+// [FieldAssignment.ambiguousLabel] when the top two labels share the
 // selected position class and their scores differ by at most
-// [ColorFieldTypingConfig.ambiguityScoreMargin], or when two labels in the
+// [FieldTypingConfig.ambiguityScoreMargin], or when two labels in the
 // selected position class force contradictory semantics (for example `date`
 // and `number`). A label in a lower-priority position class does not compete:
 // strict position priority already decided which label the field owns, so an
 // unrelated heading above or a neighbouring row below cannot demote the
 // owned label's type (T402: `Betrag`, `Unterschrift` and the checkbox row).
 // The assignment confidence is multiplied by
-// [ColorFieldTypingConfig.ambiguousConfidenceFactor] (0.5). The type stays
+// [FieldTypingConfig.ambiguousConfidenceFactor] (0.5). The type stays
 // conservative: contradictory same-position semantics never force `date`,
 // `number`, or `signature`; a text-shaped field stays `text` and a checkbox
 // stays `checkbox`. The best label is still reported deterministically, so the
@@ -94,8 +90,8 @@
 //
 // Typing. Only the matched (owned) label text is classified, using the §3.1
 // lexicon v1 through `SuggestionSchema.keywordLexiconV1` and the keyword→type
-// truth through `TypeInference.forcedTypeForKey`, so the keyword table is not
-// restated here. The §3.2 precedence is:
+// truth through `keyword_lexicon.dart`, so the keyword table is not restated
+// here. The §3.2 precedence is:
 //  1. checkbox-kind candidate → `checkbox` (geometry, no semantics needed);
 //  2. a forced keyword type: `date`, `number`, `text` (numeric-looking or
 //     date-guarded), `signature`. The keyword class wins over geometry and
@@ -126,10 +122,9 @@
 //    above or below the field).
 // A mask on a neighbouring row is that row's mask. On `sf-001` the
 // `TT.MM.JJJJ` beside `Geburtsdatum` sits 21.25 pt below `Vorname` and 20.1 pt
-// above `Geburtsort`; it must type neither. The rule is the same ownership
-// rule T389H implements in `type_inference.dart` rule 4, restated here because
-// PASS C ranks and owns its labels itself; the PASS C regression test pins it
-// on a coloured page.
+// above `Geburtsort`; it must type neither. The rule is the contract's
+// own-label-block rule, applied here because this typing ranks and owns its
+// labels itself; the regression test pins it on the committed fixture.
 //
 // The mask is evidence, not a label. A field that owns no label is still typed
 // `date` (with `date_context` and `labelText: null`) when a credible mask sits
@@ -143,35 +138,21 @@
 // are never collapsed by this pass; the input inventory and observation list
 // are not modified; repeated runs on the same inputs are identical.
 //
-// Suitability and fallback (T389E data, no wiring). [plan] reports whether the
-// colour path may run and why it must fall back to the existing production
-// path. A non-applicable page (monochrome, mixed background, weak colour
-// support, no form background) or a page with no candidates falls back with
-// the content-free [ColorFieldPageReason]. The integration switch
-// [ColorFieldTypingConfig.colorPathEnabled] defaults to `false`: until T264P
-// schema provenance lands, the colour path stays behind a non-default switch.
-// The switch gates the assignments themselves, not only the reported plan:
-// with the production configuration every assignment is untyped, so a caller
-// that ignores `plan` still gets no colour suggestions. Page suitability stays
-// visible in the plan (a monochrome page reports `monochrome` even when the
-// switch is also off) and remains the caller's second gate. Native PDF form
-// fields are reported as primary metadata
-// ([ColorTypingPlan.nativePdfFieldsPrimary]) so T389E can keep them; colour
-// suggestions are additive by policy
-// ([ColorTypingPlan.colorSuggestionsAdditive] is always `true`), which means
-// they may never overwrite a native field whether or not one exists. This
-// library never merges native fields itself.
+// No switch, no fallback. There is exactly one production typing path; the
+// caller does not gate it. Native PDF field rectangles are direct structure
+// supplied to the detector, never a replacement for a detected field.
 library;
 
 import 'dart:math' as math;
 
-import 'color_field_inventory.dart';
+import 'form_field_detector.dart';
 import 'geometry_detector.dart';
+import 'keyword_lexicon.dart';
+import 'label_observation.dart';
 import 'suggestion_schema.dart';
-import 'type_inference.dart';
 
 /// The documented position of an assigned label relative to its field.
-enum ColorFieldLabelPosition {
+enum FieldLabelPosition {
   /// Printed on the field's own row, to its left (reading direction).
   left,
 
@@ -185,108 +166,13 @@ enum ColorFieldLabelPosition {
   below,
 }
 
-/// The path T389E should take for one page.
-enum ColorTypingPath {
-  /// Run PASS A/B/C and use the colour-mask assignments.
-  colorMask,
-
-  /// Use the existing production path.
-  existing,
-}
-
-/// Content-free reason for falling back to the existing path.
-enum ColorTypingFallbackReason {
-  /// No fallback; the colour path is applicable.
-  none,
-
-  /// The page has no chromatic form background (white/monochrome paper).
-  monochrome,
-
-  /// Competing chromatic clusters prevent one form background.
-  mixedBackground,
-
-  /// Chromatic pixels support the interior too weakly.
-  lowBackgroundSupport,
-
-  /// The page has no single form background for another reason.
-  noFormBackground,
-
-  /// A form background exists but segmentation emitted no candidate.
-  noFieldCandidates,
-
-  /// The non-default colour-path switch is off.
-  disabled,
-}
-
-/// One OCR text box from the PASS B mask, injected as a value.
-///
-/// [rect] is in page display-space points. [confidence] is the OCR
-/// confidence in `0.0 ... 1.0`. The default [maskSource] names the PASS B
-/// colour text mask; tests may inject any source token but this library never
-/// interprets it.
-final class ColorTextObservation {
-  /// Creates an observation.
-  ///
-  /// Throws a content-free [ArgumentError] for a negative page index, a
-  /// non-finite or out-of-range confidence, or an empty source token. [rect]
-  /// itself is a validated [DisplayRect].
-  ColorTextObservation({
-    required this.pageIndex,
-    required this.rect,
-    required this.text,
-    required this.confidence,
-    this.maskSource = 'color-text-mask',
-  }) {
-    if (pageIndex < 0) {
-      throw ArgumentError('observation page index must be non-negative');
-    }
-    if (!confidence.isFinite || confidence < 0 || confidence > 1) {
-      throw ArgumentError(
-        'observation confidence must be finite within 0 ... 1',
-      );
-    }
-    if (maskSource.isEmpty) {
-      throw ArgumentError('observation mask source must not be empty');
-    }
-  }
-
-  /// Zero-based page index this box was read from.
-  final int pageIndex;
-
-  /// Box rectangle in page display-space points.
-  final DisplayRect rect;
-
-  /// Raw OCR text; never echoed by an error in this library.
-  final String text;
-
-  /// OCR confidence in `0.0 ... 1.0`.
-  final double confidence;
-
-  /// Token naming the mask the box came from.
-  final String maskSource;
-
-  /// A report-ready summary that contains no document text.
-  Map<String, Object?> toJson() => <String, Object?>{
-    'pageIndex': pageIndex,
-    'rect': <String, double>{
-      'x': rect.x,
-      'y': rect.y,
-      'width': rect.width,
-      'height': rect.height,
-    },
-    'confidence': confidence,
-    'maskSource': maskSource,
-  };
-}
-
-/// Thresholds for [ColorFieldTyping].
+/// Thresholds for [FieldTyping].
 ///
 /// Geometric thresholds are page-point ratios relative to a field or line, not
-/// pixel constants. [colorPathEnabled] is the non-default integration switch
-/// (see the library documentation).
-final class ColorFieldTypingConfig {
+/// pixel constants.
+final class FieldTypingConfig {
   /// Creates a configuration.
-  const ColorFieldTypingConfig({
+  const FieldTypingConfig({
     this.minLabelConfidence = 0.5,
     this.maxGapHeightFactor = 2.5,
     this.rowOverlapFraction = 0.5,
@@ -295,7 +181,6 @@ final class ColorFieldTypingConfig {
     this.ambiguityScoreMargin = 0.12,
     this.ambiguousConfidenceFactor = 0.5,
     this.alignmentBonus = 0.15,
-    this.colorPathEnabled = false,
   }) : assert(minLabelConfidence >= 0 && minLabelConfidence <= 1),
        assert(maxGapHeightFactor > 0),
        assert(rowOverlapFraction > 0 && rowOverlapFraction <= 1),
@@ -329,27 +214,21 @@ final class ColorFieldTypingConfig {
   /// Score bonus for the alignment implied by the position.
   final double alignmentBonus;
 
-  /// The non-default integration switch for the colour path (T264P gate).
-  final bool colorPathEnabled;
-
-  /// The production configuration: the colour path is off by default.
-  static const ColorFieldTypingConfig production = ColorFieldTypingConfig();
-
-  /// The same thresholds with the colour path enabled (evaluation only).
-  static const ColorFieldTypingConfig enabled = ColorFieldTypingConfig(
-    colorPathEnabled: true,
-  );
+  /// The production configuration.
+  static const FieldTypingConfig production = FieldTypingConfig();
 }
 
-/// The assignment and type derived for one frozen PASS A candidate.
+/// The assignment and type derived for one frozen candidate.
 ///
 /// [proposedType] is one of [SuggestionSchema.proposedTypes], or `null` when
 /// the field has neither a label nor an own date mask. An unlabelled checkbox
-/// still carries `checkbox` because PASS A's geometry is evidence, not a guess;
-/// an unlabelled field with its own credible date mask carries `date`. When the
-/// colour path is switched off the assignment is entirely untyped.
-final class ColorFieldAssignment {
-  ColorFieldAssignment._({
+/// still carries `checkbox` because geometry is evidence, not a guess; an
+/// unlabelled field with its own credible date mask carries `date`. A detected
+/// text field with no label stays untyped here; the assembly applies its
+/// conservative `text` default so every frozen field stays visibly uncertain
+/// instead of disappearing.
+final class FieldAssignment {
+  FieldAssignment._({
     required this.id,
     required this.pageIndex,
     required this.kind,
@@ -373,7 +252,7 @@ final class ColorFieldAssignment {
   final int pageIndex;
 
   /// The candidate's geometric kind, unchanged from PASS A.
-  final ColorFieldKind kind;
+  final FormFieldKind kind;
 
   /// The candidate rectangle in page points, unchanged from PASS A.
   final DisplayRect rect;
@@ -388,7 +267,7 @@ final class ColorFieldAssignment {
   final DisplayRect? labelRect;
 
   /// Where the label sits relative to the field, or `null`.
-  final ColorFieldLabelPosition? labelPosition;
+  final FieldLabelPosition? labelPosition;
 
   /// The owned label's OCR confidence, or `null`.
   final double? labelConfidence;
@@ -396,7 +275,7 @@ final class ColorFieldAssignment {
   /// Position/gap-weighted assignment confidence in `0.0 ... 1.0`.
   ///
   /// Zero when no label is owned; halved by
-  /// [ColorFieldTypingConfig.ambiguousConfidenceFactor] on ambiguity.
+  /// [FieldTypingConfig.ambiguousConfidenceFactor] on ambiguity.
   final double assignmentConfidence;
 
   /// The deterministic ranking score of the owned label, or `null`.
@@ -436,57 +315,14 @@ final class ColorFieldAssignment {
   };
 }
 
-/// The colour-path decision data for T389E, per page.
-final class ColorTypingPlan {
-  const ColorTypingPlan({
-    required this.path,
-    required this.reason,
-    required this.nativePdfFieldsPrimary,
-    required this.colorSuggestionsAdditive,
-  });
-
-  /// Which production path should run.
-  final ColorTypingPath path;
-
-  /// Content-free reason for the decision.
-  final ColorTypingFallbackReason reason;
-
-  /// Native PDF form fields are present and remain the primary metadata.
-  final bool nativePdfFieldsPrimary;
-
-  /// Colour suggestions are additive and must never overwrite native fields.
-  ///
-  /// This is a policy flag and is `true` whenever a plan is built; `false` must
-  /// never be read as "the colour path may replace native fields". Whether
-  /// native fields exist is reported by [nativePdfFieldsPrimary].
-  final bool colorSuggestionsAdditive;
-
-  /// Whether the colour path may run.
-  bool get usesColorMask => path == ColorTypingPath.colorMask;
-
-  /// Whether the existing production path must run.
-  bool get fallsBackToExisting => path == ColorTypingPath.existing;
-
-  /// A report-ready summary with no document content.
-  Map<String, Object?> toJson() => <String, Object?>{
-    'path': path.name,
-    'reason': reason.name,
-    'usesColorMask': usesColorMask,
-    'fallsBackToExisting': fallsBackToExisting,
-    'nativePdfFieldsPrimary': nativePdfFieldsPrimary,
-    'colorSuggestionsAdditive': colorSuggestionsAdditive,
-  };
-}
-
-/// The deterministic PASS C result for one page.
-final class ColorFieldTypingResult {
-  ColorFieldTypingResult._({
+/// The deterministic typing result for one page.
+final class FieldTypingResult {
+  FieldTypingResult._({
     required this.pageIndex,
     required this.pageWidthPt,
     required this.pageHeightPt,
-    required this.plan,
-    required List<ColorFieldAssignment> fields,
-  }) : fields = List<ColorFieldAssignment>.unmodifiable(fields);
+    required List<FieldAssignment> fields,
+  }) : fields = List<FieldAssignment>.unmodifiable(fields);
 
   /// Zero-based page index.
   final int pageIndex;
@@ -497,24 +333,20 @@ final class ColorFieldTypingResult {
   /// Page height in display points.
   final double pageHeightPt;
 
-  /// The T389E decision data derived from the inventory and configuration.
-  final ColorTypingPlan plan;
-
   /// One assignment per input candidate, in input order; frozen.
-  final List<ColorFieldAssignment> fields;
+  final List<FieldAssignment> fields;
 
   /// Number of candidates that owned a label.
-  int get labeledCount => fields
-      .where((ColorFieldAssignment field) => field.labelText != null)
-      .length;
+  int get labeledCount =>
+      fields.where((FieldAssignment field) => field.labelText != null).length;
 
   /// Number of candidates marked ambiguous.
   int get ambiguousCount =>
-      fields.where((ColorFieldAssignment field) => field.ambiguousLabel).length;
+      fields.where((FieldAssignment field) => field.ambiguousLabel).length;
 
   /// Number of candidates without a label and without a type.
   int get untypedCount => fields
-      .where((ColorFieldAssignment field) => field.proposedType == null)
+      .where((FieldAssignment field) => field.proposedType == null)
       .length;
 
   /// A report-ready summary (contains label text).
@@ -524,7 +356,6 @@ final class ColorFieldTypingResult {
       'width': pageWidthPt,
       'height': pageHeightPt,
     },
-    'plan': plan.toJson(),
     'counts': <String, int>{
       'fields': fields.length,
       'labeled': labeledCount,
@@ -532,65 +363,45 @@ final class ColorFieldTypingResult {
       'untyped': untypedCount,
     },
     'fields': <Map<String, Object?>>[
-      for (final ColorFieldAssignment field in fields) field.toJson(),
+      for (final FieldAssignment field in fields) field.toJson(),
     ],
   };
 }
 
-/// Deterministic PASS C label assignment and typing.
+/// Deterministic label assignment and typing over a frozen inventory.
 ///
 /// The class is stateless and has no I/O. See the library documentation for the
 /// position rules, ownership resolution, ambiguity policy, and typing
 /// precedence.
-final class ColorFieldTyping {
-  const ColorFieldTyping._();
+final class FieldTyping {
+  const FieldTyping._();
 
-  /// Assigns labels and types to every frozen candidate in [inventory].
+  /// Assigns labels and types to every frozen candidate.
   ///
   /// [observations] may be in any order; selection is order-independent.
-  /// [nativePdfFieldsPresent] only feeds the [plan] data for T389E; it never
-  /// changes the assignments.
   ///
-  /// With the production configuration ([ColorFieldTypingConfig.production],
-  /// the default) the colour path is switched off and every assignment is
-  /// untyped: the switch gates the suggestions themselves, not only the plan.
-  ///
-  /// Throws a content-free [ArgumentError] for an observation from another
-  /// page, a non-finite/out-of-range confidence, or a rectangle outside the
-  /// page.
-  static ColorFieldTypingResult assign({
-    required ColorFieldInventory inventory,
-    required List<ColorTextObservation> observations,
-    bool nativePdfFieldsPresent = false,
-    ColorFieldTypingConfig config = ColorFieldTypingConfig.production,
+  /// Throws a content-free [ArgumentError] for a non-finite/out-of-range
+  /// confidence or a rectangle outside the page.
+  static FieldTypingResult assign({
+    required List<FormFieldCandidate> candidates,
+    required int pageIndex,
+    required double pageWidthPt,
+    required double pageHeightPt,
+    required List<LabelObservation> observations,
+    FieldTypingConfig config = FieldTypingConfig.production,
   }) {
-    _validateObservations(inventory, observations);
-
-    final ColorTypingPlan plan = ColorFieldTyping.plan(
-      inventory: inventory,
-      config: config,
-      nativePdfFieldsPresent: nativePdfFieldsPresent,
+    _validateObservations(
+      observations,
+      pageWidthPt: pageWidthPt,
+      pageHeightPt: pageHeightPt,
     );
-    if (!config.colorPathEnabled) {
-      return ColorFieldTypingResult._(
-        pageIndex: inventory.pageIndex,
-        pageWidthPt: inventory.pageWidthPt,
-        pageHeightPt: inventory.pageHeightPt,
-        plan: plan,
-        fields: <ColorFieldAssignment>[
-          for (final ColorFieldCandidate candidate in inventory.fields)
-            _untypedAssignment(candidate),
-        ],
-      );
-    }
 
-    final List<ColorFieldCandidate> candidates = inventory.fields;
     final double? singleLineMedianHeightPt = _singleLineMedianHeight(
       observations,
       config,
     );
     final List<List<_RankedLabel>> ranked = <List<_RankedLabel>>[
-      for (final ColorFieldCandidate candidate in candidates)
+      for (final FormFieldCandidate candidate in candidates)
         _rank(candidate, observations, config),
     ];
     final List<bool> ambiguous = <bool>[
@@ -603,7 +414,7 @@ final class ColorFieldTyping {
     ];
     final List<_RankedLabel?> owned = _resolveOwnership(candidates, ranked);
 
-    final List<ColorFieldAssignment> fields = <ColorFieldAssignment>[
+    final List<FieldAssignment> fields = <FieldAssignment>[
       for (int index = 0; index < candidates.length; index++)
         _buildAssignment(
           candidate: candidates[index],
@@ -616,92 +427,28 @@ final class ColorFieldTyping {
         ),
     ];
 
-    return ColorFieldTypingResult._(
-      pageIndex: inventory.pageIndex,
-      pageWidthPt: inventory.pageWidthPt,
-      pageHeightPt: inventory.pageHeightPt,
-      plan: plan,
+    return FieldTypingResult._(
+      pageIndex: pageIndex,
+      pageWidthPt: pageWidthPt,
+      pageHeightPt: pageHeightPt,
       fields: fields,
     );
   }
 
-  /// Derives the T389E path decision for [inventory].
-  ///
-  /// Page suitability is reported before the switch: a monochrome page says
-  /// `monochrome` even when the colour path is also disabled. Native PDF form
-  /// fields never decide the path here; they are reported as primary evidence
-  /// so the integration can keep them and treat colour suggestions as
-  /// additive.
-  static ColorTypingPlan plan({
-    required ColorFieldInventory inventory,
-    ColorFieldTypingConfig config = ColorFieldTypingConfig.production,
-    bool nativePdfFieldsPresent = false,
-  }) {
-    ColorTypingPlan fallback(ColorTypingFallbackReason reason) {
-      return ColorTypingPlan(
-        path: ColorTypingPath.existing,
-        reason: reason,
-        nativePdfFieldsPrimary: nativePdfFieldsPresent,
-        colorSuggestionsAdditive: true,
-      );
-    }
-
-    if (!inventory.isApplicable) {
-      return fallback(_fallbackReason(inventory.assessment.reason));
-    }
-    if (inventory.fields.isEmpty) {
-      return fallback(ColorTypingFallbackReason.noFieldCandidates);
-    }
-    if (!config.colorPathEnabled) {
-      return fallback(ColorTypingFallbackReason.disabled);
-    }
-    return ColorTypingPlan(
-      path: ColorTypingPath.colorMask,
-      reason: ColorTypingFallbackReason.none,
-      nativePdfFieldsPrimary: nativePdfFieldsPresent,
-      colorSuggestionsAdditive: true,
-    );
-  }
-
-  static ColorTypingFallbackReason _fallbackReason(
-    ColorFieldPageReason reason,
-  ) {
-    switch (reason) {
-      case ColorFieldPageReason.monochrome:
-        return ColorTypingFallbackReason.monochrome;
-      case ColorFieldPageReason.mixedBackground:
-        return ColorTypingFallbackReason.mixedBackground;
-      case ColorFieldPageReason.lowBackgroundSupport:
-        return ColorTypingFallbackReason.lowBackgroundSupport;
-      case ColorFieldPageReason.noFieldCandidates:
-        return ColorTypingFallbackReason.noFieldCandidates;
-      case ColorFieldPageReason.fieldCandidatesFound:
-        // Defensive: a page reporting candidates without a form background is
-        // not applicable; never invent a colour path from it.
-        return ColorTypingFallbackReason.noFormBackground;
-    }
-  }
-
   static void _validateObservations(
-    ColorFieldInventory inventory,
-    List<ColorTextObservation> observations,
-  ) {
-    for (final ColorTextObservation observation in observations) {
-      if (observation.pageIndex != inventory.pageIndex) {
-        throw ArgumentError('observation page index must match the inventory');
-      }
-      if (!observation.confidence.isFinite ||
-          observation.confidence < 0 ||
-          observation.confidence > 1) {
+    List<LabelObservation> observations, {
+    required double pageWidthPt,
+    required double pageHeightPt,
+  }) {
+    for (final LabelObservation observation in observations) {
+      if (!observation.ocrConfidence.isFinite ||
+          observation.ocrConfidence < 0 ||
+          observation.ocrConfidence > 1) {
         throw ArgumentError(
           'observation confidence must be finite within 0 ... 1',
         );
       }
-      _validateInsidePage(
-        observation.rect,
-        inventory.pageWidthPt,
-        inventory.pageHeightPt,
-      );
+      _validateInsidePage(observation.rect, pageWidthPt, pageHeightPt);
     }
   }
 
@@ -722,16 +469,16 @@ final class ColorFieldTyping {
   }
 
   static List<_RankedLabel> _rank(
-    ColorFieldCandidate candidate,
-    List<ColorTextObservation> observations,
-    ColorFieldTypingConfig config,
+    FormFieldCandidate candidate,
+    List<LabelObservation> observations,
+    FieldTypingConfig config,
   ) {
     final List<_RankedLabel> plausible = <_RankedLabel>[];
     for (int index = 0; index < observations.length; index++) {
-      final ColorTextObservation observation = observations[index];
+      final LabelObservation observation = observations[index];
       final String text = observation.text.trim();
       if (text.isEmpty ||
-          observation.confidence + 1e-9 < config.minLabelConfidence) {
+          observation.ocrConfidence + 1e-9 < config.minLabelConfidence) {
         continue;
       }
       if (_isBareDateMask(text)) {
@@ -752,7 +499,7 @@ final class ColorFieldTyping {
       }
     }
     plausible.sort(
-      candidate.kind == ColorFieldKind.checkbox
+      candidate.kind == FormFieldKind.checkbox
           ? _compareCheckboxRanked
           : _compareRanked,
     );
@@ -760,11 +507,11 @@ final class ColorFieldTyping {
   }
 
   static _RankedLabel? _classify(
-    ColorTextObservation observation,
+    LabelObservation observation,
     int observationIndex,
     String text,
-    ColorFieldCandidate candidate,
-    ColorFieldTypingConfig config,
+    FormFieldCandidate candidate,
+    FieldTypingConfig config,
   ) {
     final DisplayRect label = observation.rect;
     final DisplayRect field = candidate.rect;
@@ -789,26 +536,26 @@ final class ColorFieldTyping {
     final double maxGap =
         config.maxGapHeightFactor * math.max(label.height, field.height);
 
-    _RankedLabel ranked(ColorFieldLabelPosition position, double gap) {
+    _RankedLabel ranked(FieldLabelPosition position, double gap) {
       return _RankedLabel(
         observationIndex: observationIndex,
         text: text,
         rect: label,
-        confidence: observation.confidence,
+        confidence: observation.ocrConfidence,
         position: position,
         gapPt: gap,
         score: 1 - _gapShare(gap, maxGap) + config.alignmentBonus,
       );
     }
 
-    final bool isCheckbox = candidate.kind == ColorFieldKind.checkbox;
+    final bool isCheckbox = candidate.kind == FormFieldKind.checkbox;
 
     // 1. Left on the field's own row. The per-candidate ranking gives a
     // checkbox's right-hand label priority over this left label.
     if (labelRight <= field.x + config.rowTolerancePt &&
         verticalOverlap + 1e-9 >= config.rowOverlapFraction * shorterHeight) {
       final double gap = math.max(0, field.x - labelRight);
-      return ranked(ColorFieldLabelPosition.left, gap);
+      return ranked(FieldLabelPosition.left, gap);
     }
 
     // 2. Directly above in the field's column.
@@ -817,7 +564,7 @@ final class ColorFieldTyping {
             config.columnOverlapFraction * narrowerWidth) {
       final double gap = math.max(0, field.y - labelBottom);
       if (gap <= maxGap + 1e-9) {
-        return ranked(ColorFieldLabelPosition.above, gap);
+        return ranked(FieldLabelPosition.above, gap);
       }
     }
 
@@ -826,7 +573,7 @@ final class ColorFieldTyping {
         fieldRight <= label.x + config.rowTolerancePt &&
         verticalOverlap + 1e-9 >= config.rowOverlapFraction * shorterHeight) {
       final double gap = math.max(0, label.x - fieldRight);
-      return ranked(ColorFieldLabelPosition.right, gap);
+      return ranked(FieldLabelPosition.right, gap);
     }
 
     // 4. Below, the last choice.
@@ -835,7 +582,7 @@ final class ColorFieldTyping {
             config.columnOverlapFraction * narrowerWidth) {
       final double gap = math.max(0, label.y - fieldBottom);
       if (gap <= maxGap + 1e-9) {
-        return ranked(ColorFieldLabelPosition.below, gap);
+        return ranked(FieldLabelPosition.below, gap);
       }
     }
     return null;
@@ -854,17 +601,17 @@ final class ColorFieldTyping {
 
   /// Position priority; checkboxes rank `right` above `left` (T402).
   static int _positionPriority(
-    ColorFieldLabelPosition position, {
+    FieldLabelPosition position, {
     required bool checkbox,
   }) {
     if (!checkbox) {
       return position.index;
     }
     return switch (position) {
-      ColorFieldLabelPosition.right => 0,
-      ColorFieldLabelPosition.left => 1,
-      ColorFieldLabelPosition.above => 2,
-      ColorFieldLabelPosition.below => 3,
+      FieldLabelPosition.right => 0,
+      FieldLabelPosition.left => 1,
+      FieldLabelPosition.above => 2,
+      FieldLabelPosition.below => 3,
     };
   }
 
@@ -913,7 +660,7 @@ final class ColorFieldTyping {
 
   static bool _isAmbiguous(
     List<_RankedLabel> ranked,
-    ColorFieldTypingConfig config,
+    FieldTypingConfig config,
   ) {
     if (ranked.length < 2) {
       return false;
@@ -937,7 +684,7 @@ final class ColorFieldTyping {
     if (ranked.length < 2) {
       return false;
     }
-    final ColorFieldLabelPosition position = ranked.first.position;
+    final FieldLabelPosition position = ranked.first.position;
     return _hasSemanticConflict(<_RankedLabel>[
       for (final _RankedLabel label in ranked)
         if (label.position == position) label,
@@ -959,7 +706,7 @@ final class ColorFieldTyping {
 
   /// Resolves best-label ownership; returns the owned label per candidate.
   static List<_RankedLabel?> _resolveOwnership(
-    List<ColorFieldCandidate> candidates,
+    List<FormFieldCandidate> candidates,
     List<List<_RankedLabel>> ranked,
   ) {
     final List<_RankedLabel?> owned = <_RankedLabel?>[
@@ -995,8 +742,8 @@ final class ColorFieldTyping {
           return first.compareTo(second);
         });
       if (_isAlignedCheckboxGroup(candidates, owners)) {
-        // Documented exception: checkboxes in one row/column group share the
-        // label (e.g. a single "Ja" heading over a checkbox row).
+        // Contract §2 exception: checkboxes that share one heading label (a
+        // single "Ja" above a checkbox row) keep it on every group member.
         continue;
       }
       for (final int loser in sorted.skip(1)) {
@@ -1007,11 +754,11 @@ final class ColorFieldTyping {
   }
 
   static bool _isAlignedCheckboxGroup(
-    List<ColorFieldCandidate> candidates,
+    List<FormFieldCandidate> candidates,
     List<int> owners,
   ) {
     for (final int index in owners) {
-      if (candidates[index].kind != ColorFieldKind.checkbox) {
+      if (candidates[index].kind != FormFieldKind.checkbox) {
         return false;
       }
     }
@@ -1036,10 +783,8 @@ final class ColorFieldTyping {
     return rowsOverlap || columnsOverlap;
   }
 
-  static ColorFieldAssignment _untypedAssignment(
-    ColorFieldCandidate candidate,
-  ) {
-    return ColorFieldAssignment._(
+  static FieldAssignment _untypedAssignment(FormFieldCandidate candidate) {
+    return FieldAssignment._(
       id: candidate.id,
       pageIndex: candidate.pageIndex,
       kind: candidate.kind,
@@ -1057,29 +802,29 @@ final class ColorFieldTyping {
     );
   }
 
-  static ColorFieldAssignment _buildAssignment({
-    required ColorFieldCandidate candidate,
+  static FieldAssignment _buildAssignment({
+    required FormFieldCandidate candidate,
     required _RankedLabel? label,
     required bool ambiguous,
     required bool conflict,
-    required List<ColorTextObservation> observations,
+    required List<LabelObservation> observations,
     required double? singleLineMedianHeightPt,
-    required ColorFieldTypingConfig config,
+    required FieldTypingConfig config,
   }) {
     if (label == null) {
       // The mask is evidence, not a label: a field whose only evidence is its
       // own credible `TT.MM.JJJJ` is typed `date` (T389H parity). A checkbox
       // keeps its geometry type, and everything else stays untyped.
       final bool hasDateMask = _hasOwnDateMask(candidate, observations, config);
-      if (!hasDateMask && candidate.kind != ColorFieldKind.checkbox) {
+      if (!hasDateMask && candidate.kind != FormFieldKind.checkbox) {
         return _untypedAssignment(candidate);
       }
-      return ColorFieldAssignment._(
+      return FieldAssignment._(
         id: candidate.id,
         pageIndex: candidate.pageIndex,
         kind: candidate.kind,
         rect: candidate.rect,
-        proposedType: candidate.kind == ColorFieldKind.checkbox
+        proposedType: candidate.kind == FormFieldKind.checkbox
             ? 'checkbox'
             : 'date',
         labelText: null,
@@ -1103,7 +848,7 @@ final class ColorFieldTyping {
       config,
     );
     final bool multilineGeometry =
-        candidate.kind != ColorFieldKind.checkbox &&
+        candidate.kind != FormFieldKind.checkbox &&
         _isMultilineGeometry(candidate.rect, singleLineMedianHeightPt);
     final _Semantics semantics = _semantics(
       label.text,
@@ -1111,7 +856,7 @@ final class ColorFieldTyping {
       multilineGeometry: multilineGeometry,
     );
     final String proposedType;
-    if (candidate.kind == ColorFieldKind.checkbox) {
+    if (candidate.kind == FormFieldKind.checkbox) {
       proposedType = 'checkbox';
     } else if (ambiguous && conflict) {
       // Contradictory labels: never force a specific semantic type.
@@ -1128,10 +873,10 @@ final class ColorFieldTyping {
     ]..sort();
 
     final double positionWeight = switch (label.position) {
-      ColorFieldLabelPosition.left => 1.0,
-      ColorFieldLabelPosition.above => 0.85,
-      ColorFieldLabelPosition.right => 0.8,
-      ColorFieldLabelPosition.below => 0.7,
+      FieldLabelPosition.left => 1.0,
+      FieldLabelPosition.above => 0.85,
+      FieldLabelPosition.right => 0.8,
+      FieldLabelPosition.below => 0.7,
     };
     final double gapFactor =
         1 / (1 + label.gapPt / math.max(1, candidate.rect.height));
@@ -1140,7 +885,7 @@ final class ColorFieldTyping {
       confidence *= config.ambiguousConfidenceFactor;
     }
 
-    return ColorFieldAssignment._(
+    return FieldAssignment._(
       id: candidate.id,
       pageIndex: candidate.pageIndex,
       kind: candidate.kind,
@@ -1158,30 +903,30 @@ final class ColorFieldTyping {
     );
   }
 
-  static List<String> _alignmentCues(ColorFieldLabelPosition position) {
+  static List<String> _alignmentCues(FieldLabelPosition position) {
     switch (position) {
-      case ColorFieldLabelPosition.left:
+      case FieldLabelPosition.left:
         return const <String>['ocr_alignment_right'];
-      case ColorFieldLabelPosition.above:
+      case FieldLabelPosition.above:
         return const <String>['ocr_alignment_below'];
-      case ColorFieldLabelPosition.right:
+      case FieldLabelPosition.right:
         return const <String>[];
-      case ColorFieldLabelPosition.below:
+      case FieldLabelPosition.below:
         return const <String>['label_below'];
     }
   }
 
   static bool _ownsDateMask(
-    ColorFieldCandidate candidate,
+    FormFieldCandidate candidate,
     _RankedLabel selected,
-    List<ColorTextObservation> observations,
-    ColorFieldTypingConfig config,
+    List<LabelObservation> observations,
+    FieldTypingConfig config,
   ) {
     if (_containsDateMask(selected.text)) {
       return true;
     }
-    for (final ColorTextObservation observation in observations) {
-      if (observation.confidence + 1e-9 < config.minLabelConfidence) {
+    for (final LabelObservation observation in observations) {
+      if (observation.ocrConfidence + 1e-9 < config.minLabelConfidence) {
         // The T389H rule only considers credible OCR lines; an unreadable
         // mask box must not type a field.
         continue;
@@ -1219,13 +964,13 @@ final class ColorFieldTyping {
   /// Bare masks are never labels ([_isBareDateMask]), so this is evidence, not
   /// ownership.
   static bool _hasOwnDateMask(
-    ColorFieldCandidate candidate,
-    List<ColorTextObservation> observations,
-    ColorFieldTypingConfig config,
+    FormFieldCandidate candidate,
+    List<LabelObservation> observations,
+    FieldTypingConfig config,
   ) {
     final DisplayRect field = candidate.rect;
-    for (final ColorTextObservation observation in observations) {
-      if (observation.confidence + 1e-9 < config.minLabelConfidence) {
+    for (final LabelObservation observation in observations) {
+      if (observation.ocrConfidence + 1e-9 < config.minLabelConfidence) {
         continue;
       }
       if (!_containsDateMask(observation.text)) {
@@ -1265,12 +1010,12 @@ final class ColorFieldTyping {
   /// typography, not the page's text line). Null when no credible line
   /// remains, in which case the geometry rule contributes nothing.
   static double? _singleLineMedianHeight(
-    List<ColorTextObservation> observations,
-    ColorFieldTypingConfig config,
+    List<LabelObservation> observations,
+    FieldTypingConfig config,
   ) {
     final List<double> heights = <double>[
-      for (final ColorTextObservation observation in observations)
-        if (observation.confidence + 1e-9 >= config.minLabelConfidence &&
+      for (final LabelObservation observation in observations)
+        if (observation.ocrConfidence + 1e-9 >= config.minLabelConfidence &&
             !_isBareDateMask(observation.text) &&
             observation.rect.height.isFinite &&
             observation.rect.height > 0)
@@ -1308,7 +1053,7 @@ final class ColorFieldTyping {
     ];
     final Set<String> forcedTypes = <String>{
       for (final String key in keys)
-        if (TypeInference.forcedTypeForKey(key) case final String type) type,
+        if (keywordForcedType(key) case final String type) type,
     };
     final bool dateGuarded = keys.any(_dateGuardKeys.contains);
     final String? type;
@@ -1403,8 +1148,7 @@ final class ColorFieldTyping {
     return end - start;
   }
 
-  /// Matches lexicon v1 keys with the same folding and word boundaries as
-  /// `TypeInference`, without reusing its private proximity selection.
+  /// Matches lexicon v1 keys with the documented folding and word boundaries.
   static List<String> _matchedKeys(String text) {
     final String normalized = _normalizeForMatching(text);
     if (normalized.isEmpty) {
@@ -1502,16 +1246,14 @@ final class ColorFieldTyping {
 /// Maximum displayed label length in Unicode code points (§2).
 const int _maxLabelTextRunes = 200;
 
-/// §3.2 multiline height factor and minimum width, mirrored from
-/// `type_inference.dart` rule 3 so the colour path applies the same geometry
-/// contract (that file keeps its own private constants).
+/// §3.2 multiline height factor and minimum width.
 const double _multilineHeightFactor = 2.2;
 const double _multilineMinWidthPt = 80;
 
 /// §3.2 date-guard keys that suppress a date keyword in the same label.
 const Set<String> _dateGuardKeys = <String>{'monat', 'zeitraum', 'von', 'bis'};
 
-/// Printed date-mask pattern, same as `TypeInference` rule 4.
+/// The §3.2 printed date-mask pattern.
 final RegExp _dateMaskPattern = RegExp(
   r'(?:^|[^a-z0-9])tt\.mm\.jjjj(?:$|[^a-z0-9])',
 );
@@ -1528,7 +1270,7 @@ final class _Lexeme {
 final List<_Lexeme> _lexemes =
     <_Lexeme>[
       for (final String key in SuggestionSchema.keywordLexiconV1)
-        _Lexeme(key, ColorFieldTyping._normalizeForMatching(key)),
+        _Lexeme(key, FieldTyping._normalizeForMatching(key)),
     ]..sort((_Lexeme first, _Lexeme second) {
       final int byLength = second.normalized.length.compareTo(
         first.normalized.length,
@@ -1556,7 +1298,7 @@ final class _RankedLabel {
   final String text;
   final DisplayRect rect;
   final double confidence;
-  final ColorFieldLabelPosition position;
+  final FieldLabelPosition position;
   final double gapPt;
   final double score;
 }

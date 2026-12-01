@@ -102,7 +102,7 @@ void main() {
     },
   );
 
-  test('OCR sends the resolved page size and parses blocks', () async {
+  test('OCR sends the request page size and parses blocks', () async {
     final StreamController<Object?> results = StreamController<Object?>();
     final AndroidOperationClient operations = AndroidOperationClient(
       channel: channel,
@@ -119,10 +119,7 @@ void main() {
       }
       return _envelope(<String, Object?>{});
     };
-    final AndroidOcrClient client = AndroidOcrClient(
-      operations: operations,
-      pageSizeResolver: (RasterImage _) => (widthPt: 595.0, heightPt: 842.0),
-    );
+    final AndroidOcrClient client = AndroidOcrClient(operations: operations);
     final RasterImage image = RasterImage(
       bytes: Uint8List(100 * 100),
       width: 100,
@@ -132,7 +129,13 @@ void main() {
       evidence: CapabilityEvidence.android(adapterId: 'android.pdfium.v1'),
     );
     final Future<List<OcrBlock>> future = client.recognize(
-      OcrRequest(image: image, pageIndex: 0, languageHint: 'de'),
+      OcrRequest(
+        image: image,
+        pageIndex: 0,
+        languageHint: 'de',
+        pageWidthPt: 595.0,
+        pageHeightPt: 842.0,
+      ),
     );
     await Future<void>.delayed(Duration.zero);
     results.add(<String, Object?>{
@@ -176,29 +179,59 @@ void main() {
     await results.close();
   });
 
-  test('OCR fails closed when no page-size resolver is wired', () async {
-    final client = AndroidOcrClient(
-      channel: channel,
-      operations: AndroidOperationClient(
+  test(
+    'OCR carries the page geometry of a derived image the adapter never saw',
+    () async {
+      // Regression for the T402 cutover: the analysis pipeline hands OCR the
+      // derived text mask, which no raster adapter rendered. The channel must
+      // still receive the page display size, so the client may not depend on
+      // an object-identity registry or a composition-side resolver.
+      final StreamController<Object?> results = StreamController<Object?>();
+      final AndroidOperationClient operations = AndroidOperationClient(
         channel: channel,
-        results: const Stream<Object?>.empty(),
-      ),
-    );
-    final image = RasterImage(
-      bytes: Uint8List(4),
-      width: 1,
-      height: 1,
-      bytesPerRow: 4,
-      format: RasterFormat.rgba8888,
-      evidence: CapabilityEvidence.android(adapterId: 'android.pdfium.v1'),
-    );
-    await expectLater(
-      client.recognize(
-        OcrRequest(image: image, pageIndex: 0, languageHint: 'de'),
-      ),
-      throwsA(isA<UnsupportedOperationException>()),
-    );
-  });
+        results: results.stream,
+      );
+      Map<Object?, Object?>? payload;
+      handler = (MethodCall call) {
+        expect(call.method, 'ocr.recognize');
+        payload = call.arguments as Map<Object?, Object?>;
+        return _start(_operationId);
+      };
+      final AndroidOcrClient client = AndroidOcrClient(operations: operations);
+      final RasterImage derived = RasterImage(
+        bytes: Uint8List(50 * 60),
+        width: 50,
+        height: 60,
+        bytesPerRow: 50,
+        format: RasterFormat.gray8,
+        evidence: CapabilityEvidence.android(adapterId: 'android.pdfium.v1'),
+      );
+      final Future<List<OcrBlock>> future = client.recognize(
+        OcrRequest(
+          image: derived,
+          pageIndex: 0,
+          languageHint: 'de',
+          pageWidthPt: 595.28,
+          pageHeightPt: 841.89,
+        ),
+      );
+      await Future<void>.delayed(Duration.zero);
+      results.add(<String, Object?>{
+        'schemaVersion': 1,
+        'event': 'operation.result',
+        'operationId': _operationId,
+        'ok': true,
+        'data': <String, Object?>{'blocks': <Object?>[]},
+      });
+      expect(await future, isEmpty);
+      expect(payload!['imageWidth'], 50);
+      expect(payload!['imageHeight'], 60);
+      expect(payload!['pageWidthPt'], 595.28);
+      expect(payload!['pageHeightPt'], 841.89);
+      await operations.dispose();
+      await results.close();
+    },
+  );
 
   test('export validate and render reconstruct a verified artifact', () async {
     final StreamController<Object?> results = StreamController<Object?>();
@@ -422,35 +455,6 @@ void main() {
     },
   );
 
-  test('raster eviction forgets sizes only for the requested source', () async {
-    final AndroidPdfrxRasterClient client = AndroidPdfrxRasterClient(
-      sourceBytes: (String _) async => null,
-    );
-    final RasterImage first = _rasterImage(1);
-    final RasterImage second = _rasterImage(2);
-    client.debugRememberPageSize(
-      _sourceId,
-      first,
-      widthPt: 100.0,
-      heightPt: 200.0,
-    );
-    client.debugRememberPageSize(
-      _documentId,
-      second,
-      widthPt: 300.0,
-      heightPt: 400.0,
-    );
-
-    expect(client.pageSizeOf(first), (widthPt: 100.0, heightPt: 200.0));
-    expect(client.pageSizeOf(second), (widthPt: 300.0, heightPt: 400.0));
-
-    await client.evict(_sourceId);
-
-    expect(client.pageSizeOf(first), isNull);
-    // A different source keeps its independently cached OCR geometry.
-    expect(client.pageSizeOf(second), (widthPt: 300.0, heightPt: 400.0));
-  });
-
   test('clock, ids, and diagnostics stay content-free', () async {
     final AndroidClockClient clock = const AndroidClockClient();
     expect(clock.nowUtc().isUtc, isTrue);
@@ -481,17 +485,6 @@ void main() {
     );
     expect(diagnostics.descriptor.kind, CapabilityKind.diagnostics);
   });
-}
-
-RasterImage _rasterImage(int marker) {
-  return RasterImage(
-    bytes: Uint8List.fromList(<int>[marker, 0, 0, 255]),
-    width: 1,
-    height: 1,
-    bytesPerRow: 4,
-    format: RasterFormat.rgba8888,
-    evidence: CapabilityEvidence.android(adapterId: 'android.pdfium.v1'),
-  );
 }
 
 ExportPlan _plan() {

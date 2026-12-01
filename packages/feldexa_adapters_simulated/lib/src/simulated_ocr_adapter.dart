@@ -5,11 +5,15 @@
 // That isolates UI validation from detector variance and keeps the result
 // deterministic.
 //
-// The adapter only recognizes a raster that the simulated page-raster adapter
-// produced: it looks the raster's SHA-256 fingerprint up in the shared backend
-// and returns the expected blocks for that fixture page. Any other input is a
-// recoverable `OcrUnavailableException` (`REC-001`) so the pipeline can fall
-// back to geometry-only detection (`contracts/ports.md` §2.3).
+// The adapter recognizes a raster that the simulated page-raster adapter
+// produced, and the gray8 text mask derived from it. A render is resolved
+// through its SHA-256 fingerprint; the derived text mask has no digest of its
+// own and is attributed through the registered page identity (page index,
+// pixel dimensions, display size). The fixture's expected OCR stays the
+// authoritative block source in both cases. Any other input, and an ambiguous
+// page identity, is a recoverable `OcrUnavailableException` (`REC-001`) so the
+// pipeline can fall back to geometry-only detection (`contracts/ports.md`
+// §2.3).
 //
 // OCR text is document content. It is returned to the caller and never logged.
 library;
@@ -59,9 +63,26 @@ final class SimulatedOcrAdapter implements OcrPort {
       // served from the fixture catalogue, so it stays a recoverable failure.
       throw OcrUnavailableException();
     }
-    final SimulatedRasterOrigin? origin = backend.rasterOrigin(
+    SimulatedRasterOrigin? origin = backend.rasterOrigin(
       sha256Hex(request.image.bytes),
     );
+    if (origin == null) {
+      // The production pipeline recognizes the gray8 text mask derived from
+      // the render, never the render object. The derived mask has no digest of
+      // its own, so it is attributed to the page render whose page identity it
+      // repeats (page index, pixel dimensions, display size). Any other
+      // image stays a recoverable failure.
+      if (request.image.format != RasterFormat.gray8) {
+        throw OcrUnavailableException();
+      }
+      origin = backend.rasterOriginForPage(
+        pageIndex: request.pageIndex,
+        width: request.image.width,
+        height: request.image.height,
+        pageWidthPt: request.pageWidthPt,
+        pageHeightPt: request.pageHeightPt,
+      );
+    }
     if (origin == null || origin.pageIndex != request.pageIndex) {
       throw OcrUnavailableException();
     }

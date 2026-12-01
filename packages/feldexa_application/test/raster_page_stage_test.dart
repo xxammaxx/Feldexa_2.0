@@ -1,228 +1,186 @@
-// T297 follow-up tests for the bytes-level raster stage.
-//
-// Evidence class: NONE. These are host-VM tests of `raster_page_stage.dart`.
-//
-// They pin three follow-ups from the T086B-R reviews (issue #297):
-//  * the stage analyses every task with the documented default ink threshold,
-//    because the dead per-task `inkThreshold` override is gone (point 1);
-//  * one stage message owns the caller's pixel buffer instead of duplicating a
-//    full page raster per page (point 4);
-//  * the caller-side keyword/type bonus reads the single keyword→type truth of
-//    `TypeInference`, not a copy of it (point 8).
-
+// #402 bytes-level stage tests: one mask/detector detect phase and one
+// typing/assembly phase.
 @TestOn('vm')
 library;
 
 import 'dart:typed_data';
 
 import 'package:feldexa_application/src/recognition/raster_page_stage.dart';
-import 'package:feldexa_recognition/src/confidence.dart';
-import 'package:feldexa_recognition/src/geometry_detector.dart';
-import 'package:feldexa_recognition/src/raster.dart';
-import 'package:feldexa_recognition/src/suggestion_schema.dart';
-import 'package:feldexa_recognition/src/type_inference.dart';
+import 'package:feldexa_recognition/src/form_field_detector.dart';
+import 'package:feldexa_recognition/src/geometry_detector.dart'
+    show DisplayRect;
+import 'package:feldexa_recognition/src/label_observation.dart';
+import 'package:feldexa_recognition/src/page_analysis.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// 144 x 144 pt maps to exactly 400 x 400 px at the 200 DPI analysis scale.
-const int _rasterWidth = 400;
-const int _rasterHeight = 400;
-const int _rasterBytes = _rasterWidth * _rasterHeight;
 const double _pageWidthPt = 144;
 const double _pageHeightPt = 144;
+const int _widthPx = 400;
+const int _heightPx = 400;
 
-/// One dark bar on rows 200-201, the fixture candidate of the stage tests.
-Uint8List _underlineBytes() {
-  final Uint8List bytes = Uint8List(_rasterBytes)
-    ..fillRange(0, _rasterBytes, 0xFF);
-  for (int y = 200; y < 202; y++) {
-    for (int x = 100; x < 200; x++) {
-      bytes[y * _rasterWidth + x] = 0;
-    }
+Uint8List _page({bool withField = true}) {
+  final Uint8List rgba = Uint8List(_widthPx * _heightPx * 4);
+  for (int i = 0; i < _widthPx * _heightPx; i++) {
+    final int offset = i * 4;
+    rgba[offset] = 196; // ocher form background
+    rgba[offset + 1] = 157;
+    rgba[offset + 2] = 86;
+    rgba[offset + 3] = 255;
   }
-  return bytes;
-}
-
-RasterPageStageTask _task({
-  Uint8List? pixels,
-  List<LabelObservation> labels = const <LabelObservation>[],
-}) {
-  return RasterPageStageTask(
-    pageIndex: 0,
-    pixels: pixels ?? _underlineBytes(),
-    width: _rasterWidth,
-    height: _rasterHeight,
-    pageWidthPt: _pageWidthPt,
-    pageHeightPt: _pageHeightPt,
-    labels: labels,
-    ocrUsed: labels.isNotEmpty,
-  );
-}
-
-/// The credible label geometry used by the accepted document analysis tests.
-LabelObservation _label(String text) {
-  return LabelObservation(
-    text: text,
-    rect: DisplayRect(x: 10, y: 56, width: 22, height: 10),
-    ocrConfidence: 0.95,
-  );
-}
-
-RasterPageStageOutcome _runWithLabel(String text) {
-  return runRasterPageStage(_task(labels: <LabelObservation>[_label(text)]));
-}
-
-/// A closed box whose interior is [interiorPx] px square at (100, 100).
-///
-/// The 2 px stroke is the detector's maximum ruling-line thickness, so the
-/// outline is a box and the interior is the candidate rect — the geometry of a
-/// glyph counter inside printed text when [interiorPx] is small.
-Uint8List _boxBytes(int interiorPx) {
-  final Uint8List bytes = Uint8List(_rasterBytes)
-    ..fillRange(0, _rasterBytes, 0xFF);
-  const int stroke = 2;
-  final int left = 100;
-  final int top = 100;
-  final int right = left + interiorPx + 2 * stroke;
-  final int bottom = top + interiorPx + 2 * stroke;
-
-  void fill(int x0, int y0, int x1, int y1) {
-    for (int y = y0; y < y1; y++) {
-      for (int x = x0; x < x1; x++) {
-        bytes[y * _rasterWidth + x] = 0;
+  if (withField) {
+    for (int y = 100; y < 180; y++) {
+      for (int x = 100; x < 300; x++) {
+        final int offset = (y * _widthPx + x) * 4;
+        rgba[offset] = 255;
+        rgba[offset + 1] = 255;
+        rgba[offset + 2] = 255;
       }
     }
   }
+  return rgba;
+}
 
-  fill(left, top, right, top + stroke);
-  fill(left, bottom - stroke, right, bottom);
-  fill(left, top, left + stroke, bottom);
-  fill(right - stroke, top, right, bottom);
-  return bytes;
+RasterPageStageTask _detectTask({
+  bool withField = true,
+  Iterable<DisplayRect> native = const <DisplayRect>[],
+}) {
+  return RasterPageStageTask.detect(
+    pageIndex: 0,
+    rgba: _page(withField: withField),
+    width: _widthPx,
+    height: _heightPx,
+    pageWidthPt: _pageWidthPt,
+    pageHeightPt: _pageHeightPt,
+    nativePdfFields: native,
+  );
 }
 
 void main() {
-  test('the stage analyses with the documented default ink threshold', () {
-    final Uint8List pixels = _underlineBytes();
-    int? analysedThreshold;
-    int? analysedPixels;
-    final RasterPageStageOutcome outcome = runRasterPageStage(
-      _task(pixels: pixels),
-      rasterAnalysis: (GrayRaster raster) {
-        // The seam builds the production analysis; recording its threshold and
-        // size is how this test reads which threshold the stage really used.
-        final RasterAnalysis analysis = RasterAnalysis(raster);
-        analysedThreshold = analysis.inkThreshold;
-        analysedPixels = raster.width * raster.height;
-        return analysis;
-      },
-    );
-
-    expect(analysedThreshold, defaultInkThreshold);
-    expect(analysedPixels, _rasterBytes);
+  test('detect phase freezes the inventory and the OCR text mask', () {
+    final RasterPageStageOutcome outcome = runRasterPageStage(_detectTask());
     expect(outcome.isFailed, isFalse);
-    expect(outcome.suggestions, isNotEmpty);
+    final FormFieldDetection detection = outcome.detection!;
+    expect(detection.fields, hasLength(1));
+    expect(detection.fields.single.kind, FormFieldKind.text);
+    expect(detection.fields.single.id, 'f_p0_0001');
+    expect(detection.pageUncertain, isFalse);
+    final textMask = outcome.textMask!;
+    expect(textMask.widthPx, _widthPx);
+    expect(textMask.heightPx, _heightPx);
+    expect(textMask.grayBytes.length, _widthPx * _heightPx);
+    expect(textMask.inventoryFieldIds, <String>['f_p0_0001']);
   });
 
-  test('one stage message owns the caller buffer instead of copying it', () {
-    final Uint8List pixels = _underlineBytes();
-    final RasterPageStageTask task = _task(pixels: pixels);
-
-    // A defensive `Uint8List.fromList` in the task constructor would duplicate
-    // the whole page raster for every page, on top of the isolate message that
-    // the runner already serializes.
-    expect(identical(task.pixels, pixels), isTrue);
+  test('detect phase on a blank page produces an empty inventory', () {
+    final RasterPageStageOutcome outcome = runRasterPageStage(
+      _detectTask(withField: false),
+    );
+    expect(outcome.detection!.fields, isEmpty);
+    expect(outcome.detection!.pageUncertain, isTrue);
+    expect(outcome.textMask!.maskedFieldCount, 0);
   });
 
-  test('the keyword/type bonus follows the shared keyword→type truth', () {
-    // The four fixed confidence inputs are the documented Phase A decisions
-    // (`geometryWithinTypicalBounds` false, no skew estimate, `normal`
-    // contrast, no second OCR pass). With the observed cue families they make
-    // the section 3.3 keyword bonus the only remaining variable, so the score
-    // says whether the stage treated the keyword as matching its type.
-    double score(int families, {required bool keywordMatchesType}) {
-      return ConfidenceModel.evaluate(
-        ConfidenceInputs(
-          supportingCueFamilies: families,
-          credibleKeywordMatchesInferredType: keywordMatchesType,
-          geometryWithinTypicalBounds: false,
-          skewDegrees: 0,
-          contrast: Contrast.normal,
-          ocrUsed: true,
-          twoIndependentOcrLinesAgree: false,
-        ),
-      ).confidence;
-    }
-
-    for (final String key in SuggestionSchema.keywordLexiconV1) {
-      final RasterPageStageOutcome outcome = _runWithLabel(key);
-      final Map<String, Object?> suggestion = outcome.suggestions.single;
-      final Map<String, Object?> evidence =
-          suggestion['evidence']! as Map<String, Object?>;
-      final List<String> cues = (evidence['cues']! as List<Object?>)
-          .cast<String>()
-          .toList();
-      final String proposedType = suggestion['proposedType']! as String;
-      final int families = CueFamilyAssignment.distinctFamilies(cues).length;
-      final bool expectedBonus = cues
-          .where((String cue) => cue.startsWith('keyword_'))
-          .map((String cue) => cue.substring('keyword_'.length))
-          .any(
-            (String matched) =>
-                TypeInference.forcedTypeForKey(matched) == proposedType,
-          );
-
-      expect(
-        score(families, keywordMatchesType: true),
-        isNot(score(families, keywordMatchesType: false)),
-        reason: 'the §3.3 keyword bonus must be observable for "$key"',
-      );
-      expect(
-        suggestion['confidence'],
-        expectedBonus
-            ? score(families, keywordMatchesType: true)
-            : score(families, keywordMatchesType: false),
-        reason:
-            'label "$key" must award the keyword bonus exactly when the shared '
-            'keyword→type truth forces the inferred type',
-      );
-    }
+  test('native PDF fields are appended as direct structure', () {
+    final RasterPageStageOutcome outcome = runRasterPageStage(
+      _detectTask(
+        withField: false,
+        native: <DisplayRect>[
+          DisplayRect(x: 20, y: 20, width: 100, height: 16),
+        ],
+      ),
+    );
+    final FormFieldDetection detection = outcome.detection!;
+    expect(detection.fields, hasLength(1));
+    expect(detection.fields.single.evidence, FormFieldCandidateEvidence.native);
+    expect(detection.pageUncertain, isFalse);
   });
 
-  group('value-fit admission (issue #340)', () {
-    test('a glyph-counter box interior is not offered as a field', () {
-      // 10 px interior = 3.6 pt, below the 4 pt `small_square` floor and the
-      // model minimum. The shipped fixture sf-001 reports exactly this shape
-      // as its first suggestion (2.875 x 3.875 pt, inside the printed header
-      // label `MUSTERSTADT`); confirming it produced a field that rejected
-      // every character with `FLD-001` and blocked the export.
-      final RasterPageStageOutcome outcome = runRasterPageStage(
-        _task(pixels: _boxBytes(10)),
-      );
+  test('assemble phase types the frozen inventory and applies value-fit', () {
+    final RasterPageStageOutcome detected = runRasterPageStage(_detectTask());
+    final FormFieldDetection detection = detected.detection!;
+    final RasterPageStageOutcome assembled = runRasterPageStage(
+      RasterPageStageTask.assemble(
+        pageIndex: 0,
+        pageWidthPt: _pageWidthPt,
+        pageHeightPt: _pageHeightPt,
+        candidates: detection.fields,
+        labels: <LabelObservation>[
+          LabelObservation(
+            text: 'Betrag',
+            rect: DisplayRect(x: 50, y: 20, width: 40, height: 10),
+            ocrConfidence: 0.95,
+          ),
+        ],
+        ocrUsed: true,
+        pageContrastLow: false,
+      ),
+    );
+    expect(assembled.isFailed, isFalse);
+    expect(assembled.suggestions, hasLength(1));
+    expect(assembled.suggestions.single['proposedType'], 'number');
+    expect(assembled.suggestions.single['labelText'], 'Betrag');
+  });
 
-      expect(outcome.isFailed, isFalse);
-      expect(
-        outcome.suggestions,
-        isEmpty,
-        reason:
-            'a 3.6 pt box interior is a printed glyph counter, not a field '
-            'that can hold a value',
-      );
-    });
+  test('assemble phase keeps an unlabelled text field with no OCR', () {
+    final FormFieldDetection detection = runRasterPageStage(_detectTask())
+        .detection!;
+    final RasterPageStageOutcome assembled = runRasterPageStage(
+      RasterPageStageTask.assemble(
+        pageIndex: 0,
+        pageWidthPt: _pageWidthPt,
+        pageHeightPt: _pageHeightPt,
+        candidates: detection.fields,
+        labels: const <LabelObservation>[],
+        ocrUsed: false,
+        pageContrastLow: false,
+      ),
+    );
+    expect(assembled.suggestions, hasLength(1));
+    expect(assembled.suggestions.single['proposedType'], 'text');
+    expect(assembled.suggestions.single['labelText'], isNull);
+    expect(
+      (assembled.suggestions.single['evidence']!
+          as Map<String, Object?>)['ocrUsed'],
+      isFalse,
+    );
+  });
 
-    test('a checkbox above the model minimum is still offered', () {
-      // 26 px interior = 9.36 pt, the size of the real checkbox fields in
-      // sf-001. The admission rule must not remove them.
-      final RasterPageStageOutcome outcome = runRasterPageStage(
-        _task(pixels: _boxBytes(26)),
-      );
+  test('a malformed task is rejected at construction, content-free', () {
+    expect(
+      () => RasterPageStageTask.detect(
+        pageIndex: 0,
+        rgba: Uint8List(3),
+        width: 1,
+        height: 1,
+        pageWidthPt: 1,
+        pageHeightPt: 1,
+      ),
+      throwsArgumentError,
+    );
+  });
 
-      expect(outcome.isFailed, isFalse);
-      final Map<String, Object?> suggestion = outcome.suggestions.single;
-      expect(suggestion['proposedType'], 'checkbox');
-      final Map<String, Object?> rect =
-          suggestion['rect']! as Map<String, Object?>;
-      expect(rect['width'], closeTo(9.375, 0.13));
-      expect(rect['height'], closeTo(9.375, 0.13));
-    });
+  test('an assemble fault fails closed as internal without suggestions', () {
+    final FormFieldDetection detection = runRasterPageStage(_detectTask())
+        .detection!;
+    final RasterPageStageOutcome outcome = runRasterPageStage(
+      RasterPageStageTask.assemble(
+        pageIndex: 0,
+        pageWidthPt: _pageWidthPt,
+        pageHeightPt: _pageHeightPt,
+        candidates: detection.fields,
+        labels: <LabelObservation>[
+          LabelObservation(
+            text: 'outside',
+            rect: DisplayRect(x: 1000, y: 1000, width: 10, height: 10),
+            ocrConfidence: 0.9,
+          ),
+        ],
+        ocrUsed: true,
+        pageContrastLow: false,
+      ),
+    );
+    expect(outcome.isFailed, isTrue);
+    expect(outcome.failure!.category, PageAnalysisFailure.internal);
+    expect(outcome.suggestions, isEmpty);
   });
 }

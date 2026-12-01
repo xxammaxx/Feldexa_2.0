@@ -20,10 +20,11 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:feldexa_recognition/src/field_inventory.dart';
 import 'package:feldexa_recognition/src/geometry_detector.dart';
 import 'package:feldexa_recognition/src/raster.dart';
-import 'package:feldexa_recognition/src/structure_comparison.dart';
+
+import 'legacy_baseline/field_inventory.dart';
+import 'legacy_baseline/structure_comparison.dart';
 
 import 'adaptive_benchmark.dart';
 import 'adaptive_trigger.dart' show Verdict;

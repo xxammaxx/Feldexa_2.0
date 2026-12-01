@@ -1,24 +1,24 @@
-// Complementary colour text mask (Issue #389, PASS B).
+// Text mask for the existing OCR (Issue #402 cutover; formerly the T389 PASS B
+// colour text mask).
 //
-// Scope. PASS A answers where the light fillable areas are. PASS B turns the
-// same single upright RGBA rendering, plus the frozen PASS A inventory for the
-// page, into one 8-bit grayscale image that the existing on-device OCR can read
-// as black text on white paper: the field interiors are painted white, the
-// remaining page is luminance-normalised, and genuinely dark background bands
-// (for example a coloured letterhead) are inverted locally so their light
-// print becomes dark on white. This library is additive to
-// [color_field_inventory.dart]; it does not change the inventory, the existing
-// gray pipeline, the ports, or the app. It is pure: the result depends only on
-// its arguments. There is no I/O, no clock, no random source, no OCR call, and
-// no new dependency.
+// Scope. The production path renders one page, freezes one geometry-first field
+// inventory with [FormFieldMaskBuilder]/[FormFieldDetector], and then turns the
+// same upright RGBA rendering plus that frozen inventory into one 8-bit
+// grayscale image the existing on-device OCR can read as black text on white
+// paper: the field interiors are painted white, the remaining page is
+// luminance-normalised, and genuinely dark background bands (for example a
+// coloured letterhead) are inverted locally so their light print becomes dark
+// on white. It performs no OCR, creates no field ids, and has no switch. It is
+// pure: the result depends only on its arguments. There is no I/O, no clock,
+// no random source, and no new dependency.
 //
-// Input contract. `rgba` is the same non-premultiplied, opaque, row-major
-// 8-bit RGBA buffer PASS A consumed (stride `4 * widthPx`, no padding, alpha
-// 255). `inventory` must have been built for the same `pageIndex` and the same
-// page size, and its rectangles are the only areas this pass masks. All page
+// Input contract. `rgba` is the non-premultiplied, opaque, row-major 8-bit RGBA
+// buffer the mask builder consumed (stride `4 * widthPx`, no padding, alpha
+// 255). `mask` is the frozen field mask from that same render, and `fields` is
+// the frozen detector inventory (the only areas this pass masks). All page
 // coordinates are display-space points; the pixel mapping is the single
-// documented [ColorTextMaskBuilder.pixelRectForDisplayRect] used both for
-// masking and for the round-trip inverse.
+// documented [TextMaskBuilder.pixelRectForDisplayRect] used both for masking
+// and for the round-trip inverse.
 //
 // Algorithm.
 //  1. Validation. Dimensions, buffer length, opaque alpha, page metrics, page
@@ -41,31 +41,31 @@
 //     luminance mode of the non-field raw pixels, which is the white paper on
 //     a white page and the form colour on a full-colour page. The form face
 //     anchors white only while it is at least
-//     [ColorTextMaskConfig.darkBackgroundLuminance]: below that it is itself a
+//     [TextMaskConfig.darkBackgroundLuminance]: below that it is itself a
 //     dark band that step 5 inverts, so the bright end (the 99th percentile —
 //     paper margin or light knockout print) is the anchor instead. Brighter
 //     pixels — the white paper margin around a coloured form — are clamped to
 //     255. Field pixels are excluded from the histogram and stay white. When
 //     the span between the two anchors is below
-//     [ColorTextMaskConfig.minimumContrastSpan] the stretch is skipped (no
+//     [TextMaskConfig.minimumContrastSpan] the stretch is skipped (no
 //     noise amplification) and the raw luminance is kept; the applied bounds
 //     and the skipped flag are reported. This is a stretch, never a global
 //     binary threshold.
 //  5. Local dark-band normalisation. The stretched page is tiled
-//     ([ColorTextMaskConfig.darkTilePx], edges included). A tile is a dark
+//     ([TextMaskConfig.darkTilePx], edges included). A tile is a dark
 //     background tile only when at least half of its pixels are non-field and
-//     at least [ColorTextMaskConfig.darkTileShare] of those are darker than
-//     [ColorTextMaskConfig.darkBackgroundLuminance]. The darkness test uses
+//     at least [TextMaskConfig.darkTileShare] of those are darker than
+//     [TextMaskConfig.darkBackgroundLuminance]. The darkness test uses
 //     the **raw** luminance, so the threshold stays the physical luminance of
 //     the config and a mid-grey surface is not re-classified by the stretch.
 //     Connected dark-tile components smaller than
-//     [ColorTextMaskConfig.minimumDarkBandAreaFraction] of the page are dark
+//     [TextMaskConfig.minimumDarkBandAreaFraction] of the page are dark
 //     print/labels rather than a background band, so they are left alone.
 //     Every non-field pixel in an accepted component is inverted
 //     (`255 - value`), so a dark header becomes white with dark print. Tiles
 //     are local by construction; the page is never inverted globally, and
 //     field interiors are never inverted.
-//  6. Output. [ColorTextMaskResult] carries the immutable gray bytes, raster
+//  6. Output. [TextMaskResult] carries the immutable gray bytes, raster
 //     and page dimensions, page index, the frozen inventory identity, and
 //     content-free statistics (masked field pixels, masked field count,
 //     inverted area, dark tile count, percentile bounds, stretch flag). No
@@ -73,7 +73,7 @@
 //
 // OCR hand-off. This package deliberately has no `feldexa_ports` dependency
 // (enforced by `page_analysis_test.dart`), so the helper returns the immutable
-// gray8 input shape [ColorTextMaskOcrInput] instead of constructing the port
+// gray8 input shape [TextMaskOcrInput] instead of constructing the port
 // DTO. Its fields line up one-to-one with the existing `RasterImage`
 // constructor in `feldexa_ports/lib/src/dto/raster_dto.dart`:
 //
@@ -93,12 +93,11 @@
 // them. `toGrayRaster()` reuses the package's existing [GrayRaster] for
 // host-side consumers that already work in that shape (it copies as well).
 //
-// The port composition needs one more step that this package cannot perform:
-// production resolves a `RasterImage`'s page size **by object identity**
-// (`raster.pageSizeOf(image)`), so a freshly constructed image throws
-// `UnsupportedOperationException` until T389E registers a page-size resolver
-// backed by this result's [ColorTextMaskResult.pageWidthPt] and
-// [ColorTextMaskResult.pageHeightPt]. See `toOcrInput()`.
+// The composing layer supplies the page display size on the OCR request
+// (`OcrRequest.pageWidthPt`/`pageHeightPt`) from this result's
+// [TextMaskResult.pageWidthPt] and [TextMaskResult.pageHeightPt]. It must not
+// resolve it by object identity: this image was never rendered by the raster
+// adapter. See `toOcrInput()`.
 //
 // Limits. The normalisation is global per page (one anchor pair), not an
 // adaptive local contrast map; a page with both a very dark and a very light
@@ -107,14 +106,14 @@
 // page-wide dominant luminance and a coloured form is *not* recognised by
 // PASS A, the form face can still become the black anchor. The form face
 // anchors white only at or above
-// [ColorTextMaskConfig.darkBackgroundLuminance]; below that the anchor is the
+// [TextMaskConfig.darkBackgroundLuminance]; below that the anchor is the
 // bright end, which leaves the dark-band boundary intact: a dark form with
 // *dark* print (for example L = 120 with black text) is still inverted
 // physically correctly, so its print is raised, not lowered — the mask does
 // not improve already-low contrast. Dark-band detection is tile-based, so a
 // band boundary can move by one tile, a dark region smaller than a tile or
 // thinner than the off-pixel share is not inverted, and the
-// [ColorTextMaskConfig.minimumDarkBandAreaFraction] gate measures the
+// [TextMaskConfig.minimumDarkBandAreaFraction] gate measures the
 // component's **tile area**, not its dark pixel count, so a label can be
 // accepted up to one tile ring above its printed footprint (on small pages
 // this inflates the effective share; the boundary is pinned by a test). No
@@ -125,19 +124,20 @@ library;
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'color_field_inventory.dart';
+import 'form_field_detector.dart';
+import 'form_field_mask.dart';
 import 'geometry_detector.dart';
 import 'raster.dart';
 
-/// Thresholds and raster constants for [ColorTextMaskBuilder].
+/// Thresholds and raster constants for [TextMaskBuilder].
 ///
 /// The percentile values describe a robust luminance distribution, the dark
 /// band values describe a locally dark background, and the tile size is in
 /// raster pixels because it is a raster-noise-aware decision, not page
 /// geometry.
-final class ColorTextMaskConfig {
+final class TextMaskConfig {
   /// Creates a configuration.
-  const ColorTextMaskConfig({
+  const TextMaskConfig({
     this.percentileLow = 0.01,
     this.percentileHigh = 0.99,
     this.minimumContrastSpan = 16,
@@ -206,10 +206,10 @@ final class ColorTextMaskConfig {
   final double minimumDarkBandAreaFraction;
 
   /// The production configuration.
-  static const ColorTextMaskConfig production = ColorTextMaskConfig();
+  static const TextMaskConfig production = TextMaskConfig();
 }
 
-/// The OCR-ready gray8 input shape derived from a [ColorTextMaskResult].
+/// The OCR-ready gray8 input shape derived from a [TextMaskResult].
 ///
 /// This is a value object, not a port DTO: `feldexa_recognition` must not
 /// depend on `feldexa_ports` (enforced by the package boundary test). The
@@ -226,8 +226,8 @@ final class ColorTextMaskConfig {
 ///   evidence: evidence,
 /// )
 /// ```
-final class ColorTextMaskOcrInput {
-  ColorTextMaskOcrInput._(this._bytes, this.width, this.height);
+final class TextMaskOcrInput {
+  TextMaskOcrInput._(this._bytes, this.width, this.height);
 
   /// Copies and validates a gray8 buffer with `width * height` bytes.
   ///
@@ -238,7 +238,7 @@ final class ColorTextMaskOcrInput {
   /// [GrayRaster] and is unreachable while both dimensions are capped at
   /// [maxRasterExtentPx]; it states the shared invariant. The constructor
   /// always copies, so later changes to [bytes] cannot affect this value.
-  factory ColorTextMaskOcrInput.gray8({
+  factory TextMaskOcrInput.gray8({
     required Uint8List bytes,
     required int width,
     required int height,
@@ -281,7 +281,7 @@ final class ColorTextMaskOcrInput {
         'expected exactly $expected for a ${width}x$height gray8 image',
       );
     }
-    return ColorTextMaskOcrInput._(Uint8List.fromList(bytes), width, height);
+    return TextMaskOcrInput._(Uint8List.fromList(bytes), width, height);
   }
 
   final Uint8List _bytes;
@@ -326,8 +326,8 @@ final class ColorTextMaskOcrInput {
 /// The value is immutable: the gray bytes are a defensive copy exposed only as
 /// an unmodifiable view, and the inventory identity is a frozen list of ids
 /// plus a deterministic geometry fingerprint. It contains no document text.
-final class ColorTextMaskResult {
-  ColorTextMaskResult._({
+final class TextMaskResult {
+  TextMaskResult._({
     required this.pageIndex,
     required this.pageWidthPt,
     required this.pageHeightPt,
@@ -431,14 +431,13 @@ final class ColorTextMaskResult {
   /// consumes. The returned bytes are a fresh copy, not a view of the mask;
   /// OCR is not called here.
   ///
-  /// T389E must compose the port DTO itself (including `evidence` and
-  /// `RasterFormat.gray8`) and, for the newly built `RasterImage`, supply a
-  /// **page-size resolver**: production looks `pageWidthPt`/`pageHeightPt` up
-  /// by object identity (`raster.pageSizeOf(image)`), so a freshly built image
-  /// throws until the resolver is registered from [pageWidthPt] /
-  /// [pageHeightPt].
-  ColorTextMaskOcrInput toOcrInput() {
-    return ColorTextMaskOcrInput.gray8(
+  /// The composing layer builds the port DTO itself (including `evidence` and
+  /// `RasterFormat.gray8`) and passes the page display size on the OCR request
+  /// (`OcrRequest.pageWidthPt`/`pageHeightPt`), taken from [pageWidthPt] /
+  /// [pageHeightPt]. No resolver and no object identity are involved, because
+  /// this image was never rendered by the raster adapter.
+  TextMaskOcrInput toOcrInput() {
+    return TextMaskOcrInput.gray8(
       bytes: _grayBytes,
       width: widthPx,
       height: heightPx,
@@ -483,28 +482,28 @@ final class ColorTextMaskResult {
   };
 }
 
-/// Builds the PASS B complementary text mask.
-final class ColorTextMaskBuilder {
-  const ColorTextMaskBuilder._();
+/// Builds the OCR text mask from one render and the frozen inventory.
+final class TextMaskBuilder {
+  const TextMaskBuilder._();
 
-  /// Builds one normalized gray text mask for [inventory]'s page.
+  /// Builds one normalized gray text mask for [mask]'s page.
   ///
-  /// Throws a content-free [ArgumentError] for a non-positive or oversized
-  /// raster dimension, a buffer length other than `4 * widthPx * heightPx`, a
-  /// non-opaque alpha byte, non-finite/non-positive page metrics, a negative
-  /// page index, an inventory built for another page index or page size, a
-  /// candidate carrying another page index, or a candidate rectangle outside
-  /// the page. The input buffer and inventory are not modified.
-  static ColorTextMaskResult build({
+  /// [fields] is the frozen detector inventory for that same page. Throws a
+  /// content-free [ArgumentError] for a non-positive or oversized raster
+  /// dimension, a buffer length other than `4 * widthPx * heightPx`, a
+  /// non-opaque alpha byte, page metrics that do not match [mask], or a
+  /// candidate from another page. The input buffers are not modified.
+  static TextMaskResult build({
     required Uint8List rgba,
-    required int widthPx,
-    required int heightPx,
-    required double pageWidthPt,
-    required double pageHeightPt,
-    required int pageIndex,
-    required ColorFieldInventory inventory,
-    ColorTextMaskConfig config = ColorTextMaskConfig.production,
+    required FormFieldMask mask,
+    required List<FormFieldCandidate> fields,
+    TextMaskConfig config = TextMaskConfig.production,
   }) {
+    final int widthPx = mask.widthPx;
+    final int heightPx = mask.heightPx;
+    final double pageWidthPt = mask.pageWidthPt;
+    final double pageHeightPt = mask.pageHeightPt;
+    final int pageIndex = mask.pageIndex;
     _validatePageRaster(
       widthPx: widthPx,
       heightPx: heightPx,
@@ -521,15 +520,6 @@ final class ColorTextMaskBuilder {
             'RGBA raster (four bytes per pixel, no padding)',
       );
     }
-    if (inventory.pageIndex != pageIndex) {
-      throw ArgumentError('inventory page index does not match the page');
-    }
-    _checkPageSizeMatches(
-      inventory.pageWidthPt,
-      inventory.pageHeightPt,
-      pageWidthPt,
-      pageHeightPt,
-    );
 
     // Alpha is validated over the whole buffer, including field interiors, so
     // a translucent render cannot slip through the masked regions.
@@ -545,7 +535,7 @@ final class ColorTextMaskBuilder {
     // spans are also the only pixels painted white.
     final Uint8List fieldPixels = Uint8List(pixelCount);
     final List<PixelRect> fieldRects = <PixelRect>[];
-    for (final ColorFieldCandidate candidate in inventory.fields) {
+    for (final FormFieldCandidate candidate in fields) {
       if (candidate.pageIndex != pageIndex) {
         throw ArgumentError('field page index does not match the page');
       }
@@ -618,7 +608,7 @@ final class ColorTextMaskBuilder {
         nonFieldPixelCount,
         config.percentileHigh,
       );
-      final int formFace = _formFaceLuminance(inventory, histogram);
+      final int formFace = _formFaceLuminance(mask.assessment, histogram);
       final int high = formFace >= config.darkBackgroundLuminance
           ? math.min(brightAnchor, formFace)
           : brightAnchor;
@@ -778,7 +768,7 @@ final class ColorTextMaskBuilder {
       }
     }
 
-    return ColorTextMaskResult._(
+    return TextMaskResult._(
       pageIndex: pageIndex,
       pageWidthPt: pageWidthPt,
       pageHeightPt: pageHeightPt,
@@ -786,10 +776,9 @@ final class ColorTextMaskBuilder {
       heightPx: heightPx,
       grayBytes: output,
       inventoryFieldIds: <String>[
-        for (final ColorFieldCandidate candidate in inventory.fields)
-          candidate.id,
+        for (final FormFieldCandidate candidate in fields) candidate.id,
       ],
-      inventoryFingerprint: _fingerprint(inventory),
+      inventoryFingerprint: _fingerprint(mask, fields),
       maskedFieldCount: fieldRects.length,
       maskedPixelCount: maskedPixelCount,
       invertedAreaCount: invertedAreaCount,
@@ -918,20 +907,6 @@ final class ColorTextMaskBuilder {
     }
   }
 
-  static void _checkPageSizeMatches(
-    double inventoryWidthPt,
-    double inventoryHeightPt,
-    double pageWidthPt,
-    double pageHeightPt,
-  ) {
-    final double toleranceX = pageWidthPt * 1e-9 + 1e-9;
-    final double toleranceY = pageHeightPt * 1e-9 + 1e-9;
-    if ((inventoryWidthPt - pageWidthPt).abs() > toleranceX ||
-        (inventoryHeightPt - pageHeightPt).abs() > toleranceY) {
-      throw ArgumentError('inventory page size does not match the page');
-    }
-  }
-
   static int _clampInt(int value, int minimum, int maximum) {
     if (value < minimum) {
       return minimum;
@@ -952,18 +927,19 @@ final class ColorTextMaskBuilder {
 
   /// The luminance the contrast stretch maps to white: the mask's paper.
   ///
-  /// With a PASS A form background that is the form face. Without one it is
-  /// the dominant luminance mode of the non-field raw pixels, which is the
-  /// white paper on a white page and the form colour on a full-colour page.
+  /// With a measured coloured form background that is the form face. Without
+  /// one it is the dominant luminance mode of the non-field raw pixels, which
+  /// is the white paper on a white page and the form colour on a full-colour
+  /// page.
   static int _formFaceLuminance(
-    ColorFieldInventory inventory,
+    FormFieldMaskAssessment assessment,
     Int32List histogram,
   ) {
-    if (inventory.hasFormBackground) {
+    if (assessment.hasColouredFormBackground) {
       return _luminance601(
-        inventory.assessment.backgroundRed,
-        inventory.assessment.backgroundGreen,
-        inventory.assessment.backgroundBlue,
+        assessment.backgroundRed,
+        assessment.backgroundGreen,
+        assessment.backgroundBlue,
       );
     }
     return _dominantLuminance(histogram);
@@ -1022,13 +998,16 @@ final class ColorTextMaskBuilder {
     return (299 * red + 587 * green + 114 * blue + 500) ~/ 1000;
   }
 
-  static String _fingerprint(ColorFieldInventory inventory) {
+  static String _fingerprint(
+    FormFieldMask mask,
+    List<FormFieldCandidate> fields,
+  ) {
     final StringBuffer buffer = StringBuffer()
       ..write('p')
-      ..write(inventory.pageIndex)
+      ..write(mask.pageIndex)
       ..write('|')
-      ..write(inventory.fields.length);
-    for (final ColorFieldCandidate candidate in inventory.fields) {
+      ..write(fields.length);
+    for (final FormFieldCandidate candidate in fields) {
       buffer
         ..write('|')
         ..write(candidate.id)

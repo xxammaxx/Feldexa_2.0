@@ -21,9 +21,9 @@ import 'package:feldexa_recognition/src/page_analysis.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 RasterPageStageTask _task() {
-  return RasterPageStageTask(
+  return RasterPageStageTask.detect(
     pageIndex: 0,
-    pixels: Uint8List(4),
+    rgba: Uint8List(2 * 2 * 4),
     width: 2,
     height: 2,
     pageWidthPt: 1,

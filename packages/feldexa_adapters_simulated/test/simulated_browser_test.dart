@@ -147,7 +147,13 @@ void main() {
       );
       expect(raster.evidence.evidenceClass, EvidenceClass.simulated);
       final List<OcrBlock> blocks = await ocrAdapter.recognize(
-        OcrRequest(image: raster, pageIndex: 0, languageHint: 'de'),
+        OcrRequest(
+          image: raster,
+          pageIndex: 0,
+          languageHint: 'de',
+          pageWidthPt: imported.pages[0].displaySize.width,
+          pageHeightPt: imported.pages[0].displaySize.height,
+        ),
       );
       expect(blocks, isNotEmpty);
       expect(
