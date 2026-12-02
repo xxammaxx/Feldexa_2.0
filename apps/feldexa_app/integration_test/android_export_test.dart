@@ -322,10 +322,21 @@ Future<core.ConfirmedField> _confirmNamedTextField(
             candidate.resolution == core.SuggestionResolution.unresolved,
       )
       .toList(growable: false);
+  final String available = state.content!.suggestions
+      .where(
+        (core.FieldSuggestion item) => item.proposedType == core.FieldType.text,
+      )
+      .map(
+        (core.FieldSuggestion item) =>
+            'p${item.pageIndex}:${item.labelText ?? "<null>"}:${item.resolution.name}',
+      )
+      .join(' | ');
   expect(
     matches.length,
     1,
-    reason: 'the fixture declares exactly one unresolved „$_fieldLabel“ field',
+    reason:
+        'the fixture declares exactly one unresolved „$_fieldLabel“ field; '
+        'available text suggestions: $available',
   );
   final core.FieldSuggestion suggestion = matches.single;
   expect(suggestion.pageIndex, 0);
