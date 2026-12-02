@@ -336,7 +336,7 @@ Future<core.ConfirmedField> _confirmNamedTextField(
     1,
     reason:
         'the fixture declares exactly one unresolved „$_fieldLabel“ field; '
-        'available text suggestions: $available',
+        'available suggestions: $available',
   );
   final core.FieldSuggestion suggestion = matches.single;
   expect(suggestion.pageIndex, 0);
