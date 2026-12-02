@@ -145,25 +145,21 @@ void main() {
     expect(detection.rejectedByLargeText, 0);
   });
 
-  test('wide/short signature row with a printed prompt stays a field', () {
+  test('two-line hint text in the bottom quarter is discarded', () {
     final SyntheticFormPage page = SyntheticFormPage(
       dpi: 150,
       background: _ocher,
     );
-    // A wide, short strip on the bottom edge, with a text-like printed prompt
-    // inside. Without the signature guard the ink would match the large-text
-    // rule; the guard keeps the row.
+    // A wide, short strip on the bottom edge carrying a two-line printed
+    // hint. It is not a signature row: no position-based exception may keep
+    // it.
     page.fillRectPt(70, 700, 460, 34, _white);
-    _printTextLine(page, 90, 712, 150, 6);
+    _printTextLine(page, 90, 706, 150, 6);
+    _printTextLine(page, 90, 717, 150, 6);
 
     final FormFieldDetection detection = _detect(page);
 
-    expect(detection.fields, hasLength(1));
-    final FormFieldCandidate field = detection.fields.single;
-    expect(field.kind, FormFieldKind.text);
-    expect(field.rect.width, greaterThan(400));
-    expect(field.rect.height, lessThan(40));
-    expect(field.inkFraction, greaterThan(0));
-    expect(detection.rejectedByLargeText, 0);
+    expect(detection.fields, isEmpty);
+    expect(detection.rejectedByLargeText, greaterThan(0));
   });
 }
