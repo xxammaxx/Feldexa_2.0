@@ -405,7 +405,7 @@ final class FieldTyping {
     );
     final List<List<_RankedLabel>> ranked = <List<_RankedLabel>>[
       for (final FormFieldCandidate candidate in candidates)
-        _rank(candidate, observations, config),
+        _rank(candidate, observations, candidates, config),
     ];
     final List<bool> ambiguous = <bool>[
       for (int index = 0; index < candidates.length; index++)
@@ -475,6 +475,7 @@ final class FieldTyping {
   static List<_RankedLabel> _rank(
     FormFieldCandidate candidate,
     List<LabelObservation> observations,
+    List<FormFieldCandidate> allCandidates,
     FieldTypingConfig config,
   ) {
     final List<_RankedLabel> plausible = <_RankedLabel>[];
@@ -488,7 +489,12 @@ final class FieldTyping {
       if (_isBareDateMask(text)) {
         continue;
       }
-      if (_isInsideField(observation.rect, candidate.rect)) {
+      // Text inside any detected field is that field's content, never a
+      // label for a neighbouring cell.
+      if (allCandidates.any(
+        (FormFieldCandidate other) =>
+            _isInsideField(observation.rect, other.rect),
+      )) {
         continue;
       }
       final _RankedLabel? ranked = _classify(
@@ -760,6 +766,15 @@ final class FieldTyping {
         continue;
       }
       final DisplayRect header = observation.rect;
+      // A printed header is outside every input area. Text inside a detected
+      // field is that field's content/value, never a header for lower cells;
+      // `_rank` already excludes it for the field itself.
+      if (candidates.any(
+        (FormFieldCandidate candidate) =>
+            _isInsideField(header, candidate.rect),
+      )) {
+        continue;
+      }
       final double headerBottom = header.y + header.height;
       final List<int> members = <int>[];
       for (int index = 0; index < candidates.length; index++) {

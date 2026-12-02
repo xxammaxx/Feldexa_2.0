@@ -350,12 +350,37 @@ void main() {
   });
 
   test('the owning label bounds the multiline reference', () {
-    final List<FormFieldCandidate> fields = _fields(_textPage());
+    final List<FormFieldCandidate> fields = _fields(
+      _page()..fillRectPt(100, 100, 200, 30, _white),
+    );
     final FieldTypingResult result = _assign(fields, <LabelObservation>[
-      _label('Bemerkung', _leftOf(fields.single.rect, 'Bemerkung')),
+      _label(
+        'Bemerkung',
+        _leftOf(fields.single.rect, 'Bemerkung', heightPt: 14),
+      ),
       _label('Zeile', DisplayRect(x: 10, y: 400, width: 40, height: 8)),
     ]);
     expect(result.fields.single.proposedType, 'text');
+  });
+
+  test('text inside a field is never shared as a table header', () {
+    final List<FormFieldCandidate> fields = _fields(
+      _page()
+        ..fillRectPt(100, 100, 300, 80, _white)
+        ..fillRectPt(100, 210, 300, 80, _white)
+        ..fillRectPt(100, 320, 300, 80, _white),
+    );
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      _label('Betrag', DisplayRect(x: 120, y: 120, width: 60, height: 10)),
+    ]);
+    expect(
+      result.fields.map((FieldAssignment field) => field.labelText),
+      everyElement(isNot('Betrag')),
+    );
+    expect(
+      result.fields.map((FieldAssignment field) => field.proposedType),
+      everyElement(isNot('number')),
+    );
   });
 
   test('a keyword class outranks the multiline geometry', () {
