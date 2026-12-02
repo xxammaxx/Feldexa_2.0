@@ -8,12 +8,14 @@ checkbox-option labels as numeric:
 * the sentence "Wird sich ... die Zahl der Haushaltsmitglieder ..." (multiline),
 * the option "Verletztengeld in Höhe" (checkbox),
 * the option row "ja, verringern ... ja, erhöhen" (checkbox),
-* "Hauptmieter(in)" and "Untermieter(in)" (checkbox),
-* the parenthetical "Falls Sie in Untermiete wohnen, ... gemietet ..." (text).
+* "Hauptmieter(in)" and "Untermieter(in)" (checkbox).
 
 Those labels contain ``Zahl``, ``Höhe`` or a compound with ``Miete`` but do not
-ask for a number. Real value labels ("Miete", "Miete in Euro", "Höhe",
-"Höhe der (Brutto-)", "Betrag in Höhe") must keep their number expectation.
+ask for a number. A measurement instruction is different: the "Quadratmeter"
+field is a real number input even though its label is a prose sentence.
+Real value labels ("Miete", "Miete in Euro", "Höhe", "Höhe der (Brutto-)",
+"Betrag in Höhe", "Zahlung", "Mietzahlung", "Zahl der Kinder",
+"Anzahl der Kinder", "In welcher Höhe?") must keep their number expectation.
 The test feeds a synthetic run and PDF text layer through the real scorer, so
 it exercises the same code path as the qualification report.
 
@@ -41,8 +43,8 @@ PAGE_WIDTH = 612
 PAGE_HEIGHT = 792
 
 # (id, label, product type): the product type is correct, only the expectation
-# is wrong. These are the six false `number` expectations on the snapshot plus
-# two non-number controls.
+# is wrong. These are the five false `number` expectations on the snapshot
+# plus two non-number controls.
 FALSE_EXPECTATIONS = [
     (
         "s_p1_0039",
@@ -54,12 +56,6 @@ FALSE_EXPECTATIONS = [
     ("s_p4_0001", "ja, verringern Uja, erhöhen", "checkbox"),
     ("s_p5_0002", "Hauptmieter(in)", "checkbox"),
     ("s_p5_0003", "Untermieter(in)", "checkbox"),
-    (
-        "s_p5_0010",
-        "(Falls Sie in Untermiete wohnen, geben Sie bitte nur die Quadratmeter "
-        "der Räume an, die Sie gemietet haben.)",
-        "text",
-    ),
 ]
 
 CONTROLS = [
@@ -77,6 +73,26 @@ VALUE_LABELS = [
     ("value_hoehe", "Höhe"),
     ("value_hoehe_brutto", "Höhe der (Brutto-)"),
     ("value_betrag_hoehe", "Betrag in Höhe"),
+    ("value_zahlung", "Zahlung"),
+    ("value_mietzahlung", "Mietzahlung"),
+    ("value_mietzahlung_euro", "Mietzahlung in Euro"),
+    ("value_zahl_der_kinder", "Zahl der Kinder"),
+    ("value_anzahl_der_kinder", "Anzahl der Kinder"),
+    ("value_in_welcher_hoehe", "In welcher Höhe?"),
+    (
+        "value_in_welcher_hoehe_kaltmiete",
+        "In welcher Höhe? (geminderte Kaltmiete in Euro)",
+    ),
+    ("value_flaeche_m2", "Fläche in m²"),
+    ("value_wohnflaeche_qm", "Wohnfläche in qm"),
+    ("value_wohnflaeche", "Wohnfläche"),
+    # The product type is text, but the field is the living-area input and the
+    # label names its measurement unit; this is a real number expectation.
+    (
+        "s_p5_0010",
+        "(Falls Sie in Untermiete wohnen, geben Sie bitte nur die Quadratmeter "
+        "der Räume an, die Sie gemietet haben.)",
+    ),
 ]
 
 
@@ -89,7 +105,7 @@ def write_pdf(path, lines):
         "BT /F1 10 Tf %g %g Td (%s) Tj ET\n"
         % (x, y, text.replace("\\", r"\\").replace("(", r"\(").replace(")", r"\)"))
         for x, y, text in lines
-    ).encode("latin-1")
+    ).encode("latin-1", "replace")
     objects = [
         b"<< /Type /Catalog /Pages 2 0 R >>",
         b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",

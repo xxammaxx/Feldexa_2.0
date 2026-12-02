@@ -551,21 +551,48 @@ const int _maxValueLabelTokens = 8;
 // A value noun has to be a whole word (or a compound ending in one): the
 // prose and option labels of the form are full of "Hauptmieter",
 // "Untermieter", "Quadratmeter", "gemietet" and "erhöhen", none of which are
-// money fields.
+// money fields. Measurement units are matched separately because their labels
+// are often written as an instruction sentence.
 bool _isValueToken(String token) {
   return token == 'hoehe' ||
       token == 'zahl' ||
+      token == 'anzahl' ||
       token == 'cent' ||
       token.endsWith('miete') ||
+      token.endsWith('zahlung') ||
       token.endsWith('betrag') ||
       token.endsWith('einkommen') ||
       token.endsWith('summe');
 }
 
+bool _isMeasurementLabel(String label, String compact) {
+  final String folded = _fold(label);
+  if (folded.contains('m²') || folded.contains('m³')) {
+    return true;
+  }
+  final List<String> tokens = compact
+      .split(' ')
+      .where((String token) => token.isNotEmpty)
+      .toList();
+  if (tokens.contains('quadratmeter') ||
+      tokens.contains('qm') ||
+      tokens.contains('m2') ||
+      tokens.any((String token) => token.endsWith('flaeche'))) {
+    return true;
+  }
+  return RegExp(r'(^| )m 2( |$)').hasMatch(compact);
+}
+
 bool _isNumberLabel(String label, String compact) {
-  // Comma/verb/question structures belong to prose or option rows, not to a
-  // field label.
-  if (RegExp(r'[,.?!;:]').hasMatch(label)) {
+  // A printed measurement unit is the value cue even when the label is a
+  // prose instruction ("... nur die Quadratmeter der Räume an ...").
+  if (_isMeasurementLabel(label, compact)) {
+    return true;
+  }
+  // Comma/verb structures belong to prose or option rows, not to a field
+  // label. A question-marked amount caption ("In welcher Höhe?") is still a
+  // value field.
+  if (RegExp(r'[,.!;:]').hasMatch(label)) {
     return false;
   }
   final List<String> tokens = compact
@@ -575,14 +602,18 @@ bool _isNumberLabel(String label, String compact) {
   if (tokens.isEmpty || tokens.length > _maxValueLabelTokens) {
     return false;
   }
-  final String head = tokens.first;
-  if (_proseLabelHeads.contains(head) || head.endsWith('ung')) {
+  if (_proseLabelHeads.contains(tokens.first)) {
     return false;
   }
-  // "Zahl der Haushaltsmitglieder" is a count noun inside a sentence; a bare
-  // "Zahl" label still asks for a number.
-  if (RegExp(r'\bzahl der\b').hasMatch(compact)) {
-    return false;
+  // A nominalization that governs a genitive is an option row
+  // ("Erhöhung der Miete"), not a value field. A payment noun such as
+  // "Zahlung" is itself a value token and stays numeric.
+  for (int index = 0; index + 1 < tokens.length; index++) {
+    if (tokens[index].endsWith('ung') &&
+        !_isValueToken(tokens[index]) &&
+        (tokens[index + 1] == 'der' || tokens[index + 1] == 'des')) {
+      return false;
+    }
   }
   final List<int> valueTokens = <int>[
     for (int index = 0; index < tokens.length; index++)
