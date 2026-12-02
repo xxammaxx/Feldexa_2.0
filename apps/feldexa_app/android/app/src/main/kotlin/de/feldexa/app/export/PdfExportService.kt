@@ -48,7 +48,9 @@ import java.util.UUID
  *  - `contracts/error-catalog.de.md` §4 (`EXP-001`…`EXP-006`, `SAVE-001`).
  *
  * What this class does, in the order of §5:
- *  1. load the stored source, assert page count and that it is not encrypted;
+ *  1. load the stored source (permission encryption opens with the empty user
+ *     password and is decrypted in memory; a non-empty password never reaches
+ *     export), assert the page count;
  *  2. flatten a pre-existing AcroForm in memory on the working copy, then
  *     import every source page unmodified through `PDFMergerUtility` (never
  *     rasterised, re-flowed, or rebuilt);
@@ -241,7 +243,10 @@ class PdfExportService(
         context: OperationContext,
     ) {
         PDDocument.load(source).use { sourceDocument ->
-            if (sourceDocument.isEncrypted) throw exportFailure("EXP-005")
+            // A permission-encrypted source (empty user password) is decrypted
+            // in memory by PDFBox; appendDocument copies the decrypted pages
+            // into a new, unencrypted output. A source that needs a non-empty
+            // password never reaches export because import rejects it.
             if (sourceDocument.numberOfPages != plan.pageCount) {
                 throw exportFailure(
                     "EXP-006",

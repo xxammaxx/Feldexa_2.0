@@ -232,7 +232,7 @@ Warning payload includes `fieldId`, `pageIndex`, `fieldLabel`, and a machine `re
 
 Preconditions: source bytes decrypted in memory (bounded ≤80 MiB), plan validated, free space ≥ `2 × estimatedOutput + 32 MiB`.
 
-1. Load source with `PDDocument.load(byteArray)`; assert page count equals plan and the source is not encrypted.
+1. Load source with `PDDocument.load(byteArray)`; assert page count equals plan. A permission-encrypted source that opens with the empty user password is decrypted in memory and copied; the output document MUST NOT carry `/Encrypt`. A source that needs a non-empty password cannot reach export because import rejects it (`IMP-001`).
 2. If the source has an `AcroForm` with fields, flatten it **in memory** on the source copy (`PDAcroForm.flatten()`) so existing field appearances become ordinary page content; the stored encrypted source bytes are never modified. Then create a new `PDDocument` and import every source page **unmodified** relative to that flattened working copy:
    - preferred: `PDFMergerUtility.appendDocument(output, source)` to copy pages, resources, and content streams without re-rendering;
    - never rasterize, re-flow, or rebuild pages.
