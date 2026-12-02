@@ -338,6 +338,17 @@ void main() {
     expect(result.fields.single.proposedType, 'text');
   });
 
+  test('a very wide box stays text despite detector padding', () {
+    final List<FormFieldCandidate> fields = _fields(
+      _page()..fillRectPt(100, 100, 300, 24.1, _white),
+    );
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      _label('Bemerkung', _leftOf(fields.single.rect, 'Bemerkung')),
+      _label('Zeile', DisplayRect(x: 10, y: 400, width: 40, height: 8)),
+    ]);
+    expect(result.fields.single.proposedType, 'text');
+  });
+
   test('the owning label bounds the multiline reference', () {
     final List<FormFieldCandidate> fields = _fields(_textPage());
     final FieldTypingResult result = _assign(fields, <LabelObservation>[

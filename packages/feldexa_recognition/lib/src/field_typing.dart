@@ -100,7 +100,8 @@
 //     stays `signature`, `PLZ` stays `text`; the mask then only contributes
 //     `date_context`;
 //  3. geometry (T402): a non-checkbox field at least max(2.2 × its single-line
-//     reference height, 24 pt) and at least 80 pt wide → `multiline`, but only when
+//     reference height, 24 pt), at least 80 pt wide and less than 8x as wide
+//     as high → `multiline`, but only when
 //     no keyword class above typed the field (the §3.2 geometry rule; the
 //     reference is the larger of the lower median height of credible OCR
 //     lines and the owning label's line height, so `Bemerkung` on an 80 pt
@@ -1172,8 +1173,14 @@ final class FieldTyping {
       _multilineHeightFactor * singleLineMedianHeightPt,
       _multilineMinHeightPt,
     );
-    return rect.height >= heightThreshold - 1e-9 &&
-        rect.width >= _multilineMinWidthPt - 1e-9;
+    if (rect.height < heightThreshold - 1e-9 ||
+        rect.width < _multilineMinWidthPt - 1e-9) {
+      return false;
+    }
+    // A box much wider than it is tall is a single-line input even when its
+    // detected rectangle includes a few points of padding; a real multiline
+    // block cannot be 8x wider than high.
+    return rect.width < _multilineMaxAspectRatio * rect.height;
   }
 
   static _Semantics _semantics(
@@ -1380,12 +1387,14 @@ final class FieldTyping {
 /// Maximum displayed label length in Unicode code points (§2).
 const int _maxLabelTextRunes = 200;
 
-/// §3.2 multiline height factor, absolute minimum height and minimum width.
-/// A box shorter than 24 pt cannot hold two readable text lines, so a
-/// single-line field next to fine print is not turned into a multiline block.
+/// §3.2 multiline height factor, absolute minimum height/width and aspect cap.
+/// A box shorter than 24 pt cannot hold two readable text lines, and a box
+/// more than 8x wider than high is a single-line input even if its detected
+/// rectangle carries a few points of padding.
 const double _multilineHeightFactor = 2.2;
 const double _multilineMinHeightPt = 24;
 const double _multilineMinWidthPt = 80;
+const double _multilineMaxAspectRatio = 8;
 
 /// §3.2 date-guard keys that suppress a date keyword in the same label.
 const Set<String> _dateGuardKeys = <String>{'monat', 'zeitraum', 'von', 'bis'};
