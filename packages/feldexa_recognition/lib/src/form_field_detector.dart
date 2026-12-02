@@ -46,6 +46,19 @@
 // measured on the exact half-open raster rectangle before rounding, so the
 // reported confidence never depends on display rounding.
 //
+// Checkbox calibration (T403). A drawn option square is a closed thin ink
+// frame; its raster interior is the printed path side minus one stroke. When a
+// component is surrounded by a closed frame no thicker than
+// `maxCheckboxFrameThicknessPt` and covering `checkboxFrameCoverage` of every
+// side, the checkbox gate uses the nominal drawn side (interior + stroke), and
+// the frame's interior must be a filled rectangle (`_minFramedSquareFill`).
+// This keeps a 4-6 pt drawn square a checkbox when its raster interior falls
+// just below 4 pt, while a thick-stroked printed glyph blob is text. A
+// recovered square reports the nominal drawn rectangle; every other candidate
+// keeps the measured interior. A closed frame with an elongated aspect stays
+// text (`maxCheckboxAspect`), which removes table-row gaps that a single
+// raster reading makes near-square.
+//
 // Confidence. Not a probability. Documented monotone combination of:
 //
 //   contrast = FormFieldMaskAssessment.contrast                 (0..1)
@@ -58,8 +71,9 @@
 // `pageUncertain == true`; it never hallucinates a field.
 //
 // Colour independence. The detector has no colour input and no branch on the
-// page background source. It classifies a near-square component between 4 and
-// 20 pt as a checkbox purely from geometry, exactly for both fixtures.
+// page background source. It classifies a closed thin-framed near-square with
+// a 4-20 pt nominal side as a checkbox purely from geometry, exactly for both
+// fixtures; a borderless photometric square keeps the legacy 4-20 pt rule.
 library;
 
 import 'dart:math' as math;
@@ -100,7 +114,9 @@ final class FormFieldDetectorConfig {
     this.minFieldSidePt = 6,
     this.minCheckboxSidePt = 4,
     this.maxCheckboxSidePt = 20,
-    this.maxCheckboxAspect = 1.35,
+    this.maxCheckboxAspect = 1.15,
+    this.maxCheckboxFrameThicknessPt = 3,
+    this.checkboxFrameCoverage = 0.8,
     this.minFillRatio = 0.45,
     this.maxFieldAspect = 80,
     this.maxFieldInkFraction = 0.12,
@@ -118,6 +134,8 @@ final class FormFieldDetectorConfig {
        assert(minCheckboxSidePt > 0),
        assert(maxCheckboxSidePt >= minCheckboxSidePt),
        assert(maxCheckboxAspect >= 1),
+       assert(maxCheckboxFrameThicknessPt > 0),
+       assert(checkboxFrameCoverage > 0 && checkboxFrameCoverage <= 1),
        assert(minFillRatio >= 0 && minFillRatio < 1),
        assert(maxFieldAspect >= 1),
        assert(maxFieldInkFraction > 0 && maxFieldInkFraction <= 1),
@@ -144,7 +162,28 @@ final class FormFieldDetectorConfig {
   final double maxCheckboxSidePt;
 
   /// Largest equal-side ratio of a checkbox.
+  ///
+  /// 1.15 keeps every printed option square (a drawn square measures 1.00-1.07
+  /// after raster rounding) while rejecting elongated table-row gaps that a
+  /// single-raster reading can make look near-square.
   final double maxCheckboxAspect;
+
+  /// Largest ink-stroke thickness of a drawn checkbox frame, in points.
+  ///
+  /// A drawn option square uses a thin rule (0.72 pt on the Wohngeld form; a
+  /// 2 pt synthetic painter stroke measures about 2.4 pt after raster
+  /// rounding); a printed glyph blob carries the font stroke and is not a
+  /// checkbox frame. A 3 pt glyph stroke measures about 3.6 pt and stays
+  /// above this cap.
+  final double maxCheckboxFrameThicknessPt;
+
+  /// Share of each interior side that must be backed by adjacent ink for the
+  /// component to be a closed drawn frame.
+  ///
+  /// For a rectangular hole every side pixel has an ink neighbour, so a drawn
+  /// square measures 1.0. A glyph counter's bbox corners lie outside the
+  /// counter, so its side coverage stays well below the threshold.
+  final double checkboxFrameCoverage;
 
   /// Smallest fraction of the bounding box that must be filled.
   final double minFillRatio;
@@ -409,6 +448,19 @@ final class FormFieldDetection {
 final class FormFieldDetector {
   const FormFieldDetector._();
 
+  /// Outward probe distance for a candidate's surrounding ink, in raster
+  /// pixels. A hole component is adjacent to ink by construction, so one
+  /// pixel is enough; a wider probe starts counting the curved stroke of a
+  /// printed glyph counter as a rectangular frame.
+  static const int _frameProbeGapPx = 1;
+
+  /// Smallest component fill ratio of a closed drawn square.
+  ///
+  /// A printed glyph counter leaves ink in its bounding-box corners and
+  /// measures about 0.8; the interior of a drawn square is one solid white
+  /// rectangle and measures 1.0.
+  static const double _minFramedSquareFill = 0.9;
+
   /// Detects field candidates for one page mask.
   ///
   /// The same call and the same thresholds are used for coloured and
@@ -469,19 +521,77 @@ final class FormFieldDetector {
 
       final double shortSidePt = math.min(widthPt, heightPt);
       final double longSidePt = math.max(widthPt, heightPt);
+
+      // Drawn option squares are closed thin frames. Their raster interior is
+      // narrower than the printed square by one stroke width, so a 4.56 pt
+      // square can expose a 3.5 pt interior and miss the 4 pt checkbox floor
+      // when only the component is measured. Probe the surrounding ink for a
+      // closed, thin frame and use the nominal (path) side for the checkbox
+      // gate. A printed glyph blob has a thick stroke and is not a frame.
+      final bool probeFrame =
+          shortSidePt <= config.maxCheckboxSidePt &&
+          longSidePt <=
+              config.maxCheckboxSidePt + config.maxCheckboxFrameThicknessPt;
+      final _FrameEvidence? frame = probeFrame
+          ? _probeFrame(
+              inkPixels: inkPixels,
+              width: width,
+              height: height,
+              left: component.minX,
+              top: component.minY,
+              right: component.maxX,
+              bottom: component.maxY,
+              pageWidthPt: mask.pageWidthPt,
+              pageHeightPt: mask.pageHeightPt,
+            )
+          : null;
+      final bool frameClosed =
+          frame != null && frame.minCoverage >= config.checkboxFrameCoverage;
+      final bool frameThin =
+          frame == null ||
+          frame.maxThicknessPt <= config.maxCheckboxFrameThicknessPt;
+      final double nominalWidthPt = frameClosed
+          ? widthPt + (frame.leftThicknessPt + frame.rightThicknessPt) / 2
+          : widthPt;
+      final double nominalHeightPt = frameClosed
+          ? heightPt + (frame.topThicknessPt + frame.bottomThicknessPt) / 2
+          : heightPt;
+      final double nominalShortSidePt = math.min(
+        nominalWidthPt,
+        nominalHeightPt,
+      );
+      final double nominalLongSidePt = math.max(
+        nominalWidthPt,
+        nominalHeightPt,
+      );
       final bool checkboxShaped =
-          shortSidePt + pixelSlackPt >= config.minCheckboxSidePt &&
-          longSidePt - pixelSlackPt <= config.maxCheckboxSidePt &&
-          longSidePt / shortSidePt <= config.maxCheckboxAspect &&
-          fillRatio >= config.minFillRatio;
+          frameThin &&
+          nominalShortSidePt + pixelSlackPt >= config.minCheckboxSidePt &&
+          nominalLongSidePt - pixelSlackPt <= config.maxCheckboxSidePt &&
+          nominalLongSidePt / nominalShortSidePt <= config.maxCheckboxAspect &&
+          fillRatio >= config.minFillRatio &&
+          (!frameClosed || fillRatio >= _minFramedSquareFill);
+      // A recovered square (interior below the 4 pt floor, closed frame at or
+      // above it) reports the nominal drawn rect: the interior alone cannot
+      // hold a checkbox value under the model's 4 pt minimum.
+      final bool recoverFrameRect =
+          checkboxShaped &&
+          frameClosed &&
+          shortSidePt + pixelSlackPt < config.minCheckboxSidePt;
+      final double appliedShortSidePt = checkboxShaped && frameClosed
+          ? nominalShortSidePt
+          : shortSidePt;
+      final double appliedLongSidePt = checkboxShaped && frameClosed
+          ? nominalLongSidePt
+          : longSidePt;
       final double minimumSidePt = checkboxShaped
           ? config.minCheckboxSidePt
           : config.minFieldSidePt;
-      if (shortSidePt + pixelSlackPt < minimumSidePt) {
+      if (appliedShortSidePt + pixelSlackPt < minimumSidePt) {
         rejected.size++;
         continue;
       }
-      if (longSidePt / shortSidePt > config.maxFieldAspect) {
+      if (appliedLongSidePt / appliedShortSidePt > config.maxFieldAspect) {
         rejected.aspect++;
         continue;
       }
@@ -489,6 +599,25 @@ final class FormFieldDetector {
         rejected.fill++;
         continue;
       }
+
+      // The nominal drawn square is the interior expanded by half the measured
+      // stroke on each side, which is the printed path rectangle. It is only
+      // reported for a recovered square; every other candidate keeps its
+      // interior rectangle unchanged.
+      final double emittedLeftPt = recoverFrameRect
+          ? leftPt - frame.leftThicknessPt / 2
+          : leftPt;
+      final double emittedTopPt = recoverFrameRect
+          ? topPt - frame.topThicknessPt / 2
+          : topPt;
+      final double emittedRightPt = recoverFrameRect
+          ? rightPt + frame.rightThicknessPt / 2
+          : rightPt;
+      final double emittedBottomPt = recoverFrameRect
+          ? bottomPt + frame.bottomThicknessPt / 2
+          : bottomPt;
+      final double emittedWidthPt = emittedRightPt - emittedLeftPt;
+      final double emittedHeightPt = emittedBottomPt - emittedTopPt;
 
       int inkCount = 0;
       int maxInkRunsPerRow = 0;
@@ -542,8 +671,8 @@ final class FormFieldDetector {
       // stay below the thickness floor; small date masks and checkboxes stay
       // below the area floor.
       final bool largeTextBearing =
-          widthPt * heightPt >= config.largeFieldAreaPt2 &&
-          inkFraction * heightPt >= config.largeFieldInkThicknessPt &&
+          emittedWidthPt * emittedHeightPt >= config.largeFieldAreaPt2 &&
+          inkFraction * emittedHeightPt >= config.largeFieldInkThicknessPt &&
           maxInkRunsPerRow >= config.largeFieldMinInkRunsPerRow;
       if (largeTextBearing) {
         rejected.largeText++;
@@ -574,12 +703,12 @@ final class FormFieldDetector {
 
       measurements.add(
         _Measurement(
-          leftPt: leftPt,
-          topPt: topPt,
-          rightPt: rightPt,
-          bottomPt: bottomPt,
-          widthPt: widthPt,
-          heightPt: heightPt,
+          leftPt: emittedLeftPt,
+          topPt: emittedTopPt,
+          rightPt: emittedRightPt,
+          bottomPt: emittedBottomPt,
+          widthPt: emittedWidthPt,
+          heightPt: emittedHeightPt,
           kind: checkboxShaped ? FormFieldKind.checkbox : FormFieldKind.text,
           evidence: evidence,
           confidence: confidence,
@@ -959,6 +1088,140 @@ final class FormFieldDetector {
       }
     }
     return _Labeled(labels, components);
+  }
+
+  /// Measures the ink frame directly around a component's bounding box.
+  ///
+  /// A drawn option square is a closed thin frame: every side of its raster
+  /// interior has ink immediately outside. Coverage counts the share of each
+  /// side backed by ink within [_frameProbeGapPx]; thickness counts the
+  /// contiguous ink run at the side midpoint. A glyph counter is curved, so
+  /// its bounding-box corners are not backed by ink and its coverage falls
+  /// below a closed frame. Pure and deterministic.
+  static _FrameEvidence _probeFrame({
+    required Uint8List inkPixels,
+    required int width,
+    required int height,
+    required int left,
+    required int top,
+    required int right,
+    required int bottom,
+    required double pageWidthPt,
+    required double pageHeightPt,
+  }) {
+    bool isInk(int x, int y) =>
+        x >= 0 &&
+        y >= 0 &&
+        x < width &&
+        y < height &&
+        inkPixels[y * width + x] != 0;
+
+    double coverage(bool horizontal, bool before, int fixed, int from, int to) {
+      int samples = 0;
+      int backed = 0;
+      for (int at = from; at <= to; at++) {
+        samples++;
+        for (int gap = 1; gap <= _frameProbeGapPx; gap++) {
+          final int other = before ? fixed - gap : fixed + gap;
+          if (horizontal ? isInk(at, other) : isInk(other, at)) {
+            backed++;
+            break;
+          }
+        }
+      }
+      return samples == 0 ? 0 : backed / samples;
+    }
+
+    int thicknessPx(bool horizontal, bool before, int fixed, int at) {
+      int start = -1;
+      for (int gap = 1; gap <= _frameProbeGapPx; gap++) {
+        final int other = before ? fixed - gap : fixed + gap;
+        if (horizontal ? isInk(at, other) : isInk(other, at)) {
+          start = other;
+          break;
+        }
+      }
+      if (start < 0) {
+        return 0;
+      }
+      int count = 0;
+      int other = start;
+      final int step = before ? -1 : 1;
+      while (horizontal ? isInk(at, other) : isInk(other, at)) {
+        count++;
+        other += step;
+      }
+      return count;
+    }
+
+    final int midX = (left + right) ~/ 2;
+    final int midY = (top + bottom) ~/ 2;
+    final double pixelsPerPtX = width / pageWidthPt;
+    final double pixelsPerPtY = height / pageHeightPt;
+    return _FrameEvidence(
+      topCoverage: coverage(true, true, top, left, right),
+      bottomCoverage: coverage(true, false, bottom, left, right),
+      leftCoverage: coverage(false, true, left, top, bottom),
+      rightCoverage: coverage(false, false, right, top, bottom),
+      topThicknessPt: thicknessPx(true, true, top, midX) / pixelsPerPtY,
+      bottomThicknessPt: thicknessPx(true, false, bottom, midX) / pixelsPerPtY,
+      leftThicknessPt: thicknessPx(false, true, left, midY) / pixelsPerPtX,
+      rightThicknessPt: thicknessPx(false, false, right, midY) / pixelsPerPtX,
+    );
+  }
+}
+
+/// Measured thin-frame evidence around one component bounding box.
+final class _FrameEvidence {
+  const _FrameEvidence({
+    required this.topCoverage,
+    required this.bottomCoverage,
+    required this.leftCoverage,
+    required this.rightCoverage,
+    required this.topThicknessPt,
+    required this.bottomThicknessPt,
+    required this.leftThicknessPt,
+    required this.rightThicknessPt,
+  });
+
+  final double topCoverage;
+  final double bottomCoverage;
+  final double leftCoverage;
+  final double rightCoverage;
+  final double topThicknessPt;
+  final double bottomThicknessPt;
+  final double leftThicknessPt;
+  final double rightThicknessPt;
+
+  /// Weakest side coverage; a closed rectangular frame measures 1.0.
+  double get minCoverage {
+    double value = topCoverage;
+    if (bottomCoverage < value) {
+      value = bottomCoverage;
+    }
+    if (leftCoverage < value) {
+      value = leftCoverage;
+    }
+    if (rightCoverage < value) {
+      value = rightCoverage;
+    }
+    return value;
+  }
+
+  /// Thickest measured side stroke; a printed glyph stroke exceeds a drawn
+  /// option square's thin rule.
+  double get maxThicknessPt {
+    double value = topThicknessPt;
+    if (bottomThicknessPt > value) {
+      value = bottomThicknessPt;
+    }
+    if (leftThicknessPt > value) {
+      value = leftThicknessPt;
+    }
+    if (rightThicknessPt > value) {
+      value = rightThicknessPt;
+    }
+    return value;
   }
 }
 
