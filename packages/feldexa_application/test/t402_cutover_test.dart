@@ -543,7 +543,7 @@ void main() {
         'p1-betrag-4': 'text/Summe',
         'p1-zahlung-bar': 'checkbox/Barzahlung',
         'p1-zahlung-ueberweisung': 'checkbox/Überweisung',
-        'p1-ort': 'multiline/Ort',
+        'p1-ort': 'text/Ort',
         'p1-datum': 'date/Datum',
         'p1-unterschrift': 'signature/Unterschrift',
       });
