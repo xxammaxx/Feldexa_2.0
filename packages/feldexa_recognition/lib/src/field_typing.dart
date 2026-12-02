@@ -119,6 +119,17 @@
 //     2, 3 and 4: `Betrag` on a masked row stays `number`, `Unterschrift`
 //     stays `signature`, `PLZ` stays `text`; the mask then only contributes
 //     `date_context`;
+//  2a. a measurement value (T403): a measurement noun (`Quadratmeter`,
+//     `Quadratmetern`, `qm`, a `...fläche` compound) or printed unit (`m 2`,
+//     `m2`, `m²`) in the owned label types `number` for a single-line value
+//     box, including the form's long instruction sentences. A prose question
+//     (`?` or a leading question word such as `Wie`) stays `text`; a
+//     multiline block stays `multiline`; a checkbox option is still
+//     `checkbox` because checkbox semantics are skipped. The cue is
+//     `numeric_context`, not a new keyword-lexicon entry: the public lexicon
+//     v1 stays closed. The unit need not be OCR-observable: the production
+//     text mask paints field interiors white before OCR, so the real
+//     living-area `m 2` is erased and the label alone must type the field;
 //  3. geometry (T402): a non-checkbox field at least max(2.2 × its single-line
 //     reference height, 24 pt), at least 80 pt wide and less than 8x as wide
 //     as high → `multiline`, but only when
@@ -1117,6 +1128,18 @@ final class FieldTyping {
     final bool multilineGeometry =
         candidate.kind != FormFieldKind.checkbox &&
         _isMultilineGeometry(candidate.rect, singleLineReference);
+    // The unit may be printed inside the value box, where the production
+    // text mask paints the field interior white before OCR; the in-field unit
+    // is therefore not observable. The owned label is: the real living-area
+    // label names `Quadratmeter` in an instruction sentence. A single-line
+    // non-checkbox field thus becomes numeric from the label alone, while a
+    // prose question (`Wie viele Quadratmeter ...?`) stays `text`.
+    final bool measurementValue =
+        candidate.kind != FormFieldKind.checkbox &&
+        _isMeasurementValue(
+          labelText: label.text,
+          multilineGeometry: multilineGeometry,
+        );
     // §3.2 step 1: a checkbox-kind candidate is `checkbox` from geometry, no
     // semantics needed. Its printed label names the option, not the value's
     // type or format, so a keyword inside an option name (`Hauptmieter(in)`,
@@ -1129,6 +1152,7 @@ final class FieldTyping {
             label.text,
             hasDateMask,
             multilineGeometry: multilineGeometry,
+            measurementValue: measurementValue,
           );
     final String proposedType;
     if (candidate.kind == FormFieldKind.checkbox) {
@@ -1326,10 +1350,90 @@ final class FieldTyping {
     return rect.width < _multilineMaxAspectRatio * rect.height;
   }
 
+  /// Whether this field's owned label makes it a measurement value.
+  ///
+  /// A measurement noun (`Quadratmeter`, `qm`, a `...fläche` compound) or a
+  /// printed unit (`m 2`, `m2`, `m²`, `qm`) is numeric evidence for a
+  /// single-line value box, including the form's long instruction sentences.
+  /// A tall prose block is never a measurement value, and a question
+  /// (`Wie viele Quadratmeter ...?`, `Wie hoch ist die Wohnfläche`) stays
+  /// `text`.
+  static bool _isMeasurementValue({
+    required String labelText,
+    required bool multilineGeometry,
+  }) {
+    if (multilineGeometry) {
+      return false;
+    }
+    final bool namesMeasurement =
+        _containsMeasurementWord(labelText) ||
+        _containsMeasurementUnit(labelText);
+    if (!namesMeasurement) {
+      return false;
+    }
+    return !_isMeasurementQuestion(labelText);
+  }
+
+  /// A prose question about a measurement is not a value field.
+  ///
+  /// The instruction on the qualification form is not a question (it may start
+  /// with `Falls`/`Geben`), so it remains numeric evidence. Only question
+  /// punctuation or a leading question word rejects the measurement cue.
+  static bool _isMeasurementQuestion(String text) {
+    final String normalized = _normalizeForMatching(text);
+    if (normalized.contains('?')) {
+      return true;
+    }
+    for (final RegExpMatch match in _wordTokenPattern.allMatches(normalized)) {
+      return _measurementQuestionHeads.contains(match.group(0)!);
+    }
+    return false;
+  }
+
+  /// A measurement noun at a word boundary, including `...fläche` compounds.
+  static bool _containsMeasurementWord(String text) {
+    final String normalized = _normalizeForMatching(text);
+    for (final RegExpMatch match in _wordTokenPattern.allMatches(normalized)) {
+      final String token = match.group(0)!;
+      if (_measurementNouns.contains(token) || token.endsWith('flaeche')) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /// A printed measurement unit at word boundaries (`m 2`, `m2`, `m²`, `qm`).
+  static bool _containsMeasurementUnit(String text) {
+    final String normalized = _normalizeForMatching(text);
+    for (final String unit in _measurementUnits) {
+      if (_containsBounded(normalized, unit)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  static bool _containsBounded(String normalized, String lexeme) {
+    int index = normalized.indexOf(lexeme);
+    while (index >= 0) {
+      final int end = index + lexeme.length;
+      final bool leftBounded =
+          index == 0 || !_isWordUnit(normalized.codeUnitAt(index - 1));
+      final bool rightBounded =
+          end >= normalized.length || !_isWordUnit(normalized.codeUnitAt(end));
+      if (leftBounded && rightBounded) {
+        return true;
+      }
+      index = normalized.indexOf(lexeme, index + 1);
+    }
+    return false;
+  }
+
   static _Semantics _semantics(
     String text,
     bool hasDateMask, {
     bool multilineGeometry = false,
+    bool measurementValue = false,
   }) {
     final List<String> keys = _matchedKeys(text);
     final List<String> cues = <String>[
@@ -1342,12 +1446,14 @@ final class FieldTyping {
     final bool dateGuarded = keys.any(_dateGuardKeys.contains);
     // The keyword class's own claim, or null when the label is neutral. The
     // date claim is compared with competing claims in `_hasSemanticConflict`;
-    // the geometry/mask/default fallbacks below are this field's type, not a
-    // label claim.
+    // the measurement, geometry/mask/default fallbacks below are this field's
+    // type, not a label claim.
     final String? keywordType;
-    // §3.2 precedence: the keyword class (step 2) wins over geometry (step 3)
-    // and over the date mask (step 4). Geometry then types only a field that
-    // no keyword class typed, and a mask only a field no geometry typed.
+    // §3.2 precedence: the keyword class (step 2) wins over the measurement
+    // context and over geometry (step 3) and the date mask (step 4). A
+    // measurement value only types a field no keyword class typed; geometry
+    // then only types a field no measurement/keyword typed, and a mask only a
+    // field no geometry typed.
     if (forcedTypes.contains('date') && !dateGuarded) {
       keywordType = 'date';
     } else if (forcedTypes.contains('number')) {
@@ -1362,6 +1468,8 @@ final class FieldTyping {
     final String type;
     if (keywordType != null) {
       type = keywordType;
+    } else if (measurementValue) {
+      type = 'number';
     } else if (multilineGeometry) {
       type = 'multiline';
     } else if (hasDateMask && !dateGuarded) {
@@ -1371,9 +1479,11 @@ final class FieldTyping {
     }
     // `text` is forced both by the numeric-looking keys (PLZ/Telefon) and by
     // the date guards. Only the former imply digits (§3.1 numeric_context);
-    // a guarded date word must not claim numeric evidence.
+    // a guarded date word must not claim numeric evidence. A measurement
+    // value is digit-bearing evidence even though it has no keyword class.
     final bool hasNumericFamily =
         forcedTypes.contains('number') ||
+        measurementValue ||
         (forcedTypes.contains('text') && !dateGuarded);
     return _Semantics(
       type: type,
@@ -1561,6 +1671,39 @@ const Set<String> _dateGuardKeys = <String>{'monat', 'zeitraum', 'von', 'bis'};
 final RegExp _dateMaskPattern = RegExp(
   r'(?:^|[^a-z0-9])tt\.mm\.jjjj(?:$|[^a-z0-9])',
 );
+
+/// Measurement nouns that can name a numeric area/measurement value.
+///
+/// `...fläche` compounds (`Wohnfläche`, `Gesamtfläche`) are matched by suffix
+/// in [_containsMeasurementWord]; this set holds the invariant nouns.
+const Set<String> _measurementNouns = <String>{
+  'quadratmeter',
+  'quadratmetern',
+  'qm',
+};
+
+/// Printed measurement units. `m 2` is the qualification form's OCR spelling.
+const Set<String> _measurementUnits = <String>{'qm', 'm2', 'm²', 'm 2'};
+
+/// Word tokens in the folded label text.
+final RegExp _wordTokenPattern = RegExp(r'[a-z0-9]+');
+
+/// First tokens of prose questions that never stand as value labels.
+const Set<String> _measurementQuestionHeads = <String>{
+  'wie',
+  'wieviel',
+  'wieviele',
+  'welche',
+  'welcher',
+  'welches',
+  'ist',
+  'sind',
+  'hat',
+  'haben',
+  'wird',
+  'werden',
+  'ob',
+};
 
 /// One lexicon entry plus its matching-folded form.
 final class _Lexeme {

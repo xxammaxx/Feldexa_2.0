@@ -1,0 +1,21 @@
+result=PASS
+flutter_test_exit=0
+artifact_1_sha256=9252aba1dc79932533196ba801f58667f82e08e60e48a5030f0de9af90fd5b66
+artifact_1_bytes=12027
+artifact_1_placement_verdict=PROVEN
+artifact_2_sha256=75877b6abc57c78ed8d08fa569fb730b49ac89feb642b5d6787344edbeee74e1
+artifact_2_bytes=12027
+artifact_2_placement_verdict=PROVEN
+artifact_3_sha256=b25b1ddf863fc86c49a3e0e1924d1b9fe8ad47d47bb9e6f4c14ee102be344a6b
+artifact_3_bytes=2388
+artifact_3_placement_verdict=NOT_APPLICABLE
+artifact_4_sha256=99986381bb6c0492801a1136af06ec013a7f9f7122ee9c66b690c209d07a1a91
+artifact_4_bytes=13408
+artifact_4_placement_verdict=PROVEN
+placement_verdict=PROVEN
+placement_tolerance_pt=2.835
+placement_metric=origin of the drawn value as the layout code places it (tools/pdf_verify/placement.py)
+placement_drawn_value_legs=1,2,4
+placement_reason=none (every drawn-value leg is PROVEN; the drawn-value legs are 1 2 4, every other leg drew no value)
+harness_summary=artifact_1=10P/0F artifact_2=10P/0F artifact_3=6P/0F artifact_4=12P/0F
+harness_artifact_4_rows=PASS (appearance, placement, no-clipping, checkbox states, signatures, text, printability, source integrity)
