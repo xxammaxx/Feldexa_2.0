@@ -323,12 +323,10 @@ Future<core.ConfirmedField> _confirmNamedTextField(
       )
       .toList(growable: false);
   final String available = state.content!.suggestions
-      .where(
-        (core.FieldSuggestion item) => item.proposedType == core.FieldType.text,
-      )
       .map(
         (core.FieldSuggestion item) =>
-            'p${item.pageIndex}:${item.labelText ?? "<null>"}:${item.resolution.name}',
+            'p${item.pageIndex}:${item.proposedType.name}:'
+            '${item.labelText ?? "<null>"}:${item.resolution.name}',
       )
       .join(' | ');
   expect(
