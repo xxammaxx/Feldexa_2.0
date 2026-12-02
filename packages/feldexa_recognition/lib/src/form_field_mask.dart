@@ -180,6 +180,13 @@ final class FormFieldMaskConfig {
     this.whitespaceLabelGapPt = 2,
     this.whitespaceExistingMaskMaxOverlapFraction = 0.5,
     this.lineGapBridgePx = 2,
+    this.bottomCaptionMinBlankHeightPt = 24,
+    this.bottomCaptionMinBlankHeightFraction = 0.35,
+    this.bottomCaptionMaxCaptionHeightPt = 14,
+    this.bottomCaptionMaxCaptionHeightFraction = 0.3,
+    this.bottomCaptionMaxBottomGapPt = 8,
+    this.bottomCaptionMaxRowGapPt = 1.5,
+    this.bottomCaptionMinInkWidthFraction = 0.3,
   }) : assert(printMarginPt >= 0),
        assert(backgroundBandFraction > 0 && backgroundBandFraction < 0.25),
        assert(formChromaMin >= 0 && formChromaMin <= 255),
@@ -232,7 +239,23 @@ final class FormFieldMaskConfig {
          whitespaceExistingMaskMaxOverlapFraction >= 0 &&
              whitespaceExistingMaskMaxOverlapFraction <= 1,
        ),
-       assert(lineGapBridgePx >= 0 && lineGapBridgePx <= 8);
+       assert(lineGapBridgePx >= 0 && lineGapBridgePx <= 8),
+       assert(bottomCaptionMinBlankHeightPt > 0),
+       assert(
+         bottomCaptionMinBlankHeightFraction > 0 &&
+             bottomCaptionMinBlankHeightFraction < 1,
+       ),
+       assert(bottomCaptionMaxCaptionHeightPt > 0),
+       assert(
+         bottomCaptionMaxCaptionHeightFraction > 0 &&
+             bottomCaptionMaxCaptionHeightFraction < 1,
+       ),
+       assert(bottomCaptionMaxBottomGapPt >= 0),
+       assert(bottomCaptionMaxRowGapPt >= 0),
+       assert(
+         bottomCaptionMinInkWidthFraction > 0 &&
+             bottomCaptionMinInkWidthFraction <= 1,
+       );
 
   /// Page-edge band inside which an area wholly contained is print margin.
   final double printMarginPt;
@@ -357,6 +380,43 @@ final class FormFieldMaskConfig {
 
   /// Maximum collinear gap bridged inside one scan row/column, in pixels.
   final int lineGapBridgePx;
+
+  /// Smallest blank band above a printed bottom caption, in points.
+  ///
+  /// A grid cell whose only printed content is one caption line at its bottom
+  /// edge is a fillable cell with an inline label (the signature-cell layout).
+  /// The blank band above the caption is the fillable area; it must be tall
+  /// enough to be a field, not a sliver between two rules.
+  final double bottomCaptionMinBlankHeightPt;
+
+  /// Smallest blank band above a bottom caption as a share of the cell height.
+  ///
+  /// A caption in the middle of a printed table cell leaves only a small band
+  /// above it; requiring the blank band to dominate the cell keeps such
+  /// cells printed content instead of turning every table row into a field.
+  final double bottomCaptionMinBlankHeightFraction;
+
+  /// Largest height of the one printed caption line at the bottom, in points.
+  final double bottomCaptionMaxCaptionHeightPt;
+
+  /// Largest caption height as a share of the cell height.
+  final double bottomCaptionMaxCaptionHeightFraction;
+
+  /// Largest gap between the caption line and the cell's bottom rule, in
+  /// points. A caption set below the cell (or a second line further down) is
+  /// not the cell's inline label.
+  final double bottomCaptionMaxBottomGapPt;
+
+  /// Largest empty raster-row run inside the caption line, in points.
+  ///
+  /// One text line has ink on essentially every raster row; a two-line caption
+  /// leaves a blank row run between the lines and is rejected.
+  final double bottomCaptionMaxRowGapPt;
+
+  /// Smallest horizontal ink span of the caption as a share of the cell width.
+  ///
+  /// A single stray mark does not caption a fillable cell.
+  final double bottomCaptionMinInkWidthFraction;
 
   /// The production configuration.
   static const FormFieldMaskConfig production = FormFieldMaskConfig();
@@ -982,18 +1042,43 @@ final class FormFieldMaskBuilder {
       }
       // A grid cell with printed content is a table cell. An empty grid cell
       // is a fillable table cell and stays: `gridCellInkMinFraction` is the
-      // measured content gate, not a neighbourhood-only verdict.
-      if (gridHoles.contains(label) &&
-          _inkFractionInBox(
-                minX: component.minX,
-                minY: component.minY,
-                maxX: component.maxX,
-                maxY: component.maxY,
-                ink: ink,
-                width: width,
-              ) >=
-              config.gridCellInkMinFraction) {
-        continue;
+      // measured content gate, not a neighbourhood-only verdict. The one
+      // printed layout that is still a fillable cell is a single inline
+      // caption at the cell's bottom edge: the blank band above it is the
+      // writing area (the signature-cell layout). The caption line itself
+      // stays ink, so it can label the field from below through the normal
+      // OCR/typing path.
+      if (gridHoles.contains(label)) {
+        final double cellInkFraction = _inkFractionInBox(
+          minX: component.minX,
+          minY: component.minY,
+          maxX: component.maxX,
+          maxY: component.maxY,
+          ink: ink,
+          width: width,
+        );
+        if (cellInkFraction >= config.gridCellInkMinFraction) {
+          final _CaptionBand? captionBand = _bottomCaptionBand(
+            component: component,
+            ink: ink,
+            width: width,
+            pixelsPerPtY: pixelsPerPtY,
+            config: config,
+          );
+          if (captionBand == null) {
+            continue;
+          }
+          holeCount++;
+          for (int y = captionBand.top; y <= captionBand.bottom; y++) {
+            final int row = y * width;
+            for (int x = component.minX; x <= component.maxX; x++) {
+              if (holes.labels[row + x] == label) {
+                output[row + x] = 1;
+              }
+            }
+          }
+          continue;
+        }
       }
       // Small enclosed areas are glyph counters unless they are rectangular
       // enough to be a frame. This is the text-size-independent guard against
@@ -1347,6 +1432,101 @@ final class FormFieldMaskBuilder {
       }
     }
     return inkCount / area;
+  }
+
+  /// The blank fillable band above a single bottom caption, or `null`.
+  ///
+  /// This is the one printed-grid layout that is still an input area: the
+  /// cell's only ink is one text line at its bottom edge, and the blank band
+  /// above it is the fillable area. The caption stays outside the returned
+  /// band, so the normal typing path can own it as a `below` label. A second
+  /// line, a caption in the middle of the cell, or a caption not at the
+  /// bottom edge leaves the cell printed content.
+  static _CaptionBand? _bottomCaptionBand({
+    required _Component component,
+    required Uint8List ink,
+    required int width,
+    required double pixelsPerPtY,
+    required FormFieldMaskConfig config,
+  }) {
+    final int cellWidthPx = component.widthPx;
+    final int cellHeightPx = component.heightPx;
+    if (cellWidthPx <= 0 || cellHeightPx <= 0) {
+      return null;
+    }
+    int inkTop = -1;
+    int inkBottom = -1;
+    int inkMinX = component.maxX;
+    int inkMaxX = component.minX;
+    for (int y = component.minY; y <= component.maxY; y++) {
+      final int row = y * width;
+      bool rowHasInk = false;
+      for (int x = component.minX; x <= component.maxX; x++) {
+        if (ink[row + x] != 0) {
+          rowHasInk = true;
+          if (x < inkMinX) {
+            inkMinX = x;
+          }
+          if (x > inkMaxX) {
+            inkMaxX = x;
+          }
+        }
+      }
+      if (rowHasInk) {
+        if (inkTop < 0) {
+          inkTop = y;
+        }
+        inkBottom = y;
+      }
+    }
+    if (inkTop < 0 || inkBottom < 0) {
+      return null;
+    }
+    final int blankPx = inkTop - component.minY;
+    final double blankPt = blankPx / pixelsPerPtY;
+    if (blankPt < config.bottomCaptionMinBlankHeightPt ||
+        blankPx / cellHeightPx < config.bottomCaptionMinBlankHeightFraction) {
+      return null;
+    }
+    final int captionPx = inkBottom - inkTop + 1;
+    final double captionPt = captionPx / pixelsPerPtY;
+    if (captionPt > config.bottomCaptionMaxCaptionHeightPt ||
+        captionPx / cellHeightPx >
+            config.bottomCaptionMaxCaptionHeightFraction) {
+      return null;
+    }
+    final double bottomGapPt = (component.maxY - inkBottom) / pixelsPerPtY;
+    if (bottomGapPt > config.bottomCaptionMaxBottomGapPt) {
+      return null;
+    }
+    final int maxRowGapPx = math.max(
+      1,
+      (config.bottomCaptionMaxRowGapPt * pixelsPerPtY).round(),
+    );
+    int rowGapPx = 0;
+    for (int y = inkTop; y <= inkBottom; y++) {
+      final int row = y * width;
+      bool rowHasInk = false;
+      for (int x = component.minX; x <= component.maxX; x++) {
+        if (ink[row + x] != 0) {
+          rowHasInk = true;
+          break;
+        }
+      }
+      if (rowHasInk) {
+        rowGapPx = 0;
+      } else {
+        rowGapPx++;
+        if (rowGapPx > maxRowGapPx) {
+          return null;
+        }
+      }
+    }
+    final int inkWidthPx = inkMaxX - inkMinX + 1;
+    if (inkWidthPx / cellWidthPx < config.bottomCaptionMinInkWidthFraction) {
+      return null;
+    }
+    return _CaptionBand(top: component.minY, bottom: inkTop - 1);
   }
 
   /// Whether a small hole is rectangular enough to be a frame, not a counter.
@@ -2343,6 +2523,14 @@ final class _Component {
   int get widthPx => maxX - minX + 1;
 
   int get heightPx => maxY - minY + 1;
+}
+
+/// Vertical span of the blank band above one bottom caption, in raster rows.
+final class _CaptionBand {
+  const _CaptionBand({required this.top, required this.bottom});
+
+  final int top;
+  final int bottom;
 }
 
 final class _LabeledMask {

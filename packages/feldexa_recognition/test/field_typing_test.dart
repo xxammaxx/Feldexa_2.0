@@ -632,6 +632,55 @@ void main() {
     expect(both.labelText, 'Betrag');
   });
 
+  test('an inline bottom caption outranks a repeated prompt above', () {
+    final List<FormFieldCandidate> fields = _fields(_textPage());
+    final DisplayRect field = fields.single.rect;
+    final DisplayRect inline = DisplayRect(
+      x: field.x + field.width * 0.2,
+      y: field.y + field.height,
+      width: field.width * 0.6,
+      height: 10,
+    );
+    final DisplayRect repeatedAbove = DisplayRect(
+      x: field.x + field.width * 0.2,
+      y: field.y - 30,
+      width: field.width * 0.6,
+      height: 10,
+    );
+    final FieldAssignment assignment = _assign(fields, <LabelObservation>[
+      _label('Unterschrift', repeatedAbove),
+      _label('Unterschrift', inline),
+    ]).fields.single;
+    expect(assignment.labelText, 'Unterschrift');
+    expect(assignment.labelPosition, FieldLabelPosition.below);
+    expect(assignment.proposedType, 'signature');
+  });
+
+  test('page prose below an inline signature prompt is not a conflict', () {
+    final List<FormFieldCandidate> fields = _fields(_textPage());
+    final DisplayRect field = fields.single.rect;
+    final DisplayRect inline = DisplayRect(
+      x: field.x + field.width * 0.2,
+      y: field.y + field.height,
+      width: field.width * 0.6,
+      height: 10,
+    );
+    final DisplayRect prose = DisplayRect(
+      x: field.x,
+      y: field.y + field.height + 30,
+      width: field.width,
+      height: 10,
+    );
+    final FieldAssignment assignment = _assign(fields, <LabelObservation>[
+      _label('Unterschrift', inline),
+      _label('Die Fragen und Hinweise wurden übersetzt.', prose),
+    ]).fields.single;
+    expect(assignment.labelText, 'Unterschrift');
+    expect(assignment.labelPosition, FieldLabelPosition.below);
+    expect(assignment.proposedType, 'signature');
+    expect(assignment.ambiguousLabel, isFalse);
+  });
+
   test('a low-confidence label is not credible', () {
     final List<FormFieldCandidate> fields = _fields(_textPage());
     final FieldAssignment assignment = _assign(fields, <LabelObservation>[
