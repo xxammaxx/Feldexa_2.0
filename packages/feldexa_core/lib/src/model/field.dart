@@ -243,6 +243,8 @@ sealed class SuggestionCue implements Comparable<SuggestionCue> {
     'geschäftszeichen',
     'antrag',
     'betrag',
+    'hoehe',
+    'miete',
     'summe',
     'unterschrift',
     'datum/unterschrift',

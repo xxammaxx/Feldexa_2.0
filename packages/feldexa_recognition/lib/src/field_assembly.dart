@@ -61,12 +61,19 @@ abstract final class FieldAssembly {
       )) {
         continue;
       }
-      final List<String> cues = <String>{
+      final Set<String> cueSet = <String>{
         ..._geometricCues(candidate),
         ...assignment.addedCues.where(
           (String cue) => ocrUsed || !SuggestionSchema.cueRequiresOcr(cue),
         ),
-      }.toList()..sort();
+      };
+      // §3.1: `signature_area` is the geometric cue of a signature-typed
+      // field. Typing decides the type from the label/geometry; the assembly
+      // must emit the cue the §2 contract requires for that type.
+      if (proposedType == 'signature') {
+        cueSet.add('signature_area');
+      }
+      final List<String> cues = cueSet.toList()..sort();
       final int families = CueFamilyAssignment.distinctFamilies(cues).length;
       // One contrast input per page, and the same value is emitted as
       // `evidence.contrast`: the §3.3 penalty is a page signal, so a candidate

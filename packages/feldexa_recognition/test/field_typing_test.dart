@@ -45,6 +45,11 @@ SyntheticFormPage _twoTextPage() => _page()
   ..fillRectPt(100, 160, 120, 20, _white)
   ..fillRectPt(260, 160, 120, 20, _white);
 
+/// Two vertical cells in one column under a shared table header.
+SyntheticFormPage _tableColumnPage() => _page()
+  ..fillRectPt(100, 100, 150, 20, _white)
+  ..fillRectPt(100, 140, 150, 20, _white);
+
 SyntheticFormPage _checkboxRowPage() => _page()
   ..fillRectPt(100, 220, 10, 10, _white)
   ..fillRectPt(220, 220, 10, 10, _white)
@@ -169,6 +174,121 @@ void main() {
     expect(result.fields.single.proposedType, 'signature');
   });
 
+  test('a shared table header labels and types its column cells', () {
+    final List<FormFieldCandidate> fields = List<FormFieldCandidate>.of(
+      _fields(_tableColumnPage()),
+    );
+    expect(fields, hasLength(2));
+    fields.sort(
+      (FormFieldCandidate a, FormFieldCandidate b) =>
+          a.rect.y.compareTo(b.rect.y),
+    );
+    final FieldTypingResult typing = _assign(fields, <LabelObservation>[
+      _label(
+        'Geburtsdatum',
+        DisplayRect(x: 100, y: 60, width: 150, height: 10),
+      ),
+    ]);
+    for (final FieldAssignment assignment in typing.fields) {
+      expect(assignment.labelText, 'Geburtsdatum');
+      expect(assignment.proposedType, 'date');
+      expect(assignment.addedCues, contains('keyword_geburtsdatum'));
+    }
+  });
+
+  test('a shared table header types a Betrag column as number', () {
+    final List<FormFieldCandidate> fields = _fields(_tableColumnPage());
+    final FieldTypingResult typing = _assign(fields, <LabelObservation>[
+      _label('Betrag', DisplayRect(x: 100, y: 60, width: 150, height: 10)),
+    ]);
+    for (final FieldAssignment assignment in typing.fields) {
+      expect(assignment.labelText, 'Betrag');
+      expect(assignment.proposedType, 'number');
+    }
+  });
+
+  test('a column header may be far above a long table', () {
+    final List<FormFieldCandidate> fields = List<FormFieldCandidate>.of(
+      _fields(_fourFieldPage()),
+    );
+    final FieldTypingResult typing = _assign(fields, <LabelObservation>[
+      _label(
+        'Geburtsdatum',
+        DisplayRect(x: 300, y: 20, width: 150, height: 10),
+      ),
+    ]);
+    for (final FieldAssignment assignment in typing.fields) {
+      expect(assignment.labelText, 'Geburtsdatum');
+      expect(assignment.proposedType, 'date');
+    }
+  });
+
+  test('a single cell under a far header stays unlabelled', () {
+    final List<FormFieldCandidate> fields = _fields(_textPage());
+    final FieldTypingResult typing = _assign(fields, <LabelObservation>[
+      _label(
+        'Geburtsdatum',
+        DisplayRect(x: 100, y: 20, width: 150, height: 10),
+      ),
+    ]);
+    expect(typing.fields.single.labelText, isNull);
+    expect(typing.fields.single.proposedType, isNull);
+  });
+
+  test('a full-width section title is not shared as a column header', () {
+    final List<FormFieldCandidate> fields = List<FormFieldCandidate>.of(
+      _fields(_tableColumnPage()),
+    );
+    fields.sort(
+      (FormFieldCandidate a, FormFieldCandidate b) =>
+          a.rect.y.compareTo(b.rect.y),
+    );
+    final FieldTypingResult typing = _assign(fields, <LabelObservation>[
+      _label('Geburtsdatum', DisplayRect(x: 40, y: 60, width: 400, height: 10)),
+    ]);
+    expect(typing.fields.last.labelText, isNull);
+  });
+
+  test('a cell with its own row label keeps it over a shared header', () {
+    final List<FormFieldCandidate> fields = List<FormFieldCandidate>.of(
+      _fields(_tableColumnPage()),
+    );
+    fields.sort(
+      (FormFieldCandidate a, FormFieldCandidate b) =>
+          a.rect.y.compareTo(b.rect.y),
+    );
+    final FieldTypingResult typing = _assign(fields, <LabelObservation>[
+      _label(
+        'Geburtsdatum',
+        DisplayRect(x: 100, y: 60, width: 150, height: 10),
+      ),
+      _label('Name', _leftOf(fields.last.rect, 'Name')),
+    ]);
+    expect(typing.fields.first.labelText, 'Geburtsdatum');
+    expect(typing.fields.last.labelText, 'Name');
+  });
+
+  test('a signature field assembles the §2 signature_area cue', () {
+    final List<FormFieldCandidate> fields = _fields(_textPage());
+    final FieldTypingResult typing = _assign(fields, <LabelObservation>[
+      _label('Unterschrift', _aboveOf(fields.single.rect, 'Unterschrift')),
+    ]);
+    expect(typing.fields.single.proposedType, 'signature');
+    final List<Map<String, Object?>> suggestions = FieldAssembly.assemble(
+      pageIndex: 0,
+      candidates: fields,
+      typing: typing,
+      ocrUsed: true,
+      pageContrastLow: false,
+    );
+    final Map<String, Object?> evidence =
+        suggestions.single['evidence']! as Map<String, Object?>;
+    expect(evidence['cues'], contains('signature_area'));
+    // Core's acceptance of a signature suggestion with this cue is pinned by
+    // `packages/feldexa_core/test/field_test.dart` ("requires the signature cue
+    // for a signature suggestion"); recognition must not depend on core.
+  });
+
   test('a checkbox owns its right-hand label, not the left neighbour', () {
     final List<FormFieldCandidate> fields = List<FormFieldCandidate>.of(
       _fields(_checkboxRowPage()),
@@ -205,6 +325,62 @@ void main() {
       _label('Zeile', DisplayRect(x: 10, y: 400, width: 40, height: 10)),
     ]);
     expect(result.fields.single.proposedType, 'multiline');
+  });
+
+  test('a short field stays text below the 24 pt multiline floor', () {
+    final List<FormFieldCandidate> fields = _fields(
+      _page()..fillRectPt(100, 100, 200, 22, _white),
+    );
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      _label('Bemerkung', _leftOf(fields.single.rect, 'Bemerkung')),
+      _label('Zeile', DisplayRect(x: 10, y: 400, width: 40, height: 8)),
+    ]);
+    expect(result.fields.single.proposedType, 'text');
+  });
+
+  test('a very wide box stays text despite detector padding', () {
+    final List<FormFieldCandidate> fields = _fields(
+      _page()..fillRectPt(100, 100, 300, 24.1, _white),
+    );
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      _label('Bemerkung', _leftOf(fields.single.rect, 'Bemerkung')),
+      _label('Zeile', DisplayRect(x: 10, y: 400, width: 40, height: 8)),
+    ]);
+    expect(result.fields.single.proposedType, 'text');
+  });
+
+  test('the owning label bounds the multiline reference', () {
+    final List<FormFieldCandidate> fields = _fields(
+      _page()..fillRectPt(100, 100, 200, 30, _white),
+    );
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      _label(
+        'Bemerkung',
+        _leftOf(fields.single.rect, 'Bemerkung', heightPt: 14),
+      ),
+      _label('Zeile', DisplayRect(x: 10, y: 400, width: 40, height: 8)),
+    ]);
+    expect(result.fields.single.proposedType, 'text');
+  });
+
+  test('text inside a field is never shared as a table header', () {
+    final List<FormFieldCandidate> fields = _fields(
+      _page()
+        ..fillRectPt(100, 100, 300, 80, _white)
+        ..fillRectPt(100, 210, 300, 80, _white)
+        ..fillRectPt(100, 320, 300, 80, _white),
+    );
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      _label('Betrag', DisplayRect(x: 120, y: 120, width: 60, height: 10)),
+    ]);
+    expect(
+      result.fields.map((FieldAssignment field) => field.labelText),
+      everyElement(isNot('Betrag')),
+    );
+    expect(
+      result.fields.map((FieldAssignment field) => field.proposedType),
+      everyElement(isNot('number')),
+    );
   });
 
   test('a keyword class outranks the multiline geometry', () {

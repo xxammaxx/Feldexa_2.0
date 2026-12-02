@@ -77,7 +77,7 @@ One envelope per page per analysis run.
 | `proposedType` | enum | `text \| number \| date \| checkbox \| multiline \| signature` |
 | `confidence` | double | `0.0 … 1.0`, two decimals |
 | `uncertainty` | double | `1 − confidence`, two decimals |
-| `labelText` | string? | nearest label, trimmed, max 200 chars; null when no label is credible; a printed label belongs to exactly one field, so a label on a shared row is assigned only to the nearest same-row candidate and the others stay null; an exact distance tie keeps the pre-existing deterministic tie order instead of duplicating the label; **exception**: checkboxes that share one label because they are the aligned group that label heads (all owners are checkboxes whose rows or columns overlap, e.g. a single „Ja“ heading over a checkbox row) keep it on every member of the group; never logged |
+| `labelText` | string? | nearest label, trimmed, max 200 chars; null when no label is credible; a printed label belongs to exactly one field, so a label on a shared row is assigned only to the nearest same-row candidate and the others stay null; an exact distance tie keeps the pre-existing deterministic tie order instead of duplicating the label; **exception**: checkboxes that share one label because they are the aligned group that label heads (all owners are checkboxes whose rows or columns overlap, e.g. a single „Ja“ heading over a checkbox row) keep it on every member of the group; **exception**: a printed table-column header above at least two x-aligned cells (vertical gap ≤ 300 pt, header width ≤ 2× a member cell width) is shared by those cells when a cell has no nearer credible label, and a cell with its own label keeps it; never logged |
 | `evidence.cues` | string[] | closed vocabulary in §3; sorted, unique |
 | `evidence.cueAgreement` | int | number of independent cue families supporting the candidate, ≥ 1 |
 | `evidence.skewDegrees` | double | estimated page skew, −10…+10 |
@@ -114,13 +114,13 @@ One envelope per page per analysis run.
 | `numeric_context` | adjacent label/printed pattern implies digits | OCR |
 | `date_context` | date mask (`TT.MM.JJJJ`) in the field's own label block | OCR |
 
-Keyword lexicon v1 (case-insensitive, German, umlaut-normalized for matching, original text preserved for display): `name`, `vorname`, `nachname`, `familienname`, `geburtsdatum`, `geburtsort`, `datum`, `straße`, `strasse`, `hausnummer`, `plz`, `postleitzahl`, `ort`, `wohnort`, `telefon`, `telefax`, `e-mail`, `email`, `iban`, `bic`, `bank`, `konto`, `steuernummer`, `steuer-id`, `aktenzeichen`, `geschäftszeichen`, `antrag`, `betrag`, `summe`, `unterschrift`, `datum/unterschrift`, `monat`, `jahr`, `zeitraum`, `von`, `bis`.
+Keyword lexicon v1 (case-insensitive, German, umlaut-normalized for matching, original text preserved for display): `name`, `vorname`, `nachname`, `familienname`, `geburtsdatum`, `geburtsort`, `datum`, `straße`, `strasse`, `hausnummer`, `plz`, `postleitzahl`, `ort`, `wohnort`, `telefon`, `telefax`, `e-mail`, `email`, `iban`, `bic`, `bank`, `konto`, `steuernummer`, `steuer-id`, `aktenzeichen`, `geschäftszeichen`, `antrag`, `betrag`, `summe`, `hoehe`, `miete`, `unterschrift`, `datum/unterschrift`, `monat`, `jahr`, `zeitraum`, `von`, `bis`.
 
 ### 3.2 Type inference precedence
 
 1. Explicit closed cue: `small_square` → `checkbox`; `signature_area` → `signature`.
-2. Label keyword: date keywords → `date`; numeric keywords (`betrag`, `summe`, `iban`, `steuernummer`, `plz`, `telefon`) → `number` except `plz`/`telefon`, which remain `text` (leading zeros, formatting); signature keywords → `signature`.
-3. Geometry: height ≥ 2.2 × single-line median and width ≥ 80 pt → `multiline`; aspect ratio 0.75–1.33 and height ≤ 20 pt → `checkbox`; single-line otherwise.
+2. Label keyword: date keywords → `date`; numeric keywords (`betrag`, `summe`, `hoehe`, `miete`, `iban`, `steuernummer`, `plz`, `telefon`) → `number` except `plz`/`telefon`, which remain `text` (leading zeros, formatting); signature keywords → `signature`.
+3. Geometry: height ≥ max(2.2 × single-line reference, 24 pt), width ≥ 80 pt and width < 8 × height → `multiline`, where the reference is the larger of the page's single-line median and the owning label's line height; aspect ratio 0.75–1.33 and height ≤ 20 pt → `checkbox`; single-line otherwise.
 4. OCR content of a printed sample in the field's own label block (e.g., `TT.MM.JJJJ`) → `date`: only when the sample lies inside the candidate's selected (nearest credible) label, shares the candidate's row band, or shares the selected label's line and covers the candidate's column. A sample on another row types nothing (#335; report T389H §6).
 5. Default → `text`.
 

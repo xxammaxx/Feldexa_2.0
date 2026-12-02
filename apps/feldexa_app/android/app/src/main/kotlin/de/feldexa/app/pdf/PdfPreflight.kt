@@ -31,9 +31,11 @@ import java.io.InputStream
  *     user password is required. That is the only signal used for
  *     [PASSWORD_PROTECTED]; the exception text/path is never exposed.
  *  2. A successful load with `PDDocument.isEncrypted == true` means the file
- *     is encrypted but opens with the empty user password. It is still an
- *     unsupported encrypted PDF (FR-005), not a readable file, and is
- *     reported as [UNSUPPORTED_ENCRYPTION].
+ *     is encrypted but opens with the empty user password (permission
+ *     encryption only, as used by many official forms). Its pages are
+ *     readable and the system processes them; FR-005's "unsupported" branch
+ *     does not apply because PDFBox could decrypt the document. No password is
+ *     requested, captured, or stored.
  *  3. PDFBox's known unsupported-security-handler failures (for example a
  *     public-key handler without a key or an unknown `/Filter`) are reported
  *     as [UNSUPPORTED_ENCRYPTION]. Password material is never requested,
@@ -107,12 +109,10 @@ class PdfPreflight private constructor(
         source.seek(0)
         val document = loader.load(RandomAccessReadInputStream(source))
         document.use { open ->
-            // An encrypted document can open successfully when its user
-            // password is empty. FR-005 still rejects it; do not let PDFBox's
-            // lenient empty-password success turn it into a readable file.
-            if (open.isEncrypted) {
-                return reject(Rejection.UNSUPPORTED_ENCRYPTION, startedAt)
-            }
+            // A permission-encrypted document (empty user password) opens and
+            // decrypts successfully; its pages are readable. A non-empty user
+            // password already failed with InvalidPasswordException above, and
+            // an unsupported security handler fails during load.
 
             val pageCount = try {
                 open.numberOfPages

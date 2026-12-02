@@ -450,7 +450,9 @@ results are reported separately from Android results.
   with original page dimensions, orientation, and visual appearance.
 - **FR-004**: The system MUST never modify, rewrite, or delete the imported source file.
 - **FR-005**: The system MUST reject password-protected or unsupported encrypted PDFs without
-  requesting, capturing, or storing a password.
+  requesting, capturing, or storing a password. A PDF that opens with the empty user password
+  (permission encryption only, as used by many official forms) is not password-protected; the
+  system MUST process it when its security handler is supported, without requesting a password.
 - **FR-006**: When password protection is confirmed, the system MUST show a specific German
   message naming that cause.
 - **FR-007**: When the failure reason is uncertain, the system MUST NOT state or imply that the

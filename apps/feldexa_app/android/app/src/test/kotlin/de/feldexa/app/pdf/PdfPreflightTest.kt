@@ -176,15 +176,23 @@ class PdfPreflightTest {
     }
 
     @Test
-    fun `does not treat empty-user-password encryption as readable`() {
+    fun `treats empty-user-password permission encryption as readable`() {
+        // An official form may be encrypted with an empty user password and
+        // permission flags only (for example the Bavarian Wohngeld form). The
+        // parser opens it without a password, so the pages are readable and
+        // FR-005's "unsupported encrypted" branch does not apply.
         val encrypted = PdfTestDocuments.encrypted(
             userPassword = "",
             ownerPassword = "synthetic-owner-password",
         )
 
-        val failure = failure(preflight.preflight(source(encrypted)))
+        val result = success(preflight.preflight(source(encrypted)))
 
-        assertFailure(failure, "IMP-001", "import.unsupportedEncryption", "importRejected")
+        assertEquals(1, result.pageCount)
+        assertFalse(result.partiallyReadable)
+        assertEquals(0, result.pageFailures.size)
+        assertFalse(result.pages.single().unreadable)
+        assertNotNull(result.pages.single().mediaBox)
     }
 
     @Test

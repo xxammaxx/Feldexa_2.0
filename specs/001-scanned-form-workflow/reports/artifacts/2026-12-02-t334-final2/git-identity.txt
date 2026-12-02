@@ -1,0 +1,8 @@
+head=f8ff095276088d2957583abaf46260e3a8fe776b
+tree=b2a3a7858f349fe8d5ca9c2275e7ad19ac94995f
+branch=xxammaxx/t403-product-fixes
+subject=test(t402): pin p1-ort to the catalog ground truth
+status_porcelain:
+test_sha256=a504566baaff08cf0e24cd229c5b5fcbf5189648298f9f6fc19176461f9b8c18
+driver_sha256=3cfd3363a793f18d78e33fea4d0c6991aba87836710c597524bfe649e0dc009b
+flutter=Flutter 3.47.7 • channel stable • https://github.com/flutter/flutter.git

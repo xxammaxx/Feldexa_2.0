@@ -306,6 +306,10 @@ Future<EditorScreenState> _importAndAnalyze(
 /// The row is selected by the declared label, never by position: issue #340
 /// removed an unfillable candidate from the queue, so "the first row" silently
 /// became a different field.
+/// OCR may append a colon or a non-breaking space to a printed label.
+String _normalizedLabel(String? value) =>
+    (value ?? '').trim().replaceAll(RegExp(r'[:\u00A0]+$'), '').trim();
+
 Future<core.ConfirmedField> _confirmNamedTextField(
   WidgetTester tester,
   EditorScreenState state,
@@ -313,15 +317,26 @@ Future<core.ConfirmedField> _confirmNamedTextField(
   final List<core.FieldSuggestion> matches = state.content!.suggestions
       .where(
         (core.FieldSuggestion candidate) =>
-            candidate.labelText == _fieldLabel &&
+            _normalizedLabel(candidate.labelText) == _fieldLabel &&
             candidate.proposedType == core.FieldType.text &&
             candidate.resolution == core.SuggestionResolution.unresolved,
       )
       .toList(growable: false);
+  final String available = state.content!.suggestions
+      .map(
+        (core.FieldSuggestion item) =>
+            'p${item.pageIndex}:${item.proposedType.name}:'
+            '${item.labelText ?? "<null>"}:${item.resolution.name}:'
+            'w=${item.rect.width.toStringAsFixed(1)}:'
+            'h=${item.rect.height.toStringAsFixed(1)}',
+      )
+      .join(' | ');
   expect(
     matches.length,
     1,
-    reason: 'the fixture declares exactly one unresolved „$_fieldLabel“ field',
+    reason:
+        'the fixture declares exactly one unresolved „$_fieldLabel“ field; '
+        'available suggestions: $available',
   );
   final core.FieldSuggestion suggestion = matches.single;
   expect(suggestion.pageIndex, 0);

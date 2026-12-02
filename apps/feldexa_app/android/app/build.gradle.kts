@@ -75,6 +75,14 @@ android {
         }
     }
 
+    // Host-JVM unit tests run the real PDFBox/PDFium-independent code paths;
+    // a few PDFBox recovery messages call android.util.Log. Returning the
+    // platform defaults keeps those test-only paths deterministic instead of
+    // failing with "Method d in android.util.Log not mocked".
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+    }
+
     buildTypes {
         release {
             // T002: signed only when the owner-supplied, untracked

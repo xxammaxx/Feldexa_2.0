@@ -99,11 +99,14 @@
 //     2, 3 and 4: `Betrag` on a masked row stays `number`, `Unterschrift`
 //     stays `signature`, `PLZ` stays `text`; the mask then only contributes
 //     `date_context`;
-//  3. geometry (T402): a non-checkbox field at least 2.2 × the page's
-//     single-line reference height and at least 80 pt wide → `multiline`,
-//     but only when no keyword class above typed the field (the §3.2
-//     geometry rule; the reference is the lower median height of credible
-//     OCR lines, so `Bemerkung` on an 80 pt block becomes `multiline`);
+//  3. geometry (T402): a non-checkbox field at least max(2.2 × its single-line
+//     reference height, 24 pt), at least 80 pt wide and less than 8x as wide
+//     as high → `multiline`, but only when
+//     no keyword class above typed the field (the §3.2 geometry rule; the
+//     reference is the larger of the lower median height of credible OCR
+//     lines and the owning label's line height, so `Bemerkung` on an 80 pt
+//     block stays multiline while a normal single-line field next to fine
+//     print stays `text`);
 //  4. a credible date mask that belongs to the field's own label block (see
 //     below) → `date`, but only when no keyword class or geometry above typed
 //     the field;
@@ -402,7 +405,7 @@ final class FieldTyping {
     );
     final List<List<_RankedLabel>> ranked = <List<_RankedLabel>>[
       for (final FormFieldCandidate candidate in candidates)
-        _rank(candidate, observations, config),
+        _rank(candidate, observations, candidates, config),
     ];
     final List<bool> ambiguous = <bool>[
       for (int index = 0; index < candidates.length; index++)
@@ -413,6 +416,7 @@ final class FieldTyping {
         _hasPositionConflict(ranked[index]),
     ];
     final List<_RankedLabel?> owned = _resolveOwnership(candidates, ranked);
+    _shareColumnHeaders(candidates, observations, owned, config);
 
     final List<FieldAssignment> fields = <FieldAssignment>[
       for (int index = 0; index < candidates.length; index++)
@@ -471,6 +475,7 @@ final class FieldTyping {
   static List<_RankedLabel> _rank(
     FormFieldCandidate candidate,
     List<LabelObservation> observations,
+    List<FormFieldCandidate> allCandidates,
     FieldTypingConfig config,
   ) {
     final List<_RankedLabel> plausible = <_RankedLabel>[];
@@ -484,7 +489,12 @@ final class FieldTyping {
       if (_isBareDateMask(text)) {
         continue;
       }
-      if (_isInsideField(observation.rect, candidate.rect)) {
+      // Text inside any detected field is that field's content, never a
+      // label for a neighbouring cell.
+      if (allCandidates.any(
+        (FormFieldCandidate other) =>
+            _isInsideField(observation.rect, other.rect),
+      )) {
         continue;
       }
       final _RankedLabel? ranked = _classify(
@@ -704,6 +714,135 @@ final class FieldTyping {
     return false;
   }
 
+  /// Maximum vertical gap of a shared table-column header.
+  static const double _tableHeaderMaxGapPt = 300;
+
+  /// Minimum number of aligned cells a shared table-column header must cover.
+  static const int _tableHeaderMinGroupSize = 2;
+
+  /// A header wider than this factor of a member cell is a section title.
+  static const double _tableHeaderMaxWidthFactor = 2.0;
+
+  /// Shares a printed table-column header with the aligned cells below it.
+  ///
+  /// Contract §2's one-label-per-field rule is relaxed only for a header that
+  /// is printed above a deterministic column group: at least two candidates
+  /// whose x-ranges overlap, whose gap is at most [_tableHeaderMaxGapPt], and
+  /// whose width bound excludes a full-width section title. A cell that
+  /// already owns a nearer label keeps it; only null cells receive the header.
+  /// This is what lets a Word-table form type a `Geburtsdatum` column as
+  /// `date` and a `Betrag` column as `number`.
+  static void _shareColumnHeaders(
+    List<FormFieldCandidate> candidates,
+    List<LabelObservation> observations,
+    List<_RankedLabel?> owned,
+    FieldTypingConfig config,
+  ) {
+    final List<int> order =
+        List<int>.generate(observations.length, (int i) => i)
+          ..sort((int first, int second) {
+            final LabelObservation a = observations[first];
+            final LabelObservation b = observations[second];
+            final int byY = a.rect.y.compareTo(b.rect.y);
+            if (byY != 0) {
+              return byY;
+            }
+            final int byX = a.rect.x.compareTo(b.rect.x);
+            if (byX != 0) {
+              return byX;
+            }
+            final int byText = a.text.compareTo(b.text);
+            if (byText != 0) {
+              return byText;
+            }
+            return first.compareTo(second);
+          });
+    for (final int observationIndex in order) {
+      final LabelObservation observation = observations[observationIndex];
+      final String text = observation.text.trim();
+      if (text.isEmpty ||
+          observation.ocrConfidence + 1e-9 < config.minLabelConfidence ||
+          _isBareDateMask(text)) {
+        continue;
+      }
+      final DisplayRect header = observation.rect;
+      // A printed header is outside every input area. Text inside a detected
+      // field is that field's content/value, never a header for lower cells;
+      // `_rank` already excludes it for the field itself.
+      if (candidates.any(
+        (FormFieldCandidate candidate) =>
+            _isInsideField(header, candidate.rect),
+      )) {
+        continue;
+      }
+      final double headerBottom = header.y + header.height;
+      final List<int> members = <int>[];
+      for (int index = 0; index < candidates.length; index++) {
+        final FormFieldCandidate candidate = candidates[index];
+        final DisplayRect field = candidate.rect;
+        if (headerBottom > field.y + config.rowTolerancePt) {
+          continue;
+        }
+        final double overlap = _overlap(
+          header.x,
+          header.x + header.width,
+          field.x,
+          field.x + field.width,
+        );
+        final double narrower = math.min(header.width, field.width);
+        if (overlap + 1e-9 < config.columnOverlapFraction * narrower) {
+          continue;
+        }
+        if (header.width > _tableHeaderMaxWidthFactor * field.width) {
+          continue;
+        }
+        if (field.y - headerBottom > _tableHeaderMaxGapPt + 1e-9) {
+          continue;
+        }
+        members.add(index);
+      }
+      if (members.length < _tableHeaderMinGroupSize) {
+        continue;
+      }
+      bool aligned = true;
+      for (int first = 0; first < members.length && aligned; first++) {
+        for (int second = first + 1; second < members.length; second++) {
+          final DisplayRect a = candidates[members[first]].rect;
+          final DisplayRect b = candidates[members[second]].rect;
+          final double overlap = _overlap(
+            a.x,
+            a.x + a.width,
+            b.x,
+            b.x + b.width,
+          );
+          final double narrower = math.min(a.width, b.width);
+          if (overlap + 1e-9 < config.columnOverlapFraction * narrower) {
+            aligned = false;
+            break;
+          }
+        }
+      }
+      if (!aligned) {
+        continue;
+      }
+      for (final int index in members) {
+        if (owned[index] != null) {
+          continue;
+        }
+        final DisplayRect field = candidates[index].rect;
+        owned[index] = _RankedLabel(
+          observationIndex: observationIndex,
+          text: text,
+          rect: header,
+          confidence: observation.ocrConfidence,
+          position: FieldLabelPosition.above,
+          gapPt: field.y - headerBottom,
+          score: 0.5,
+        );
+      }
+    }
+  }
+
   /// Resolves best-label ownership; returns the owned label per candidate.
   static List<_RankedLabel?> _resolveOwnership(
     List<FormFieldCandidate> candidates,
@@ -847,9 +986,17 @@ final class FieldTyping {
       observations,
       config,
     );
+    // The field's own label is the closest single-line reference: a small
+    // page median (fine print) must not turn a normally-sized single-line
+    // field into a multiline block. The page median remains the fallback for
+    // an unlabelled or unusually short label.
+    final double singleLineReference = math.max(
+      singleLineMedianHeightPt ?? 0.0,
+      label.rect.height,
+    );
     final bool multilineGeometry =
         candidate.kind != FormFieldKind.checkbox &&
-        _isMultilineGeometry(candidate.rect, singleLineMedianHeightPt);
+        _isMultilineGeometry(candidate.rect, singleLineReference);
     final _Semantics semantics = _semantics(
       label.text,
       hasDateMask,
@@ -1037,9 +1184,18 @@ final class FieldTyping {
         singleLineMedianHeightPt <= 0) {
       return false;
     }
-    return rect.height >=
-            _multilineHeightFactor * singleLineMedianHeightPt - 1e-9 &&
-        rect.width >= _multilineMinWidthPt - 1e-9;
+    final double heightThreshold = math.max(
+      _multilineHeightFactor * singleLineMedianHeightPt,
+      _multilineMinHeightPt,
+    );
+    if (rect.height < heightThreshold - 1e-9 ||
+        rect.width < _multilineMinWidthPt - 1e-9) {
+      return false;
+    }
+    // A box much wider than it is tall is a single-line input even when its
+    // detected rectangle includes a few points of padding; a real multiline
+    // block cannot be 8x wider than high.
+    return rect.width < _multilineMaxAspectRatio * rect.height;
   }
 
   static _Semantics _semantics(
@@ -1246,9 +1402,14 @@ final class FieldTyping {
 /// Maximum displayed label length in Unicode code points (§2).
 const int _maxLabelTextRunes = 200;
 
-/// §3.2 multiline height factor and minimum width.
+/// §3.2 multiline height factor, absolute minimum height/width and aspect cap.
+/// A box shorter than 24 pt cannot hold two readable text lines, and a box
+/// more than 8x wider than high is a single-line input even if its detected
+/// rectangle carries a few points of padding.
 const double _multilineHeightFactor = 2.2;
+const double _multilineMinHeightPt = 24;
 const double _multilineMinWidthPt = 80;
+const double _multilineMaxAspectRatio = 8;
 
 /// §3.2 date-guard keys that suppress a date keyword in the same label.
 const Set<String> _dateGuardKeys = <String>{'monat', 'zeitraum', 'von', 'bis'};

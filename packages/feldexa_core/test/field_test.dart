@@ -327,7 +327,7 @@ void main() {
     });
 
     test('keyword cue keys are the closed recognition-output v1 lexicon', () {
-      expect(SuggestionCue.keywordLexiconV1, hasLength(36));
+      expect(SuggestionCue.keywordLexiconV1, hasLength(38));
       for (final String key in SuggestionCue.keywordLexiconV1) {
         final SuggestionCue cue = SuggestionCue.keyword(key);
         expect(cue.wireName, 'keyword_$key', reason: key);
