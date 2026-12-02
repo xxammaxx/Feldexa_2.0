@@ -23,7 +23,13 @@
 //     * an aspect ratio above `maxFieldAspect`,
 //     * a bounding-box fill ratio below `minFillRatio`,
 //     * interior ink above 12 % (the existing model/contract limit, T264
-//       parity; the same limit for text and checkbox candidates).
+//       parity; the same limit for text and checkbox candidates),
+//     * a large candidate (`largeFieldAreaPt2`) whose original-render ink is
+//       text-like: mean ink thickness across the candidate width above
+//       `largeFieldInkThicknessPt` and at least `largeFieldMinInkRunsPerRow`
+//       horizontal runs in one raster row. Empty large input areas, short
+//       edge labels, compact solid placeholders, small date masks and
+//       checkboxes are not filtered.
 //     The ink map comes from the same mask preprocessing, never from OCR.
 //  3. Duplicate collapse: boxes with IoU >= 0.5 or containment >= 0.8 are the
 //     same physical place **and** their areas differ by less than a factor of
@@ -99,6 +105,9 @@ final class FormFieldDetectorConfig {
     this.maxFieldAspect = 80,
     this.maxFieldInkFraction = 0.12,
     this.maxCheckboxInkFraction = 0.12,
+    this.largeFieldAreaPt2 = 5000,
+    this.largeFieldInkThicknessPt = 0.4,
+    this.largeFieldMinInkRunsPerRow = 20,
     this.decorativeAreaFraction = 0.25,
     this.overlapIou = 0.5,
     this.nestedContainment = 0.8,
@@ -113,6 +122,9 @@ final class FormFieldDetectorConfig {
        assert(maxFieldAspect >= 1),
        assert(maxFieldInkFraction > 0 && maxFieldInkFraction <= 1),
        assert(maxCheckboxInkFraction > 0 && maxCheckboxInkFraction <= 1),
+       assert(largeFieldAreaPt2 > 0),
+       assert(largeFieldInkThicknessPt >= 0),
+       assert(largeFieldMinInkRunsPerRow >= 0),
        assert(decorativeAreaFraction > 0 && decorativeAreaFraction <= 1),
        assert(overlapIou > 0 && overlapIou <= 1),
        assert(nestedContainment > 0 && nestedContainment <= 1),
@@ -151,6 +163,36 @@ final class FormFieldDetectorConfig {
 
   /// Largest interior ink fraction for a checkbox (T264 parity).
   final double maxCheckboxInkFraction;
+
+  /// Area at or above which a text-bearing candidate is a printed region
+  /// rather than a fillable field, in square points.
+  ///
+  /// A real large input area (for example a multiline justification field) is
+  /// empty in a blank form, so it carries no ink and is unaffected. Title,
+  /// header and instruction regions are large and carry printed text; their
+  /// ink triggers the large-field test below.
+  final double largeFieldAreaPt2;
+
+  /// Mean dark-ink thickness across the full candidate width, in points, at
+  /// or above which a large candidate is text-bearing.
+  ///
+  /// For a candidate of height `h` and interior ink fraction `f`, the mean
+  /// thickness is `f * h` (ink area divided by the candidate width). An empty
+  /// large field is `0`; a short printed label at one edge measures about
+  /// `0.2`; a printed header line measures `0.6` or more. The threshold is a
+  /// detector rule calibrated on synthetic fixtures, not an acceptance
+  /// threshold.
+  final double largeFieldInkThicknessPt;
+
+  /// Minimum number of horizontal dark-ink runs in one raster row for
+  /// large-candidate ink to count as text.
+  ///
+  /// Printed text breaks a row into many short runs (glyph strokes and word
+  /// gaps); a solid printed placeholder produces one run per inked row, a
+  /// ruling rule one, and a nested frame at most a few. This keeps a large
+  /// field with a compact printed placeholder or a nested checkbox while
+  /// still rejecting header/instruction text.
+  final int largeFieldMinInkRunsPerRow;
 
   /// Page-area fraction above which a component is a background leak.
   final double decorativeAreaFraction;
@@ -268,6 +310,7 @@ final class FormFieldDetection {
     required this.rejectedByAspect,
     required this.rejectedByFill,
     required this.rejectedByInk,
+    required this.rejectedByLargeText,
     required List<FormFieldCandidate> fields,
   }) : fields = List<FormFieldCandidate>.unmodifiable(fields);
 
@@ -313,6 +356,9 @@ final class FormFieldDetection {
   /// Components rejected by interior ink.
   final int rejectedByInk;
 
+  /// Large components rejected because their interior ink is text-like.
+  final int rejectedByLargeText;
+
   /// All candidates in deterministic order; frozen.
   final List<FormFieldCandidate> fields;
 
@@ -351,6 +397,7 @@ final class FormFieldDetection {
       'aspect': rejectedByAspect,
       'fill': rejectedByFill,
       'ink': rejectedByInk,
+      'largeText': rejectedByLargeText,
     },
     'fields': <Map<String, Object?>>[
       for (final FormFieldCandidate field in fields) field.toJson(),
@@ -444,17 +491,25 @@ final class FormFieldDetector {
       }
 
       int inkCount = 0;
+      int maxInkRunsPerRow = 0;
       int photometricPixels = 0;
       int structuralPixels = 0;
       for (int y = component.minY; y <= component.maxY; y++) {
         final int row = y * width;
+        bool previousInk = false;
+        int rowInkRuns = 0;
         for (int x = component.minX; x <= component.maxX; x++) {
           final int index = row + x;
           // Ink is measured over the whole bounding box, including pixels that
           // are not part of the white component (printed text inside a cell).
-          if (inkPixels[index] != 0) {
+          final bool isInk = inkPixels[index] != 0;
+          if (isInk) {
             inkCount++;
+            if (!previousInk) {
+              rowInkRuns++;
+            }
           }
+          previousInk = isInk;
           if (labeled.labels[index] != component.label) {
             continue;
           }
@@ -466,6 +521,9 @@ final class FormFieldDetector {
             structuralPixels++;
           }
         }
+        if (rowInkRuns > maxInkRunsPerRow) {
+          maxInkRunsPerRow = rowInkRuns;
+        }
       }
       final double inkFraction = inkCount / boxAreaPx;
       final double appliedInkLimit = checkboxShaped
@@ -473,6 +531,22 @@ final class FormFieldDetector {
           : config.maxFieldInkFraction;
       if (inkFraction > appliedInkLimit) {
         rejected.ink++;
+        continue;
+      }
+      // A large, text-bearing region is a title/header/instruction area, not
+      // a fillable field. The ink thickness is the interior ink area divided
+      // by the candidate width (`inkFraction * heightPt`). Text-like ink
+      // carries many horizontal runs in one raster row, which keeps a large
+      // field carrying a compact printed placeholder (one run per inked row)
+      // or a nested checkbox frame. Empty large fields and short edge labels
+      // stay below the thickness floor; small date masks and checkboxes stay
+      // below the area floor.
+      final bool largeTextBearing =
+          widthPt * heightPt >= config.largeFieldAreaPt2 &&
+          inkFraction * heightPt >= config.largeFieldInkThicknessPt &&
+          maxInkRunsPerRow >= config.largeFieldMinInkRunsPerRow;
+      if (largeTextBearing) {
+        rejected.largeText++;
         continue;
       }
 
@@ -588,6 +662,7 @@ final class FormFieldDetector {
       rejectedByAspect: rejected.aspect,
       rejectedByFill: rejected.fill,
       rejectedByInk: rejected.ink,
+      rejectedByLargeText: rejected.largeText,
       fields: candidates,
     );
   }
@@ -924,8 +999,10 @@ final class _RejectionTracker {
   int aspect = 0;
   int fill = 0;
   int ink = 0;
+  int largeText = 0;
 
-  int get total => border + margin + decorative + size + aspect + fill + ink;
+  int get total =>
+      border + margin + decorative + size + aspect + fill + ink + largeText;
 }
 
 final class _Measurement {
