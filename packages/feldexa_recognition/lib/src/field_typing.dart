@@ -119,14 +119,17 @@
 //     2, 3 and 4: `Betrag` on a masked row stays `number`, `Unterschrift`
 //     stays `signature`, `PLZ` stays `text`; the mask then only contributes
 //     `date_context`;
-//  2a. a measurement value (T403): a measurement noun (`Quadratmeter`, `qm`,
-//     a `...fläche` compound) or printed unit (`m 2`, `m2`, `m²`) types
-//     `number` only for a single-line value box, and only when the label is a
-//     short value label or the unit is printed in the field's own row/column.
-//     A prose instruction/question without that unit stays `text`; a checkbox
-//     option is still `checkbox` because checkbox semantics are skipped. The
-//     cue is `numeric_context`, not a new keyword-lexicon entry: the public
-//     lexicon v1 stays closed;
+//  2a. a measurement value (T403): a measurement noun (`Quadratmeter`,
+//     `Quadratmetern`, `qm`, a `...fläche` compound) or printed unit (`m 2`,
+//     `m2`, `m²`) in the owned label types `number` for a single-line value
+//     box, including the form's long instruction sentences. A prose question
+//     (`?` or a leading question word such as `Wie`) stays `text`; a
+//     multiline block stays `multiline`; a checkbox option is still
+//     `checkbox` because checkbox semantics are skipped. The cue is
+//     `numeric_context`, not a new keyword-lexicon entry: the public lexicon
+//     v1 stays closed. The unit need not be OCR-observable: the production
+//     text mask paints field interiors white before OCR, so the real
+//     living-area `m 2` is erased and the label alone must type the field;
 //  3. geometry (T402): a non-checkbox field at least max(2.2 × its single-line
 //     reference height, 24 pt), at least 80 pt wide and less than 8x as wide
 //     as high → `multiline`, but only when
@@ -1125,22 +1128,17 @@ final class FieldTyping {
     final bool multilineGeometry =
         candidate.kind != FormFieldKind.checkbox &&
         _isMultilineGeometry(candidate.rect, singleLineReference);
-    // A measurement noun alone is not a numeric field (`Wie viele
-    // Quadratmeter ...?` is prose). It becomes numeric evidence only for a
-    // single-line value box, and only when the printed label is a short value
-    // label or the box itself carries a printed unit (`m 2`, `m2`, `m²`, `qm`)
-    // on its own row. The real living-area box is the second case: its
-    // instruction label is prose, but the `m 2` unit is printed inside it.
+    // The unit may be printed inside the value box, where the production
+    // text mask paints the field interior white before OCR; the in-field unit
+    // is therefore not observable. The owned label is: the real living-area
+    // label names `Quadratmeter` in an instruction sentence. A single-line
+    // non-checkbox field thus becomes numeric from the label alone, while a
+    // prose question (`Wie viele Quadratmeter ...?`) stays `text`.
     final bool measurementValue =
         candidate.kind != FormFieldKind.checkbox &&
         _isMeasurementValue(
           labelText: label.text,
           multilineGeometry: multilineGeometry,
-          unitOnField: _hasMeasurementUnitOnField(
-            candidate,
-            observations,
-            config,
-          ),
         );
     // §3.2 step 1: a checkbox-kind candidate is `checkbox` from geometry, no
     // semantics needed. Its printed label names the option, not the value's
@@ -1352,18 +1350,17 @@ final class FieldTyping {
     return rect.width < _multilineMaxAspectRatio * rect.height;
   }
 
-  /// Whether this field's label/unit evidence makes it a measurement value.
+  /// Whether this field's owned label makes it a measurement value.
   ///
   /// A measurement noun (`Quadratmeter`, `qm`, a `...fläche` compound) or a
-  /// printed unit (`m 2`, `m2`, `m²`, `qm`) is only numeric evidence in a
-  /// value context. A tall prose block is never a measurement value, and a
-  /// long instruction/question sentence is only one when the unit is printed
-  /// in the field's own row. A short value label (`Wohnfläche`,
-  /// `Fläche in m²`) stands on its own.
+  /// printed unit (`m 2`, `m2`, `m²`, `qm`) is numeric evidence for a
+  /// single-line value box, including the form's long instruction sentences.
+  /// A tall prose block is never a measurement value, and a question
+  /// (`Wie viele Quadratmeter ...?`, `Wie hoch ist die Wohnfläche`) stays
+  /// `text`.
   static bool _isMeasurementValue({
     required String labelText,
     required bool multilineGeometry,
-    required bool unitOnField,
   }) {
     if (multilineGeometry) {
       return false;
@@ -1374,40 +1371,21 @@ final class FieldTyping {
     if (!namesMeasurement) {
       return false;
     }
-    return unitOnField || _isShortValueLabel(labelText);
+    return !_isMeasurementQuestion(labelText);
   }
 
-  /// A printed unit token on the field's own row and column.
+  /// A prose question about a measurement is not a value field.
   ///
-  /// The real living-area box prints `m 2` inside its value rectangle. The
-  /// token must be a unit-only OCR line (not a prose sentence containing a
-  /// unit), credible, and horizontally overlapping the field.
-  static bool _hasMeasurementUnitOnField(
-    FormFieldCandidate candidate,
-    List<LabelObservation> observations,
-    FieldTypingConfig config,
-  ) {
-    final DisplayRect field = candidate.rect;
-    for (final LabelObservation observation in observations) {
-      if (observation.ocrConfidence + 1e-9 < config.minLabelConfidence) {
-        continue;
-      }
-      if (!_isMeasurementUnitOnly(observation.text)) {
-        continue;
-      }
-      final DisplayRect unit = observation.rect;
-      if (!_rowsOverlap(unit, field)) {
-        continue;
-      }
-      final double horizontalOverlap = _overlap(
-        unit.x,
-        unit.x + unit.width,
-        field.x,
-        field.x + field.width,
-      );
-      if (horizontalOverlap > 1e-9) {
-        return true;
-      }
+  /// The instruction on the qualification form is not a question (it may start
+  /// with `Falls`/`Geben`), so it remains numeric evidence. Only question
+  /// punctuation or a leading question word rejects the measurement cue.
+  static bool _isMeasurementQuestion(String text) {
+    final String normalized = _normalizeForMatching(text);
+    if (normalized.contains('?')) {
+      return true;
+    }
+    for (final RegExpMatch match in _wordTokenPattern.allMatches(normalized)) {
+      return _measurementQuestionHeads.contains(match.group(0)!);
     }
     return false;
   }
@@ -1433,35 +1411,6 @@ final class FieldTyping {
       }
     }
     return false;
-  }
-
-  /// Whether [text] is exactly a unit token (ignoring trailing punctuation).
-  static bool _isMeasurementUnitOnly(String text) {
-    final String normalized = _normalizeForMatching(text)
-        .replaceAll(_leadingPunctuationPattern, '')
-        .replaceAll(_trailingPunctuationPattern, '');
-    return _measurementUnits.contains(normalized);
-  }
-
-  /// Whether [text] is a short value label rather than a prose sentence.
-  ///
-  /// Measurement words occur in ordinary instruction prose on these forms
-  /// (`Falls Sie ... die Quadratmeter ... an`). Without a printed unit on the
-  /// field, only a short label without sentence punctuation and without a
-  /// prose/question head counts as numeric evidence.
-  static bool _isShortValueLabel(String text) {
-    final String normalized = _normalizeForMatching(text);
-    if (_sentencePunctuationPattern.hasMatch(normalized)) {
-      return false;
-    }
-    final List<String> tokens = <String>[
-      for (final RegExpMatch match in _wordTokenPattern.allMatches(normalized))
-        match.group(0)!,
-    ];
-    if (tokens.isEmpty || tokens.length > _measurementValueMaxTokens) {
-      return false;
-    }
-    return !_proseQuestionHeads.contains(tokens.first);
   }
 
   static bool _containsBounded(String normalized, String lexeme) {
@@ -1736,21 +1685,11 @@ const Set<String> _measurementNouns = <String>{
 /// Printed measurement units. `m 2` is the qualification form's OCR spelling.
 const Set<String> _measurementUnits = <String>{'qm', 'm2', 'm²', 'm 2'};
 
-/// Maximum tokens of a short value label that can stand without a unit.
-const int _measurementValueMaxTokens = 8;
-
-/// Sentence punctuation that marks prose rather than a value label.
-final RegExp _sentencePunctuationPattern = RegExp(r'[.,!?;:]');
-
-/// Punctuation trimmed before an exact unit-token comparison.
-final RegExp _leadingPunctuationPattern = RegExp(r'^[\s.,;:]+');
-final RegExp _trailingPunctuationPattern = RegExp(r'[\s.,;:]+$');
-
 /// Word tokens in the folded label text.
 final RegExp _wordTokenPattern = RegExp(r'[a-z0-9]+');
 
-/// First tokens of prose/question sentences that never stand as value labels.
-const Set<String> _proseQuestionHeads = <String>{
+/// First tokens of prose questions that never stand as value labels.
+const Set<String> _measurementQuestionHeads = <String>{
   'wie',
   'wieviel',
   'wieviele',
@@ -1763,16 +1702,7 @@ const Set<String> _proseQuestionHeads = <String>{
   'haben',
   'wird',
   'werden',
-  'bitte',
-  'geben',
-  'falls',
-  'wenn',
   'ob',
-  'die',
-  'der',
-  'das',
-  'den',
-  'dem',
 };
 
 /// One lexicon entry plus its matching-folded form.

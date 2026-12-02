@@ -11,6 +11,7 @@ import 'package:feldexa_recognition/src/form_field_mask.dart';
 import 'package:feldexa_recognition/src/geometry_detector.dart'
     show DisplayRect;
 import 'package:feldexa_recognition/src/label_observation.dart';
+import 'package:feldexa_recognition/src/text_mask.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/synthetic_form_page.dart';
@@ -214,7 +215,7 @@ void main() {
     expect(above.addedCues, contains('keyword_hoehe'));
   });
 
-  test('the living-area instruction with its m 2 unit types number', () {
+  test('the living-area instruction types number without a unit observation', () {
     final List<FormFieldCandidate> fields = _fields(_areaFieldPage());
     expect(fields, hasLength(1));
     final DisplayRect field = fields.single.rect;
@@ -223,6 +224,7 @@ void main() {
         'der Räume an, die Sie gemietet haben.)';
     final FieldAssignment assignment = _assign(fields, <LabelObservation>[
       // The printed instruction sits to the left of the value box on its row.
+      // No `m 2` observation: the production text mask erases it before OCR.
       _label(
         labelText,
         DisplayRect(
@@ -232,17 +234,57 @@ void main() {
           height: 7.4,
         ),
       ),
-      // The `m 2` unit is printed inside the value box.
-      _label(
-        'm 2',
-        DisplayRect(
-          x: field.x + 64.4,
-          y: field.y + 8.9,
-          width: 9.7,
-          height: 9.3,
-        ),
-      ),
     ]).fields.single;
+    expect(assignment.labelText, labelText);
+    expect(assignment.proposedType, 'number');
+    expect(assignment.addedCues, contains('numeric_context'));
+  });
+
+  test('the text mask erases the in-field unit and the label types number', () {
+    final SyntheticFormPage page = _areaFieldPage();
+    // Approximate the real `m 2` glyph strokes inside the value box.
+    page.drawLinePt(532.8, 218.2, 536.0, 218.2, 0.8, const <int>[0, 0, 0]);
+    page.drawLinePt(539.6, 218.8, 542.0, 218.8, 0.8, const <int>[0, 0, 0]);
+    final FormFieldMask mask = FormFieldMaskBuilder.build(
+      rgba: page.rgba,
+      widthPx: page.widthPx,
+      heightPx: page.heightPx,
+      pageWidthPt: _pageWidthPt,
+      pageHeightPt: _pageHeightPt,
+      pageIndex: 0,
+    );
+    final FormFieldDetection detection = FormFieldDetector.detect(mask);
+    expect(detection.fields, hasLength(1));
+    final TextMaskResult textMask = TextMaskBuilder.build(
+      rgba: page.rgba,
+      mask: mask,
+      fields: detection.fields,
+    );
+    final TextMaskOcrInput input = textMask.toOcrInput();
+    final int unitX = page.pixelX(534.0);
+    final int unitY = page.pixelY(218.2);
+    final int rawOffset = (unitY * page.widthPx + unitX) * 4;
+    expect(page.rgba[rawOffset], lessThan(64));
+    expect(input.bytes[unitY * input.bytesPerRow + unitX], 255);
+
+    final DisplayRect field = detection.fields.single.rect;
+    const String labelText =
+        '(Falls Sie in Untermiete wohnen, geben Sie bitte nur die Quadratmeter '
+        'der Räume an, die Sie gemietet haben.)';
+    final FieldAssignment assignment = _assign(
+      detection.fields,
+      <LabelObservation>[
+        _label(
+          labelText,
+          DisplayRect(
+            x: field.x - 406.33,
+            y: field.y + 18.55,
+            width: 393.7,
+            height: 7.4,
+          ),
+        ),
+      ],
+    ).fields.single;
     expect(assignment.labelText, labelText);
     expect(assignment.proposedType, 'number');
     expect(assignment.addedCues, contains('numeric_context'));
@@ -253,6 +295,8 @@ void main() {
       'Quadratmeter',
       'qm',
       'Wohnfläche',
+      'Wohnfläche:',
+      'Fläche:',
       'Fläche in m²',
       'Gesamtfläche',
     ]) {
@@ -271,13 +315,30 @@ void main() {
   });
 
   test('a measurement word in a prose question is not numeric evidence', () {
-    final List<FormFieldCandidate> fields = _fields(_textPage());
-    const String prose = 'Wie viele Quadratmeter hat die Wohnung?';
+    for (final String prose in <String>[
+      'Wie viele Quadratmeter hat die Wohnung?',
+      'Wie hoch ist die Wohnfläche',
+    ]) {
+      final List<FormFieldCandidate> fields = _fields(_textPage());
+      final FieldAssignment assignment = _assign(fields, <LabelObservation>[
+        _label(prose, _aboveOf(fields.single.rect, prose, heightPt: 12)),
+      ]).fields.single;
+      expect(assignment.labelText, prose, reason: prose);
+      expect(assignment.proposedType, 'text', reason: prose);
+      expect(
+        assignment.addedCues,
+        isNot(contains('numeric_context')),
+        reason: prose,
+      );
+    }
+  });
+
+  test('a measurement label on a multiline block stays multiline', () {
+    final List<FormFieldCandidate> fields = _fields(_tallPage());
     final FieldAssignment assignment = _assign(fields, <LabelObservation>[
-      _label(prose, _aboveOf(fields.single.rect, prose, heightPt: 12)),
+      _label('Wohnfläche', _leftOf(fields.single.rect, 'Wohnfläche')),
     ]).fields.single;
-    expect(assignment.labelText, prose);
-    expect(assignment.proposedType, 'text');
+    expect(assignment.proposedType, 'multiline');
     expect(assignment.addedCues, isNot(contains('numeric_context')));
   });
 
@@ -301,14 +362,26 @@ void main() {
     }
   });
 
-  test('a real Miete or Hoehe value field keeps its number claim', () {
-    for (final String text in <String>['Miete', 'Hoehe']) {
+  test('real keyword fields keep their type claims', () {
+    for (final (String text, String expectedType, bool numeric)
+        in <(String, String, bool)>[
+          ('Miete', 'number', true),
+          ('Hoehe', 'number', true),
+          ('Unterschrift', 'signature', false),
+          ('PLZ', 'text', true),
+        ]) {
       final List<FormFieldCandidate> fields = _fields(_textPage());
       final FieldAssignment assignment = _assign(fields, <LabelObservation>[
         _label(text, _leftOf(fields.single.rect, text)),
       ]).fields.single;
-      expect(assignment.proposedType, 'number', reason: text);
-      expect(assignment.addedCues, contains('numeric_context'), reason: text);
+      expect(assignment.proposedType, expectedType, reason: text);
+      expect(
+        assignment.addedCues,
+        numeric
+            ? contains('numeric_context')
+            : isNot(contains('numeric_context')),
+        reason: text,
+      );
       expect(
         assignment.addedCues.where((String cue) => cue.startsWith('keyword_')),
         isNotEmpty,
