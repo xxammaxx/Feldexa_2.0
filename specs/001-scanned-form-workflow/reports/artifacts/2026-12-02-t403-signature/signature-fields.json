@@ -1,0 +1,56 @@
+[
+  {
+    "id": "s_p7_0001",
+    "pageIndex": 7,
+    "rect": {
+      "x": 313.5,
+      "y": 480.875,
+      "width": 234.25,
+      "height": 29.5
+    },
+    "proposedType": "signature",
+    "labelPresent": true,
+    "cues": [
+      "box",
+      "label_below",
+      "keyword_unterschrift",
+      "signature_area"
+    ]
+  },
+  {
+    "id": "s_p7_0003",
+    "pageIndex": 7,
+    "rect": {
+      "x": 313.5,
+      "y": 592.875,
+      "width": 234.25,
+      "height": 45.0
+    },
+    "proposedType": "signature",
+    "labelPresent": true,
+    "cues": [
+      "box",
+      "label_below",
+      "keyword_unterschrift",
+      "signature_area"
+    ]
+  },
+  {
+    "id": "s_p7_0006",
+    "pageIndex": 7,
+    "rect": {
+      "x": 313.5,
+      "y": 698.0,
+      "width": 235.0,
+      "height": 44.875
+    },
+    "proposedType": "signature",
+    "labelPresent": true,
+    "cues": [
+      "box",
+      "label_below",
+      "keyword_unterschrift",
+      "signature_area"
+    ]
+  }
+]
