@@ -169,6 +169,77 @@ void main() {
     expect(result.fields.single.addedCues, contains('keyword_betrag'));
   });
 
+  test('Miete matches only a standalone keyword, not Mieter/in', () {
+    for (final (String text, String expected) in <(String, String)>[
+      ('Hauptmieter(in)', 'text'),
+      ('Untermieter(in)', 'text'),
+      ('Miete', 'number'),
+      ('Miete in Euro', 'number'),
+    ]) {
+      final List<FormFieldCandidate> fields = _fields(_textPage());
+      final FieldAssignment assignment = _assign(fields, <LabelObservation>[
+        _label(text, _leftOf(fields.single.rect, text)),
+      ]).fields.single;
+      expect(assignment.proposedType, expected, reason: text);
+      expect(
+        assignment.addedCues.contains('keyword_miete'),
+        expected == 'number',
+        reason: text,
+      );
+    }
+  });
+
+  test('Hoehe keeps its number claim on a value field', () {
+    for (final String text in <String>['Hoehe', 'Betrag in Hoehe']) {
+      final List<FormFieldCandidate> fields = _fields(_textPage());
+      final FieldAssignment assignment = _assign(fields, <LabelObservation>[
+        _label(text, _leftOf(fields.single.rect, text)),
+      ]).fields.single;
+      expect(assignment.proposedType, 'number', reason: text);
+      expect(assignment.addedCues, contains('keyword_hoehe'), reason: text);
+    }
+    final List<FormFieldCandidate> fields = _fields(_textPage());
+    final FieldAssignment above = _assign(fields, <LabelObservation>[
+      _label(
+        'Hoehe der (Brutto-)',
+        _aboveOf(fields.single.rect, 'Hoehe der (Brutto-)'),
+      ),
+    ]).fields.single;
+    expect(above.proposedType, 'number');
+    expect(above.addedCues, contains('keyword_hoehe'));
+  });
+
+  test('a checkbox option label adds no numeric or date keyword cues', () {
+    for (final String text in <String>[
+      'Hauptmieter(in)',
+      'Untermieter(in)',
+      'Miete',
+      'Verletztengeld in Hoehe',
+      'Geburtsdatum',
+    ]) {
+      final List<FormFieldCandidate> fields = _fields(_singleCheckboxPage());
+      final FieldAssignment assignment = _assign(fields, <LabelObservation>[
+        _label(text, _rightOf(fields.single.rect, text)),
+      ]).fields.single;
+      expect(assignment.proposedType, 'checkbox', reason: text);
+      expect(
+        assignment.addedCues.where((String cue) => cue.startsWith('keyword_')),
+        isEmpty,
+        reason: text,
+      );
+      expect(
+        assignment.addedCues,
+        isNot(contains('numeric_context')),
+        reason: text,
+      );
+      expect(
+        assignment.addedCues,
+        isNot(contains('date_context')),
+        reason: text,
+      );
+    }
+  });
+
   test('an above label in the field column is owned', () {
     final List<FormFieldCandidate> fields = _fields(_textPage());
     final FieldTypingResult result = _assign(fields, <LabelObservation>[
@@ -817,6 +888,41 @@ void main() {
     expect(assignment.labelPosition, FieldLabelPosition.left);
     expect(assignment.ambiguousLabel, isFalse);
     expect(assignment.proposedType, 'number');
+  });
+
+  test('a date label owns its type over a neutral co-label above', () {
+    final List<FormFieldCandidate> fields = _fields(_textPage());
+    final DisplayRect field = fields.single.rect;
+    final FieldAssignment assignment = _assign(fields, <LabelObservation>[
+      _label('Geburtsdatum', _aboveOf(field, 'Geburtsdatum')),
+      _label('Geburtsort', _aboveOf(field, 'Geburtsort', gapPt: 28)),
+    ]).fields.single;
+    expect(assignment.labelText, 'Geburtsdatum');
+    expect(assignment.labelPosition, FieldLabelPosition.above);
+    expect(assignment.proposedType, 'date');
+    expect(assignment.addedCues, contains('keyword_geburtsdatum'));
+  });
+
+  test('date vs number co-labels stay conservative text', () {
+    final List<FormFieldCandidate> fields = _fields(_textPage());
+    final DisplayRect field = fields.single.rect;
+    final FieldAssignment assignment = _assign(fields, <LabelObservation>[
+      _label('Geburtsdatum', _aboveOf(field, 'Geburtsdatum')),
+      _label('Betrag', _aboveOf(field, 'Betrag', gapPt: 28)),
+    ]).fields.single;
+    expect(assignment.proposedType, 'text');
+    expect(assignment.ambiguousLabel, isTrue);
+  });
+
+  test('date vs guarded-text co-labels stay conservative text', () {
+    final List<FormFieldCandidate> fields = _fields(_textPage());
+    final DisplayRect field = fields.single.rect;
+    final FieldAssignment assignment = _assign(fields, <LabelObservation>[
+      _label('Geburtsdatum', _aboveOf(field, 'Geburtsdatum')),
+      _label('Monat', _aboveOf(field, 'Monat', gapPt: 28)),
+    ]).fields.single;
+    expect(assignment.proposedType, 'text');
+    expect(assignment.ambiguousLabel, isTrue);
   });
 
   test('one label is not shared by two text fields', () {
