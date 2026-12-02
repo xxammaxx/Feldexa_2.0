@@ -1,0 +1,8 @@
+head=5b97d765c2acf6c2f4b300e3aa4e6ce8e856cd77
+tree=4c2122967cd9417ceb7de749cd8465bc32d55542
+branch=xxammaxx/t403-date-ownership
+subject=fix(typing): own the date across a sibling field label
+status_porcelain:
+test_sha256=a504566baaff08cf0e24cd229c5b5fcbf5189648298f9f6fc19176461f9b8c18
+driver_sha256=3cfd3363a793f18d78e33fea4d0c6991aba87836710c597524bfe649e0dc009b
+flutter=Flutter 3.47.7 • channel stable • https://github.com/flutter/flutter.git

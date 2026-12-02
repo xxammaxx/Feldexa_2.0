@@ -127,6 +127,8 @@ Keyword lexicon v1 (case-insensitive, German, umlaut-normalized for matching, or
 
 `date` is never forced on a region labelled `Monat`, `Zeitraum`, `von`, `bis`; those remain `text` so the user is not forced into a fake date (spec assumption).
 
+When same-position labels disagree, the conservative result is `text`. Date ownership is precise: a `date` claim among the same-position labels is not demoted by neutral co-labels (for example a stacked `Geburtsort` naming the sibling field, an item number, page prose), independent of their rank order; a competing `number`, numeric-looking or date-guarded `text`, or `signature` claim still keeps `text`.
+
 ### 3.3 Confidence model (normative inputs)
 
 ```text

@@ -1,0 +1,9 @@
+index=4
+path=~/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/run-date-t334/export-artifact-4.pdf
+device_path=/data/user/0/de.feldexa.app/code_cache/e2e/export-artifact-4.pdf (read via run-as from the app-internal temp directory)
+sha256=1cc671c6299de7d504512e56e9025ed70dc134e59f430ffe873d86f49f26b2c5
+bytes=13408
+marker_sha256=1cc671c6299de7d504512e56e9025ed70dc134e59f430ffe873d86f49f26b2c5
+marker_bytes=13408
+sha256_matches_marker=1
+size_matches_marker=1
