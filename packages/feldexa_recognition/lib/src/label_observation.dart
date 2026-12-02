@@ -127,22 +127,27 @@ const Set<String> _checkboxOptionWords = <String>{
 /// Removes one printed checkbox glyph fused to the front of an OCR label.
 ///
 /// The glyph is removed only when the remainder is a known checkbox option
-/// word (case-insensitive) or starts with an uppercase letter, contains a
-/// lowercase letter and is therefore a plausible mixed-case label. A whole
-/// label that is itself a legitimate word (`Ort`, `Der`, `Die`, `In`, `Im`,
-/// `Ja`, `Nein`) is never changed; all-caps labels are left alone unless the
-/// remainder is a known option word, so `NEIN` cannot become `EIN`.
+/// word (case-insensitive) or, when the glyph is separated by whitespace,
+/// starts with an uppercase letter, contains a lowercase letter and is
+/// therefore a plausible mixed-case label. A whole label that is itself a
+/// legitimate word (`Ort`, `Der`, `Die`, `In`, `Im`, `Ja`, `Nein`) is never
+/// changed; all-caps labels are left alone unless the remainder is a known
+/// option word, so `NEIN` cannot become `EIN`. Requiring the whitespace for the
+/// mixed-case branch keeps real acronym labels (`IBAN-Nummer`, `ID-Nummer`,
+/// `USt-IdNr.`) intact; fused known options (`Onein`, `DErhöhung der`) still
+/// normalize because their first word is in the closed option vocabulary.
 ///
 /// The function is pure and deterministic and keeps trailing text verbatim.
 String normalizeLabelText(String rawText) {
   final RegExpMatch? match = RegExp(
-    r'^\s*([ODUIJNn|\\])\s*(.*)$',
+    r'^\s*([ODUIJNn|\\])(\s*)(.*)$',
     dotAll: true,
   ).firstMatch(rawText);
   if (match == null || !_checkboxGlyphs.contains(match.group(1)!)) {
     return rawText;
   }
-  final String remainder = match.group(2)!;
+  final String spacing = match.group(2)!;
+  final String remainder = match.group(3)!;
   if (remainder.isEmpty) {
     return rawText;
   }
@@ -151,7 +156,7 @@ String normalizeLabelText(String rawText) {
     return rawText;
   }
   if (_isKnownOptionPrefix(remainder) ||
-      _isPlausibleMixedCaseLabel(remainder)) {
+      (spacing.isNotEmpty && _isPlausibleMixedCaseLabel(remainder))) {
     return remainder;
   }
   return rawText;
@@ -186,7 +191,14 @@ bool _isKnownOptionPrefix(String remainder) {
     return false;
   }
   final String token = match.group(1)!.toLowerCase();
-  return _checkboxOptionWords.contains(token);
+  if (_checkboxOptionWords.contains(token)) {
+    return true;
+  }
+  // `k.a.` is a known option with its own period; sentence punctuation after
+  // any other option (`ja.`, `nein!`, `divers?`) is not part of the word.
+  final String withoutTrailing = token.replaceFirst(RegExp(r'[.!?]+$'), '');
+  return withoutTrailing != token &&
+      _checkboxOptionWords.contains(withoutTrailing);
 }
 
 bool _isPlausibleMixedCaseLabel(String remainder) {

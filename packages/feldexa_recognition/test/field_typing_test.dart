@@ -1098,6 +1098,27 @@ void main() {
     }
   });
 
+  test('an acronym label keeps its first letter and number cue', () {
+    final List<FormFieldCandidate> fields = _fields(_textPage());
+    final DisplayRect field = fields.single.rect;
+    const List<String> acronyms = <String>[
+      'IBAN-Nummer',
+      'ID-Nummer',
+      'USt-IdNr.',
+      'DIN-Norm',
+    ];
+    for (final String acronym in acronyms) {
+      final FieldTypingResult result = _assign(fields, <LabelObservation>[
+        _label(acronym, _leftOf(field, acronym)),
+      ]);
+      expect(result.fields.single.labelText, acronym, reason: acronym);
+    }
+    final FieldTypingResult iban = _assign(fields, <LabelObservation>[
+      _label('IBAN-Nummer', _leftOf(field, 'IBAN-Nummer')),
+    ]);
+    expect(iban.fields.single.proposedType, 'number');
+  });
+
   test('an unknown lowercase fusion is owned but never guessed', () {
     final List<FormFieldCandidate> fields = _fields(_singleCheckboxPage());
     final DisplayRect field = fields.single.rect;

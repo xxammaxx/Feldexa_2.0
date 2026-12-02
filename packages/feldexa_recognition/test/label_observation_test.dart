@@ -32,6 +32,14 @@ void main() {
       'O divers': 'divers',
       'O weiblich männlich': 'weiblich männlich',
       'O ja, verringern Uja, erhöhen': 'ja, verringern Uja, erhöhen',
+      // Sentence punctuation after an option word belongs to the label.
+      'O ja.': 'ja.',
+      'O nein!': 'nein!',
+      'O divers?': 'divers?',
+      'O k.A.': 'k.A.',
+      // All-caps options are still recognized through the closed vocabulary.
+      'OJA': 'JA',
+      'ONEIN': 'NEIN',
       // A fused glyph in front of a mixed-case, plausible label.
       'DErhöhung der': 'Erhöhung der',
       'OVerringerung des': 'Verringerung des',
@@ -64,6 +72,15 @@ void main() {
       'Ja',
       'Nein',
       'NEIN',
+      'nein',
+      'Ort, Datum',
+      'Der Antrag bezieht sich auf die Menschen',
+      // Real acronym labels start with a glyph-shaped letter but are no
+      // fused checkbox; only a separated, plausible mixed-case label may strip.
+      'IBAN-Nummer',
+      'ID-Nummer',
+      'USt-IdNr.',
+      'DIN-Norm',
       'Ortsteil',
       'Derzeit ausgeübte',
       'Inhalt',
