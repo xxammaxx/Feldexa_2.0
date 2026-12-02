@@ -1,0 +1,8 @@
+head=dd31069d0c07987e7e0ed80b6706006244b8f1c9
+tree=46111c916ef60e8ba75d09a382cb2f3704dfb1c3
+branch=xxammaxx/t403-checkbox-calibration
+subject=fix(recognition): assemble recovered checkbox frames and scope the open-frame aspect
+status_porcelain:
+test_sha256=a504566baaff08cf0e24cd229c5b5fcbf5189648298f9f6fc19176461f9b8c18
+driver_sha256=3cfd3363a793f18d78e33fea4d0c6991aba87836710c597524bfe649e0dc009b
+flutter=Flutter 3.47.7 • channel stable • https://github.com/flutter/flutter.git

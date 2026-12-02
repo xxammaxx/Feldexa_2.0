@@ -1,0 +1,12 @@
+pre-run: app data cleared, store proved empty
+AcroForm fixture proved: Form: AcroForm, /AcroForm, /Widget, /FT /Tx present
+screen awake and unlocked before the test start
+static gates: flutter analyze clean, dart format 0 changed
+test start 2026-12-02T18:08:12Z
+host pickup artifact 1: 12027 bytes, sha256 80f0bab13499835d5512f1cb2a4e3fd58bc86d712b637ba94def4146b3e6fd03 (marker matches)
+host pickup artifact 2: 12027 bytes, sha256 36b812b4fb5f0438d7afd811a94b274b498c64279f4aa77a8d480563842501ad (marker matches)
+host pickup artifact 3: 2388 bytes, sha256 a8922a1a4003c4ed955db7084096c21b9168eaff9f09169d02ea1d8bac43ca88 (marker matches)
+host pickup artifact 4: 13408 bytes, sha256 86dbabcb7f557555fc08721c4f734324ff9656752667ffff4ee4772ce19c56c6 (marker matches)
+test exit=0
+app is no longer installed after the test (no app data to clear)
+PASS (flutter test exit 0; cleanup marker observed; four artifacts picked up with matching digests; poppler and byte-search proof for all four; AcroForm flattening proved for artifact 3 (no /AcroForm, /Widget, /FT /Tx; field value survives in the text layer); T105 harness PASS for every artifact (artifact 4: appearance, placement, no-clipping, checkbox states and signatures on the test's own rects); static gates clean; privacy checks PASS; 1 mm placement claim PROVEN (artifact_1=PROVEN artifact_2=PROVEN artifact_3=NOT_APPLICABLE artifact_4=PROVEN))
