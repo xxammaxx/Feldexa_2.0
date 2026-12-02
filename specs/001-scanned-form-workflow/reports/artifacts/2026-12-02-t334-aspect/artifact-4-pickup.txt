@@ -1,0 +1,9 @@
+index=4
+path=/tmp/feldexa-t334-run.hQmk6e/export-artifact-4.pdf
+device_path=/data/user/0/de.feldexa.app/code_cache/e2e/export-artifact-4.pdf (read via run-as from the app-internal temp directory)
+sha256=236ee57d9609aaed419dfa5a01145bbc153dde70362fb26a61413d4f3e8af757
+bytes=13408
+marker_sha256=236ee57d9609aaed419dfa5a01145bbc153dde70362fb26a61413d4f3e8af757
+marker_bytes=13408
+sha256_matches_marker=1
+size_matches_marker=1
