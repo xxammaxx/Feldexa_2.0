@@ -16,14 +16,14 @@
   "pageAnalysis": {
     "complete": 8
   },
-  "suggestions": 286,
-  "labeled": 259,
-  "ocrUsed": 286,
+  "suggestions": 285,
+  "labeled": 258,
+  "ocrUsed": 285,
   "labels": {
-    "coverage": 0.9055944055944056,
-    "accuracy": 0.3667953667953668,
-    "matched": 95,
-    "mismatched": 164,
+    "coverage": 0.9052631578947369,
+    "accuracy": 0.37209302325581395,
+    "matched": 96,
+    "mismatched": 162,
     "noSource": 0
   },
   "types": {
@@ -32,10 +32,9 @@
       "checkbox": 154,
       "multiline": 39,
       "date": 8,
-      "number": 6,
-      "signature": 1
+      "number": 6
     },
-    "strong": 67,
+    "strong": 65,
     "mismatches": [
       {
         "id": "s_p1_0007",
@@ -90,15 +89,9 @@
         "page": 6,
         "expected": "number",
         "actual": "text"
-      },
-      {
-        "id": "s_p7_0004",
-        "page": 8,
-        "expected": "number",
-        "actual": "multiline"
       }
     ],
-    "mismatchRate": 0.14925373134328357
+    "mismatchRate": 0.13846153846153847
   },
   "checkboxes": {
     "groundTruth": 153,
@@ -123,8 +116,8 @@
   },
   "violations": [],
   "failures": [
-    "label accuracy 0.367 below 0.9",
-    "type mismatch rate 0.149 above 0.05",
+    "label accuracy 0.372 below 0.9",
+    "type mismatch rate 0.138 above 0.05",
     "checkbox recall 0.745 below 0.95",
     "checkbox precision 0.740 below 0.95",
     "OCR control CER 0.184 above 0.12",
