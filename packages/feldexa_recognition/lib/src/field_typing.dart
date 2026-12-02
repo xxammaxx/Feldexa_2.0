@@ -99,11 +99,13 @@
 //     2, 3 and 4: `Betrag` on a masked row stays `number`, `Unterschrift`
 //     stays `signature`, `PLZ` stays `text`; the mask then only contributes
 //     `date_context`;
-//  3. geometry (T402): a non-checkbox field at least 2.2 × the page's
-//     single-line reference height and at least 80 pt wide → `multiline`,
-//     but only when no keyword class above typed the field (the §3.2
-//     geometry rule; the reference is the lower median height of credible
-//     OCR lines, so `Bemerkung` on an 80 pt block becomes `multiline`);
+//  3. geometry (T402): a non-checkbox field at least 2.2 × its single-line
+//     reference height and at least 80 pt wide → `multiline`, but only when
+//     no keyword class above typed the field (the §3.2 geometry rule; the
+//     reference is the larger of the lower median height of credible OCR
+//     lines and the owning label's line height, so `Bemerkung` on an 80 pt
+//     block stays multiline while a normal single-line field next to fine
+//     print stays `text`);
 //  4. a credible date mask that belongs to the field's own label block (see
 //     below) → `date`, but only when no keyword class or geometry above typed
 //     the field;
@@ -968,9 +970,17 @@ final class FieldTyping {
       observations,
       config,
     );
+    // The field's own label is the closest single-line reference: a small
+    // page median (fine print) must not turn a normally-sized single-line
+    // field into a multiline block. The page median remains the fallback for
+    // an unlabelled or unusually short label.
+    final double singleLineReference = math.max(
+      singleLineMedianHeightPt ?? 0.0,
+      label.rect.height,
+    );
     final bool multilineGeometry =
         candidate.kind != FormFieldKind.checkbox &&
-        _isMultilineGeometry(candidate.rect, singleLineMedianHeightPt);
+        _isMultilineGeometry(candidate.rect, singleLineReference);
     final _Semantics semantics = _semantics(
       label.text,
       hasDateMask,

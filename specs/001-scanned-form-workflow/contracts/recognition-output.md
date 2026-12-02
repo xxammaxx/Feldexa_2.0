@@ -120,7 +120,7 @@ Keyword lexicon v1 (case-insensitive, German, umlaut-normalized for matching, or
 
 1. Explicit closed cue: `small_square` → `checkbox`; `signature_area` → `signature`.
 2. Label keyword: date keywords → `date`; numeric keywords (`betrag`, `summe`, `hoehe`, `miete`, `iban`, `steuernummer`, `plz`, `telefon`) → `number` except `plz`/`telefon`, which remain `text` (leading zeros, formatting); signature keywords → `signature`.
-3. Geometry: height ≥ 2.2 × single-line median and width ≥ 80 pt → `multiline`; aspect ratio 0.75–1.33 and height ≤ 20 pt → `checkbox`; single-line otherwise.
+3. Geometry: height ≥ 2.2 × single-line reference and width ≥ 80 pt → `multiline`, where the reference is the larger of the page's single-line median and the owning label's line height; aspect ratio 0.75–1.33 and height ≤ 20 pt → `checkbox`; single-line otherwise.
 4. OCR content of a printed sample in the field's own label block (e.g., `TT.MM.JJJJ`) → `date`: only when the sample lies inside the candidate's selected (nearest credible) label, shares the candidate's row band, or shares the selected label's line and covers the candidate's column. A sample on another row types nothing (#335; report T389H §6).
 5. Default → `text`.
 
