@@ -1,0 +1,9 @@
+device_serial=emulator-5554
+avd=T025_Pixel7_API35_KVM_20261115
+api=35
+source_pdf_sha256=57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463
+source_pdf_bytes=525339
+candidate=4cb8c3c7680a170b3bfd90bf3d4535eb12c265f8
+candidate_tree=4277a83f40bc27c407709abfe25a9f0700657036
+export=NOT_RUN
+termination=after_analysis_before_export

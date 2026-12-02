@@ -1,0 +1,1322 @@
+// T403 Wohngeld qualification scorer (host-only).
+//
+// The scorer reads the run file written by
+// `integration_test/android_wohngeld_qualification_test.dart`, the official
+// 8-page form's PDF text layer (`pdftotext -bbox`), and a vector-derived
+// checkbox ground truth (`mutool draw -F trace`, produced by
+// `tools/metrics/pdf_vector_boxes.py`). It never runs OCR, never invents text,
+// and never upgrades a non-EMULATOR run.
+//
+// Metric families (declared before the first run, never tuned afterwards):
+//   * coverage: every page analyzed, no analysis failure, suggestion count;
+//   * labels: how many suggestions carry a label and how many of those match a
+//     real text-layer line near the field (independent of the production
+//     lexicon);
+//   * types: strong label-type expectations (date/number/signature/checkbox)
+//     versus the proposed type;
+//   * checkboxes: vector-square recall and precision at IoU >= 0.5;
+//   * OCR control: character error rate of the production ML Kit adapter on
+//     page 0's full-page gray8 render versus the PDF text layer;
+//   * export: artifact verification flags, page count, filled legs and the
+//     source hash unchanged.
+//
+// Privacy: the report contains counts, ids, page indexes, stable type names and
+// aggregate rates. It never contains a recognized label, a field value, or a
+// document path.
+//
+// Usage:
+//   dart run tools/metrics/wohngeld_qualification.dart \
+//     --run <wohngeld-run.json> --pdf <Wohngeldantrag.pdf> \
+//     --checkbox-gt <checkbox-gt.json> \
+//     --output <report.json> [--markdown <report.md>]
+//
+// Exit codes: 0 PASS, 1 FAIL, 2 usage or unreadable input.
+
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math' as math;
+
+const int _expectedPageCount = 8;
+const int _expectedCheckboxTotal = 153;
+
+const double _maxCer = 0.12;
+const double _minLabelCoverage = 0.80;
+const double _minLabelAccuracy = 0.90;
+const double _minCheckboxRecall = 0.95;
+const double _minCheckboxPrecision = 0.95;
+const double _maxTypeMismatchRate = 0.05;
+const int _minSuggestions = 60;
+
+const Set<String> _types = <String>{
+  'text',
+  'number',
+  'date',
+  'checkbox',
+  'multiline',
+  'signature',
+};
+
+Future<void> main(List<String> arguments) async {
+  final _Options options;
+  try {
+    options = _Options.parse(arguments);
+  } on _UsageError catch (error) {
+    stderr.writeln(error.message);
+    stderr.writeln(_usage);
+    exit(2);
+  }
+  if (options.help) {
+    stdout.write(_usage);
+    return;
+  }
+
+  try {
+    final Map<String, Object?> run = _readJsonObject(options.run);
+    final List<_SourceLine> sourceLines = _readTextLayer(options.pdf);
+    final List<_Box> checkboxGroundTruth = _readCheckboxGroundTruth(
+      options.checkboxGroundTruth,
+    );
+    final _Report report = _score(run, sourceLines, checkboxGroundTruth);
+    File(options.output).writeAsStringSync(
+      '${const JsonEncoder.withIndent('  ').convert(report.toJson())}\n',
+    );
+    final String? markdownPath = options.markdown;
+    if (markdownPath != null) {
+      File(markdownPath).writeAsStringSync(report.toMarkdown());
+    }
+    stdout.writeln(
+      'T403 verdict=${report.verdict} '
+      'suggestions=${report.suggestions} labels=${report.labelAccuracy.toStringAsFixed(3)} '
+      'checkboxes=${report.checkboxRecall.toStringAsFixed(3)} '
+      'cer=${report.ocrCer.toStringAsFixed(3)}',
+    );
+    exit(report.verdict == 'PASS' ? 0 : 1);
+  } on _InputError catch (error) {
+    stderr.writeln('T403 scorer: ${error.message}');
+    exit(2);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Scoring.
+// ---------------------------------------------------------------------------
+
+_Report _score(
+  Map<String, Object?> run,
+  List<_SourceLine> sourceLines,
+  List<_Box> checkboxGroundTruth,
+) {
+  final List<String> failures = <String>[];
+  final List<String> violations = <String>[];
+
+  final String evidenceClass = _string(run['evidenceClass'], 'evidenceClass');
+  if (evidenceClass != 'EMULATOR') {
+    failures.add('evidenceClass is $evidenceClass, expected EMULATOR');
+  }
+  final Map<String, Object?> content = _map(run['content'], 'content');
+  final List<Object?> pages = _list(content['pages'], 'content.pages');
+  if (pages.length != _expectedPageCount) {
+    failures.add('page count ${pages.length}, expected $_expectedPageCount');
+  }
+  final List<Object?> rawSuggestions = _list(
+    content['suggestions'],
+    'content.suggestions',
+  );
+
+  final List<_Suggestion> suggestions = <_Suggestion>[];
+  final Set<String> ids = <String>{};
+  for (int index = 0; index < rawSuggestions.length; index++) {
+    final Map<String, Object?> raw = _map(
+      rawSuggestions[index],
+      'content.suggestions[$index]',
+    );
+    try {
+      final _Suggestion suggestion = _Suggestion.fromJson(raw);
+      suggestions.add(suggestion);
+      if (!ids.add(suggestion.id)) {
+        violations.add('duplicate suggestion id ${suggestion.id}');
+      }
+      if (suggestion.pageIndex < 0 ||
+          suggestion.pageIndex >= _expectedPageCount) {
+        violations.add('suggestion ${suggestion.id} page out of range');
+      }
+      if (!_types.contains(suggestion.proposedType)) {
+        violations.add('suggestion ${suggestion.id} unknown type');
+      }
+    } on _InputError catch (error) {
+      violations.add(error.message);
+    }
+  }
+
+  final Map<String, int> pageAnalysis = <String, int>{};
+  for (final Object? entry in pages) {
+    final Map<String, Object?> page = _map(entry, 'content.pages[]');
+    final int index = _int(page['index'], 'page.index');
+    final String analysis = _string(page['analysis'], 'page.analysis');
+    pageAnalysis[analysis] = (pageAnalysis[analysis] ?? 0) + 1;
+    if (analysis == 'failed') {
+      failures.add('page ${index + 1} analysis failed');
+    }
+  }
+  if ((pageAnalysis['complete'] ?? 0) != _expectedPageCount) {
+    failures.add(
+      'only ${pageAnalysis['complete'] ?? 0} pages completed analysis',
+    );
+  }
+
+  final int suggestionCount = suggestions.length;
+  if (suggestionCount < _minSuggestions) {
+    failures.add(
+      'only $suggestionCount suggestions (minimum $_minSuggestions)',
+    );
+  }
+  final int labeled = suggestions
+      .where((_Suggestion suggestion) => suggestion.labelText != null)
+      .length;
+  final int ocrUsed = suggestions
+      .where((_Suggestion suggestion) => suggestion.ocrUsed)
+      .length;
+
+  // Labels: independent association against the PDF text layer.
+  int labelMatched = 0;
+  int labelNoSource = 0;
+  int labelMismatched = 0;
+  for (final _Suggestion suggestion in suggestions) {
+    final String? label = suggestion.labelText;
+    if (label == null) {
+      continue;
+    }
+    final _LabelMatch match = _matchLabel(suggestion, label, sourceLines);
+    switch (match) {
+      case _LabelMatch.matched:
+        labelMatched++;
+      case _LabelMatch.noSource:
+        labelNoSource++;
+      case _LabelMatch.mismatched:
+        labelMismatched++;
+      case _LabelMatch.notLabeled:
+        break;
+    }
+  }
+  final double labelCoverage = suggestionCount == 0
+      ? 0
+      : labeled / suggestionCount;
+  final double labelAccuracy = labeled == 0 ? 0 : labelMatched / labeled;
+  if (labelCoverage < _minLabelCoverage) {
+    failures.add(
+      'label coverage ${labelCoverage.toStringAsFixed(3)} '
+      'below $_minLabelCoverage',
+    );
+  }
+  if (labelAccuracy < _minLabelAccuracy) {
+    failures.add(
+      'label accuracy ${labelAccuracy.toStringAsFixed(3)} '
+      'below $_minLabelAccuracy',
+    );
+  }
+
+  // Types: strong expectations from the label, independent of the production
+  // keyword cues.
+  final Map<String, int> typeCounts = <String, int>{};
+  for (final _Suggestion suggestion in suggestions) {
+    typeCounts[suggestion.proposedType] =
+        (typeCounts[suggestion.proposedType] ?? 0) + 1;
+  }
+  final List<Map<String, Object?>> typeMismatches = <Map<String, Object?>>[];
+  int strongTypes = 0;
+  for (final _Suggestion suggestion in suggestions) {
+    final String? expected = _expectedType(suggestion);
+    if (expected == null) {
+      continue;
+    }
+    strongTypes++;
+    if (!_typeCompatible(expected, suggestion.proposedType)) {
+      typeMismatches.add(<String, Object?>{
+        'id': suggestion.id,
+        'page': suggestion.pageIndex + 1,
+        'expected': expected,
+        'actual': suggestion.proposedType,
+      });
+    }
+  }
+  final double typeMismatchRate = strongTypes == 0
+      ? 0
+      : typeMismatches.length / strongTypes;
+  if (typeMismatchRate > _maxTypeMismatchRate) {
+    failures.add(
+      'type mismatch rate ${typeMismatchRate.toStringAsFixed(3)} '
+      'above $_maxTypeMismatchRate',
+    );
+  }
+
+  // Checkboxes: vector-square recall/precision.
+  int checkboxTp = 0;
+  int checkboxFn = 0;
+  int checkboxFp = 0;
+  final List<_Box> matchedBoxes = <_Box>[];
+  for (final _Box box in checkboxGroundTruth) {
+    final _Suggestion? match = _bestSuggestion(
+      suggestions,
+      box,
+      page: box.page,
+      type: 'checkbox',
+    );
+    if (match == null) {
+      checkboxFn++;
+    } else {
+      checkboxTp++;
+      matchedBoxes.add(box);
+    }
+  }
+  for (final _Suggestion suggestion in suggestions) {
+    if (suggestion.proposedType != 'checkbox') {
+      continue;
+    }
+    final bool matched = matchedBoxes.any(
+      (_Box box) =>
+          box.page == suggestion.pageIndex && _iou(box, suggestion.box) >= 0.5,
+    );
+    if (!matched) {
+      checkboxFp++;
+    }
+  }
+  final int checkboxGt = checkboxGroundTruth.length;
+  final double checkboxRecall = checkboxGt == 0 ? 0 : checkboxTp / checkboxGt;
+  final int checkboxPredicted = checkboxTp + checkboxFp;
+  final double checkboxPrecision = checkboxPredicted == 0
+      ? 0
+      : checkboxTp / checkboxPredicted;
+  // 153 printed option squares (4-14 pt, each next to an option label) are
+  // the label-aware vector ground truth of the Wohngeld form. The synthetic
+  // detector finds 154, so this pin catches a broken GT extractor rather than
+  // a detector count.
+  if (checkboxGt != _expectedCheckboxTotal) {
+    failures.add(
+      'checkbox ground truth has $checkboxGt squares, expected '
+      '$_expectedCheckboxTotal',
+    );
+  }
+  if (checkboxRecall < _minCheckboxRecall) {
+    failures.add(
+      'checkbox recall ${checkboxRecall.toStringAsFixed(3)} '
+      'below $_minCheckboxRecall',
+    );
+  }
+  if (checkboxPrecision < _minCheckboxPrecision) {
+    failures.add(
+      'checkbox precision ${checkboxPrecision.toStringAsFixed(3)} '
+      'below $_minCheckboxPrecision',
+    );
+  }
+
+  // OCR control CER on page 0.
+  final _OcrScore ocr = _scoreOcrControl(run, sourceLines);
+  if (ocr.lines < 20) {
+    failures.add('OCR control read only ${ocr.lines} lines');
+  }
+  if (ocr.cer > _maxCer) {
+    failures.add(
+      'OCR control CER ${ocr.cer.toStringAsFixed(3)} above $_maxCer',
+    );
+  }
+
+  // Export.
+  final Map<String, Object?> export = _map(run['export'], 'export');
+  final int exportPages = _int(export['pageCount'], 'export.pageCount');
+  final Map<String, Object?> verification = _map(
+    export['verification'],
+    'export.verification',
+  );
+  final bool exportVerified =
+      verification['allChecksPassed'] == true &&
+      verification['pageCountMatches'] == true &&
+      verification['mediaBoxesMatch'] == true &&
+      verification['fontGlyphsPresent'] == true &&
+      verification['noInteractiveFields'] == true &&
+      verification['overlayBoundsWithinPage'] == true;
+  if (!exportVerified) {
+    failures.add('export verification did not pass');
+  }
+  if (exportPages != _expectedPageCount) {
+    failures.add(
+      'export page count $exportPages, expected $_expectedPageCount',
+    );
+  }
+  final String? artifactSha = export['artifactSha256'] as String?;
+  if (artifactSha == null || !RegExp(r'^[0-9a-f]{64}$').hasMatch(artifactSha)) {
+    failures.add('export artifact sha256 missing or malformed');
+  }
+  final List<Object?> filledTypes = _list(
+    run['filledTypes'] ?? const <Object?>[],
+    'filledTypes',
+  );
+  for (final String required in <String>['text', 'date']) {
+    if (!filledTypes.contains(required)) {
+      failures.add('mandatory filled type $required is missing');
+    }
+  }
+  final Map<String, Object?> source = _map(run['source'], 'source');
+  final String? sourceSha = source['sourceSha256'] as String?;
+  final String fixtureSha = _string(run['fixtureSha256'], 'fixtureSha256');
+  if (sourceSha != fixtureSha) {
+    failures.add('stored source hash differs from the fixture hash');
+  }
+  if (filledTypes.contains('number') && !_filledLegExists(run, 'numberLeg')) {
+    failures.add('number leg is listed but missing');
+  }
+
+  final String verdict = failures.isEmpty ? 'PASS' : 'FAIL';
+  return _Report(
+    verdict: verdict,
+    evidenceClass: evidenceClass,
+    pages: pages.length,
+    pageAnalysis: pageAnalysis,
+    suggestions: suggestionCount,
+    labeled: labeled,
+    ocrUsed: ocrUsed,
+    labelCoverage: labelCoverage,
+    labelAccuracy: labelAccuracy,
+    labelMatched: labelMatched,
+    labelMismatched: labelMismatched,
+    labelNoSource: labelNoSource,
+    typeCounts: typeCounts,
+    strongTypes: strongTypes,
+    typeMismatches: typeMismatches,
+    typeMismatchRate: typeMismatchRate,
+    checkboxGt: checkboxGt,
+    checkboxTp: checkboxTp,
+    checkboxFn: checkboxFn,
+    checkboxFp: checkboxFp,
+    checkboxRecall: checkboxRecall,
+    checkboxPrecision: checkboxPrecision,
+    ocrLines: ocr.lines,
+    ocrCer: ocr.cer,
+    ocrSubstitutions: ocr.substitutions,
+    ocrDeletions: ocr.deletions,
+    ocrInsertions: ocr.insertions,
+    exportVerified: exportVerified,
+    exportPages: exportPages,
+    artifactSha256: artifactSha,
+    filledTypes: <String>[
+      for (final Object? value in filledTypes) value! as String,
+    ],
+    violations: violations,
+    failures: failures,
+  );
+}
+
+enum _LabelMatch { matched, mismatched, noSource, notLabeled }
+
+_LabelMatch _matchLabel(
+  _Suggestion suggestion,
+  String label,
+  List<_SourceLine> lines,
+) {
+  final String folded = _fold(label).trim();
+  if (folded.isEmpty) {
+    return _LabelMatch.notLabeled;
+  }
+  _SourceLine? nearest;
+  double nearestDistance = double.infinity;
+  for (final _SourceLine line in lines) {
+    if (line.page != suggestion.pageIndex) {
+      continue;
+    }
+    final double distance = _labelDistance(suggestion.box, line);
+    if (distance < nearestDistance) {
+      nearestDistance = distance;
+      nearest = line;
+    }
+  }
+  if (nearest == null || nearestDistance > 140) {
+    return _LabelMatch.noSource;
+  }
+  final String source = _fold(nearest.text).trim();
+  if (source == folded ||
+      (source.length >= 3 && folded.contains(source)) ||
+      (folded.length >= 3 && source.contains(folded))) {
+    return _LabelMatch.matched;
+  }
+  // Adjacent text-layer lines may have been split by the PDF text extractor.
+  final String joined = _fold(
+    lines
+        .where(
+          (_SourceLine line) =>
+              line.page == suggestion.pageIndex &&
+              (line.y0 - nearest!.y1).abs() < 6 &&
+              line.x0 <= nearest.x1 + 4 &&
+              line.x1 >= nearest.x0 - 4,
+        )
+        .map((_SourceLine line) => line.text)
+        .join(' '),
+  ).trim();
+  if (joined == folded ||
+      (joined.length >= 3 && folded.contains(joined)) ||
+      (folded.length >= 3 && joined.contains(folded))) {
+    return _LabelMatch.matched;
+  }
+  return _LabelMatch.mismatched;
+}
+
+double _labelDistance(_Box field, _SourceLine line) {
+  final bool overlapsVertically =
+      line.y1 >= field.y0 - 4 && line.y0 <= field.y1 + 4;
+  final bool overlapsHorizontally =
+      line.x1 >= field.x0 - 4 && line.x0 <= field.x1 + 4;
+  if (overlapsVertically && overlapsHorizontally) {
+    return 0; // own label inside the cell
+  }
+  if (line.y1 <= field.y0 + 4) {
+    final double gapY = math.max(0, field.y0 - line.y1);
+    final double gapX = line.x1 < field.x0
+        ? field.x0 - line.x1
+        : (line.x0 > field.x1 ? line.x0 - field.x1 : 0);
+    return gapY + gapX * 0.25;
+  }
+  if (line.x1 <= field.x0 + 4) {
+    final double gapX = math.max(0, field.x0 - line.x1);
+    final double gapY = line.y1 < field.y0
+        ? field.y0 - line.y1
+        : (line.y0 > field.y1 ? line.y0 - field.y1 : 0);
+    return gapX + gapY * 0.25;
+  }
+  final double dx = math.max(
+    0,
+    math.max(field.x0 - line.x1, line.x0 - field.x1),
+  );
+  final double dy = math.max(
+    0,
+    math.max(field.y0 - line.y1, line.y0 - field.y1),
+  );
+  return math.sqrt(dx * dx + dy * dy);
+}
+
+String? _expectedType(_Suggestion suggestion) {
+  final String? label = suggestion.labelText;
+  if (label == null) {
+    return null;
+  }
+  final String folded = _fold(label).replaceAll(RegExp(r'[^a-z0-9äöüß ]'), ' ');
+  final String compact = folded.replaceAll(RegExp(r'\s+'), ' ').trim();
+  if (compact.contains('unterschrift')) {
+    return 'signature';
+  }
+  if (compact.contains('datum') ||
+      compact.contains('geburtstag') ||
+      compact.contains('ab wann') ||
+      compact == 'wann') {
+    return 'date';
+  }
+  if (compact.contains('betrag') ||
+      compact.contains('miete') ||
+      compact.contains('einkommen') ||
+      compact.contains('summe') ||
+      compact.contains('höhe') ||
+      compact.contains('hoehe') ||
+      compact.contains('zahl') ||
+      compact.contains('cent') ||
+      compact.contains('€')) {
+    return 'number';
+  }
+  if (_checkboxLabels.contains(compact) ||
+      compact == 'ja' ||
+      compact == 'nein' ||
+      compact.startsWith('ja,') ||
+      compact.startsWith('nein,')) {
+    return 'checkbox';
+  }
+  return null;
+}
+
+const Set<String> _checkboxLabels = <String>{
+  'weiblich',
+  'männlich',
+  'maennlich',
+  'divers',
+  'k.a.',
+  'ka',
+  'ledig',
+  'verheiratet',
+  'getrennt lebend',
+  'geschieden',
+  'verwitwet',
+  'eingetragene lebenspartnerschaft',
+  'nichteheliche lebensgemeinschaft',
+  'arbeitnehmer/in',
+  'selbständige/r',
+  'selbstaendige/r',
+  'beamter/beamtin',
+  'student/in oder auszubildende/r',
+  'rentner/in oder pensionär/in',
+  'rentner/in oder pensionaer/in',
+  'arbeitslos',
+  'aus sonstigen gründen nicht erwerbstätig',
+  'aus sonstigen gruenden nicht erwerbstaetig',
+  'erstantrag',
+  'weiterleistungsantrag',
+  'erhöhungsantrag',
+  'erhoehungsantrag',
+  'erhöhung der personenzahl',
+  'erhoehung der personenzahl',
+  'verringerung des einkommens',
+  'erhöhung der miete',
+  'erhoehung der miete',
+};
+
+bool _typeCompatible(String expected, String actual) {
+  if (expected == actual) {
+    return true;
+  }
+  if (expected == 'text' && actual == 'multiline') {
+    return true;
+  }
+  if (expected == 'number' && actual == 'text') {
+    return false;
+  }
+  return false;
+}
+
+_Suggestion? _bestSuggestion(
+  List<_Suggestion> suggestions,
+  _Box box, {
+  required int page,
+  required String type,
+}) {
+  _Suggestion? best;
+  double bestIou = 0;
+  for (final _Suggestion suggestion in suggestions) {
+    if (suggestion.pageIndex != page || suggestion.proposedType != type) {
+      continue;
+    }
+    final double iou = _iou(box, suggestion.box);
+    if (iou > bestIou) {
+      bestIou = iou;
+      best = suggestion;
+    }
+  }
+  return bestIou >= 0.5 ? best : null;
+}
+
+double _iou(_Box a, _Box b) {
+  final double x0 = math.max(a.x0, b.x0);
+  final double y0 = math.max(a.y0, b.y0);
+  final double x1 = math.min(a.x1, b.x1);
+  final double y1 = math.min(a.y1, b.y1);
+  final double intersection = math.max(0, x1 - x0) * math.max(0, y1 - y0);
+  if (intersection <= 0) {
+    return 0;
+  }
+  final double union = a.area + b.area - intersection;
+  return union <= 0 ? 0 : intersection / union;
+}
+
+_OcrScore _scoreOcrControl(
+  Map<String, Object?> run,
+  List<_SourceLine> sourceLines,
+) {
+  final Map<String, Object?> control = _map(run['ocrControl'], 'ocrControl');
+  final int pageIndex = _int(control['pageIndex'], 'ocrControl.pageIndex');
+  final List<Object?> rawLines = _list(control['lines'], 'ocrControl.lines');
+  final List<_SourceLine> ocrLines = <_SourceLine>[];
+  for (int index = 0; index < rawLines.length; index++) {
+    final Map<String, Object?> raw = _map(
+      rawLines[index],
+      'ocrControl.lines[$index]',
+    );
+    final Map<String, Object?> rect = _map(raw['rect'], 'ocrControl.rect');
+    ocrLines.add(
+      _SourceLine(
+        page: pageIndex,
+        x0: _num(rect['x'], 'rect.x'),
+        y0: _num(rect['y'], 'rect.y'),
+        x1: _num(rect['x'], 'rect.x') + _num(rect['width'], 'rect.width'),
+        y1: _num(rect['y'], 'rect.y') + _num(rect['height'], 'rect.height'),
+        text: _string(raw['text'], 'ocrControl.text'),
+      ),
+    );
+  }
+  final List<_SourceLine> gtLines = sourceLines
+      .where((_SourceLine line) => line.page == pageIndex)
+      .toList(growable: false);
+  final List<_SourceLine> remaining = List<_SourceLine>.of(gtLines);
+  final List<(_SourceLine, _SourceLine)> pairs = <(_SourceLine, _SourceLine)>[];
+  for (final _SourceLine ocr in ocrLines) {
+    _SourceLine? best;
+    double bestDy = double.infinity;
+    for (final _SourceLine gt in remaining) {
+      final double center = (ocr.y0 + ocr.y1) / 2;
+      if (center < gt.y0 - 4 || center > gt.y1 + 4) {
+        continue;
+      }
+      final double overlap = math.min(ocr.x1, gt.x1) - math.max(ocr.x0, gt.x0);
+      final double minWidth = math.min(ocr.x1 - ocr.x0, gt.x1 - gt.x0);
+      if (minWidth <= 0 || overlap < 0.3 * minWidth) {
+        continue;
+      }
+      final double dy = (center - (gt.y0 + gt.y1) / 2).abs();
+      if (dy < bestDy) {
+        bestDy = dy;
+        best = gt;
+      }
+    }
+    if (best != null) {
+      pairs.add((best, ocr));
+      remaining.remove(best);
+    }
+  }
+  int substitutions = 0;
+  int deletions = 0;
+  int insertions = 0;
+  int gtChars = 0;
+  for (final _SourceLine gt in gtLines) {
+    (_SourceLine, _SourceLine)? pair;
+    for (final (_SourceLine, _SourceLine) entry in pairs) {
+      if (entry.$1 == gt) {
+        pair = entry;
+        break;
+      }
+    }
+    if (pair == null) {
+      deletions += _codepoints(gt.text);
+      gtChars += _codepoints(gt.text);
+    } else {
+      final _Align align = _align(gt.text, pair.$2.text);
+      substitutions += align.substitutions;
+      deletions += align.deletions;
+      insertions += align.insertions;
+      gtChars += _codepoints(gt.text);
+    }
+  }
+  for (final _SourceLine ocr in ocrLines) {
+    if (!pairs.any(((_SourceLine, _SourceLine) entry) => entry.$2 == ocr)) {
+      insertions += _codepoints(ocr.text);
+    }
+  }
+  final int denominator = math.max(1, gtChars);
+  return _OcrScore(
+    lines: ocrLines.length,
+    cer: (substitutions + deletions + insertions) / denominator,
+    substitutions: substitutions,
+    deletions: deletions,
+    insertions: insertions,
+  );
+}
+
+_Align _align(String a, String b) {
+  final List<int> left = a.runes.toList(growable: false);
+  final List<int> right = b.runes.toList(growable: false);
+  final List<List<int>> matrix = List<List<int>>.generate(
+    left.length + 1,
+    (_) => List<int>.filled(right.length + 1, 0),
+  );
+  for (int i = 0; i <= left.length; i++) {
+    matrix[i][0] = i;
+  }
+  for (int j = 0; j <= right.length; j++) {
+    matrix[0][j] = j;
+  }
+  for (int i = 1; i <= left.length; i++) {
+    for (int j = 1; j <= right.length; j++) {
+      final int cost = left[i - 1] == right[j - 1] ? 0 : 1;
+      matrix[i][j] = math.min(
+        math.min(matrix[i - 1][j] + 1, matrix[i][j - 1] + 1),
+        matrix[i - 1][j - 1] + cost,
+      );
+    }
+  }
+  int i = left.length;
+  int j = right.length;
+  int substitutions = 0;
+  int deletions = 0;
+  int insertions = 0;
+  while (i > 0 || j > 0) {
+    if (i > 0 &&
+        j > 0 &&
+        matrix[i][j] ==
+            matrix[i - 1][j - 1] + (left[i - 1] == right[j - 1] ? 0 : 1)) {
+      if (left[i - 1] != right[j - 1]) {
+        substitutions++;
+      }
+      i--;
+      j--;
+    } else if (i > 0 && matrix[i][j] == matrix[i - 1][j] + 1) {
+      deletions++;
+      i--;
+    } else {
+      insertions++;
+      j--;
+    }
+  }
+  return _Align(
+    substitutions: substitutions,
+    deletions: deletions,
+    insertions: insertions,
+  );
+}
+
+int _codepoints(String value) => value.runes.length;
+
+String _fold(String value) {
+  return value
+      .toLowerCase()
+      .replaceAll('ä', 'ae')
+      .replaceAll('ö', 'oe')
+      .replaceAll('ü', 'ue')
+      .replaceAll('ß', 'ss');
+}
+
+bool _filledLegExists(Map<String, Object?> run, String key) {
+  final Object? leg = run[key];
+  return leg is Map<String, Object?> && leg.isNotEmpty;
+}
+
+// ---------------------------------------------------------------------------
+// Input readers.
+// ---------------------------------------------------------------------------
+
+List<_SourceLine> _readTextLayer(String pdfPath) {
+  final ProcessResult result;
+  try {
+    result = Process.runSync('pdftotext', <String>[
+      '-bbox-layout',
+      '-enc',
+      'UTF-8',
+      pdfPath,
+      '-',
+    ]);
+  } on ProcessException catch (error) {
+    throw _InputError('cannot run pdftotext: ${error.message}');
+  }
+  if (result.exitCode != 0) {
+    throw _InputError('pdftotext failed with exit ${result.exitCode}');
+  }
+  final String xml = result.stdout as String;
+  final List<_SourceLine> lines = <_SourceLine>[];
+  final RegExp pagePattern = RegExp(
+    r'<page width="([0-9.]+)" height="([0-9.]+)">(.*?)</page>',
+    dotAll: true,
+  );
+  int pageIndex = 0;
+  for (final RegExpMatch page in pagePattern.allMatches(xml)) {
+    final String body = page.group(3)!;
+    final RegExp linePattern = RegExp(
+      r'<line xMin="([0-9.]+)" yMin="([0-9.]+)" xMax="([0-9.]+)" yMax="([0-9.]+)">(.*?)</line>',
+      dotAll: true,
+    );
+    for (final RegExpMatch line in linePattern.allMatches(body)) {
+      final String text = RegExp(r'<word[^>]*>(.*?)</word>', dotAll: true)
+          .allMatches(line.group(5)!)
+          .map((RegExpMatch word) => _unescape(word.group(1)!))
+          .join(' ')
+          .trim();
+      if (text.isEmpty) {
+        continue;
+      }
+      lines.add(
+        _SourceLine(
+          page: pageIndex,
+          x0: double.parse(line.group(1)!),
+          y0: double.parse(line.group(2)!),
+          x1: double.parse(line.group(3)!),
+          y1: double.parse(line.group(4)!),
+          text: text,
+        ),
+      );
+    }
+    pageIndex++;
+  }
+  if (lines.isEmpty) {
+    throw const _InputError('the PDF text layer is empty');
+  }
+  return lines;
+}
+
+List<_Box> _readCheckboxGroundTruth(String path) {
+  final Object? decoded = _readJson(path);
+  if (decoded is! List<Object?>) {
+    throw const _InputError('checkbox ground truth must be a JSON array');
+  }
+  final List<_Box> boxes = <_Box>[];
+  for (int index = 0; index < decoded.length; index++) {
+    final Map<String, Object?> raw = _map(decoded[index], 'checkbox[$index]');
+    final List<Object?> bbox = _list(raw['bbox'], 'checkbox.bbox');
+    if (bbox.length != 4) {
+      throw const _InputError('checkbox bbox must have four numbers');
+    }
+    boxes.add(
+      _Box(
+        page: _int(raw['page'], 'checkbox.page') - 1,
+        x0: _num(bbox[0], 'bbox'),
+        y0: _num(bbox[1], 'bbox'),
+        x1: _num(bbox[2], 'bbox'),
+        y1: _num(bbox[3], 'bbox'),
+      ),
+    );
+  }
+  return boxes;
+}
+
+Object? _readJson(String path) {
+  try {
+    return jsonDecode(File(path).readAsStringSync());
+  } on FileSystemException catch (error) {
+    throw _InputError('cannot read $path: ${error.message}');
+  } on FormatException catch (error) {
+    throw _InputError('$path is not valid JSON: ${error.message}');
+  }
+}
+
+Map<String, Object?> _readJsonObject(String path) {
+  final Object? decoded = _readJson(path);
+  if (decoded is! Map<String, Object?>) {
+    throw const _InputError('run file must be a JSON object');
+  }
+  return decoded;
+}
+
+String _unescape(String value) {
+  return value
+      .replaceAll('&amp;', '&')
+      .replaceAll('&lt;', '<')
+      .replaceAll('&gt;', '>')
+      .replaceAll('&quot;', '"')
+      .replaceAll('&apos;', "'");
+}
+
+Map<String, Object?> _map(Object? value, String name) {
+  if (value is Map<String, Object?>) {
+    return value;
+  }
+  if (value is Map) {
+    return value.cast<String, Object?>();
+  }
+  throw _InputError('$name is not an object');
+}
+
+List<Object?> _list(Object? value, String name) {
+  if (value is List<Object?>) {
+    return value;
+  }
+  if (value is List) {
+    return value.cast<Object?>();
+  }
+  throw _InputError('$name is not a list');
+}
+
+String _string(Object? value, String name) {
+  if (value is String) {
+    return value;
+  }
+  throw _InputError('$name is not a string');
+}
+
+int _int(Object? value, String name) {
+  if (value is int) {
+    return value;
+  }
+  throw _InputError('$name is not an integer');
+}
+
+double _num(Object? value, String name) {
+  if (value is num) {
+    return value.toDouble();
+  }
+  throw _InputError('$name is not a number');
+}
+
+// ---------------------------------------------------------------------------
+// Models.
+// ---------------------------------------------------------------------------
+
+final class _Options {
+  const _Options({
+    required this.run,
+    required this.pdf,
+    required this.checkboxGroundTruth,
+    required this.output,
+    required this.markdown,
+    required this.help,
+  });
+
+  final String run;
+  final String pdf;
+  final String checkboxGroundTruth;
+  final String output;
+  final String? markdown;
+  final bool help;
+
+  static _Options parse(List<String> arguments) {
+    String? run;
+    String? pdf;
+    String? checkboxGt;
+    String? output;
+    String? markdown;
+    bool help = false;
+    for (int index = 0; index < arguments.length; index++) {
+      final String argument = arguments[index];
+      String next() {
+        if (index + 1 >= arguments.length) {
+          throw _UsageError('missing value for $argument');
+        }
+        return arguments[++index];
+      }
+
+      switch (argument) {
+        case '--run':
+          run = next();
+        case '--pdf':
+          pdf = next();
+        case '--checkbox-gt':
+          checkboxGt = next();
+        case '--output':
+          output = next();
+        case '--markdown':
+          markdown = next();
+        case '-h':
+        case '--help':
+          help = true;
+        default:
+          throw _UsageError('unknown argument $argument');
+      }
+    }
+    if (help) {
+      return const _Options(
+        run: '',
+        pdf: '',
+        checkboxGroundTruth: '',
+        output: '',
+        markdown: null,
+        help: true,
+      );
+    }
+    if (run == null || pdf == null || checkboxGt == null || output == null) {
+      throw const _UsageError(
+        '--run, --pdf, --checkbox-gt and --output are required',
+      );
+    }
+    return _Options(
+      run: run,
+      pdf: pdf,
+      checkboxGroundTruth: checkboxGt,
+      output: output,
+      markdown: markdown,
+      help: false,
+    );
+  }
+}
+
+final class _Suggestion {
+  const _Suggestion({
+    required this.id,
+    required this.pageIndex,
+    required this.box,
+    required this.proposedType,
+    required this.labelText,
+    required this.ocrUsed,
+  });
+
+  factory _Suggestion.fromJson(Map<String, Object?> json) {
+    final Map<String, Object?> rect = _map(json['rect'], 'suggestion.rect');
+    final Map<String, Object?> evidence = _map(
+      json['evidence'],
+      'suggestion.evidence',
+    );
+    return _Suggestion(
+      id: _string(json['id'], 'suggestion.id'),
+      pageIndex: _int(json['pageIndex'], 'suggestion.pageIndex'),
+      box: _Box(
+        page: _int(json['pageIndex'], 'suggestion.pageIndex'),
+        x0: _num(rect['x'], 'rect.x'),
+        y0: _num(rect['y'], 'rect.y'),
+        x1: _num(rect['x'], 'rect.x') + _num(rect['width'], 'rect.width'),
+        y1: _num(rect['y'], 'rect.y') + _num(rect['height'], 'rect.height'),
+      ),
+      proposedType: _string(json['proposedType'], 'suggestion.proposedType'),
+      labelText: json['labelText'] is String
+          ? json['labelText']! as String
+          : null,
+      ocrUsed: evidence['ocrUsed'] == true,
+    );
+  }
+
+  final String id;
+  final int pageIndex;
+  final _Box box;
+  final String proposedType;
+  final String? labelText;
+  final bool ocrUsed;
+}
+
+final class _Box {
+  const _Box({
+    required this.page,
+    required this.x0,
+    required this.y0,
+    required this.x1,
+    required this.y1,
+  });
+
+  final int page;
+  final double x0;
+  final double y0;
+  final double x1;
+  final double y1;
+
+  double get area => math.max(0, x1 - x0) * math.max(0, y1 - y0);
+}
+
+final class _SourceLine {
+  const _SourceLine({
+    required this.page,
+    required this.x0,
+    required this.y0,
+    required this.x1,
+    required this.y1,
+    required this.text,
+  });
+
+  final int page;
+  final double x0;
+  final double y0;
+  final double x1;
+  final double y1;
+  final String text;
+}
+
+final class _OcrScore {
+  const _OcrScore({
+    required this.lines,
+    required this.cer,
+    required this.substitutions,
+    required this.deletions,
+    required this.insertions,
+  });
+
+  final int lines;
+  final double cer;
+  final int substitutions;
+  final int deletions;
+  final int insertions;
+}
+
+final class _Align {
+  const _Align({
+    required this.substitutions,
+    required this.deletions,
+    required this.insertions,
+  });
+
+  final int substitutions;
+  final int deletions;
+  final int insertions;
+}
+
+final class _Report {
+  const _Report({
+    required this.verdict,
+    required this.evidenceClass,
+    required this.pages,
+    required this.pageAnalysis,
+    required this.suggestions,
+    required this.labeled,
+    required this.ocrUsed,
+    required this.labelCoverage,
+    required this.labelAccuracy,
+    required this.labelMatched,
+    required this.labelMismatched,
+    required this.labelNoSource,
+    required this.typeCounts,
+    required this.strongTypes,
+    required this.typeMismatches,
+    required this.typeMismatchRate,
+    required this.checkboxGt,
+    required this.checkboxTp,
+    required this.checkboxFn,
+    required this.checkboxFp,
+    required this.checkboxRecall,
+    required this.checkboxPrecision,
+    required this.ocrLines,
+    required this.ocrCer,
+    required this.ocrSubstitutions,
+    required this.ocrDeletions,
+    required this.ocrInsertions,
+    required this.exportVerified,
+    required this.exportPages,
+    required this.artifactSha256,
+    required this.filledTypes,
+    required this.violations,
+    required this.failures,
+  });
+
+  final String verdict;
+  final String evidenceClass;
+  final int pages;
+  final Map<String, int> pageAnalysis;
+  final int suggestions;
+  final int labeled;
+  final int ocrUsed;
+  final double labelCoverage;
+  final double labelAccuracy;
+  final int labelMatched;
+  final int labelMismatched;
+  final int labelNoSource;
+  final Map<String, int> typeCounts;
+  final int strongTypes;
+  final List<Map<String, Object?>> typeMismatches;
+  final double typeMismatchRate;
+  final int checkboxGt;
+  final int checkboxTp;
+  final int checkboxFn;
+  final int checkboxFp;
+  final double checkboxRecall;
+  final double checkboxPrecision;
+  final int ocrLines;
+  final double ocrCer;
+  final int ocrSubstitutions;
+  final int ocrDeletions;
+  final int ocrInsertions;
+  final bool exportVerified;
+  final int exportPages;
+  final String? artifactSha256;
+  final List<String> filledTypes;
+  final List<String> violations;
+  final List<String> failures;
+
+  Map<String, Object?> toJson() => <String, Object?>{
+    'suiteId': 'wohngeld-mz-2023',
+    'verdict': verdict,
+    'evidenceClass': evidenceClass,
+    'thresholds': <String, Object?>{
+      'pages': _expectedPageCount,
+      'minSuggestions': _minSuggestions,
+      'minLabelCoverage': _minLabelCoverage,
+      'minLabelAccuracy': _minLabelAccuracy,
+      'minCheckboxRecall': _minCheckboxRecall,
+      'minCheckboxPrecision': _minCheckboxPrecision,
+      'maxTypeMismatchRate': _maxTypeMismatchRate,
+      'maxCer': _maxCer,
+    },
+    'pages': pages,
+    'pageAnalysis': pageAnalysis,
+    'suggestions': suggestions,
+    'labeled': labeled,
+    'ocrUsed': ocrUsed,
+    'labels': <String, Object?>{
+      'coverage': labelCoverage,
+      'accuracy': labelAccuracy,
+      'matched': labelMatched,
+      'mismatched': labelMismatched,
+      'noSource': labelNoSource,
+    },
+    'types': <String, Object?>{
+      'counts': typeCounts,
+      'strong': strongTypes,
+      'mismatches': typeMismatches,
+      'mismatchRate': typeMismatchRate,
+    },
+    'checkboxes': <String, Object?>{
+      'groundTruth': checkboxGt,
+      'tp': checkboxTp,
+      'fn': checkboxFn,
+      'fp': checkboxFp,
+      'recall': checkboxRecall,
+      'precision': checkboxPrecision,
+    },
+    'ocrControl': <String, Object?>{
+      'lines': ocrLines,
+      'cer': ocrCer,
+      'substitutions': ocrSubstitutions,
+      'deletions': ocrDeletions,
+      'insertions': ocrInsertions,
+    },
+    'export': <String, Object?>{
+      'verified': exportVerified,
+      'pages': exportPages,
+      'artifactSha256': artifactSha256,
+      'filledTypes': filledTypes,
+    },
+    'violations': violations,
+    'failures': failures,
+  };
+
+  String toMarkdown() {
+    final StringBuffer buffer = StringBuffer()
+      ..writeln('# T403 Wohngeld-Qualifikation')
+      ..writeln()
+      ..writeln('- **Verdikt**: `$verdict`')
+      ..writeln('- **Evidenzklasse**: `$evidenceClass`')
+      ..writeln('- **Seiten**: $pages')
+      ..writeln(
+        '- **Vorschläge**: $suggestions ($labeled mit Label, $ocrUsed mit OCR)',
+      )
+      ..writeln('- **Label-Coverage**: ${_percent(labelCoverage)}')
+      ..writeln(
+        '- **Label-Genauigkeit**: ${_percent(labelAccuracy)} '
+        '($labelMatched gematcht, $labelMismatched abweichend, '
+        '$labelNoSource ohne Quelle)',
+      )
+      ..writeln(
+        '- **Typen**: ${typeCounts.entries.map((MapEntry<String, int> e) => '${e.key} ${e.value}').join(', ')}',
+      )
+      ..writeln(
+        '- **Starke Typ-Erwartungen**: $strongTypes, '
+        'Abweichungen ${typeMismatches.length} '
+        '(${_percent(typeMismatchRate)})',
+      )
+      ..writeln(
+        '- **Checkboxen**: GT $checkboxGt, TP $checkboxTp, '
+        'FN $checkboxFn, FP $checkboxFp; Recall ${_percent(checkboxRecall)}, '
+        'Precision ${_percent(checkboxPrecision)}',
+      )
+      ..writeln(
+        '- **ML-Kit-Kontrolle**: $ocrLines Zeilen, CER '
+        '${_percent(ocrCer)} (S $ocrSubstitutions, D $ocrDeletions, '
+        'I $ocrInsertions)',
+      )
+      ..writeln(
+        '- **Export**: ${exportVerified ? 'verifiziert' : 'nicht verifiziert'}, '
+        '$exportPages Seiten, gefüllte Typen: ${filledTypes.join(', ')}',
+      )
+      ..writeln()
+      ..writeln('## Befunde')
+      ..writeln();
+    if (failures.isEmpty) {
+      buffer.writeln('- Keine Abweichung.');
+    } else {
+      for (final String failure in failures) {
+        buffer.writeln('- $failure');
+      }
+    }
+    if (violations.isNotEmpty) {
+      buffer
+        ..writeln()
+        ..writeln('## Schema-Verletzungen')
+        ..writeln();
+      for (final String violation in violations) {
+        buffer.writeln('- $violation');
+      }
+    }
+    return buffer.toString();
+  }
+}
+
+String _percent(double value) => '${(value * 100).toStringAsFixed(1)} %';
+
+final class _UsageError implements Exception {
+  const _UsageError(this.message);
+  final String message;
+}
+
+final class _InputError implements Exception {
+  const _InputError(this.message);
+  final String message;
+}
+
+const String _usage = '''
+Usage: dart run tools/metrics/wohngeld_qualification.dart \\
+  --run <wohngeld-run.json> --pdf <Wohngeldantrag.pdf> \\
+  --checkbox-gt <checkbox-gt.json> --output <report.json> \\
+  [--markdown <report.md>]
+
+Exit codes: 0 PASS, 1 FAIL, 2 usage or unreadable input.
+''';

@@ -57,11 +57,16 @@
 //
 // Ranking and tie-break. Position priority is strict (left before above
 // before right before below, with the checkbox right-before-left exception),
-// so a field's left label wins over a heading above it. Within one position
-// the order is a total order on score (descending), gap (ascending), label y,
-// label x, trimmed text, label width, label height, confidence (descending).
-// Input list order is never a tie-breaker, so replaying the same observations
-// in another order gives the same assignment.
+// so a field's left label wins over a heading above it. One non-checkbox
+// exception is the field's own inline caption: a `below` label within
+// `inlineSignatureCaptionMaxGapPt` of the field's bottom edge ranks before `left` and
+// `above`. A signature cell prints its prompt at the bottom edge of the blank
+// signing area, and the same prompt repeats in the column above; the inline
+// caption belongs to the cell it is printed in. Within one position the order
+// is a total order on score (descending), gap (ascending), label y, label x,
+// trimmed text, label width, label height, confidence (descending). Input
+// list order is never a tie-breaker, so replaying the same observations in
+// another order gives the same assignment.
 //
 // Ambiguity. A field with two plausible labels is marked
 // [FieldAssignment.ambiguousLabel] when the top two labels share the
@@ -72,6 +77,9 @@
 // strict position priority already decided which label the field owns, so an
 // unrelated heading above or a neighbouring row below cannot demote the
 // owned label's type (T402: `Betrag`, `Unterschrift` and the checkbox row).
+// The exception is the field's own inline signature prompt: text that merely
+// follows the cell further down the page is not a competing label, so the
+// signature cell is not marked ambiguous or downgraded to `text`.
 // The assignment confidence is multiplied by
 // [FieldTypingConfig.ambiguousConfidenceFactor] (0.5). The type stays
 // conservative: contradictory same-position semantics never force `date`,
@@ -184,6 +192,7 @@ final class FieldTypingConfig {
     this.ambiguityScoreMargin = 0.12,
     this.ambiguousConfidenceFactor = 0.5,
     this.alignmentBonus = 0.15,
+    this.inlineSignatureCaptionMaxGapPt = 4.0,
   }) : assert(minLabelConfidence >= 0 && minLabelConfidence <= 1),
        assert(maxGapHeightFactor > 0),
        assert(rowOverlapFraction > 0 && rowOverlapFraction <= 1),
@@ -191,7 +200,8 @@ final class FieldTypingConfig {
        assert(rowTolerancePt >= 0),
        assert(ambiguityScoreMargin >= 0),
        assert(ambiguousConfidenceFactor >= 0 && ambiguousConfidenceFactor <= 1),
-       assert(alignmentBonus >= 0);
+       assert(alignmentBonus >= 0),
+       assert(inlineSignatureCaptionMaxGapPt >= 0);
 
   /// Minimum OCR confidence for a label observation to be credible.
   final double minLabelConfidence;
@@ -216,6 +226,16 @@ final class FieldTypingConfig {
 
   /// Score bonus for the alignment implied by the position.
   final double alignmentBonus;
+
+  /// Largest gap at which a `below` signature prompt is the field's own
+  /// inline caption.
+  ///
+  /// A signature prompt printed directly at the field's bottom edge (the
+  /// signature-cell layout) belongs to that field; a label further below is
+  /// the ordinary last-choice `below` label. The inline prompt outranks an
+  /// unrelated left or above label, so a repeated signature prompt in the
+  /// same column cannot shadow it.
+  final double inlineSignatureCaptionMaxGapPt;
 
   /// The production configuration.
   static const FieldTypingConfig production = FieldTypingConfig();
@@ -413,9 +433,13 @@ final class FieldTyping {
     ];
     final List<bool> conflicting = <bool>[
       for (int index = 0; index < candidates.length; index++)
-        _hasPositionConflict(ranked[index]),
+        _hasPositionConflict(ranked[index], config),
     ];
-    final List<_RankedLabel?> owned = _resolveOwnership(candidates, ranked);
+    final List<_RankedLabel?> owned = _resolveOwnership(
+      candidates,
+      ranked,
+      config,
+    );
     _shareColumnHeaders(candidates, observations, owned, config);
 
     final List<FieldAssignment> fields = <FieldAssignment>[
@@ -510,8 +534,8 @@ final class FieldTyping {
     }
     plausible.sort(
       candidate.kind == FormFieldKind.checkbox
-          ? _compareCheckboxRanked
-          : _compareRanked,
+          ? (a, b) => _compareCheckboxRanked(a, b, config)
+          : (a, b) => _compareRanked(a, b, config: config),
     );
     return plausible;
   }
@@ -598,6 +622,20 @@ final class FieldTyping {
     return null;
   }
 
+  /// Whether [text] carries a signature keyword.
+  ///
+  /// Only the inline-caption ownership exception uses this: the candidate
+  /// geometry is the field, and the printed prompt merely confirms that the
+  /// caption below the blank signing band is the field's signature label.
+  static bool _isSignatureCaption(String text) {
+    for (final String key in _matchedKeys(text)) {
+      if (keywordForcedType(key) == 'signature') {
+        return true;
+      }
+    }
+    return false;
+  }
+
   static double _gapShare(double gap, double maxGap) {
     if (maxGap <= 0) {
       return gap <= 0 ? 0 : 1;
@@ -605,19 +643,40 @@ final class FieldTyping {
     return (gap / maxGap).clamp(0.0, 1.0);
   }
 
-  static int _compareCheckboxRanked(_RankedLabel first, _RankedLabel second) {
-    return _compareRanked(first, second, checkbox: true);
+  static int _compareCheckboxRanked(
+    _RankedLabel first,
+    _RankedLabel second,
+    FieldTypingConfig config,
+  ) {
+    return _compareRanked(first, second, checkbox: true, config: config);
   }
 
   /// Position priority; checkboxes rank `right` above `left` (T402).
+  ///
+  /// A non-checkbox signature cell's own inline prompt (a `below` label at
+  /// its bottom edge, within
+  /// [FieldTypingConfig.inlineSignatureCaptionMaxGapPt] and carrying a
+  /// signature keyword) ranks before `left` and `above`: it belongs to the
+  /// cell it is printed in, not to a repeated prompt in the row above.
   static int _positionPriority(
-    FieldLabelPosition position, {
+    _RankedLabel label, {
     required bool checkbox,
+    required FieldTypingConfig config,
   }) {
     if (!checkbox) {
-      return position.index;
+      if (label.position == FieldLabelPosition.below &&
+          label.gapPt <= config.inlineSignatureCaptionMaxGapPt + 1e-9 &&
+          _isSignatureCaption(label.text)) {
+        return 0;
+      }
+      return switch (label.position) {
+        FieldLabelPosition.left => 1,
+        FieldLabelPosition.above => 2,
+        FieldLabelPosition.right => 3,
+        FieldLabelPosition.below => 4,
+      };
     }
-    return switch (position) {
+    return switch (label.position) {
       FieldLabelPosition.right => 0,
       FieldLabelPosition.left => 1,
       FieldLabelPosition.above => 2,
@@ -629,11 +688,13 @@ final class FieldTyping {
     _RankedLabel first,
     _RankedLabel second, {
     bool checkbox = false,
+    required FieldTypingConfig config,
   }) {
     int result = _positionPriority(
-      first.position,
+      first,
       checkbox: checkbox,
-    ).compareTo(_positionPriority(second.position, checkbox: checkbox));
+      config: config,
+    ).compareTo(_positionPriority(second, checkbox: checkbox, config: config));
     if (result != 0) {
       return result;
     }
@@ -675,11 +736,18 @@ final class FieldTyping {
     if (ranked.length < 2) {
       return false;
     }
+    // The field's own inline signature prompt is the owned label by geometry;
+    // an unrelated paragraph further below is not a competing label. Without
+    // this, the conservative conflict rule would downgrade a real signature
+    // cell to `text` whenever page prose follows the cell.
+    if (_isInlineSignatureCaption(ranked.first, config)) {
+      return false;
+    }
     // Any two plausible labels in the selected position class with
     // contradictory semantics are ambiguous, not just the top two. A label in
     // a lower-priority position class does not compete (T402): the strict
     // position order already chose the owned label.
-    if (_hasPositionConflict(ranked)) {
+    if (_hasPositionConflict(ranked, config)) {
       return true;
     }
     final _RankedLabel best = ranked[0];
@@ -688,10 +756,31 @@ final class FieldTyping {
         (best.score - second.score).abs() <= config.ambiguityScoreMargin + 1e-9;
   }
 
+  /// Whether [label] is a signature prompt at the field's bottom edge.
+  ///
+  /// This is the inline caption the mask rule keeps separate from the blank
+  /// signing band; it owns the field and is not made ambiguous by text that
+  /// merely follows the cell further down the page.
+  static bool _isInlineSignatureCaption(
+    _RankedLabel? label,
+    FieldTypingConfig config,
+  ) {
+    return label != null &&
+        label.position == FieldLabelPosition.below &&
+        label.gapPt <= config.inlineSignatureCaptionMaxGapPt + 1e-9 &&
+        _isSignatureCaption(label.text);
+  }
+
   /// Contradictory semantics among the labels sharing [ranked]'s best
   /// position class.
-  static bool _hasPositionConflict(List<_RankedLabel> ranked) {
+  static bool _hasPositionConflict(
+    List<_RankedLabel> ranked,
+    FieldTypingConfig config,
+  ) {
     if (ranked.length < 2) {
+      return false;
+    }
+    if (_isInlineSignatureCaption(ranked.first, config)) {
       return false;
     }
     final FieldLabelPosition position = ranked.first.position;
@@ -847,6 +936,7 @@ final class FieldTyping {
   static List<_RankedLabel?> _resolveOwnership(
     List<FormFieldCandidate> candidates,
     List<List<_RankedLabel>> ranked,
+    FieldTypingConfig config,
   ) {
     final List<_RankedLabel?> owned = <_RankedLabel?>[
       for (final List<_RankedLabel> labels in ranked)
@@ -874,6 +964,7 @@ final class FieldTyping {
           final int byRank = _compareRanked(
             ranked[first].first,
             ranked[second].first,
+            config: config,
           );
           if (byRank != 0) {
             return byRank;
