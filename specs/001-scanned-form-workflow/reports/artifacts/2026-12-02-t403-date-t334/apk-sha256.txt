@@ -1,0 +1,3 @@
+path=apps/feldexa_app/build/app/outputs/flutter-apk/app-debug.apk
+sha256=282478ad620dd1a1e4a0010113deff8b669e70af5a9031102cc40eecc636b7a4
+bytes=174385977
