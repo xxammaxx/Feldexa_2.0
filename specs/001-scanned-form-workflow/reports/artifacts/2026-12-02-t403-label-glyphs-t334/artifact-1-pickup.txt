@@ -1,0 +1,9 @@
+index=1
+path=~/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/run-label-glyphs-t334/export-artifact-1.pdf
+device_path=/data/user/0/de.feldexa.app/code_cache/e2e/export-artifact.pdf (read via run-as from the app-internal temp directory)
+sha256=fa039cc5d611129a5d62e8fa10f820d0487f75dfcdc1a6ce8469110193ee34a9
+bytes=12027
+marker_sha256=fa039cc5d611129a5d62e8fa10f820d0487f75dfcdc1a6ce8469110193ee34a9
+marker_bytes=12027
+sha256_matches_marker=1
+size_matches_marker=1
