@@ -327,6 +327,17 @@ void main() {
     expect(result.fields.single.proposedType, 'multiline');
   });
 
+  test('a short field stays text below the 24 pt multiline floor', () {
+    final List<FormFieldCandidate> fields = _fields(
+      _page()..fillRectPt(100, 100, 200, 22, _white),
+    );
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      _label('Bemerkung', _leftOf(fields.single.rect, 'Bemerkung')),
+      _label('Zeile', DisplayRect(x: 10, y: 400, width: 40, height: 8)),
+    ]);
+    expect(result.fields.single.proposedType, 'text');
+  });
+
   test('the owning label bounds the multiline reference', () {
     final List<FormFieldCandidate> fields = _fields(_textPage());
     final FieldTypingResult result = _assign(fields, <LabelObservation>[

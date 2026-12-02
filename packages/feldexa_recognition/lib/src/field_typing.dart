@@ -99,8 +99,8 @@
 //     2, 3 and 4: `Betrag` on a masked row stays `number`, `Unterschrift`
 //     stays `signature`, `PLZ` stays `text`; the mask then only contributes
 //     `date_context`;
-//  3. geometry (T402): a non-checkbox field at least 2.2 × its single-line
-//     reference height and at least 80 pt wide → `multiline`, but only when
+//  3. geometry (T402): a non-checkbox field at least max(2.2 × its single-line
+//     reference height, 24 pt) and at least 80 pt wide → `multiline`, but only when
 //     no keyword class above typed the field (the §3.2 geometry rule; the
 //     reference is the larger of the lower median height of credible OCR
 //     lines and the owning label's line height, so `Bemerkung` on an 80 pt
@@ -1168,8 +1168,11 @@ final class FieldTyping {
         singleLineMedianHeightPt <= 0) {
       return false;
     }
-    return rect.height >=
-            _multilineHeightFactor * singleLineMedianHeightPt - 1e-9 &&
+    final double heightThreshold = math.max(
+      _multilineHeightFactor * singleLineMedianHeightPt,
+      _multilineMinHeightPt,
+    );
+    return rect.height >= heightThreshold - 1e-9 &&
         rect.width >= _multilineMinWidthPt - 1e-9;
   }
 
@@ -1377,8 +1380,11 @@ final class FieldTyping {
 /// Maximum displayed label length in Unicode code points (§2).
 const int _maxLabelTextRunes = 200;
 
-/// §3.2 multiline height factor and minimum width.
+/// §3.2 multiline height factor, absolute minimum height and minimum width.
+/// A box shorter than 24 pt cannot hold two readable text lines, so a
+/// single-line field next to fine print is not turned into a multiline block.
 const double _multilineHeightFactor = 2.2;
+const double _multilineMinHeightPt = 24;
 const double _multilineMinWidthPt = 80;
 
 /// §3.2 date-guard keys that suppress a date keyword in the same label.
