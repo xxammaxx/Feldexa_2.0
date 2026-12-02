@@ -55,9 +55,10 @@
 // This keeps a 4-6 pt drawn square a checkbox when its raster interior falls
 // just below 4 pt, while a thick-stroked printed glyph blob is text. A
 // recovered square reports the nominal drawn rectangle; every other candidate
-// keeps the measured interior. A closed frame with an elongated aspect stays
-// text (`maxCheckboxAspect`), which removes table-row gaps that a single
-// raster reading makes near-square.
+// keeps the measured interior. A structural band bounded by ink on only some
+// sides (a table-row gap between rules) uses the tighter
+// `maxOpenFrameAspect`; borderless photometric fills and closed frames keep
+// `maxCheckboxAspect`.
 //
 // Confidence. Not a probability. Documented monotone combination of:
 //
@@ -114,7 +115,8 @@ final class FormFieldDetectorConfig {
     this.minFieldSidePt = 6,
     this.minCheckboxSidePt = 4,
     this.maxCheckboxSidePt = 20,
-    this.maxCheckboxAspect = 1.15,
+    this.maxCheckboxAspect = 1.35,
+    this.maxOpenFrameAspect = 1.15,
     this.maxCheckboxFrameThicknessPt = 3,
     this.checkboxFrameCoverage = 0.8,
     this.minFillRatio = 0.45,
@@ -134,6 +136,9 @@ final class FormFieldDetectorConfig {
        assert(minCheckboxSidePt > 0),
        assert(maxCheckboxSidePt >= minCheckboxSidePt),
        assert(maxCheckboxAspect >= 1),
+       assert(
+         maxOpenFrameAspect >= 1 && maxOpenFrameAspect <= maxCheckboxAspect,
+       ),
        assert(maxCheckboxFrameThicknessPt > 0),
        assert(checkboxFrameCoverage > 0 && checkboxFrameCoverage <= 1),
        assert(minFillRatio >= 0 && minFillRatio < 1),
@@ -163,10 +168,20 @@ final class FormFieldDetectorConfig {
 
   /// Largest equal-side ratio of a checkbox.
   ///
-  /// 1.15 keeps every printed option square (a drawn square measures 1.00-1.07
-  /// after raster rounding) while rejecting elongated table-row gaps that a
-  /// single-raster reading can make look near-square.
+  /// 1.35 is the documented near-square bound and is kept for borderless
+  /// photometric fills and for closed frames: a drawn option square measures
+  /// 1.00-1.07 after raster rounding, and a genuine near-square option box at
+  /// 1.16-1.35 must not regress.
   final double maxCheckboxAspect;
+
+  /// Largest equal-side ratio of a structural band enclosed by ink on only
+  /// some sides (an open table-row gap between rules).
+  ///
+  /// Such a band is not a drawn square even when its bounding box is
+  /// near-square, so it keeps the tighter 1.15 bound. The bound is applied
+  /// only when the component carries structural evidence and no photometric
+  /// evidence; a borderless photometric fill never takes this branch.
+  final double maxOpenFrameAspect;
 
   /// Largest ink-stroke thickness of a drawn checkbox frame, in points.
   ///
@@ -519,6 +534,42 @@ final class FormFieldDetector {
         continue;
       }
 
+      int inkCount = 0;
+      int maxInkRunsPerRow = 0;
+      int photometricPixels = 0;
+      int structuralPixels = 0;
+      for (int y = component.minY; y <= component.maxY; y++) {
+        final int row = y * width;
+        bool previousInk = false;
+        int rowInkRuns = 0;
+        for (int x = component.minX; x <= component.maxX; x++) {
+          final int index = row + x;
+          // Ink is measured over the whole bounding box, including pixels that
+          // are not part of the white component (printed text inside a cell).
+          final bool isInk = inkPixels[index] != 0;
+          if (isInk) {
+            inkCount++;
+            if (!previousInk) {
+              rowInkRuns++;
+            }
+          }
+          previousInk = isInk;
+          if (labeled.labels[index] != component.label) {
+            continue;
+          }
+          final int evidenceBits = provenance[index];
+          if ((evidenceBits & 1) != 0) {
+            photometricPixels++;
+          }
+          if ((evidenceBits & 2) != 0) {
+            structuralPixels++;
+          }
+        }
+        if (rowInkRuns > maxInkRunsPerRow) {
+          maxInkRunsPerRow = rowInkRuns;
+        }
+      }
+
       final double shortSidePt = math.min(widthPt, heightPt);
       final double longSidePt = math.max(widthPt, heightPt);
 
@@ -550,6 +601,17 @@ final class FormFieldDetector {
       final bool frameThin =
           frame == null ||
           frame.maxThicknessPt <= config.maxCheckboxFrameThicknessPt;
+      // A structural component bounded by ink on only some sides is a band
+      // between rules (an open table-row gap), not a drawn square. It keeps
+      // the tighter open-frame aspect bound; borderless photometric fills and
+      // closed frames keep the documented 1.35 near-square bound.
+      final bool framePartial =
+          frame != null && !frameClosed && frame.maxCoverage >= 0.5;
+      final bool structuralOnly =
+          photometricPixels == 0 && structuralPixels > 0;
+      final double aspectLimit = framePartial && structuralOnly
+          ? config.maxOpenFrameAspect
+          : config.maxCheckboxAspect;
       final double nominalWidthPt = frameClosed
           ? widthPt + (frame.leftThicknessPt + frame.rightThicknessPt) / 2
           : widthPt;
@@ -568,16 +630,19 @@ final class FormFieldDetector {
           frameThin &&
           nominalShortSidePt + pixelSlackPt >= config.minCheckboxSidePt &&
           nominalLongSidePt - pixelSlackPt <= config.maxCheckboxSidePt &&
-          nominalLongSidePt / nominalShortSidePt <= config.maxCheckboxAspect &&
+          nominalLongSidePt / nominalShortSidePt <= aspectLimit &&
           fillRatio >= config.minFillRatio &&
           (!frameClosed || fillRatio >= _minFramedSquareFill);
-      // A recovered square (interior below the 4 pt floor, closed frame at or
-      // above it) reports the nominal drawn rect: the interior alone cannot
-      // hold a checkbox value under the model's 4 pt minimum.
+      // A recovered square (interior below the 4 pt floor, nominal drawn side
+      // at or above it) reports the nominal drawn rect: the interior alone
+      // cannot hold a checkbox value under the model's 4 pt minimum. The
+      // pixel-slack term is not used here because the *emitted* rect must
+      // itself satisfy the 4 pt admission rule.
       final bool recoverFrameRect =
           checkboxShaped &&
           frameClosed &&
-          shortSidePt + pixelSlackPt < config.minCheckboxSidePt;
+          shortSidePt < config.minCheckboxSidePt &&
+          nominalShortSidePt >= config.minCheckboxSidePt;
       final double appliedShortSidePt = checkboxShaped && frameClosed
           ? nominalShortSidePt
           : shortSidePt;
@@ -618,42 +683,6 @@ final class FormFieldDetector {
           : bottomPt;
       final double emittedWidthPt = emittedRightPt - emittedLeftPt;
       final double emittedHeightPt = emittedBottomPt - emittedTopPt;
-
-      int inkCount = 0;
-      int maxInkRunsPerRow = 0;
-      int photometricPixels = 0;
-      int structuralPixels = 0;
-      for (int y = component.minY; y <= component.maxY; y++) {
-        final int row = y * width;
-        bool previousInk = false;
-        int rowInkRuns = 0;
-        for (int x = component.minX; x <= component.maxX; x++) {
-          final int index = row + x;
-          // Ink is measured over the whole bounding box, including pixels that
-          // are not part of the white component (printed text inside a cell).
-          final bool isInk = inkPixels[index] != 0;
-          if (isInk) {
-            inkCount++;
-            if (!previousInk) {
-              rowInkRuns++;
-            }
-          }
-          previousInk = isInk;
-          if (labeled.labels[index] != component.label) {
-            continue;
-          }
-          final int evidenceBits = provenance[index];
-          if ((evidenceBits & 1) != 0) {
-            photometricPixels++;
-          }
-          if ((evidenceBits & 2) != 0) {
-            structuralPixels++;
-          }
-        }
-        if (rowInkRuns > maxInkRunsPerRow) {
-          maxInkRunsPerRow = rowInkRuns;
-        }
-      }
       final double inkFraction = inkCount / boxAreaPx;
       final double appliedInkLimit = checkboxShaped
           ? config.maxCheckboxInkFraction
@@ -1192,6 +1221,22 @@ final class _FrameEvidence {
   final double bottomThicknessPt;
   final double leftThicknessPt;
   final double rightThicknessPt;
+
+  /// Strongest side coverage; a band bounded by rules top and bottom measures
+  /// 1.0 here while [minCoverage] stays 0.
+  double get maxCoverage {
+    double value = topCoverage;
+    if (bottomCoverage > value) {
+      value = bottomCoverage;
+    }
+    if (leftCoverage > value) {
+      value = leftCoverage;
+    }
+    if (rightCoverage > value) {
+      value = rightCoverage;
+    }
+    return value;
+  }
 
   /// Weakest side coverage; a closed rectangular frame measures 1.0.
   double get minCoverage {
