@@ -326,7 +326,9 @@ Future<core.ConfirmedField> _confirmNamedTextField(
       .map(
         (core.FieldSuggestion item) =>
             'p${item.pageIndex}:${item.proposedType.name}:'
-            '${item.labelText ?? "<null>"}:${item.resolution.name}',
+            '${item.labelText ?? "<null>"}:${item.resolution.name}:'
+            'w=${item.rect.width.toStringAsFixed(1)}:'
+            'h=${item.rect.height.toStringAsFixed(1)}',
       )
       .join(' | ');
   expect(
