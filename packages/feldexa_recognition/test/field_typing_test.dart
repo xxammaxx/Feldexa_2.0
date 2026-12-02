@@ -83,6 +83,12 @@ SyntheticFormPage _dateBlockPage() => _page()
   ..fillRectPt(100, 170, 200, 20, _white)
   ..fillRectPt(100, 240, 200, 80, _white);
 
+/// The real page-2 birth block: the `Geburtsort` cell sits directly above the
+/// `Geburtsdatum,` cell in the same table column, under the stacked header.
+SyntheticFormPage _birthBlockPage() => _page()
+  ..fillRectPt(170.625, 104.0, 84.25, 14.75, _white)
+  ..fillRectPt(170.625, 119.5, 84.25, 22.375, _white);
+
 SyntheticFormPage _tallPage() => _page()..fillRectPt(100, 100, 200, 80, _white);
 
 DisplayRect _leftOf(
@@ -1082,6 +1088,48 @@ void main() {
     expect(assignment.labelPosition, FieldLabelPosition.above);
     expect(assignment.proposedType, 'date');
     expect(assignment.addedCues, contains('keyword_geburtsdatum'));
+  });
+
+  test('a sibling field label does not demote the shared birth date', () {
+    final List<FormFieldCandidate> fields = List<FormFieldCandidate>.of(
+      _fields(_birthBlockPage()),
+    );
+    fields.sort(
+      (FormFieldCandidate a, FormFieldCandidate b) =>
+          a.rect.y.compareTo(b.rect.y),
+    );
+    expect(fields, hasLength(2));
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      // The real page-2 stacked header: the date label above the place label.
+      _label(
+        'Geburtsdatum,',
+        DisplayRect(x: 175.58, y: 67.667, width: 53.025, height: 7.437),
+      ),
+      _label(
+        'Geburtsort',
+        DisplayRect(x: 175.58, y: 76.807, width: 37.844, height: 7.437),
+      ),
+    ]);
+    // The upper cell owns `Geburtsort`; the lower date cell takes the shared
+    // `Geburtsdatum,` header. The nearer neutral sibling label must not
+    // demote the date.
+    expect(result.fields[0].labelText, 'Geburtsort');
+    expect(result.fields[0].proposedType, 'text');
+    expect(result.fields[1].labelText, 'Geburtsdatum,');
+    expect(result.fields[1].proposedType, 'date');
+    expect(result.fields[1].addedCues, contains('keyword_geburtsdatum'));
+    expect(result.fields[1].ambiguousLabel, isFalse);
+  });
+
+  test('date vs signature co-labels stay conservative text', () {
+    final List<FormFieldCandidate> fields = _fields(_textPage());
+    final DisplayRect field = fields.single.rect;
+    final FieldAssignment assignment = _assign(fields, <LabelObservation>[
+      _label('Geburtsdatum', _aboveOf(field, 'Geburtsdatum')),
+      _label('Unterschrift', _aboveOf(field, 'Unterschrift', gapPt: 28)),
+    ]).fields.single;
+    expect(assignment.proposedType, 'text');
+    expect(assignment.ambiguousLabel, isTrue);
   });
 
   test('date vs number co-labels stay conservative text', () {

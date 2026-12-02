@@ -73,14 +73,17 @@
 // selected position class and their scores differ by at most
 // [FieldTypingConfig.ambiguityScoreMargin], or when two labels in the
 // selected position class force contradictory semantics (for example `date`
-// and `number`). Date ownership is precise: when the owned label forces
-// `date`, a neutral co-label (`Geburtsort`, a bare item number, page prose)
-// supplies evidence but forces no type, so it does not demote the date. This
+// and `number`). Date ownership is precise: a date claim in the selected
+// position class is not demoted by neutral co-labels (`Geburtsort`, a bare
+// item number, page prose) that supply evidence but force no type. The
+// comparison is independent of rank order: in a stacked label block the
+// neutral sibling field label can outrank the printed date label while the
+// date still owns the field, so ranking the date first is not required. This
 // keeps a `Geburtsdatum` header from being demoted to `text` by a neutral
-// co-label in the same stacked label block. A co-label that forces a
-// different type (`number`, numeric-looking or date-guarded `text`,
-// `signature`) still contradicts the date and keeps the conservative text
-// result. Every other keyword class keeps the conservative comparison. A
+// `Geburtsort` label. A co-label that forces a different type (`number`,
+// numeric-looking or date-guarded `text`, `signature`) still contradicts the
+// date and keeps the conservative text result. Every other keyword class
+// keeps the conservative comparison. A
 // label in a lower-priority position class does not compete:
 // strict position priority already decided which label the field owns, so an
 // unrelated heading above or a neighbouring row below cannot demote the
@@ -819,15 +822,26 @@ final class FieldTyping {
     }
     // Date keyword ownership: a neutral label (a stacked `Geburtsort` header,
     // a bare item number, page prose) supplies evidence but forces no type,
-    // so it must not demote the owned `Geburtsdatum` label to text. Only a
-    // competing label that forces a different type (`number`, a date-guarded
-    // or numeric-looking `text`, `signature`) still contradicts the date and
-    // keeps the conservative text result. Every other keyword class keeps the
-    // documented conservative comparison below, where a neutral label reads
-    // as text and can still conflict.
-    if (_semanticClaim(ranked[0].text) == 'date') {
-      for (int index = 1; index < ranked.length; index++) {
-        final String? claim = _semanticClaim(ranked[index].text);
+    // so it must not demote a `Geburtsdatum` label to text. Only a competing
+    // label that forces a different type (`number`, a date-guarded or
+    // numeric-looking `text`, `signature`) still contradicts the date and
+    // keeps the conservative text result. The date claim is detected in the
+    // whole same-position set, not only at the top rank: a neutral sibling
+    // field label can outrank the printed date label in a stacked block, and
+    // the owned date label may be the shared column header that rank order
+    // does not select. Every other keyword class keeps the documented
+    // conservative comparison below, where a neutral label reads as text and
+    // can still conflict.
+    bool hasDateClaim = false;
+    for (final _RankedLabel label in ranked) {
+      if (_semanticClaim(label.text) == 'date') {
+        hasDateClaim = true;
+        break;
+      }
+    }
+    if (hasDateClaim) {
+      for (final _RankedLabel label in ranked) {
+        final String? claim = _semanticClaim(label.text);
         if (claim != null && claim != 'date') {
           return true;
         }
