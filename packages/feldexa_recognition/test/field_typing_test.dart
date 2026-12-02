@@ -41,6 +41,11 @@ SyntheticFormPage _page() => SyntheticFormPage(
 
 SyntheticFormPage _textPage() => _page()..fillRectPt(100, 100, 200, 20, _white);
 
+/// The real living-area value box on the qualification form, page 6: a
+/// 79.25 x 30.5 pt text box beside the printed `m 2` unit.
+SyntheticFormPage _areaFieldPage() =>
+    _page()..fillRectPt(468.25, 207.75, 79.25, 30.5, _white);
+
 SyntheticFormPage _twoTextPage() => _page()
   ..fillRectPt(100, 160, 120, 20, _white)
   ..fillRectPt(260, 160, 120, 20, _white);
@@ -207,6 +212,109 @@ void main() {
     ]).fields.single;
     expect(above.proposedType, 'number');
     expect(above.addedCues, contains('keyword_hoehe'));
+  });
+
+  test('the living-area instruction with its m 2 unit types number', () {
+    final List<FormFieldCandidate> fields = _fields(_areaFieldPage());
+    expect(fields, hasLength(1));
+    final DisplayRect field = fields.single.rect;
+    const String labelText =
+        '(Falls Sie in Untermiete wohnen, geben Sie bitte nur die Quadratmeter '
+        'der Räume an, die Sie gemietet haben.)';
+    final FieldAssignment assignment = _assign(fields, <LabelObservation>[
+      // The printed instruction sits to the left of the value box on its row.
+      _label(
+        labelText,
+        DisplayRect(
+          x: field.x - 406.33,
+          y: field.y + 18.55,
+          width: 393.7,
+          height: 7.4,
+        ),
+      ),
+      // The `m 2` unit is printed inside the value box.
+      _label(
+        'm 2',
+        DisplayRect(
+          x: field.x + 64.4,
+          y: field.y + 8.9,
+          width: 9.7,
+          height: 9.3,
+        ),
+      ),
+    ]).fields.single;
+    expect(assignment.labelText, labelText);
+    expect(assignment.proposedType, 'number');
+    expect(assignment.addedCues, contains('numeric_context'));
+  });
+
+  test('a short measurement value label types number', () {
+    for (final String text in <String>[
+      'Quadratmeter',
+      'qm',
+      'Wohnfläche',
+      'Fläche in m²',
+      'Gesamtfläche',
+    ]) {
+      final List<FormFieldCandidate> fields = _fields(_textPage());
+      final FieldAssignment assignment = _assign(fields, <LabelObservation>[
+        _label(text, _leftOf(fields.single.rect, text)),
+      ]).fields.single;
+      expect(assignment.proposedType, 'number', reason: text);
+      expect(assignment.addedCues, contains('numeric_context'), reason: text);
+      expect(
+        assignment.addedCues.where((String cue) => cue.startsWith('keyword_')),
+        isEmpty,
+        reason: text,
+      );
+    }
+  });
+
+  test('a measurement word in a prose question is not numeric evidence', () {
+    final List<FormFieldCandidate> fields = _fields(_textPage());
+    const String prose = 'Wie viele Quadratmeter hat die Wohnung?';
+    final FieldAssignment assignment = _assign(fields, <LabelObservation>[
+      _label(prose, _aboveOf(fields.single.rect, prose, heightPt: 12)),
+    ]).fields.single;
+    expect(assignment.labelText, prose);
+    expect(assignment.proposedType, 'text');
+    expect(assignment.addedCues, isNot(contains('numeric_context')));
+  });
+
+  test('a checkbox option with a measurement unit stays checkbox', () {
+    for (final String text in <String>['Wohnfläche in m²', 'Quadratmeter']) {
+      final List<FormFieldCandidate> fields = _fields(_singleCheckboxPage());
+      final FieldAssignment assignment = _assign(fields, <LabelObservation>[
+        _label(text, _rightOf(fields.single.rect, text)),
+      ]).fields.single;
+      expect(assignment.proposedType, 'checkbox', reason: text);
+      expect(
+        assignment.addedCues,
+        isNot(contains('numeric_context')),
+        reason: text,
+      );
+      expect(
+        assignment.addedCues.where((String cue) => cue.startsWith('keyword_')),
+        isEmpty,
+        reason: text,
+      );
+    }
+  });
+
+  test('a real Miete or Hoehe value field keeps its number claim', () {
+    for (final String text in <String>['Miete', 'Hoehe']) {
+      final List<FormFieldCandidate> fields = _fields(_textPage());
+      final FieldAssignment assignment = _assign(fields, <LabelObservation>[
+        _label(text, _leftOf(fields.single.rect, text)),
+      ]).fields.single;
+      expect(assignment.proposedType, 'number', reason: text);
+      expect(assignment.addedCues, contains('numeric_context'), reason: text);
+      expect(
+        assignment.addedCues.where((String cue) => cue.startsWith('keyword_')),
+        isNotEmpty,
+        reason: text,
+      );
+    }
   });
 
   test('a checkbox option label adds no numeric or date keyword cues', () {
