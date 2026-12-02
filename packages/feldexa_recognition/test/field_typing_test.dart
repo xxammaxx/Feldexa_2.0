@@ -55,6 +55,10 @@ SyntheticFormPage _checkboxRowPage() => _page()
   ..fillRectPt(220, 220, 10, 10, _white)
   ..fillRectPt(340, 220, 10, 10, _white);
 
+/// One checkbox whose printed option label sits to its right.
+SyntheticFormPage _singleCheckboxPage() =>
+    _page()..fillRectPt(100, 220, 10, 10, _white);
+
 /// Two adjacent checkboxes that one heading label spans.
 SyntheticFormPage _checkboxPairPage() => _page()
   ..fillRectPt(100, 220, 10, 10, _white)
@@ -1073,6 +1077,56 @@ void main() {
     expect(<DisplayRect>[
       for (final FieldAssignment field in result.fields) field.rect,
     ], rects);
+  });
+
+  test('a fused checkbox glyph does not corrupt the option label', () {
+    final List<FormFieldCandidate> fields = _fields(_singleCheckboxPage());
+    expect(fields, hasLength(1));
+    final DisplayRect field = fields.single.rect;
+    const Map<String, String> cases = <String, String>{
+      'O ja': 'ja',
+      'Oja': 'ja',
+      'Onein': 'nein',
+      '|nein': 'nein',
+    };
+    for (final MapEntry<String, String> entry in cases.entries) {
+      final FieldTypingResult result = _assign(fields, <LabelObservation>[
+        _label(entry.key, _rightOf(field, entry.key)),
+      ]);
+      expect(result.fields.single.labelText, entry.value, reason: entry.key);
+      expect(result.fields.single.proposedType, 'checkbox');
+    }
+  });
+
+  test('an acronym label keeps its first letter and number cue', () {
+    final List<FormFieldCandidate> fields = _fields(_textPage());
+    final DisplayRect field = fields.single.rect;
+    const List<String> acronyms = <String>[
+      'IBAN-Nummer',
+      'ID-Nummer',
+      'USt-IdNr.',
+      'DIN-Norm',
+    ];
+    for (final String acronym in acronyms) {
+      final FieldTypingResult result = _assign(fields, <LabelObservation>[
+        _label(acronym, _leftOf(field, acronym)),
+      ]);
+      expect(result.fields.single.labelText, acronym, reason: acronym);
+    }
+    final FieldTypingResult iban = _assign(fields, <LabelObservation>[
+      _label('IBAN-Nummer', _leftOf(field, 'IBAN-Nummer')),
+    ]);
+    expect(iban.fields.single.proposedType, 'number');
+  });
+
+  test('an unknown lowercase fusion is owned but never guessed', () {
+    final List<FormFieldCandidate> fields = _fields(_singleCheckboxPage());
+    final DisplayRect field = fields.single.rect;
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      _label('Oneja', _rightOf(field, 'Oneja')),
+    ]);
+    expect(result.fields.single.labelText, 'Oneja');
+    expect(result.fields.single.proposedType, 'checkbox');
   });
 
   test('assignment is deterministic and the observations are untouched', () {
