@@ -28,8 +28,8 @@
 //       text-like: mean ink thickness across the candidate width above
 //       `largeFieldInkThicknessPt` and at least `largeFieldMinInkRunsPerRow`
 //       horizontal runs in one raster row. Empty large input areas, short
-//       edge labels, compact solid placeholders, small date masks and
-//       checkboxes are not filtered.
+//       edge labels, compact solid placeholders, small date masks, checkboxes
+//       and wide/short signature rows at the page bottom are not filtered.
 //     The ink map comes from the same mask preprocessing, never from OCR.
 //  3. Duplicate collapse: boxes with IoU >= 0.5 or containment >= 0.8 are the
 //     same physical place **and** their areas differ by less than a factor of
@@ -108,6 +108,9 @@ final class FormFieldDetectorConfig {
     this.largeFieldAreaPt2 = 5000,
     this.largeFieldInkThicknessPt = 0.4,
     this.largeFieldMinInkRunsPerRow = 20,
+    this.largeFieldSignatureMinWidthPt = 400,
+    this.largeFieldSignatureMaxHeightPt = 40,
+    this.largeFieldSignatureBottomBandFraction = 0.25,
     this.decorativeAreaFraction = 0.25,
     this.overlapIou = 0.5,
     this.nestedContainment = 0.8,
@@ -125,6 +128,12 @@ final class FormFieldDetectorConfig {
        assert(largeFieldAreaPt2 > 0),
        assert(largeFieldInkThicknessPt >= 0),
        assert(largeFieldMinInkRunsPerRow >= 0),
+       assert(largeFieldSignatureMinWidthPt > 0),
+       assert(largeFieldSignatureMaxHeightPt > 0),
+       assert(
+         largeFieldSignatureBottomBandFraction > 0 &&
+             largeFieldSignatureBottomBandFraction <= 1,
+       ),
        assert(decorativeAreaFraction > 0 && decorativeAreaFraction <= 1),
        assert(overlapIou > 0 && overlapIou <= 1),
        assert(nestedContainment > 0 && nestedContainment <= 1),
@@ -193,6 +202,24 @@ final class FormFieldDetectorConfig {
   /// field with a compact printed placeholder or a nested checkbox while
   /// still rejecting header/instruction text.
   final int largeFieldMinInkRunsPerRow;
+
+  /// Smallest width of a signature-like row, in points.
+  ///
+  /// A signature row is a wide, short blank strip at the bottom of the form.
+  /// The printed prompt ("Unterschrift ...") sits inside or beside it, so the
+  /// text-like test would otherwise reject the row. The guard keeps signature
+  /// rows out of the large-text filter; it does not assign a type.
+  final double largeFieldSignatureMinWidthPt;
+
+  /// Largest height of a signature-like row, in points.
+  final double largeFieldSignatureMaxHeightPt;
+
+  /// Bottom page share in which a signature-like row is recognised.
+  ///
+  /// Signature rows conventionally sit on the form's bottom edge. Keeping the
+  /// guard to that band avoids re-admitting full-width header lines, which
+  /// have the same wide/short geometry but appear higher on the page.
+  final double largeFieldSignatureBottomBandFraction;
 
   /// Page-area fraction above which a component is a background leak.
   final double decorativeAreaFraction;
@@ -541,7 +568,16 @@ final class FormFieldDetector {
       // or a nested checkbox frame. Empty large fields and short edge labels
       // stay below the thickness floor; small date masks and checkboxes stay
       // below the area floor.
+      // A signature row is a wide, short strip at the bottom of the form. Its
+      // printed prompt must not turn the row into a filtered header.
+      final bool signatureLike =
+          widthPt >= config.largeFieldSignatureMinWidthPt &&
+          heightPt <= config.largeFieldSignatureMaxHeightPt &&
+          topPt >=
+              mask.pageHeightPt *
+                  (1 - config.largeFieldSignatureBottomBandFraction);
       final bool largeTextBearing =
+          !signatureLike &&
           widthPt * heightPt >= config.largeFieldAreaPt2 &&
           inkFraction * heightPt >= config.largeFieldInkThicknessPt &&
           maxInkRunsPerRow >= config.largeFieldMinInkRunsPerRow;
