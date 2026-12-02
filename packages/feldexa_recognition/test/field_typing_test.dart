@@ -4,7 +4,6 @@ library;
 
 import 'dart:math' as math;
 
-import 'package:feldexa_core/feldexa_core.dart';
 import 'package:feldexa_recognition/src/field_assembly.dart';
 import 'package:feldexa_recognition/src/field_typing.dart';
 import 'package:feldexa_recognition/src/form_field_detector.dart';
@@ -285,10 +284,9 @@ void main() {
     final Map<String, Object?> evidence =
         suggestions.single['evidence']! as Map<String, Object?>;
     expect(evidence['cues'], contains('signature_area'));
-    final FieldSuggestion suggestion = FieldSuggestion.fromJson(
-      suggestions.single,
-    );
-    expect(suggestion.proposedType, FieldType.signature);
+    // Core's acceptance of a signature suggestion with this cue is pinned by
+    // `packages/feldexa_core/test/field_test.dart` ("requires the signature cue
+    // for a signature suggestion"); recognition must not depend on core.
   });
 
   test('a checkbox owns its right-hand label, not the left neighbour', () {
