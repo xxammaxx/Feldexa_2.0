@@ -3,32 +3,48 @@
 // This is the OCR-boundary DTO consumed by the production stage and the field
 // typing. It carries no inference logic: the label proximity and typing rules
 // live in `field_typing.dart`.
+//
+// The constructor is the single ingestion point for OCR label text. ML Kit
+// regularly reads a printed checkbox square as a leading `O`, `D`, `U`, `I`,
+// `J`, `N`/`n`, `|` or `\` and fuses it to the option word (`O ja`, `Onein`,
+// `DErhöhung der`, `|nein`). `normalizeLabelText` removes exactly that fused
+// glyph; [LabelObservation.rawText] keeps the OCR spelling for evidence/debug
+// use, while [LabelObservation.text] is the clean label every consumer sees.
 
 import 'geometry_detector.dart' show DisplayRect;
 
 /// One OCR label observation with its display rectangle and confidence.
 ///
-/// [text] is the raw OCR text; matching normalizes it, while a returned
-/// `labelText` keeps the trimmed original spelling for display. [rect] is in
-/// page display-space points and must be finite and strictly positive.
-/// [ocrConfidence] must be finite and in `0.0 ... 1.0`; observations below
-/// `0.5` are ignored as non-credible.
+/// [rawText] is the OCR text as delivered by the recognizer. [text] is the
+/// same text after [normalizeLabelText] removed a fused leading checkbox
+/// glyph. [rect] is in page display-space points and must be finite and
+/// strictly positive. [ocrConfidence] must be finite and in `0.0 ... 1.0`;
+/// observations below `0.5` are ignored as non-credible.
 final class LabelObservation {
   /// Creates a label observation.
   ///
   /// Throws a content-free [ArgumentError] for a non-finite or out-of-range
-  /// confidence. The error never includes [text].
+  /// confidence. The error never includes [rawText] or [text].
   LabelObservation({
-    required this.text,
+    required String text,
     required this.rect,
     required this.ocrConfidence,
-  }) {
+  }) : rawText = text,
+       text = normalizeLabelText(text) {
     if (!ocrConfidence.isFinite || ocrConfidence < 0 || ocrConfidence > 1) {
       throw ArgumentError('label confidence must be finite and within 0 ... 1');
     }
   }
 
-  /// Raw OCR label text; never logged by this library.
+  /// OCR label text exactly as the recognizer delivered it.
+  ///
+  /// This is evidence/debug data only; the wire format has no raw-label field,
+  /// so it is never emitted in suggestions. It is never logged.
+  final String rawText;
+
+  /// Clean label text after leading checkbox-glyph normalization.
+  ///
+  /// Equal to [rawText] when no fused glyph was recognized.
   final String text;
 
   /// Label rectangle in page display-space points.
@@ -36,4 +52,155 @@ final class LabelObservation {
 
   /// OCR confidence in `0.0 ... 1.0`.
   final double ocrConfidence;
+}
+
+/// The printed checkbox shapes ML Kit confuses with a leading character.
+const Set<String> _checkboxGlyphs = <String>{
+  'O',
+  'D',
+  'U',
+  'I',
+  'J',
+  'N',
+  'n',
+  '|',
+  '\\',
+};
+
+/// Whole labels that must never lose their first character.
+///
+/// Compared case-insensitively so that OCR all-caps (`NEIN`) is protected too.
+const Set<String> _protectedLabels = <String>{
+  'ort',
+  'der',
+  'die',
+  'das',
+  'in',
+  'im',
+  'ja',
+  'nein',
+};
+
+/// First words of the printed checkbox options on the qualification forms.
+///
+/// The vocabulary is deliberately small and closed: it covers the yes/no,
+/// gender and family-status options where a fused glyph is common. A lowercase
+/// remainder outside this set is left untouched instead of being guessed.
+const Set<String> _checkboxOptionWords = <String>{
+  'ja',
+  'nein',
+  'divers',
+  'weiblich',
+  'männlich',
+  'maennlich',
+  'ledig',
+  'verheiratet',
+  'geschieden',
+  'verwitwet',
+  'getrennt',
+  'eingetragene',
+  'nichteheliche',
+  'erstantrag',
+  'weiterleistungsantrag',
+  'erhöhungsantrag',
+  'erhoehungsantrag',
+  'erhöhung',
+  'erhoehung',
+  'verringerung',
+  'arbeitnehmer',
+  'selbständige',
+  'selbstaendige',
+  'beamter',
+  'student',
+  'rentner',
+  'arbeitslos',
+  'aus',
+  'keine',
+  'k.a.',
+  'ka',
+  'häuslich',
+  'pflegebedürftig',
+  'pflegebeduerftig',
+  'folgende',
+};
+
+/// Removes one printed checkbox glyph fused to the front of an OCR label.
+///
+/// The glyph is removed only when the remainder is a known checkbox option
+/// word (case-insensitive) or starts with an uppercase letter, contains a
+/// lowercase letter and is therefore a plausible mixed-case label. A whole
+/// label that is itself a legitimate word (`Ort`, `Der`, `Die`, `In`, `Im`,
+/// `Ja`, `Nein`) is never changed; all-caps labels are left alone unless the
+/// remainder is a known option word, so `NEIN` cannot become `EIN`.
+///
+/// The function is pure and deterministic and keeps trailing text verbatim.
+String normalizeLabelText(String rawText) {
+  final RegExpMatch? match = RegExp(
+    r'^\s*([ODUIJNn|\\])\s*(.*)$',
+    dotAll: true,
+  ).firstMatch(rawText);
+  if (match == null || !_checkboxGlyphs.contains(match.group(1)!)) {
+    return rawText;
+  }
+  final String remainder = match.group(2)!;
+  if (remainder.isEmpty) {
+    return rawText;
+  }
+  final String trimmed = rawText.trim();
+  if (_isProtected(trimmed)) {
+    return rawText;
+  }
+  if (_isKnownOptionPrefix(remainder) ||
+      _isPlausibleMixedCaseLabel(remainder)) {
+    return remainder;
+  }
+  return rawText;
+}
+
+bool _isProtected(String text) {
+  final String lower = text.toLowerCase();
+  for (final String word in _protectedLabels) {
+    if (lower == word) {
+      return true;
+    }
+    if (lower.startsWith(word)) {
+      final int next = lower.codeUnitAt(word.length);
+      final bool nextIsLetter =
+          (next >= 0x61 && next <= 0x7A) || // a-z
+          (next >= 0x41 && next <= 0x5A) || // A-Z
+          next == 0xE4 || // ä
+          next == 0xF6 || // ö
+          next == 0xFC || // ü
+          next == 0xDF; // ß
+      if (!nextIsLetter) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+bool _isKnownOptionPrefix(String remainder) {
+  final RegExpMatch? match = RegExp(r'^\s*([^\s,;:/]+)').firstMatch(remainder);
+  if (match == null) {
+    return false;
+  }
+  final String token = match.group(1)!.toLowerCase();
+  return _checkboxOptionWords.contains(token);
+}
+
+bool _isPlausibleMixedCaseLabel(String remainder) {
+  final String value = remainder.trimLeft();
+  if (value.runes.length < 2) {
+    return false;
+  }
+  final String first = String.fromCharCode(value.runes.first);
+  final bool startsUppercase =
+      first.toUpperCase() == first && first.toLowerCase() != first;
+  if (!startsUppercase) {
+    return false;
+  }
+  // An all-caps label such as `DATUM` is not a glyph fusion: the remainder
+  // would be `ATUM`, which has no lowercase letter to corroborate the split.
+  return RegExp(r'[a-zäöüß]').hasMatch(value);
 }
