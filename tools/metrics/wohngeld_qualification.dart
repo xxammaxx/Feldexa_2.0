@@ -610,6 +610,42 @@ double _iou(_Box a, _Box b) {
   return union <= 0 ? 0 : intersection / union;
 }
 
+// Two lines share a row when their vertical extents overlap by at least half
+// of the shorter line. This tolerates baseline and font-metric differences
+// without reaching into an adjacent row.
+bool _sharesRow(_SourceLine a, _SourceLine b) {
+  final double overlap = math.min(a.y1, b.y1) - math.max(a.y0, b.y0);
+  final double minHeight = math.min(a.y1 - a.y0, b.y1 - b.y0);
+  return minHeight > 0 && overlap >= 0.5 * minHeight;
+}
+
+// Two lines share a column when their horizontal extents overlap at all.
+// Touching or disjoint columns must stay separate, so no tolerance is added.
+bool _sharesColumn(_SourceLine a, _SourceLine b) {
+  return math.min(a.x1, b.x1) - math.max(a.x0, b.x0) > 0;
+}
+
+int _find(List<int> parent, int index) {
+  int root = index;
+  while (parent[root] != root) {
+    root = parent[root];
+  }
+  while (parent[index] != root) {
+    final int next = parent[index];
+    parent[index] = root;
+    index = next;
+  }
+  return root;
+}
+
+void _union(List<int> parent, int a, int b) {
+  final int rootA = _find(parent, a);
+  final int rootB = _find(parent, b);
+  if (rootA != rootB) {
+    parent[rootB] = rootA;
+  }
+}
+
 _OcrScore _scoreOcrControl(
   Map<String, Object?> run,
   List<_SourceLine> sourceLines,
@@ -638,58 +674,67 @@ _OcrScore _scoreOcrControl(
   final List<_SourceLine> gtLines = sourceLines
       .where((_SourceLine line) => line.page == pageIndex)
       .toList(growable: false);
-  final List<_SourceLine> remaining = List<_SourceLine>.of(gtLines);
-  final List<(_SourceLine, _SourceLine)> pairs = <(_SourceLine, _SourceLine)>[];
-  for (final _SourceLine ocr in ocrLines) {
-    _SourceLine? best;
-    double bestDy = double.infinity;
-    for (final _SourceLine gt in remaining) {
-      final double center = (ocr.y0 + ocr.y1) / 2;
-      if (center < gt.y0 - 4 || center > gt.y1 + 4) {
-        continue;
-      }
-      final double overlap = math.min(ocr.x1, gt.x1) - math.max(ocr.x0, gt.x0);
-      final double minWidth = math.min(ocr.x1 - ocr.x0, gt.x1 - gt.x0);
-      if (minWidth <= 0 || overlap < 0.3 * minWidth) {
-        continue;
-      }
-      final double dy = (center - (gt.y0 + gt.y1) / 2).abs();
-      if (dy < bestDy) {
-        bestDy = dy;
-        best = gt;
+  // ML Kit emits line segments, while pdftotext splits a visual row into one
+  // line per column or cell. Pair by geometry, never by line index: the
+  // vertical overlap selects the row band and the horizontal overlap selects
+  // its columns. Connected components of overlapping GT and OCR lines are
+  // alignment units, so an OCR line that spans several text-layer lines
+  // merges them, and several OCR lines that cover one text-layer line merge
+  // too. Line segmentation therefore stops counting as character
+  // deletions/insertions.
+  final int gtCount = gtLines.length;
+  final int ocrCount = ocrLines.length;
+  final List<int> parent = List<int>.generate(gtCount + ocrCount, (int i) => i);
+  for (int oi = 0; oi < ocrCount; oi++) {
+    for (int gi = 0; gi < gtCount; gi++) {
+      if (_sharesRow(ocrLines[oi], gtLines[gi]) &&
+          _sharesColumn(ocrLines[oi], gtLines[gi])) {
+        _union(parent, gi, gtCount + oi);
       }
     }
-    if (best != null) {
-      pairs.add((best, ocr));
-      remaining.remove(best);
-    }
+  }
+  final Map<int, List<int>> gtComponents = <int, List<int>>{};
+  for (int gi = 0; gi < gtCount; gi++) {
+    gtComponents.putIfAbsent(_find(parent, gi), () => <int>[]).add(gi);
+  }
+  final Map<int, List<int>> ocrComponents = <int, List<int>>{};
+  for (int oi = 0; oi < ocrCount; oi++) {
+    ocrComponents
+        .putIfAbsent(_find(parent, gtCount + oi), () => <int>[])
+        .add(oi);
   }
   int substitutions = 0;
   int deletions = 0;
   int insertions = 0;
   int gtChars = 0;
   for (final _SourceLine gt in gtLines) {
-    (_SourceLine, _SourceLine)? pair;
-    for (final (_SourceLine, _SourceLine) entry in pairs) {
-      if (entry.$1 == gt) {
-        pair = entry;
-        break;
-      }
-    }
-    if (pair == null) {
-      deletions += _codepoints(gt.text);
-      gtChars += _codepoints(gt.text);
-    } else {
-      final _Align align = _align(gt.text, pair.$2.text);
-      substitutions += align.substitutions;
-      deletions += align.deletions;
-      insertions += align.insertions;
-      gtChars += _codepoints(gt.text);
-    }
+    gtChars += _codepoints(gt.text);
   }
-  for (final _SourceLine ocr in ocrLines) {
-    if (!pairs.any(((_SourceLine, _SourceLine) entry) => entry.$2 == ocr)) {
-      insertions += _codepoints(ocr.text);
+  for (final MapEntry<int, List<int>> entry in gtComponents.entries) {
+    final List<int> matchedOcr = ocrComponents[entry.key] ?? const <int>[];
+    if (matchedOcr.isEmpty) {
+      for (final int gi in entry.value) {
+        deletions += _codepoints(gtLines[gi].text);
+      }
+      continue;
+    }
+    final String gtText = entry.value
+        .map((int gi) => gtLines[gi].text)
+        .join(' ');
+    final String ocrText = matchedOcr
+        .map((int oi) => ocrLines[oi].text)
+        .join(' ');
+    final _Align align = _align(gtText, ocrText);
+    substitutions += align.substitutions;
+    deletions += align.deletions;
+    insertions += align.insertions;
+  }
+  for (final MapEntry<int, List<int>> entry in ocrComponents.entries) {
+    if (gtComponents.containsKey(entry.key)) {
+      continue;
+    }
+    for (final int oi in entry.value) {
+      insertions += _codepoints(ocrLines[oi].text);
     }
   }
   final int denominator = math.max(1, gtChars);
