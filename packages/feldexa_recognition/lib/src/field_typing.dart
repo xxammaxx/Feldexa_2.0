@@ -73,7 +73,15 @@
 // selected position class and their scores differ by at most
 // [FieldTypingConfig.ambiguityScoreMargin], or when two labels in the
 // selected position class force contradictory semantics (for example `date`
-// and `number`). A label in a lower-priority position class does not compete:
+// and `number`). Date ownership is precise: when the owned label forces
+// `date`, a neutral co-label (`Geburtsort`, a bare item number, page prose)
+// supplies evidence but forces no type, so it does not demote the date. This
+// keeps a `Geburtsdatum` header from being demoted to `text` by a neutral
+// co-label in the same stacked label block. A co-label that forces a
+// different type (`number`, numeric-looking or date-guarded `text`,
+// `signature`) still contradicts the date and keeps the conservative text
+// result. Every other keyword class keeps the conservative comparison. A
+// label in a lower-priority position class does not compete:
 // strict position priority already decided which label the field owns, so an
 // unrelated heading above or a neighbouring row below cannot demote the
 // owned label's type (T402: `Betrag`, `Unterschrift` and the checkbox row).
@@ -82,10 +90,11 @@
 // signature cell is not marked ambiguous or downgraded to `text`.
 // The assignment confidence is multiplied by
 // [FieldTypingConfig.ambiguousConfidenceFactor] (0.5). The type stays
-// conservative: contradictory same-position semantics never force `date`,
-// `number`, or `signature`; a text-shaped field stays `text` and a checkbox
-// stays `checkbox`. The best label is still reported deterministically, so the
-// review flag is the signal and there is no silent guess.
+// conservative: contradictory same-position keyword claims never force
+// `date`, `number`, or `signature`; a text-shaped field stays `text` and a
+// checkbox stays `checkbox`. The best label is still reported
+// deterministically, so the review flag is the signal and there is no silent
+// guess.
 //
 // Label ownership. A printed label belongs to exactly one field. When several
 // fields select the same best observation, only the highest-ranked field by the
@@ -101,6 +110,9 @@
 // truth through `keyword_lexicon.dart`, so the keyword table is not restated
 // here. The §3.2 precedence is:
 //  1. checkbox-kind candidate → `checkbox` (geometry, no semantics needed);
+//     its printed label names the option, so it contributes no keyword or
+//     `numeric_context` cue (a word inside an option name is not the value's
+//     type);
 //  2. a forced keyword type: `date`, `number`, `text` (numeric-looking or
 //     date-guarded), `signature`. The keyword class wins over geometry and
 //     over a date mask in the same label block, exactly as §3.2 orders steps
@@ -794,6 +806,23 @@ final class FieldTyping {
     if (ranked.length < 2) {
       return false;
     }
+    // Date keyword ownership: a neutral label (a stacked `Geburtsort` header,
+    // a bare item number, page prose) supplies evidence but forces no type,
+    // so it must not demote the owned `Geburtsdatum` label to text. Only a
+    // competing label that forces a different type (`number`, a date-guarded
+    // or numeric-looking `text`, `signature`) still contradicts the date and
+    // keeps the conservative text result. Every other keyword class keeps the
+    // documented conservative comparison below, where a neutral label reads
+    // as text and can still conflict.
+    if (_semanticClaim(ranked[0].text) == 'date') {
+      for (int index = 1; index < ranked.length; index++) {
+        final String? claim = _semanticClaim(ranked[index].text);
+        if (claim != null && claim != 'date') {
+          return true;
+        }
+      }
+      return false;
+    }
     final String bestType = _semanticType(ranked[0].text);
     for (int index = 1; index < ranked.length; index++) {
       if (_semanticType(ranked[index].text) != bestType) {
@@ -1088,11 +1117,19 @@ final class FieldTyping {
     final bool multilineGeometry =
         candidate.kind != FormFieldKind.checkbox &&
         _isMultilineGeometry(candidate.rect, singleLineReference);
-    final _Semantics semantics = _semantics(
-      label.text,
-      hasDateMask,
-      multilineGeometry: multilineGeometry,
-    );
+    // §3.2 step 1: a checkbox-kind candidate is `checkbox` from geometry, no
+    // semantics needed. Its printed label names the option, not the value's
+    // type or format, so a keyword inside an option name (`Hauptmieter(in)`,
+    // `... in Hoehe`, `Geburtsdatum`) must not add a numeric/date keyword or
+    // `numeric_context` cue to the checkbox. Non-checkbox candidates keep the
+    // full keyword evidence and typing path.
+    final _Semantics? semantics = candidate.kind == FormFieldKind.checkbox
+        ? null
+        : _semantics(
+            label.text,
+            hasDateMask,
+            multilineGeometry: multilineGeometry,
+          );
     final String proposedType;
     if (candidate.kind == FormFieldKind.checkbox) {
       proposedType = 'checkbox';
@@ -1100,13 +1137,13 @@ final class FieldTyping {
       // Contradictory labels: never force a specific semantic type.
       proposedType = 'text';
     } else {
-      proposedType = semantics.type;
+      proposedType = semantics!.type;
     }
 
     final List<String> cues = <String>[
       ..._alignmentCues(label.position),
-      ...semantics.keywordCues,
-      if (semantics.hasNumericFamily) 'numeric_context',
+      if (semantics != null) ...semantics.keywordCues,
+      if (semantics != null && semantics.hasNumericFamily) 'numeric_context',
       if (hasDateMask) 'date_context',
     ]..sort();
 
@@ -1303,18 +1340,28 @@ final class FieldTyping {
         if (keywordForcedType(key) case final String type) type,
     };
     final bool dateGuarded = keys.any(_dateGuardKeys.contains);
-    final String? type;
+    // The keyword class's own claim, or null when the label is neutral. The
+    // date claim is compared with competing claims in `_hasSemanticConflict`;
+    // the geometry/mask/default fallbacks below are this field's type, not a
+    // label claim.
+    final String? keywordType;
     // §3.2 precedence: the keyword class (step 2) wins over geometry (step 3)
     // and over the date mask (step 4). Geometry then types only a field that
     // no keyword class typed, and a mask only a field no geometry typed.
     if (forcedTypes.contains('date') && !dateGuarded) {
-      type = 'date';
+      keywordType = 'date';
     } else if (forcedTypes.contains('number')) {
-      type = 'number';
+      keywordType = 'number';
     } else if (forcedTypes.contains('text')) {
-      type = 'text';
+      keywordType = 'text';
     } else if (forcedTypes.contains('signature')) {
-      type = 'signature';
+      keywordType = 'signature';
+    } else {
+      keywordType = null;
+    }
+    final String type;
+    if (keywordType != null) {
+      type = keywordType;
     } else if (multilineGeometry) {
       type = 'multiline';
     } else if (hasDateMask && !dateGuarded) {
@@ -1330,12 +1377,17 @@ final class FieldTyping {
         (forcedTypes.contains('text') && !dateGuarded);
     return _Semantics(
       type: type,
+      keywordType: keywordType,
       keywordCues: cues,
       hasNumericFamily: hasNumericFamily,
     );
   }
 
-  /// The forced semantic type used for ambiguity comparisons.
+  /// The type claim of [text]'s keyword class, or null when it is neutral.
+  static String? _semanticClaim(String text) =>
+      _semantics(text, false).keywordType;
+
+  /// The effective semantic type used for the conservative comparisons.
   static String _semanticType(String text) => _semantics(text, false).type;
 
   static bool _containsDateMask(String text) {
@@ -1558,11 +1610,16 @@ final class _RankedLabel {
 final class _Semantics {
   const _Semantics({
     required this.type,
+    required this.keywordType,
     required this.keywordCues,
     required this.hasNumericFamily,
   });
 
   final String type;
+
+  /// The type this label's keyword class forces, or null when it is neutral.
+  final String? keywordType;
+
   final List<String> keywordCues;
   final bool hasNumericFamily;
 }
