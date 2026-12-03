@@ -1,0 +1,3064 @@
+{
+ "schemaVersion": "1.0.0",
+ "corpusVersion": "fex-de-0.1-pilot-2026-12-03",
+ "kind": "fex-de-reference-corpus-manifest",
+ "description": "Frozen metadata for the FEX-DE pilot corpus of official German blank authority forms. PDFs stay host-local; no ground-truth geometry and no personal data are stored.",
+ "freeze": {
+  "frozenAt": "2026-12-03",
+  "verifiedAt": "2026-12-03",
+  "baseCommit": "11aa5e0efcdc36ec721a760cd1191451a3b1904a",
+  "status": "frozen-pending-rights-clearance",
+  "verification": "sha256+pages+blank-values+sample-extraction",
+  "inventory": "FEX-CORPUS-SCOUT 2026-12-03 candidate inventory (host-local, not committed)"
+ },
+ "storage": {
+  "kind": "host-local",
+  "rootEnv": "FEX_DE_CORPUS_DIR",
+  "pdfsInRepository": false,
+  "note": "Set FEX_DE_CORPUS_DIR to the host-local corpus root; no PDF is committed to the repository."
+ },
+ "summary": {
+  "formCount": 57,
+  "familyCount": 11,
+  "pageCount": 327,
+  "splitCounts": {
+   "development": 26,
+   "validation": 14,
+   "holdout": 17
+  },
+  "familyCounts": {
+   "auslaender": 2,
+   "bafoeg": 10,
+   "buergergeld": 16,
+   "elterngeld": 1,
+   "justiz": 6,
+   "kindergeld": 8,
+   "meldewesen": 2,
+   "rente": 3,
+   "sozialhilfe": 4,
+   "steuer": 1,
+   "wohngeld": 4
+  },
+  "verifiedSha256": 57,
+  "verifiedPageCounts": 57,
+  "blankFormCount": 57,
+  "minimumsMet": true
+ },
+ "splits": {
+  "development": {
+   "purpose": "Rule/geometry tuning and error analysis; ground truth may be inspected for these families.",
+   "families": [
+    "bafoeg",
+    "buergergeld"
+   ],
+   "count": 26,
+   "ids": [
+    "bafoeg-formblatt-1",
+    "bafoeg-formblatt-10",
+    "bafoeg-formblatt-2",
+    "bafoeg-formblatt-3",
+    "bafoeg-formblatt-4",
+    "bafoeg-formblatt-5",
+    "bafoeg-formblatt-6",
+    "bafoeg-formblatt-7",
+    "bafoeg-formblatt-8",
+    "bafoeg-formblatt-9",
+    "buergergeld-anlage-bb",
+    "buergergeld-anlage-ek",
+    "buergergeld-anlage-hg",
+    "buergergeld-anlage-kdu",
+    "buergergeld-anlage-ki",
+    "buergergeld-anlage-meb",
+    "buergergeld-anlage-se",
+    "buergergeld-anlage-sv",
+    "buergergeld-anlage-uf",
+    "buergergeld-anlage-uh1",
+    "buergergeld-anlage-uh2",
+    "buergergeld-anlage-uh3",
+    "buergergeld-anlage-ve",
+    "buergergeld-anlage-vm",
+    "buergergeld-anlage-wep",
+    "buergergeld-hauptantrag"
+   ]
+  },
+  "validation": {
+   "purpose": "Threshold and regression checks without holdout optimisation.",
+   "families": [
+    "justiz",
+    "rente",
+    "steuer",
+    "wohngeld"
+   ],
+   "count": 14,
+   "ids": [
+    "justiz-beratungshilfe",
+    "justiz-durchsuchungsanordnung",
+    "justiz-insolvenzantrag",
+    "justiz-mahnbescheid-nur",
+    "justiz-pkh-erklaerung",
+    "justiz-vollstreckungsauftrag-gv",
+    "rente-r0100-versichertenrente",
+    "rente-r0110-umwandlungsantrag",
+    "rente-v0100-kontenklaerung",
+    "steuer-est1a-2024",
+    "wohngeld-bayern-mietzuschuss",
+    "wohngeld-bayern-verdienstbescheinigung",
+    "wohngeld-berlin-lastenzuschuss",
+    "wohngeld-berlin-mietzuschuss"
+   ]
+  },
+  "holdout": {
+   "purpose": "Sealed until final evaluation; no rule derivation from these families.",
+   "families": [
+    "auslaender",
+    "elterngeld",
+    "kindergeld",
+    "meldewesen",
+    "sozialhilfe"
+   ],
+   "count": 17,
+   "ids": [
+    "auslaender-aa-nationales-visum",
+    "auslaender-berlin-aufenthaltstitel",
+    "elterngeld-brandenburg-2025",
+    "kindergeld-anlage-kind",
+    "kindergeld-kg1-anlage-eu",
+    "kindergeld-kg1-antrag",
+    "kindergeld-kg12a-pflegekind",
+    "kindergeld-kg14-weiterleitung",
+    "kindergeld-kg1a-vollwaisen",
+    "kindergeld-kg54-arbeitgeberbescheinigung",
+    "kindergeld-kg54a-arbeitsbescheinigung",
+    "meldewesen-berlin-anmeldung",
+    "meldewesen-hamburg-anmeldung",
+    "sozialhilfe-muenchen-anlage-unterhalt",
+    "sozialhilfe-muenchen-anlage-wohnung",
+    "sozialhilfe-muenchen-sgb12-teil1",
+    "sozialhilfe-muenchen-sgb12-teil2"
+   ]
+  }
+ },
+ "entries": [
+  {
+   "id": "auslaender-aa-nationales-visum",
+   "family": "auslaender",
+   "title": "Antrag auf Erteilung eines nationalen Visums",
+   "publisher": "Auswärtiges Amt",
+   "sourcePage": "https://www.auswaertiges-amt.de/de/service/visa-und-aufenthalt/visumantragformulare-d/207806",
+   "downloadUrl": "https://www.auswaertiges-amt.de/resource/blob/266818/f9342033f2933dc05da54151efe283db/aufenthalten-data.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "nicht angegeben",
+   "templateLineage": "aa-nationales-visum",
+   "split": "holdout",
+   "localPath": "auslaender/aa-antrag-nationales-visum.pdf",
+   "sha256": "238db97a5dd507ed3ae454aac5ee58223b0aeec2fa31714ab4d1c9315031565c",
+   "sizeBytes": 496828,
+   "pageCount": 5,
+   "pageSize": {
+    "widthPt": 595.2,
+    "heightPt": 841.8
+   },
+   "rotation": 0,
+   "pdfVersion": "1.6",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 154,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 33,
+     "/Tx": 121
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Mehrsprachiges nationales Visumformular (Kategorie D)."
+  },
+  {
+   "id": "auslaender-berlin-aufenthaltstitel",
+   "family": "auslaender",
+   "title": "Antrag auf Erteilung eines Aufenthaltstitels (LEA Berlin, mehrsprachig)",
+   "publisher": "Land Berlin – Landesamt für Einwanderung (LEA)",
+   "sourcePage": "https://www.berlin.de/einwanderung/service/downloads/artikel.875129.php",
+   "downloadUrl": "https://www.berlin.de/einwanderung/_assets/antrag-aufenthaltstitel-deutsch-engl-frz-ital.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Formularstand 2025",
+   "templateLineage": "berlin-lea-aufenthaltstitel",
+   "split": "holdout",
+   "localPath": "auslaender/berlin-antrag-aufenthaltstitel.pdf",
+   "sha256": "8d6d2a68e72c70e5013648780c91ae0855029af94b0a6549f8ed895896c75918",
+   "sizeBytes": 192181,
+   "pageCount": 4,
+   "pageSize": {
+    "widthPt": 595.2,
+    "heightPt": 841.92
+   },
+   "rotation": 0,
+   "pdfVersion": "1.5",
+   "acroForm": {
+    "present": false,
+    "fieldCount": 0,
+    "filledWidgetValues": 0,
+    "fieldTypes": {}
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Deutsch/Englisch/Französisch/Italienisch; statisches PDF ohne AcroForm."
+  },
+  {
+   "id": "bafoeg-formblatt-1",
+   "family": "bafoeg",
+   "title": "BAföG Formblatt 01 – Antrag auf Ausbildungsförderung",
+   "publisher": "Bundesministerium für Bildung und Forschung (BMBF) – bafög.de",
+   "sourcePage": "https://www.xn--bafg-7qa.de/bafoeg/de/antrag-stellen/alle-antragsformulare/alle-antragsformulare.html",
+   "downloadUrl": "https://www.xn--bafg-7qa.de/bafoeg/shareddocs/downloads/formblaetter/v2025/formblatt_1.pdf?__blob=publicationFile&v=11",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand 2025",
+   "templateLineage": "bmb-bafoeg-formblatt-2025",
+   "split": "development",
+   "localPath": "bafoeg/bafoeg-formblatt-1.pdf",
+   "sha256": "db226f6a2357bb2095246a5291f9e91b67286775378bdfa0d4e0c008d3b8ffcf",
+   "sizeBytes": 416207,
+   "pageCount": 8,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 235,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 49,
+     "/Tx": 186
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false,
+    "note": "Page 5 is the official MUSTER example table with fictional names; no real personal data."
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Formblatt-Serie 2025; eigenständiges Formular (keine Versionsduplikate)."
+  },
+  {
+   "id": "bafoeg-formblatt-10",
+   "family": "bafoeg",
+   "title": "BAföG Formblatt 10 – Verlängerungsantrag",
+   "publisher": "Bundesministerium für Bildung und Forschung (BMBF) – bafög.de",
+   "sourcePage": "https://www.xn--bafg-7qa.de/bafoeg/de/antrag-stellen/alle-antragsformulare/alle-antragsformulare.html",
+   "downloadUrl": "https://www.xn--bafg-7qa.de/bafoeg/shareddocs/downloads/formblaetter/v2025/formblatt_10.pdf?__blob=publicationFile&v=11",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand 2025",
+   "templateLineage": "bmb-bafoeg-formblatt-2025",
+   "split": "development",
+   "localPath": "bafoeg/bafoeg-formblatt-10.pdf",
+   "sha256": "b72e9bdd96c426e79a02c4da60de742d0bfa0de041ffe2b141db4db97f9dd3f9",
+   "sizeBytes": 198640,
+   "pageCount": 4,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 55,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 23,
+     "/Tx": 32
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Formblatt-Serie 2025; eigenständiges Formular (keine Versionsduplikate)."
+  },
+  {
+   "id": "bafoeg-formblatt-2",
+   "family": "bafoeg",
+   "title": "BAföG Formblatt 02 – Bescheinigung nach § 9 BAföG",
+   "publisher": "Bundesministerium für Bildung und Forschung (BMBF) – bafög.de",
+   "sourcePage": "https://www.xn--bafg-7qa.de/bafoeg/de/antrag-stellen/alle-antragsformulare/alle-antragsformulare.html",
+   "downloadUrl": "https://www.xn--bafg-7qa.de/bafoeg/shareddocs/downloads/formblaetter/v2025/formblatt_2.pdf?__blob=publicationFile&v=11",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand 2025",
+   "templateLineage": "bmb-bafoeg-formblatt-2025",
+   "split": "development",
+   "localPath": "bafoeg/bafoeg-formblatt-2.pdf",
+   "sha256": "e6257c4d5db19684c5d5a1b988873ae74f2856e3383313a9f14521cfa8726814",
+   "sizeBytes": 1211902,
+   "pageCount": 2,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 90,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 36,
+     "/Tx": 54
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Formblatt-Serie 2025; eigenständiges Formular (keine Versionsduplikate)."
+  },
+  {
+   "id": "bafoeg-formblatt-3",
+   "family": "bafoeg",
+   "title": "BAföG Formblatt 03 – Einkommenserklärung",
+   "publisher": "Bundesministerium für Bildung und Forschung (BMBF) – bafög.de",
+   "sourcePage": "https://www.xn--bafg-7qa.de/bafoeg/de/antrag-stellen/alle-antragsformulare/alle-antragsformulare.html",
+   "downloadUrl": "https://www.xn--bafg-7qa.de/bafoeg/shareddocs/downloads/formblaetter/v2025/formblatt_3.pdf?__blob=publicationFile&v=11",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand 2025",
+   "templateLineage": "bmb-bafoeg-formblatt-2025",
+   "split": "development",
+   "localPath": "bafoeg/bafoeg-formblatt-3.pdf",
+   "sha256": "2f15c8d2827bfa0ef84efb6d603eb3da8a6b3e9b1c19310503257344c736d4bf",
+   "sizeBytes": 390743,
+   "pageCount": 6,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 127,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 36,
+     "/Tx": 91
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Formblatt-Serie 2025; eigenständiges Formular (keine Versionsduplikate)."
+  },
+  {
+   "id": "bafoeg-formblatt-4",
+   "family": "bafoeg",
+   "title": "BAföG Formblatt 04 – Kinder der antragstellenden Person",
+   "publisher": "Bundesministerium für Bildung und Forschung (BMBF) – bafög.de",
+   "sourcePage": "https://www.xn--bafg-7qa.de/bafoeg/de/antrag-stellen/alle-antragsformulare/alle-antragsformulare.html",
+   "downloadUrl": "https://www.xn--bafg-7qa.de/bafoeg/shareddocs/downloads/formblaetter/v2025/formblatt_4.pdf?__blob=publicationFile&v=11",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand 2025",
+   "templateLineage": "bmb-bafoeg-formblatt-2025",
+   "split": "development",
+   "localPath": "bafoeg/bafoeg-formblatt-4.pdf",
+   "sha256": "6220f2d8be768cbe561b889bc397153847a1ab14442d94cd0a55067ad858d882",
+   "sizeBytes": 171584,
+   "pageCount": 2,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 50,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 9,
+     "/Tx": 41
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Formblatt-Serie 2025; eigenständiges Formular (keine Versionsduplikate)."
+  },
+  {
+   "id": "bafoeg-formblatt-5",
+   "family": "bafoeg",
+   "title": "BAföG Formblatt 05 – Leistungsbescheinigung",
+   "publisher": "Bundesministerium für Bildung und Forschung (BMBF) – bafög.de",
+   "sourcePage": "https://www.xn--bafg-7qa.de/bafoeg/de/antrag-stellen/alle-antragsformulare/alle-antragsformulare.html",
+   "downloadUrl": "https://www.xn--bafg-7qa.de/bafoeg/shareddocs/downloads/formblaetter/v2025/formblatt_5.pdf?__blob=publicationFile&v=11",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand 2025",
+   "templateLineage": "bmb-bafoeg-formblatt-2025",
+   "split": "development",
+   "localPath": "bafoeg/bafoeg-formblatt-5.pdf",
+   "sha256": "3b78c31836a41c50dbf4b006dd1f1d377d616ea70621d26b5b231d2bbba2919d",
+   "sizeBytes": 132190,
+   "pageCount": 2,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 21,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 2,
+     "/Tx": 19
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Formblatt-Serie 2025; eigenständiges Formular (keine Versionsduplikate)."
+  },
+  {
+   "id": "bafoeg-formblatt-6",
+   "family": "bafoeg",
+   "title": "BAföG Formblatt 06 – Ausbildungsstätte",
+   "publisher": "Bundesministerium für Bildung und Forschung (BMBF) – bafög.de",
+   "sourcePage": "https://www.xn--bafg-7qa.de/bafoeg/de/antrag-stellen/alle-antragsformulare/alle-antragsformulare.html",
+   "downloadUrl": "https://www.xn--bafg-7qa.de/bafoeg/shareddocs/downloads/formblaetter/v2025/formblatt_6.pdf?__blob=publicationFile&v=11",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand 2025",
+   "templateLineage": "bmb-bafoeg-formblatt-2025",
+   "split": "development",
+   "localPath": "bafoeg/bafoeg-formblatt-6.pdf",
+   "sha256": "a94fdfcb9fd30027046d7549c99bdd5603b0aa54e4bfb34e7935b54bdc4d350f",
+   "sizeBytes": 221458,
+   "pageCount": 2,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 67,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 15,
+     "/Tx": 52
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Formblatt-Serie 2025; eigenständiges Formular (keine Versionsduplikate)."
+  },
+  {
+   "id": "bafoeg-formblatt-7",
+   "family": "bafoeg",
+   "title": "BAföG Formblatt 07 – Aktualisierung des Einkommens",
+   "publisher": "Bundesministerium für Bildung und Forschung (BMBF) – bafög.de",
+   "sourcePage": "https://www.xn--bafg-7qa.de/bafoeg/de/antrag-stellen/alle-antragsformulare/alle-antragsformulare.html",
+   "downloadUrl": "https://www.xn--bafg-7qa.de/bafoeg/shareddocs/downloads/formblaetter/v2025/formblatt_7.pdf?__blob=publicationFile&v=11",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand 2025",
+   "templateLineage": "bmb-bafoeg-formblatt-2025",
+   "split": "development",
+   "localPath": "bafoeg/bafoeg-formblatt-7.pdf",
+   "sha256": "3967b9d16da57b0758397b60bfa23c6363d62fa8d13a88b29cf7c9a3eb1c0c38",
+   "sizeBytes": 244191,
+   "pageCount": 4,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 83,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 7,
+     "/Tx": 76
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Formblatt-Serie 2025; eigenständiges Formular (keine Versionsduplikate)."
+  },
+  {
+   "id": "bafoeg-formblatt-8",
+   "family": "bafoeg",
+   "title": "BAföG Formblatt 08 – Antrag auf Vorausleistung",
+   "publisher": "Bundesministerium für Bildung und Forschung (BMBF) – bafög.de",
+   "sourcePage": "https://www.xn--bafg-7qa.de/bafoeg/de/antrag-stellen/alle-antragsformulare/alle-antragsformulare.html",
+   "downloadUrl": "https://www.xn--bafg-7qa.de/bafoeg/shareddocs/downloads/formblaetter/v2025/formblatt_8.pdf?__blob=publicationFile&v=11",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand 2025",
+   "templateLineage": "bmb-bafoeg-formblatt-2025",
+   "split": "development",
+   "localPath": "bafoeg/bafoeg-formblatt-8.pdf",
+   "sha256": "ea8fb284da55f57d085c7455c20ccd78caa4158607095323d087195ba0c2f319",
+   "sizeBytes": 302294,
+   "pageCount": 2,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 51,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 23,
+     "/Tx": 28
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Formblatt-Serie 2025; eigenständiges Formular (keine Versionsduplikate)."
+  },
+  {
+   "id": "bafoeg-formblatt-9",
+   "family": "bafoeg",
+   "title": "BAföG Formblatt 09 – Folgeantrag",
+   "publisher": "Bundesministerium für Bildung und Forschung (BMBF) – bafög.de",
+   "sourcePage": "https://www.xn--bafg-7qa.de/bafoeg/de/antrag-stellen/alle-antragsformulare/alle-antragsformulare.html",
+   "downloadUrl": "https://www.xn--bafg-7qa.de/bafoeg/shareddocs/downloads/formblaetter/v2025/formblatt_9.pdf?__blob=publicationFile&v=11",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand 2025",
+   "templateLineage": "bmb-bafoeg-formblatt-2025",
+   "split": "development",
+   "localPath": "bafoeg/bafoeg-formblatt-9.pdf",
+   "sha256": "1c39b12a1769493676efb37790ea56922c0b455c69bb5c511ceb2fe3bfe366f3",
+   "sizeBytes": 318204,
+   "pageCount": 2,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 43,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 16,
+     "/Tx": 27
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Formblatt-Serie 2025; eigenständiges Formular (keine Versionsduplikate)."
+  },
+  {
+   "id": "buergergeld-anlage-bb",
+   "family": "buergergeld",
+   "title": "Anlage BB – besonderer Bedarf",
+   "publisher": "Bundesagentur für Arbeit / Jobcenter (SGB II)",
+   "sourcePage": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/anlagebb_ba032985.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "10/2026",
+   "templateLineage": "ba-jobcenter-sgb2-2026-10",
+   "split": "development",
+   "localPath": "buergergeld/buergergeld-anlage-bb.pdf",
+   "sha256": "7f113da78445bc9ef48cf5d0853c3aea474b169ae6aad436cc8f4edcdc6c4cc1",
+   "sizeBytes": 200432,
+   "pageCount": 2,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 27,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 9,
+     "/Tx": 18
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "SGB-II-Formularsatz 10/2026; eigenständiges Formular."
+  },
+  {
+   "id": "buergergeld-anlage-ek",
+   "family": "buergergeld",
+   "title": "Anlage EK – Einkommen",
+   "publisher": "Bundesagentur für Arbeit / Jobcenter (SGB II)",
+   "sourcePage": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/anlageek_ba032960.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "10/2026",
+   "templateLineage": "ba-jobcenter-sgb2-2026-10",
+   "split": "development",
+   "localPath": "buergergeld/buergergeld-anlage-ek.pdf",
+   "sha256": "78218d99991efbfa03f75c39560e1acbbd5d8d1e1288a1f10e56e7d379a3155d",
+   "sizeBytes": 376818,
+   "pageCount": 4,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 77,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 50,
+     "/Tx": 27
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "SGB-II-Formularsatz 10/2026; eigenständiges Formular."
+  },
+  {
+   "id": "buergergeld-anlage-hg",
+   "family": "buergergeld",
+   "title": "Anlage HG – Haushaltsgemeinschaft",
+   "publisher": "Bundesagentur für Arbeit / Jobcenter (SGB II)",
+   "sourcePage": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/anlagehg_ba032950.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "10/2026",
+   "templateLineage": "ba-jobcenter-sgb2-2026-10",
+   "split": "development",
+   "localPath": "buergergeld/buergergeld-anlage-hg.pdf",
+   "sha256": "40f602a40f07d86d9e46a3c2e73af633d6f22e876063183efe210035d7e3fbf8",
+   "sizeBytes": 258267,
+   "pageCount": 2,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 26,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 8,
+     "/Tx": 18
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "SGB-II-Formularsatz 10/2026; eigenständiges Formular."
+  },
+  {
+   "id": "buergergeld-anlage-kdu",
+   "family": "buergergeld",
+   "title": "Anlage KDU – Unterkunft/Heizung",
+   "publisher": "Bundesagentur für Arbeit / Jobcenter (SGB II)",
+   "sourcePage": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/anlagekdu_ba032980.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "10/2026",
+   "templateLineage": "ba-jobcenter-sgb2-2026-10",
+   "split": "development",
+   "localPath": "buergergeld/buergergeld-anlage-kdu.pdf",
+   "sha256": "c451fabb6f3110d6a2640c1fd380d203d93f9b226d2f588f3bf4ab276c90ee20",
+   "sizeBytes": 342558,
+   "pageCount": 3,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 80,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 44,
+     "/Tx": 36
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "SGB-II-Formularsatz 10/2026; eigenständiges Formular."
+  },
+  {
+   "id": "buergergeld-anlage-ki",
+   "family": "buergergeld",
+   "title": "Anlage KI – Kind unter 15",
+   "publisher": "Bundesagentur für Arbeit / Jobcenter (SGB II)",
+   "sourcePage": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/anlageki_ba033000.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "10/2026",
+   "templateLineage": "ba-jobcenter-sgb2-2026-10",
+   "split": "development",
+   "localPath": "buergergeld/buergergeld-anlage-ki.pdf",
+   "sha256": "6c7f97165fca5f8461b974e9e4b52d100dc82ab5450edd2a32edc104c2772f07",
+   "sizeBytes": 315672,
+   "pageCount": 5,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 82,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 49,
+     "/Tx": 33
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "SGB-II-Formularsatz 10/2026; eigenständiges Formular."
+  },
+  {
+   "id": "buergergeld-anlage-meb",
+   "family": "buergergeld",
+   "title": "Anlage MEB – Mehrbedarf",
+   "publisher": "Bundesagentur für Arbeit / Jobcenter (SGB II)",
+   "sourcePage": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/anlagemeb_ba032955.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "10/2026",
+   "templateLineage": "ba-jobcenter-sgb2-2026-10",
+   "split": "development",
+   "localPath": "buergergeld/buergergeld-anlage-meb.pdf",
+   "sha256": "99f63a4bc79ed28634455eb012ab831c6dcb5ebf957afd585ca3d730378c3937",
+   "sizeBytes": 329797,
+   "pageCount": 4,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 41,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 14,
+     "/Tx": 27
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "SGB-II-Formularsatz 10/2026; eigenständiges Formular."
+  },
+  {
+   "id": "buergergeld-anlage-se",
+   "family": "buergergeld",
+   "title": "Anlage SE – Schweigepflichtentbindung",
+   "publisher": "Bundesagentur für Arbeit / Jobcenter (SGB II)",
+   "sourcePage": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/anlagese_ba032975.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "10/2026",
+   "templateLineage": "ba-jobcenter-sgb2-2026-10",
+   "split": "development",
+   "localPath": "buergergeld/buergergeld-anlage-se.pdf",
+   "sha256": "621c1240f1776efe43bdfa8edc3152c1c4973232733ee5a2964857480224f6db",
+   "sizeBytes": 267543,
+   "pageCount": 3,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 33,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 3,
+     "/Tx": 30
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "SGB-II-Formularsatz 10/2026; eigenständiges Formular."
+  },
+  {
+   "id": "buergergeld-anlage-sv",
+   "family": "buergergeld",
+   "title": "Anlage SV – Sozialversicherung",
+   "publisher": "Bundesagentur für Arbeit / Jobcenter (SGB II)",
+   "sourcePage": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/anlagesv_ba033005.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "10/2026",
+   "templateLineage": "ba-jobcenter-sgb2-2026-10",
+   "split": "development",
+   "localPath": "buergergeld/buergergeld-anlage-sv.pdf",
+   "sha256": "c24b142bf60865018067a018413dbfbc39a0a009de1a48891bb3ef57364dd7ab",
+   "sizeBytes": 199465,
+   "pageCount": 2,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 19,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 10,
+     "/Tx": 9
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "SGB-II-Formularsatz 10/2026; eigenständiges Formular."
+  },
+  {
+   "id": "buergergeld-anlage-uf",
+   "family": "buergergeld",
+   "title": "Anlage UF – Unfallfragebogen",
+   "publisher": "Bundesagentur für Arbeit / Jobcenter (SGB II)",
+   "sourcePage": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/anlageuf_ba032970.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "10/2026",
+   "templateLineage": "ba-jobcenter-sgb2-2026-10",
+   "split": "development",
+   "localPath": "buergergeld/buergergeld-anlage-uf.pdf",
+   "sha256": "0a68d2af8621cc514ef24472821e394edf21bc1e1c9befe9fd9c9d2794cd261c",
+   "sizeBytes": 555414,
+   "pageCount": 7,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 167,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 57,
+     "/Tx": 110
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "SGB-II-Formularsatz 10/2026; eigenständiges Formular."
+  },
+  {
+   "id": "buergergeld-anlage-uh1",
+   "family": "buergergeld",
+   "title": "Anlage UH1 – Trennungsunterhalt",
+   "publisher": "Bundesagentur für Arbeit / Jobcenter (SGB II)",
+   "sourcePage": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/anlageuh1_ba032990.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "10/2026",
+   "templateLineage": "ba-jobcenter-sgb2-2026-10",
+   "split": "development",
+   "localPath": "buergergeld/buergergeld-anlage-uh1.pdf",
+   "sha256": "3bc7d4141d154fc4d3b1b3966bb2e88387c68e9198be08d89007fe16c398feb0",
+   "sizeBytes": 239681,
+   "pageCount": 3,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 44,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 13,
+     "/Tx": 31
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "SGB-II-Formularsatz 10/2026; eigenständiges Formular."
+  },
+  {
+   "id": "buergergeld-anlage-uh2",
+   "family": "buergergeld",
+   "title": "Anlage UH2 – Unterhalt",
+   "publisher": "Bundesagentur für Arbeit / Jobcenter (SGB II)",
+   "sourcePage": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/anlageuh2_ba032995.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "10/2026",
+   "templateLineage": "ba-jobcenter-sgb2-2026-10",
+   "split": "development",
+   "localPath": "buergergeld/buergergeld-anlage-uh2.pdf",
+   "sha256": "94c26600242f8f52820a7b920a6aaac2e0344f909f8c1d3a19cb12550c026b87",
+   "sizeBytes": 264051,
+   "pageCount": 3,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 44,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 16,
+     "/Tx": 28
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "SGB-II-Formularsatz 10/2026; eigenständiges Formular."
+  },
+  {
+   "id": "buergergeld-anlage-uh3",
+   "family": "buergergeld",
+   "title": "Anlage UH3 – Kindesunterhalt",
+   "publisher": "Bundesagentur für Arbeit / Jobcenter (SGB II)",
+   "sourcePage": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/anlageuh3_ba033050.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "10/2026",
+   "templateLineage": "ba-jobcenter-sgb2-2026-10",
+   "split": "development",
+   "localPath": "buergergeld/buergergeld-anlage-uh3.pdf",
+   "sha256": "73b0d29ad99cf64da52ed917e8aead4c4827e903d202dc43736310985a1c5bab",
+   "sizeBytes": 279853,
+   "pageCount": 4,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 78,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 34,
+     "/Tx": 44
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "SGB-II-Formularsatz 10/2026; eigenständiges Formular."
+  },
+  {
+   "id": "buergergeld-anlage-ve",
+   "family": "buergergeld",
+   "title": "Anlage VE – Verantwortungs-/Einstehensgemeinschaft",
+   "publisher": "Bundesagentur für Arbeit / Jobcenter (SGB II)",
+   "sourcePage": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/anlageve_ba033130.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "10/2026",
+   "templateLineage": "ba-jobcenter-sgb2-2026-10",
+   "split": "development",
+   "localPath": "buergergeld/buergergeld-anlage-ve.pdf",
+   "sha256": "acd507c0efa4e563f26f79f3602c7adccaa10641f0fcf0f07124ce8648964b10",
+   "sizeBytes": 198191,
+   "pageCount": 2,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 20,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 10,
+     "/Tx": 10
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "SGB-II-Formularsatz 10/2026; eigenständiges Formular."
+  },
+  {
+   "id": "buergergeld-anlage-vm",
+   "family": "buergergeld",
+   "title": "Anlage VM – Vermögen",
+   "publisher": "Bundesagentur für Arbeit / Jobcenter (SGB II)",
+   "sourcePage": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/anlagevm_ba033055.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "10/2026",
+   "templateLineage": "ba-jobcenter-sgb2-2026-10",
+   "split": "development",
+   "localPath": "buergergeld/buergergeld-anlage-vm.pdf",
+   "sha256": "dd0f8cebc3049d4567ccb43b48e1f0634dee949697c4c01e5a2325a261382a49",
+   "sizeBytes": 474130,
+   "pageCount": 6,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 212,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 32,
+     "/Tx": 180
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "SGB-II-Formularsatz 10/2026; eigenständiges Formular."
+  },
+  {
+   "id": "buergergeld-anlage-wep",
+   "family": "buergergeld",
+   "title": "Anlage WEP – weitere Person ab 15",
+   "publisher": "Bundesagentur für Arbeit / Jobcenter (SGB II)",
+   "sourcePage": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/anlagewep_ba033100.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "10/2026",
+   "templateLineage": "ba-jobcenter-sgb2-2026-10",
+   "split": "development",
+   "localPath": "buergergeld/buergergeld-anlage-wep.pdf",
+   "sha256": "de9e9b6249d8827888dbd6bc712cd923002978c8fa069e02c736b0f40bc203c2",
+   "sizeBytes": 411719,
+   "pageCount": 7,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 133,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 86,
+     "/Tx": 47
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "SGB-II-Formularsatz 10/2026; eigenständiges Formular."
+  },
+  {
+   "id": "buergergeld-hauptantrag",
+   "family": "buergergeld",
+   "title": "Hauptantrag (HA)",
+   "publisher": "Bundesagentur für Arbeit / Jobcenter (SGB II)",
+   "sourcePage": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/antrag-sgb2_ba042689.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "10/2026",
+   "templateLineage": "ba-jobcenter-sgb2-2026-10",
+   "split": "development",
+   "localPath": "buergergeld/buergergeld-hauptantrag.pdf",
+   "sha256": "ca83914379b236b229de91f6d02a5995cc8db2e8270cbee82be5c4a414b5d99a",
+   "sizeBytes": 624564,
+   "pageCount": 8,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 147,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 93,
+     "/Tx": 54
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "SGB-II-Formularsatz 10/2026; eigenständiges Formular."
+  },
+  {
+   "id": "elterngeld-brandenburg-2025",
+   "family": "elterngeld",
+   "title": "Antrag auf Elterngeld (Brandenburg, Geburten ab 01.04.2025)",
+   "publisher": "Land Brandenburg (brandenburg.de)",
+   "sourcePage": "https://www.brandenburg.de/media_fast/4/1_Einheitlicher_Elterngeldantrag_2025.pdf",
+   "downloadUrl": "https://www.brandenburg.de/media_fast/4/1_Einheitlicher_Elterngeldantrag_2025.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Geburten ab 01.04.2025",
+   "templateLineage": "einheitlicher-elterngeldantrag-2025",
+   "split": "holdout",
+   "localPath": "elterngeld/elterngeld-brandenburg-2025.pdf",
+   "sha256": "e3735fd8516188073377c7b931dfc096e26c76ffdf385db5c68cb0c11ab0feff",
+   "sizeBytes": 3345804,
+   "pageCount": 23,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 537,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 393,
+     "/Tx": 144
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Einheitlicher Elterngeldantrag; bayerische Fassung als near-duplicate ausgeschlossen."
+  },
+  {
+   "id": "justiz-beratungshilfe",
+   "family": "justiz",
+   "title": "Antrag auf Bewilligung von Beratungshilfe",
+   "publisher": "Justizportal des Bundes und der Länder",
+   "sourcePage": "https://www.justiz.de/service/formular/f_allgemeines/index.php",
+   "downloadUrl": "https://www.justiz.de/service/formular/dateien/agI1.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "nicht angegeben",
+   "templateLineage": "justizportal-beratungshilfe",
+   "split": "validation",
+   "localPath": "justiz/justiz-beratungshilfe.pdf",
+   "sha256": "887ac79ed78a70c84a81bfb14626519472f0f46bc7864bebdec098af27d3a798",
+   "sizeBytes": 442085,
+   "pageCount": 10,
+   "pageSize": {
+    "widthPt": 465.0,
+    "heightPt": 690.0
+   },
+   "rotation": 0,
+   "pdfVersion": "1.6",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 121,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 39,
+     "/Tx": 82
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Amtlicher Vordruck für Beratungshilfe."
+  },
+  {
+   "id": "justiz-durchsuchungsanordnung",
+   "family": "justiz",
+   "title": "Antrag auf Erlass einer richterlichen Durchsuchungsanordnung nach § 758a ZPO",
+   "publisher": "Justizportal des Bundes und der Länder",
+   "sourcePage": "https://www.justiz.de/service/formular/f_mahn_vollstreckung/index.php",
+   "downloadUrl": "https://www.justiz.de/service/formular/dateien/durchsuchungsanordnung.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "nicht angegeben",
+   "templateLineage": "justizportal-durchsuchung",
+   "split": "validation",
+   "localPath": "justiz/justiz-durchsuchungsanordnung.pdf",
+   "sha256": "55bd486d7e33294d24f5bcffc5ee0fa2ca4ab76402758d6b052d1e2fa1851f5b",
+   "sizeBytes": 374252,
+   "pageCount": 3,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 45,
+    "filledWidgetValues": 1,
+    "fieldTypes": {
+     "/Btn": 12,
+     "/Tx": 33
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 1,
+    "filledValueKinds": [
+     "date-default"
+    ],
+    "textLayerPersonalData": false,
+    "note": "Non-empty AcroForm values are document defaults or calculated zeros, not personal data."
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Vordruck-Default im Hilfefeld (01.01.2020) vorhanden, kein Personendatum."
+  },
+  {
+   "id": "justiz-insolvenzantrag",
+   "family": "justiz",
+   "title": "Antrag auf Eröffnung des Insolvenzverfahrens (InsO-Formular)",
+   "publisher": "Justizportal des Bundes und der Länder",
+   "sourcePage": "https://www.justiz.de/service/formular/f_insolvenzen/index.php",
+   "downloadUrl": "https://www.justiz.de/service/formular/dateien/insolvenz.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Formularstand 01/2021",
+   "templateLineage": "justizportal-inso",
+   "split": "validation",
+   "localPath": "justiz/justiz-insolvenzantrag.pdf",
+   "sha256": "4170909a3ccc9e162e6cbb51eca70aa33f8be59d9f71436db606d8d64b7530ed",
+   "sizeBytes": 777588,
+   "pageCount": 32,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.6",
+   "acroForm": {
+    "present": false,
+    "fieldCount": 0,
+    "filledWidgetValues": 0,
+    "fieldTypes": {}
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Statisches PDF ohne AcroForm; Titel/Dateiname InsO_10_gen.01.2021."
+  },
+  {
+   "id": "justiz-mahnbescheid-nur",
+   "family": "justiz",
+   "title": "Antrag auf Erlass eines Mahnbescheids (Arbeitsgericht, RP-Nur-Mahnbescheid)",
+   "publisher": "Justizportal des Bundes und der Länder",
+   "sourcePage": "https://www.justiz.de/service/formular/f_mahn_vollstreckung/index.php",
+   "downloadUrl": "https://www.justiz.de/service/formular/f_mahn_vollstreckung/RP-Nur-Mahnbescheid.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "nicht angegeben",
+   "templateLineage": "justizportal-mahnbescheid-rp",
+   "split": "validation",
+   "localPath": "justiz/justiz-mahnbescheid-nur.pdf",
+   "sha256": "e8d9bf4c51590c1204145254f00f030f8f49e13f6a833c4349984670b26515ee",
+   "sizeBytes": 62350,
+   "pageCount": 3,
+   "pageSize": {
+    "widthPt": 465.0,
+    "heightPt": 654.0
+   },
+   "rotation": 0,
+   "pdfVersion": "1.6",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 48,
+    "filledWidgetValues": 2,
+    "fieldTypes": {
+     "/Btn": 5,
+     "/Tx": 43
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 2,
+    "filledValueKinds": [
+     "calculated-zero"
+    ],
+    "textLayerPersonalData": false,
+    "note": "Non-empty AcroForm values are document defaults or calculated zeros, not personal data."
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Landesspezifischer Vordruck (RP) im Bundesportal; Vordruck-Defaults Gesamtbetrag=0."
+  },
+  {
+   "id": "justiz-pkh-erklaerung",
+   "family": "justiz",
+   "title": "Erklärung über die persönlichen und wirtschaftlichen Verhältnisse bei Prozess-/Verfahrenskostenhilfe",
+   "publisher": "Justizportal des Bundes und der Länder",
+   "sourcePage": "https://www.justiz.de/service/formular/f_allgemeines/index.php",
+   "downloadUrl": "https://www.justiz.de/service/formular/dateien/zp1a.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "nicht angegeben",
+   "templateLineage": "justizportal-zp1a",
+   "split": "validation",
+   "localPath": "justiz/justiz-pkh-erklaerung.pdf",
+   "sha256": "685e67ba335229b3be3060fe0c41b8fb9e8307dd6c8b807e41289b7e972d57fe",
+   "sizeBytes": 453649,
+   "pageCount": 9,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 286,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 84,
+     "/Sig": 2,
+     "/Tx": 200
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Bundeseinheitliches PKH-Formular (ZP1a)."
+  },
+  {
+   "id": "justiz-vollstreckungsauftrag-gv",
+   "family": "justiz",
+   "title": "Vollstreckungsauftrag an die Gerichtsvollzieherin/den Gerichtsvollzieher (GV6)",
+   "publisher": "Justizportal des Bundes und der Länder",
+   "sourcePage": "https://www.justiz.de/service/formular/f_mahn_vollstreckung/index.php",
+   "downloadUrl": "https://www.justiz.de/service/formular/dateien/vollstreckunggerichtsvollzieher_GV6.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "nicht angegeben",
+   "templateLineage": "justizportal-gv6",
+   "split": "validation",
+   "localPath": "justiz/justiz-vollstreckungsauftrag-gv.pdf",
+   "sha256": "80f481580175d47f808f8ec9ad25c0cc4d81660fb4b6ea8f6035b66139899668",
+   "sizeBytes": 469495,
+   "pageCount": 7,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 350,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 156,
+     "/Tx": 194
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Amtlicher Vollstreckungsauftrag."
+  },
+  {
+   "id": "kindergeld-anlage-kind",
+   "family": "kindergeld",
+   "title": "Anlage Kind zum Antrag auf Kindergeld",
+   "publisher": "Bundesagentur für Arbeit – Familienkasse",
+   "sourcePage": "https://www.arbeitsagentur.de/familie-und-kinder/downloads-familie-und-kinder/formulare-kindergeld",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/kg1-anlagekind_ba033765.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand September 2025",
+   "templateLineage": "ba-familienkasse-kg-2025-2026",
+   "split": "holdout",
+   "localPath": "kindergeld/kindergeld-anlage-kind.pdf",
+   "sha256": "baf78a8dbaa84490964772b5f37a6a9b2ff3e5c4683b9ef3d678b3d638926f6f",
+   "sizeBytes": 1423074,
+   "pageCount": 4,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 127,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 51,
+     "/Tx": 76
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Familienkassen-Serie; unterschiedliche Formularstände, eigenständige Formulare."
+  },
+  {
+   "id": "kindergeld-kg1-anlage-eu",
+   "family": "kindergeld",
+   "title": "Anlage EU zum Kindergeldantrag",
+   "publisher": "Bundesagentur für Arbeit – Familienkasse",
+   "sourcePage": "https://www.arbeitsagentur.de/familie-und-kinder/downloads-familie-und-kinder/formulare-kindergeld",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/anlage-eu-zum-hauptantrag-kindergeld-kg1-aneu-_ba031900.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand Juli 2026",
+   "templateLineage": "ba-familienkasse-kg-2025-2026",
+   "split": "holdout",
+   "localPath": "kindergeld/kindergeld-kg1-anlage-eu.pdf",
+   "sha256": "217e886dc173b2215cdd3f29df1ae8bb9a648a8009007aa407fa35efd9a8c512",
+   "sizeBytes": 1141056,
+   "pageCount": 2,
+   "pageSize": {
+    "widthPt": 595.38,
+    "heightPt": 841.98
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 57,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 31,
+     "/Tx": 26
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Familienkassen-Serie; unterschiedliche Formularstände, eigenständige Formulare."
+  },
+  {
+   "id": "kindergeld-kg1-antrag",
+   "family": "kindergeld",
+   "title": "Antrag auf Kindergeld (KG1)",
+   "publisher": "Bundesagentur für Arbeit – Familienkasse",
+   "sourcePage": "https://www.arbeitsagentur.de/familie-und-kinder/downloads-familie-und-kinder/formulare-kindergeld",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/kg1-antrag-kindergeld_ba036550.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand September 2025",
+   "templateLineage": "ba-familienkasse-kg-2025-2026",
+   "split": "holdout",
+   "localPath": "kindergeld/kindergeld-kg1-antrag.pdf",
+   "sha256": "53651bbe336039b6ca3852f1fa7288b4841349afd1978a4b91469fea15eaac43",
+   "sizeBytes": 1508259,
+   "pageCount": 5,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 95,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 12,
+     "/Tx": 83
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Familienkassen-Serie; unterschiedliche Formularstände, eigenständige Formulare."
+  },
+  {
+   "id": "kindergeld-kg12a-pflegekind",
+   "family": "kindergeld",
+   "title": "Erklärung für ein Pflegekind (KG12a)",
+   "publisher": "Bundesagentur für Arbeit – Familienkasse",
+   "sourcePage": "https://www.arbeitsagentur.de/familie-und-kinder/downloads-familie-und-kinder/formulare-kindergeld",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/erklaerung-pflegekind-kg12a_ba056445.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand April 2026",
+   "templateLineage": "ba-familienkasse-kg-2025-2026",
+   "split": "holdout",
+   "localPath": "kindergeld/kindergeld-kg12a-pflegekind.pdf",
+   "sha256": "7af64c55531c6e3ee03a8074190d68c58efd237da1921196d9e49a57476ea87f",
+   "sizeBytes": 1326145,
+   "pageCount": 1,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 42,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 21,
+     "/Tx": 21
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Familienkassen-Serie; unterschiedliche Formularstände, eigenständige Formulare."
+  },
+  {
+   "id": "kindergeld-kg14-weiterleitung",
+   "family": "kindergeld",
+   "title": "Bestätigung Weiterleitung Kindergeld (KG14)",
+   "publisher": "Bundesagentur für Arbeit – Familienkasse",
+   "sourcePage": "https://www.arbeitsagentur.de/familie-und-kinder/downloads-familie-und-kinder/formulare-kindergeld",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/bestaetigung-ueber-die-weiterleitung-von-kindergeld-kg-14_ba053977.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand November 2026",
+   "templateLineage": "ba-familienkasse-kg-2025-2026",
+   "split": "holdout",
+   "localPath": "kindergeld/kindergeld-kg14-weiterleitung.pdf",
+   "sha256": "336f46cc1e59b72eec38d13c00b670172212f974d857288c857897d07073770b",
+   "sizeBytes": 1129031,
+   "pageCount": 1,
+   "pageSize": {
+    "widthPt": 595.32,
+    "heightPt": 842.04
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 26,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 5,
+     "/Tx": 21
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Familienkassen-Serie; unterschiedliche Formularstände, eigenständige Formulare."
+  },
+  {
+   "id": "kindergeld-kg1a-vollwaisen",
+   "family": "kindergeld",
+   "title": "Antrag auf Kindergeld für Vollwaisen (KG1a)",
+   "publisher": "Bundesagentur für Arbeit – Familienkasse",
+   "sourcePage": "https://www.arbeitsagentur.de/familie-und-kinder/downloads-familie-und-kinder/formulare-kindergeld",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/kg1a-bkgg_ba035515.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand Juli 2023",
+   "templateLineage": "ba-familienkasse-kg-2025-2026",
+   "split": "holdout",
+   "localPath": "kindergeld/kindergeld-kg1a-vollwaisen.pdf",
+   "sha256": "fa19c6e143e266d8076986e4f3b4e81628635e19e34c66ef186e819df170d717",
+   "sizeBytes": 1380566,
+   "pageCount": 5,
+   "pageSize": {
+    "widthPt": 595.32,
+    "heightPt": 842.04
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 109,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 32,
+     "/Tx": 77
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Familienkassen-Serie; unterschiedliche Formularstände, eigenständige Formulare."
+  },
+  {
+   "id": "kindergeld-kg54-arbeitgeberbescheinigung",
+   "family": "kindergeld",
+   "title": "Arbeitgeberbescheinigung EU-/EWR (KG54)",
+   "publisher": "Bundesagentur für Arbeit – Familienkasse",
+   "sourcePage": "https://www.arbeitsagentur.de/familie-und-kinder/downloads-familie-und-kinder/formulare-kindergeld",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/arbeitgeberbescheinigung-kg-54_ba052516.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand April 2026",
+   "templateLineage": "ba-familienkasse-kg-2025-2026",
+   "split": "holdout",
+   "localPath": "kindergeld/kindergeld-kg54-arbeitgeberbescheinigung.pdf",
+   "sha256": "1ea194d3bf149fd65fb47f21bce8b81378af839fb99cd1acad5d077eaa828fe9",
+   "sizeBytes": 1092293,
+   "pageCount": 1,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 32,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 14,
+     "/Tx": 18
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Familienkassen-Serie; unterschiedliche Formularstände, eigenständige Formulare."
+  },
+  {
+   "id": "kindergeld-kg54a-arbeitsbescheinigung",
+   "family": "kindergeld",
+   "title": "Arbeitsbescheinigung KG54-A",
+   "publisher": "Bundesagentur für Arbeit – Familienkasse",
+   "sourcePage": "https://www.arbeitsagentur.de/familie-und-kinder/downloads-familie-und-kinder/formulare-kindergeld",
+   "downloadUrl": "https://www.arbeitsagentur.de/datei/arbeitsbescheinigung-zur-vorlage-bei-der-familienkasse-kg-54-a-de_ba052611.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand April 2026",
+   "templateLineage": "ba-familienkasse-kg-2025-2026",
+   "split": "holdout",
+   "localPath": "kindergeld/kindergeld-kg54a-arbeitsbescheinigung.pdf",
+   "sha256": "8a695319fdd2f8f48ff8e5567b21e5c581bc7eaf9cd1f13f5058f57c2cc0c07e",
+   "sizeBytes": 1090813,
+   "pageCount": 1,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 30,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 14,
+     "/Tx": 16
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Familienkassen-Serie; unterschiedliche Formularstände, eigenständige Formulare."
+  },
+  {
+   "id": "meldewesen-berlin-anmeldung",
+   "family": "meldewesen",
+   "title": "Anmeldung bei der Meldebehörde (Berlin)",
+   "publisher": "Land Berlin – Zentrales Einwohnerregister",
+   "sourcePage": "https://www.berlin.de/formularverzeichnis/",
+   "downloadUrl": "https://www.berlin.de/formularverzeichnis/?formular=%2Flabo%2Fzentrale-einwohnerangelegenheiten%2F_assets%2Fanmeldung_bei_der_meldebehoerde.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "nicht angegeben",
+   "templateLineage": "berlin-meldewesen",
+   "split": "holdout",
+   "localPath": "meldewesen/berlin-anmeldung-meldebehoerde.pdf",
+   "sha256": "a67b61d47f2451591793e2b8d4a851ead5882200c1e9fc20ebbee56c72370b85",
+   "sizeBytes": 65709,
+   "pageCount": 1,
+   "pageSize": {
+    "widthPt": 595.32,
+    "heightPt": 841.92
+   },
+   "rotation": 0,
+   "pdfVersion": "1.6",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 53,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 12,
+     "/Tx": 41
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Einseitiger Meldevordruck."
+  },
+  {
+   "id": "meldewesen-hamburg-anmeldung",
+   "family": "meldewesen",
+   "title": "Anmeldung bei der Meldebehörde (Hamburg)",
+   "publisher": "Freie und Hansestadt Hamburg – Dibis-Vordruck",
+   "sourcePage": "https://www.hamburg.de/service/info/111114661/",
+   "downloadUrl": "https://fhh1.hamburg.de/Dibis/vordr/6700-13-barrierefrei_10-20.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "nicht angegeben",
+   "templateLineage": "hamburg-meldewesen",
+   "split": "holdout",
+   "localPath": "meldewesen/hamburg-anmeldung-meldebehoerde.pdf",
+   "sha256": "1b726d4fb38687c9a8a5ed4c4da9453d6ec744fac3c12b6cee4141503288698c",
+   "sizeBytes": 796661,
+   "pageCount": 3,
+   "pageSize": {
+    "widthPt": 599.56,
+    "heightPt": 839.56
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 248,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 59,
+     "/Tx": 189
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Dibis-Vordruck 6700-13, barrierefreie Fassung."
+  },
+  {
+   "id": "rente-r0100-versichertenrente",
+   "family": "rente",
+   "title": "Antrag auf Versichertenrente (R0100)",
+   "publisher": "Deutsche Rentenversicherung Bund",
+   "sourcePage": "https://www.deutsche-rentenversicherung.de/DRV/DE/Online-Services/Formularsuche/formularsuche.html",
+   "downloadUrl": "https://www.deutsche-rentenversicherung.de/SharedDocs/Formulare/DE/_pdf/R0100.pdf?__blob=publicationFile&v=25",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "R0100-00 (2025)",
+   "templateLineage": "drv-formularsatz",
+   "split": "validation",
+   "localPath": "rente/rente-r0100-versichertenrente.pdf",
+   "sha256": "3e5862da461db4faa2505a15931bae9ceaa89dd6f059fd1168122a342eec53cd",
+   "sizeBytes": 1163481,
+   "pageCount": 22,
+   "pageSize": {
+    "widthPt": 595.22,
+    "heightPt": 842.0
+   },
+   "rotation": 0,
+   "pdfVersion": "1.6",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 495,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 217,
+     "/Tx": 278
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Hauptantrag Versichertenrente."
+  },
+  {
+   "id": "rente-r0110-umwandlungsantrag",
+   "family": "rente",
+   "title": "Verkürzter Antrag auf Versichertenrente / Umwandlungsantrag (R0110)",
+   "publisher": "Deutsche Rentenversicherung Bund",
+   "sourcePage": "https://www.deutsche-rentenversicherung.de/DRV/DE/Online-Services/Formularsuche/formularsuche.html",
+   "downloadUrl": "https://www.deutsche-rentenversicherung.de/SharedDocs/Formulare/DE/_pdf/R0110.pdf?__blob=publicationFile&v=25",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "R0110-00 (2025)",
+   "templateLineage": "drv-formularsatz",
+   "split": "validation",
+   "localPath": "rente/rente-r0110-umwandlungsantrag.pdf",
+   "sha256": "c0ace6a8d5ee75c37ff5da6aedd3b7692d13b7e0bec76eb2d66b837e21e9c6a9",
+   "sizeBytes": 1047974,
+   "pageCount": 18,
+   "pageSize": {
+    "widthPt": 595.22,
+    "heightPt": 842.0
+   },
+   "rotation": 0,
+   "pdfVersion": "1.6",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 380,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 172,
+     "/Tx": 208
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Umwandlungsantrag."
+  },
+  {
+   "id": "rente-v0100-kontenklaerung",
+   "family": "rente",
+   "title": "Antrag auf Kontenklärung (V0100)",
+   "publisher": "Deutsche Rentenversicherung Bund",
+   "sourcePage": "https://www.deutsche-rentenversicherung.de/DRV/DE/Online-Services/Formularsuche/formularsuche.html",
+   "downloadUrl": "https://www.deutsche-rentenversicherung.de/SharedDocs/Formulare/DE/_pdf/V0100.pdf?__blob=publicationFile&v=25",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "nicht angegeben",
+   "templateLineage": "drv-formularsatz",
+   "split": "validation",
+   "localPath": "rente/rente-v0100-kontenklaerung.pdf",
+   "sha256": "dc44df1b5c26ef63912c6d7e1798ef4842984a5420fcfe8d580d2715a03086af",
+   "sizeBytes": 646044,
+   "pageCount": 6,
+   "pageSize": {
+    "widthPt": 595.22,
+    "heightPt": 842.0
+   },
+   "rotation": 0,
+   "pdfVersion": "1.6",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 156,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 62,
+     "/Tx": 94
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Kontenklärungsantrag."
+  },
+  {
+   "id": "sozialhilfe-muenchen-anlage-unterhalt",
+   "family": "sozialhilfe",
+   "title": "Grundantrag SGB XII – Anlage Unterhaltspflichtige (München)",
+   "publisher": "Landeshauptstadt München – Sozialreferat",
+   "sourcePage": "https://stadt.muenchen.de/service/info/hilfe-zum-lebensunterhalt/10387547/n0/",
+   "downloadUrl": "https://stadt.muenchen.de/dam/Home/Stadtverwaltung/Sozialreferat/sozialamt/SH_Grundsicherung/Grundantrag-Teil-2-SGB-XII---Anlage-Unterhaltspflichtige.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "nicht angegeben",
+   "templateLineage": "muenchen-sgb12-grundantrag",
+   "split": "holdout",
+   "localPath": "sozialhilfe/sozialhilfe-muenchen-anlage-unterhalt.pdf",
+   "sha256": "fbfc5d866fc5a47403513148470bb848010fc455409b802182a66f16e3be62ba",
+   "sizeBytes": 167134,
+   "pageCount": 3,
+   "pageSize": {
+    "widthPt": 595.0,
+    "heightPt": 842.0
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 99,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 26,
+     "/Tx": 73
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Anlage zur SGB-XII-Serie."
+  },
+  {
+   "id": "sozialhilfe-muenchen-anlage-wohnung",
+   "family": "sozialhilfe",
+   "title": "Grundantrag SGB XII – Anlage weitere Personen in der Wohnung (München)",
+   "publisher": "Landeshauptstadt München – Sozialreferat",
+   "sourcePage": "https://stadt.muenchen.de/service/info/hilfe-zum-lebensunterhalt/10387547/n0/",
+   "downloadUrl": "https://stadt.muenchen.de/dam/Home/Stadtverwaltung/Sozialreferat/sozialamt/SH_Grundsicherung/Grundantrag-Teil-2-SGB-XII---Anlage-Weitere-Personen-in-meiner_unserer-Wohnung.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "nicht angegeben",
+   "templateLineage": "muenchen-sgb12-grundantrag",
+   "split": "holdout",
+   "localPath": "sozialhilfe/sozialhilfe-muenchen-anlage-wohnung.pdf",
+   "sha256": "c5745e12440438f671da94908464ff506aa9ffed7640f128f43f6d5126da1f75",
+   "sizeBytes": 432922,
+   "pageCount": 5,
+   "pageSize": {
+    "widthPt": 595.0,
+    "heightPt": 842.0
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 231,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 140,
+     "/Tx": 91
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Anlage zur SGB-XII-Serie."
+  },
+  {
+   "id": "sozialhilfe-muenchen-sgb12-teil1",
+   "family": "sozialhilfe",
+   "title": "Grundantrag SGB XII – Teil 1 (Grunddatenblatt, München)",
+   "publisher": "Landeshauptstadt München – Sozialreferat",
+   "sourcePage": "https://stadt.muenchen.de/service/info/hilfe-zum-lebensunterhalt/10387547/n0/",
+   "downloadUrl": "https://stadt.muenchen.de/dam/Home/Stadtverwaltung/Sozialreferat/sozialamt/SH_Grundsicherung/Grundantrag-Teil-1---SGB-XII-(Grunddatenblatt).pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "nicht angegeben",
+   "templateLineage": "muenchen-sgb12-grundantrag",
+   "split": "holdout",
+   "localPath": "sozialhilfe/sozialhilfe-muenchen-sgb12-teil1.pdf",
+   "sha256": "2c99b1b05292ec1202b520c0d65f8cbbb6305099aeb01960882d84ee83956dd5",
+   "sizeBytes": 229512,
+   "pageCount": 2,
+   "pageSize": {
+    "widthPt": 595.0,
+    "heightPt": 842.0
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 89,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 12,
+     "/Tx": 77
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "SGB-XII-Grundantrag-Serie."
+  },
+  {
+   "id": "sozialhilfe-muenchen-sgb12-teil2",
+   "family": "sozialhilfe",
+   "title": "Grundantrag SGB XII – Teil 2 (München)",
+   "publisher": "Landeshauptstadt München – Sozialreferat",
+   "sourcePage": "https://stadt.muenchen.de/service/info/hilfe-zum-lebensunterhalt/10387547/n0/",
+   "downloadUrl": "https://stadt.muenchen.de/dam/Home/Stadtverwaltung/Sozialreferat/sozialamt/SH_Grundsicherung/Grundantrag-Teil-2---3.-Kapitel-SGB-XII.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "nicht angegeben",
+   "templateLineage": "muenchen-sgb12-grundantrag",
+   "split": "holdout",
+   "localPath": "sozialhilfe/sozialhilfe-muenchen-sgb12-teil2.pdf",
+   "sha256": "8e39600f5915e5d9819c629ea25fb65a6aa598f79d438c1450cbe92c6b066db3",
+   "sizeBytes": 666870,
+   "pageCount": 15,
+   "pageSize": {
+    "widthPt": 595.0,
+    "heightPt": 842.0
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 330,
+    "filledWidgetValues": 1,
+    "fieldTypes": {
+     "/Btn": 161,
+     "/Tx": 169
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 1,
+    "filledValueKinds": [
+     "checkbox-default"
+    ],
+    "textLayerPersonalData": false,
+    "note": "Non-empty AcroForm values are document defaults or calculated zeros, not personal data."
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Vordruck-Default chk_22_ja=/Yes; keine Personendaten."
+  },
+  {
+   "id": "steuer-est1a-2024",
+   "family": "steuer",
+   "title": "Hauptvordruck ESt 1 A 2024 – Einkommensteuererklärung",
+   "publisher": "Stadt Schwäbisch Hall (kommunaler Download des amtlichen BMF-Vordrucks)",
+   "sourcePage": "https://www.schwaebisch-hall.de/content/dam/dambsh/bsh/foerderungen/bausparf%C3%B6rderung/arbeitnehmersparzulage/ESt_1_A_2024.pdf",
+   "downloadUrl": "https://www.schwaebisch-hall.de/content/dam/dambsh/bsh/foerderungen/bausparf%C3%B6rderung/arbeitnehmersparzulage/ESt_1_A_2024.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "2024 (Formularcode 2024ESt1A012NET)",
+   "templateLineage": "bmf-est1a-2024",
+   "split": "validation",
+   "localPath": "steuer/steuer-est1a-2024-schwaebisch-hall.pdf",
+   "sha256": "9c3805e8d0c6903ed64a87d444b8a6cc89c6071b490ff92d25d9382f29e2d8c6",
+   "sizeBytes": 68351,
+   "pageCount": 2,
+   "pageSize": {
+    "widthPt": 595.28,
+    "heightPt": 841.89
+   },
+   "rotation": 0,
+   "pdfVersion": "1.4",
+   "acroForm": {
+    "present": false,
+    "fieldCount": 0,
+    "filledWidgetValues": 0,
+    "fieldTypes": {}
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Vollständiger amtlicher Vordruck (endet mit Unterschrift/Datenschutzhinweis); Publisher-Original über BFINV nur als HTML-Formularserver verfügbar. Kommunale Bereitstellung, kein BMF-Dateidownload."
+  },
+  {
+   "id": "wohngeld-bayern-mietzuschuss",
+   "family": "wohngeld",
+   "title": "Antrag auf Wohngeld – Mietzuschuss (Bayern)",
+   "publisher": "Bayerisches Staatsministerium für Wohnen, Bau und Verkehr",
+   "sourcePage": "https://stadt.muenchen.de/service/info/fachbereich-wohngeld/10245406/",
+   "downloadUrl": "https://www.stmb.bayern.de/assets/stmi/wohnen/wohngeld/35_mz_antrag_bildschirm.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand Januar 2023",
+   "templateLineage": "bayern-wohngeld",
+   "split": "validation",
+   "localPath": "wohngeld/wohngeld-bayern-mietzuschuss-antrag.pdf",
+   "sha256": "35a760c0c3b4a6ab5b97e6e1a93310b01e0400c21c23af45f243e24c6970cfb2",
+   "sizeBytes": 770414,
+   "pageCount": 8,
+   "pageSize": {
+    "widthPt": 595.32,
+    "heightPt": 841.92
+   },
+   "rotation": 0,
+   "pdfVersion": "1.6",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 387,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 204,
+     "/Tx": 183
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Fundort über die Münchner Servicepage; Datei liegt auf stmb.bayern.de."
+  },
+  {
+   "id": "wohngeld-bayern-verdienstbescheinigung",
+   "family": "wohngeld",
+   "title": "Verdienstbescheinigung (Wohngeld, Bayern)",
+   "publisher": "Bayerisches Staatsministerium für Wohnen, Bau und Verkehr",
+   "sourcePage": "https://stadt.muenchen.de/service/info/fachbereich-wohngeld/10245406/",
+   "downloadUrl": "https://www.stmb.bayern.de/assets/stmi/wohnen/wohngeld/iic5_verdienstbescheinigung_wohngeld_bildschirm.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "Stand Januar 2012",
+   "templateLineage": "bayern-wohngeld",
+   "split": "validation",
+   "localPath": "wohngeld/wohngeld-bayern-verdienstbescheinigung.pdf",
+   "sha256": "e3a6fa4016c9a90103f8341c92f13a025bdbf4f308b0aa484f0e67bacb10e2d1",
+   "sizeBytes": 671496,
+   "pageCount": 2,
+   "pageSize": {
+    "widthPt": 595.22,
+    "heightPt": 842.0
+   },
+   "rotation": 0,
+   "pdfVersion": "1.6",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 139,
+    "filledWidgetValues": 5,
+    "fieldTypes": {
+     "/Btn": 28,
+     "/Tx": 111
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 5,
+    "filledValueKinds": [
+     "calculated-zero"
+    ],
+    "textLayerPersonalData": false,
+    "note": "Non-empty AcroForm values are document defaults or calculated zeros, not personal data."
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Vordruck-Defaults in Summenfeldern (0)."
+  },
+  {
+   "id": "wohngeld-berlin-lastenzuschuss",
+   "family": "wohngeld",
+   "title": "Wohngeldantrag für den Lastenzuschuss (Berlin, WoGG)",
+   "publisher": "Land Berlin – Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen",
+   "sourcePage": "https://www.berlin.de/sen/stadt/service/formularcenter/bereich-wohnen/",
+   "downloadUrl": "https://www.berlin.de/sen/stadt/_assets/service/formular-center/bereich-wohnen/bauwohnwog1-2.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "nicht angegeben",
+   "templateLineage": "berlin-wohngeld-wog1",
+   "split": "validation",
+   "localPath": "wohngeld/wog1-2.pdf",
+   "sha256": "4f578e74a30974f657e1227a98b1b509c7c4897e0ad4ccf01e6a866d7477e6c8",
+   "sizeBytes": 5639634,
+   "pageCount": 14,
+   "pageSize": {
+    "widthPt": 595.32,
+    "heightPt": 841.92
+   },
+   "rotation": 0,
+   "pdfVersion": "1.7",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 477,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 145,
+     "/Tx": 332
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Berliner Landesvordruck."
+  },
+  {
+   "id": "wohngeld-berlin-mietzuschuss",
+   "family": "wohngeld",
+   "title": "Wohngeldantrag für den Mietzuschuss (Berlin, WoGG)",
+   "publisher": "Land Berlin – Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen",
+   "sourcePage": "https://www.berlin.de/sen/stadt/service/formularcenter/bereich-wohnen/",
+   "downloadUrl": "https://www.berlin.de/sen/stadt/_assets/service/formular-center/bereich-wohnen/bauwohnwog1-1.pdf",
+   "retrievedAt": "2026-12-03",
+   "httpStatus": 200,
+   "version": "nicht angegeben",
+   "templateLineage": "berlin-wohngeld-wog1",
+   "split": "validation",
+   "localPath": "wohngeld/wog1-1.pdf",
+   "sha256": "ff73f6d22575079b4c6091433b52e5baebbad1f52e50f94ffe87935adfdba744",
+   "sizeBytes": 4796439,
+   "pageCount": 11,
+   "pageSize": {
+    "widthPt": 595.32,
+    "heightPt": 841.92
+   },
+   "rotation": 0,
+   "pdfVersion": "1.4",
+   "acroForm": {
+    "present": true,
+    "fieldCount": 434,
+    "filledWidgetValues": 0,
+    "fieldTypes": {
+     "/Btn": 139,
+     "/Tx": 295
+    }
+   },
+   "blankEvidence": {
+    "filledWidgetValues": 0,
+    "filledValueKinds": [],
+    "textLayerPersonalData": false
+   },
+   "terms": {
+    "download": "official public blank form, free of charge",
+    "license": "not-stated",
+    "legalBasis": "amtliches Werk, § 5 UrhG (assessment only, not legal advice)",
+    "clearance": "pending-owner-confirmation"
+   },
+   "verification": {
+    "sha256": true,
+    "sizeBytes": true,
+    "pageCount": true,
+    "blankValues": true
+   },
+   "notes": "Berliner Landesvordruck; 504er Formulare betreffen WBS und sind ausgeschlossen."
+  }
+ ],
+ "exclusions": {
+  "count": 8,
+  "items": [
+   {
+    "title": "Antrag auf Elterngeld (Bayern)",
+    "reason": "Near-identical Variante des einheitlichen Elterngeldantrags; Brandenburg-Fassung gezählt, keine unabhängige Vorlage.",
+    "sha256": "38d97717d77b1a38706a16fdc9c36c5bd265ae5c89623ae64ab88165ee6e4c54",
+    "pageCount": 32
+   },
+   {
+    "title": "Vordruck 125 – Merkblatt ehrenamtliche Richter",
+    "reason": "Merkblatt, kein Formular.",
+    "sha256": "5253c06ad08bd336bec951de70ea8b882f582b61206a2727d64dceabe0a3dc38",
+    "pageCount": 2
+   },
+   {
+    "title": "BauWohn 504 – Einkommenserklärung",
+    "reason": "Wohnberechtigungsschein (WBS), nicht Wohngeld; außerhalb des Zielfamilien-Sets.",
+    "sha256": "543d19ec03ccd0be5b4fbf8965ff9df558346161bf61db5e7b99cf330d524fd7",
+    "pageCount": 5
+   },
+   {
+    "title": "A7400 – Internetformular Versichertenrente",
+    "reason": "Ältere Internetformular-Variante desselben Rentenantrags (R0100 gezählt); near-duplicate/older version.",
+    "sha256": "58308dd9dc36b0f5ebda28137658a93ef90f434941e3c03a9753baa53b67d2f7",
+    "pageCount": 20
+   },
+   {
+    "title": "Vordruck 124 – Merkblatt für Schöffen",
+    "reason": "Merkblatt, kein Formular.",
+    "sha256": "68d651ff35995a15b93ed973e058e4c5b28c553f9872eb646e044ae251ad8ba7",
+    "pageCount": 4
+   },
+   {
+    "title": "BauWohn 504 – Hinweise",
+    "reason": "Hinweisblatt, kein Formular.",
+    "sha256": "77ad559f7b053ee4d0989bf9954e14385fbe413d5c99f2ad0563b86e5e30b917",
+    "pageCount": 3
+   },
+   {
+    "title": "R0101 – Erläuterungen zum Versichertenrentenantrag",
+    "reason": "Erläuterungen, kein Formular.",
+    "sha256": "bd654490e9bd667d8e73a38ea8c96cd5d5a8d9305e77138ac30761c1a6f9af6a",
+    "pageCount": 27
+   },
+   {
+    "title": "BauWohn 504a – Einkommensbescheinigung",
+    "reason": "Wohnberechtigungsschein (WBS), nicht Wohngeld; außerhalb des Zielfamilien-Sets.",
+    "sha256": "ed31b09f136a3f1e571f36aa98c4d76ae4d411172a119e07f69ce624cbaeeb1f",
+    "pageCount": 2
+   }
+  ]
+ },
+ "rightsNotice": "All forms are official public blank downloads. No explicit open-data licence was confirmed; § 5 UrhG is an assessment, not legal advice. Owner clearance is pending and no PDF is committed.",
+ "limitations": [
+  "Steuer is represented by one municipal copy (Stadt Schwäbisch Hall) of the official ESt 1 A 2024; BFINV and other official PDF endpoints were unavailable on 2026-12-03.",
+  "Rights clearance by the owner is pending. The § 5 UrhG classification is an assessment, not legal advice. PDFs remain host-local and are not committed.",
+  "BAföG Formblatt 1 contains an official MUSTER example page with fictional names (Musterstadt/Mustermann); it contains no real personal data.",
+  "Four forms contain non-empty AcroForm defaults only: calculated zero sums, a form date placeholder and one checkbox preselection. No filled personal data is present.",
+  "One PDF (Kindergeld KG14) makes qpdf exit with a warning ('input stream is complete but output may still be valid'); pdfinfo and mutool read it consistently and the checksum is stable.",
+  "No page-by-page visual review of every page was performed. Blank evidence rests on official download sources, the text layer and empty/default AcroForm values.",
+  "Kindergeld and Elterngeld are counted as separate families (11); the issue treats them as one family (10 in issue sense).",
+  "The manifest holds metadata only. It contains no ground-truth field rectangles, and the productive raster/recognition path never receives reference coordinates."
+ ],
+ "noGroundTruth": true,
+ "noPersonalData": true
+}
