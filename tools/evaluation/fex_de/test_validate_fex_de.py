@@ -261,6 +261,22 @@ class SourceValidationTests(unittest.TestCase):
         errors = validator.validate_sources(sources_catalog(source))
         self.assertTrue(any("authorityLevel" in error for error in errors))
 
+    def test_metadata_only_cannot_claim_full_text_inspection(self):
+        source = base_source()
+        source["location"]["accessStatus"] = "metadata_only"
+        source["access"]["status"] = "metadata_only"
+        source["access"]["fullTextInspected"] = True
+        errors = validator.validate_sources(sources_catalog(source))
+        self.assertTrue(any("fullTextInspected" in error for error in errors))
+
+    def test_abstract_only_cannot_claim_full_text_inspection(self):
+        source = base_source()
+        source["location"]["accessStatus"] = "abstract_only"
+        source["access"]["status"] = "abstract_only"
+        source["access"]["fullTextInspected"] = True
+        errors = validator.validate_sources(sources_catalog(source))
+        self.assertTrue(any("fullTextInspected" in error for error in errors))
+
 
 class RuleValidationTests(unittest.TestCase):
     def assert_valid(self, rule, sources=None):

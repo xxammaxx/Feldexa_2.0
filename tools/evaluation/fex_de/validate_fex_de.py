@@ -387,6 +387,12 @@ def validate_sources(catalog: object) -> list[str]:
                     f"{apath}.fullTextInspected",
                     "must be false when access.status is blocked",
                 )
+            if _is_enum(status, {"metadata_only", "abstract_only"}) and inspected is not False:
+                _error(
+                    errors,
+                    f"{apath}.fullTextInspected",
+                    "must be false when access.status is metadata_only or abstract_only",
+                )
             if (
                 isinstance(location, dict)
                 and isinstance(location.get("accessStatus"), str)

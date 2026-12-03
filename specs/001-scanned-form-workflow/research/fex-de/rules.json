@@ -178,9 +178,10 @@
       "corpusVersion": null,
       "hardGate": false,
       "derivedFrom": [
+        "iso-216-2007",
         "iso-32000-1-2008"
       ],
-      "rationale": "210 mm x 72 / 25.4 = 595.2755905511812 pt. Page display space remains in points; the 1/8 pt grid is applied only when a field rectangle is persisted, not to the page size itself."
+      "rationale": "210 mm x 72 / 25.4 = 595.2755905511812 pt. Page display space remains in points. Only machine suggestion rectangles use the 1/8 pt grid, before suggestion ids and conflicts are computed; persisted or confirmed-field geometry is never quantized, and serialization rounds to 3 decimals."
     },
     {
       "ruleId": "fex-de.page.a4-height-pt",
@@ -208,6 +209,7 @@
       "corpusVersion": null,
       "hardGate": false,
       "derivedFrom": [
+        "iso-216-2007",
         "iso-32000-1-2008"
       ],
       "rationale": "297 mm x 72 / 25.4 = 841.8897637795276 pt. Derived only; the page display box is still read from the PDF, not assumed."
@@ -321,7 +323,7 @@
       "ruleId": "fex-de.scan.quality-control",
       "sourceId": "bsi-tr-03138-1-5",
       "sourceVersion": "2024-11-21",
-      "sourceLocation": "A.SC.8 Qualitaetssicherung der Scanprodukte",
+      "sourceLocation": "A.SC.8 Qualitätssicherung der Scanprodukte",
       "authorityLevel": "TECHNICAL_STANDARD",
       "applicability": {
         "scope": "scan",
