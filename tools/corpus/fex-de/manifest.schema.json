@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://feldexa.invalid/schemas/fex-de-corpus-manifest-1.0.0.schema.json",
+  "title": "Feldexa FEX-DE reference corpus manifest 1.0.0",
+  "description": "Frozen, versioned metadata manifest for the FEX-DE pilot corpus of official German blank authority forms. The PDFs stay host-local; this manifest records provenance, terms, checksums, page geometry and split membership only. It contains no ground-truth field geometry and no personal data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "corpusVersion",
+    "kind",
+    "freeze",
+    "storage",
+    "summary",
+    "splits",
+    "entries",
+    "rightsNotice",
+    "limitations",
+    "noGroundTruth",
+    "noPersonalData"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "corpusVersion": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "kind": { "const": "fex-de-reference-corpus-manifest" },
+    "description": { "type": "string", "minLength": 1 },
+    "freeze": { "$ref": "#/$defs/freeze" },
+    "storage": { "$ref": "#/$defs/storage" },
+    "summary": { "$ref": "#/$defs/summary" },
+    "splits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["development", "validation", "holdout"],
+      "properties": {
+        "development": { "$ref": "#/$defs/splitSummary" },
+        "validation": { "$ref": "#/$defs/splitSummary" },
+        "holdout": { "$ref": "#/$defs/splitSummary" }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/entry" }
+    },
+    "exclusions": { "$ref": "#/$defs/exclusions" },
+    "rightsNotice": { "type": "string", "minLength": 1 },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "noGroundTruth": { "const": true },
+    "noPersonalData": { "const": true }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https://\\S+$"
+    },
+    "pageSize": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["widthPt", "heightPt"],
+      "properties": {
+        "widthPt": { "type": "number", "exclusiveMinimum": 0 },
+        "heightPt": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "acroForm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["present", "fieldCount", "filledWidgetValues", "fieldTypes"],
+      "properties": {
+        "present": { "type": "boolean" },
+        "fieldCount": { "type": "integer", "minimum": 0 },
+        "filledWidgetValues": { "type": "integer", "minimum": 0 },
+        "fieldTypes": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^/[A-Za-z0-9]+$": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "blankEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "filledWidgetValues",
+        "filledValueKinds",
+        "textLayerPersonalData"
+      ],
+      "properties": {
+        "filledWidgetValues": { "type": "integer", "minimum": 0 },
+        "filledValueKinds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["calculated-zero", "date-default", "checkbox-default"]
+          }
+        },
+        "textLayerPersonalData": { "const": false },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "terms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["download", "license", "legalBasis", "clearance"],
+      "properties": {
+        "download": { "type": "string", "minLength": 1 },
+        "license": { "enum": ["not-stated"] },
+        "legalBasis": { "type": "string", "minLength": 1 },
+        "clearance": {
+          "enum": ["pending-owner-confirmation", "cleared"]
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256", "sizeBytes", "pageCount", "blankValues"],
+      "properties": {
+        "sha256": { "const": true },
+        "sizeBytes": { "const": true },
+        "pageCount": { "const": true },
+        "blankValues": { "const": true }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "family",
+        "title",
+        "publisher",
+        "sourcePage",
+        "downloadUrl",
+        "retrievedAt",
+        "httpStatus",
+        "version",
+        "templateLineage",
+        "split",
+        "localPath",
+        "sha256",
+        "sizeBytes",
+        "pageCount",
+        "pageSize",
+        "rotation",
+        "pdfVersion",
+        "acroForm",
+        "blankEvidence",
+        "terms",
+        "verification"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "family": {
+          "enum": [
+            "auslaender",
+            "bafoeg",
+            "buergergeld",
+            "elterngeld",
+            "justiz",
+            "kindergeld",
+            "meldewesen",
+            "rente",
+            "sozialhilfe",
+            "steuer",
+            "wohngeld"
+          ]
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "publisher": { "type": "string", "minLength": 1 },
+        "sourcePage": { "$ref": "#/$defs/url" },
+        "downloadUrl": { "$ref": "#/$defs/url" },
+        "retrievedAt": { "$ref": "#/$defs/date" },
+        "httpStatus": { "const": 200 },
+        "version": { "type": "string", "minLength": 1 },
+        "templateLineage": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "split": { "enum": ["development", "validation", "holdout"] },
+        "localPath": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]+/[A-Za-z0-9._-]+\\.pdf$"
+        },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "sizeBytes": { "type": "integer", "minimum": 1 },
+        "pageCount": { "type": "integer", "minimum": 1, "maximum": 500 },
+        "pageSize": { "$ref": "#/$defs/pageSize" },
+        "rotation": { "enum": [0, 90, 180, 270] },
+        "pdfVersion": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+$"
+        },
+        "acroForm": { "$ref": "#/$defs/acroForm" },
+        "blankEvidence": { "$ref": "#/$defs/blankEvidence" },
+        "terms": { "$ref": "#/$defs/terms" },
+        "verification": { "$ref": "#/$defs/verification" },
+        "notes": { "type": "string", "minLength": 1 }
+      }
+    },
+    "splitSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["purpose", "families", "count", "ids"],
+      "properties": {
+        "purpose": { "type": "string", "minLength": 1 },
+        "families": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "auslaender",
+              "bafoeg",
+              "buergergeld",
+              "elterngeld",
+              "justiz",
+              "kindergeld",
+              "meldewesen",
+              "rente",
+              "sozialhilfe",
+              "steuer",
+              "wohngeld"
+            ]
+          }
+        },
+        "count": { "type": "integer", "minimum": 0 },
+        "ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "freeze": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frozenAt",
+        "verifiedAt",
+        "baseCommit",
+        "status",
+        "verification"
+      ],
+      "properties": {
+        "frozenAt": { "$ref": "#/$defs/date" },
+        "verifiedAt": { "$ref": "#/$defs/date" },
+        "baseCommit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "status": {
+          "enum": ["frozen", "frozen-pending-rights-clearance"]
+        },
+        "verification": { "type": "string", "minLength": 1 },
+        "inventory": { "type": "string", "minLength": 1 }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "rootEnv", "pdfsInRepository"],
+      "properties": {
+        "kind": { "const": "host-local" },
+        "rootEnv": { "const": "FEX_DE_CORPUS_DIR" },
+        "pdfsInRepository": { "const": false },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "formCount",
+        "familyCount",
+        "pageCount",
+        "splitCounts",
+        "familyCounts",
+        "verifiedSha256",
+        "verifiedPageCounts",
+        "blankFormCount",
+        "minimumsMet"
+      ],
+      "properties": {
+        "formCount": { "type": "integer", "minimum": 1 },
+        "familyCount": { "type": "integer", "minimum": 1 },
+        "pageCount": { "type": "integer", "minimum": 1 },
+        "splitCounts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["development", "validation", "holdout"],
+          "properties": {
+            "development": { "type": "integer", "minimum": 0 },
+            "validation": { "type": "integer", "minimum": 0 },
+            "holdout": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "familyCounts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "verifiedSha256": { "type": "integer", "minimum": 0 },
+        "verifiedPageCounts": { "type": "integer", "minimum": 0 },
+        "blankFormCount": { "type": "integer", "minimum": 0 },
+        "minimumsMet": { "const": true }
+      }
+    },
+    "exclusions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "items"],
+      "properties": {
+        "count": { "type": "integer", "minimum": 0 },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "reason", "sha256", "pageCount"],
+            "properties": {
+              "title": { "type": "string", "minLength": 1 },
+              "reason": { "type": "string", "minLength": 1 },
+              "sha256": { "$ref": "#/$defs/sha256" },
+              "pageCount": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}
