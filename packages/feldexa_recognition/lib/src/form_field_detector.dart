@@ -282,6 +282,7 @@ final class FormFieldCandidate {
     required this.inkFraction,
     required this.componentAreaPx,
     required this.collapsedDuplicateCount,
+    required this.surface,
   });
 
   /// Stable id `f_p<page>_<ordinal>` in deterministic reading order.
@@ -320,12 +321,17 @@ final class FormFieldCandidate {
   /// Number of overlapping/nested components collapsed into this one.
   final int collapsedDuplicateCount;
 
+  /// Where the mask component came from (diagnostic; never a suggestion
+  /// field).
+  final FieldSurface surface;
+
   /// A report-ready summary.
   Map<String, Object?> toJson() => <String, Object?>{
     'id': id,
     'pageIndex': pageIndex,
     'kind': kind.name,
     'evidence': evidence.name,
+    'surface': surface.name,
     'rect': <String, double>{
       'x': rect.x,
       'y': rect.y,
@@ -730,6 +736,16 @@ final class FormFieldDetector {
           (0.45 * mask.assessment.contrast + 0.35 * fillTerm + 0.20 * cleanTerm)
               .clamp(0.0, 0.99);
 
+      // Surface provenance is recorded once per component from the compact
+      // region list; it is diagnostic and never changes a threshold.
+      final FieldSurface surface = mask.surfaceAt(
+        PixelRect.fromLTRB(
+          component.minX,
+          component.minY,
+          component.maxX + 1,
+          component.maxY + 1,
+        ),
+      );
       measurements.add(
         _Measurement(
           leftPt: emittedLeftPt,
@@ -746,6 +762,7 @@ final class FormFieldDetector {
           componentAreaPx: component.pixelCount,
           scanOrder: component.label,
           uncertain: confidence < config.uncertaintyConfidence,
+          surface: surface,
         ),
       );
     }
@@ -908,6 +925,7 @@ final class FormFieldDetector {
       componentAreaPx: 0,
       scanOrder: scanOrder,
       uncertain: false,
+      surface: FieldSurface.native,
     );
   }
 
@@ -1329,6 +1347,7 @@ final class _Measurement {
     required this.componentAreaPx,
     required this.scanOrder,
     required this.uncertain,
+    required this.surface,
   });
 
   final double leftPt;
@@ -1345,6 +1364,7 @@ final class _Measurement {
   final int componentAreaPx;
   final int scanOrder;
   final bool uncertain;
+  final FieldSurface surface;
   int collapsedDuplicateCount = 0;
 
   FormFieldCandidate toCandidate({
@@ -1389,6 +1409,7 @@ final class _Measurement {
       inkFraction: inkFraction,
       componentAreaPx: componentAreaPx,
       collapsedDuplicateCount: collapsedDuplicateCount,
+      surface: surface,
     );
   }
 }
