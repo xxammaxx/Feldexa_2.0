@@ -198,6 +198,7 @@ library;
 
 import 'dart:math' as math;
 
+import 'document_typography.dart';
 import 'form_field_detector.dart';
 import 'geometry_detector.dart';
 import 'keyword_lexicon.dart';
@@ -235,6 +236,9 @@ final class FieldTypingConfig {
     this.ambiguousConfidenceFactor = 0.5,
     this.alignmentBonus = 0.15,
     this.inlineSignatureCaptionMaxGapPt = 4.0,
+    this.maxSameRowLabelGapPt = double.infinity,
+    this.minLabelHeightPt = 0,
+    this.maxLabelHeightPt = double.infinity,
   }) : assert(minLabelConfidence >= 0 && minLabelConfidence <= 1),
        assert(maxGapHeightFactor > 0),
        assert(rowOverlapFraction > 0 && rowOverlapFraction <= 1),
@@ -243,7 +247,10 @@ final class FieldTypingConfig {
        assert(ambiguityScoreMargin >= 0),
        assert(ambiguousConfidenceFactor >= 0 && ambiguousConfidenceFactor <= 1),
        assert(alignmentBonus >= 0),
-       assert(inlineSignatureCaptionMaxGapPt >= 0);
+       assert(inlineSignatureCaptionMaxGapPt >= 0),
+       assert(maxSameRowLabelGapPt >= 0),
+       assert(minLabelHeightPt >= 0),
+       assert(maxLabelHeightPt >= minLabelHeightPt);
 
   /// Minimum OCR confidence for a label observation to be credible.
   final double minLabelConfidence;
@@ -279,8 +286,56 @@ final class FieldTypingConfig {
   /// same column cannot shadow it.
   final double inlineSignatureCaptionMaxGapPt;
 
+  /// Largest same-row horizontal gap for a left/right label.
+  ///
+  /// A printed label is adjacent to its field; text further away on the same
+  /// row is another cell's content. `infinity` means the historical unbounded
+  /// rule.
+  final double maxSameRowLabelGapPt;
+
+  /// Smallest credible label line height in points.
+  ///
+  /// Below this height an OCR line is a glyph fragment or a decoration, not a
+  /// caption.
+  final double minLabelHeightPt;
+
+  /// Largest credible label line height in points.
+  ///
+  /// Above this height an OCR line is a title, a stamp or a rotated block, not
+  /// a field caption.
+  final double maxLabelHeightPt;
+
   /// The production configuration.
   static const FieldTypingConfig production = FieldTypingConfig();
+
+  /// Returns this configuration with the typographic thresholds calibrated to
+  /// the page's measured [DocumentTypography].
+  ///
+  /// A page whose text did not yield a measurement (fewer than three body
+  /// lines) keeps this configuration unchanged, so sparse or synthetic pages
+  /// retain the historical absolute geometry exactly. Nothing here depends on
+  /// a form id, a page number, a label text or a coordinate.
+  FieldTypingConfig calibrated(DocumentTypography typography) {
+    if (!typography.isMeasured) {
+      return this;
+    }
+    final double lineHeight = typography.lineHeightPt;
+    return FieldTypingConfig(
+      minLabelConfidence: minLabelConfidence,
+      maxGapHeightFactor: maxGapHeightFactor,
+      rowOverlapFraction: rowOverlapFraction,
+      columnOverlapFraction: columnOverlapFraction,
+      rowTolerancePt: (lineHeight * DocumentTypography.rowToleranceFactor)
+          .clamp(1.0, 3.0),
+      ambiguityScoreMargin: ambiguityScoreMargin,
+      ambiguousConfidenceFactor: ambiguousConfidenceFactor,
+      alignmentBonus: alignmentBonus,
+      inlineSignatureCaptionMaxGapPt: (lineHeight * 0.6).clamp(2.0, 6.0),
+      maxSameRowLabelGapPt: lineHeight * DocumentTypography.sameRowReachFactor,
+      minLabelHeightPt: lineHeight * DocumentTypography.minLabelHeightFactor,
+      maxLabelHeightPt: lineHeight * DocumentTypography.maxLabelHeightFactor,
+    );
+  }
 }
 
 /// The assignment and type derived for one frozen candidate.
@@ -461,28 +516,46 @@ final class FieldTyping {
       pageHeightPt: pageHeightPt,
     );
 
+    // Document-intrinsic typographic calibration (T02). The page's OCR line
+    // boxes measure the body line height, character advance and line pitch;
+    // the typing thresholds are then expressed in those units instead of
+    // absolute points. Sparse pages keep the historical configuration.
+    final DocumentTypography typography = DocumentTypography.estimate(
+      observations,
+    );
+    final FieldTypingConfig effectiveConfig = config.calibrated(typography);
+
     final double? singleLineMedianHeightPt = _singleLineMedianHeight(
       observations,
-      config,
+      effectiveConfig,
     );
     final List<List<_RankedLabel>> ranked = <List<_RankedLabel>>[
       for (final FormFieldCandidate candidate in candidates)
-        _rank(candidate, observations, candidates, config),
+        _rank(candidate, observations, candidates, effectiveConfig),
     ];
     final List<bool> ambiguous = <bool>[
       for (int index = 0; index < candidates.length; index++)
-        _isAmbiguous(ranked[index], config),
+        _isAmbiguous(ranked[index], effectiveConfig),
     ];
     final List<bool> conflicting = <bool>[
       for (int index = 0; index < candidates.length; index++)
-        _hasPositionConflict(ranked[index], config),
+        _hasPositionConflict(ranked[index], effectiveConfig),
     ];
     final List<_RankedLabel?> owned = _resolveOwnership(
       candidates,
       ranked,
-      config,
+      effectiveConfig,
     );
-    _shareColumnHeaders(candidates, observations, owned, config);
+    _shareColumnHeaders(candidates, observations, owned, effectiveConfig);
+    for (int index = 0; index < owned.length; index++) {
+      owned[index] = _joinTypographicContinuation(
+        owned[index],
+        candidates[index],
+        observations,
+        typography,
+        effectiveConfig,
+      );
+    }
 
     final List<FieldAssignment> fields = <FieldAssignment>[
       for (int index = 0; index < candidates.length; index++)
@@ -493,7 +566,7 @@ final class FieldTyping {
           conflict: owned[index] != null && conflicting[index],
           observations: observations,
           singleLineMedianHeightPt: singleLineMedianHeightPt,
-          config: config,
+          config: effectiveConfig,
         ),
     ];
 
@@ -557,6 +630,13 @@ final class FieldTyping {
       final String text = observation.text.trim();
       if (text.isEmpty ||
           observation.ocrConfidence + 1e-9 < config.minLabelConfidence) {
+        continue;
+      }
+      // A line outside the document's label type scale is not a caption: a
+      // tiny fragment is ink noise and a line much taller than body text is a
+      // title or a stamp. The bounds are measured from the page's own lines.
+      if (observation.rect.height + 1e-9 < config.minLabelHeightPt ||
+          observation.rect.height - 1e-9 > config.maxLabelHeightPt) {
         continue;
       }
       if (_isBareDateMask(text)) {
@@ -677,7 +757,9 @@ final class FieldTyping {
     if (labelRight <= field.x + config.rowTolerancePt &&
         verticalOverlap + 1e-9 >= config.rowOverlapFraction * shorterHeight) {
       final double gap = math.max(0, field.x - labelRight);
-      return ranked(FieldLabelPosition.left, gap);
+      if (gap <= config.maxSameRowLabelGapPt + 1e-9) {
+        return ranked(FieldLabelPosition.left, gap);
+      }
     }
 
     // 2. Directly above in the field's column.
@@ -698,7 +780,9 @@ final class FieldTyping {
         label.x + 1e-9 < optionZoneEnd &&
         verticalOverlap + 1e-9 >= config.rowOverlapFraction * shorterHeight) {
       final double gap = math.max(0, label.x - fieldRight);
-      return ranked(FieldLabelPosition.right, gap);
+      if (gap <= config.maxSameRowLabelGapPt + 1e-9) {
+        return ranked(FieldLabelPosition.right, gap);
+      }
     }
 
     // 4. Below, the last choice. A checkbox's option is never captioned below
@@ -890,6 +974,149 @@ final class FieldTyping {
       }
     }
     return false;
+  }
+
+  /// Joins one typographic continuation line onto an owned label.
+  ///
+  /// A wrapped caption is printed as two OCR lines in the same column, with
+  /// the second line starting in lowercase (or continuing a hyphenated word).
+  /// The line boxes measure the page's line height and character advance; the
+  /// continuation must be vertically adjacent within the measured line
+  /// rhythm, share the label's column, and sit outside the field itself. This
+  /// keeps option rows and unrelated paragraphs from merging.
+  static _RankedLabel? _joinTypographicContinuation(
+    _RankedLabel? label,
+    FormFieldCandidate candidate,
+    List<LabelObservation> observations,
+    DocumentTypography typography,
+    FieldTypingConfig config,
+  ) {
+    if (label == null) {
+      return null;
+    }
+    final double lineHeight = typography.isMeasured
+        ? typography.lineHeightPt
+        : label.rect.height;
+    if (!lineHeight.isFinite || lineHeight <= 0) {
+      return null;
+    }
+    final double labelBottom = label.rect.y + label.rect.height;
+    final double leftTolerance = typography.isMeasured
+        ? typography.charAdvancePt * 1.5
+        : label.rect.height * 0.75;
+    _RankedLabel? joined;
+    int? joinedIndex;
+    double? joinedGap;
+    for (int index = 0; index < observations.length; index++) {
+      if (index == label.observationIndex) {
+        continue;
+      }
+      final LabelObservation observation = observations[index];
+      final String text = observation.text.trim();
+      if (text.isEmpty ||
+          observation.ocrConfidence + 1e-9 < config.minLabelConfidence) {
+        continue;
+      }
+      if (!_startsAsContinuation(text, label.text)) {
+        continue;
+      }
+      final DisplayRect rect = observation.rect;
+      if (rect.height + 1e-9 < lineHeight * 0.6 ||
+          rect.height - 1e-9 > lineHeight * 1.6) {
+        continue;
+      }
+      if ((rect.height - label.rect.height).abs() >
+          0.35 * math.max(rect.height, label.rect.height)) {
+        continue;
+      }
+      final double gap = rect.y - labelBottom;
+      if (gap < -0.2 * lineHeight || gap > 0.5 * lineHeight) {
+        continue;
+      }
+      final double overlap = _overlap(
+        label.rect.x,
+        label.rect.x + label.rect.width,
+        rect.x,
+        rect.x + rect.width,
+      );
+      if ((rect.x - label.rect.x).abs() > leftTolerance &&
+          overlap < 0.6 * math.min(label.rect.width, rect.width)) {
+        continue;
+      }
+      final double verticalIntersection = _overlap(
+        rect.y,
+        rect.y + rect.height,
+        candidate.rect.y,
+        candidate.rect.y + candidate.rect.height,
+      );
+      final double horizontalIntersection = _overlap(
+        rect.x,
+        rect.x + rect.width,
+        candidate.rect.x,
+        candidate.rect.x + candidate.rect.width,
+      );
+      if (verticalIntersection > 1e-9 && horizontalIntersection > 1e-9) {
+        continue; // text inside the field is content, not a continuation
+      }
+      if (joined != null) {
+        final double existingGap = joinedGap!;
+        if (gap > existingGap + 1e-9) {
+          continue;
+        }
+        if ((gap - existingGap).abs() <= 1e-9) {
+          final int existing = joinedIndex!;
+          if (rect.y > observations[existing].rect.y + 1e-9) {
+            continue;
+          }
+          if ((rect.y - observations[existing].rect.y).abs() <= 1e-9 &&
+              rect.x > observations[existing].rect.x + 1e-9) {
+            continue;
+          }
+          if ((rect.y - observations[existing].rect.y).abs() <= 1e-9 &&
+              (rect.x - observations[existing].rect.x).abs() <= 1e-9 &&
+              text.compareTo(observations[existing].text.trim()) >= 0) {
+            continue;
+          }
+        }
+      }
+      // Only the text is joined. The owned line stays the label rectangle, so
+      // a wrapped caption does not inflate the field's single-line reference
+      // and cannot flip a tall field from multiline to text.
+      joined = _RankedLabel(
+        observationIndex: label.observationIndex,
+        text: '${label.text} $text',
+        rect: label.rect,
+        confidence: label.confidence,
+        position: label.position,
+        gapPt: label.gapPt,
+        score: label.score,
+      );
+      joinedIndex = index;
+      joinedGap = gap;
+    }
+    return joined ?? label;
+  }
+
+  /// Whether [text] is the continuation of [previous].
+  ///
+  /// Lowercase starts are prose continuations; a trailing hyphen joins a word
+  /// split across lines. An uppercase start is a new caption or option and is
+  /// never merged.
+  static bool _startsAsContinuation(String text, String previous) {
+    if (previous.trimRight().endsWith('-') ||
+        previous.trimRight().endsWith('\u2010') ||
+        previous.trimRight().endsWith('\u2013')) {
+      return true;
+    }
+    if (text.isEmpty) {
+      return false;
+    }
+    final int first = text.runes.first;
+    if (first >= 0x61 && first <= 0x7a) {
+      return true;
+    }
+    // German lowercase umlauts and sharp s.
+    return first == 0xe4 || first == 0xf6 || first == 0xfc || first == 0xdf;
   }
 
   static double _gapShare(double gap, double maxGap) {
