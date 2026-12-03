@@ -5,8 +5,13 @@
 - Worktree: `fex-de-06-corpus`, branch `fex-de-06-corpus`
 - Base commit: `11aa5e0efcdc36ec721a760cd1191451a3b1904a` (T02 merged, PR #449)
 - Corpus: host-local under `run-tscn02hu/corpus/fex-de` (not committed)
-- Manifest: `tools/corpus/fex-de/manifest.json` (schema 1.0.0)
+- Manifest: `tools/corpus/fex-de/manifest.json` (schema 1.0.0 at the FEX-DE-06
+  freeze; re-frozen as schema 1.1.0 by the FEX-DE-06H hardening follow-up)
 - Provider disclosure: `SAME_PROVIDER` — deepseek/deepseek-flash
+- Report location: this report is committed at
+  `reports/fex-de/2026-12-03-fex-de-06-corpus.md`. `reports/fex-de/` is the
+  repository convention for FEX-DE run reports; host-local PDFs and run
+  artifacts remain outside the repository.
 
 ## Result
 
@@ -31,6 +36,10 @@ and **no personal data**, and no PDF is committed.
 | Verifier | PASS |
 | Tests | 32/32 pass |
 | Repository guards | 19/19 pass |
+
+The table records the FEX-DE-06 freeze. FEX-DE-06H later hardened the verifier,
+re-froze the manifest as schema 1.1.0, and raised the corpus suite to 45 tests;
+see `reports/fex-de/2026-12-03-fex-de-06h-hardening.md`.
 
 ## Method
 
@@ -61,7 +70,8 @@ and **no personal data**, and no PDF is committed.
    hash; all entries of each family and each template lineage lie in exactly one split
    (19 lineages).
 8. Checked provenance for every entry: HTTPS source page and HTTPS download URL, access date
-   `2026-12-03`, HTTP status 200. Eleven official publisher hosts are represented.
+   `2026-12-03`, HTTP status 200. The entries use eleven distinct download-URL hosts, ten
+   distinct source-page hosts, and twelve distinct hosts in the union.
 9. Built the manifest deterministically from the verified host files and proved that a
    regeneration is byte-identical.
 
@@ -322,7 +332,7 @@ manifest directory.
 ## Commands for independent re-run
 
 ```bash
-export FEX_DE_CORPUS_DIR=/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/corpus/fex-de
+export FEX_DE_CORPUS_DIR="<host-corpus-root>/corpus/fex-de"  # set to the local corpus root
 python3 tools/corpus/fex-de/verify_manifest.py
 python3 -m unittest tools/corpus/fex-de/test_verify_manifest.py tools/corpus/fex-de/test_extract_reference.py -v
 python3 tools/corpus/fex-de/extract_reference.py \

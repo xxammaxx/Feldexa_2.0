@@ -10,10 +10,16 @@ derived independently:
   ``..`` escape) and exists;
 * every SHA-256 and byte size is recomputed from the file bytes;
 * every page count agrees between poppler ``pdfinfo`` and ``qpdf``;
+* every page size, rotation and PDF version is re-derived with ``pdfinfo``;
+* provenance is re-validated (HTTPS source/download URLs, publisher, family
+  path, unique download URL) and every ``httpStatus`` is the recorded 200;
 * every AcroForm field count, filled-value count and filled-value kind agrees
-  with ``qpdf --json``; only form defaults (calculated zero, form date
-  placeholder, checkbox preselection) are allowed, so a filled personal form
-  fails;
+  with ``qpdf --json``; a calculated zero is accepted only after resolving its
+  ``/AA /C`` action and confirming ``AFSimple_Calculate``; a form filled with
+  text values fails;
+* the text layer and AcroForm values are re-scanned with ``pdftotext`` and the
+  shared pattern scanner; the recorded match counts/categories must match and
+  any ``personal-data`` match fails;
 * the manifest contains no ground-truth geometry keys or coordinate arrays and
   no personal-data keys or patterns;
 * ids, checksums, paths, titles, families and template lineages are unique
@@ -45,19 +51,28 @@ import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fex_de_common import (  # noqa: E402  (path bootstrap for script/test use)
     ALLOWED_VALUE_KINDS,
     SPLITS,
+    TEXT_SCAN_METHOD,
+    CalculationProbeError,
     classify_field_value,
+    field_calculation_action,
+    is_calculate_action,
+    is_numeric_zero,
+    scan_text_personal_data,
+    strip_unicode_prefix,
+    text_layer_evidence,
 )
 
 SCHEMA_PATH = Path(__file__).with_name("manifest.schema.json")
 DEFAULT_MANIFEST = Path(__file__).with_name("manifest.json")
 DEFAULT_MIN_FORMS = 50
 DEFAULT_MIN_FAMILIES = 5
-REQUIRED_TOOLS = ("pdfinfo", "qpdf")
+REQUIRED_TOOLS = ("pdfinfo", "pdftotext", "qpdf")
 
 # Exact, normalised key names. Substring matching would reject legitimate keys
 # such as ``pageCount`` or ``textLayerPersonalData``.
@@ -329,14 +344,8 @@ def _reject_geometry_and_personal(manifest: dict[str, Any]) -> None:
                     )
 
 
-def _parse_pages(output: str) -> int:
-    match = re.search(r"^Pages:\s*(\d+)\s*$", output, re.MULTILINE)
-    if not match:
-        raise VerificationError("pdfinfo output has no Pages field")
-    return int(match.group(1))
-
-
-def _page_count(pdf: Path) -> int:
+def _pdfinfo(pdf: Path) -> dict[str, Any]:
+    """Re-derive page count, first-page size, rotation and PDF version."""
     pdfinfo = shutil.which("pdfinfo")
     qpdf = shutil.which("qpdf")
     if not pdfinfo:
@@ -348,7 +357,18 @@ def _page_count(pdf: Path) -> int:
     )
     if info.returncode != 0:
         raise VerificationError(f"pdfinfo failed on {pdf}: {info.stderr.strip()}")
-    info_pages = _parse_pages(info.stdout)
+
+    pages = re.search(r"^Pages:\s*(\d+)\s*$", info.stdout, re.MULTILINE)
+    size = re.search(
+        r"^Page size:\s*([\d.]+)\s*x\s*([\d.]+)\s*pts",
+        info.stdout,
+        re.MULTILINE,
+    )
+    version = re.search(r"^PDF version:\s*([\d.]+)\s*$", info.stdout, re.MULTILINE)
+    rotation = re.search(r"^Page rot:\s*(\d+)\s*$", info.stdout, re.MULTILINE)
+    if not pages or not size or not version:
+        raise VerificationError(f"pdfinfo output is incomplete for {pdf}")
+    info_pages = int(pages.group(1))
 
     shown = subprocess.run(
         [qpdf, "--show-npages", str(pdf)], capture_output=True, text=True
@@ -367,7 +387,61 @@ def _page_count(pdf: Path) -> int:
         raise VerificationError(
             f"{pdf}: pdfinfo={info_pages} pages, qpdf={qpdf_pages} pages"
         )
-    return info_pages
+    return {
+        "pageCount": info_pages,
+        "widthPt": float(size.group(1)),
+        "heightPt": float(size.group(2)),
+        "pdfVersion": version.group(1),
+        "rotation": int(rotation.group(1)) if rotation else 0,
+    }
+
+
+def _pdf_text(pdf: Path) -> str:
+    pdftotext = shutil.which("pdftotext")
+    if not pdftotext:
+        raise ToolUnavailable("pdftotext (poppler-utils) is required")
+    completed = subprocess.run(
+        [pdftotext, "-enc", "UTF-8", "-q", str(pdf), "-"],
+        capture_output=True,
+        text=True,
+    )
+    if completed.returncode != 0:
+        raise VerificationError(
+            f"pdftotext failed on {pdf}: {completed.stderr.strip()[:300]}"
+        )
+    return completed.stdout
+
+
+def _verify_provenance(entry: dict[str, Any]) -> None:
+    """Re-validate the recorded provenance without fetching the URLs.
+
+    Live HTTP status cannot be re-derived from the PDF bytes, so the verifier
+    checks the recorded provenance shape and the internally checkable claims:
+    HTTPS URLs with a host, a non-blank publisher, a localPath under the
+    family directory, and the schema-pinned HTTP 200 status. A live HTTP
+    re-check would make verification network-dependent and non-deterministic.
+    """
+    entry_id = entry["id"]
+    if not entry["publisher"].strip():
+        raise VerificationError(f"{entry_id}: publisher is blank")
+    if entry["httpStatus"] != 200:
+        raise VerificationError(f"{entry_id}: httpStatus is not 200")
+    for key in ("sourcePage", "downloadUrl"):
+        parsed = urlparse(entry[key])
+        if parsed.scheme != "https":
+            raise VerificationError(f"{entry_id}: {key} is not HTTPS")
+        if not parsed.hostname or "." not in parsed.hostname:
+            raise VerificationError(f"{entry_id}: {key} has no valid host")
+        if parsed.username or parsed.password:
+            raise VerificationError(
+                f"{entry_id}: {key} contains URL credentials"
+            )
+    family_dir = Path(entry["localPath"]).parts[0]
+    if family_dir != entry["family"]:
+        raise VerificationError(
+            f"{entry_id}: localPath directory {family_dir!r} does not match "
+            f"family {entry['family']!r}"
+        )
 
 
 def _acroform_fields(pdf: Path) -> list[dict[str, Any]]:
@@ -425,11 +499,30 @@ def _verify_entry_file(entry: dict[str, Any], corpus_root: Path) -> dict[str, An
             f"{entry['id']}: size mismatch "
             f"(manifest {entry['sizeBytes']}, actual {len(data)})"
         )
-    pages = _page_count(resolved)
+    _verify_provenance(entry)
+    info = _pdfinfo(resolved)
+    pages = info["pageCount"]
     if pages != entry["pageCount"]:
         raise VerificationError(
             f"{entry['id']}: page count mismatch "
             f"(manifest {entry['pageCount']}, actual {pages})"
+        )
+    for axis, key in (("widthPt", "widthPt"), ("heightPt", "heightPt")):
+        actual = round(info[axis], 2)
+        if abs(actual - entry["pageSize"][key]) > 0.011:
+            raise VerificationError(
+                f"{entry['id']}: pageSize.{key} is "
+                f"{entry['pageSize'][key]}, actual {actual}"
+            )
+    if info["rotation"] != entry["rotation"]:
+        raise VerificationError(
+            f"{entry['id']}: rotation is {entry['rotation']}, "
+            f"actual {info['rotation']}"
+        )
+    if info["pdfVersion"] != entry["pdfVersion"]:
+        raise VerificationError(
+            f"{entry['id']}: pdfVersion is {entry['pdfVersion']}, "
+            f"actual {info['pdfVersion']}"
         )
 
     fields = _acroform_fields(resolved)
@@ -444,9 +537,22 @@ def _verify_entry_file(entry: dict[str, Any], corpus_root: Path) -> dict[str, An
         raise VerificationError(
             f"{entry['id']}: AcroForm field count differs from qpdf"
         )
-    classifications = [
-        kind for field in fields if (kind := classify_field_value(field))
-    ]
+    classifications: list[str] = []
+    for field in fields:
+        verified = False
+        if is_numeric_zero(field.get("value")):
+            try:
+                action = field_calculation_action(resolved, field)
+            except CalculationProbeError as error:
+                raise VerificationError(
+                    f"{entry['id']}: cannot inspect calculation action: {error}"
+                ) from error
+            verified = action is not None and is_calculate_action(action)
+        kind = classify_field_value(
+            field, calculated_zero_verified=verified
+        )
+        if kind:
+            classifications.append(kind)
     filled = len(classifications)
     if filled != entry["acroForm"]["filledWidgetValues"]:
         raise VerificationError(
@@ -474,6 +580,40 @@ def _verify_entry_file(entry: dict[str, Any], corpus_root: Path) -> dict[str, An
         raise VerificationError(
             f"{entry['id']}: AcroForm presence flag differs from qpdf"
         )
+
+    value_text = "\n".join(
+        line
+        for field in fields
+        for line in (
+            strip_unicode_prefix(field.get("value")),
+            strip_unicode_prefix(field.get("defaultvalue")),
+        )
+    )
+    scan = text_layer_evidence(
+        scan_text_personal_data(_pdf_text(resolved) + "\n" + value_text)
+    )
+    stored_scan = entry["blankEvidence"]["textLayerScan"]
+    if stored_scan["method"] != TEXT_SCAN_METHOD:
+        raise VerificationError(
+            f"{entry['id']}: textLayerScan.method is "
+            f"{stored_scan['method']!r}, expected {TEXT_SCAN_METHOD!r}"
+        )
+    for key in (
+        "personalDataMatches",
+        "personalDataCategories",
+        "contextualMatches",
+    ):
+        if stored_scan[key] != scan[key]:
+            raise VerificationError(
+                f"{entry['id']}: textLayerScan.{key} is "
+                f"{stored_scan[key]!r}, actual {scan[key]!r}"
+            )
+    if scan["personalDataMatches"]:
+        raise VerificationError(
+            f"{entry['id']}: text layer contains "
+            f"{scan['personalDataMatches']} personal-data match(es) "
+            f"({', '.join(scan['personalDataCategories'])})"
+        )
     if entry["blankEvidence"]["textLayerPersonalData"] is not False:
         raise VerificationError(
             f"{entry['id']}: textLayerPersonalData must be false"
@@ -485,6 +625,7 @@ def _verify_entry_file(entry: dict[str, Any], corpus_root: Path) -> dict[str, An
         "pageCount": pages,
         "acroFormFields": len(fields),
         "filledWidgetValues": filled,
+        "textLayerPersonalData": scan["personalDataMatches"],
     }
 
 
@@ -493,6 +634,7 @@ def _verify_summary_and_splits(manifest: dict[str, Any]) -> dict[str, Any]:
     ids = [entry["id"] for entry in entries]
     hashes = [entry["sha256"] for entry in entries]
     paths = [entry["localPath"] for entry in entries]
+    downloads = [entry["downloadUrl"] for entry in entries]
     logical = [
         (entry["templateLineage"], entry["title"], entry["version"])
         for entry in entries
@@ -501,6 +643,7 @@ def _verify_summary_and_splits(manifest: dict[str, Any]) -> dict[str, Any]:
         ("id", ids),
         ("sha256", hashes),
         ("localPath", paths),
+        ("downloadUrl", downloads),
         ("lineage/title/version", logical),
     ):
         duplicates = [
@@ -622,9 +765,9 @@ def verify_manifest(
         raise VerificationError(f"JSON parse error: {error}") from error
 
     validate_schema(manifest, schema, schema)
-    if manifest["schemaVersion"] != "1.0.0":
+    if manifest["schemaVersion"] != "1.1.0":
         raise VerificationError(
-            f"schemaVersion must be 1.0.0, got {manifest['schemaVersion']!r}"
+            f"schemaVersion must be 1.1.0, got {manifest['schemaVersion']!r}"
         )
     if manifest["noGroundTruth"] is not True:
         raise VerificationError("noGroundTruth must be true")
@@ -677,6 +820,12 @@ def verify_manifest(
         "verifiedSha256": len(verified),
         "verifiedPageCounts": len(verified),
         "verifiedAcroForm": len(verified),
+        "verifiedGeometry": len(verified),
+        "verifiedProvenance": len(verified),
+        "verifiedTextLayer": len(verified),
+        "textLayerPersonalDataMatches": sum(
+            item["textLayerPersonalData"] for item in verified
+        ),
         "filledWidgetValues": sum(
             item["filledWidgetValues"] for item in verified
         ),
@@ -748,6 +897,13 @@ def main(argv: list[str] | None = None) -> int:
             f"{report['verifiedSha256']}/"
             f"{report['verifiedPageCounts']}/"
             f"{report['verifiedAcroForm']}"
+        )
+        print(
+            "  geometry/provenance/text-layer verified="
+            f"{report['verifiedGeometry']}/"
+            f"{report['verifiedProvenance']}/"
+            f"{report['verifiedTextLayer']} "
+            f"text-personal-data={report['textLayerPersonalDataMatches']}"
         )
         print(f"  freeze={report['freezeStatus']}")
     return 0

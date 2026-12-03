@@ -1,14 +1,14 @@
 {
- "schemaVersion": "1.0.0",
+ "schemaVersion": "1.1.0",
  "corpusVersion": "fex-de-0.1-pilot-2026-12-03",
  "kind": "fex-de-reference-corpus-manifest",
  "description": "Frozen metadata for the FEX-DE pilot corpus of official German blank authority forms. PDFs stay host-local; no ground-truth geometry and no personal data are stored.",
  "freeze": {
   "frozenAt": "2026-12-03",
   "verifiedAt": "2026-12-03",
-  "baseCommit": "11aa5e0efcdc36ec721a760cd1191451a3b1904a",
+  "baseCommit": "992efbbe0661c03ade3d66d89016076d2364248a",
   "status": "frozen-pending-rights-clearance",
-  "verification": "sha256+pages+blank-values+sample-extraction",
+  "verification": "sha256+size+pages+geometry+blank-values+text-layer+sample-extraction",
   "inventory": "FEX-CORPUS-SCOUT 2026-12-03 candidate inventory (host-local, not committed)"
  },
  "storage": {
@@ -173,7 +173,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -220,7 +226,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -271,6 +283,14 @@
     "filledWidgetValues": 0,
     "filledValueKinds": [],
     "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {
+      "fictional-example": 7
+     }
+    },
     "note": "Page 5 is the official MUSTER example table with fictional names; no real personal data."
    },
    "terms": {
@@ -321,7 +341,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -371,7 +397,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -421,7 +453,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -471,7 +509,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -521,7 +565,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -571,7 +621,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -621,7 +677,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -671,7 +733,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -721,7 +789,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -771,7 +845,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -821,7 +901,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -871,7 +957,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -921,7 +1013,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -971,7 +1069,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1021,7 +1125,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1071,7 +1181,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1121,7 +1237,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1171,7 +1293,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1221,7 +1349,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1271,7 +1405,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1321,7 +1461,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1371,7 +1517,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1421,7 +1573,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1471,7 +1629,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1521,7 +1685,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1571,7 +1741,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1621,7 +1797,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1674,7 +1856,13 @@
      "date-default"
     ],
     "textLayerPersonalData": false,
-    "note": "Non-empty AcroForm values are document defaults or calculated zeros, not personal data."
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    },
+    "note": "Non-empty AcroForm values are document defaults or calculated zeros with verified calculation actions, not personal data."
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1721,7 +1909,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1774,7 +1968,13 @@
      "calculated-zero"
     ],
     "textLayerPersonalData": false,
-    "note": "Non-empty AcroForm values are document defaults or calculated zeros, not personal data."
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    },
+    "note": "Non-empty AcroForm values are document defaults or calculated zeros with verified calculation actions, not personal data."
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1825,7 +2025,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1875,7 +2081,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1925,7 +2137,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -1975,7 +2193,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2025,7 +2249,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2075,7 +2305,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2125,7 +2361,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2175,7 +2417,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2225,7 +2473,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2275,7 +2529,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2325,7 +2585,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2375,7 +2641,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2425,7 +2697,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2475,7 +2753,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2525,7 +2809,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2575,7 +2865,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2625,7 +2921,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2675,7 +2977,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2728,7 +3036,15 @@
      "checkbox-default"
     ],
     "textLayerPersonalData": false,
-    "note": "Non-empty AcroForm values are document defaults or calculated zeros, not personal data."
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {
+      "official-contact": 5
+     }
+    },
+    "note": "Non-empty AcroForm values are document defaults or calculated zeros with verified calculation actions, not personal data."
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2775,7 +3091,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2825,7 +3147,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2878,7 +3206,13 @@
      "calculated-zero"
     ],
     "textLayerPersonalData": false,
-    "note": "Non-empty AcroForm values are document defaults or calculated zeros, not personal data."
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    },
+    "note": "Non-empty AcroForm values are document defaults or calculated zeros with verified calculation actions, not personal data."
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2928,7 +3262,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -2978,7 +3318,13 @@
    "blankEvidence": {
     "filledWidgetValues": 0,
     "filledValueKinds": [],
-    "textLayerPersonalData": false
+    "textLayerPersonalData": false,
+    "textLayerScan": {
+     "method": "pdftotext-utf8-regex-v1",
+     "personalDataMatches": 0,
+     "personalDataCategories": [],
+     "contextualMatches": {}
+    }
    },
    "terms": {
     "download": "official public blank form, free of charge",
@@ -3053,7 +3399,8 @@
   "Steuer is represented by one municipal copy (Stadt Schwäbisch Hall) of the official ESt 1 A 2024; BFINV and other official PDF endpoints were unavailable on 2026-12-03.",
   "Rights clearance by the owner is pending. The § 5 UrhG classification is an assessment, not legal advice. PDFs remain host-local and are not committed.",
   "BAföG Formblatt 1 contains an official MUSTER example page with fictional names (Musterstadt/Mustermann); it contains no real personal data.",
-  "Four forms contain non-empty AcroForm defaults only: calculated zero sums, a form date placeholder and one checkbox preselection. No filled personal data is present.",
+  "Four forms contain non-empty AcroForm defaults only: calculated zero sums whose AFSimple_Calculate actions were verified, a form date placeholder and one checkbox preselection. No filled personal data is present.",
+  "Text-layer personal-data detection is heuristic (structured patterns plus official-contact/Muster context). It cannot prove the absence of free-form applicant names; filled AcroForm text values are rejected independently.",
   "One PDF (Kindergeld KG14) makes qpdf exit with a warning ('input stream is complete but output may still be valid'); pdfinfo and mutool read it consistently and the checksum is stable.",
   "No page-by-page visual review of every page was performed. Blank evidence rests on official download sources, the text layer and empty/default AcroForm values.",
   "Kindergeld and Elterngeld are counted as separate families (11); the issue treats them as one family (10 in issue sense).",

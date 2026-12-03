@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://feldexa.invalid/schemas/fex-de-corpus-manifest-1.0.0.schema.json",
-  "title": "Feldexa FEX-DE reference corpus manifest 1.0.0",
-  "description": "Frozen, versioned metadata manifest for the FEX-DE pilot corpus of official German blank authority forms. The PDFs stay host-local; this manifest records provenance, terms, checksums, page geometry and split membership only. It contains no ground-truth field geometry and no personal data.",
+  "$id": "https://feldexa.invalid/schemas/fex-de-corpus-manifest-1.1.0.schema.json",
+  "title": "Feldexa FEX-DE reference corpus manifest 1.1.0",
+  "description": "Frozen, versioned metadata manifest for the FEX-DE pilot corpus of official German blank authority forms. The PDFs stay host-local; this manifest records provenance, terms, checksums, page geometry, text-layer scan evidence and split membership only. It contains no ground-truth field geometry and no personal data.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -20,7 +20,7 @@
     "noPersonalData"
   ],
   "properties": {
-    "schemaVersion": { "const": "1.0.0" },
+    "schemaVersion": { "const": "1.1.0" },
     "corpusVersion": {
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9._-]*$"
@@ -100,7 +100,8 @@
       "required": [
         "filledWidgetValues",
         "filledValueKinds",
-        "textLayerPersonalData"
+        "textLayerPersonalData",
+        "textLayerScan"
       ],
       "properties": {
         "filledWidgetValues": { "type": "integer", "minimum": 0 },
@@ -112,6 +113,42 @@
           }
         },
         "textLayerPersonalData": { "const": false },
+        "textLayerScan": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "personalDataMatches",
+            "personalDataCategories",
+            "contextualMatches"
+          ],
+          "properties": {
+            "method": { "const": "pdftotext-utf8-regex-v1" },
+            "personalDataMatches": { "type": "integer", "minimum": 0 },
+            "personalDataCategories": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "email",
+                  "iban",
+                  "phone",
+                  "address",
+                  "person-name",
+                  "fictional-marker"
+                ]
+              }
+            },
+            "contextualMatches": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "official-contact": { "type": "integer", "minimum": 0 },
+                "fictional-example": { "type": "integer", "minimum": 0 }
+              }
+            }
+          }
+        },
         "note": { "type": "string", "minLength": 1 }
       }
     },
