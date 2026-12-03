@@ -18,7 +18,11 @@
 //   * OCR control: character error rate of the production ML Kit adapter on
 //     page 0's full-page gray8 render versus the PDF text layer;
 //   * export: artifact verification flags, page count, filled legs and the
-//     source hash unchanged.
+//     source hash unchanged;
+//   * extended (additive, never part of the verdict): per-page and per-class
+//     label/type breakdown, per-page checkbox TP/FN/FP, per-leg position/IoU,
+//     analysis/export latency, memory and correction effort (explicit NOT_RUN
+//     when the run has no such field), and the OCR line-pairing report.
 //
 // Privacy: the report contains counts, ids, page indexes, stable type names and
 // aggregate rates. It never contains a recognized label, a field value, or a
@@ -53,6 +57,27 @@ const Set<String> _types = <String>{
   'checkbox',
   'multiline',
   'signature',
+};
+
+// Extended metrics are additive: they never feed the verdict, never change a
+// threshold, and are emitted under the separate `extendedMetrics` key.
+const int _extendedSchemaVersion = 1;
+const double _positionIouThreshold = 0.5;
+const List<String> _typeOrder = <String>[
+  'text',
+  'number',
+  'date',
+  'checkbox',
+  'multiline',
+  'signature',
+];
+const Map<String, String> _legTypes = <String, String>{
+  'textLeg': 'text',
+  'dateLeg': 'date',
+  'numberLeg': 'number',
+  'checkboxLeg': 'checkbox',
+  'multilineLeg': 'multiline',
+  'signatureLeg': 'signature',
 };
 
 Future<void> main(List<String> arguments) async {
@@ -180,12 +205,13 @@ _Report _score(
   int labelMatched = 0;
   int labelNoSource = 0;
   int labelMismatched = 0;
+  final List<_LabelMatch> labelMatches = <_LabelMatch>[];
   for (final _Suggestion suggestion in suggestions) {
     final String? label = suggestion.labelText;
-    if (label == null) {
-      continue;
-    }
-    final _LabelMatch match = _matchLabel(suggestion, label, sourceLines);
+    final _LabelMatch match = label == null
+        ? _LabelMatch.notLabeled
+        : _matchLabel(suggestion, label, sourceLines);
+    labelMatches.add(match);
     switch (match) {
       case _LabelMatch.matched:
         labelMatched++;
@@ -222,9 +248,11 @@ _Report _score(
         (typeCounts[suggestion.proposedType] ?? 0) + 1;
   }
   final List<Map<String, Object?>> typeMismatches = <Map<String, Object?>>[];
+  final List<String?> expectedTypes = <String?>[];
   int strongTypes = 0;
   for (final _Suggestion suggestion in suggestions) {
     final String? expected = _expectedType(suggestion);
+    expectedTypes.add(expected);
     if (expected == null) {
       continue;
     }
@@ -253,6 +281,8 @@ _Report _score(
   int checkboxFn = 0;
   int checkboxFp = 0;
   final List<_Box> matchedBoxes = <_Box>[];
+  final Map<int, _CheckboxBreakdown> checkboxPages =
+      <int, _CheckboxBreakdown>{};
   for (final _Box box in checkboxGroundTruth) {
     final _Suggestion? match = _bestSuggestion(
       suggestions,
@@ -260,11 +290,18 @@ _Report _score(
       page: box.page,
       type: 'checkbox',
     );
+    final _CheckboxBreakdown page = checkboxPages.putIfAbsent(
+      box.page,
+      () => _CheckboxBreakdown(),
+    );
+    page.groundTruth++;
     if (match == null) {
       checkboxFn++;
+      page.fn++;
     } else {
       checkboxTp++;
       matchedBoxes.add(box);
+      page.tp++;
     }
   }
   for (final _Suggestion suggestion in suggestions) {
@@ -277,6 +314,9 @@ _Report _score(
     );
     if (!matched) {
       checkboxFp++;
+      checkboxPages
+          .putIfAbsent(suggestion.pageIndex, () => _CheckboxBreakdown())
+          .fp++;
     }
   }
   final int checkboxGt = checkboxGroundTruth.length;
@@ -357,6 +397,17 @@ _Report _score(
     failures.add('number leg is listed but missing');
   }
 
+  final Map<String, Object?> extendedMetrics = _buildExtendedMetrics(
+    run: run,
+    suggestions: suggestions,
+    labelMatches: labelMatches,
+    expectedTypes: expectedTypes,
+    pageCount: pages.length,
+    checkboxPages: checkboxPages,
+    checkboxGroundTruth: checkboxGroundTruth,
+    ocrPairing: ocr.pairing,
+  );
+
   final String verdict = failures.isEmpty ? 'PASS' : 'FAIL';
   return _Report(
     verdict: verdict,
@@ -394,6 +445,7 @@ _Report _score(
     ],
     violations: violations,
     failures: failures,
+    extendedMetrics: extendedMetrics,
   );
 }
 
@@ -838,12 +890,53 @@ _OcrScore _scoreOcrControl(
     }
   }
   final int denominator = math.max(1, gtChars);
+  // Line-pairing report: the same connected components, classified by how
+  // many GT and OCR lines they bind. It explains the CER granularity without
+  // changing the CER value or its denominator.
+  int matchedComponents = 0;
+  int splitComponents = 0;
+  int mergedComponents = 0;
+  int mixedComponents = 0;
+  int gapGtLines = 0;
+  for (final MapEntry<int, List<int>> entry in gtComponents.entries) {
+    final List<int> matchedOcr = ocrComponents[entry.key] ?? const <int>[];
+    final int gtLinesInComponent = entry.value.length;
+    final int ocrLinesInComponent = matchedOcr.length;
+    if (ocrLinesInComponent == 0) {
+      gapGtLines += gtLinesInComponent;
+    } else if (gtLinesInComponent == 1 && ocrLinesInComponent == 1) {
+      matchedComponents++;
+    } else if (gtLinesInComponent == 1) {
+      splitComponents++;
+    } else if (ocrLinesInComponent == 1) {
+      mergedComponents++;
+    } else {
+      mixedComponents++;
+    }
+  }
+  int extraOcrLines = 0;
+  for (final MapEntry<int, List<int>> entry in ocrComponents.entries) {
+    if (!gtComponents.containsKey(entry.key)) {
+      extraOcrLines += entry.value.length;
+    }
+  }
+  final _OcrPairing pairing = _OcrPairing(
+    gtLines: gtCount,
+    ocrLines: ocrCount,
+    matched: matchedComponents,
+    split: splitComponents,
+    merged: mergedComponents,
+    mixed: mixedComponents,
+    gapGtLines: gapGtLines,
+    extraOcrLines: extraOcrLines,
+  );
   return _OcrScore(
     lines: ocrLines.length,
     cer: (substitutions + deletions + insertions) / denominator,
     substitutions: substitutions,
     deletions: deletions,
     insertions: insertions,
+    pairing: pairing,
   );
 }
 
@@ -913,6 +1006,381 @@ String _fold(String value) {
 bool _filledLegExists(Map<String, Object?> run, String key) {
   final Object? leg = run[key];
   return leg is Map<String, Object?> && leg.isNotEmpty;
+}
+
+// ---------------------------------------------------------------------------
+// Extended metrics (additive; never part of the verdict).
+// ---------------------------------------------------------------------------
+
+Map<String, Object?> _buildExtendedMetrics({
+  required Map<String, Object?> run,
+  required List<_Suggestion> suggestions,
+  required List<_LabelMatch> labelMatches,
+  required List<String?> expectedTypes,
+  required int pageCount,
+  required Map<int, _CheckboxBreakdown> checkboxPages,
+  required List<_Box> checkboxGroundTruth,
+  required _OcrPairing ocrPairing,
+}) {
+  return <String, Object?>{
+    'schemaVersion': _extendedSchemaVersion,
+    'breakdown': _buildBreakdown(
+      suggestions: suggestions,
+      labelMatches: labelMatches,
+      expectedTypes: expectedTypes,
+      pageCount: pageCount,
+      checkboxPages: checkboxPages,
+    ),
+    'positions': _buildPositions(
+      run: run,
+      suggestions: suggestions,
+      checkboxGroundTruth: checkboxGroundTruth,
+    ),
+    'timing': _buildTiming(run),
+    'memory': _buildMemory(run),
+    'correctionEffort': _buildCorrectionEffort(run),
+    'ocrPairing': ocrPairing.toJson(),
+  };
+}
+
+Map<String, Object?> _buildBreakdown({
+  required List<_Suggestion> suggestions,
+  required List<_LabelMatch> labelMatches,
+  required List<String?> expectedTypes,
+  required int pageCount,
+  required Map<int, _CheckboxBreakdown> checkboxPages,
+}) {
+  final Map<int, List<int>> byPage = <int, List<int>>{};
+  for (int index = 0; index < suggestions.length; index++) {
+    byPage.putIfAbsent(suggestions[index].pageIndex, () => <int>[]).add(index);
+  }
+  final List<Map<String, Object?>> pages = <Map<String, Object?>>[];
+  for (int pageIndex = 0; pageIndex < pageCount; pageIndex++) {
+    final Map<String, Object?> group = _groupMetrics(
+      indexes: byPage[pageIndex] ?? const <int>[],
+      suggestions: suggestions,
+      labelMatches: labelMatches,
+      expectedTypes: expectedTypes,
+    );
+    pages.add(<String, Object?>{
+      'page': pageIndex + 1,
+      ...group,
+      'checkboxes': (checkboxPages[pageIndex] ?? _CheckboxBreakdown()).toJson(),
+    });
+  }
+
+  final Map<String, List<int>> byClass = <String, List<int>>{};
+  for (int index = 0; index < suggestions.length; index++) {
+    byClass
+        .putIfAbsent(suggestions[index].proposedType, () => <int>[])
+        .add(index);
+  }
+  final List<String> unknownClasses =
+      byClass.keys.where((String type) => !_types.contains(type)).toList()
+        ..sort();
+  final List<String> classOrder = <String>[
+    for (final String type in _typeOrder)
+      if (byClass.containsKey(type)) type,
+    ...unknownClasses,
+  ];
+  final List<Map<String, Object?>> classes = <Map<String, Object?>>[];
+  for (final String type in classOrder) {
+    classes.add(<String, Object?>{
+      'class': type,
+      ..._groupMetrics(
+        indexes: byClass[type]!,
+        suggestions: suggestions,
+        labelMatches: labelMatches,
+        expectedTypes: expectedTypes,
+      ),
+    });
+  }
+  return <String, Object?>{'pages': pages, 'classes': classes};
+}
+
+Map<String, Object?> _groupMetrics({
+  required List<int> indexes,
+  required List<_Suggestion> suggestions,
+  required List<_LabelMatch> labelMatches,
+  required List<String?> expectedTypes,
+}) {
+  int labeled = 0;
+  int matched = 0;
+  int mismatched = 0;
+  int noSource = 0;
+  int strong = 0;
+  int typeMismatches = 0;
+  for (final int index in indexes) {
+    final _Suggestion suggestion = suggestions[index];
+    if (suggestion.labelText != null) {
+      labeled++;
+    }
+    switch (labelMatches[index]) {
+      case _LabelMatch.matched:
+        matched++;
+      case _LabelMatch.mismatched:
+        mismatched++;
+      case _LabelMatch.noSource:
+        noSource++;
+      case _LabelMatch.notLabeled:
+        break;
+    }
+    final String? expected = expectedTypes[index];
+    if (expected != null) {
+      strong++;
+      if (!_typeCompatible(expected, suggestion.proposedType)) {
+        typeMismatches++;
+      }
+    }
+  }
+  return <String, Object?>{
+    'suggestions': indexes.length,
+    'labeled': labeled,
+    'labels': <String, Object?>{
+      'coverage': indexes.isEmpty ? 0 : labeled / indexes.length,
+      'accuracy': labeled == 0 ? 0 : matched / labeled,
+      'matched': matched,
+      'mismatched': mismatched,
+      'noSource': noSource,
+    },
+    'types': <String, Object?>{
+      'strong': strong,
+      'mismatches': typeMismatches,
+      'mismatchRate': strong == 0 ? 0 : typeMismatches / strong,
+    },
+  };
+}
+
+Map<String, Object?> _buildPositions({
+  required Map<String, Object?> run,
+  required List<_Suggestion> suggestions,
+  required List<_Box> checkboxGroundTruth,
+}) {
+  final List<Map<String, Object?>> legs = <Map<String, Object?>>[];
+  int matchedLegs = 0;
+  double iouSum = 0;
+  for (final MapEntry<String, String> definition in _legTypes.entries) {
+    final Object? rawLeg = run[definition.key];
+    if (rawLeg is! Map) {
+      continue;
+    }
+    final Map<String, Object?> leg = rawLeg.cast<String, Object?>();
+    if (leg.isEmpty) {
+      continue;
+    }
+    final int pageIndex = _int(leg['pageIndex'], '${definition.key}.pageIndex');
+    final Map<String, Object?> rect = _map(
+      leg['rect'],
+      '${definition.key}.rect',
+    );
+    final double x = _num(rect['x'], '${definition.key}.rect.x');
+    final double y = _num(rect['y'], '${definition.key}.rect.y');
+    final _Box box = _Box(
+      page: pageIndex,
+      x0: x,
+      y0: y,
+      x1: x + _num(rect['width'], '${definition.key}.rect.width'),
+      y1: y + _num(rect['height'], '${definition.key}.rect.height'),
+    );
+    double bestIou = 0;
+    String? referenceId;
+    String? referenceType;
+    int? referenceIndex;
+    if (definition.value == 'checkbox') {
+      for (int index = 0; index < checkboxGroundTruth.length; index++) {
+        final _Box candidate = checkboxGroundTruth[index];
+        if (candidate.page != pageIndex) {
+          continue;
+        }
+        final double iou = _iou(box, candidate);
+        if (iou > bestIou) {
+          bestIou = iou;
+          referenceIndex = index;
+        }
+      }
+    } else {
+      for (final _Suggestion suggestion in suggestions) {
+        if (suggestion.pageIndex != pageIndex) {
+          continue;
+        }
+        final double iou = _iou(box, suggestion.box);
+        if (iou > bestIou) {
+          bestIou = iou;
+          referenceId = suggestion.id;
+          referenceType = suggestion.proposedType;
+        }
+      }
+    }
+    final bool matched = bestIou >= _positionIouThreshold;
+    if (matched) {
+      matchedLegs++;
+    }
+    iouSum += bestIou;
+    legs.add(<String, Object?>{
+      'leg': definition.key,
+      'type': definition.value,
+      'page': pageIndex + 1,
+      'rect': <double>[box.x0, box.y0, box.x1, box.y1],
+      'reference': definition.value == 'checkbox'
+          ? 'checkbox-gt-v2'
+          : 'run-suggestion',
+      'referenceId': referenceId,
+      'referenceType': referenceType,
+      'referenceIndex': referenceIndex,
+      'iou': bestIou,
+      'matched': matched,
+    });
+  }
+  return <String, Object?>{
+    'iouThreshold': _positionIouThreshold,
+    'legs': legs,
+    'summary': <String, Object?>{
+      'legs': legs.length,
+      'matched': matchedLegs,
+      'meanIou': legs.isEmpty ? 0 : iouSum / legs.length,
+    },
+  };
+}
+
+Map<String, Object?> _buildTiming(Map<String, Object?> run) {
+  final List<double> analysisSamples = <double>[];
+  final Object? content = run['content'];
+  if (content is Map) {
+    final Object? pages = content['pages'];
+    if (pages is List) {
+      for (final Object? page in pages) {
+        if (page is! Map) {
+          continue;
+        }
+        final Object? timing = page['timing'];
+        if (timing is! Map) {
+          continue;
+        }
+        final Object? value = timing['analysisMs'];
+        if (value is num) {
+          analysisSamples.add(value.toDouble());
+        }
+      }
+    }
+  }
+  final List<double> exportSamples = <double>[];
+  final Object? export = run['export'];
+  if (export is Map) {
+    final Object? timing = export['timing'];
+    if (timing is Map) {
+      final Object? pageMs = timing['pageMs'];
+      if (pageMs is List) {
+        for (final Object? value in pageMs) {
+          if (value is num) {
+            exportSamples.add(value.toDouble());
+          }
+        }
+      }
+      if (exportSamples.isEmpty) {
+        final Object? totalMs = timing['totalMs'];
+        if (totalMs is num) {
+          exportSamples.add(totalMs.toDouble());
+        }
+      }
+    }
+  }
+  return <String, Object?>{
+    'analysisMs': _latency(
+      analysisSamples,
+      'content.pages[].timing.analysisMs',
+    ),
+    'exportMs': _latency(
+      exportSamples,
+      'export.timing.pageMs[] or export.timing.totalMs',
+    ),
+  };
+}
+
+Map<String, Object?> _latency(List<double> samples, String missingInput) {
+  if (samples.isEmpty) {
+    return <String, Object?>{
+      'status': 'NOT_RUN',
+      'samples': 0,
+      'p50Ms': null,
+      'p95Ms': null,
+      'missingInput': missingInput,
+    };
+  }
+  final List<double> sorted = List<double>.of(samples)..sort();
+  return <String, Object?>{
+    'status': 'RUN',
+    'samples': sorted.length,
+    'p50Ms': _percentile(sorted, 0.5),
+    'p95Ms': _percentile(sorted, 0.95),
+    'minMs': sorted.first,
+    'maxMs': sorted.last,
+    'missingInput': null,
+  };
+}
+
+// Linear interpolation between the closest ranks (R-7 / PERCENTILE.INC).
+double _percentile(List<double> sorted, double fraction) {
+  if (sorted.length == 1) {
+    return sorted.first;
+  }
+  final double rank = (sorted.length - 1) * fraction;
+  final int lower = rank.floor();
+  final int upper = rank.ceil();
+  if (lower == upper) {
+    return sorted[lower];
+  }
+  final double weight = rank - lower;
+  return sorted[lower] * (1 - weight) + sorted[upper] * weight;
+}
+
+Map<String, Object?> _buildMemory(Map<String, Object?> run) {
+  final Object? memory = run['memory'];
+  if (memory is Map) {
+    final Object? peakBytes = memory['peakBytes'];
+    if (peakBytes is num) {
+      return <String, Object?>{
+        'status': 'RUN',
+        'peakBytes': peakBytes,
+        'missingInput': null,
+      };
+    }
+  }
+  return <String, Object?>{
+    'status': 'NOT_RUN',
+    'peakBytes': null,
+    'missingInput': 'run.memory.peakBytes',
+  };
+}
+
+Map<String, Object?> _buildCorrectionEffort(Map<String, Object?> run) {
+  final Map<String, Object?> result = <String, Object?>{
+    'status': 'NOT_RUN',
+    'fieldsTouched': null,
+    'charactersEdited': null,
+    'seconds': null,
+    'missingInput':
+        'run.correctionEffort {fieldsTouched, charactersEdited, seconds}',
+  };
+  final Object? effort = run['correctionEffort'];
+  if (effort is Map) {
+    bool recorded = false;
+    for (final String key in <String>[
+      'fieldsTouched',
+      'charactersEdited',
+      'seconds',
+    ]) {
+      final Object? value = effort[key];
+      if (value is num) {
+        result[key] = value;
+        recorded = true;
+      }
+    }
+    if (recorded) {
+      result['status'] = 'RUN';
+      result['missingInput'] = null;
+    }
+  }
+  return result;
 }
 
 // ---------------------------------------------------------------------------
@@ -1228,6 +1696,59 @@ final class _SourceLine {
   final String text;
 }
 
+final class _CheckboxBreakdown {
+  int groundTruth = 0;
+  int tp = 0;
+  int fn = 0;
+  int fp = 0;
+
+  double get recall => groundTruth == 0 ? 0 : tp / groundTruth;
+
+  double get precision => (tp + fp) == 0 ? 0 : tp / (tp + fp);
+
+  Map<String, Object?> toJson() => <String, Object?>{
+    'groundTruth': groundTruth,
+    'tp': tp,
+    'fn': fn,
+    'fp': fp,
+    'recall': recall,
+    'precision': precision,
+  };
+}
+
+final class _OcrPairing {
+  const _OcrPairing({
+    required this.gtLines,
+    required this.ocrLines,
+    required this.matched,
+    required this.split,
+    required this.merged,
+    required this.mixed,
+    required this.gapGtLines,
+    required this.extraOcrLines,
+  });
+
+  final int gtLines;
+  final int ocrLines;
+  final int matched;
+  final int split;
+  final int merged;
+  final int mixed;
+  final int gapGtLines;
+  final int extraOcrLines;
+
+  Map<String, Object?> toJson() => <String, Object?>{
+    'gtLines': gtLines,
+    'ocrLines': ocrLines,
+    'matched': matched,
+    'split': split,
+    'merged': merged,
+    'mixed': mixed,
+    'gapGtLines': gapGtLines,
+    'extraOcrLines': extraOcrLines,
+  };
+}
+
 final class _OcrScore {
   const _OcrScore({
     required this.lines,
@@ -1235,6 +1756,7 @@ final class _OcrScore {
     required this.substitutions,
     required this.deletions,
     required this.insertions,
+    required this.pairing,
   });
 
   final int lines;
@@ -1242,6 +1764,7 @@ final class _OcrScore {
   final int substitutions;
   final int deletions;
   final int insertions;
+  final _OcrPairing pairing;
 }
 
 final class _Align {
@@ -1291,6 +1814,7 @@ final class _Report {
     required this.filledTypes,
     required this.violations,
     required this.failures,
+    required this.extendedMetrics,
   });
 
   final String verdict;
@@ -1326,6 +1850,7 @@ final class _Report {
   final List<String> filledTypes;
   final List<String> violations;
   final List<String> failures;
+  final Map<String, Object?> extendedMetrics;
 
   Map<String, Object?> toJson() => <String, Object?>{
     'suiteId': 'wohngeld-mz-2023',
@@ -1382,6 +1907,7 @@ final class _Report {
     },
     'violations': violations,
     'failures': failures,
+    'extendedMetrics': extendedMetrics,
   };
 
   String toMarkdown() {
