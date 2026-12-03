@@ -28,6 +28,15 @@ COMMITTED_MANIFEST = SCRIPT_DIR / "manifest.json"
 SCHEMA = SCRIPT_DIR / "manifest.schema.json"
 
 
+def _scan_evidence(path: Path) -> dict[str, Any]:
+    return verifier.text_layer_evidence(
+        verifier.scan_text_personal_data(verifier._pdf_text(path))
+    )
+
+
+FIXTURE_SCAN = _scan_evidence(FIXTURE)
+
+
 def _entry(
     *,
     sha256: str,
@@ -39,6 +48,13 @@ def _entry(
     family: str = "wohngeld",
     split: str = "validation",
     lineage: str = "test-lineage",
+    download_url: str = "https://example.org/form.pdf",
+    page_size: dict[str, float] | None = None,
+    pdf_version: str = "1.7",
+    rotation: int = 0,
+    acro_form: dict[str, Any] | None = None,
+    blank_evidence: dict[str, Any] | None = None,
+    text_layer_scan: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     return {
         "id": entry_id,
@@ -46,7 +62,7 @@ def _entry(
         "title": title,
         "publisher": "Test authority",
         "sourcePage": "https://example.org/form",
-        "downloadUrl": "https://example.org/form.pdf",
+        "downloadUrl": download_url,
         "retrievedAt": "2026-12-03",
         "httpStatus": 200,
         "version": "1",
@@ -56,19 +72,22 @@ def _entry(
         "sha256": sha256,
         "sizeBytes": size_bytes,
         "pageCount": page_count,
-        "pageSize": {"widthPt": 595.28, "heightPt": 841.89},
-        "rotation": 0,
-        "pdfVersion": "1.7",
-        "acroForm": {
+        "pageSize": page_size or {"widthPt": 595.28, "heightPt": 841.89},
+        "rotation": rotation,
+        "pdfVersion": pdf_version,
+        "acroForm": acro_form
+        or {
             "present": False,
             "fieldCount": 0,
             "filledWidgetValues": 0,
             "fieldTypes": {},
         },
-        "blankEvidence": {
+        "blankEvidence": blank_evidence
+        or {
             "filledWidgetValues": 0,
             "filledValueKinds": [],
             "textLayerPersonalData": False,
+            "textLayerScan": text_layer_scan or FIXTURE_SCAN,
         },
         "terms": {
             "download": "official public blank form, free of charge",
@@ -101,7 +120,7 @@ def _manifest(entries: list[dict[str, Any]]) -> dict[str, Any]:
             "ids": sorted(entry["id"] for entry in selected),
         }
     return {
-        "schemaVersion": "1.0.0",
+        "schemaVersion": "1.1.0",
         "corpusVersion": "test-0.0.1",
         "kind": "fex-de-reference-corpus-manifest",
         "freeze": {
@@ -134,6 +153,64 @@ def _manifest(entries: list[dict[str, Any]]) -> dict[str, Any]:
         "noGroundTruth": True,
         "noPersonalData": True,
     }
+
+
+def _escape_pdf(text: str) -> str:
+    return text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+
+
+def _simple_pdf(text: str, *, calculation: bool) -> bytes:
+    """Build a deterministic one-page PDF, optionally with a calculated field."""
+    content = (
+        f"BT /F1 10 Tf 56 780 Td ({_escape_pdf(text)}) Tj ET\n"
+    ).encode("latin-1")
+    page_extra = b" /Annots [6 0 R]" if calculation else b""
+    catalog_extra = (
+        b" /AcroForm << /Fields [6 0 R] /DA (/Helv 0 Tf 0 g) "
+        b"/DR << /Font << /Helv 5 0 R >> >> >>"
+        if calculation
+        else b""
+    )
+    objects = [
+        b"<< /Type /Catalog /Pages 2 0 R" + catalog_extra + b" >>",
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        (
+            b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] "
+            b"/Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R"
+            + page_extra
+            + b" >>"
+        ),
+        b"<< /Length %d >>\nstream\n" % len(content) + content + b"endstream",
+        (
+            b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica "
+            b"/Encoding /WinAnsiEncoding >>"
+        ),
+    ]
+    if calculation:
+        objects.append(
+            b"<< /Type /Annot /Subtype /Widget /FT /Tx /T (sum) /V (0) "
+            b"/Rect [56 690 356 708] /F 4 /P 3 0 R /DA (/Helv 10 Tf 0 g) "
+            b"/AA << /C 7 0 R >> >>"
+        )
+        objects.append(
+            b"<< /S /JavaScript "
+            b'/JS (AFSimple_Calculate\\("SUM", new Array \\("a"\\)\\);) >>'
+        )
+    output = bytearray(b"%PDF-1.7\n%\xe2\xe3\xcf\xd3\n")
+    offsets = []
+    for number, body in enumerate(objects, start=1):
+        offsets.append(len(output))
+        output += b"%d 0 obj\n" % number + body + b"\nendobj\n"
+    xref = len(output)
+    output += b"xref\n0 %d\n" % (len(objects) + 1)
+    output += b"0000000000 65535 f \n"
+    for offset in offsets:
+        output += b"%010d 00000 n \n" % offset
+    output += (
+        b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n"
+        % (len(objects) + 1, xref)
+    )
+    return bytes(output)
 
 
 class VerifyManifestTest(unittest.TestCase):
@@ -302,6 +379,172 @@ class VerifyManifestTest(unittest.TestCase):
         }
         self.assert_fails(manifest)
 
+    def test_page_size_mismatch_fails(self) -> None:
+        manifest = copy.deepcopy(self.valid_manifest)
+        manifest["entries"][0]["pageSize"]["widthPt"] += 1
+        self.assert_fails(manifest)
+
+    def test_rotation_mismatch_fails(self) -> None:
+        manifest = copy.deepcopy(self.valid_manifest)
+        manifest["entries"][0]["rotation"] = 90
+        self.assert_fails(manifest)
+
+    def test_pdf_version_mismatch_fails(self) -> None:
+        manifest = copy.deepcopy(self.valid_manifest)
+        manifest["entries"][0]["pdfVersion"] = "1.6"
+        self.assert_fails(manifest)
+
+    def test_blank_publisher_fails(self) -> None:
+        manifest = copy.deepcopy(self.valid_manifest)
+        manifest["entries"][0]["publisher"] = "   "
+        self.assert_fails(manifest)
+
+    def test_duplicate_download_url_fails(self) -> None:
+        manifest = copy.deepcopy(self.valid_manifest)
+        second_data = self.data + b"\n% second fixture\n"
+        second_pdf = self.corpus / "wohngeld" / "second.pdf"
+        second_pdf.write_bytes(second_data)
+        manifest["entries"].append(
+            _entry(
+                sha256=hashlib.sha256(second_data).hexdigest(),
+                size_bytes=len(second_data),
+                page_count=2,
+                entry_id="test-second",
+                local_path="wohngeld/second.pdf",
+                title="Second test form",
+            )
+        )
+        self.assert_fails(manifest)
+
+    def test_text_scan_count_mismatch_fails(self) -> None:
+        manifest = copy.deepcopy(self.valid_manifest)
+        manifest["entries"][0]["blankEvidence"]["textLayerScan"][
+            "personalDataMatches"
+        ] = 1
+        self.assert_fails(manifest)
+
+    def test_personal_text_layer_fails(self) -> None:
+        data = _simple_pdf(
+            "Name: Max Beispiel, Hauptstraße 12, max.beispiel@example.org",
+            calculation=False,
+        )
+        self.pdf.write_bytes(data)
+        actual = _scan_evidence(self.pdf)
+        self.assertGreater(actual["personalDataMatches"], 0)
+        manifest = copy.deepcopy(self.valid_manifest)
+        entry = manifest["entries"][0]
+        entry["sha256"] = hashlib.sha256(data).hexdigest()
+        entry["sizeBytes"] = len(data)
+        entry["pageCount"] = 1
+        entry["pageSize"] = {"widthPt": 595.0, "heightPt": 842.0}
+        entry["blankEvidence"]["textLayerScan"] = actual
+        self.assert_fails(manifest)
+
+    def test_calculated_zero_requires_calculate_action(self) -> None:
+        action_data = _simple_pdf("Synthetic calculation fixture", calculation=True)
+        self.pdf.write_bytes(action_data)
+        scan = _scan_evidence(self.pdf)
+        acro_form = {
+            "present": True,
+            "fieldCount": 1,
+            "filledWidgetValues": 1,
+            "fieldTypes": {"/Tx": 1},
+        }
+        blank_evidence = {
+            "filledWidgetValues": 1,
+            "filledValueKinds": ["calculated-zero"],
+            "textLayerPersonalData": False,
+            "textLayerScan": scan,
+        }
+        entry = _entry(
+            sha256=hashlib.sha256(action_data).hexdigest(),
+            size_bytes=len(action_data),
+            page_count=1,
+            page_size={"widthPt": 595.0, "heightPt": 842.0},
+            acro_form=acro_form,
+            blank_evidence=blank_evidence,
+        )
+        manifest = _manifest([entry])
+        self.assertEqual(self.verify(manifest)["status"], "PASS")
+
+        plain_data = _simple_pdf(
+            "Synthetic calculation fixture", calculation=False
+        )
+        self.pdf.write_bytes(plain_data)
+        entry["sha256"] = hashlib.sha256(plain_data).hexdigest()
+        entry["sizeBytes"] = len(plain_data)
+        entry["blankEvidence"]["textLayerScan"] = _scan_evidence(self.pdf)
+        self.assert_fails(manifest)
+
+
+class TextScanTest(unittest.TestCase):
+    def test_personal_patterns_are_flagged(self) -> None:
+        text = (
+            "Name: Max Beispiel, Hauptstraße 12, max.beispiel@example.org, "
+            "Tel. 030 1234567, IBAN DE89 3704 0044 0532 0130 00"
+        )
+        findings = verifier.scan_text_personal_data(text)
+        categories = {item.category for item in findings}
+        self.assertTrue(
+            {"email", "iban", "phone", "address", "person-name"} <= categories
+        )
+        self.assertTrue(
+            all(item.classification == "personal-data" for item in findings)
+        )
+
+    def test_official_contact_context_is_not_personal(self) -> None:
+        text = (
+            "Landeshauptstadt München\n"
+            "Amt für Soziale Sicherung\n"
+            "E-Mail: datenschutz@muenchen.de\n"
+            "Örleansplatz 11, 81667 München"
+        )
+        evidence = verifier.text_layer_evidence(
+            verifier.scan_text_personal_data(text)
+        )
+        self.assertEqual(evidence["personalDataMatches"], 0)
+        self.assertGreater(
+            evidence["contextualMatches"].get("official-contact", 0), 0
+        )
+
+    def test_fictional_muster_context_is_not_personal(self) -> None:
+        text = "Musterstadt\nMusterstraße 1\nHerr Max Mustermann"
+        evidence = verifier.text_layer_evidence(
+            verifier.scan_text_personal_data(text)
+        )
+        self.assertEqual(evidence["personalDataMatches"], 0)
+        self.assertGreater(
+            evidence["contextualMatches"].get("fictional-example", 0), 0
+        )
+
+
+class CalculationClassifierTest(unittest.TestCase):
+    def test_zero_without_action_is_unconfirmed(self) -> None:
+        self.assertEqual(
+            verifier.classify_field_value({"value": "u:0"}),
+            "unconfirmed-zero",
+        )
+        self.assertNotIn("unconfirmed-zero", verifier.ALLOWED_VALUE_KINDS)
+        self.assertEqual(
+            verifier.classify_field_value(
+                {"value": "u:0"}, calculated_zero_verified=True
+            ),
+            "calculated-zero",
+        )
+
+    def test_calculate_action_detection(self) -> None:
+        self.assertFalse(
+            verifier.is_calculate_action(
+                '<< /S /JavaScript /JS (AFNumber_Format(2, 2, 0, 0, "", true);) >>'
+            )
+        )
+        self.assertTrue(
+            verifier.is_calculate_action(
+                '<< /S /JavaScript /JS (AFSimple_Calculate("SUM", '
+                'new Array ("a", "b"));) >>'
+            )
+        )
+
 
 class CommittedManifestTest(unittest.TestCase):
     @classmethod
@@ -311,7 +554,7 @@ class CommittedManifestTest(unittest.TestCase):
 
     def test_schema_is_valid(self) -> None:
         verifier.validate_schema(self.manifest, self.schema, self.schema)
-        self.assertEqual(self.manifest["schemaVersion"], "1.0.0")
+        self.assertEqual(self.manifest["schemaVersion"], "1.1.0")
 
     def test_frozen_counts(self) -> None:
         summary = self.manifest["summary"]
@@ -361,6 +604,10 @@ class CommittedManifestTest(unittest.TestCase):
             self.assertEqual(entry["retrievedAt"], "2026-12-03")
             self.assertEqual(entry["terms"]["clearance"], "pending-owner-confirmation")
             self.assertIs(entry["blankEvidence"]["textLayerPersonalData"], False)
+            scan = entry["blankEvidence"]["textLayerScan"]
+            self.assertEqual(scan["method"], verifier.TEXT_SCAN_METHOD)
+            self.assertEqual(scan["personalDataMatches"], 0)
+            self.assertEqual(scan["personalDataCategories"], [])
             self.assertTrue(
                 set(entry["blankEvidence"]["filledValueKinds"])
                 <= verifier.ALLOWED_VALUE_KINDS

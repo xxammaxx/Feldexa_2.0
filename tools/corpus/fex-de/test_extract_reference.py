@@ -53,7 +53,7 @@ class PdfinfoAndValueTest(unittest.TestCase):
             ({"value": None}, None),
             ({"value": "u:"}, None),
             ({"value": "/Off"}, None),
-            ({"value": "u:0"}, "calculated-zero"),
+            ({"value": "u:0"}, "unconfirmed-zero"),
             (
                 {"value": "/Yes", "defaultvalue": "/Yes"},
                 "checkbox-default",
@@ -74,6 +74,12 @@ class PdfinfoAndValueTest(unittest.TestCase):
                 self.assertEqual(
                     extractor.classify_field_value(field), expected
                 )
+        self.assertEqual(
+            extractor.classify_field_value(
+                {"value": "u:0"}, calculated_zero_verified=True
+            ),
+            "calculated-zero",
+        )
 
     def test_contrast_ratio(self) -> None:
         self.assertEqual(

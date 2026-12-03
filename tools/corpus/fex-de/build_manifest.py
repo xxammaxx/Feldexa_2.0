@@ -3,8 +3,10 @@
 
 This is the authoring tool that produced ``manifest.json``. It reads the
 scout's candidate inventory (kept outside the repository), re-hashes and
-re-measures every host-local PDF with ``pdfinfo`` and ``qpdf``, refuses any
-non-default AcroForm value, and writes a deterministic schema-1.0.0 manifest.
+re-measures every host-local PDF with ``pdfinfo``, ``pdftotext`` and ``qpdf``,
+refuses any
+non-default AcroForm value, scans the text layer for personal data, and writes
+a deterministic schema-1.1.0 manifest.
 The manifest contains no PDF bytes, no document text and no ground-truth
 geometry.
 
@@ -37,8 +39,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fex_de_common import (  # noqa: E402  (path bootstrap for script/test use)
     ALLOWED_VALUE_KINDS,
     SPLITS,
+    CalculationProbeError,
     classify_field_value,
+    field_calculation_action,
+    is_calculate_action,
+    is_numeric_zero,
+    scan_text_personal_data,
+    strip_unicode_prefix,
+    text_layer_evidence,
 )
+
+SCHEMA_VERSION = "1.1.0"
 
 SPLIT_PURPOSE = {
     "development": (
@@ -79,8 +90,15 @@ LIMITATIONS = [
     ),
     (
         "Four forms contain non-empty AcroForm defaults only: calculated "
-        "zero sums, a form date placeholder and one checkbox preselection. "
-        "No filled personal data is present."
+        "zero sums whose AFSimple_Calculate actions were verified, a form "
+        "date placeholder and one checkbox preselection. No filled personal "
+        "data is present."
+    ),
+    (
+        "Text-layer personal-data detection is heuristic (structured patterns "
+        "plus official-contact/Muster context). It cannot prove the absence "
+        "of free-form applicant names; filled AcroForm text values are "
+        "rejected independently."
     ),
     (
         "One PDF (Kindergeld KG14) makes qpdf exit with a warning ('input "
@@ -139,6 +157,11 @@ def _pdfinfo(pdf: Path) -> dict[str, Any]:
     }
 
 
+def _pdf_text(pdf: Path) -> str:
+    completed = _run(["pdftotext", "-enc", "UTF-8", "-q", str(pdf), "-"])
+    return completed.stdout
+
+
 def _fields(pdf: Path) -> list[dict[str, Any]]:
     output = _run(
         ["qpdf", "--json", "--json-key=acroform", str(pdf)]
@@ -165,6 +188,27 @@ def _index_pdfs(corpus_dir: Path) -> dict[str, Path]:
     return index
 
 
+def _classify_fields(pdf: Path, fields: list[dict[str, Any]]) -> list[str]:
+    """Classify field values, verifying numerical zeros against ``/AA /C``."""
+    kinds: list[str] = []
+    for field in fields:
+        verified = False
+        if is_numeric_zero(field.get("value")):
+            try:
+                action = field_calculation_action(pdf, field)
+            except CalculationProbeError as error:
+                raise BuildError(
+                    f"{pdf.name}: cannot inspect the calculation action: {error}"
+                ) from error
+            verified = action is not None and is_calculate_action(action)
+        kind = classify_field_value(
+            field, calculated_zero_verified=verified
+        )
+        if kind:
+            kinds.append(kind)
+    return kinds
+
+
 def _entry(
     candidate: dict[str, Any],
     pdf: Path,
@@ -185,14 +229,36 @@ def _entry(
     if info["rotation"] not in (0, 90, 180, 270):
         raise BuildError(f"{candidate['id']}: unsupported rotation")
     fields = _fields(pdf)
-    kinds = [kind for field in fields if (kind := classify_field_value(field))]
+    kinds = _classify_fields(pdf, fields)
     if "other" in kinds:
         raise BuildError(
             f"{candidate['id']}: non-default AcroForm value present; "
             "refusing a filled form"
         )
+    if "unconfirmed-zero" in kinds:
+        raise BuildError(
+            f"{candidate['id']}: numeric zero without a verified "
+            "AFSimple_Calculate action; refusing an unconfirmed blank value"
+        )
     if not set(kinds) <= ALLOWED_VALUE_KINDS:
         raise BuildError(f"{candidate['id']}: unexpected filled value kinds")
+    value_text = "\n".join(
+        line
+        for field in fields
+        for line in (
+            strip_unicode_prefix(field.get("value")),
+            strip_unicode_prefix(field.get("defaultvalue")),
+        )
+    )
+    scan = text_layer_evidence(
+        scan_text_personal_data(_pdf_text(pdf) + "\n" + value_text)
+    )
+    if scan["personalDataMatches"]:
+        raise BuildError(
+            f"{candidate['id']}: text layer contains "
+            f"{scan['personalDataMatches']} personal-data match(es) "
+            f"({', '.join(scan['personalDataCategories'])}); refusing to freeze"
+        )
     field_types = Counter(str(field.get("fieldtype", "/unknown")) for field in fields)
     local_path = pdf.relative_to(corpus_dir).as_posix()
     blank_note = None
@@ -204,7 +270,7 @@ def _entry(
     elif kinds:
         blank_note = (
             "Non-empty AcroForm values are document defaults or calculated "
-            "zeros, not personal data."
+            "zeros with verified calculation actions, not personal data."
         )
     entry: dict[str, Any] = {
         "id": candidate["id"],
@@ -237,7 +303,8 @@ def _entry(
         "blankEvidence": {
             "filledWidgetValues": len(kinds),
             "filledValueKinds": sorted(set(kinds)),
-            "textLayerPersonalData": False,
+            "textLayerPersonalData": scan["personalDataMatches"] > 0,
+            "textLayerScan": scan,
         },
         "terms": dict(TERMS),
         "verification": {
@@ -263,7 +330,7 @@ def build_manifest(
     frozen_at: str,
     verified_at: str,
 ) -> dict[str, Any]:
-    for tool in ("pdfinfo", "qpdf"):
+    for tool in ("pdfinfo", "pdftotext", "qpdf"):
         if not shutil.which(tool):
             raise BuildError(f"{tool} is required")
     corpus_dir = corpus_dir.resolve()
@@ -304,7 +371,7 @@ def build_manifest(
 
     limitations = list(LIMITATIONS)
     manifest: dict[str, Any] = {
-        "schemaVersion": "1.0.0",
+        "schemaVersion": SCHEMA_VERSION,
         "corpusVersion": corpus_version,
         "kind": "fex-de-reference-corpus-manifest",
         "description": (
@@ -318,7 +385,8 @@ def build_manifest(
             "baseCommit": base_commit,
             "status": "frozen-pending-rights-clearance",
             "verification": (
-                "sha256+pages+blank-values+sample-extraction"
+                "sha256+size+pages+geometry+blank-values+text-layer+"
+                "sample-extraction"
             ),
             "inventory": (
                 "FEX-CORPUS-SCOUT 2026-12-03 candidate inventory "
