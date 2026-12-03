@@ -122,6 +122,49 @@ enum FormFieldBackgroundSource {
 /// (reachable on paper/grey pages, where the two sources are unioned).
 enum FormFieldMaskEvidence { none, photometric, structural, mixed }
 
+/// Where a mask component came from. Diagnostic and evidence only.
+///
+/// [FieldSurface.photometric] marks a kept photometric component;
+/// [FieldSurface.hole] an enclosed structural hole, with [gridCell] and
+/// [bottomCaption] naming the two grid-cell layouts, [underlineBand] the blank
+/// band above a standalone rule, [whitespaceBand] a label-adjacent blank band,
+/// and [openFrame] a reconstructed three-sided or dropout frame (only when
+/// [FormFieldMaskConfig.openFrameReconstruction] is enabled).
+/// [FieldSurface.native] is reserved for direct PDF rectangles, which are not
+/// mask components.
+enum FieldSurface {
+  photometric,
+  hole,
+  gridCell,
+  bottomCaption,
+  underlineBand,
+  whitespaceBand,
+  openFrame,
+  native,
+  unknown,
+}
+
+/// One structural mask region, recorded by the builder (compact; not per
+/// pixel).
+///
+/// The rectangle is the half-open raster span the builder wrote (or, for an
+/// open-frame reconstruction, the blank interior it filled). Regions are
+/// evidence for [FormFieldMask.surfaceAt]; they never replace the pixel
+/// buffers.
+final class MaskRegion {
+  /// Creates a region.
+  const MaskRegion(this.rectPx, this.surface);
+
+  /// Half-open raster span of the region.
+  final PixelRect rectPx;
+
+  /// Producing surface.
+  final FieldSurface surface;
+
+  @override
+  String toString() => 'MaskRegion($rectPx, ${surface.name})';
+}
+
 /// Content-free outcome token for the assessment.
 enum FormFieldMaskReason {
   /// At least one photometric or structural white pixel exists.
@@ -187,6 +230,13 @@ final class FormFieldMaskConfig {
     this.bottomCaptionMaxBottomGapPt = 8,
     this.bottomCaptionMaxRowGapPt = 1.5,
     this.bottomCaptionMinInkWidthFraction = 0.3,
+    this.openFrameReconstruction = false,
+    this.openFrameMinSideCoverage = 0.8,
+    this.openFrameMaxInteriorInkFraction = 0.01,
+    this.openFrameMaxGapStrokeFactor = 3.0,
+    this.openFrameMinWidthPt = 6,
+    this.openFrameMinHeightPt = 6,
+    this.openFrameExistingMaskMaxOverlapFraction = 0.5,
   }) : assert(printMarginPt >= 0),
        assert(backgroundBandFraction > 0 && backgroundBandFraction < 0.25),
        assert(formChromaMin >= 0 && formChromaMin <= 255),
@@ -255,6 +305,18 @@ final class FormFieldMaskConfig {
        assert(
          bottomCaptionMinInkWidthFraction > 0 &&
              bottomCaptionMinInkWidthFraction <= 1,
+       ),
+       assert(openFrameMinSideCoverage > 0 && openFrameMinSideCoverage <= 1),
+       assert(
+         openFrameMaxInteriorInkFraction >= 0 &&
+             openFrameMaxInteriorInkFraction <= 1,
+       ),
+       assert(openFrameMaxGapStrokeFactor >= 0),
+       assert(openFrameMinWidthPt > 0),
+       assert(openFrameMinHeightPt > 0),
+       assert(
+         openFrameExistingMaskMaxOverlapFraction >= 0 &&
+             openFrameExistingMaskMaxOverlapFraction <= 1,
        );
 
   /// Page-edge band inside which an area wholly contained is print margin.
@@ -418,6 +480,46 @@ final class FormFieldMaskConfig {
   /// A single stray mark does not caption a fillable cell.
   final double bottomCaptionMinInkWidthFraction;
 
+  /// Whether three-sided and dropout frames become structural mask evidence.
+  ///
+  /// Off by default. The reconstruction is a new class of proposal, so it is
+  /// enabled only after the FEX-DE-02 §8.3 precision gate on the FEX-DE-06
+  /// validation split; until then the code and its tests ship disabled.
+  /// Search-window rule: `fex-de.hypothesis.stroke-width`,
+  /// `fex-de.hypothesis.group-size-variation`; never a reject gate on baseline
+  /// candidates (the detector's own filters still decide).
+  final bool openFrameReconstruction;
+
+  /// Share of a side that must be backed by ink for the side to count as
+  /// present.
+  ///
+  /// Engineering hypothesis (search window), not a validated norm.
+  final double openFrameMinSideCoverage;
+
+  /// Strict upper bound on interior ink before a frame is reconstructed.
+  ///
+  /// The reconstructed rectangle is painted white in the OCR text mask, so a
+  /// frame holding a printed placeholder must not be reconstructed; 1 % keeps
+  /// the text-mask/CER safety margin. Engineering hypothesis.
+  final double openFrameMaxInteriorInkFraction;
+
+  /// Largest accepted gap on a broken side, as a multiple of the measured
+  /// document stroke median.
+  ///
+  /// Search-window rule `fex-de.hypothesis.stroke-width`; the stroke median is
+  /// measured from the document, never a fixed millimetre value.
+  final double openFrameMaxGapStrokeFactor;
+
+  /// Smallest reconstructed interior width in points.
+  final double openFrameMinWidthPt;
+
+  /// Smallest reconstructed interior height in points.
+  final double openFrameMinHeightPt;
+
+  /// Largest share of an interior already covered by the mask before the
+  /// reconstruction is suppressed as a duplicate.
+  final double openFrameExistingMaskMaxOverlapFraction;
+
   /// The production configuration.
   static const FormFieldMaskConfig production = FormFieldMaskConfig();
 }
@@ -550,9 +652,11 @@ final class FormFieldMask {
     required Uint8List provenance,
     required Uint8List inkPixels,
     required this.assessment,
+    required List<MaskRegion> regions,
   }) : _pixels = Uint8List.fromList(pixels),
        _provenance = Uint8List.fromList(provenance),
-       _inkPixels = Uint8List.fromList(inkPixels);
+       _inkPixels = Uint8List.fromList(inkPixels),
+       regions = List<MaskRegion>.unmodifiable(regions);
 
   /// Zero-based page index.
   final int pageIndex;
@@ -581,6 +685,42 @@ final class FormFieldMask {
 
   /// Row-major dark-ink map; each byte is `0` or `1`.
   late final Uint8List inkPixels = _inkPixels.asUnmodifiableView();
+
+  /// Compact surface provenance: one rectangle per written mask area.
+  ///
+  /// Tens to hundreds of rects, never a per-pixel buffer. Order is builder
+  /// order (photometric, hole, grid, underline, whitespace, open frame).
+  final List<MaskRegion> regions;
+
+  /// The [FieldSurface] of the region with the largest overlap with
+  /// [component], or [FieldSurface.unknown] when nothing overlaps.
+  ///
+  /// Ties go to the smaller region, then to the earlier region in [regions].
+  FieldSurface surfaceAt(PixelRect component) {
+    MaskRegion? best;
+    int bestOverlap = 0;
+    for (final MaskRegion region in regions) {
+      final PixelRect rect = region.rectPx;
+      final int left = math.max(component.left, rect.left);
+      final int top = math.max(component.top, rect.top);
+      final int right = math.min(component.right, rect.right);
+      final int bottom = math.min(component.bottom, rect.bottom);
+      final int overlap = (right > left && bottom > top)
+          ? (right - left) * (bottom - top)
+          : 0;
+      if (overlap <= 0) {
+        continue;
+      }
+      if (overlap > bestOverlap ||
+          (overlap == bestOverlap &&
+              best != null &&
+              rect.area < best.rectPx.area)) {
+        best = region;
+        bestOverlap = overlap;
+      }
+    }
+    return best?.surface ?? FieldSurface.unknown;
+  }
 
   /// Page-level evidence.
   final FormFieldMaskAssessment assessment;
@@ -767,6 +907,7 @@ final class FormFieldMaskBuilder {
       heightPx,
       config.morphologyRadiusPx,
     );
+    final List<MaskRegion> photometricRegions = <MaskRegion>[];
     final Uint8List photometricKept = _retainPhotometric(
       photometric,
       rgba: rgba,
@@ -777,6 +918,7 @@ final class FormFieldMaskBuilder {
       pageHeightPt: pageHeightPt,
       stats: stats,
       config: config,
+      regions: photometricRegions,
     );
 
     // Structural evidence.
@@ -882,6 +1024,10 @@ final class FormFieldMaskBuilder {
       pixels: pixels,
       provenance: provenance,
       inkPixels: ink,
+      regions: <MaskRegion>[
+        ...photometricRegions,
+        if (useStructural) ...structural.regions,
+      ],
       assessment: FormFieldMaskAssessment(
         backgroundSource: stats.backgroundSource,
         reason: reason,
@@ -993,6 +1139,7 @@ final class FormFieldMaskBuilder {
   }) {
     final int pixelCount = width * height;
     final Uint8List output = Uint8List(pixelCount);
+    final List<MaskRegion> regions = <MaskRegion>[];
     final double pixelsPerPtX = width / pageWidthPt;
     final double pixelsPerPtY = height / pageHeightPt;
     final double minPixelsPerPt = math.min(pixelsPerPtX, pixelsPerPtY);
@@ -1077,6 +1224,17 @@ final class FormFieldMaskBuilder {
               }
             }
           }
+          regions.add(
+            MaskRegion(
+              PixelRect.fromLTRB(
+                component.minX,
+                component.minY,
+                component.maxX + 1,
+                component.maxY + 1,
+              ),
+              FieldSurface.bottomCaption,
+            ),
+          );
           continue;
         }
       }
@@ -1104,6 +1262,17 @@ final class FormFieldMaskBuilder {
           }
         }
       }
+      regions.add(
+        MaskRegion(
+          PixelRect.fromLTRB(
+            component.minX,
+            component.minY,
+            component.maxX + 1,
+            component.maxY + 1,
+          ),
+          gridHoles.contains(label) ? FieldSurface.gridCell : FieldSurface.hole,
+        ),
+      );
     }
 
     // Standalone horizontal rules contribute the blank band above them.
@@ -1115,6 +1284,23 @@ final class FormFieldMaskBuilder {
       minLengthPx: minLineLengthPx,
       gapBridgePx: config.lineGapBridgePx,
     );
+    // Three-sided and dropout frames are optional structural evidence. The
+    // reconstruction writes only strict-blank interiors and is disabled by
+    // default until the §8.3 precision gate passes.
+    if (config.openFrameReconstruction) {
+      _openFrameBands(
+        ink: ink,
+        output: output,
+        regions: regions,
+        horizontalRuns: horizontal,
+        width: width,
+        height: height,
+        pixelsPerPtX: pixelsPerPtX,
+        pixelsPerPtY: pixelsPerPtY,
+        minLineLengthPx: minLineLengthPx,
+        config: config,
+      );
+    }
     final _LabeledMask rules = _connectedComponents(horizontal, width, height);
     int underlineCount = 0;
     for (final _Component rule in rules.components) {
@@ -1146,6 +1332,14 @@ final class FormFieldMaskBuilder {
           }
         }
       }
+      if (rule.minY > bandTop) {
+        regions.add(
+          MaskRegion(
+            PixelRect.fromLTRB(rule.minX, bandTop, rule.maxX + 1, rule.minY),
+            FieldSurface.underlineBand,
+          ),
+        );
+      }
       underlineCount++;
     }
 
@@ -1155,6 +1349,7 @@ final class FormFieldMaskBuilder {
     // tall rule as right boundary) are rejected by construction.
     final int whitespaceCount = _addWhitespaceBands(
       output: output,
+      regions: regions,
       ink: ink,
       inkComponents: inkComponents,
       luminance: luminance,
@@ -1175,12 +1370,14 @@ final class FormFieldMaskBuilder {
       holeCount: holeCount,
       underlineCount: underlineCount,
       whitespaceCount: whitespaceCount,
+      regions: regions,
     );
   }
 
   /// Adds label-adjacent whitespace bands and returns how many were kept.
   static int _addWhitespaceBands({
     required Uint8List output,
+    required List<MaskRegion> regions,
     required Uint8List ink,
     required _LabeledMask inkComponents,
     required Uint8List luminance,
@@ -1404,9 +1601,519 @@ final class FormFieldMaskBuilder {
           output[row + x] = 1;
         }
       }
+      regions.add(
+        MaskRegion(
+          PixelRect.fromLTRB(startX, bandTop, rightEdge, bandBottom + 1),
+          FieldSurface.whitespaceBand,
+        ),
+      );
       kept++;
     }
     return kept;
+  }
+
+  /// Reconstructs three-sided and one-side-dropout frames as mask evidence.
+  ///
+  /// A U-shaped input area (two vertical rules and one joining horizontal
+  /// rule) and a four-sided frame with one raster dropout are invisible to
+  /// [_enclosedHoles] because their interior is reachable from the page
+  /// border. This pass enumerates those hypotheses from the same gap-bridged
+  /// run masks used for underlines:
+  ///
+  ///  1. pair two vertical rules whose overlap covers at least
+  ///     `openFrameMinSideCoverage` of the shorter side;
+  ///  2. attach a horizontal rule at the shared top and/or bottom end;
+  ///  3. measure four-side coverage and the largest gap on each side, with the
+  ///     gap tolerance scaled by the **measured** document stroke median;
+  ///  4. require a strict-blank interior (`openFrameMaxInteriorInkFraction`),
+  ///     no more than `openFrameExistingMaskMaxOverlapFraction` existing mask
+  ///     pixels, and no 4-connectivity to an existing mask component.
+  ///
+  /// Only `ink == 0` interior pixels are written, so the pass cannot enlarge
+  /// or move an existing candidate, and a printed placeholder inside a frame
+  /// is never painted white for OCR. Candidates are emitted in
+  /// `(top, left, width, height)` order with scan order as the tie-break; no
+  /// randomness is used. Returns the number of regions written.
+  ///
+  /// The parameters are engineering hypotheses (search windows), documented
+  /// on [FormFieldMaskConfig]; none of them rejects a candidate the detector
+  /// would otherwise keep.
+  static int _openFrameBands({
+    required Uint8List ink,
+    required Uint8List output,
+    required List<MaskRegion> regions,
+    required Uint8List horizontalRuns,
+    required int width,
+    required int height,
+    required double pixelsPerPtX,
+    required double pixelsPerPtY,
+    required int minLineLengthPx,
+    required FormFieldMaskConfig config,
+  }) {
+    final Uint8List verticalRuns = _lineRuns(
+      ink,
+      width,
+      height,
+      horizontal: false,
+      minLengthPx: minLineLengthPx,
+      gapBridgePx: config.lineGapBridgePx,
+    );
+    final _LabeledMask baseHorizontalRules = _connectedComponents(
+      horizontalRuns,
+      width,
+      height,
+    );
+    final _LabeledMask baseVerticalRules = _connectedComponents(
+      verticalRuns,
+      width,
+      height,
+    );
+    if (baseHorizontalRules.components.isEmpty ||
+        baseVerticalRules.components.isEmpty) {
+      return 0;
+    }
+
+    // Measured document stroke median: horizontal rule thickness in rows,
+    // vertical rule thickness in columns. Never a fixed millimetre value.
+    final List<double> strokeSamples = <double>[
+      for (final _Component rule in baseHorizontalRules.components)
+        rule.heightPx / pixelsPerPtY,
+      for (final _Component rule in baseVerticalRules.components)
+        rule.widthPx / pixelsPerPtX,
+    ]..sort();
+    if (strokeSamples.isEmpty) {
+      return 0;
+    }
+    final double strokePt = _medianSorted(strokeSamples);
+    if (strokePt <= 0) {
+      return 0;
+    }
+    final double gapTolerancePt = config.openFrameMaxGapStrokeFactor * strokePt;
+    // Rule hypotheses are labelled on a run mask bridged by the measured
+    // stroke tolerance, so one scan dropout does not split a side into two
+    // collinear components. Coverage and gaps are still measured on the
+    // unbridged base masks above, so the dropout stays visible.
+    final int horizontalBridgePx = math.max(
+      config.lineGapBridgePx,
+      (gapTolerancePt * pixelsPerPtX).ceil(),
+    );
+    final int verticalBridgePx = math.max(
+      config.lineGapBridgePx,
+      (gapTolerancePt * pixelsPerPtY).ceil(),
+    );
+    final _LabeledMask horizontalRules = _connectedComponents(
+      _lineRuns(
+        ink,
+        width,
+        height,
+        horizontal: true,
+        minLengthPx: minLineLengthPx,
+        gapBridgePx: horizontalBridgePx,
+      ),
+      width,
+      height,
+    );
+    final _LabeledMask verticalRules = _connectedComponents(
+      _lineRuns(
+        ink,
+        width,
+        height,
+        horizontal: false,
+        minLengthPx: minLineLengthPx,
+        gapBridgePx: verticalBridgePx,
+      ),
+      width,
+      height,
+    );
+    if (horizontalRules.components.isEmpty ||
+        verticalRules.components.isEmpty) {
+      return 0;
+    }
+    final int bridgePx = horizontalBridgePx;
+    final List<_Component> verticals = verticalRules.components;
+    final List<_OpenFrameHypothesis> found = <_OpenFrameHypothesis>[];
+    int scanOrder = 0;
+    for (int i = 0; i < verticals.length; i++) {
+      for (int j = i + 1; j < verticals.length; j++) {
+        final _Component a = verticals[i];
+        final _Component b = verticals[j];
+        final _Component v1;
+        final _Component v2;
+        if (a.minX < b.minX) {
+          v1 = a;
+          v2 = b;
+        } else if (b.minX < a.minX) {
+          v1 = b;
+          v2 = a;
+        } else {
+          continue;
+        }
+        final int commonTop = math.max(v1.minY, v2.minY);
+        final int commonBottom = math.min(v1.maxY, v2.maxY);
+        final int overlap = commonBottom - commonTop + 1;
+        if (overlap <= 0) {
+          continue;
+        }
+        if (overlap <
+            config.openFrameMinSideCoverage *
+                math.min(v1.heightPx, v2.heightPx)) {
+          continue;
+        }
+        final int interiorLeft = v1.maxX + 1;
+        final int interiorRight = v2.minX - 1;
+        if (interiorRight < interiorLeft) {
+          continue;
+        }
+        final int interiorWidthPx = interiorRight - interiorLeft + 1;
+        if (interiorWidthPx / pixelsPerPtX < config.openFrameMinWidthPt) {
+          continue;
+        }
+        // A third vertical between the pair means a table or multi-column
+        // structure, not one field.
+        bool obstructed = false;
+        for (final _Component other in verticals) {
+          if (identical(other, v1) || identical(other, v2)) {
+            continue;
+          }
+          if (other.minX > v1.maxX && other.maxX < v2.minX) {
+            final int otherTop = other.minY > commonTop
+                ? other.minY
+                : commonTop;
+            final int otherBottom = other.maxY < commonBottom
+                ? other.maxY
+                : commonBottom;
+            final int otherOverlap = otherBottom - otherTop + 1;
+            if (otherOverlap > 0 && otherOverlap * 2 >= overlap) {
+              obstructed = true;
+              break;
+            }
+          }
+        }
+        if (obstructed) {
+          continue;
+        }
+
+        _Component? topRule;
+        int topDistance = 1 << 30;
+        _Component? bottomRule;
+        int bottomDistance = 1 << 30;
+        for (final _Component rule in horizontalRules.components) {
+          // The rule must bridge the whole interior (both verticals).
+          if (rule.minX > interiorLeft || rule.maxX < interiorRight) {
+            continue;
+          }
+          final int toTop = (rule.maxY - commonTop).abs();
+          if (toTop <= bridgePx + rule.heightPx && toTop < topDistance) {
+            topRule = rule;
+            topDistance = toTop;
+          }
+          final int toBottom = (rule.minY - commonBottom).abs();
+          if (toBottom <= bridgePx + rule.heightPx &&
+              toBottom < bottomDistance) {
+            bottomRule = rule;
+            bottomDistance = toBottom;
+          }
+        }
+        if (topRule == null && bottomRule == null) {
+          continue;
+        }
+        final int interiorTop = topRule != null ? topRule.maxY + 1 : commonTop;
+        final int interiorBottom = bottomRule != null
+            ? bottomRule.minY - 1
+            : commonBottom;
+        if (interiorBottom < interiorTop) {
+          continue;
+        }
+        final int interiorHeightPx = interiorBottom - interiorTop + 1;
+        if (interiorHeightPx / pixelsPerPtY < config.openFrameMinHeightPt) {
+          continue;
+        }
+        final int interiorArea = interiorWidthPx * interiorHeightPx;
+
+        final _SideCoverage topCoverage = topRule == null
+            ? _SideCoverage(
+                covered: 0,
+                total: interiorWidthPx,
+                maxGapPt: interiorWidthPx / pixelsPerPtX,
+                openSide: true,
+              )
+            : _sideCoverage(
+                horizontalRuns,
+                width: width,
+                horizontal: true,
+                from: interiorLeft,
+                to: interiorRight,
+                ruleFrom: topRule.minY,
+                ruleTo: topRule.maxY,
+                pixelsPerPt: pixelsPerPtX,
+              );
+        final _SideCoverage bottomCoverage = bottomRule == null
+            ? _SideCoverage(
+                covered: 0,
+                total: interiorWidthPx,
+                maxGapPt: interiorWidthPx / pixelsPerPtX,
+                openSide: true,
+              )
+            : _sideCoverage(
+                horizontalRuns,
+                width: width,
+                horizontal: true,
+                from: interiorLeft,
+                to: interiorRight,
+                ruleFrom: bottomRule.minY,
+                ruleTo: bottomRule.maxY,
+                pixelsPerPt: pixelsPerPtX,
+              );
+        final _SideCoverage leftCoverage = _sideCoverage(
+          verticalRuns,
+          width: width,
+          horizontal: false,
+          from: interiorTop,
+          to: interiorBottom,
+          ruleFrom: v1.minX,
+          ruleTo: v1.maxX,
+          pixelsPerPt: pixelsPerPtY,
+        );
+        final _SideCoverage rightCoverage = _sideCoverage(
+          verticalRuns,
+          width: width,
+          horizontal: false,
+          from: interiorTop,
+          to: interiorBottom,
+          ruleFrom: v2.minX,
+          ruleTo: v2.maxX,
+          pixelsPerPt: pixelsPerPtY,
+        );
+        final List<_SideCoverage> sides = <_SideCoverage>[
+          topCoverage,
+          bottomCoverage,
+          leftCoverage,
+          rightCoverage,
+        ];
+        int coveredSides = 0;
+        double largestGapPt = 0;
+        final List<_SideCoverage> belowThreshold = <_SideCoverage>[];
+        for (final _SideCoverage side in sides) {
+          if (side.fraction >= config.openFrameMinSideCoverage) {
+            coveredSides++;
+          } else {
+            belowThreshold.add(side);
+          }
+          if (side.maxGapPt > largestGapPt) {
+            largestGapPt = side.maxGapPt;
+          }
+        }
+        if (coveredSides < 3) {
+          continue;
+        }
+        bool accept;
+        if (belowThreshold.isEmpty) {
+          // Four backed sides: a truly closed rectangle is skipped (the hole
+          // path already owns it); a frame with a raster dropout is kept when
+          // its largest gap fits the measured-stroke tolerance.
+          accept = largestGapPt > 0 && largestGapPt <= gapTolerancePt;
+        } else if (belowThreshold.length == 1) {
+          final _SideCoverage missing = belowThreshold.single;
+          // An entirely missing side is the structural U-shape. A partially
+          // backed side is a dropout and must fit the stroke tolerance.
+          accept = missing.openSide || missing.maxGapPt <= gapTolerancePt;
+        } else {
+          accept = false;
+        }
+        if (!accept) {
+          continue;
+        }
+
+        int interiorInk = 0;
+        int interiorMasked = 0;
+        for (int y = interiorTop; y <= interiorBottom; y++) {
+          final int row = y * width;
+          for (int x = interiorLeft; x <= interiorRight; x++) {
+            final int index = row + x;
+            if (ink[index] != 0) {
+              interiorInk++;
+            }
+            if (output[index] != 0) {
+              interiorMasked++;
+            }
+          }
+        }
+        if (interiorInk / interiorArea >=
+            config.openFrameMaxInteriorInkFraction) {
+          continue;
+        }
+        if (interiorMasked / interiorArea >
+            config.openFrameExistingMaskMaxOverlapFraction) {
+          continue;
+        }
+        // Filling must not merge with an existing mask component: check the
+        // four neighbours of the interior boundary for mask pixels.
+        bool connected = false;
+        for (int y = interiorTop; y <= interiorBottom && !connected; y++) {
+          final int row = y * width;
+          for (int x = interiorLeft; x <= interiorRight; x++) {
+            if (output[row + x] != 0) {
+              continue;
+            }
+            if (x == interiorLeft && x > 0 && output[row + x - 1] != 0) {
+              connected = true;
+              break;
+            }
+            if (x == interiorRight &&
+                x + 1 < width &&
+                output[row + x + 1] != 0) {
+              connected = true;
+              break;
+            }
+            if (y == interiorTop && y > 0 && output[row - width + x] != 0) {
+              connected = true;
+              break;
+            }
+            if (y == interiorBottom &&
+                y + 1 < height &&
+                output[row + width + x] != 0) {
+              connected = true;
+              break;
+            }
+          }
+        }
+        if (connected) {
+          continue;
+        }
+        found.add(
+          _OpenFrameHypothesis(
+            rect: PixelRect.fromLTRB(
+              interiorLeft,
+              interiorTop,
+              interiorRight + 1,
+              interiorBottom + 1,
+            ),
+            scanOrder: scanOrder++,
+          ),
+        );
+      }
+    }
+    if (found.isEmpty) {
+      return 0;
+    }
+    found.sort((_OpenFrameHypothesis first, _OpenFrameHypothesis second) {
+      int comparison = first.rect.top.compareTo(second.rect.top);
+      if (comparison != 0) {
+        return comparison;
+      }
+      comparison = first.rect.left.compareTo(second.rect.left);
+      if (comparison != 0) {
+        return comparison;
+      }
+      comparison = first.rect.width.compareTo(second.rect.width);
+      if (comparison != 0) {
+        return comparison;
+      }
+      comparison = first.rect.height.compareTo(second.rect.height);
+      if (comparison != 0) {
+        return comparison;
+      }
+      return first.scanOrder.compareTo(second.scanOrder);
+    });
+    final List<PixelRect> written = <PixelRect>[];
+    int count = 0;
+    for (final _OpenFrameHypothesis hypothesis in found) {
+      final PixelRect rect = hypothesis.rect;
+      bool duplicate = false;
+      for (final PixelRect existing in written) {
+        if (_overlapFraction(existing, rect) >
+            config.openFrameExistingMaskMaxOverlapFraction) {
+          duplicate = true;
+          break;
+        }
+      }
+      if (duplicate) {
+        continue;
+      }
+      for (int y = rect.top; y < rect.bottom; y++) {
+        final int row = y * width;
+        for (int x = rect.left; x < rect.right; x++) {
+          final int index = row + x;
+          if (ink[index] == 0) {
+            output[index] = 1;
+          }
+        }
+      }
+      regions.add(MaskRegion(rect, FieldSurface.openFrame));
+      written.add(rect);
+      count++;
+    }
+    return count;
+  }
+
+  /// Backed share and largest gap of one interior side.
+  static _SideCoverage _sideCoverage(
+    Uint8List runs, {
+    required int width,
+    required bool horizontal,
+    required int from,
+    required int to,
+    required int ruleFrom,
+    required int ruleTo,
+    required double pixelsPerPt,
+  }) {
+    int covered = 0;
+    int total = 0;
+    int currentGap = 0;
+    int maxGapPx = 0;
+    for (int position = from; position <= to; position++) {
+      total++;
+      bool backed = false;
+      for (int rule = ruleFrom; rule <= ruleTo; rule++) {
+        final int index = horizontal
+            ? rule * width + position
+            : position * width + rule;
+        if (runs[index] != 0) {
+          backed = true;
+          break;
+        }
+      }
+      if (backed) {
+        covered++;
+        if (currentGap > maxGapPx) {
+          maxGapPx = currentGap;
+        }
+        currentGap = 0;
+      } else {
+        currentGap++;
+      }
+    }
+    if (currentGap > maxGapPx) {
+      maxGapPx = currentGap;
+    }
+    return _SideCoverage(
+      covered: covered,
+      total: total,
+      maxGapPt: maxGapPx / pixelsPerPt,
+      openSide: false,
+    );
+  }
+
+  /// Intersection area over the smaller rectangle's area, 0..1.
+  static double _overlapFraction(PixelRect first, PixelRect second) {
+    final int left = math.max(first.left, second.left);
+    final int top = math.max(first.top, second.top);
+    final int right = math.min(first.right, second.right);
+    final int bottom = math.min(first.bottom, second.bottom);
+    if (right <= left || bottom <= top) {
+      return 0;
+    }
+    final int intersection = (right - left) * (bottom - top);
+    return intersection / math.min(first.area, second.area);
+  }
+
+  /// Median of an already sorted non-empty list.
+  static double _medianSorted(List<double> sorted) {
+    final int mid = sorted.length ~/ 2;
+    if (sorted.length.isOdd) {
+      return sorted[mid];
+    }
+    return (sorted[mid - 1] + sorted[mid]) / 2;
   }
 
   /// Ink share inside a hole's printed-content domain.
@@ -1605,6 +2312,7 @@ final class FormFieldMaskBuilder {
     required double pageHeightPt,
     required _ImageStats stats,
     required FormFieldMaskConfig config,
+    required List<MaskRegion> regions,
   }) {
     final _LabeledMask labeled = _connectedComponents(mask, width, height);
     final Uint8List kept = Uint8List(mask.length);
@@ -1720,6 +2428,17 @@ final class FormFieldMaskBuilder {
           }
         }
       }
+      regions.add(
+        MaskRegion(
+          PixelRect.fromLTRB(
+            component.minX,
+            component.minY,
+            component.maxX + 1,
+            component.maxY + 1,
+          ),
+          FieldSurface.photometric,
+        ),
+      );
     }
     return kept;
   }
@@ -2567,12 +3286,43 @@ final class _StructuralResult {
     required this.holeCount,
     required this.underlineCount,
     required this.whitespaceCount,
+    required this.regions,
   });
 
   final Uint8List pixels;
   final int holeCount;
   final int underlineCount;
   final int whitespaceCount;
+  final List<MaskRegion> regions;
+}
+
+/// Backed share and largest gap of one open-frame interior side.
+final class _SideCoverage {
+  const _SideCoverage({
+    required this.covered,
+    required this.total,
+    required this.maxGapPt,
+    required this.openSide,
+  });
+
+  final int covered;
+  final int total;
+
+  /// Largest contiguous unbacked run, in points.
+  final double maxGapPt;
+
+  /// Whether the side has no rule at all (the structural U-shape side).
+  final bool openSide;
+
+  double get fraction => total == 0 ? 0 : covered / total;
+}
+
+/// One reconstructed open-frame interior, before ordering and writing.
+final class _OpenFrameHypothesis {
+  const _OpenFrameHypothesis({required this.rect, required this.scanOrder});
+
+  final PixelRect rect;
+  final int scanOrder;
 }
 
 /// One horizontal run of compact ink components (a label, word or hint).
