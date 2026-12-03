@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://feldexa.invalid/schemas/fex-de-sources.schema.json",
+  "title": "FEX-DE sources catalog",
+  "description": "Machine-readable catalog of external and internal sources used by FEX-DE 0.1. The stdlib validator in validate_fex_de.py is authoritative for cross-field checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "catalogId", "generatedAt", "accessDate", "sources"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "catalogId": {
+      "const": "fex-de-sources"
+    },
+    "generatedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "accessDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "title",
+        "shortTitle",
+        "publisher",
+        "documentType",
+        "edition",
+        "version",
+        "validity",
+        "scope",
+        "authorityLevel",
+        "jurisdiction",
+        "language",
+        "location",
+        "relevance",
+        "access",
+        "legalEffect",
+        "notes"
+      ],
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shortTitle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "documentType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "edition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "validity": {
+          "$ref": "#/$defs/validity"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authorityLevel": {
+          "$ref": "#/$defs/authorityLevel"
+        },
+        "jurisdiction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "relevance": {
+          "$ref": "#/$defs/relevance"
+        },
+        "access": {
+          "$ref": "#/$defs/access"
+        },
+        "legalEffect": {
+          "type": "string",
+          "minLength": 1
+        },
+        "corroboratingSources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/corroboration"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "authorityLevel": {
+      "type": "string",
+      "enum": [
+        "LEGALLY_BINDING",
+        "TECHNICAL_STANDARD",
+        "ADMINISTRATIVE_GUIDELINE",
+        "EMPIRICAL_MEASUREMENT",
+        "ENGINEERING_HYPOTHESIS"
+      ]
+    },
+    "validity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "validFrom", "validTo", "lastConfirmed", "supersedes", "supersededBy"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["current", "withdrawn", "superseded", "draft", "rolling", "unknown"]
+        },
+        "validFrom": {
+          "type": ["string", "null"]
+        },
+        "validTo": {
+          "type": ["string", "null"]
+        },
+        "lastConfirmed": {
+          "type": ["string", "null"]
+        },
+        "supersedes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "supersededBy": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "section", "accessedAt", "accessStatus"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section": {
+          "type": ["string", "null"]
+        },
+        "accessedAt": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "accessStatus": {
+          "$ref": "#/$defs/accessStatus"
+        }
+      }
+    },
+    "accessStatus": {
+      "type": "string",
+      "enum": ["full_text", "metadata_only", "abstract_only", "blocked", "internal"]
+    },
+    "relevance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "slices"],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slices": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{2}$"
+          }
+        }
+      }
+    },
+    "access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "method", "fullTextInspected", "note"],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/accessStatus"
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fullTextInspected": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "corroboration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "url", "accessedAt", "note"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accessedAt": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

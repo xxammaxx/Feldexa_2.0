@@ -1,0 +1,451 @@
+{
+  "schemaVersion": "1.0.0",
+  "catalogId": "fex-de-rules",
+  "generatedAt": "2026-12-03",
+  "ruleSetVersion": "0.1.0",
+  "rules": [
+    {
+      "ruleId": "fex-de.unit.pdf-point-mm",
+      "sourceId": "iso-32000-1-2008",
+      "sourceVersion": "2008-07",
+      "sourceLocation": "8.3.2.3 User Space: default user space unit is 1/72 inch when UserUnit is absent or unsupported",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "applicability": {
+        "scope": "page",
+        "conditions": "PDF default user space; UserUnit absent or unsupported",
+        "jurisdiction": "international"
+      },
+      "unit": "mm_per_pdf_unit",
+      "nominalValue": 0.35277777777777775,
+      "lowerTolerance": 0,
+      "upperTolerance": 0,
+      "evidenceWeight": 1.0,
+      "validationStatus": "verified_source",
+      "corpusVersion": null,
+      "hardGate": true,
+      "rationale": "1 inch = 25.4 mm and 1 default PDF unit = 1/72 inch, so 1 unit = 25.4/72 mm. The existing geometry layer uses the same exact constant (72 / 25.4).",
+      "hardGateKind": "numeric_threshold"
+    },
+    {
+      "ruleId": "fex-de.page.cropbox-default",
+      "sourceId": "iso-32000-1-2008",
+      "sourceVersion": "2008-07",
+      "sourceLocation": "14.11.2.1 General: the default CropBox value is the page's MediaBox",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "applicability": {
+        "scope": "page",
+        "conditions": "PDF page has no CropBox",
+        "jurisdiction": "international"
+      },
+      "unit": "page_box_reference",
+      "nominalValue": "mediaBox",
+      "lowerTolerance": null,
+      "upperTolerance": null,
+      "evidenceWeight": 1.0,
+      "validationStatus": "verified_source",
+      "corpusVersion": null,
+      "hardGate": true,
+      "rationale": "PageGeometry already treats an absent CropBox as the MediaBox; this rule records the normative basis.",
+      "hardGateKind": "structural_invariant"
+    },
+    {
+      "ruleId": "fex-de.page.cropbox-intersection",
+      "sourceId": "iso-32000-1-2008",
+      "sourceVersion": "2008-07",
+      "sourceLocation": "14.11.2.1 General: crop, bleed, trim and art boxes extending beyond the MediaBox are effectively reduced to their intersection with the MediaBox",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "applicability": {
+        "scope": "page",
+        "conditions": "CropBox extends beyond MediaBox",
+        "jurisdiction": "international"
+      },
+      "unit": "page_box_operation",
+      "nominalValue": "intersection_with_mediaBox",
+      "lowerTolerance": null,
+      "upperTolerance": null,
+      "evidenceWeight": 1.0,
+      "validationStatus": "verified_source",
+      "corpusVersion": null,
+      "hardGate": true,
+      "rationale": "The existing PageGeometry intersects CropBox with MediaBox and never assumes zero crop offsets; this is the same normative rule.",
+      "hardGateKind": "structural_invariant"
+    },
+    {
+      "ruleId": "fex-de.page.rotate-multiple-of-90",
+      "sourceId": "iso-32000-1-2008",
+      "sourceVersion": "2008-07",
+      "sourceLocation": "Table 30 - Entries in a page object: Rotate is a multiple of 90 degrees clockwise; default 0",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "applicability": {
+        "scope": "page",
+        "conditions": "normalize to 0, 90, 180 or 270 before geometry use",
+        "jurisdiction": "international"
+      },
+      "unit": "degrees_modulus",
+      "nominalValue": "multiple_of_90",
+      "lowerTolerance": null,
+      "upperTolerance": null,
+      "evidenceWeight": 1.0,
+      "validationStatus": "verified_source",
+      "corpusVersion": null,
+      "hardGate": true,
+      "rationale": "The geometry layer accepts exactly 0, 90, 180 and 270 after preflight normalization. The PDF rule is a multiple-of-90 constraint with default 0; it is not a fixed 90-degree value.",
+      "hardGateKind": "structural_invariant"
+    },
+    {
+      "ruleId": "fex-de.page.a4-width",
+      "sourceId": "iso-216-2007",
+      "sourceVersion": "2007-09",
+      "sourceLocation": "A4 nominal width 210 mm; ISO 216 A-series. ISO full text not inspected; nominal value corroborated by the official DIN press release table of 2022-08-01.",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "applicability": {
+        "scope": "page",
+        "pageFormats": [
+          "A4"
+        ],
+        "orientation": [
+          "portrait",
+          "landscape"
+        ],
+        "jurisdiction": "international"
+      },
+      "unit": "mm",
+      "nominalValue": 210,
+      "lowerTolerance": null,
+      "upperTolerance": null,
+      "evidenceWeight": 0.9,
+      "validationStatus": "verified_secondary",
+      "corpusVersion": null,
+      "hardGate": false,
+      "corroboratingSources": [
+        "https://www.din.de/de/din-und-seine-partner/presse/mitteilungen/herzlichen-glueckwunsch-a4--878664"
+      ],
+      "rationale": "Nominal A4 width. The ISO tolerance was not inspected, so both tolerances stay null. A4 is a profile expectation, never a hard rejection of another page format."
+    },
+    {
+      "ruleId": "fex-de.page.a4-height",
+      "sourceId": "iso-216-2007",
+      "sourceVersion": "2007-09",
+      "sourceLocation": "A4 nominal height 297 mm; ISO 216 A-series. ISO full text not inspected; nominal value corroborated by the official DIN press release table of 2022-08-01.",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "applicability": {
+        "scope": "page",
+        "pageFormats": [
+          "A4"
+        ],
+        "orientation": [
+          "portrait",
+          "landscape"
+        ],
+        "jurisdiction": "international"
+      },
+      "unit": "mm",
+      "nominalValue": 297,
+      "lowerTolerance": null,
+      "upperTolerance": null,
+      "evidenceWeight": 0.9,
+      "validationStatus": "verified_secondary",
+      "corpusVersion": null,
+      "hardGate": false,
+      "corroboratingSources": [
+        "https://www.din.de/de/din-und-seine-partner/presse/mitteilungen/herzlichen-glueckwunsch-a4--878664"
+      ],
+      "rationale": "Nominal A4 height. The ISO tolerance was not inspected, so both tolerances stay null. Not a hard format rejection."
+    },
+    {
+      "ruleId": "fex-de.page.a4-width-pt",
+      "sourceId": "iso-216-2007",
+      "sourceVersion": "2007-09",
+      "sourceLocation": "Derived from A4 nominal width 210 mm and the PDF default unit of 1/72 inch (ISO 32000-1 8.3.2.3)",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "applicability": {
+        "scope": "page",
+        "pageFormats": [
+          "A4"
+        ],
+        "orientation": [
+          "portrait",
+          "landscape"
+        ],
+        "jurisdiction": "international"
+      },
+      "unit": "pt",
+      "nominalValue": 595.2755905511812,
+      "lowerTolerance": null,
+      "upperTolerance": null,
+      "evidenceWeight": 0.9,
+      "validationStatus": "derived_verified",
+      "corpusVersion": null,
+      "hardGate": false,
+      "derivedFrom": [
+        "iso-216-2007",
+        "iso-32000-1-2008"
+      ],
+      "rationale": "210 mm x 72 / 25.4 = 595.2755905511812 pt. Page display space remains in points. Only machine suggestion rectangles use the 1/8 pt grid, before suggestion ids and conflicts are computed; persisted or confirmed-field geometry is never quantized, and serialization rounds to 3 decimals."
+    },
+    {
+      "ruleId": "fex-de.page.a4-height-pt",
+      "sourceId": "iso-216-2007",
+      "sourceVersion": "2007-09",
+      "sourceLocation": "Derived from A4 nominal height 297 mm and the PDF default unit of 1/72 inch (ISO 32000-1 8.3.2.3)",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "applicability": {
+        "scope": "page",
+        "pageFormats": [
+          "A4"
+        ],
+        "orientation": [
+          "portrait",
+          "landscape"
+        ],
+        "jurisdiction": "international"
+      },
+      "unit": "pt",
+      "nominalValue": 841.8897637795276,
+      "lowerTolerance": null,
+      "upperTolerance": null,
+      "evidenceWeight": 0.9,
+      "validationStatus": "derived_verified",
+      "corpusVersion": null,
+      "hardGate": false,
+      "derivedFrom": [
+        "iso-216-2007",
+        "iso-32000-1-2008"
+      ],
+      "rationale": "297 mm x 72 / 25.4 = 841.8897637795276 pt. Derived only; the page display box is still read from the PDF, not assumed."
+    },
+    {
+      "ruleId": "fex-de.accessibility.text-contrast-normal",
+      "sourceId": "wcag-2-1",
+      "sourceVersion": "2025-05-06",
+      "sourceLocation": "SC 1.4.3 Contrast (Minimum), Level AA: normal text at least 4.5:1",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "applicability": {
+        "scope": "ui",
+        "conditions": "web content; use only as soft evidence for scanned print forms",
+        "jurisdiction": "international"
+      },
+      "unit": "contrast_ratio",
+      "nominalValue": 4.5,
+      "lowerTolerance": 0,
+      "upperTolerance": null,
+      "evidenceWeight": 0.8,
+      "validationStatus": "verified_source",
+      "corpusVersion": null,
+      "hardGate": false,
+      "rationale": "Exact WCAG 2.1 Level AA threshold. Contrast ratios must not be rounded up. This rule does not apply to the scanned page image as if it were web content; it applies to the app UI and generated overlays."
+    },
+    {
+      "ruleId": "fex-de.accessibility.text-contrast-large",
+      "sourceId": "wcag-2-1",
+      "sourceVersion": "2025-05-06",
+      "sourceLocation": "SC 1.4.3 Contrast (Minimum), Level AA: large-scale text at least 3:1",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "applicability": {
+        "scope": "ui",
+        "conditions": "web content; large-scale text; soft evidence only for print forms",
+        "jurisdiction": "international"
+      },
+      "unit": "contrast_ratio",
+      "nominalValue": 3.0,
+      "lowerTolerance": 0,
+      "upperTolerance": null,
+      "evidenceWeight": 0.8,
+      "validationStatus": "verified_source",
+      "corpusVersion": null,
+      "hardGate": false,
+      "rationale": "Large-scale text threshold from WCAG 2.1 SC 1.4.3. The definition of large-scale text is not redefined here."
+    },
+    {
+      "ruleId": "fex-de.accessibility.nontext-contrast",
+      "sourceId": "wcag-2-1",
+      "sourceVersion": "2025-05-06",
+      "sourceLocation": "SC 1.4.11 Non-text Contrast, Level AA: user interface components and meaningful graphics at least 3:1 against adjacent colours",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "applicability": {
+        "scope": "ui",
+        "conditions": "web content; user interface components and meaningful graphics; soft evidence only for print forms",
+        "jurisdiction": "international"
+      },
+      "unit": "contrast_ratio",
+      "nominalValue": 3.0,
+      "lowerTolerance": 0,
+      "upperTolerance": null,
+      "evidenceWeight": 0.8,
+      "validationStatus": "verified_source",
+      "corpusVersion": null,
+      "hardGate": false,
+      "rationale": "Exact WCAG 2.1 Level AA threshold for non-text contrast. Checkbox marks and field boundaries in the app UI are in scope; the scanned page is not."
+    },
+    {
+      "ruleId": "fex-de.accessibility.wcag-level-web",
+      "sourceId": "en-301-549-3-2-1",
+      "sourceVersion": "2021-03",
+      "sourceLocation": "9.0 General (informative): WCAG 2.1 Level AA is equivalent to the listed clauses of EN 301 549",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "applicability": {
+        "scope": "ui",
+        "conditions": "web pages; mobile applications are covered by clause 11",
+        "jurisdiction": "EU"
+      },
+      "unit": "conformance_level",
+      "nominalValue": "AA",
+      "lowerTolerance": null,
+      "upperTolerance": null,
+      "evidenceWeight": 0.9,
+      "validationStatus": "verified_source",
+      "corpusVersion": null,
+      "hardGate": false,
+      "rationale": "Records the harmonised mapping used by BITV 2.0. It is a conformance target, not a geometric recognition threshold."
+    },
+    {
+      "ruleId": "fex-de.form.tax-paper-format",
+      "sourceId": "bmf-vordrucke-2022",
+      "sourceVersion": "2022-08-12",
+      "sourceLocation": "Nr. 3 'Druck amtlicher Internetvordrucke und nichtamtlicher Vordrucke': DIN A4 Hochformat",
+      "authorityLevel": "ADMINISTRATIVE_GUIDELINE",
+      "applicability": {
+        "scope": "form",
+        "conditions": "paper tax declarations under AO section 150",
+        "jurisdiction": "DE"
+      },
+      "unit": "page_format",
+      "nominalValue": "A4_portrait",
+      "lowerTolerance": null,
+      "upperTolerance": null,
+      "evidenceWeight": 0.7,
+      "validationStatus": "verified_source",
+      "corpusVersion": null,
+      "hardGate": false,
+      "rationale": "Binding administrative guidance for tax paper forms. It must not be generalized to non-tax authority forms, and it is not a hard rejection of a scanned page whose format differs."
+    },
+    {
+      "ruleId": "fex-de.scan.quality-control",
+      "sourceId": "bsi-tr-03138-1-5",
+      "sourceVersion": "2024-11-21",
+      "sourceLocation": "A.SC.8 Qualitätssicherung der Scanprodukte",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "applicability": {
+        "scope": "scan",
+        "conditions": "replacing scanning processes; quality assurance before destruction of originals",
+        "jurisdiction": "DE"
+      },
+      "unit": "process_requirement",
+      "nominalValue": "quality_control_required",
+      "lowerTolerance": null,
+      "upperTolerance": null,
+      "evidenceWeight": 0.6,
+      "validationStatus": "verified_source",
+      "corpusVersion": null,
+      "hardGate": false,
+      "rationale": "The inspected section requires suitable quality control and re-scanning; it does not prescribe a single DPI value. Use as soft scan-quality evidence."
+    }
+  ],
+  "hypotheses": [
+    {
+      "ruleId": "fex-de.hypothesis.export-position-tolerance",
+      "sourceId": "feldexa-engineering-hypotheses",
+      "sourceVersion": "2026-12-03",
+      "sourceLocation": "specs/001-scanned-form-workflow/spec.md: placement tolerance is 1.00 mm centre deviation for T109/T344",
+      "authorityLevel": "ENGINEERING_HYPOTHESIS",
+      "applicability": {
+        "scope": "export",
+        "conditions": "existing measurement tolerance; not a recognition gate",
+        "jurisdiction": "internal"
+      },
+      "unit": "mm",
+      "nominalValue": 1.0,
+      "lowerTolerance": null,
+      "upperTolerance": null,
+      "evidenceWeight": 0.3,
+      "validationStatus": "hypothesis",
+      "corpusVersion": null,
+      "hardGate": false,
+      "rationale": "Existing export measurement tolerance. It is not corpus-validated for recognition and must never reject a detected candidate."
+    },
+    {
+      "ruleId": "fex-de.hypothesis.ocr-conversion-tolerance",
+      "sourceId": "feldexa-engineering-hypotheses",
+      "sourceVersion": "2026-12-03",
+      "sourceLocation": "contracts/coordinates-and-geometry.md section 4: rounding must not exceed 0.01 pt in the produced suggestion rect",
+      "authorityLevel": "ENGINEERING_HYPOTHESIS",
+      "applicability": {
+        "scope": "field",
+        "conditions": "raster-to-display conversion; existing pipeline",
+        "jurisdiction": "internal"
+      },
+      "unit": "pt",
+      "nominalValue": 0.01,
+      "lowerTolerance": null,
+      "upperTolerance": null,
+      "evidenceWeight": 0.25,
+      "validationStatus": "hypothesis",
+      "corpusVersion": null,
+      "hardGate": false,
+      "rationale": "Numerical conversion bound, not an empirical form-layout tolerance. It may constrain arithmetic but must not reject a field."
+    },
+    {
+      "ruleId": "fex-de.hypothesis.snap-tolerance",
+      "sourceId": "feldexa-engineering-hypotheses",
+      "sourceVersion": "2026-12-03",
+      "sourceLocation": "contracts/coordinates-and-geometry.md section 3: optional snap-to-line uses detected line coordinates within 2 pt",
+      "authorityLevel": "ENGINEERING_HYPOTHESIS",
+      "applicability": {
+        "scope": "field",
+        "conditions": "optional editor assistance; pointer-driven commit required",
+        "jurisdiction": "internal"
+      },
+      "unit": "pt",
+      "nominalValue": 2.0,
+      "lowerTolerance": null,
+      "upperTolerance": null,
+      "evidenceWeight": 0.25,
+      "validationStatus": "hypothesis",
+      "corpusVersion": null,
+      "hardGate": false,
+      "rationale": "Existing editor snap distance. It is an interaction aid and not evidence of correct recognition."
+    },
+    {
+      "ruleId": "fex-de.hypothesis.min-field-size",
+      "sourceId": "feldexa-engineering-hypotheses",
+      "sourceVersion": "2026-12-03",
+      "sourceLocation": "contracts/coordinates-and-geometry.md section 3: minimum field size in the model is 4 pt x 4 pt",
+      "authorityLevel": "ENGINEERING_HYPOTHESIS",
+      "applicability": {
+        "scope": "field",
+        "conditions": "model resize clamp; does not filter detected candidates",
+        "jurisdiction": "internal"
+      },
+      "unit": "pt",
+      "nominalValue": 4.0,
+      "lowerTolerance": null,
+      "upperTolerance": null,
+      "evidenceWeight": 0.25,
+      "validationStatus": "hypothesis",
+      "corpusVersion": null,
+      "hardGate": false,
+      "rationale": "Existing model invariant for user-created fields. It must not be reused as a detection threshold for small checkboxes."
+    },
+    {
+      "ruleId": "fex-de.hypothesis.analysis-dpi",
+      "sourceId": "feldexa-engineering-hypotheses",
+      "sourceVersion": "2026-12-03",
+      "sourceLocation": "contracts/coordinates-and-geometry.md section 4: analysis DPI is 200",
+      "authorityLevel": "ENGINEERING_HYPOTHESIS",
+      "applicability": {
+        "scope": "scan",
+        "conditions": "existing raster analysis pipeline; not a BSI TR-03138 requirement",
+        "jurisdiction": "internal"
+      },
+      "unit": "dpi",
+      "nominalValue": 200,
+      "lowerTolerance": null,
+      "upperTolerance": null,
+      "evidenceWeight": 0.3,
+      "validationStatus": "hypothesis",
+      "corpusVersion": null,
+      "hardGate": false,
+      "rationale": "Existing analysis resolution. It is not a legal scanning requirement and not a validated optimum for German authority forms."
+    }
+  ]
+}
