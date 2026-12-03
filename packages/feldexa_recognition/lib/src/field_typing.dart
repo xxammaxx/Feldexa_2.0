@@ -25,6 +25,21 @@
 //  * it is not printed inside the field. A line whose centre lies in the field
 //    or whose area is more than half inside it is field content, not a label.
 //
+// Checkbox option zone. The printed option square is the field's writable
+// area; its option word is the label. ML Kit often returns one line for a
+// whole option row, including the square and the neighbouring options, so a
+// raw observation can start left of the square's right edge. For a checkbox
+// the candidate label is the part of such a line between the square's right
+// edge and the next printed square on the row: words whose estimated centers
+// fall in that zone (proportional character position inside the line rect)
+// form the label, and the label rectangle is clipped to the zone. A word at
+// or beyond the next square is that next option's label, never this
+// checkbox's. This separates the field ink (the square) from the printed
+// label text without a second OCR pass or a form-specific vocabulary. Text
+// below an option square is the next field's writable area, so a checkbox
+// never takes a `below` label; it keeps its geometry type and stays
+// unlabelled when neither its zone nor its own row supplies a label.
+//
 // Geometry. All coordinates are page display-space points; nothing is
 // converted to pixels. A candidate label is classified into the first
 // applicable position, in the design's preference order:
@@ -43,7 +58,8 @@
 //     pixel constant.
 //  3. `right`: only for checkbox-kind candidates (the design allows a checkbox
 //     label to its right); the field's right edge is at or before the label's
-//     left edge and the boxes share the row overlap fraction.
+//     left edge, the boxes share the row overlap fraction, and the label
+//     starts before the next printed square on the row (the option zone).
 //  4. `below`: the label's top edge is at or after the field's bottom edge,
 //     the boxes share the column overlap fraction, and the vertical gap is
 //     within the same relative threshold. This is the last choice.
@@ -529,6 +545,13 @@ final class FieldTyping {
     FieldTypingConfig config,
   ) {
     final List<_RankedLabel> plausible = <_RankedLabel>[];
+    final bool isCheckbox = candidate.kind == FormFieldKind.checkbox;
+    // The checkbox's option label is printed between its own square and the
+    // next printed square on the row. A label that starts at or beyond that
+    // next square belongs to that next option, never to this checkbox.
+    final double optionZoneEnd = isCheckbox
+        ? _rightOptionBoundary(candidate, allCandidates, config)
+        : double.infinity;
     for (int index = 0; index < observations.length; index++) {
       final LabelObservation observation = observations[index];
       final String text = observation.text.trim();
@@ -540,19 +563,56 @@ final class FieldTyping {
         continue;
       }
       // Text inside any detected field is that field's content, never a
-      // label for a neighbouring cell.
-      if (allCandidates.any(
-        (FormFieldCandidate other) =>
-            _isInsideField(observation.rect, other.rect),
-      )) {
+      // label for a neighbouring cell. The exception is a checkbox's own
+      // printed square: ML Kit can return a short line whose box is mostly
+      // inside the square, and the part outside the square is the option
+      // label, not field content.
+      bool insideField = false;
+      for (final FormFieldCandidate other in allCandidates) {
+        if (!_isInsideField(observation.rect, other.rect)) {
+          continue;
+        }
+        if (isCheckbox &&
+            identical(other, candidate) &&
+            _crossesFieldRightEdge(observation.rect, candidate.rect, config)) {
+          continue;
+        }
+        insideField = true;
+        break;
+      }
+      if (insideField) {
         continue;
+      }
+      DisplayRect labelRect = observation.rect;
+      String labelText = text;
+      if (isCheckbox) {
+        final _OptionLabel? option = _optionLabelInWritableRow(
+          observation,
+          candidate,
+          optionZoneEnd,
+          config,
+        );
+        if (option != null) {
+          labelRect = option.rect;
+          labelText = option.text;
+        } else if (_crossesFieldRightEdge(
+          observation.rect,
+          candidate.rect,
+          config,
+        )) {
+          // The line is fused with this square but carries no option word in
+          // this checkbox's writable zone: it is the next option's line.
+          continue;
+        }
       }
       final _RankedLabel? ranked = _classify(
         observation,
         index,
-        text,
+        labelText,
         candidate,
         config,
+        labelRect: labelRect,
+        optionZoneEnd: optionZoneEnd,
       );
       if (ranked != null) {
         plausible.add(ranked);
@@ -571,9 +631,11 @@ final class FieldTyping {
     int observationIndex,
     String text,
     FormFieldCandidate candidate,
-    FieldTypingConfig config,
-  ) {
-    final DisplayRect label = observation.rect;
+    FieldTypingConfig config, {
+    DisplayRect? labelRect,
+    double optionZoneEnd = double.infinity,
+  }) {
+    final DisplayRect label = labelRect ?? observation.rect;
     final DisplayRect field = candidate.rect;
     final double fieldRight = field.x + field.width;
     final double fieldBottom = field.y + field.height;
@@ -628,16 +690,24 @@ final class FieldTyping {
       }
     }
 
-    // 3. Right of a checkbox (never of a text field).
+    // 3. Right of a checkbox (never of a text field), inside the checkbox's
+    // own option zone. A word printed at or beyond the next square on the row
+    // is that next option's label.
     if (isCheckbox &&
         fieldRight <= label.x + config.rowTolerancePt &&
+        label.x + 1e-9 < optionZoneEnd &&
         verticalOverlap + 1e-9 >= config.rowOverlapFraction * shorterHeight) {
       final double gap = math.max(0, label.x - fieldRight);
       return ranked(FieldLabelPosition.right, gap);
     }
 
-    // 4. Below, the last choice.
-    if (label.y >= fieldBottom - config.rowTolerancePt &&
+    // 4. Below, the last choice. A checkbox's option is never captioned below
+    // its square: text under an option square belongs to the next field's
+    // writable area, so a checkbox keeps its geometry type and stays
+    // unlabelled (or takes the question/heading on its own row) instead of
+    // adopting the neighbour's caption.
+    if (!isCheckbox &&
+        label.y >= fieldBottom - config.rowTolerancePt &&
         horizontalOverlap + 1e-9 >=
             config.columnOverlapFraction * narrowerWidth) {
       final double gap = math.max(0, label.y - fieldBottom);
@@ -646,6 +716,166 @@ final class FieldTyping {
       }
     }
     return null;
+  }
+
+  /// The nearest printed square to the right of [candidate] on its row.
+  ///
+  /// The returned x coordinate is the right edge of the checkbox's own option
+  /// label zone; a label at or beyond it belongs to the next option. Returns
+  /// [double.infinity] when the row has no further square.
+  static double _rightOptionBoundary(
+    FormFieldCandidate candidate,
+    List<FormFieldCandidate> allCandidates,
+    FieldTypingConfig config,
+  ) {
+    final DisplayRect field = candidate.rect;
+    final double fieldRight = field.x + field.width;
+    double boundary = double.infinity;
+    for (final FormFieldCandidate other in allCandidates) {
+      if (other.kind != FormFieldKind.checkbox) {
+        continue;
+      }
+      final DisplayRect rect = other.rect;
+      if (rect.x <= fieldRight + config.rowTolerancePt) {
+        continue;
+      }
+      final double rowOverlap = _overlap(
+        field.y,
+        field.y + field.height,
+        rect.y,
+        rect.y + rect.height,
+      );
+      if (rowOverlap + 1e-9 <
+          config.rowOverlapFraction * math.min(field.height, rect.height)) {
+        continue;
+      }
+      if (rect.x < boundary) {
+        boundary = rect.x;
+      }
+    }
+    return boundary;
+  }
+
+  /// Whether [label] starts left of the field's right edge and continues
+  /// beyond it on the field's row, i.e. the OCR line is fused with the
+  /// field's own printed square.
+  static bool _crossesFieldRightEdge(
+    DisplayRect label,
+    DisplayRect field,
+    FieldTypingConfig config,
+  ) {
+    final double fieldRight = field.x + field.width;
+    final double labelRight = label.x + label.width;
+    final double rowOverlap = _overlap(
+      label.y,
+      label.y + label.height,
+      field.y,
+      field.y + field.height,
+    );
+    return rowOverlap + 1e-9 >=
+            config.rowOverlapFraction * math.min(label.height, field.height) &&
+        label.x < fieldRight - config.rowTolerancePt &&
+        labelRight > fieldRight + config.rowTolerancePt;
+  }
+
+  /// The option label of a checkbox after subtracting its writable square.
+  ///
+  /// ML Kit regularly returns one line for a whole option row, including the
+  /// printed square and the neighbouring options. The part of the line inside
+  /// the checkbox's own square is field ink, not label text; the words whose
+  /// estimated centers fall between the square's right edge and the next
+  /// square form this checkbox's label. The returned rectangle is clipped to
+  /// that writable zone so the ordinary right-label rule can see the label.
+  static _OptionLabel? _optionLabelInWritableRow(
+    LabelObservation observation,
+    FormFieldCandidate candidate,
+    double optionZoneEnd,
+    FieldTypingConfig config,
+  ) {
+    if (!_crossesFieldRightEdge(observation.rect, candidate.rect, config)) {
+      return null;
+    }
+    final DisplayRect label = observation.rect;
+    final String text = observation.text;
+    final double fieldRight = candidate.rect.x + candidate.rect.width;
+    if (text.isEmpty || label.width <= 0) {
+      return null;
+    }
+    final double zoneStart = math.max(fieldRight, label.x);
+    final double zoneEnd = math.min(optionZoneEnd, label.x + label.width);
+    if (zoneEnd - zoneStart <= 1e-9) {
+      return null;
+    }
+    // `normalizeLabelText` removed a fused leading checkbox glyph from the
+    // raw line. Those characters were the square's ink, so the clean text
+    // starts after them; map it over the remainder of the line rect. Without
+    // this, a short fused line estimates every word too far left.
+    final int removedPrefix =
+        observation.rawText.length - observation.text.length;
+    final double textStartX =
+        label.x + removedPrefix * (label.width / observation.rawText.length);
+    final double textWidth = label.x + label.width - textStartX;
+    final double charWidth = textWidth / text.length;
+    if (!charWidth.isFinite || charWidth <= 0) {
+      return null;
+    }
+    // The proportional character estimate has half a character of uncertainty
+    // at a zone edge; a word whose centre lands just outside the boundary but
+    // whose glyphs extend into the zone still belongs to this option (the
+    // page-6 `ja` square is 1.1 pt inside the estimate).
+    final double centerTolerance = charWidth / 2;
+    int? firstStart;
+    int? lastEnd;
+    int index = 0;
+    while (index < text.length) {
+      while (index < text.length && _isLabelSpace(text.codeUnitAt(index))) {
+        index++;
+      }
+      final int start = index;
+      while (index < text.length && !_isLabelSpace(text.codeUnitAt(index))) {
+        index++;
+      }
+      if (start == index) {
+        continue;
+      }
+      final double center = textStartX + (start + index) / 2 * charWidth;
+      if (center + centerTolerance < zoneStart ||
+          center - centerTolerance > zoneEnd) {
+        continue;
+      }
+      firstStart ??= start;
+      lastEnd = index;
+    }
+    if (firstStart == null || lastEnd == null) {
+      return null;
+    }
+    final String segment = normalizeLabelText(
+      text.substring(firstStart, lastEnd),
+    ).trim();
+    if (segment.isEmpty) {
+      return null;
+    }
+    final double x = math.max(zoneStart, textStartX + firstStart * charWidth);
+    final double right = math.min(zoneEnd, textStartX + lastEnd * charWidth);
+    if (right - x <= 1e-9) {
+      return null;
+    }
+    return _OptionLabel(
+      text: segment,
+      rect: DisplayRect(
+        x: x,
+        y: label.y,
+        width: right - x,
+        height: label.height,
+      ),
+    );
+  }
+
+  static bool _isLabelSpace(int codeUnit) {
+    return codeUnit == 0x20 ||
+        codeUnit == 0x09 ||
+        codeUnit == 0x0A ||
+        codeUnit == 0x0D;
   }
 
   /// Whether [text] carries a signature keyword.
@@ -1743,6 +1973,14 @@ final List<_Lexeme> _lexemes =
           .indexOf(first.key)
           .compareTo(SuggestionSchema.keywordLexiconV1.indexOf(second.key));
     });
+
+/// A checkbox option label after the field's writable square was separated.
+final class _OptionLabel {
+  const _OptionLabel({required this.text, required this.rect});
+
+  final String text;
+  final DisplayRect rect;
+}
 
 final class _RankedLabel {
   const _RankedLabel({
