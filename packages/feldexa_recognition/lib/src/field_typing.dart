@@ -533,19 +533,21 @@ final class FieldTyping {
       for (final FormFieldCandidate candidate in candidates)
         _rank(candidate, observations, candidates, effectiveConfig),
     ];
-    final List<bool> ambiguous = <bool>[
-      for (int index = 0; index < candidates.length; index++)
-        _isAmbiguous(ranked[index], effectiveConfig),
-    ];
-    final List<bool> conflicting = <bool>[
-      for (int index = 0; index < candidates.length; index++)
-        _hasPositionConflict(ranked[index], effectiveConfig),
-    ];
     final List<_RankedLabel?> owned = _resolveOwnership(
       candidates,
       ranked,
       effectiveConfig,
     );
+    final List<bool> ambiguous = <bool>[
+      for (int index = 0; index < candidates.length; index++)
+        owned[index] != null &&
+            _isAmbiguous(ranked[index], owned[index]!, effectiveConfig),
+    ];
+    final List<bool> conflicting = <bool>[
+      for (int index = 0; index < candidates.length; index++)
+        owned[index] != null &&
+            _hasPositionConflict(ranked[index], owned[index]!, effectiveConfig),
+    ];
     _shareColumnHeaders(candidates, observations, owned, effectiveConfig);
     for (int index = 0; index < owned.length; index++) {
       owned[index] = _joinTypographicContinuation(
@@ -642,6 +644,10 @@ final class FieldTyping {
       if (_isBareDateMask(text)) {
         continue;
       }
+      // A numeric-only line (`11`, `21`) is the printed item number in the
+      // left margin, and a private-use glyph is field ink. It is never owned
+      // as a caption, but it remains same-position evidence for the
+      // conservative ambiguity policy below.
       // Text inside any detected field is that field's content, never a
       // label for a neighbouring cell. The exception is a checkbox's own
       // printed square: ML Kit can return a short line whose box is mostly
@@ -652,9 +658,16 @@ final class FieldTyping {
         if (!_isInsideField(observation.rect, other.rect)) {
           continue;
         }
+        // A fused or clean option line can cross into the next printed
+        // square or cell; the option-zone split below decides which words
+        // belong to this checkbox. It is not that neighbour's content.
         if (isCheckbox &&
-            identical(other, candidate) &&
-            _crossesFieldRightEdge(observation.rect, candidate.rect, config)) {
+            _isOptionRowLine(
+              observation.rect,
+              candidate,
+              optionZoneEnd,
+              config,
+            )) {
           continue;
         }
         insideField = true;
@@ -685,14 +698,17 @@ final class FieldTyping {
           continue;
         }
       }
+      final bool ownable = _hasCaptionLetter(labelText);
       final _RankedLabel? ranked = _classify(
         observation,
         index,
         labelText,
         candidate,
+        allCandidates,
         config,
         labelRect: labelRect,
         optionZoneEnd: optionZoneEnd,
+        ownable: ownable,
       );
       if (ranked != null) {
         plausible.add(ranked);
@@ -711,11 +727,20 @@ final class FieldTyping {
     int observationIndex,
     String text,
     FormFieldCandidate candidate,
+    List<FormFieldCandidate> allCandidates,
     FieldTypingConfig config, {
     DisplayRect? labelRect,
     double optionZoneEnd = double.infinity,
+    bool ownable = true,
   }) {
     final DisplayRect label = labelRect ?? observation.rect;
+    // A wide heading that spans several input areas is a section/group
+    // heading, not an individual field caption. Checkbox rows keep the
+    // contract's shared group-label exception, handled by ownership.
+    if (candidate.kind != FormFieldKind.checkbox &&
+        _isGroupHeading(label, candidate, allCandidates, config)) {
+      return null;
+    }
     final DisplayRect field = candidate.rect;
     final double fieldRight = field.x + field.width;
     final double fieldBottom = field.y + field.height;
@@ -747,6 +772,7 @@ final class FieldTyping {
         position: position,
         gapPt: gap,
         score: 1 - _gapShare(gap, maxGap) + config.alignmentBonus,
+        ownable: ownable,
       );
     }
 
@@ -758,6 +784,15 @@ final class FieldTyping {
         verticalOverlap + 1e-9 >= config.rowOverlapFraction * shorterHeight) {
       final double gap = math.max(0, field.x - labelRight);
       if (gap <= config.maxSameRowLabelGapPt + 1e-9) {
+        // A same-row word between two printed squares is another checkbox's
+        // option; a word in another cell's writable column is that cell's
+        // content. Neither crosses the column boundary to become this field's
+        // left caption.
+        if (_isCheckboxOptionWord(label, candidate, allCandidates, config) ||
+            (!isCheckbox &&
+                _hasInterposedField(label, candidate, allCandidates, config))) {
+          return null;
+        }
         return ranked(FieldLabelPosition.left, gap);
       }
     }
@@ -775,9 +810,14 @@ final class FieldTyping {
     // 3. Right of a checkbox (never of a text field), inside the checkbox's
     // own option zone. A word printed at or beyond the next square on the row
     // is that next option's label.
+    // The label's own centre must stay inside the writable option zone. A
+    // clean OCR line for the next option can begin a few points before that
+    // square because of glyph padding; its centre is beyond the boundary and
+    // it belongs to the next option, never to this square.
+    final double labelCenterX = label.x + label.width / 2;
     if (isCheckbox &&
         fieldRight <= label.x + config.rowTolerancePt &&
-        label.x + 1e-9 < optionZoneEnd &&
+        labelCenterX + 1e-9 < optionZoneEnd &&
         verticalOverlap + 1e-9 >= config.rowOverlapFraction * shorterHeight) {
       final double gap = math.max(0, label.x - fieldRight);
       if (gap <= config.maxSameRowLabelGapPt + 1e-9) {
@@ -802,11 +842,13 @@ final class FieldTyping {
     return null;
   }
 
-  /// The nearest printed square to the right of [candidate] on its row.
+  /// The nearest writable area to the right of [candidate] on its row.
   ///
   /// The returned x coordinate is the right edge of the checkbox's own option
-  /// label zone; a label at or beyond it belongs to the next option. Returns
-  /// [double.infinity] when the row has no further square.
+  /// label zone; a label at or beyond it belongs to the next writable area.
+  /// The next area is the next printed square or, for the last option of a
+  /// row, the next detected field (its own blank column). Returns
+  /// [double.infinity] when the row has no further input.
   static double _rightOptionBoundary(
     FormFieldCandidate candidate,
     List<FormFieldCandidate> allCandidates,
@@ -816,7 +858,7 @@ final class FieldTyping {
     final double fieldRight = field.x + field.width;
     double boundary = double.infinity;
     for (final FormFieldCandidate other in allCandidates) {
-      if (other.kind != FormFieldKind.checkbox) {
+      if (identical(other, candidate)) {
         continue;
       }
       final DisplayRect rect = other.rect;
@@ -838,6 +880,184 @@ final class FieldTyping {
       }
     }
     return boundary;
+  }
+
+  /// Whether [text] contains a caption letter after the documented folding.
+  ///
+  /// A label names an input; a numeric item number (`11`), a bare private-use
+  /// glyph or a punctuation fragment does not. The check is lexical and
+  /// form-independent.
+  static bool _hasCaptionLetter(String text) {
+    return RegExp(r'[a-zà-öø-ÿ]').hasMatch(_normalizeForMatching(text));
+  }
+
+  /// Whether [label] is a wide heading over a group of same-row fields.
+  ///
+  /// A heading that is at least three times as wide as the field and spans at
+  /// least one same-row sibling names the group, not the individual input.
+  /// The threshold is a structural width ratio, not a page constant.
+  static bool _isGroupHeading(
+    DisplayRect label,
+    FormFieldCandidate candidate,
+    List<FormFieldCandidate> allCandidates,
+    FieldTypingConfig config,
+  ) {
+    final DisplayRect field = candidate.rect;
+    if (label.width <= 3.0 * math.max(field.width, 1)) {
+      return false;
+    }
+    final bool above =
+        label.y + label.height <= field.y + config.rowTolerancePt;
+    final bool below =
+        label.y >= field.y + field.height - config.rowTolerancePt;
+    if (!above && !below) {
+      return false;
+    }
+    for (final FormFieldCandidate other in allCandidates) {
+      if (identical(other, candidate)) {
+        continue;
+      }
+      final DisplayRect rect = other.rect;
+      final double rowOverlap = _overlap(
+        rect.y,
+        rect.y + rect.height,
+        field.y,
+        field.y + field.height,
+      );
+      if (rowOverlap + 1e-9 <
+          config.rowOverlapFraction * math.min(rect.height, field.height)) {
+        continue;
+      }
+      final double xOverlap = _overlap(
+        label.x,
+        label.x + label.width,
+        rect.x,
+        rect.x + rect.width,
+      );
+      if (xOverlap + 1e-9 <
+          config.columnOverlapFraction * math.min(label.width, rect.width)) {
+        continue;
+      }
+      return true;
+    }
+    return false;
+  }
+
+  /// Whether [label] is the option word of a checkbox to its left.
+  ///
+  /// The label centre lies in that checkbox's writable option zone, so it is
+  /// that option's caption and cannot become a left caption of this field.
+  static bool _isCheckboxOptionWord(
+    DisplayRect label,
+    FormFieldCandidate candidate,
+    List<FormFieldCandidate> allCandidates,
+    FieldTypingConfig config,
+  ) {
+    final double centerX = label.x + label.width / 2;
+    for (final FormFieldCandidate other in allCandidates) {
+      if (other.kind != FormFieldKind.checkbox || identical(other, candidate)) {
+        continue;
+      }
+      final DisplayRect square = other.rect;
+      final double squareRight = square.x + square.width;
+      if (squareRight > candidate.rect.x + config.rowTolerancePt ||
+          centerX <= squareRight + 1e-9) {
+        continue;
+      }
+      final double rowOverlap = _overlap(
+        label.y,
+        label.y + label.height,
+        square.y,
+        square.y + square.height,
+      );
+      if (rowOverlap + 1e-9 <
+          config.rowOverlapFraction * math.min(label.height, square.height)) {
+        continue;
+      }
+      if (centerX + 1e-9 < _rightOptionBoundary(other, allCandidates, config)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /// Whether another writable field lies between [label] and [candidate].
+  ///
+  /// A same-row caption to the left belongs to the cell it is printed in; an
+  /// input from a neighbouring cell in the open gap is a column boundary and
+  /// keeps the word from crossing into this field.
+  static bool _hasInterposedField(
+    DisplayRect label,
+    FormFieldCandidate candidate,
+    List<FormFieldCandidate> allCandidates,
+    FieldTypingConfig config,
+  ) {
+    final double labelRight = label.x + label.width;
+    final double fieldLeft = candidate.rect.x;
+    final double gapWidth = fieldLeft - labelRight;
+    if (gapWidth <= config.rowTolerancePt) {
+      return false;
+    }
+    // A field that merely brushes the gap is not a column boundary; the
+    // interposed writable area must occupy at least half of the opening.
+    final double minCoverage = 0.5 * gapWidth;
+    for (final FormFieldCandidate other in allCandidates) {
+      if (identical(other, candidate) || other.kind == FormFieldKind.checkbox) {
+        continue;
+      }
+      final DisplayRect rect = other.rect;
+      final double rowOverlap = _overlap(
+        label.y,
+        label.y + label.height,
+        rect.y,
+        rect.y + rect.height,
+      );
+      if (rowOverlap + 1e-9 <
+          config.rowOverlapFraction * math.min(label.height, rect.height)) {
+        continue;
+      }
+      final double gapOverlap = _overlap(
+        labelRight,
+        fieldLeft,
+        rect.x,
+        rect.x + rect.width,
+      );
+      if (gapOverlap + 1e-9 >= minCoverage) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /// Whether [label] is an option line on [candidate]'s own row.
+  ///
+  /// A line that crosses the square is fused with it; a clean line that
+  /// starts in the open option zone (before the next writable area) is the
+  /// option word itself. A line at/after the next writable area is the next
+  /// field's content.
+  static bool _isOptionRowLine(
+    DisplayRect label,
+    FormFieldCandidate candidate,
+    double optionZoneEnd,
+    FieldTypingConfig config,
+  ) {
+    final DisplayRect field = candidate.rect;
+    final double fieldRight = field.x + field.width;
+    final double rowOverlap = _overlap(
+      label.y,
+      label.y + label.height,
+      field.y,
+      field.y + field.height,
+    );
+    if (rowOverlap + 1e-9 <
+        config.rowOverlapFraction * math.min(label.height, field.height)) {
+      return false;
+    }
+    if (_crossesFieldRightEdge(label, field, config)) {
+      return true;
+    }
+    return label.x + 1e-9 >= fieldRight - config.rowTolerancePt &&
+        label.x + 1e-9 < optionZoneEnd;
   }
 
   /// Whether [label] starts left of the field's right edge and continues
@@ -876,13 +1096,29 @@ final class FieldTyping {
     double optionZoneEnd,
     FieldTypingConfig config,
   ) {
-    if (!_crossesFieldRightEdge(observation.rect, candidate.rect, config)) {
-      return null;
-    }
     final DisplayRect label = observation.rect;
     final String text = observation.text;
     final double fieldRight = candidate.rect.x + candidate.rect.width;
     if (text.isEmpty || label.width <= 0) {
+      return null;
+    }
+    // A fused line starts at/left of the square. A clean OCR line can also
+    // begin just right of the square and still run across the next option;
+    // that line is clipped to this checkbox's zone instead of being taken
+    // whole or rejected. A line at the next square starts at/after the zone
+    // end and is never this option.
+    if (!_isOptionRowLine(label, candidate, optionZoneEnd, config)) {
+      return null;
+    }
+    final bool crosses = _crossesFieldRightEdge(
+      observation.rect,
+      candidate.rect,
+      config,
+    );
+    final bool extendsPastZone =
+        optionZoneEnd.isFinite &&
+        label.x + label.width > optionZoneEnd + config.rowTolerancePt;
+    if (!crosses && !extendsPastZone) {
       return null;
     }
     final double zoneStart = math.max(fieldRight, label.x);
@@ -908,6 +1144,12 @@ final class FieldTyping {
     // whose glyphs extend into the zone still belongs to this option (the
     // page-6 `ja` square is 1.1 pt inside the estimate).
     final double centerTolerance = charWidth / 2;
+    // A clean line that starts just before the next option can be the next
+    // option's word; require its centre to be strictly inside this zone. A
+    // fused line keeps the half-character estimate tolerance at the edge.
+    final double upperCentre = crosses
+        ? zoneEnd + centerTolerance
+        : zoneEnd - centerTolerance;
     int? firstStart;
     int? lastEnd;
     int index = 0;
@@ -923,8 +1165,7 @@ final class FieldTyping {
         continue;
       }
       final double center = textStartX + (start + index) / 2 * charWidth;
-      if (center + centerTolerance < zoneStart ||
-          center - centerTolerance > zoneEnd) {
+      if (center + centerTolerance < zoneStart || center > upperCentre) {
         continue;
       }
       firstStart ??= start;
@@ -933,9 +1174,18 @@ final class FieldTyping {
     if (firstStart == null || lastEnd == null) {
       return null;
     }
-    final String segment = normalizeLabelText(
-      text.substring(firstStart, lastEnd),
-    ).trim();
+    String segment = normalizeLabelText(text.substring(firstStart, lastEnd))
+        .trim();
+    // The first word of a line that crosses the candidate's own square can
+    // still carry the square glyph when normalization could not prove a
+    // split. In this option context the glyph is field ink; strip it. A word
+    // whose glyph was already removed by `normalizeLabelText` is left alone.
+    final bool glyphAlreadyRemoved =
+        observation.rawText != observation.text &&
+        RegExp(r'^\s*[ODUIJNn|\\]').hasMatch(observation.rawText);
+    if (firstStart == 0 && !glyphAlreadyRemoved) {
+      segment = normalizeOptionLabelText(segment).trim();
+    }
     if (segment.isEmpty) {
       return null;
     }
@@ -956,10 +1206,20 @@ final class FieldTyping {
   }
 
   static bool _isLabelSpace(int codeUnit) {
+    // OCR engines emit no-break and typographic spaces between printed
+    // checkbox options as well as plain blanks; they are word boundaries.
     return codeUnit == 0x20 ||
         codeUnit == 0x09 ||
         codeUnit == 0x0A ||
-        codeUnit == 0x0D;
+        codeUnit == 0x0D ||
+        codeUnit == 0x00A0 ||
+        codeUnit == 0x1680 ||
+        (codeUnit >= 0x2000 && codeUnit <= 0x200A) ||
+        codeUnit == 0x2028 ||
+        codeUnit == 0x2029 ||
+        codeUnit == 0x202F ||
+        codeUnit == 0x205F ||
+        codeUnit == 0x3000;
   }
 
   /// Whether [text] carries a signature keyword.
@@ -1214,29 +1474,35 @@ final class FieldTyping {
 
   static bool _isAmbiguous(
     List<_RankedLabel> ranked,
+    _RankedLabel owned,
     FieldTypingConfig config,
   ) {
-    if (ranked.length < 2) {
-      return false;
-    }
     // The field's own inline signature prompt is the owned label by geometry;
     // an unrelated paragraph further below is not a competing label. Without
     // this, the conservative conflict rule would downgrade a real signature
     // cell to `text` whenever page prose follows the cell.
-    if (_isInlineSignatureCaption(ranked.first, config)) {
+    if (_isInlineSignatureCaption(owned, config)) {
       return false;
     }
-    // Any two plausible labels in the selected position class with
-    // contradictory semantics are ambiguous, not just the top two. A label in
-    // a lower-priority position class does not compete (T402): the strict
-    // position order already chose the owned label.
-    if (_hasPositionConflict(ranked, config)) {
+    // Any two plausible lines in the owned position class with contradictory
+    // semantics are ambiguous, not just the top two. A non-caption line
+    // (a bare item number or glyph) is evidence here but is never owned.
+    if (_hasPositionConflict(ranked, owned, config)) {
       return true;
     }
-    final _RankedLabel best = ranked[0];
-    final _RankedLabel second = ranked[1];
-    return best.position == second.position &&
-        (best.score - second.score).abs() <= config.ambiguityScoreMargin + 1e-9;
+    _RankedLabel? competitor;
+    for (final _RankedLabel label in ranked) {
+      if (identical(label, owned) || label.position != owned.position) {
+        continue;
+      }
+      competitor = label;
+      break;
+    }
+    if (competitor == null) {
+      return false;
+    }
+    return (owned.score - competitor.score).abs() <=
+        config.ambiguityScoreMargin + 1e-9;
   }
 
   /// Whether [label] is a signature prompt at the field's bottom edge.
@@ -1258,19 +1524,19 @@ final class FieldTyping {
   /// position class.
   static bool _hasPositionConflict(
     List<_RankedLabel> ranked,
+    _RankedLabel owned,
     FieldTypingConfig config,
   ) {
-    if (ranked.length < 2) {
+    if (_isInlineSignatureCaption(owned, config)) {
       return false;
     }
-    if (_isInlineSignatureCaption(ranked.first, config)) {
-      return false;
+    final List<_RankedLabel> same = <_RankedLabel>[owned];
+    for (final _RankedLabel label in ranked) {
+      if (!identical(label, owned) && label.position == owned.position) {
+        same.add(label);
+      }
     }
-    final FieldLabelPosition position = ranked.first.position;
-    return _hasSemanticConflict(<_RankedLabel>[
-      for (final _RankedLabel label in ranked)
-        if (label.position == position) label,
-    ]);
+    return _hasSemanticConflict(same);
   }
 
   static bool _hasSemanticConflict(List<_RankedLabel> ranked) {
@@ -1362,7 +1628,8 @@ final class FieldTyping {
       final String text = observation.text.trim();
       if (text.isEmpty ||
           observation.ocrConfidence + 1e-9 < config.minLabelConfidence ||
-          _isBareDateMask(text)) {
+          _isBareDateMask(text) ||
+          !_hasCaptionLetter(text)) {
         continue;
       }
       final DisplayRect header = observation.rect;
@@ -1450,8 +1717,7 @@ final class FieldTyping {
     FieldTypingConfig config,
   ) {
     final List<_RankedLabel?> owned = <_RankedLabel?>[
-      for (final List<_RankedLabel> labels in ranked)
-        labels.isEmpty ? null : labels.first,
+      for (final List<_RankedLabel> labels in ranked) _firstOwnable(labels),
     ];
 
     final Map<int, List<int>> byLabel = <int, List<int>>{};
@@ -1492,6 +1758,19 @@ final class FieldTyping {
       }
     }
     return owned;
+  }
+
+  /// The highest-ranked caption that may own the field.
+  ///
+  /// A non-caption line stays in the ranked evidence for ambiguity, but it
+  /// never becomes the emitted label.
+  static _RankedLabel? _firstOwnable(List<_RankedLabel> labels) {
+    for (final _RankedLabel label in labels) {
+      if (label.ownable) {
+        return label;
+      }
+    }
+    return null;
   }
 
   static bool _isAlignedCheckboxGroup(
@@ -2218,6 +2497,7 @@ final class _RankedLabel {
     required this.position,
     required this.gapPt,
     required this.score,
+    this.ownable = true,
   });
 
   final int observationIndex;
@@ -2227,6 +2507,12 @@ final class _RankedLabel {
   final FieldLabelPosition position;
   final double gapPt;
   final double score;
+
+  /// Whether this line may own the field as its caption.
+  ///
+  /// Non-caption lines (bare item numbers, private-use glyphs) participate in
+  /// the conservative ambiguity comparison but are never emitted.
+  final bool ownable;
 }
 
 final class _Semantics {
