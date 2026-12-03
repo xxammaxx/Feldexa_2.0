@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Extract printed checkbox squares from a tagged, vector-drawn PDF.
 
-The Wohngeld form draws every checkbox option as a closed stroked square
-(`linewidth` .72/.75, 7.5-14 pt side length). These squares are vector ground
-truth, independent of the rendered pixels and of the production detector.
+The Wohngeld form draws every printed option checkbox as a closed, thin
+stroked square. The square geometry is vector ground truth, independent of the
+rendered pixels and of the production detector. A square is an option/answer
+control when it sits in a row with credible printed text nearby; the label text
+itself is free-form ("Rente", "Hauptmieter(in)", "Kosten für Heizung und
+Warmwasser"), so this tool must not depend on a fixed option-word list.
 
 Usage:
     python3 tools/metrics/pdf_vector_boxes.py \
@@ -40,45 +43,23 @@ def _transform_to_points(element: ET.Element) -> list[tuple[float, float]]:
     return points
 
 
-OPTION_WORDS = (
-    "ja",
-    "nein",
-    "weiblich",
-    "männlich",
-    "divers",
-    "k.a",
-    "ledig",
-    "verheiratet",
-    "getrennt",
-    "geschieden",
-    "verwitwet",
-    "erstantrag",
-    "weiterleistungsantrag",
-    "erhöhung",
-    "verringerung",
-    "arbeitnehmer",
-    "selbständige",
-    "beamter",
-    "student",
-    "rentner",
-    "arbeitslos",
-    "sonstige",
-    "eingetragene",
-    "nichteheliche",
-    "erwerbstätig",
-    "pensionär",
-)
+# A printed option square is a thin, closed, near-square vector path. The form
+# uses .72 pt (and .75 pt) strokes; decorative frames are thicker and larger.
+_SQUARE_LINEWIDTHS = frozenset((".72", ".75", "0.72", "0.75"))
+_MIN_SIDE_PT = 4.0
+_MAX_SIDE_PT = 14.0
+_MAX_SIDE_SKEW_PT = 0.25
+# A checkbox row prints its label next to the square. 40 pt admits the form's
+# table cells while still rejecting a shape without a nearby label.
+_MAX_LABEL_DISTANCE_PT = 40.0
+_MIN_LABEL_LETTERS = 2
+# Two closed paths over the same square are one control (duplicate trace path).
+_DUPLICATE_IOU = 0.5
 
 
-def _text_lines(pdf: Path) -> dict[int, list[tuple[str, float, float, float, float]]]:
-    completed = subprocess.run(
-        ["pdftotext", "-bbox-layout", "-enc", "UTF-8", str(pdf), "-"],
-        capture_output=True,
-        text=True,
-    )
-    if completed.returncode != 0:
-        raise SystemExit(f"pdftotext failed: {completed.stderr.strip()}")
-    root = ET.fromstring(completed.stdout)
+def _text_lines_from_root(
+    root: ET.Element,
+) -> dict[int, list[tuple[str, float, float, float, float]]]:
     namespace = "{http://www.w3.org/1999/xhtml}"
     lines: dict[int, list[tuple[str, float, float, float, float]]] = {}
     for index, page in enumerate(root.iter(namespace + "page"), start=1):
@@ -102,7 +83,18 @@ def _text_lines(pdf: Path) -> dict[int, list[tuple[str, float, float, float, flo
     return lines
 
 
-def _nearest_option(
+def _text_lines(pdf: Path) -> dict[int, list[tuple[str, float, float, float, float]]]:
+    completed = subprocess.run(
+        ["pdftotext", "-bbox-layout", "-enc", "UTF-8", str(pdf), "-"],
+        capture_output=True,
+        text=True,
+    )
+    if completed.returncode != 0:
+        raise SystemExit(f"pdftotext failed: {completed.stderr.strip()}")
+    return _text_lines_from_root(ET.fromstring(completed.stdout))
+
+
+def _nearest_text(
     lines: list[tuple[str, float, float, float, float]],
     x0: float,
     y0: float,
@@ -118,11 +110,82 @@ def _nearest_option(
         if distance < best_distance:
             best_distance = distance
             best = (distance, text)
-    if best is None:
-        return None
-    if not any(word in best[1].lower() for word in OPTION_WORDS):
-        return None
     return best
+
+
+def _has_credible_label(text: str) -> bool:
+    """Rejects punctuation or bare numbers, not free-form option labels."""
+    return sum(1 for character in text if character.isalpha()) >= _MIN_LABEL_LETTERS
+
+
+def _iou(
+    first: list[float], second: list[float]
+) -> float:
+    x0 = max(first[0], second[0])
+    y0 = max(first[1], second[1])
+    x1 = min(first[2], second[2])
+    y1 = min(first[3], second[3])
+    intersection = max(0.0, x1 - x0) * max(0.0, y1 - y0)
+    if intersection <= 0:
+        return 0.0
+    first_area = (first[2] - first[0]) * (first[3] - first[1])
+    second_area = (second[2] - second[0]) * (second[3] - second[1])
+    union = first_area + second_area - intersection
+    return intersection / union if union > 0 else 0.0
+
+
+def _without_duplicates(boxes: list[dict[str, object]]) -> list[dict[str, object]]:
+    kept: list[dict[str, object]] = []
+    for box in boxes:
+        duplicate = any(
+            box["page"] == other["page"]
+            and _iou(box["bbox"], other["bbox"]) >= _DUPLICATE_IOU
+            for other in kept
+        )
+        if not duplicate:
+            kept.append(box)
+    return kept
+
+
+def _extract_from_trace(
+    trace_root: ET.Element,
+    lines: dict[int, list[tuple[str, float, float, float, float]]],
+) -> list[dict[str, object]]:
+    boxes: list[dict[str, object]] = []
+    for page in trace_root.findall("page"):
+        page_number = int(page.get("number", "0"))
+        for element in page.iter("stroke_path"):
+            if not any(child.tag == "closepath" for child in element):
+                continue
+            if element.get("linewidth") not in _SQUARE_LINEWIDTHS:
+                continue
+            points = _transform_to_points(element)
+            if not points:
+                continue
+            xs = [point[0] for point in points]
+            ys = [point[1] for point in points]
+            x0, x1 = min(xs), max(xs)
+            y0, y1 = min(ys), max(ys)
+            width, height = x1 - x0, y1 - y0
+            if not (_MIN_SIDE_PT <= width <= _MAX_SIDE_PT):
+                continue
+            if not (_MIN_SIDE_PT <= height <= _MAX_SIDE_PT):
+                continue
+            if abs(width - height) > _MAX_SIDE_SKEW_PT:
+                continue
+            nearest = _nearest_text(lines.get(page_number, []), x0, y0, x1, y1)
+            if nearest is None or nearest[0] >= _MAX_LABEL_DISTANCE_PT:
+                continue
+            if not _has_credible_label(nearest[1]):
+                continue
+            boxes.append(
+                {
+                    "page": page_number,
+                    "bbox": [round(x0, 2), round(y0, 2), round(x1, 2), round(y1, 2)],
+                }
+            )
+    boxes.sort(key=lambda box: (box["page"], box["bbox"]))
+    return _without_duplicates(boxes)
 
 
 def extract(pdf: Path) -> list[dict[str, object]]:
@@ -140,37 +203,7 @@ def extract(pdf: Path) -> list[dict[str, object]]:
         root = ET.parse(trace).getroot()
         lines = _text_lines(pdf)
 
-    boxes: list[dict[str, object]] = []
-    for page in root.findall("page"):
-        page_number = int(page.get("number", "0"))
-        for element in page.iter("stroke_path"):
-            if not any(child.tag == "closepath" for child in element):
-                continue
-            if element.get("linewidth") not in (".72", ".75", "0.72", "0.75"):
-                continue
-            points = _transform_to_points(element)
-            if not points:
-                continue
-            xs = [point[0] for point in points]
-            ys = [point[1] for point in points]
-            x0, x1 = min(xs), max(xs)
-            y0, y1 = min(ys), max(ys)
-            width, height = x1 - x0, y1 - y0
-            if not (4.0 <= width <= 14 and 4.0 <= height <= 14):
-                continue
-            if abs(width - height) > 2:
-                continue
-            nearest = _nearest_option(lines.get(page_number, []), x0, y0, x1, y1)
-            if nearest is None or nearest[0] >= 40.0:
-                continue
-            boxes.append(
-                {
-                    "page": page_number,
-                    "bbox": [round(x0, 2), round(y0, 2), round(x1, 2), round(y1, 2)],
-                }
-            )
-    boxes.sort(key=lambda box: (box["page"], box["bbox"]))
-    return boxes
+    return _extract_from_trace(root, lines)
 
 
 def main() -> int:

@@ -1,0 +1,115 @@
+{
+ "suiteId": "wohngeld-mz-2023",
+ "same_product_snapshot": true,
+ "inputs": {
+  "run_file": {
+   "file": "wohngeld-analysis-run.json",
+   "sha256": "f7c3e1687eca625a23bee15fccf1876a933b027389935484fb5c6f7b2e0c952c"
+  },
+  "source_pdf": {
+   "file": "Wohngeldantrag.pdf",
+   "sha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463"
+  }
+ },
+ "gt": {
+  "v1": {
+   "file": "checkbox-gt-v1-original.json",
+   "sha256": "a4a21bb1fbbd53baed0174d71ea98aa650c85c842cf72e64c182cb7721f937a6",
+   "squares": 153
+  },
+  "v2": {
+   "file": "checkbox-gt-v2-corrected.json",
+   "sha256": "01cd134d0628cee159b2e6ec1ea8e15536c5f1a5bdd628343f5d30f4c5642b86",
+   "squares": 202
+  }
+ },
+ "unchanged_metrics": {
+  "suggestions": 298,
+  "pages": 8,
+  "pageAnalysis": {
+   "complete": 8
+  },
+  "labels": {
+   "coverage": 0.8758389261744967,
+   "accuracy": 0.42911877394636017,
+   "matched": 112,
+   "mismatched": 149,
+   "noSource": 0
+  },
+  "types": {
+   "strong": 98,
+   "counts": {
+    "text": 74,
+    "checkbox": 163,
+    "multiline": 41,
+    "date": 10,
+    "number": 7,
+    "signature": 3
+   },
+   "mismatchRate": 0.061224489795918366
+  },
+  "ocrControl": {
+   "lines": 70,
+   "cer": 0.01386748844375963,
+   "substitutions": 1,
+   "deletions": 16,
+   "insertions": 19
+  },
+  "export": {
+   "verified": false,
+   "pages": 0,
+   "artifactSha256": null,
+   "filledTypes": []
+  }
+ },
+ "checkbox": {
+  "v1_original": {
+   "groundTruth": 153,
+   "tp": 125,
+   "fn": 28,
+   "fp": 38,
+   "recall": 0.8169934640522876,
+   "precision": 0.7668711656441718
+  },
+  "v2_corrected": {
+   "groundTruth": 202,
+   "tp": 163,
+   "fn": 39,
+   "fp": 0,
+   "recall": 0.806930693069307,
+   "precision": 1.0
+  }
+ },
+ "verdict": {
+  "v1_original": "FAIL",
+  "v2_corrected": "FAIL"
+ },
+ "failures": {
+  "v1_original": [
+   "label accuracy 0.429 below 0.9",
+   "type mismatch rate 0.061 above 0.05",
+   "checkbox recall 0.817 below 0.95",
+   "checkbox precision 0.767 below 0.95",
+   "export verification did not pass",
+   "export page count 0, expected 8",
+   "export artifact sha256 missing or malformed",
+   "mandatory filled type text is missing",
+   "mandatory filled type date is missing"
+  ],
+  "v2_corrected": [
+   "label accuracy 0.429 below 0.9",
+   "type mismatch rate 0.061 above 0.05",
+   "checkbox recall 0.807 below 0.95",
+   "export verification did not pass",
+   "export page count 0, expected 8",
+   "export artifact sha256 missing or malformed",
+   "mandatory filled type text is missing",
+   "mandatory filled type date is missing"
+  ]
+ },
+ "corrected_only_failures": [
+  "checkbox recall 0.807 below 0.95"
+ ],
+ "scorer_change": "The hardcoded checkbox ground-truth total (153) was removed; the scorer now derives the count from the supplied GT file. Recall/precision thresholds are unchanged.",
+ "interpretation": "v2 removes every checkbox false positive (precision 1.0) and adds the 11 real squares the product does not detect, lowering recall slightly. The verdict remains FAIL on the unchanged non-checkbox gates."
+}
