@@ -378,6 +378,60 @@ void main() {
     expect(result.fields.first.labelText, isNull);
   });
 
+  test('a lower-row occupation cell keeps its shared column header', () {
+    final SyntheticFormPage page = _page()
+      ..fillRectPt(462, 180, 84, 37, _white)
+      ..fillRectPt(462, 230, 84, 37, _white)
+      ..fillRectPt(261, 180, 5, 5, _white);
+    final List<FormFieldCandidate> fields = _fields(page);
+    fields.sort(
+      (FormFieldCandidate a, FormFieldCandidate b) =>
+          a.rect.y.compareTo(b.rect.y),
+    );
+    final List<FormFieldCandidate> values = fields
+        .where((FormFieldCandidate f) => f.rect.x > 400)
+        .toList();
+    expect(values, hasLength(2));
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      _label(
+        'Derzeit ausgeübte',
+        DisplayRect(x: 472, y: 68, width: 65, height: 8),
+      ),
+      _label(
+        'weiblich männlich',
+        DisplayRect(x: 269, y: 180, width: 56, height: 8),
+      ),
+    ]);
+    for (final FormFieldCandidate value in values) {
+      final FieldAssignment assignment = result.fields.firstWhere(
+        (FieldAssignment a) =>
+            a.rect.x == value.rect.x && a.rect.y == value.rect.y,
+      );
+      expect(assignment.labelText, 'Derzeit ausgeübte', reason: assignment.id);
+    }
+  });
+
+  test('a unit annotation never owns a column cell', () {
+    final SyntheticFormPage page = _page()
+      ..fillRectPt(100, 220, 84, 28, _white)
+      ..fillRectPt(100, 280, 84, 28, _white);
+    final List<FormFieldCandidate> fields = _fields(page);
+    fields.sort(
+      (FormFieldCandidate a, FormFieldCandidate b) =>
+          a.rect.y.compareTo(b.rect.y),
+    );
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      _label(
+        'Höhe der (Brutto-)',
+        DisplayRect(x: 100, y: 120, width: 84, height: 8),
+      ),
+      _label('- in Euro -', DisplayRect(x: 110, y: 200, width: 60, height: 8)),
+    ]);
+    for (final FieldAssignment assignment in result.fields) {
+      expect(assignment.labelText, 'Höhe der (Brutto-)', reason: assignment.id);
+    }
+  });
+
   test('the norm assignment is observation-order independent', () {
     final List<FormFieldCandidate> fields = _fields(_checkboxPairPage());
     expect(fields, hasLength(2));

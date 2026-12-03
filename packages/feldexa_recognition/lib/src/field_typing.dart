@@ -710,7 +710,8 @@ final class FieldTyping {
           continue;
         }
       }
-      final bool ownable = _hasCaptionLetter(labelText);
+      final bool ownable =
+          _hasCaptionLetter(labelText) && !_isUnitAnnotation(labelText);
       final _RankedLabel? ranked = _classify(
         observation,
         index,
@@ -808,7 +809,12 @@ final class FieldTyping {
           allCandidates,
           config,
         );
-        if (optionWord && !isWritingBlock) {
+        final bool adjacentOption =
+            optionWord &&
+            isWritingBlock &&
+            field.x - labelRight <=
+                math.max(field.height, label.height) + config.rowTolerancePt;
+        if (optionWord && !adjacentOption) {
           return null;
         }
         if (!isCheckbox &&
@@ -904,6 +910,35 @@ final class FieldTyping {
     return boundary;
   }
 
+  /// Whether [text] is only a printed unit/currency annotation.
+  ///
+  /// `- in Euro -`, `in €` or `m²` names the unit of a value, not the value's
+  /// caption. It remains ambiguity evidence but is never an owned label or a
+  /// shared column header. A label with any other lexical content
+  /// (`Betrag in Euro`) is unaffected.
+  static bool _isUnitAnnotation(String text) {
+    final String normalized = _normalizeForMatching(text);
+    final List<String> tokens = normalized
+        .split(RegExp(r'[^a-z0-9²€]+'))
+        .where((String token) => token.isNotEmpty)
+        .toList();
+    if (tokens.isEmpty) {
+      return false;
+    }
+    bool hasUnit = false;
+    for (final String token in tokens) {
+      if (_unitAnnotationWords.contains(token)) {
+        hasUnit = true;
+        continue;
+      }
+      if (_unitAnnotationStopWords.contains(token)) {
+        continue;
+      }
+      return false;
+    }
+    return hasUnit;
+  }
+
   /// Whether [text] contains a caption letter after the documented folding.
   ///
   /// A label names an input; a numeric item number (`11`), a bare private-use
@@ -916,7 +951,8 @@ final class FieldTyping {
   /// Whether [label] is a wide heading over a group of same-row fields.
   ///
   /// A heading that is at least three times as wide as the field and spans at
-  /// least one same-row sibling names the group, not the individual input.
+  /// least one reading-order group member (same row, or below for an above
+  /// heading) names the group, not the individual input.
   /// The threshold is a structural width ratio, not a page constant.
   static bool _isGroupHeading(
     DisplayRect label,
@@ -1680,7 +1716,8 @@ final class FieldTyping {
       if (text.isEmpty ||
           observation.ocrConfidence + 1e-9 < config.minLabelConfidence ||
           _isBareDateMask(text) ||
-          !_hasCaptionLetter(text)) {
+          !_hasCaptionLetter(text) ||
+          _isUnitAnnotation(text)) {
         continue;
       }
       final DisplayRect header = observation.rect;
@@ -2499,6 +2536,26 @@ const Set<String> _measurementNouns = <String>{
 
 /// Printed measurement units. `m 2` is the qualification form's OCR spelling.
 const Set<String> _measurementUnits = <String>{'qm', 'm2', 'm²', 'm 2'};
+
+/// Printed unit/currency words that can stand alone as an annotation.
+const Set<String> _unitAnnotationWords = <String>{'euro', 'eur', '€', 'cent'};
+
+/// Prepositions/editing words that may surround a unit annotation.
+const Set<String> _unitAnnotationStopWords = <String>{
+  'in',
+  'ca',
+  'circa',
+  'angabe',
+  'bitte',
+  'der',
+  'die',
+  'das',
+  'und',
+  'pro',
+  'je',
+  'zu',
+  'von',
+};
 
 /// Word tokens in the folded label text.
 final RegExp _wordTokenPattern = RegExp(r'[a-z0-9]+');
