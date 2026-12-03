@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://feldexa.invalid/schemas/fex-de-rules.schema.json",
+  "title": "FEX-DE rules catalog",
+  "description": "Verified source rules and explicitly unvalidated engineering hypotheses for FEX-DE 0.1. The stdlib validator in validate_fex_de.py is authoritative for cross-field checks such as source existence, sourceVersion equality and hard-gate policy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "catalogId", "generatedAt", "ruleSetVersion", "rules", "hypotheses"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "catalogId": {
+      "const": "fex-de-rules"
+    },
+    "generatedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "ruleSetVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/rule"
+          },
+          {
+            "properties": {
+              "validationStatus": {
+                "enum": ["verified_source", "verified_secondary", "derived_verified", "corpus_validated"]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/rule"
+          },
+          {
+            "properties": {
+              "authorityLevel": {
+                "const": "ENGINEERING_HYPOTHESIS"
+              },
+              "validationStatus": {
+                "const": "hypothesis"
+              },
+              "hardGate": {
+                "const": false
+              },
+              "ruleId": {
+                "type": "string",
+                "pattern": "^fex-de\\.hypothesis\\."
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ruleId",
+        "sourceId",
+        "sourceVersion",
+        "sourceLocation",
+        "authorityLevel",
+        "applicability",
+        "unit",
+        "nominalValue",
+        "lowerTolerance",
+        "upperTolerance",
+        "evidenceWeight",
+        "validationStatus",
+        "corpusVersion",
+        "hardGate"
+      ],
+      "properties": {
+        "ruleId": {
+          "type": "string",
+          "pattern": "^fex-de\\.[a-z0-9]+(\\.[a-z0-9-]+)+$"
+        },
+        "sourceId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "sourceVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceLocation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authorityLevel": {
+          "type": "string",
+          "enum": [
+            "LEGALLY_BINDING",
+            "TECHNICAL_STANDARD",
+            "ADMINISTRATIVE_GUIDELINE",
+            "EMPIRICAL_MEASUREMENT",
+            "ENGINEERING_HYPOTHESIS"
+          ]
+        },
+        "applicability": {
+          "$ref": "#/$defs/applicability"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nominalValue": {
+          "type": ["number", "string", "null"]
+        },
+        "lowerTolerance": {
+          "type": ["number", "null"]
+        },
+        "upperTolerance": {
+          "type": ["number", "null"]
+        },
+        "evidenceWeight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "validationStatus": {
+          "type": "string",
+          "enum": [
+            "verified_source",
+            "verified_secondary",
+            "derived_verified",
+            "corpus_validated",
+            "hypothesis",
+            "rejected"
+          ]
+        },
+        "corpusVersion": {
+          "type": ["string", "null"]
+        },
+        "hardGate": {
+          "type": "boolean"
+        },
+        "derivedFrom": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "corroboratingSources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "applicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope"],
+      "properties": {
+        "scope": {
+          "type": "string",
+          "enum": ["page", "field", "label", "checkbox", "text", "document", "form", "scan", "ui", "export"]
+        },
+        "pageFormats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "orientation": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["portrait", "landscape"]
+          }
+        },
+        "jurisdiction": {
+          "type": "string"
+        },
+        "conditions": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

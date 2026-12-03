@@ -1,0 +1,1253 @@
+{
+  "schemaVersion": "1.0.0",
+  "catalogId": "fex-de-sources",
+  "generatedAt": "2026-12-03",
+  "accessDate": "2026-12-03",
+  "sources": [
+    {
+      "sourceId": "iso-216-2007",
+      "title": "Writing paper and certain classes of printed matter — Trimmed sizes — A and B series, and indication of machine direction",
+      "shortTitle": "ISO 216:2007",
+      "publisher": "International Organization for Standardization (ISO)",
+      "documentType": "international-standard",
+      "edition": "2",
+      "version": "2007-09",
+      "validity": {
+        "status": "current",
+        "validFrom": "2007-09",
+        "validTo": null,
+        "lastConfirmed": "2021",
+        "supersedes": [
+          "ISO 216:1975"
+        ],
+        "supersededBy": null
+      },
+      "scope": "Trimmed sizes of writing paper and certain classes of printed matter for administrative, commercial and technical use, including forms; A and B series; indication of machine direction.",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "jurisdiction": "international",
+      "language": "en",
+      "location": {
+        "url": "https://www.iso.org/standard/36631.html",
+        "section": "A-series trimmed sizes (A4 nominal dimensions); full text not inspected",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "abstract_only"
+      },
+      "relevance": {
+        "summary": "A4/A5 page formats and nominal millimetre dimensions; page-size baseline for the geometry profile.",
+        "slices": [
+          "02",
+          "03",
+          "06"
+        ]
+      },
+      "access": {
+        "status": "abstract_only",
+        "method": "HTTPS GET of the ISO catalogue page (reader extraction)",
+        "fullTextInspected": false,
+        "note": "ISO catalogue metadata and abstract inspected. The full standard is paywalled (CHF 67). A4 nominal dimensions were corroborated by the official DIN press release of 2022-08-01, not by the ISO full text."
+      },
+      "legalEffect": "Private international standard; binding only where a law, regulation or contract refers to it.",
+      "corroboratingSources": [
+        {
+          "title": "DIN press release: Herzlichen Glückwunsch, A4! (Die Maße der A-Formate)",
+          "url": "https://www.din.de/de/din-und-seine-partner/presse/mitteilungen/herzlichen-glueckwunsch-a4--878664",
+          "accessedAt": "2026-12-03",
+          "note": "Official DIN table lists A4 as 210 mm × 297 mm; inspected in full."
+        }
+      ],
+      "notes": "No ISO clause numbers, tables or tolerances were inspected. Do not cite specific ISO 216 sections beyond the catalogue metadata. A4 nominal dimensions are recorded as verified_secondary, with ISO tolerances left null."
+    },
+    {
+      "sourceId": "din-5008-2020",
+      "title": "DIN 5008:2020-03 Schreib- und Gestaltungsregeln für die Text- und Informationsverarbeitung",
+      "shortTitle": "DIN 5008:2020-03",
+      "publisher": "DIN Deutsches Institut für Normung e. V.",
+      "documentType": "national-standard",
+      "edition": "2020-03, with Berichtigung 1:2020-07",
+      "version": "2020-03",
+      "validity": {
+        "status": "current",
+        "validFrom": "2020-03",
+        "validTo": null,
+        "lastConfirmed": null,
+        "supersedes": [
+          "DIN 5008:2011-04"
+        ],
+        "supersededBy": null
+      },
+      "scope": "Writing and layout rules for text and information processing, including texts in table form such as forms and checklists (section 15) and letter templates (section 19).",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "jurisdiction": "DE",
+      "language": "de",
+      "location": {
+        "url": "https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:318422674",
+        "section": "Official product page and change note: Abschnitt 15 'Texte in Tabellenform' (Formulare, Checklisten); Abschnitt 19 'Aufbau und Gestaltung von Briefvordrucken und -vorlagen'",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "metadata_only"
+      },
+      "relevance": {
+        "summary": "Typography, spacing, number and date formatting, and table/form layout conventions; soft evidence for German authority-form layout.",
+        "slices": [
+          "02",
+          "03",
+          "04"
+        ]
+      },
+      "access": {
+        "status": "metadata_only",
+        "method": "HTTPS GET of the DIN product page and change note",
+        "fullTextInspected": false,
+        "note": "Official DIN metadata, scope and change note inspected. The full standard is paywalled (from EUR 245.50). Section titles are taken from the official change note."
+      },
+      "legalEffect": "Private national standard; not legally binding by itself, but widely referenced in administration and business.",
+      "notes": "No clause contents, measurements or layout values are asserted because the full text was not inspected. The Berichtigung 1:2020-07 is recorded but its content was not inspected."
+    },
+    {
+      "sourceId": "din-1450-2024",
+      "title": "DIN 1450:2024-11 Schriften — Leserlichkeit",
+      "shortTitle": "DIN 1450:2024-11",
+      "publisher": "DIN Deutsches Institut für Normung e. V.",
+      "documentType": "national-standard",
+      "edition": "2024-11",
+      "version": "2024-11",
+      "validity": {
+        "status": "current",
+        "validFrom": "2024-11",
+        "validTo": null,
+        "lastConfirmed": null,
+        "supersedes": [
+          "DIN 1450:2013-04"
+        ],
+        "supersededBy": null
+      },
+      "scope": "Legibility of typefaces and text under normal conditions, including demographic and low-vision needs; criteria for font size, stroke width, spacing and contrast.",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "jurisdiction": "DE",
+      "language": "de",
+      "location": {
+        "url": "https://www.dinmedia.de/de/norm/din-1450/384386718",
+        "section": "Einführungsbeitrag and Änderungsvermerk; full text not inspected",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "metadata_only"
+      },
+      "relevance": {
+        "summary": "Label and text legibility; soft evidence for minimum text size, stroke width and contrast in printed forms.",
+        "slices": [
+          "02",
+          "04"
+        ]
+      },
+      "access": {
+        "status": "metadata_only",
+        "method": "HTTPS GET of the DIN Media product page",
+        "fullTextInspected": false,
+        "note": "Product metadata, scope and replacement note inspected. The full standard is paywalled (from EUR 105.20). DIN 1450:2013-04 is withdrawn and replaced by this edition."
+      },
+      "legalEffect": "Private national standard; binding only where referenced.",
+      "notes": "No numeric legibility values are used in FEX-DE 0.1 because the full text was not inspected."
+    },
+    {
+      "sourceId": "din-1451-1-2018",
+      "title": "DIN 1451-1:2018-12 Schriften — Serifenlose Linear-Antiqua — Teil 1: Allgemeines",
+      "shortTitle": "DIN 1451-1:2018-12",
+      "publisher": "DIN Deutsches Institut für Normung e. V.",
+      "documentType": "national-standard",
+      "edition": "2018-12",
+      "version": "2018-12",
+      "validity": {
+        "status": "current",
+        "validFrom": "2018-12",
+        "validTo": null,
+        "lastConfirmed": null,
+        "supersedes": [
+          "DIN 1451-1:1998-10"
+        ],
+        "supersededBy": null
+      },
+      "scope": "Selection of sans-serif typefaces with good legibility, unambiguity and distinguishability, especially for public information such as timetables, lists, notices and signage.",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "jurisdiction": "DE",
+      "language": "de",
+      "location": {
+        "url": "https://www.dinmedia.de/de/norm/din-1451-1/296498470",
+        "section": "Einführungsbeitrag; full text not inspected",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "metadata_only"
+      },
+      "relevance": {
+        "summary": "Typeface choice and legibility for printed labels and public information; soft evidence only.",
+        "slices": [
+          "02",
+          "04"
+        ]
+      },
+      "access": {
+        "status": "metadata_only",
+        "method": "HTTPS GET of the DIN Media product page",
+        "fullTextInspected": false,
+        "note": "Product metadata and scope inspected. The full standard is paywalled (from EUR 74.80)."
+      },
+      "legalEffect": "Private national standard; binding only where referenced.",
+      "notes": "No typeface names or metrics are asserted as rules because the full text was not inspected."
+    },
+    {
+      "sourceId": "din-8581-1-2024",
+      "title": "DIN 8581-1:2024-05 Einfache Sprache — Anwendung für das Deutsche — Teil 1: Sprachspezifische Festlegungen",
+      "shortTitle": "DIN 8581-1:2024-05",
+      "publisher": "DIN Deutsches Institut für Normung e. V.",
+      "documentType": "national-standard",
+      "edition": "2024-05",
+      "version": "2024-05",
+      "validity": {
+        "status": "current",
+        "validFrom": "2024-05",
+        "validTo": null,
+        "lastConfirmed": null,
+        "supersedes": [
+          "E DIN 8581-1:2023-07"
+        ],
+        "supersededBy": null
+      },
+      "scope": "Language-specific rules for German factual texts in Einfache Sprache (plain language), based on DIN ISO 24495-1; explicitly not Leichte Sprache and not aimed at readers with cognitive impairments.",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "jurisdiction": "DE",
+      "language": "de",
+      "location": {
+        "url": "https://www.dinmedia.de/de/norm/din-8581-1/377238273",
+        "section": "Einführungsbeitrag; full text not inspected",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "metadata_only"
+      },
+      "relevance": {
+        "summary": "Question and label wording, comprehensibility and plain-language conventions; semantic and UX evidence, not geometry.",
+        "slices": [
+          "04",
+          "05"
+        ]
+      },
+      "access": {
+        "status": "metadata_only",
+        "method": "HTTPS GET of the DIN Media product page",
+        "fullTextInspected": false,
+        "note": "Product metadata and scope inspected. The full standard is paywalled (from EUR 97.40)."
+      },
+      "legalEffect": "Private national standard; binding only where referenced.",
+      "notes": "The source is Einfache Sprache, not Leichte Sprache. No language rules are encoded in FEX-DE 0.1."
+    },
+    {
+      "sourceId": "din-676-1995",
+      "title": "DIN 676:1995-05 Geschäftsbrief — Einzelvordrucke und Endlosvordrucke",
+      "shortTitle": "DIN 676:1995-05",
+      "publisher": "DIN Deutsches Institut für Normung e. V.",
+      "documentType": "national-standard",
+      "edition": "1995-05",
+      "version": "1995-05",
+      "validity": {
+        "status": "withdrawn",
+        "validFrom": "1995-05",
+        "validTo": "2011-04",
+        "lastConfirmed": null,
+        "supersedes": [
+          "DIN 676:1995-02"
+        ],
+        "supersededBy": "DIN 5008:2011-04"
+      },
+      "scope": "Business letter forms and continuous forms; historical layout rules for business correspondence.",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "jurisdiction": "DE",
+      "language": "de",
+      "location": {
+        "url": "https://www.dinmedia.de/en/standard/din-676/2517723",
+        "section": "Status 'WITHDRAWN' and replacement note; full text not inspected",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "metadata_only"
+      },
+      "relevance": {
+        "summary": "Historical only. The standard is withdrawn; its content was integrated into DIN 5008. It must not be used as a current normative source.",
+        "slices": [
+          "02"
+        ]
+      },
+      "access": {
+        "status": "metadata_only",
+        "method": "HTTPS GET of the DIN Media product page",
+        "fullTextInspected": false,
+        "note": "Withdrawn status and replacement chain inspected. The full text is paywalled and was not retrieved."
+      },
+      "legalEffect": "Withdrawn private national standard; no current legal effect.",
+      "notes": "Recorded to make the withdrawal and replacement explicit. No rules are derived from DIN 676."
+    },
+    {
+      "sourceId": "iso-32000-1-2008",
+      "title": "Document management — Portable document format — Part 1: PDF 1.7",
+      "shortTitle": "ISO 32000-1:2008",
+      "publisher": "International Organization for Standardization (ISO)",
+      "documentType": "international-standard",
+      "edition": "1",
+      "version": "2008-07",
+      "validity": {
+        "status": "current",
+        "validFrom": "2008-07",
+        "validTo": null,
+        "lastConfirmed": "2023",
+        "supersedes": [],
+        "supersededBy": null
+      },
+      "scope": "Digital form for representing electronic documents independent of creation, viewing or printing environment; page boxes, coordinate spaces, rotation, rendering and conformance roles.",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "jurisdiction": "international",
+      "language": "en",
+      "location": {
+        "url": "https://www.iso.org/standard/51502.html",
+        "section": "8.3.2.3 User Space; 14.11.2 Page Boundaries; Table 30 (Rotate). Full text inspected in the Adobe-hosted PDF 32000-1:2008.",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "full_text"
+      },
+      "relevance": {
+        "summary": "Defines PDF points (1/72 inch), default user space, MediaBox/CropBox semantics and /Rotate. This is the normative basis of the existing geometry layer.",
+        "slices": [
+          "02",
+          "03",
+          "08"
+        ]
+      },
+      "access": {
+        "status": "full_text",
+        "method": "HTTPS GET of the Adobe-hosted PDF 32000-1:2008 and pdftotext extraction",
+        "fullTextInspected": true,
+        "note": "Sections 8.3.2.3, 14.11.2.1 and Table 30 were inspected. No protected text is copied into the repository."
+      },
+      "legalEffect": "Private international standard; binding only where referenced by law or contract.",
+      "notes": "The inspected text is the ISO 32000-1 content published by Adobe. PDF 2.0 (ISO 32000-2) is a later part and was not inspected."
+    },
+    {
+      "sourceId": "iso-14289-1-2014",
+      "title": "Document management applications — Electronic document file format enhancement for accessibility — Part 1: Use of ISO 32000-1 (PDF/UA-1)",
+      "shortTitle": "ISO 14289-1:2014",
+      "publisher": "International Organization for Standardization (ISO)",
+      "documentType": "international-standard",
+      "edition": "2",
+      "version": "2014-12",
+      "validity": {
+        "status": "current",
+        "validFrom": "2014-12",
+        "validTo": null,
+        "lastConfirmed": "2025",
+        "supersedes": [
+          "ISO 14289-1:2012"
+        ],
+        "supersededBy": null
+      },
+      "scope": "Use of ISO 32000-1:2008 to produce accessible electronic documents (PDF/UA-1).",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "jurisdiction": "international",
+      "language": "en",
+      "location": {
+        "url": "https://www.iso.org/standard/64599.html",
+        "section": "Abstract; full text not inspected",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "abstract_only"
+      },
+      "relevance": {
+        "summary": "Accessibility of exported PDFs (structure, tagging, alternative text); export-quality evidence, not recognition geometry.",
+        "slices": [
+          "08"
+        ]
+      },
+      "access": {
+        "status": "abstract_only",
+        "method": "HTTPS GET of the ISO catalogue page",
+        "fullTextInspected": false,
+        "note": "Catalogue metadata and abstract inspected. The full standard is paywalled (CHF 100)."
+      },
+      "legalEffect": "Private international standard; binding only where referenced.",
+      "notes": "No PDF/UA clause numbers or technical requirements are asserted beyond the abstract."
+    },
+    {
+      "sourceId": "iso-19005-2-2011",
+      "title": "Document management — Electronic document file format for long-term preservation — Part 2: Use of ISO 32000-1 (PDF/A-2)",
+      "shortTitle": "ISO 19005-2:2011",
+      "publisher": "International Organization for Standardization (ISO)",
+      "documentType": "international-standard",
+      "edition": "1",
+      "version": "2011-07",
+      "validity": {
+        "status": "current",
+        "validFrom": "2011-07",
+        "validTo": null,
+        "lastConfirmed": "2022",
+        "supersedes": [],
+        "supersededBy": null
+      },
+      "scope": "Use of PDF 1.7 (ISO 32000-1) for preserving the static visual representation of page-based electronic documents over time (PDF/A-2).",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "jurisdiction": "international",
+      "language": "en",
+      "location": {
+        "url": "https://www.iso.org/standard/50655.html",
+        "section": "Abstract; full text not inspected",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "abstract_only"
+      },
+      "relevance": {
+        "summary": "Archival export constraints; relevant to long-term preservation, not to recognition geometry.",
+        "slices": [
+          "08"
+        ]
+      },
+      "access": {
+        "status": "abstract_only",
+        "method": "HTTPS GET of the ISO catalogue page",
+        "fullTextInspected": false,
+        "note": "Catalogue metadata and abstract inspected. The full standard is paywalled (CHF 181)."
+      },
+      "legalEffect": "Private international standard; binding only where referenced.",
+      "notes": "The PDF/A family also includes later parts (for example PDF/A-3 and PDF/A-4); they were not inspected."
+    },
+    {
+      "sourceId": "en-301-549-3-2-1",
+      "title": "EN 301 549 V3.2.1 (2021-03) Accessibility requirements for ICT products and services",
+      "shortTitle": "EN 301 549 V3.2.1",
+      "publisher": "ETSI, CEN and CENELEC",
+      "documentType": "harmonised-standard",
+      "edition": "V3.2.1",
+      "version": "2021-03",
+      "validity": {
+        "status": "current",
+        "validFrom": "2021-03",
+        "validTo": null,
+        "lastConfirmed": null,
+        "supersedes": [
+          "EN 301 549 V2.1.2 (2018-08)"
+        ],
+        "supersededBy": null
+      },
+      "scope": "Accessibility requirements for ICT products and services, including web pages, non-web documents, non-web software and mobile applications.",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "jurisdiction": "EU",
+      "language": "en",
+      "location": {
+        "url": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+        "section": "9.1.4.3 Contrast (minimum); 9.1.4.11 Non-text contrast; 10.2.1.1 Keyboard; 11.2.1.1.1 Keyboard (open functionality); 9.0 mapping to WCAG 2.1 Level AA",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "full_text"
+      },
+      "relevance": {
+        "summary": "Technical accessibility baseline for the app UI and exported documents; contrast, keyboard and non-text contrast requirements.",
+        "slices": [
+          "04",
+          "08"
+        ]
+      },
+      "access": {
+        "status": "full_text",
+        "method": "HTTPS GET of the ETSI PDF and pdftotext extraction",
+        "fullTextInspected": true,
+        "note": "Relevant clauses and the WCAG 2.1 mapping were inspected. No protected text is copied into the repository."
+      },
+      "legalEffect": "Harmonised standard cited in the Official Journal by Commission Implementing Decision (EU) 2021/1339; confers presumption of conformity with Directive (EU) 2016/2102 for the covered requirements.",
+      "notes": "This is the harmonised reference verified in the Official Journal. EN 301 549 V4.1.1 is recorded separately as a newer edition whose harmonisation status was not verified."
+    },
+    {
+      "sourceId": "en-301-549-4-1-1",
+      "title": "EN 301 549 V4.1.1 (2026-09) Accessibility requirements for ICT products and services",
+      "shortTitle": "EN 301 549 V4.1.1",
+      "publisher": "ETSI, CEN and CENELEC",
+      "documentType": "european-standard",
+      "edition": "V4.1.1",
+      "version": "2026-09",
+      "validity": {
+        "status": "current",
+        "validFrom": "2026-09",
+        "validTo": null,
+        "lastConfirmed": null,
+        "supersedes": [],
+        "supersededBy": null
+      },
+      "scope": "Updated accessibility requirements for ICT products and services; clauses 9 to 11 aligned with WCAG 2.2; new Annexes ZA and ZB.",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "jurisdiction": "EU",
+      "language": "en",
+      "location": {
+        "url": "https://www.etsi.org/deliver/etsi_EN/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf",
+        "section": "9.0 mapping to WCAG 2.2 Level AA; 10.0 non-web documents; 11.0 non-web software including mobile applications",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "full_text"
+      },
+      "relevance": {
+        "summary": "Forward-looking accessibility baseline: WCAG 2.2 Level AA and mobile-app scope in clause 11.",
+        "slices": [
+          "04",
+          "08"
+        ]
+      },
+      "access": {
+        "status": "full_text",
+        "method": "HTTPS GET of the ETSI PDF and pdftotext extraction",
+        "fullTextInspected": true,
+        "note": "Foreword, 9.0, 10.0 and 11.0 were inspected. No protected text is copied into the repository."
+      },
+      "legalEffect": "European standard; harmonisation and Official Journal citation were not verified at the access date. The verified harmonised reference remains EN 301 549 V3.2.1.",
+      "notes": "Newer edition. It is not recorded as a legal supersession of EN 301 549 V3.2.1, which remains the verified harmonised reference until an Official Journal citation is verified."
+    },
+    {
+      "sourceId": "wcag-2-1",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.1",
+      "shortTitle": "WCAG 2.1",
+      "publisher": "World Wide Web Consortium (W3C)",
+      "documentType": "w3c-recommendation",
+      "edition": "W3C Recommendation",
+      "version": "2025-05-06",
+      "validity": {
+        "status": "current",
+        "validFrom": "2018-06-05",
+        "validTo": null,
+        "lastConfirmed": "2025-05-06",
+        "supersedes": [],
+        "supersededBy": null
+      },
+      "scope": "Web content accessibility success criteria and techniques, including contrast (1.4.3) and non-text contrast (1.4.11).",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "jurisdiction": "international",
+      "language": "en",
+      "location": {
+        "url": "https://www.w3.org/TR/WCAG21/",
+        "section": "SC 1.4.3 Contrast (Minimum); SC 1.4.11 Non-text Contrast; Understanding documents",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "full_text"
+      },
+      "relevance": {
+        "summary": "Exact contrast thresholds and the non-text contrast requirement; applies to app/web UI and only as soft evidence to scanned print forms.",
+        "slices": [
+          "04",
+          "08"
+        ]
+      },
+      "access": {
+        "status": "full_text",
+        "method": "HTTPS GET of the W3C Recommendation and Understanding pages",
+        "fullTextInspected": true,
+        "note": "Success criteria and their Understanding pages were inspected. The Recommendation was updated on 2025-05-06; content is the same WCAG 2.1 recommendation."
+      },
+      "legalEffect": "W3C Recommendation; legal effect only through reference, for example by BITV 2.0 and EN 301 549.",
+      "notes": "Contrast ratios are thresholds and must not be rounded (for example 4.499:1 does not meet 4.5:1)."
+    },
+    {
+      "sourceId": "wcag-2-2",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "shortTitle": "WCAG 2.2",
+      "publisher": "World Wide Web Consortium (W3C)",
+      "documentType": "w3c-recommendation",
+      "edition": "W3C Recommendation",
+      "version": "2024-12-12",
+      "validity": {
+        "status": "current",
+        "validFrom": "2023-10-05",
+        "validTo": null,
+        "lastConfirmed": "2024-12-12",
+        "supersedes": [],
+        "supersededBy": null
+      },
+      "scope": "WCAG 2.2 recommendations; referenced by EN 301 549 V4.1.1.",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "jurisdiction": "international",
+      "language": "en",
+      "location": {
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "section": "Abstract and metadata; full success criteria not retrieved in this pass",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "abstract_only"
+      },
+      "relevance": {
+        "summary": "Forward reference for the EN 301 549 V4.1.1 mapping; no FEX-DE 0.1 rule is derived from WCAG 2.2 directly.",
+        "slices": [
+          "08"
+        ]
+      },
+      "access": {
+        "status": "abstract_only",
+        "method": "HTTPS GET via the W3C API (abstract and metadata)",
+        "fullTextInspected": false,
+        "note": "Only the abstract and metadata were retrieved. The WCAG 2.2 mapping is taken from the inspected EN 301 549 V4.1.1 text."
+      },
+      "legalEffect": "W3C Recommendation; legal effect only through reference.",
+      "notes": "Not used as a rule source in FEX-DE 0.1."
+    },
+    {
+      "sourceId": "bitv-2-0",
+      "title": "Verordnung zur Schaffung barrierefreier Informationstechnik nach dem Behindertengleichstellungsgesetz (Barrierefreie-Informationstechnik-Verordnung — BITV 2.0)",
+      "shortTitle": "BITV 2.0",
+      "publisher": "Bundesministerium für Arbeit und Soziales (BMAS)",
+      "documentType": "federal-ordinance",
+      "edition": "2011-09-12; last amended 2023-10-24",
+      "version": "2023-10-24",
+      "validity": {
+        "status": "current",
+        "validFrom": "2011-09-22",
+        "validTo": null,
+        "lastConfirmed": "2023-10-24",
+        "supersedes": [],
+        "supersededBy": null
+      },
+      "scope": "Federal public bodies' websites, mobile applications, electronically supported administrative procedures and graphical user interfaces; forms and authentication processes are explicitly included.",
+      "authorityLevel": "LEGALLY_BINDING",
+      "jurisdiction": "DE",
+      "language": "de",
+      "location": {
+        "url": "https://www.gesetze-im-internet.de/bitv_2_0/BJNR184300011.html",
+        "section": "§ 2a Abs. 1 and 2; § 3 Abs. 2 to 4; Anlage 2",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "full_text"
+      },
+      "relevance": {
+        "summary": "Legally binding federal accessibility requirements for public-sector forms and apps; § 3(4) explicitly names forms and authentication processes.",
+        "slices": [
+          "04",
+          "08"
+        ]
+      },
+      "access": {
+        "status": "full_text",
+        "method": "HTTPS GET of the gesetze-im-internet.de consolidated text",
+        "fullTextInspected": true,
+        "note": "Full consolidated ordinance text inspected. No protected text is copied into the repository."
+      },
+      "legalEffect": "Binding federal ordinance. § 3(2) presumes conformity when harmonised standards cited in the Official Journal are met; § 3(3) requires the state of the art where no harmonised standard covers a requirement.",
+      "notes": "Anlage 1 is repealed; Anlage 2 governs German Sign Language and Leichte Sprache explanations. The ordinance applies to public bodies, not to private form fillers."
+    },
+    {
+      "sourceId": "bgg",
+      "title": "Gesetz zur Gleichstellung von Menschen mit Behinderungen (Behindertengleichstellungsgesetz — BGG)",
+      "shortTitle": "BGG",
+      "publisher": "Bundesrepublik Deutschland",
+      "documentType": "federal-law",
+      "edition": "2002-04-27; last amended 2022-05-23",
+      "version": "2022-05-23",
+      "validity": {
+        "status": "current",
+        "validFrom": "2002-05-01",
+        "validTo": null,
+        "lastConfirmed": "2022-05-23",
+        "supersedes": [],
+        "supersededBy": null
+      },
+      "scope": "Federal disability equality law; §§ 10 and 11 cover the design of decisions and forms and communication in simple and Leichte Sprache; § 12a covers accessible information technology.",
+      "authorityLevel": "LEGALLY_BINDING",
+      "jurisdiction": "DE",
+      "language": "de",
+      "location": {
+        "url": "https://www.gesetze-im-internet.de/bgg/BJNR146800002.html",
+        "section": "§§ 10, 11, 12a",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "full_text"
+      },
+      "relevance": {
+        "summary": "Legal basis for accessible forms and for simple/Leichte Sprache explanations; contextual constraint on form and label design.",
+        "slices": [
+          "04",
+          "08"
+        ]
+      },
+      "access": {
+        "status": "full_text",
+        "method": "HTTPS GET of the gesetze-im-internet.de consolidated text",
+        "fullTextInspected": true,
+        "note": "Full consolidated law text inspected. No protected text is copied into the repository."
+      },
+      "legalEffect": "Binding federal law.",
+      "notes": "§ 10 requires public bodies to consider disability when designing forms; § 11 requires simple and, on request, Leichte Sprache explanations."
+    },
+    {
+      "sourceId": "ao-150",
+      "title": "Abgabenordnung (AO) § 150 — Form und Inhalt der Steuererklärungen",
+      "shortTitle": "AO § 150",
+      "publisher": "Bundesrepublik Deutschland",
+      "documentType": "federal-law",
+      "edition": "AO neugefasst 2025-01-23; last amended 2026-10-22",
+      "version": "2026-10-22",
+      "validity": {
+        "status": "current",
+        "validFrom": "2025-01-23",
+        "validTo": null,
+        "lastConfirmed": "2026-10-22",
+        "supersedes": [],
+        "supersededBy": null
+      },
+      "scope": "Tax declarations: officially prescribed forms, electronic submission, truthful statements, signature, attachments and automation-friendly fields.",
+      "authorityLevel": "LEGALLY_BINDING",
+      "jurisdiction": "DE",
+      "language": "de",
+      "location": {
+        "url": "https://www.gesetze-im-internet.de/ao_1977/__150.html",
+        "section": "§ 150 Abs. 1 and 7",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "full_text"
+      },
+      "relevance": {
+        "summary": "Legal basis for officially prescribed tax forms; explains why BMF layout rules have practical effect.",
+        "slices": [
+          "02",
+          "06"
+        ]
+      },
+      "access": {
+        "status": "full_text",
+        "method": "HTTPS GET of the gesetze-im-internet.de single provision and consolidated law header",
+        "fullTextInspected": true,
+        "note": "§ 150 and the AO version header were inspected. No protected text is copied into the repository."
+      },
+      "legalEffect": "Binding federal law.",
+      "notes": "§ 150(1) requires the officially prescribed form unless an electronic, oral or on-site alternative applies; § 150(7) addresses fields for taxpayer comments in automated assessment."
+    },
+    {
+      "sourceId": "bmf-vordrucke-2022",
+      "title": "Steuererklärungen nach amtlich vorgeschriebenem Vordruck (§ 150 Absatz 1 AO); Vorgaben für Erklärungen in Papierform",
+      "shortTitle": "BMF-Schreiben vom 12.8.2022",
+      "publisher": "Bundesministerium der Finanzen (BMF)",
+      "documentType": "administrative-guideline",
+      "edition": "BMF-Schreiben vom 12.8.2022 — IV A 5 — O 1561/19/10001 :004, BStBl I S. 1334",
+      "version": "2022-08-12",
+      "validity": {
+        "status": "current",
+        "validFrom": "2022-08-12",
+        "validTo": null,
+        "lastConfirmed": null,
+        "supersedes": [
+          "BMF-Schreiben vom 3.4.2012, BStBl I S. 522"
+        ],
+        "supersededBy": null
+      },
+      "scope": "Paper tax declarations; official and non-official forms; layout and dimensions; A4 portrait printing; field divisions; entries; multi-page handling.",
+      "authorityLevel": "ADMINISTRATIVE_GUIDELINE",
+      "jurisdiction": "DE",
+      "language": "de",
+      "location": {
+        "url": "https://ao.bundesfinanzministerium.de/ao/2025/Anhaenge/BMF-Schreiben-und-gleichlautende-Laendererlasse/Anhang-26/inhalt.html",
+        "section": "Nr. 1 to 5, especially Nr. 2 (layout and dimensions), Nr. 3 (A4 portrait), Nr. 4 (field divisions)",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "full_text"
+      },
+      "relevance": {
+        "summary": "Concrete German form-layout guidance: A4 portrait, official layout and dimensions, field divisions, legible entries; strong soft evidence for tax forms.",
+        "slices": [
+          "02",
+          "06"
+        ]
+      },
+      "access": {
+        "status": "full_text",
+        "method": "HTTPS GET of the AO 2025 Anhang 26 page",
+        "fullTextInspected": true,
+        "note": "Full BMF letter text inspected. The linked Merkblatt annex is not reproduced on the page and was not inspected."
+      },
+      "legalEffect": "Binding administrative guidance for tax administrations; not a general recognition standard.",
+      "notes": "Nr. 3 requires internet and non-official forms to be printed in DIN A4 portrait. This rule is scoped to paper tax declarations and must not be generalized to all authority forms."
+    },
+    {
+      "sourceId": "bayern-vordruckbekanntmachung-justiz-2026",
+      "title": "Regelung der Zuständigkeit für die Erstellung und Pflege von festgestellten Vordrucken und Online-Formularen für die Formularserverplattform im Geschäftsbereich des Bayerischen Staatsministeriums der Justiz (Vordruckbekanntmachung Justiz — VordrBekJu)",
+      "shortTitle": "VordrBekJu (Bayern, 2026)",
+      "publisher": "Bayerisches Staatsministerium der Justiz",
+      "documentType": "administrative-guideline",
+      "edition": "BayMBl. 2026 Nr. 57",
+      "version": "2026-02-18",
+      "validity": {
+        "status": "current",
+        "validFrom": "2025-02-01",
+        "validTo": null,
+        "lastConfirmed": null,
+        "supersedes": [],
+        "supersededBy": null
+      },
+      "scope": "Bavarian justice forms and online forms on the form server platform; responsibilities for creation, maintenance, release and versioning.",
+      "authorityLevel": "ADMINISTRATIVE_GUIDELINE",
+      "jurisdiction": "DE-BY",
+      "language": "de",
+      "location": {
+        "url": "https://www.verkuendung-bayern.de/files/baymbl/2026/57/baymbl-2026-57.pdf",
+        "section": "Nr. 1 to 12, especially Nr. 12.1 (entry into force)",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "full_text"
+      },
+      "relevance": {
+        "summary": "Example of a Landesvordruckvorschrift: official form ownership, release, maintenance and online/paper form governance.",
+        "slices": [
+          "06"
+        ]
+      },
+      "access": {
+        "status": "full_text",
+        "method": "HTTPS GET of the official Bavarian ministerial gazette PDF",
+        "fullTextInspected": true,
+        "note": "Full notice inspected. It governs responsibilities and form lifecycle, not detailed geometric layout."
+      },
+      "legalEffect": "Binding administrative notice within the Bavarian justice administration.",
+      "notes": "In force with effect from 2025-02-01 (Nr. 12.1), although published on 2026-02-18. No geometric rules are derived from this source."
+    },
+    {
+      "sourceId": "bsi-tr-03138-1-5",
+      "title": "BSI Technische Richtlinie 03138 Ersetzendes Scannen (RESISCAN), Version 1.5",
+      "shortTitle": "BSI TR-03138 v1.5",
+      "publisher": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+      "documentType": "technical-guideline",
+      "edition": "1.5",
+      "version": "2024-11-21",
+      "validity": {
+        "status": "current",
+        "validFrom": "2024-11-21",
+        "validTo": null,
+        "lastConfirmed": null,
+        "supersedes": [
+          "BSI TR-03138 v1.4.1 (2020-04)"
+        ],
+        "supersededBy": null
+      },
+      "scope": "Replacing scanning process: scan quality, quality assurance, transfer note, security measures and long-term preservation; Annex P specifies the conformity test.",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "jurisdiction": "DE",
+      "language": "de",
+      "location": {
+        "url": "https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr03138/ersetzendes-scannentr-resiscan.html",
+        "section": "A.SC.8 Qualitätssicherung der Scanprodukte; A.SC.1 lit. d (scan quality); main document v1.5",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "full_text"
+      },
+      "relevance": {
+        "summary": "Scan-quality and quality-assurance requirements; informs corpus/scan evidence. The inspected sections do not prescribe a single numeric DPI value.",
+        "slices": [
+          "06",
+          "08"
+        ]
+      },
+      "access": {
+        "status": "full_text",
+        "method": "HTTPS GET of the BSI TR page and the v1.5 PDF; pdftotext extraction",
+        "fullTextInspected": true,
+        "note": "Main document and A.SC.8 were inspected. Annex P was not inspected in this pass."
+      },
+      "legalEffect": "BSI technical guideline; referenced by § 7 EGovG and § 371b ZPO per the BSI page; certification is voluntary but can be contractually required.",
+      "notes": "No numeric DPI or compression value is asserted because the inspected text leaves scan settings to the application and quality assurance."
+    },
+    {
+      "sourceId": "fim-docs",
+      "title": "FIM — Föderales Informationsmanagement, Dokumentationsportal (Bausteine Leistungen, Datenfelder, Prozesse)",
+      "shortTitle": "FIM documentation",
+      "publisher": "Föderale IT-Kooperation (FITKO)",
+      "documentType": "specification",
+      "edition": "rolling documentation",
+      "version": "accessed 2026-12-03",
+      "validity": {
+        "status": "rolling",
+        "validFrom": null,
+        "validTo": null,
+        "lastConfirmed": "2026-12-03",
+        "supersedes": [],
+        "supersededBy": null
+      },
+      "scope": "Standardised description of administrative services, data fields, forms and processes; FIM data schemas and form metadata.",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "jurisdiction": "DE",
+      "language": "de",
+      "location": {
+        "url": "https://docs.fitko.de/fim/docs/leistungen_neu/modellierung/formulare",
+        "section": "Objekt Formulare (Kurzbezeichnung, Bezeichnung, Formularnummer, Versandformate, Formulardokument); Datenfelder metadata",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "full_text"
+      },
+      "relevance": {
+        "summary": "Semantic evidence for field names, data types, form metadata and service/form linkage; supports FEX-DE-05.",
+        "slices": [
+          "05"
+        ]
+      },
+      "access": {
+        "status": "full_text",
+        "method": "HTTPS GET of the FIM documentation pages",
+        "fullTextInspected": true,
+        "note": "The cited FIM pages were inspected. The documentation is rolling and has no fixed edition."
+      },
+      "legalEffect": "IT-Planungsrat standard; binding through OZG/EGovG references and administrative decisions, not by itself.",
+      "notes": "Versioned sub-standards are recorded separately: XDatenfelder 3.0.0, XZuFi 2.3.1 and XÖV-Handbuch 4.1.0."
+    },
+    {
+      "sourceId": "xdatenfelder-3-0-0",
+      "title": "Spezifikation XDatenfelder — Version 3.0.0",
+      "shortTitle": "XDatenfelder 3.0.0",
+      "publisher": "FIM-Baustein Datenfelder / Koordinierungsstelle für IT-Standards (KoSIT)",
+      "documentType": "specification",
+      "edition": "3.0.0",
+      "version": "2021-06-25",
+      "validity": {
+        "status": "current",
+        "validFrom": "2021-06-25",
+        "validTo": null,
+        "lastConfirmed": "2026-08-27",
+        "supersedes": [
+          "XDatenfelder 2.0"
+        ],
+        "supersededBy": null
+      },
+      "scope": "XÖV standard for FIM data fields: identifiers, names, data types, multiplicity, rules, codelists and form-facing labels.",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "jurisdiction": "DE",
+      "language": "de",
+      "location": {
+        "url": "https://www.xrepository.de/details/urn:xoev-de:fim:standard:xdatenfelder",
+        "section": "XRepository metadata; FIM documentation 'Repräsentation im Standard XDatenfelder 3'; Datentyp vocabulary",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "metadata_only"
+      },
+      "relevance": {
+        "summary": "Data-type vocabulary (Text, Datum, Zahl, Währung, Codeliste, Ja/Nein, Leerfeld) and field metadata; semantic evidence for FEX-DE-05.",
+        "slices": [
+          "05"
+        ]
+      },
+      "access": {
+        "status": "metadata_only",
+        "method": "HTTPS GET of XRepository metadata and FIM documentation pages",
+        "fullTextInspected": false,
+        "note": "XRepository metadata and the FIM XDatenfelder 3 examples were inspected. The full specification PDF was not retrieved in this pass."
+      },
+      "legalEffect": "XÖV standard; binding through legal or administrative reference or contract.",
+      "notes": "The standard page lists XRepository last modification on 2026-08-27; the specification edition inspected is 3.0.0 dated 2021-06-25."
+    },
+    {
+      "sourceId": "xzufi-2-3-1",
+      "title": "XZuFi 2.3.1 — XÖV-Standard für Zuständigkeitsfinder",
+      "shortTitle": "XZuFi 2.3.1",
+      "publisher": "Föderale IT-Kooperation (FITKO)",
+      "documentType": "specification",
+      "edition": "2.3.1",
+      "version": "2.3.1",
+      "validity": {
+        "status": "current",
+        "validFrom": null,
+        "validTo": null,
+        "lastConfirmed": "2026-12-03",
+        "supersedes": [
+          "XZuFi 2.2 (2020)"
+        ],
+        "supersededBy": null
+      },
+      "scope": "Product- and manufacturer-independent exchange of information on administrative services, online services, areas, forms and responsible organisations.",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "jurisdiction": "DE",
+      "language": "de",
+      "location": {
+        "url": "https://docs.fitko.de/xzufi/docs/XZuFi",
+        "section": "Overview 'Über XZuFi 2.3.1'; FIT standard overview",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "full_text"
+      },
+      "relevance": {
+        "summary": "Links forms to services and responsible organisations; semantic context for form families and service metadata.",
+        "slices": [
+          "05",
+          "06"
+        ]
+      },
+      "access": {
+        "status": "full_text",
+        "method": "HTTPS GET of the XZuFi documentation pages",
+        "fullTextInspected": true,
+        "note": "Overview and version pages inspected. The formal XSD/specification in XRepository was not inspected in this pass."
+      },
+      "legalEffect": "XÖV standard; IT-Planungsrat decision 2018/24; binding through legal or administrative reference or contract.",
+      "notes": "Version 2.3.1 is the current rollout version documented by FITKO."
+    },
+    {
+      "sourceId": "xoev-handbuch-4-1-0",
+      "title": "XÖV-Handbuch — Handbuch zur Entwicklung XÖV-konformer Standards, Version 4.1.0",
+      "shortTitle": "XÖV-Handbuch 4.1.0",
+      "publisher": "Koordinierungsstelle für IT-Standards (KoSIT)",
+      "documentType": "framework",
+      "edition": "4.1.0",
+      "version": "2026-07",
+      "validity": {
+        "status": "current",
+        "validFrom": "2026-07",
+        "validTo": null,
+        "lastConfirmed": null,
+        "supersedes": [],
+        "supersededBy": null
+      },
+      "scope": "XÖV standardisation framework, methodology, naming and design rules, conformance and versioning of XÖV standards.",
+      "authorityLevel": "TECHNICAL_STANDARD",
+      "jurisdiction": "DE",
+      "language": "de",
+      "location": {
+        "url": "https://docs.xoev.de/xoev-handbuch/aktuelle-version",
+        "section": "Kapitel 1 (Einleitung), Kapitel 2 (XÖV-Produkte), Kapitel 6 (Namens- und Entwurfsregeln)",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "full_text"
+      },
+      "relevance": {
+        "summary": "Explains that XÖV standards are recommendatory unless made binding by law, administrative rule or contract; supports the authority model.",
+        "slices": [
+          "05",
+          "06"
+        ]
+      },
+      "access": {
+        "status": "full_text",
+        "method": "HTTPS GET of the XÖV documentation pages",
+        "fullTextInspected": true,
+        "note": "Current version page and introductory chapters inspected. Licensed CC BY 4.0; no full text is copied into the repository."
+      },
+      "legalEffect": "Framework published by KoSIT on behalf of the IT-Planungsrat; not legally binding by itself.",
+      "notes": "Version 4.1.0 is dated July 2026 and is the current version at the access date."
+    },
+    {
+      "sourceId": "servicestandard-bund",
+      "title": "Servicestandard für die Umsetzung des Onlinezugangsgesetzes — Anleitung 'Formulare mit verständlichen Fragen gestalten'",
+      "shortTitle": "Servicestandard: Formulare",
+      "publisher": "Servicestandard der Bundesverwaltung",
+      "documentType": "online-guidance",
+      "edition": "rolling online handbook",
+      "version": "accessed 2026-12-03",
+      "validity": {
+        "status": "rolling",
+        "validFrom": null,
+        "validTo": null,
+        "lastConfirmed": "2026-12-03",
+        "supersedes": [],
+        "supersededBy": null
+      },
+      "scope": "Federal UX guidance for digital administrative forms: structuring queries, writing questions and answers, limiting answer options, using hints and plain language.",
+      "authorityLevel": "ADMINISTRATIVE_GUIDELINE",
+      "jurisdiction": "DE",
+      "language": "de",
+      "location": {
+        "url": "https://servicestandard.gov.de/handbuch/anleitungen/formulare-mit-verstaendlichen-fragen-gestalten",
+        "section": "Anleitung 'Formulare mit verständlichen Fragen gestalten'",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "full_text"
+      },
+      "relevance": {
+        "summary": "Label and question design, one question per page, at most seven answer options, clear answer wording; soft UX evidence for label assignment.",
+        "slices": [
+          "04"
+        ]
+      },
+      "access": {
+        "status": "full_text",
+        "method": "HTTPS GET of the Servicestandard page",
+        "fullTextInspected": true,
+        "note": "Full guidance page inspected. It is guidance, not binding law."
+      },
+      "legalEffect": "Administrative guidance; not legally binding.",
+      "notes": "The guidance targets digital forms; for scanned paper forms it is only soft evidence."
+    },
+    {
+      "sourceId": "sachsen-styleguide-formulare",
+      "title": "Styleguide 2.0 — Formulare (Sachsen)",
+      "shortTitle": "Sachsen Styleguide: Formulare",
+      "publisher": "Freistaat Sachsen",
+      "documentType": "style-guide",
+      "edition": "page published 2016-12-07",
+      "version": "2016-12-07",
+      "validity": {
+        "status": "current",
+        "validFrom": "2016-12-07",
+        "validTo": null,
+        "lastConfirmed": null,
+        "supersedes": [],
+        "supersededBy": null
+      },
+      "scope": "Saxon government web style guide for forms: thematic grouping, labels and placeholders, field contours and spacing.",
+      "authorityLevel": "ADMINISTRATIVE_GUIDELINE",
+      "jurisdiction": "DE-SN",
+      "language": "de",
+      "location": {
+        "url": "https://www.styleguide.sachsen.de/formulare-4980.html",
+        "section": "Verwendung, Einsatz, Verhalten und Gestaltung",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "full_text"
+      },
+      "relevance": {
+        "summary": "Concrete web-form spacing (15 px between fields), labels plus placeholders, thematic grouping; soft layout evidence only.",
+        "slices": [
+          "04"
+        ]
+      },
+      "access": {
+        "status": "full_text",
+        "method": "HTTPS GET of the style guide page",
+        "fullTextInspected": true,
+        "note": "Full page inspected. No update date is shown."
+      },
+      "legalEffect": "Administrative style guidance; not legally binding.",
+      "notes": "Pixels are a web/UI unit and must not be mapped directly to points or millimetres for print forms."
+    },
+    {
+      "sourceId": "bayern-formularleitfaden-2020",
+      "title": "Leitfaden zur nutzerorientierten und einheitlichen Formulargestaltung für die bayerischen Landkreise",
+      "shortTitle": "Bayerischer Formularleitfaden 2020",
+      "publisher": "Bayerisches Staatsministerium für Digitales (StMD)",
+      "documentType": "online-guidance",
+      "edition": "2020-10",
+      "version": "2020-10",
+      "validity": {
+        "status": "unknown",
+        "validFrom": "2020-10",
+        "validTo": null,
+        "lastConfirmed": null,
+        "supersedes": [],
+        "supersededBy": null
+      },
+      "scope": "User-oriented and uniform form design for Bavarian counties; potentially relevant to form structure and field layout.",
+      "authorityLevel": "ADMINISTRATIVE_GUIDELINE",
+      "jurisdiction": "DE-BY",
+      "language": "de",
+      "location": {
+        "url": "https://www.stmd.bayern.de/wp-content/uploads/2020/10/10-2020_Leitfaden-nutzerfreundlicher-Formulargestaltung.pdf",
+        "section": "not_inspected",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "blocked"
+      },
+      "relevance": {
+        "summary": "Potentially relevant official form-design guidance; listed for completeness only.",
+        "slices": [
+          "04"
+        ]
+      },
+      "access": {
+        "status": "blocked",
+        "method": "HTTPS GET (browser and curl attempts)",
+        "fullTextInspected": false,
+        "note": "The official PDF URL returned an HTML wrapper/challenge (about 5.7 KB) instead of the PDF on 2026-12-03. Content was not inspected and no rule is derived from it."
+      },
+      "legalEffect": "Administrative guidance; not legally binding.",
+      "notes": "Access-blocked. Do not cite its contents."
+    },
+    {
+      "sourceId": "eu-2021-1339",
+      "title": "Commission Implementing Decision (EU) 2021/1339 of 11 August 2021 amending Implementing Decision (EU) 2018/2048 as regards the harmonised standard for websites and mobile applications",
+      "shortTitle": "Commission Implementing Decision (EU) 2021/1339",
+      "publisher": "European Commission",
+      "documentType": "implementing-decision",
+      "edition": "OJ L 289, 12.8.2021, p. 53–55",
+      "version": "2021-08-11",
+      "validity": {
+        "status": "current",
+        "validFrom": "2021-08-12",
+        "validTo": null,
+        "lastConfirmed": null,
+        "supersedes": [],
+        "supersededBy": null
+      },
+      "scope": "Publishes the reference of EN 301 549 V3.2.1 (2021-03) as a harmonised standard for Directive (EU) 2016/2102.",
+      "authorityLevel": "LEGALLY_BINDING",
+      "jurisdiction": "EU",
+      "language": "en",
+      "location": {
+        "url": "https://eur-lex.europa.eu/eli/dec_impl/2021/1339/oj/eng",
+        "section": "Annex, inserted row 2",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "full_text"
+      },
+      "relevance": {
+        "summary": "Legal authority chain for the EN 301 549 V3.2.1 harmonised reference used by BITV 2.0.",
+        "slices": [
+          "04",
+          "08"
+        ]
+      },
+      "access": {
+        "status": "full_text",
+        "method": "HTTPS GET of the EUR-Lex page",
+        "fullTextInspected": true,
+        "note": "Full decision text and Annex inspected. No protected text is copied into the repository."
+      },
+      "legalEffect": "Binding EU implementing decision; establishes presumption of conformity from the date of publication.",
+      "notes": "Amends Commission Implementing Decision (EU) 2018/2048; confirms EN 301 549 V3.2.1, not V4.1.1."
+    },
+    {
+      "sourceId": "feldexa-engineering-hypotheses",
+      "title": "Feldexa engineering hypotheses for FEX-DE 0.1 (existing geometry and recognition contracts)",
+      "shortTitle": "Feldexa engineering hypotheses",
+      "publisher": "Feldexa project",
+      "documentType": "internal-hypothesis",
+      "edition": "internal",
+      "version": "2026-12-03",
+      "validity": {
+        "status": "rolling",
+        "validFrom": "2026-12-03",
+        "validTo": null,
+        "lastConfirmed": "2026-12-03",
+        "supersedes": [],
+        "supersededBy": null
+      },
+      "scope": "Engineering tolerances already present in the Feldexa geometry, OCR and export contracts; not externally validated and not corpus-qualified.",
+      "authorityLevel": "ENGINEERING_HYPOTHESIS",
+      "jurisdiction": "internal",
+      "language": "en",
+      "location": {
+        "url": "internal://feldexa/specs/001-scanned-form-workflow/contracts/coordinates-and-geometry.md",
+        "section": "coordinates-and-geometry.md §3-4; spec.md placement tolerance; issue #440",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "internal"
+      },
+      "relevance": {
+        "summary": "Initial tolerance hypotheses for FEX-DE 0.1; they may rank candidates but must never be hard geometric gates.",
+        "slices": [
+          "02",
+          "03",
+          "04",
+          "07"
+        ]
+      },
+      "access": {
+        "status": "internal",
+        "method": "Repository inspection",
+        "fullTextInspected": true,
+        "note": "The existing contracts were read. These are engineering assumptions, not standards and not empirical validation."
+      },
+      "legalEffect": "None.",
+      "notes": "Every rule derived from this source is listed in rules.json under hypotheses with hardGate=false."
+    },
+    {
+      "sourceId": "feldexa-baseline-02fe555",
+      "title": "Feldexa baseline at HEAD 02fe555 (Wohngeld)",
+      "shortTitle": "Feldexa baseline 02fe555",
+      "publisher": "Feldexa project",
+      "documentType": "internal-measurement",
+      "edition": "02fe555",
+      "version": "2026-12-03",
+      "validity": {
+        "status": "current",
+        "validFrom": "2026-12-03",
+        "validTo": null,
+        "lastConfirmed": "2026-12-03",
+        "supersedes": [],
+        "supersededBy": null
+      },
+      "scope": "Reported baseline for the Wohngeld fixture: checkbox 202/0/0, label accuracy 57.1%, coverage 90.5%, CER 1.4%, type error 3.08%, export verified, verdict FAIL only on the label gate.",
+      "authorityLevel": "EMPIRICAL_MEASUREMENT",
+      "jurisdiction": "internal",
+      "language": "en",
+      "location": {
+        "url": "internal://feldexa/issue/440",
+        "section": "Owner mission #440 baseline statement",
+        "accessedAt": "2026-12-03",
+        "accessStatus": "internal"
+      },
+      "relevance": {
+        "summary": "Baseline for future A/B comparisons and corpus relation; no rule uses it as a hard gate.",
+        "slices": [
+          "07",
+          "08"
+        ]
+      },
+      "access": {
+        "status": "internal",
+        "method": "Parent mission brief and issue #440",
+        "fullTextInspected": true,
+        "note": "The baseline is reported by the parent mission. It was not independently re-measured in FEX-DE-01."
+      },
+      "legalEffect": "None.",
+      "notes": "Recorded as EMPIRICAL_MEASUREMENT so that future slices can compare against a named revision. Not a standard and not a threshold change."
+    }
+  ]
+}
