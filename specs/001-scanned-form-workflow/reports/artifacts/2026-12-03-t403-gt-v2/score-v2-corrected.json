@@ -1,0 +1,111 @@
+{
+  "suiteId": "wohngeld-mz-2023",
+  "verdict": "FAIL",
+  "evidenceClass": "EMULATOR",
+  "thresholds": {
+    "pages": 8,
+    "minSuggestions": 60,
+    "minLabelCoverage": 0.8,
+    "minLabelAccuracy": 0.9,
+    "minCheckboxRecall": 0.95,
+    "minCheckboxPrecision": 0.95,
+    "maxTypeMismatchRate": 0.05,
+    "maxCer": 0.12
+  },
+  "pages": 8,
+  "pageAnalysis": {
+    "complete": 8
+  },
+  "suggestions": 298,
+  "labeled": 261,
+  "ocrUsed": 298,
+  "labels": {
+    "coverage": 0.8758389261744967,
+    "accuracy": 0.42911877394636017,
+    "matched": 112,
+    "mismatched": 149,
+    "noSource": 0
+  },
+  "types": {
+    "counts": {
+      "text": 74,
+      "checkbox": 163,
+      "multiline": 41,
+      "date": 10,
+      "number": 7,
+      "signature": 3
+    },
+    "strong": 98,
+    "mismatches": [
+      {
+        "id": "s_p1_0004",
+        "page": 2,
+        "expected": "checkbox",
+        "actual": "text"
+      },
+      {
+        "id": "s_p1_0012",
+        "page": 2,
+        "expected": "checkbox",
+        "actual": "text"
+      },
+      {
+        "id": "s_p1_0042",
+        "page": 2,
+        "expected": "checkbox",
+        "actual": "text"
+      },
+      {
+        "id": "s_p2_0027",
+        "page": 3,
+        "expected": "checkbox",
+        "actual": "multiline"
+      },
+      {
+        "id": "s_p2_0048",
+        "page": 3,
+        "expected": "checkbox",
+        "actual": "multiline"
+      },
+      {
+        "id": "s_p4_0034",
+        "page": 5,
+        "expected": "checkbox",
+        "actual": "text"
+      }
+    ],
+    "mismatchRate": 0.061224489795918366
+  },
+  "checkboxes": {
+    "groundTruth": 202,
+    "tp": 163,
+    "fn": 39,
+    "fp": 0,
+    "recall": 0.806930693069307,
+    "precision": 1.0
+  },
+  "ocrControl": {
+    "lines": 70,
+    "cer": 0.01386748844375963,
+    "substitutions": 1,
+    "deletions": 16,
+    "insertions": 19
+  },
+  "export": {
+    "verified": false,
+    "pages": 0,
+    "artifactSha256": null,
+    "filledTypes": []
+  },
+  "violations": [],
+  "failures": [
+    "label accuracy 0.429 below 0.9",
+    "type mismatch rate 0.061 above 0.05",
+    "checkbox recall 0.807 below 0.95",
+    "export verification did not pass",
+    "export page count 0, expected 8",
+    "export artifact sha256 missing or malformed",
+    "mandatory filled type text is missing",
+    "mandatory filled type date is missing"
+  ]
+}
