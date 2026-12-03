@@ -10,15 +10,34 @@ final class AndroidOperation {
   final Future<Object?> result;
 }
 
+/// The one `de.feldexa/results` subscription of this process.
+///
+/// Flutter's [EventChannel.receiveBroadcastStream] installs a message handler
+/// on the binary messenger under the channel name, and a later call replaces
+/// the earlier handler. Creating the stream once per client therefore makes
+/// only the most recently constructed client observe every terminal result:
+/// an operation started by an earlier client is accepted (its start reply
+/// carries the id) but its result is delivered to the newer client and the
+/// original future never completes. T403 A3 observed exactly that on the
+/// 302-suggestion store commit and on the Wohngeld export preflight/render.
+///
+/// Every client without an injected [Stream] shares this single broadcast
+/// subscription, so results fan out to all clients and each completer is
+/// completed by the client that started the operation. Tests that inject a
+/// stream keep their own isolated subscription.
+final Stream<Object?> _sharedResultStream = const EventChannel(
+  'de.feldexa/results',
+).receiveBroadcastStream();
+
 /// Correlates accepted asynchronous Android operations with terminal results.
 final class AndroidOperationClient {
   AndroidOperationClient({MethodChannel? channel, Stream<Object?>? results})
     : _channel = channel ?? const MethodChannel('de.feldexa/platform') {
-    _subscription =
-        (results ??
-                const EventChannel('de.feldexa/results')
-                    .receiveBroadcastStream())
-            .listen(_onResult, onError: _onStreamError, onDone: _onStreamDone);
+    _subscription = (results ?? _sharedResultStream).listen(
+      _onResult,
+      onError: _onStreamError,
+      onDone: _onStreamDone,
+    );
   }
 
   final MethodChannel _channel;
