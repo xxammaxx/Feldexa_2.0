@@ -1409,7 +1409,18 @@ final class FormFieldMaskBuilder {
     return kept;
   }
 
-  /// Ink share inside a half-open bounding box.
+  /// Ink share inside a hole's printed-content domain.
+  ///
+  /// The hole is, by construction, an ink-free region, but its minimal
+  /// bounding box can still contain one anti-aliased pixel of the enclosing
+  /// stroke in the outermost one-pixel ring: a 0.72 pt rule split across three
+  /// raster rows leaves a sub-threshold corner pixel inside the box. That
+  /// fringe belongs to the frame, not to the cell. Measured over the full
+  /// bounding box it crosses the 0.5 % content gate of a 14x14 px option
+  /// square (1/196 = 0.51 %) and an empty square is dropped as a printed
+  /// table cell. The printed-content domain is therefore the bounding box
+  /// without its boundary ring; real cell content (a caption, a label, a
+  /// value) lies inside that ring.
   static double _inkFractionInBox({
     required int minX,
     required int minY,
@@ -1418,14 +1429,24 @@ final class FormFieldMaskBuilder {
     required Uint8List ink,
     required int width,
   }) {
-    final int area = (maxX - minX + 1) * (maxY - minY + 1);
+    int left = minX;
+    int top = minY;
+    int right = maxX;
+    int bottom = maxY;
+    if (right - left >= 2 && bottom - top >= 2) {
+      left++;
+      top++;
+      right--;
+      bottom--;
+    }
+    final int area = (right - left + 1) * (bottom - top + 1);
     if (area <= 0) {
       return 0;
     }
     int inkCount = 0;
-    for (int y = minY; y <= maxY; y++) {
+    for (int y = top; y <= bottom; y++) {
       final int row = y * width;
-      for (int x = minX; x <= maxX; x++) {
+      for (int x = left; x <= right; x++) {
         if (ink[row + x] != 0) {
           inkCount++;
         }
