@@ -41,6 +41,7 @@ EXPECTED_SHA="57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463"
 PLACEMENT_REQUEST="$RUN_DIR/placement-request.json"
 
 TEST_PID=""
+ACK_PID=""
 TEST_EXIT=255
 DEVICE_BOUND=0
 CLEANED=0
@@ -71,6 +72,10 @@ SEQUENCE="$RUN_DIR/marker-sequence.txt"
 cleanup() {
   [[ "$CLEANED" -eq 1 ]] && return
   CLEANED=1
+  if [[ -n "$ACK_PID" ]] && kill -0 "$ACK_PID" 2>/dev/null; then
+    kill -TERM "$ACK_PID" 2>/dev/null || true
+    wait "$ACK_PID" 2>/dev/null || true
+  fi
   if [[ -n "$TEST_PID" ]] && kill -0 "$TEST_PID" 2>/dev/null; then
     kill -TERM "$TEST_PID" 2>/dev/null || true
     wait "$TEST_PID" 2>/dev/null || true
@@ -236,8 +241,24 @@ touch "$RUN_DIR/ack-output-picked-up"
 adb_shell chmod 666 "$STAGING/ack-output-picked-up"
 record "OUTPUT_PICKED_UP:run_bytes=$(stat -c %s "$PULLED_RUN"):pdf_bytes=$(stat -c %s "$PULLED_PDF")"
 
+# The test deletes an acknowledgement it finds before its own wait starts and
+# then requires a fresh one. The pull and this first push can win that race by
+# a few milliseconds; keep refreshing the acknowledgement until the test ends.
+(
+  while kill -0 "$TEST_PID" 2>/dev/null; do
+    touch "$RUN_DIR/ack-output-picked-up"
+    "$ADB" -s "$SERIAL" push "$RUN_DIR/ack-output-picked-up" "$STAGING/ack-output-picked-up" >/dev/null 2>&1 || true
+    adb_shell chmod 666 "$STAGING/ack-output-picked-up" || true
+    sleep 2
+  done
+) &
+ACK_PID=$!
+
 wait "$TEST_PID"
 TEST_EXIT=$?
+kill -TERM "$ACK_PID" 2>/dev/null || true
+wait "$ACK_PID" 2>/dev/null || true
+ACK_PID=""
 TEST_PID=""
 "$ADB" -s "$SERIAL" logcat -d -s FeldexaStoreTrace >"$RUN_DIR/store-trace.txt" 2>/dev/null || true
 cd "$ROOT"
@@ -245,7 +266,7 @@ record "TEST_EXIT:$TEST_EXIT"
 [[ "$TEST_EXIT" -eq 0 ]] || fail "the integration test failed (exit $TEST_EXIT; log: $LOG)"
 
 for marker in T403_FIXTURE_VERIFIED T403_ANALYSIS_READY T403_OCR_CONTROL T403_FILL_COMPLETE T403_EXPORT_VERIFIED T403_RUN_FILE_WRITTEN T403_OUTPUT_PICKUP_ACKED; do
-  grep -q "T403_$marker" "$LOG" || fail "marker T403_$marker is missing"
+  grep -q "$marker" "$LOG" || fail "marker $marker is missing"
 done
 record "MARKERS_COMPLETE"
 

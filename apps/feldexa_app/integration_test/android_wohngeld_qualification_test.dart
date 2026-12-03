@@ -423,10 +423,9 @@ void main() {
 
       // --- Production review/fill (pure in-memory commands) ----------------
       // The same production review commands build the filled revision in
-      // memory. The durable store path is exercised by the T334 export
-      // journey; on this emulator a 302-suggestion revision's operation result
-      // does not reach Dart, so the OCR/export qualification does not depend
-      // on that delivery.
+      // memory. The durable store commit follows below, through the same
+      // production client, because the 302-suggestion revision is exactly the
+      // aggregate whose operation result T403 A3 lost.
       final List<core.FieldSuggestion> suggestions = content.suggestions.toList(
         growable: false,
       );
@@ -570,9 +569,31 @@ void main() {
       );
       _marker('FILL_COMPLETE:FIELDS=${filledTypes.length}');
 
+      // --- Production store commit -----------------------------------------
+      // T403 A3 regression on the real device: the control OCR above created a
+      // second operation client. Before the shared result stream fix, this
+      // commit's terminal result was delivered to that newer client and this
+      // future never completed; the acknowledged start reply is not a commit.
+      final StoredMeta committed = await runtime.saveRevision(
+        SaveRevisionRequest(
+          documentId: documentId,
+          expectedHead: state.headRevisionId,
+          content: filledContent,
+          kind: core.RevisionKind.autosave,
+        ),
+      );
+      expect(committed.id, documentId);
+      expect(committed.readable, isTrue);
+      expect(committed.latestRevisionId, isNotNull);
+      expect(committed.latestRevisionId, isNot(state.headRevisionId));
+      _marker(
+        'STORE_COMMIT_OK:FIELDS=${filledContent.fields.length}:'
+        'SUGGESTIONS=${filledContent.suggestions.length}',
+      );
+
       // --- Production PDF export -------------------------------------------
       final LoadedDocument loaded = await runtime.loadDocument(documentId);
-      final String? revisionId = state.headRevisionId;
+      final String? revisionId = loaded.meta.latestRevisionId;
       expect(revisionId, isNotNull);
       final ExportController controller = ExportController(
         exportPort: runtime.export,
