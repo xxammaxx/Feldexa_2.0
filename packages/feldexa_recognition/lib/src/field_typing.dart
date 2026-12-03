@@ -531,12 +531,19 @@ final class FieldTyping {
     );
     final List<List<_RankedLabel>> ranked = <List<_RankedLabel>>[
       for (final FormFieldCandidate candidate in candidates)
-        _rank(candidate, observations, candidates, effectiveConfig),
+        _rank(
+          candidate,
+          observations,
+          candidates,
+          effectiveConfig,
+          singleLineMedianHeightPt,
+        ),
     ];
     final List<_RankedLabel?> owned = _resolveOwnership(
       candidates,
       ranked,
       effectiveConfig,
+      singleLineMedianHeightPt,
     );
     final List<bool> ambiguous = <bool>[
       for (int index = 0; index < candidates.length; index++)
@@ -618,9 +625,13 @@ final class FieldTyping {
     List<LabelObservation> observations,
     List<FormFieldCandidate> allCandidates,
     FieldTypingConfig config,
+    double? singleLineMedianHeightPt,
   ) {
     final List<_RankedLabel> plausible = <_RankedLabel>[];
     final bool isCheckbox = candidate.kind == FormFieldKind.checkbox;
+    final bool isWritingBlock =
+        !isCheckbox &&
+        _isMultilineGeometry(candidate.rect, singleLineMedianHeightPt);
     // The checkbox's option label is printed between its own square and the
     // next printed square on the row. A label that starts at or beyond that
     // next square belongs to that next option, never to this checkbox.
@@ -662,12 +673,13 @@ final class FieldTyping {
         // square or cell; the option-zone split below decides which words
         // belong to this checkbox. It is not that neighbour's content.
         if (isCheckbox &&
-            _isOptionRowLine(
-              observation.rect,
-              candidate,
-              optionZoneEnd,
-              config,
-            )) {
+            _optionLabelInWritableRow(
+                  observation,
+                  candidate,
+                  optionZoneEnd,
+                  config,
+                ) !=
+                null) {
           continue;
         }
         insideField = true;
@@ -709,6 +721,7 @@ final class FieldTyping {
         labelRect: labelRect,
         optionZoneEnd: optionZoneEnd,
         ownable: ownable,
+        isWritingBlock: isWritingBlock,
       );
       if (ranked != null) {
         plausible.add(ranked);
@@ -732,6 +745,7 @@ final class FieldTyping {
     DisplayRect? labelRect,
     double optionZoneEnd = double.infinity,
     bool ownable = true,
+    bool isWritingBlock = false,
   }) {
     final DisplayRect label = labelRect ?? observation.rect;
     // A wide heading that spans several input areas is a section/group
@@ -788,9 +802,17 @@ final class FieldTyping {
         // option; a word in another cell's writable column is that cell's
         // content. Neither crosses the column boundary to become this field's
         // left caption.
-        if (_isCheckboxOptionWord(label, candidate, allCandidates, config) ||
-            (!isCheckbox &&
-                _hasInterposedField(label, candidate, allCandidates, config))) {
+        final bool optionWord = _isCheckboxOptionWord(
+          label,
+          candidate,
+          allCandidates,
+          config,
+        );
+        if (optionWord && !isWritingBlock) {
+          return null;
+        }
+        if (!isCheckbox &&
+            _hasInterposedField(label, candidate, allCandidates, config)) {
           return null;
         }
         return ranked(FieldLabelPosition.left, gap);
@@ -918,16 +940,6 @@ final class FieldTyping {
         continue;
       }
       final DisplayRect rect = other.rect;
-      final double rowOverlap = _overlap(
-        rect.y,
-        rect.y + rect.height,
-        field.y,
-        field.y + field.height,
-      );
-      if (rowOverlap + 1e-9 <
-          config.rowOverlapFraction * math.min(rect.height, field.height)) {
-        continue;
-      }
       final double xOverlap = _overlap(
         label.x,
         label.x + label.width,
@@ -938,7 +950,14 @@ final class FieldTyping {
           config.columnOverlapFraction * math.min(label.width, rect.width)) {
         continue;
       }
-      return true;
+      // The heading covers a group member in reading order, even when that
+      // member is not on this field's own row (a section heading over a table).
+      if (above && rect.y + 1e-9 >= label.y) {
+        return true;
+      }
+      if (below && rect.y + rect.height <= label.y + label.height + 1e-9) {
+        return true;
+      }
     }
     return false;
   }
@@ -1183,7 +1202,7 @@ final class FieldTyping {
     final bool glyphAlreadyRemoved =
         observation.rawText != observation.text &&
         RegExp(r'^\s*[ODUIJNn|\\]').hasMatch(observation.rawText);
-    if (firstStart == 0 && !glyphAlreadyRemoved) {
+    if (firstStart == 0 && crosses && !glyphAlreadyRemoved) {
       segment = normalizeOptionLabelText(segment).trim();
     }
     if (segment.isEmpty) {
@@ -1433,7 +1452,7 @@ final class FieldTyping {
     bool checkbox = false,
     required FieldTypingConfig config,
   }) {
-    int result = _positionPriority(
+    final int result = _positionPriority(
       first,
       checkbox: checkbox,
       config: config,
@@ -1441,7 +1460,39 @@ final class FieldTyping {
     if (result != 0) {
       return result;
     }
-    result = second.score.compareTo(first.score);
+    return _compareRankedTail(first, second);
+  }
+
+  /// Ownership comparison: each owner uses its own kind's position priority.
+  static int _compareOwnerRanked(
+    List<FormFieldCandidate> candidates,
+    List<List<_RankedLabel>> ranked,
+    int first,
+    int second,
+    FieldTypingConfig config,
+  ) {
+    final _RankedLabel a = ranked[first].first;
+    final _RankedLabel b = ranked[second].first;
+    final int result =
+        _positionPriority(
+          a,
+          checkbox: candidates[first].kind == FormFieldKind.checkbox,
+          config: config,
+        ).compareTo(
+          _positionPriority(
+            b,
+            checkbox: candidates[second].kind == FormFieldKind.checkbox,
+            config: config,
+          ),
+        );
+    if (result != 0) {
+      return result;
+    }
+    return _compareRankedTail(a, b);
+  }
+
+  static int _compareRankedTail(_RankedLabel first, _RankedLabel second) {
+    int result = second.score.compareTo(first.score);
     if (result != 0) {
       return result;
     }
@@ -1715,6 +1766,7 @@ final class FieldTyping {
     List<FormFieldCandidate> candidates,
     List<List<_RankedLabel>> ranked,
     FieldTypingConfig config,
+    double? singleLineMedianHeightPt,
   ) {
     final List<_RankedLabel?> owned = <_RankedLabel?>[
       for (final List<_RankedLabel> labels in ranked) _firstOwnable(labels),
@@ -1738,17 +1790,23 @@ final class FieldTyping {
           // The documented total order is position-primary; a left label on
           // one field's row outranks a higher-scoring above label, exactly as
           // the per-field ranking does.
-          final int byRank = _compareRanked(
-            ranked[first].first,
-            ranked[second].first,
-            config: config,
+          final int byRank = _compareOwnerRanked(
+            candidates,
+            ranked,
+            first,
+            second,
+            config,
           );
           if (byRank != 0) {
             return byRank;
           }
           return first.compareTo(second);
         });
-      if (_isAlignedCheckboxGroup(candidates, owners)) {
+      if (_isAlignedCheckboxGroup(
+        candidates,
+        owners,
+        singleLineMedianHeightPt,
+      )) {
         // Contract §2 exception: checkboxes that share one heading label (a
         // single "Ja" above a checkbox row) keep it on every group member.
         continue;
@@ -1776,9 +1834,16 @@ final class FieldTyping {
   static bool _isAlignedCheckboxGroup(
     List<FormFieldCandidate> candidates,
     List<int> owners,
+    double? singleLineMedianHeightPt,
   ) {
     for (final int index in owners) {
-      if (candidates[index].kind != FormFieldKind.checkbox) {
+      final FormFieldCandidate candidate = candidates[index];
+      if (candidate.kind == FormFieldKind.checkbox) {
+        continue;
+      }
+      // A multiline writing block immediately beside a checkbox option shares
+      // that option's caption (the option names the writing area).
+      if (!_isMultilineGeometry(candidate.rect, singleLineMedianHeightPt)) {
         return false;
       }
     }

@@ -291,6 +291,93 @@ void main() {
     }
   });
 
+  test('clean clipped options keep a glyph first letter', () {
+    for (final String word in <String>[
+      'Immobilien',
+      'Divers',
+      'Unter',
+      'Ohne',
+      'Nichteheliche',
+    ]) {
+      final List<FormFieldCandidate> fields = _fields(_checkboxPairPage());
+      expect(fields, hasLength(2));
+      final DisplayRect first = fields.first.rect;
+      final FieldTypingResult result = _assign(fields, <LabelObservation>[
+        _label(
+          '$word ja',
+          DisplayRect(
+            x: first.x + first.width,
+            y: first.y,
+            width: 82,
+            height: 8,
+          ),
+        ),
+      ]);
+      expect(result.fields.first.labelText, word, reason: word);
+    }
+  });
+
+  test('a checkbox keeps its option over a same-row text field', () {
+    final SyntheticFormPage page = _page()
+      ..fillRectPt(100, 220, 10, 10, _white)
+      ..fillRectPt(150, 220, 10, 10, _white)
+      ..fillRectPt(300, 220, 120, 20, _white);
+    final List<FormFieldCandidate> fields = _fields(page);
+    fields.sort(
+      (FormFieldCandidate a, FormFieldCandidate b) =>
+          a.rect.x.compareTo(b.rect.x),
+    );
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      _label(
+        'ja nein',
+        DisplayRect(
+          x: fields.first.rect.x - 2,
+          y: fields.first.rect.y,
+          width: 80,
+          height: 8,
+        ),
+      ),
+    ]);
+    expect(result.fields[1].labelText, 'nein');
+    expect(result.fields[1].labelPosition, FieldLabelPosition.right);
+  });
+
+  test('a multiline writing block shares its checkbox option caption', () {
+    final SyntheticFormPage page = _page()
+      ..fillRectPt(100, 220, 10, 10, _white)
+      ..fillRectPt(350, 210, 120, 40, _white);
+    final List<FormFieldCandidate> fields = _fields(page);
+    fields.sort(
+      (FormFieldCandidate a, FormFieldCandidate b) =>
+          a.rect.x.compareTo(b.rect.x),
+    );
+    const String caption =
+        'für einen anderen Wohnraum (bitte Anschrift angeben)';
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      _label(caption, DisplayRect(x: 112, y: 222, width: 230, height: 8)),
+    ]);
+    expect(result.fields[0].labelText, caption);
+    expect(result.fields[1].labelText, caption);
+  });
+
+  test('a wide heading over a narrow isolated field is not a caption', () {
+    final SyntheticFormPage page = _page()
+      ..fillRectPt(100, 220, 8, 23, _white)
+      ..fillRectPt(100, 300, 200, 20, _white);
+    final List<FormFieldCandidate> fields = _fields(page);
+    fields.sort(
+      (FormFieldCandidate a, FormFieldCandidate b) =>
+          a.rect.y.compareTo(b.rect.y),
+    );
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      _label(
+        '19 Angaben für Freibeträge für Sie und weitere Haushaltsmitglieder',
+        DisplayRect(x: 50, y: 180, width: 400, height: 10),
+      ),
+    ]);
+    expect(result.fields.first.labelText, isNull);
+  });
+
   test('the norm assignment is observation-order independent', () {
     final List<FormFieldCandidate> fields = _fields(_checkboxPairPage());
     expect(fields, hasLength(2));
