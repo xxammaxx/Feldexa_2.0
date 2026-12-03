@@ -85,7 +85,8 @@
         "evidenceWeight",
         "validationStatus",
         "corpusVersion",
-        "hardGate"
+        "hardGate",
+        "rationale"
       ],
       "properties": {
         "ruleId": {
@@ -152,6 +153,10 @@
         "hardGate": {
           "type": "boolean"
         },
+        "hardGateKind": {
+          "type": "string",
+          "enum": ["structural_invariant", "numeric_threshold"]
+        },
         "derivedFrom": {
           "type": "array",
           "items": {
@@ -168,7 +173,22 @@
           "type": "string",
           "minLength": 1
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "hardGate": {
+                "const": true
+              }
+            },
+            "required": ["hardGate"]
+          },
+          "then": {
+            "required": ["hardGateKind"]
+          }
+        }
+      ]
     },
     "applicability": {
       "type": "object",

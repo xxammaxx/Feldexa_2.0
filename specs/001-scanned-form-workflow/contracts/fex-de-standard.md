@@ -93,7 +93,7 @@ Every source entry in `sources.json` carries:
 - `full_text` — the cited text was retrieved and inspected;
 - `metadata_only` — official metadata, scope and change notes were inspected, but the full text is paywalled or otherwise unavailable;
 - `abstract_only` — only an abstract/catalog description was inspected;
-- `blocked` — the resource could not be retrieved or was replaced by an HTML challenge; content is `not_inspected`;
+- `blocked` — the resource could not be retrieved, for example an HTTP 403/404 HTML page or an HTML challenge; content is `not_inspected`;
 - `internal` — a repository contract, issue or measurement, not an external publication.
 
 `full_text` requires `fullTextInspected: true`. `blocked` requires
@@ -120,6 +120,7 @@ The required fields are:
 | `validationStatus` | enum | See §4.1. |
 | `corpusVersion` | string or null | Required for `corpus_validated`; `null` for standards and hypotheses. |
 | `hardGate` | boolean | Whether the rule may reject a candidate outright. See §6. |
+| `hardGateKind` | enum | Required when `hardGate` is true: `structural_invariant` or `numeric_threshold`. See §6. |
 | `derivedFrom` | string[] | Optional, required for `derived_verified`; names the input sources. |
 | `corroboratingSources` | string[] | Optional, required for `verified_secondary`; names official corroborating pages. |
 | `rationale` | string | Why the rule exists and how it may be used. |
@@ -166,7 +167,7 @@ happens only through the existing geometry layer.
 
 A4 is 210 mm × 297 mm
 (`fex-de.page.a4-width`, `fex-de.page.a4-height`), which corresponds to
-595.2755905511812 pt × 841.8897637795275 pt
+595.2755905511812 pt × 841.8897637795276 pt
 (`fex-de.page.a4-width-pt`, `fex-de.page.a4-height-pt`). These derived values
 are for rule consumers; the page display box is always read from the PDF, not
 assumed.
@@ -187,8 +188,16 @@ assumed.
 
 ### 5.3 Rounding
 
-- Persisted field rectangles are rounded once to the canonical 1/8 pt grid,
-  with ties away from zero, as implemented in `packages/feldexa_core`.
+- **Machine suggestion rectangles only** are rounded once to the canonical
+  1/8 pt grid, with ties away from zero, before suggestion ids and conflicts
+  are computed (`packages/feldexa_core/lib/src/model/field.dart:792-794`,
+  `field.dart:996-1006`; `contracts/recognition-output.md:76`).
+- **Confirmed-field geometry is never quantized to the 1/8 pt grid.** A
+  confirmed or corrected rectangle is preserved exactly in model space
+  (FR-024; `field.dart:792-794` and `field.dart:996-1006`).
+- The serializer's 3-decimal representation is a persistence-boundary
+  formatting rule, not a geometry quantization
+  (`specs/001-scanned-form-workflow/data-model.md:59`).
 - Page display size and intermediate geometry are not rounded to the 1/8 pt
   grid.
 - Raster-to-display suggestion conversion must not introduce more than
@@ -207,26 +216,41 @@ boxes and rotation.
 
 ## 6. Soft evidence and hard gates
 
-1. **Unknown is soft.** A rule with `null` tolerance, `verified_secondary`,
-   `hypothesis` or no rule at all must never reject a candidate or change a
-   stored rectangle. It may only order, rank or explain candidates.
-2. **Hypotheses are never gates.** Every `hypothesis` has
+1. **Unknown numeric tolerance is soft for numeric thresholding.** A rule
+   with `null` `lowerTolerance`/`upperTolerance`, `verified_secondary`,
+   `hypothesis` or no rule at all must not be used as a numeric threshold
+   gate and must never reject a candidate or change a stored rectangle. It
+   may only order, rank or explain candidates.
+2. **Structural invariants and numeric thresholds are different.** Every
+   `hardGate: true` rule declares `hardGateKind`:
+   - `structural_invariant` states an exact structural requirement. The
+     CropBox default, the CropBox/MediaBox intersection and the
+     multiple-of-90 rotation rule are structural invariants; their `null`
+     numeric tolerances are not numeric thresholds and do not weaken the
+     invariant. They are explicitly authorized by inspected ISO 32000-1, not
+     by an unvalidated source.
+   - `numeric_threshold` states a numeric gate. It must have a numeric
+     `nominalValue`, a numeric `lowerTolerance` and a numeric
+     `upperTolerance`. A rule with an unknown numeric tolerance may never be
+     this kind.
+3. **Hypotheses are never gates.** Every `hypothesis` has
    `hardGate: false` and `evidenceWeight <= 0.35`. It may inform ranking and
    diagnostics, never geometric rejection.
-3. **Hard gates are exceptional.** `hardGate: true` is allowed only for
+4. **Hard gates are exceptional.** `hardGate: true` is allowed only for
    `verified_source` or `corpus_validated` rules backed by inspected full
-   text. In FEX-DE 0.1 the hard gates are limited to PDF invariants
-   (point unit, CropBox default, CropBox intersection, rotation multiple of
+   text. In FEX-DE 0.1 the hard gates are the PDF point unit
+   (`numeric_threshold`, zero tolerance) and the three PDF structural
+   invariants (CropBox default, CropBox intersection, rotation multiple of
    90). No layout preference, label distance, checkbox size, font size or
    contrast value is a hard gate.
-4. **No threshold or ground-truth changes.** This contract does not change
+5. **No threshold or ground-truth changes.** This contract does not change
    any recognition threshold, corpus label, page geometry or export
    tolerance. A rule that conflicts with a measured result is reported, not
    silently forced.
-5. **No form-specific hardcodes.** General detector code must not contain a
+6. **No form-specific hardcodes.** General detector code must not contain a
    form name, a field id or a per-document exception. Later slices may use
    the catalog as evidence, but must implement general logic.
-6. **No second pipeline.** Rules feed the existing recognition pipeline and
+7. **No second pipeline.** Rules feed the existing recognition pipeline and
    its evidence model. They do not create a parallel detector, a second OCR
    path or a cloud fallback.
 
@@ -311,14 +335,22 @@ The validator checks, among other things:
 - `verified_source` requires inspected full text;
 - `verified_secondary` requires corroborating sources and a readable
   primary source;
-- `derived_verified` names its inputs;
-- `corpus_validated` names a corpus version;
+- `derived_verified` names its inputs and every input source resolves;
+- `corpus_validated` names a corpus version, and every other rule keeps
+  `corpusVersion: null`;
 - `hardGate` is limited to verified full-text or corpus-validated rules;
+- every hard gate declares `hardGateKind`; a `numeric_threshold` gate must
+  have numeric nominal and tolerance values, while a
+  `structural_invariant` gate may use non-numeric semantics and null
+  numeric tolerances;
 - hypotheses are `ENGINEERING_HYPOTHESIS`, never hard gates, at most 0.35
   evidence weight, and never claim a corpus version;
 - blocked sources never back a rule;
 - numeric tolerances are ordered and string-valued rules have null
-  tolerances.
+  tolerances;
+- malformed rules (missing fields, wrong types, non-object entries) produce
+  a clean error list and exit 1 instead of a traceback; exit 2 is reserved
+  for usage and unreadable/invalid JSON.
 
 The JSON Schema files under `tools/evaluation/fex_de/schema/` document the
 structure. The Python validator is authoritative for the cross-field policy.
@@ -384,6 +416,10 @@ name their corroborating official source and keep unverified tolerances
 | `fex-de.hypothesis.snap-tolerance` | Internal | `hypothesis` | 2 pt editor snap. |
 | `fex-de.hypothesis.min-field-size` | Internal | `hypothesis` | 4 pt model minimum. |
 | `fex-de.hypothesis.analysis-dpi` | Internal | `hypothesis` | 200 dpi analysis resolution. |
+
+Of the four hard gates, `fex-de.unit.pdf-point-mm` is the only
+`numeric_threshold` (zero tolerance); the three CropBox/rotation rules are
+`structural_invariant` gates. See §6.
 
 ## Appendix E — Change control
 

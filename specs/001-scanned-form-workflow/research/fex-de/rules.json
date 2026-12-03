@@ -23,7 +23,8 @@
       "validationStatus": "verified_source",
       "corpusVersion": null,
       "hardGate": true,
-      "rationale": "1 inch = 25.4 mm and 1 default PDF unit = 1/72 inch, so 1 unit = 25.4/72 mm. The existing geometry layer uses the same exact constant (72 / 25.4)."
+      "rationale": "1 inch = 25.4 mm and 1 default PDF unit = 1/72 inch, so 1 unit = 25.4/72 mm. The existing geometry layer uses the same exact constant (72 / 25.4).",
+      "hardGateKind": "numeric_threshold"
     },
     {
       "ruleId": "fex-de.page.cropbox-default",
@@ -44,7 +45,8 @@
       "validationStatus": "verified_source",
       "corpusVersion": null,
       "hardGate": true,
-      "rationale": "PageGeometry already treats an absent CropBox as the MediaBox; this rule records the normative basis."
+      "rationale": "PageGeometry already treats an absent CropBox as the MediaBox; this rule records the normative basis.",
+      "hardGateKind": "structural_invariant"
     },
     {
       "ruleId": "fex-de.page.cropbox-intersection",
@@ -65,7 +67,8 @@
       "validationStatus": "verified_source",
       "corpusVersion": null,
       "hardGate": true,
-      "rationale": "The existing PageGeometry intersects CropBox with MediaBox and never assumes zero crop offsets; this is the same normative rule."
+      "rationale": "The existing PageGeometry intersects CropBox with MediaBox and never assumes zero crop offsets; this is the same normative rule.",
+      "hardGateKind": "structural_invariant"
     },
     {
       "ruleId": "fex-de.page.rotate-multiple-of-90",
@@ -86,7 +89,8 @@
       "validationStatus": "verified_source",
       "corpusVersion": null,
       "hardGate": true,
-      "rationale": "The geometry layer accepts exactly 0, 90, 180 and 270 after preflight normalization. The PDF rule is a multiple-of-90 constraint with default 0; it is not a fixed 90-degree value."
+      "rationale": "The geometry layer accepts exactly 0, 90, 180 and 270 after preflight normalization. The PDF rule is a multiple-of-90 constraint with default 0; it is not a fixed 90-degree value.",
+      "hardGateKind": "structural_invariant"
     },
     {
       "ruleId": "fex-de.page.a4-width",
@@ -196,7 +200,7 @@
         "jurisdiction": "international"
       },
       "unit": "pt",
-      "nominalValue": 841.8897637795275,
+      "nominalValue": 841.8897637795276,
       "lowerTolerance": null,
       "upperTolerance": null,
       "evidenceWeight": 0.9,
@@ -206,7 +210,7 @@
       "derivedFrom": [
         "iso-32000-1-2008"
       ],
-      "rationale": "297 mm x 72 / 25.4 = 841.8897637795275 pt. Derived only; the page display box is still read from the PDF, not assumed."
+      "rationale": "297 mm x 72 / 25.4 = 841.8897637795276 pt. Derived only; the page display box is still read from the PDF, not assumed."
     },
     {
       "ruleId": "fex-de.accessibility.text-contrast-normal",

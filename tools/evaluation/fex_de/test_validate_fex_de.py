@@ -209,6 +209,12 @@ class RepositoryCatalogTests(unittest.TestCase):
             set(rules_schema["$defs"]["rule"]["properties"]["validationStatus"]["enum"]),
             set(validator.ALL_RULE_STATUSES),
         )
+        self.assertEqual(
+            set(
+                rules_schema["$defs"]["rule"]["properties"]["hardGateKind"]["enum"]
+            ),
+            set(validator.HARD_GATE_KINDS),
+        )
 
 
 class SourceValidationTests(unittest.TestCase):
@@ -248,6 +254,12 @@ class SourceValidationTests(unittest.TestCase):
         source["access"]["fullTextInspected"] = True
         errors = validator.validate_sources(sources_catalog(source))
         self.assertTrue(any("blocked" in error for error in errors))
+
+    def test_invalid_enum_type_reports_error_without_crashing(self):
+        source = base_source()
+        source["authorityLevel"] = []
+        errors = validator.validate_sources(sources_catalog(source))
+        self.assertTrue(any("authorityLevel" in error for error in errors))
 
 
 class RuleValidationTests(unittest.TestCase):
@@ -345,6 +357,48 @@ class RuleValidationTests(unittest.TestCase):
         )
         self.assertTrue(any("duplicate rule id" in error for error in errors))
 
+    def test_missing_rule_source_version_reports_error_without_crashing(self):
+        rule = base_rule()
+        del rule["sourceVersion"]
+        self.assert_invalid(rule, "sourceVersion")
+
+    def test_missing_rule_rationale_is_rejected(self):
+        rule = base_rule()
+        del rule["rationale"]
+        self.assert_invalid(rule, "rationale")
+
+    def test_invalid_rule_evidence_weight_reports_error_without_crashing(self):
+        rule = base_rule()
+        rule["evidenceWeight"] = "high"
+        self.assert_invalid(rule, "evidenceWeight")
+
+    def test_invalid_rule_source_location_reports_error_without_crashing(self):
+        rule = base_rule()
+        rule["sourceLocation"] = None
+        self.assert_invalid(rule, "sourceLocation")
+
+    def test_invalid_rule_nominal_value_reports_error_without_crashing(self):
+        rule = base_rule()
+        rule["nominalValue"] = None
+        self.assert_invalid(rule, "nominalValue")
+
+    def test_non_object_rule_entry_is_rejected_without_crashing(self):
+        errors = validator.validate_rules(
+            rules_catalog([[]]), source_map(base_source())
+        )
+        self.assertTrue(errors)
+
+    def test_derived_rule_inputs_must_resolve(self):
+        rule = base_rule()
+        rule["validationStatus"] = "derived_verified"
+        rule["derivedFrom"] = ["missing-source"]
+        self.assert_invalid(rule, "unknown input source")
+
+    def test_verified_rule_must_not_claim_corpus_version(self):
+        rule = base_rule()
+        rule["corpusVersion"] = "corpus-v1"
+        self.assert_invalid(rule, "must be null")
+
     def test_blocked_source_cannot_back_a_rule(self):
         source = base_source()
         source["location"]["accessStatus"] = "blocked"
@@ -357,12 +411,42 @@ class RuleValidationTests(unittest.TestCase):
         rule["validationStatus"] = "verified_secondary"
         rule["corroboratingSources"] = ["https://example.test/corroboration"]
         rule["hardGate"] = True
+        rule["hardGateKind"] = "structural_invariant"
         self.assert_invalid(rule, "hardGate")
 
     def test_hard_gate_on_verified_source_is_valid(self):
         rule = base_rule()
         rule["hardGate"] = True
+        rule["hardGateKind"] = "numeric_threshold"
         self.assert_valid(rule)
+
+    def test_hard_gate_requires_kind(self):
+        rule = base_rule()
+        rule["hardGate"] = True
+        self.assert_invalid(rule, "hardGateKind")
+
+    def test_hard_gate_kind_requires_hard_gate(self):
+        rule = base_rule()
+        rule["hardGateKind"] = "structural_invariant"
+        self.assert_invalid(rule, "hardGateKind")
+
+    def test_structural_hard_gate_allows_null_tolerances(self):
+        rule = base_rule()
+        rule["nominalValue"] = "mediaBox"
+        rule["lowerTolerance"] = None
+        rule["upperTolerance"] = None
+        rule["hardGate"] = True
+        rule["hardGateKind"] = "structural_invariant"
+        self.assert_valid(rule)
+
+    def test_numeric_threshold_hard_gate_requires_numeric_tolerances(self):
+        rule = base_rule()
+        rule["nominalValue"] = "mediaBox"
+        rule["lowerTolerance"] = None
+        rule["upperTolerance"] = None
+        rule["hardGate"] = True
+        rule["hardGateKind"] = "numeric_threshold"
+        self.assert_invalid(rule, "numeric_threshold")
 
 
 class HypothesisValidationTests(unittest.TestCase):
@@ -460,6 +544,26 @@ class CommandLineTests(unittest.TestCase):
                 )
             self.assertEqual(code, 1)
             self.assertIn("FAILED", stderr.getvalue())
+
+    def test_cli_returns_two_for_invalid_json(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            sources_path = root / "sources.json"
+            rules_path = root / "rules.json"
+            sources_path.write_text("{not json", encoding="utf-8")
+            rules_path.write_text("{}", encoding="utf-8")
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr):
+                code = validator.main(
+                    [
+                        "--sources",
+                        str(sources_path),
+                        "--rules",
+                        str(rules_path),
+                    ]
+                )
+            self.assertEqual(code, 2)
+            self.assertIn("ERROR", stderr.getvalue())
 
 
 if __name__ == "__main__":

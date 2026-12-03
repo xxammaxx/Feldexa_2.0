@@ -298,7 +298,7 @@
       "jurisdiction": "international",
       "language": "en",
       "location": {
-        "url": "https://www.iso.org/standard/51502.html",
+        "url": "https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf",
         "section": "8.3.2.3 User Space; 14.11.2 Page Boundaries; Table 30 (Rotate). Full text inspected in the Adobe-hosted PDF 32000-1:2008.",
         "accessedAt": "2026-12-03",
         "accessStatus": "full_text"
@@ -318,7 +318,7 @@
         "note": "Sections 8.3.2.3, 14.11.2.1 and Table 30 were inspected. No protected text is copied into the repository."
       },
       "legalEffect": "Private international standard; binding only where referenced by law or contract.",
-      "notes": "The inspected text is the ISO 32000-1 content published by Adobe. PDF 2.0 (ISO 32000-2) is a later part and was not inspected."
+      "notes": "The inspected text is the ISO 32000-1 content published by Adobe; the ISO catalogue page is https://www.iso.org/standard/51502.html. PDF 2.0 (ISO 32000-2) is a later part and was not inspected."
     },
     {
       "sourceId": "iso-14289-1-2014",
@@ -1116,7 +1116,7 @@
         "status": "blocked",
         "method": "HTTPS GET (browser and curl attempts)",
         "fullTextInspected": false,
-        "note": "The official PDF URL returned an HTML wrapper/challenge (about 5.7 KB) instead of the PDF on 2026-12-03. Content was not inspected and no rule is derived from it."
+        "note": "The official PDF URL returned an HTTP 403 Forbidden HTML page on 2026-12-03. Content was not inspected and no rule is derived from it."
       },
       "legalEffect": "Administrative guidance; not legally binding.",
       "notes": "Access-blocked. Do not cite its contents."

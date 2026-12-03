@@ -67,6 +67,7 @@ SCOPES = {
     "ui",
     "export",
 }
+HARD_GATE_KINDS = {"structural_invariant", "numeric_threshold"}
 
 SOURCE_ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 RULE_ID_RE = re.compile(r"^fex-de\.[a-z0-9]+(\.[a-z0-9-]+)+$")
@@ -122,11 +123,16 @@ RULE_KEYS = {
     "validationStatus",
     "corpusVersion",
     "hardGate",
+    "hardGateKind",
     "derivedFrom",
     "corroboratingSources",
     "rationale",
 }
-RULE_REQUIRED = RULE_KEYS - {"derivedFrom", "corroboratingSources", "rationale"}
+RULE_REQUIRED = RULE_KEYS - {
+    "derivedFrom",
+    "corroboratingSources",
+    "hardGateKind",
+}
 
 
 class CatalogError(Exception):
@@ -189,6 +195,10 @@ def _check_date(value: object, path: str, errors: list[str]) -> bool:
 
 def _is_number(value: object) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _is_enum(value: object, allowed: set[str]) -> bool:
+    return isinstance(value, str) and value in allowed
 
 
 def _check_string_list(
@@ -265,7 +275,7 @@ def validate_sources(catalog: object) -> list[str]:
             _error(errors, f"{path}.notes", "must be a string")
 
         authority = source.get("authorityLevel")
-        if authority not in AUTHORITY_LEVELS:
+        if not _is_enum(authority, AUTHORITY_LEVELS):
             _error(
                 errors,
                 f"{path}.authorityLevel",
@@ -282,7 +292,7 @@ def validate_sources(catalog: object) -> list[str]:
             errors,
         ):
             assert isinstance(validity, dict)
-            if validity.get("status") not in VALIDITY_STATUSES:
+            if not _is_enum(validity.get("status"), VALIDITY_STATUSES):
                 _error(
                     errors,
                     f"{vpath}.status",
@@ -312,7 +322,7 @@ def validate_sources(catalog: object) -> list[str]:
                 _error(errors, f"{lpath}.url", "must use http(s):// or internal://")
             _check_nullable_string(location.get("section"), f"{lpath}.section", errors)
             _check_date(location.get("accessedAt"), f"{lpath}.accessedAt", errors)
-            if location.get("accessStatus") not in ACCESS_STATUSES:
+            if not _is_enum(location.get("accessStatus"), ACCESS_STATUSES):
                 _error(
                     errors,
                     f"{lpath}.accessStatus",
@@ -354,7 +364,7 @@ def validate_sources(catalog: object) -> list[str]:
         ):
             assert isinstance(access, dict)
             status = access.get("status")
-            if status not in ACCESS_STATUSES:
+            if not _is_enum(status, ACCESS_STATUSES):
                 _error(
                     errors,
                     f"{apath}.status",
@@ -435,13 +445,13 @@ def _validate_rule_shape(
     _check_string(rule.get("sourceLocation"), f"{path}.sourceLocation", errors)
     _check_string(rule.get("unit"), f"{path}.unit", errors)
 
-    if rule.get("authorityLevel") not in AUTHORITY_LEVELS:
+    if not _is_enum(rule.get("authorityLevel"), AUTHORITY_LEVELS):
         _error(
             errors,
             f"{path}.authorityLevel",
             f"must be one of {sorted(AUTHORITY_LEVELS)}",
         )
-    if rule.get("validationStatus") not in ALL_RULE_STATUSES:
+    if not _is_enum(rule.get("validationStatus"), ALL_RULE_STATUSES):
         _error(
             errors,
             f"{path}.validationStatus",
@@ -449,6 +459,27 @@ def _validate_rule_shape(
         )
     if not isinstance(rule.get("hardGate"), bool):
         _error(errors, f"{path}.hardGate", "must be a boolean")
+
+    hard_gate_kind = rule.get("hardGateKind")
+    if hard_gate_kind is not None:
+        if not _is_enum(hard_gate_kind, HARD_GATE_KINDS):
+            _error(
+                errors,
+                f"{path}.hardGateKind",
+                f"must be one of {sorted(HARD_GATE_KINDS)}",
+            )
+        if rule.get("hardGate") is not True:
+            _error(
+                errors,
+                f"{path}.hardGateKind",
+                "is only allowed when hardGate is true",
+            )
+    elif rule.get("hardGate") is True:
+        _error(
+            errors,
+            f"{path}.hardGateKind",
+            "is required when hardGate is true",
+        )
 
     evidence = rule.get("evidenceWeight")
     if not _is_number(evidence) or not 0 <= float(evidence) <= 1:
@@ -464,7 +495,7 @@ def _validate_rule_shape(
         errors,
     ):
         assert isinstance(applicability, dict)
-        if applicability.get("scope") not in SCOPES:
+        if not _is_enum(applicability.get("scope"), SCOPES):
             _error(
                 errors,
                 f"{apath}.scope",
@@ -479,7 +510,7 @@ def _validate_rule_shape(
             if _check_string_list(orientation, f"{apath}.orientation", errors):
                 assert isinstance(orientation, list)
                 for oindex, value in enumerate(orientation):
-                    if value not in {"portrait", "landscape"}:
+                    if not _is_enum(value, {"portrait", "landscape"}):
                         _error(
                             errors,
                             f"{apath}.orientation[{oindex}]",
@@ -565,40 +596,56 @@ def _validate_rule_references(
     rule: dict,
     path: str,
     source: dict,
+    sources: dict[str, dict],
     errors: list[str],
 ) -> None:
-    source_id = rule["sourceId"]
-    if rule["sourceVersion"] != source["version"]:
+    if not isinstance(source, dict):
+        return
+
+    source_id = rule.get("sourceId")
+    source_version = source.get("version")
+    rule_version = rule.get("sourceVersion")
+    if rule_version != source_version:
         _error(
             errors,
             f"{path}.sourceVersion",
-            f"'{rule['sourceVersion']}' must equal source.version "
-            f"'{source['version']}' for '{source_id}'",
+            f"'{rule_version}' must equal source.version "
+            f"'{source_version}' for '{source_id}'",
         )
-    if rule["authorityLevel"] != source["authorityLevel"]:
+
+    source_authority = source.get("authorityLevel")
+    rule_authority = rule.get("authorityLevel")
+    if rule_authority != source_authority:
         _error(
             errors,
             f"{path}.authorityLevel",
-            f"'{rule['authorityLevel']}' must equal the source authority "
-            f"'{source['authorityLevel']}'",
+            f"'{rule_authority}' must equal the source authority "
+            f"'{source_authority}'",
         )
-    if rule["sourceLocation"].strip().lower() == "not_inspected":
+
+    location = rule.get("sourceLocation")
+    if isinstance(location, str) and location.strip().lower() == "not_inspected":
         _error(
             errors,
             f"{path}.sourceLocation",
             "must identify an inspected location, not 'not_inspected'",
         )
 
-    access = source["access"]
-    status = rule["validationStatus"]
-    if access["status"] == "blocked":
+    access = source.get("access")
+    if not isinstance(access, dict):
+        access = {}
+    access_status = access.get("status")
+    access_inspected = access.get("fullTextInspected")
+    status = rule.get("validationStatus")
+
+    if access_status == "blocked":
         _error(
             errors,
             f"{path}.sourceId",
             f"blocked source '{source_id}' cannot back a rule",
         )
     if status == "verified_source" and not (
-        access["status"] == "full_text" and access["fullTextInspected"] is True
+        access_status == "full_text" and access_inspected is True
     ):
         _error(
             errors,
@@ -606,51 +653,79 @@ def _validate_rule_references(
             "verified_source requires an inspected full-text source",
         )
     if status == "verified_secondary":
-        if access["status"] not in {"full_text", "metadata_only", "abstract_only"}:
+        if not _is_enum(
+            access_status, {"full_text", "metadata_only", "abstract_only"}
+        ):
             _error(
                 errors,
                 f"{path}.validationStatus",
                 "verified_secondary requires a readable primary source",
             )
-        corroborating = rule.get("corroboratingSources", [])
-        if not corroborating:
+        corroborating = rule.get("corroboratingSources")
+        if not isinstance(corroborating, list) or not corroborating:
             _error(
                 errors,
                 f"{path}.corroboratingSources",
                 "verified_secondary requires at least one corroborating source",
             )
     if status == "derived_verified":
-        derived = rule.get("derivedFrom", [])
-        if not derived:
+        derived = rule.get("derivedFrom")
+        if not isinstance(derived, list) or not derived:
             _error(
                 errors,
                 f"{path}.derivedFrom",
                 "derived_verified requires at least one input source",
             )
+        else:
+            for dependency in derived:
+                if isinstance(dependency, str) and dependency not in sources:
+                    _error(
+                        errors,
+                        f"{path}.derivedFrom",
+                        f"references unknown input source '{dependency}'",
+                    )
     if status == "corpus_validated":
-        if not rule.get("corpusVersion"):
+        corpus_version = rule.get("corpusVersion")
+        if not isinstance(corpus_version, str) or not corpus_version.strip():
             _error(
                 errors,
                 f"{path}.corpusVersion",
                 "corpus_validated requires a non-null corpusVersion",
             )
+    elif rule.get("corpusVersion") is not None:
+        _error(
+            errors,
+            f"{path}.corpusVersion",
+            "must be null unless validationStatus is corpus_validated",
+        )
 
-    if rule["hardGate"]:
-        if status not in {"verified_source", "corpus_validated"}:
+    if rule.get("hardGate") is True:
+        if not _is_enum(status, {"verified_source", "corpus_validated"}):
             _error(
                 errors,
                 f"{path}.hardGate",
                 "hardGate is only allowed for verified_source or corpus_validated rules",
             )
         if not (
-            access["status"] == "full_text"
-            and access["fullTextInspected"] is True
+            access_status == "full_text" and access_inspected is True
         ):
             _error(
                 errors,
                 f"{path}.hardGate",
                 "hardGate requires an inspected full-text source",
             )
+        if rule.get("hardGateKind") == "numeric_threshold":
+            if not (
+                _is_number(rule.get("nominalValue"))
+                and _is_number(rule.get("lowerTolerance"))
+                and _is_number(rule.get("upperTolerance"))
+            ):
+                _error(
+                    errors,
+                    f"{path}.hardGateKind",
+                    "numeric_threshold hard gates require numeric nominalValue "
+                    "and numeric lower/upper tolerances",
+                )
 
 
 def validate_rules(catalog: object, sources: dict[str, dict]) -> list[str]:
@@ -710,6 +785,9 @@ def validate_rules(catalog: object, sources: dict[str, dict]) -> list[str]:
                 else:
                     seen.add(rule_id)
 
+            if not RULE_REQUIRED.issubset(rule):
+                continue
+
             source_id = rule.get("sourceId")
             source = sources.get(source_id) if isinstance(source_id, str) else None
             if source is None:
@@ -719,23 +797,27 @@ def validate_rules(catalog: object, sources: dict[str, dict]) -> list[str]:
                     f"references unknown source '{source_id}'",
                 )
                 continue
-            _validate_rule_references(rule, path, source, errors)
+            _validate_rule_references(rule, path, source, sources, errors)
 
             if expected == "verified":
-                if rule.get("ruleId", "").startswith("fex-de.hypothesis."):
+                if isinstance(rule_id, str) and rule_id.startswith(
+                    "fex-de.hypothesis."
+                ):
                     _error(
                         errors,
                         f"{path}.ruleId",
                         "hypothesis ids must be in the hypotheses array",
                     )
-                if rule.get("validationStatus") not in VERIFIED_STATUSES:
+                if not _is_enum(rule.get("validationStatus"), VERIFIED_STATUSES):
                     _error(
                         errors,
                         f"{path}.validationStatus",
                         "rules array only accepts verified statuses",
                     )
             else:
-                if not HYPOTHESIS_ID_RE.fullmatch(rule.get("ruleId", "")):
+                if not isinstance(rule_id, str) or not HYPOTHESIS_ID_RE.fullmatch(
+                    rule_id
+                ):
                     _error(
                         errors,
                         f"{path}.ruleId",
@@ -759,7 +841,8 @@ def validate_rules(catalog: object, sources: dict[str, dict]) -> list[str]:
                         f"{path}.hardGate",
                         "hypotheses must never be hard gates",
                     )
-                if float(rule.get("evidenceWeight", 1.0)) > 0.35:
+                evidence = rule.get("evidenceWeight")
+                if _is_number(evidence) and float(evidence) > 0.35:
                     _error(
                         errors,
                         f"{path}.evidenceWeight",
@@ -838,6 +921,9 @@ def main(argv: list[str] | None = None) -> int:
     except CatalogError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
+    except (TypeError, ValueError, KeyError) as exc:
+        print(f"ERROR: malformed catalog: {exc}", file=sys.stderr)
+        return 1
 
     if errors:
         print(f"FEX-DE catalog validation FAILED ({len(errors)} error(s))", file=sys.stderr)
