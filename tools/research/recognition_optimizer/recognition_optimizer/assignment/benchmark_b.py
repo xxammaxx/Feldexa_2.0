@@ -82,6 +82,7 @@ def _assignment_summary(result: dict[str, Any]) -> dict[str, Any]:
     return {
         "assignment": metrics["assignment"],
         "claims": metrics["assignmentClaims"],
+        "claimsOfficial": metrics["assignmentClaimsOfficial"],
         "textConfirmed": metrics["assignmentTextConfirmed"],
         "status": metrics["assignmentStatus"],
         "fullyCorrect": metrics["fullyCorrect"],

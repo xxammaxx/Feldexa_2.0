@@ -71,7 +71,7 @@ Method: re-read the PDF text layer (`pdftotext -bbox-layout`), PDF widget/vector
 | `p05-text-024` | 5 | `alternate_candidate` | Wenn ja, wer?⏎(Name, Vorname) | (Name, Vorname) | **product_label_error** | Prediction is only the second line '(Name, Vorname)'; GT label is the full header. |
 | `p05-text-025` | 5 | `alternate_candidate` | Verwandt­⏎schaftsverhältnis | schaftsverhältnis | **product_label_error** | Prediction is only the line fragment 'schaftsverhältnis'; GT label is correct. |
 | `p05-text-027` | 5 | `alternate_candidate` | Wenn ja, wer?⏎(Name, Vorname) | (Name, Vorname) | **product_label_error** | Prediction is only the second line '(Name, Vorname)'; GT label is the full header. |
-| `p06-text-009` | 6 | `unverified_reference` | — | — | **diagnostics_artifact** | GT widget is a real printed box; verification=unverified is a status, not a defect; product made no prediction. |
+| `p06-text-009` | 6 | `unverified_reference` | — | — | **diagnostics_artifact** | GT widget is a real printed box; verification=unverified is a status, not a defect; product made no prediction. GT label is also missing (Tier 2). |
 | `p06-text-012` | 6 | `unverified_reference` | — | — | **diagnostics_artifact** | GT widget is a real printed box; verification=unverified is a status, not a defect; product made no prediction. |
 | `p06-text-013` | 6 | `unverified_reference` | — | — | **diagnostics_artifact** | GT widget is a real printed box; verification=unverified is a status, not a defect; product made no prediction. |
 | `p06-text-014` | 6 | `unverified_reference` | — | — | **diagnostics_artifact** | GT widget is a real printed box; verification=unverified is a status, not a defect; product made no prediction. |
@@ -84,7 +84,7 @@ Method: re-read the PDF text layer (`pdftotext -bbox-layout`), PDF widget/vector
 - **Real GT defect (8):** GT value is provably wrong and the prediction is a valid correct value. These are `p01-check-008`, `p01-radio-007`, `p02-text-013`, `p02-text-019`, `p02-text-022`, `p02-text-034`, `p02-text-032`, `p03-check-017`.
 - **GT incomplete + product error (2):** `p05-text-011` and `p05-check-013`. GT dropped the first line of the printed header/option, but the prediction is only a later-line fragment. Correcting GT alone would not make the pair match.
 - **Product label error (25):** the prediction is a wrong option, a swapped Geburtsdatum/Geburtsort sub-field, a distant caption, or a strict substring of the correct multi-line label. Four of these (`p04-text-022/024/026/029`) sit on GT cells whose label is intentionally absent.
-- **Diagnostics artifact (7):** `p06-text-009/012/013/014/016/017/018`. Each GT widget is a real printed input box; `verification=unverified` only says the extractor had no label/vector confirmation. Product made no prediction. A verification status is not a wrong reference value.
+- **Diagnostics artifact (7):** `p06-text-009/012/013/014/016/017/018`. Each GT widget is a real printed input box; `verification=unverified` only says the extractor had no label/vector confirmation. Product made no prediction. A verification status is not a wrong reference value. For `p06-text-009` the GT label is also missing (Tier 2), so the class is a diagnostic rule artifact while the label-completeness gap is a separate finding.
 - **No edition mismatch among the 42.** The T403 print edition is excluded from the corpus run and is not involved in any of these findings.
 - 15 of the 42 also carry a secondary `wrong_type` class (product proposed `date`/`multiline` where GT says `text`); none carries `field_geometry`. The primary cause is label extraction/assignment, not box geometry.
 
@@ -180,7 +180,7 @@ Coordinate system: both run files and GT use page-display PDF points, top-left o
 
 File for every row: `wohngeld/wohngeld-bayern-mietzuschuss.json` (GT schema 1.1.0). No GT file was edited.
 
-### Tier 1 — apply: provably wrong or missing value (15 rows)
+### Tier 1 — 15 rows: 14 apply (provably wrong or missing value), 1 propose (inferential)
 
 | Field id | Old | New | Status | Evidence |
 | --- | --- | --- | --- | --- |
@@ -191,7 +191,7 @@ File for every row: `wohngeld/wohngeld-bayern-mietzuschuss.json` (GT schema 1.1.
 | `p02-check-014` | weiblich | männlich | apply | Printed Geschlecht4-4, page 2: left option weiblich (x≈261/460), right option männlich (x≈292/497); GT repeats weiblich for both. |
 | `p02-check-018` | weiblich | männlich | apply | Printed Geschlecht4-5, page 2: left option weiblich (x≈261/460), right option männlich (x≈292/497); GT repeats weiblich for both. |
 | `p01-radio-007` | getrennt lebend | nichteheliche Lebensgemeinschaft | apply | Printed Familienstand second-row right option at (343.1,492.3) is nichteheliche Lebensgemeinschaft; GT duplicates the first-row getrennt lebend option at (296.1,475.8). |
-| `p02-text-006` | Geschlecht | Familienstand | apply | Printed column header: Familienstand at (260.3,67.7) plus (z. B. ledig, verheiratet) at (260.3,76.5). Geschlecht at (260.3,91.1) is the checkbox sub-header below, not the free-text field. |
+| `p02-text-006` | Geschlecht | Familienstand | propose | Inferential, not one of the 42 findings: the printed Familienstand column header sits at (260.3,67.7) with the example line at (260.3,76.5), and Geschlecht at (260.3,91.1) is the checkbox sub-header; no adjacent caption on this field alone proves the assignment. |
 | `p02-text-013` | (z. B. ledig, verheiratet) | Familienstand | apply | Printed column header: Familienstand at (260.3,67.7) plus (z. B. ledig, verheiratet) at (260.3,76.5). Geschlecht at (260.3,91.1) is the checkbox sub-header below, not the free-text field. |
 | `p02-text-019` | Geschlecht | Familienstand | apply | Printed column header: Familienstand at (260.3,67.7) plus (z. B. ledig, verheiratet) at (260.3,76.5). Geschlecht at (260.3,91.1) is the checkbox sub-header below, not the free-text field. |
 | `p02-text-022` | Geschlecht | Familienstand | apply | Printed column header: Familienstand at (260.3,67.7) plus (z. B. ledig, verheiratet) at (260.3,76.5). Geschlecht at (260.3,91.1) is the checkbox sub-header below, not the free-text field. |
@@ -211,7 +211,7 @@ File for every row: `wohngeld/wohngeld-bayern-mietzuschuss.json` (GT schema 1.1.
 | `p04-text-027` | — | Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte | propose-policy | Visible shared column header on page 4 (Einnahmen table); no adjacent per-row caption. GT policy currently leaves label none instead of guessing. |
 | `p04-text-029` | — | Art der Einnahmen, z. B. Gehalt/Lohn, Renten, Arbeitslosengeld, Kindergeld, Zinsen, Unterhalt | propose-policy | Visible shared column header on page 4 (Einnahmen table); no adjacent per-row caption. GT policy currently leaves label none instead of guessing. |
 | `p04-text-030` | — | Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte | propose-policy | Visible shared column header on page 4 (Einnahmen table); no adjacent per-row caption. GT policy currently leaves label none instead of guessing. |
-| `p06-text-009` | — | sonstige Kosten (z. B. Servicepauschale) | apply | Visible row caption at x=75 on page 6, same row as the empty input cell; GT label is missing. |
+| `p06-text-009` | — | sonstige Kosten (z. B. Servicepauschale) | apply | Diagnostic rule artifact; GT label is also missing. Visible row caption at x=75 on page 6, same row as the empty input cell. |
 | `p06-text-012` | — | ausschließlich beruflich oder gewerblich genutzt | apply | Visible row caption at x=75 on page 6, same row as the empty input cell; GT label is missing. |
 | `p06-text-013` | — | anderen Personen entgeltlich (bitte Untermietvertrag vorlegen) oder unentgeltlich überlassen | apply | Visible row caption at x=75 on page 6, same row as the empty input cell; GT label is missing. |
 | `p06-text-014` | — | von anderen Personen entgeltlich (bitte Vertrag vorlegen) oder unentgeltlich mitbewohnt | apply | Visible row caption at x=75 on page 6, same row as the empty input cell; GT label is missing. |
@@ -238,12 +238,12 @@ File for every row: `wohngeld/wohngeld-bayern-mietzuschuss.json` (GT schema 1.1.
 
 ### Illustrative effect of the Tier-1 corrections
 
-No GT was edited. If only the 15 Tier-1 label corrections were applied, field_metrics semantics would move from **106/216 (0.4907)** to **114/217 (0.5253)** label accuracy and from **94/385** to **102/385** fully correct. This is not a target and not a reason to edit GT: adding missing labels to the 15 unlabelled fields increases the denominator and can lower measured rates.
+No GT was edited. If the 15 Tier-1 rows were applied (14 apply + 1 proposed `p02-text-006`), field_metrics semantics would move from **106/216 (0.4907)** to **114/217 (0.5253)** label accuracy and from **94/385** to **102/385** fully correct. This is not a target and not a reason to edit GT: adding missing labels to the 15 unlabelled fields increases the denominator and can lower measured rates.
 
 ## 6. Verdict and next actions
 
 - **Do not apply a bulk `gt_reference_defect` change.** The class is unreliable: 7/42 are pure status artifacts, 25/42 are product label errors, 2/42 are GT-incomplete with a wrong product claim.
-- **Apply only the 8 real GT corrections** and the 7 additional same-root-cause corrections (6 Geschlecht boxes + 1 Familienstand radio + 5 Familienstand text + 2 Staatsangehörigkeit + 1 Asylbewerberleistung = 15 Tier-1 rows).
+- **Apply the 8 real GT corrections and the 6 additional provable same-root-cause corrections** (`p02-check-001/006/010/014/018`, `p02-text-010`); **propose** `p02-text-006` separately because its column-header reassignment is inferential. That is 8 + 6 apply + 1 propose = 15 Tier-1 rows.
 - **Fix the diagnostics class first**; otherwise every future run will re-report the same 34 non-defects.
 - **Keep editions separate.** T403 `0.640138` may be quoted only as the frozen print-fixture baseline. Corpus scores use only `35a760...` and GT `cf8ca6b307a8...`.
 - **If a single corpus number is needed**, quote `field_metrics` label accuracy `106/216 = 0.4907` and fully correct `94/385 = 0.2442`; quote the Python assignment numbers only with their field-set definitions (370 GT boxes vs 216 production boxes).

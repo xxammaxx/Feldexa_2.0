@@ -1260,7 +1260,7 @@
         "iou": 0.0,
         "independentClass": "diagnostics_artifact",
         "correctedGtLabel": null,
-        "reason": "GT widget is a real printed box; verification=unverified is a status, not a defect; product made no prediction."
+        "reason": "Diagnostic rule artifact: GT widget is a real printed box, verification=unverified is a status rather than a wrong value, and product made no prediction; the GT label is also missing (see Tier 2)."
       },
       {
         "gtId": "p06-text-012",
@@ -1813,9 +1813,9 @@
         "fieldId": "p02-text-006",
         "old": "Geschlecht",
         "new": "Familienstand",
-        "evidence": "Printed column header: Familienstand at (260.3,67.7) plus (z. B. ledig, verheiratet) at (260.3,76.5). Geschlecht at (260.3,91.1) is the checkbox sub-header below, not the free-text field.",
+        "evidence": "Inferential, not one of the 42 findings: the printed Familienstand column header sits at (260.3,67.7) with the example line at (260.3,76.5), and Geschlecht at (260.3,91.1) is the checkbox sub-header; no adjacent caption on this field alone proves the assignment.",
         "tier": 1,
-        "status": "apply"
+        "status": "propose"
       },
       {
         "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",

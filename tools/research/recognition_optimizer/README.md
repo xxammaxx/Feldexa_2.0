@@ -26,7 +26,9 @@ pre-processing experiments, text normalization and error diagnosis.
   other block labels at most one field. Bench-B export:
   `python -m recognition_optimizer.assignment.benchmark_b --pdf <form> --gt <gt.json>
   --predictions <run.json> --form-id <id> --out <dir> --export-dir <dir>` writes
-  `<form_id>.assignments.json` (schemaVersion 1, `kind: rec-opt-assignment-output`)
+  `<form_id>.assignments.json` (schemaVersion 1, `kind: rec-opt-assignment-output`;
+  `engine` object, numeric `score`, unique `assignmentId`/`fieldId`, and repeatable
+  `observationId` for one-to-many group headers)
   and per-mode metrics. `python -m recognition_optimizer.assignment.cli ...
   [--fields production --export-dir <dir>]` is the single-form entry point.
 - `preprocess/` — scan/photo experiments against the existing mask/text pipeline.

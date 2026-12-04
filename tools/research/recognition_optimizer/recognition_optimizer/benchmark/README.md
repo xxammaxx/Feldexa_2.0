@@ -70,6 +70,7 @@ is never scored.
   "textSource": "pdf-text-layer",
   "assignments": [
     {
+      "assignmentId": "p01-text-001:0",
       "observationId": "line-17",
       "fieldId": "p01-text-001",
       "labelText": "Wohngeldnummer",
@@ -81,12 +82,15 @@ is never scored.
 }
 ```
 
-`status` is `assigned`, `unresolved` or `ambiguous`; the last two clear the
-production label claim, so variant B cannot raise accuracy by staying silent.
-Each field id may appear once and must exist in the A run. An optional engine
-module exposes `benchmark_api.assign_document(request) -> payload`; the
-request is the `*.observations.json` object (`kind:
-"rec-opt-observation-set"`).
+`engine` is an object with non-empty `name` and `version`. `score` is always a
+number; an unresolved field carries `0.0`. `status` is `assigned`,
+`unresolved` or `ambiguous`; the last two clear the production label claim, so
+variant B cannot raise accuracy by staying silent. Each `fieldId` may appear
+once and must exist in the A run. `assignmentId` is the unique row key;
+`observationId` may repeat because a column header or same-row group header can
+label several fields. An optional engine module exposes
+`benchmark_api.assign_document(request) -> payload`; the request is the
+`*.observations.json` object (`kind: "rec-opt-observation-set"`).
 
 ## Preprocess contract (variant C)
 

@@ -68,6 +68,7 @@ class AssignmentEntry:
     status: str
     score: float
     evidence: dict[str, Any] = field(default_factory=dict)
+    assignment_id: str | None = None
 
 
 @dataclass
@@ -105,7 +106,7 @@ def parse_assignment_payload(payload: Any, *, path_label: str) -> AssignmentOutp
         raise InputError("assignment assignments must be a list")
     entries: list[AssignmentEntry] = []
     seen_fields: set[str] = set()
-    seen_observations: set[str] = set()
+    seen_assignments: set[str] = set()
     for index, raw in enumerate(raw_assignments):
         if not isinstance(raw, dict):
             raise InputError(f"assignments[{index}] must be an object")
@@ -115,14 +116,18 @@ def parse_assignment_payload(payload: Any, *, path_label: str) -> AssignmentOutp
         if field_id in seen_fields:
             raise InputError(f"assignments[{index}] repeats fieldId {field_id}")
         seen_fields.add(field_id)
-        observation_id = raw.get("observationId")
-        if observation_id is not None:
-            if not isinstance(observation_id, str) or not observation_id:
-                raise InputError(f"assignments[{index}].observationId must be non-empty")
-            if observation_id in seen_observations:
+        assignment_id = raw.get("assignmentId")
+        if assignment_id is not None:
+            if not isinstance(assignment_id, str) or not assignment_id:
+                raise InputError(f"assignments[{index}].assignmentId must be non-empty")
+            if assignment_id in seen_assignments:
                 raise InputError(
-                    f"assignments[{index}] repeats observationId {observation_id}")
-            seen_observations.add(observation_id)
+                    f"assignments[{index}] repeats assignmentId {assignment_id}")
+            seen_assignments.add(assignment_id)
+        observation_id = raw.get("observationId")
+        if observation_id is not None and (
+                not isinstance(observation_id, str) or not observation_id):
+            raise InputError(f"assignments[{index}].observationId must be non-empty")
         status = raw.get("status")
         if status not in ASSIGNMENT_STATUS:
             raise InputError(f"assignments[{index}].status is invalid")
@@ -139,16 +144,21 @@ def parse_assignment_payload(payload: Any, *, path_label: str) -> AssignmentOutp
             raise InputError(f"assignments[{index}].evidence must be an object")
         entries.append(AssignmentEntry(
             observation_id=observation_id, field_id=field_id, label_text=label,
-            status=status, score=float(score), evidence=dict(evidence)))
+            status=status, score=float(score), evidence=dict(evidence),
+            assignment_id=assignment_id))
     form_id = payload.get("formId")
     source_sha = payload.get("sourceSha256")
     if not isinstance(form_id, str) or not form_id:
         raise InputError("assignment formId must be non-empty")
     if not isinstance(source_sha, str) or len(source_sha) != 64:
         raise InputError("assignment sourceSha256 must be 64 hex characters")
-    engine = payload.get("engine") or {}
+    engine = payload.get("engine")
     if not isinstance(engine, dict):
         raise InputError("assignment engine must be an object")
+    if not isinstance(engine.get("name"), str) or not engine["name"]:
+        raise InputError("assignment engine.name must be non-empty")
+    if str(engine.get("version", "")) == "":
+        raise InputError("assignment engine.version must be non-empty")
     text_source = payload.get("textSource")
     if text_source is not None and not isinstance(text_source, str):
         raise InputError("assignment textSource must be a string or null")

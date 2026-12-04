@@ -21,6 +21,7 @@ from typing import Any
 from dataclasses import replace
 
 from .. import io
+from ..normalization import normalize_label
 from ..schema import GtField, map_type
 from .evaluate import evaluate, match_production, production_assignments
 from .export import assignment_output, validate_output
@@ -189,6 +190,14 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             field_ids=evaluated_ids,
             candidate_labels=candidate_labels,
             label="assignment-claims",
+        ),
+        "assignmentClaimsOfficial": evaluate(
+            _claims_only(assignments),
+            gt_fields,
+            field_ids=evaluated_ids,
+            candidate_labels=candidate_labels,
+            label="assignment-claims-official-normalization",
+            normalizer=normalize_label,
         ),
         "types": {
             "checkbox": sum(1 for field in gt_fields if field.field_type == "checkbox"),

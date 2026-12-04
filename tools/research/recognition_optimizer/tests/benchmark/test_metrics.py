@@ -176,6 +176,16 @@ class MetricSemanticsTest(unittest.TestCase):
         self.assertEqual(normalize_label("  Betrag:\n250 EUR "),
                          "betrag 250 eur")
 
+    def test_normalizer_is_pinned_to_the_official_module(self):
+        from recognition_optimizer import normalization
+        self.assertIs(normalize_label, normalization.normalize_label)
+
+    def test_official_normalizer_does_not_rejoin_soft_hyphen_words(self):
+        from recognition_optimizer.assignment.text import canonical_text
+        printed = "Staatsange\u00adhörigkeit"
+        self.assertEqual(normalize_label(printed), "staatsange hoerigkeit")
+        self.assertEqual(canonical_text(printed), "staatsangehoerigkeit")
+
     def test_matching_is_deterministic_and_tie_broken_by_order(self):
         gt = truth("duplicates.gt.json")
         predictions = run("duplicates.run.json").predictions

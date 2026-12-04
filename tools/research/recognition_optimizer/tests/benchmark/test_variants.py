@@ -196,7 +196,21 @@ class VariantTest(unittest.TestCase):
         parsed = parse_assignment_payload(base, path_label="x")
         self.assertEqual(parsed.by_field()["p1"].label_text, "Miete")
         self.assertEqual(parsed.text_source, "pdf-text-layer")
+        shared = json.loads(json.dumps(base))
+        shared["assignments"] = [
+            assignment("p1", "Geschlecht", observation_id="header"),
+            assignment("p2", "Geschlecht", observation_id="header"),
+        ]
+        shared_parsed = parse_assignment_payload(shared, path_label="x")
+        self.assertEqual(shared_parsed.by_field()["p1"].observation_id, "header")
+        self.assertEqual(shared_parsed.by_field()["p2"].observation_id, "header")
         cases = []
+        duplicate_assignment = json.loads(json.dumps(base))
+        duplicate_assignment["assignments"] = [
+            {**assignment("p1", "Miete"), "assignmentId": "a1"},
+            {**assignment("p2", "Miete"), "assignmentId": "a1"},
+        ]
+        cases.append(duplicate_assignment)
         missing = json.loads(json.dumps(base))
         missing["assignments"][0]["labelText"] = None
         cases.append(missing)

@@ -9,6 +9,7 @@ from typing import Any, Iterable
 
 from rapidfuzz import fuzz
 
+from ..normalization import normalize_label
 from ..schema import Box, GtField
 from .model import Assignment
 from .text import canonical_text
@@ -25,15 +26,18 @@ def _is_correct(
     candidate_texts: Iterable[str] = (),
     candidate_aware: bool = False,
     fuzzy: bool = False,
+    normalizer=canonical_text,
 ) -> bool:
-    if assignment.label is None or truth.label is None and not candidate_aware:
+    if assignment.label is None:
         return False
-    produced = canonical_text(assignment.label)
-    expected = canonical_text(truth.label)
+    if truth.label is None and not candidate_aware:
+        return False
+    produced = normalizer(assignment.label)
+    expected = normalizer(truth.label) if truth.label is not None else ""
     if expected and produced == expected:
         return True
     if candidate_aware:
-        candidates = {canonical_text(candidate) for candidate in candidate_texts}
+        candidates = {normalizer(candidate) for candidate in candidate_texts}
         if produced in candidates:
             return True
     if fuzzy and expected:
@@ -61,6 +65,7 @@ def evaluate(
     only_text_confirmed: bool = False,
     candidate_labels: dict[str, list[str]] | None = None,
     label: str = "assignments",
+    normalizer=canonical_text,
 ) -> dict[str, Any]:
     """Compute label-assignment metrics for one assignment set."""
     gt_fields = list(gt_fields)
@@ -103,19 +108,20 @@ def evaluate(
             assigned += 1
             for bucket in buckets:
                 bucket["assigned"] += 1
-            canonical_by_field[field_id] = canonical_text(assignment.label)
+            canonical_by_field[field_id] = normalizer(assignment.label)
         if truth.label is not None:
-            gt_by_field[field_id] = canonical_text(truth.label)
+            gt_by_field[field_id] = normalizer(truth.label)
         if assignment.status == "ambiguous":
             ambiguous_status += 1
         candidates = (candidate_labels or {}).get(field_id, [])
-        if _is_correct(assignment, truth):
+        if _is_correct(assignment, truth, normalizer=normalizer):
             correct += 1
             for bucket in buckets:
                 bucket["correct"] += 1
-        if _is_correct(assignment, truth, fuzzy=True):
+        if _is_correct(assignment, truth, fuzzy=True, normalizer=normalizer):
             fuzzy_correct += 1
-        if _is_correct(assignment, truth, candidate_texts=candidates, candidate_aware=True):
+        if _is_correct(assignment, truth, candidate_texts=candidates,
+                       candidate_aware=True, normalizer=normalizer):
             candidate_correct += 1
 
     duplicate_fields: set[str] = set()
@@ -146,6 +152,7 @@ def evaluate(
 
     return {
         "label": label,
+        "normalizer": getattr(normalizer, "__name__", str(normalizer)),
         "fields": required,
         "labelRequired": required,
         "withTruth": with_truth,

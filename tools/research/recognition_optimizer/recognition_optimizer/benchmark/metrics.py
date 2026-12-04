@@ -19,9 +19,9 @@ Documented differences from the Dart tool:
 from __future__ import annotations
 
 import math
-import unicodedata
 from typing import Any, Sequence
 
+from ..normalization import normalize_label, normalized_equal, whitespace
 from ..schema import GtField, OcrLine, Suggestion
 from .runs import FieldGroundTruth, TextLine
 
@@ -46,31 +46,10 @@ def rate(numerator: int, denominator: int) -> dict[str, Any]:
     }
 
 
-def whitespace(value: str) -> str:
-    return " ".join(value.split())
-
-
-def normalize_label(value: str) -> str:
-    """Dart ``_normalizeLabel``: collapse, lowercase, fold umlauts, keep L/N."""
-    text = whitespace(value).lower()
-    for source, target in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
-        text = text.replace(source, target)
-    out: list[str] = []
-    pending_space = False
-    for char in text:
-        category = unicodedata.category(char)
-        if category.startswith("L") or category.startswith("N"):
-            if pending_space and out:
-                out.append(" ")
-            pending_space = False
-            out.append(char)
-        else:
-            pending_space = True
-    return "".join(out).strip()
-
-
-def normalized_equal(left: str, right: str) -> bool:
-    return normalize_label(left) == normalize_label(right)
+__all__ = [
+    "claim", "compute_metrics", "gt_label", "match_pairs", "normalize_label",
+    "normalized_equal", "rate", "whitespace",
+]
 
 
 def claim(prediction: Suggestion) -> str | None:

@@ -61,10 +61,17 @@ class ExportContractTest(unittest.TestCase):
         self.assertEqual(payload["kind"], "rec-opt-assignment-output")
         self.assertEqual(payload["formId"], "demo")
         self.assertEqual(payload["sourceSha256"], SHA)
+        self.assertEqual(payload["engine"]["name"], "recognition-optimizer-assignment")
+        self.assertEqual(payload["engine"]["version"], "1")
+        self.assertEqual(payload["textSource"], "test")
         self.assertEqual(
             [item["fieldId"] for item in payload["assignments"]],
             ["s_1", "s_2", "s_3"],
         )
+        for item in payload["assignments"]:
+            self.assertIsInstance(item["score"], float)
+            self.assertTrue(item["assignmentId"].startswith(item["fieldId"]))
+        self.assertEqual(len({item["assignmentId"] for item in payload["assignments"]}), 3)
         self.assertEqual(validate_output(payload, {"s_1", "s_2", "s_3"}), [])
 
     def test_unresolved_and_ambiguous_clear_the_label_claim(self):
@@ -113,6 +120,31 @@ class ExportContractTest(unittest.TestCase):
         self.assertEqual(assignment.status, "ambiguous")
         payload = assignment_output(result, form_id="demo", source_sha256=SHA)
         self.assertIsNone(payload["assignments"][0]["labelText"])
+
+    def test_schema_rejects_string_engine_and_null_score(self):
+        payload = self._payload()
+        payload["engine"] = "recognition-optimizer-assignment/1"
+        self.assertIn("engine", validate_output(payload, {"s_1", "s_2", "s_3"}))
+        payload = self._payload()
+        payload["assignments"][0]["score"] = None
+        self.assertIn("score:s_1", validate_output(payload, {"s_1", "s_2", "s_3"}))
+
+    def test_one_to_many_group_header_is_representable(self):
+        fields = [
+            field("c1", 100, 300, 8, 8, "checkbox"),
+            field("c2", 160, 300, 8, 8, "checkbox"),
+        ]
+        lines = [observation("h", "Geschlecht", 100, 282, 80, 10)]
+        result = solve(fields, lines)
+        payload = assignment_output(result, form_id="demo", source_sha256=SHA)
+        by_field = {item["fieldId"]: item for item in payload["assignments"]}
+        self.assertEqual(by_field["c1"]["labelText"], "Geschlecht")
+        self.assertEqual(by_field["c2"]["labelText"], "Geschlecht")
+        self.assertEqual(by_field["c1"]["observationId"], "h")
+        self.assertEqual(by_field["c2"]["observationId"], "h")
+        self.assertNotEqual(by_field["c1"]["assignmentId"],
+                            by_field["c2"]["assignmentId"])
+        self.assertEqual(validate_output(payload, {"c1", "c2"}), [])
 
 
 if __name__ == "__main__":
