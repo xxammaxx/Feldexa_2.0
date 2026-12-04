@@ -77,6 +77,7 @@ class Assignment:
     label: str | None = None
     canonical_label: str | None = None
     spans: list[dict[str, Any]] = field(default_factory=list)
+    observation_id: str | None = None
     cost: float | None = None
     margin: float | None = None
     runner_up: dict[str, Any] | None = None
@@ -98,6 +99,7 @@ class Assignment:
             "label": self.label,
             "canonicalLabel": self.canonical_label,
             "spans": self.spans,
+            "observationId": self.observation_id,
             "cost": None if self.cost is None else round(self.cost, 4),
             "margin": None if self.margin is None else round(self.margin, 4),
             "runnerUp": self.runner_up,

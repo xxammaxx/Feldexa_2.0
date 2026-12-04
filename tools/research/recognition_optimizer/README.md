@@ -18,12 +18,17 @@ pre-processing experiments, text normalization and error diagnosis.
 - `recognition_optimizer/schema.py` — shared dataclasses and box/IoU helpers.
 - `recognition_optimizer/io.py` — loaders for production run JSON, FEX-DE corpus GT and
   metrics GT.
-- `assignment/` — global label assignment across one page: pair-cost model
-  (geometry, ruled cells/columns, caption shape, OCR confidence, FEX-DE soft
-  tolerances) and a capacitated SciPy assignment with dummy nodes. Group/column
-  headers may label several fields; every other line labels at most one field.
-  `python -m recognition_optimizer.assignment.cli --pdf <form> --gt <gt.json>
-  --out <dir> [--reference <extract.json>]` writes assignments and metrics.
+- `assignment/` — global label assignment across one page: stacked text lines are
+  grouped into deterministic caption blocks; a pair-cost model (geometry, ruled
+  cells/columns, caption shape, OCR confidence, row-option ownership) feeds a
+  capacitated SciPy assignment with dummy nodes. Column headers from a table
+  geometry check and side-by-side group headers may label several fields; every
+  other block labels at most one field. Bench-B export:
+  `python -m recognition_optimizer.assignment.benchmark_b --pdf <form> --gt <gt.json>
+  --predictions <run.json> --form-id <id> --out <dir> --export-dir <dir>` writes
+  `<form_id>.assignments.json` (schemaVersion 1, `kind: rec-opt-assignment-output`)
+  and per-mode metrics. `python -m recognition_optimizer.assignment.cli ...
+  [--fields production --export-dir <dir>]` is the single-form entry point.
 - `preprocess/` — scan/photo experiments against the existing mask/text pipeline.
 - `textnorm/` — deterministic OCR post-processing with raw-evidence preservation.
 - `diagnostics/` — error classification.

@@ -105,7 +105,11 @@ def structures_from_reference(reference: dict[str, Any]) -> dict[int, PageStruct
 
 
 def load_prediction(path: str | Path, form_id: str) -> dict[str, Any]:
+    """Load one production run form from a bundle or a single-form document."""
     data = json.loads(Path(path).read_text(encoding="utf-8"))
+    single = data.get("form")
+    if isinstance(single, dict) and str(single.get("id")) == form_id:
+        return data
     for form in data.get("forms", []):
         if str(form.get("form", {}).get("id")) == form_id:
             return form

@@ -18,11 +18,15 @@ import json
 from pathlib import Path
 from typing import Any
 
+from dataclasses import replace
+
 from .. import io
 from ..schema import GtField, map_type
 from .evaluate import evaluate, match_production, production_assignments
+from .export import assignment_output, validate_output
 from .global_solver import solve_document
 from .model import Assignment
+from .text import canonical_text
 from .sources import (
     candidate_labels_from_gt,
     extract_text_layer,
@@ -63,9 +67,34 @@ def _observations(args: argparse.Namespace, pages: set[int] | None):
 
 
 def _copy_with_id(assignment: Assignment, field_id: str) -> Assignment:
-    from dataclasses import replace
-
     return replace(assignment, field_id=field_id)
+
+
+def _claims_only(assignments: list[Assignment]) -> list[Assignment]:
+    """Apply the export contract: ambiguous/unresolved carry no label claim."""
+    return [
+        assignment
+        if assignment.status == "assigned"
+        else replace(assignment, label=None, canonical_label=None)
+        for assignment in assignments
+    ]
+
+
+def _fully_correct(
+    assignments: list[Assignment], gt_fields: list[GtField], field_ids: set[str]
+) -> dict[str, Any]:
+    """Fields with a detection and an exactly correct claimed label."""
+    truth = {field.id: field for field in gt_fields}
+    correct = 0
+    for assignment in assignments:
+        if assignment.field_id not in field_ids or assignment.status != "assigned":
+            continue
+        field = truth.get(assignment.field_id)
+        if field is None or field.label is None or assignment.label is None:
+            continue
+        if canonical_text(assignment.label) == canonical_text(field.label):
+            correct += 1
+    return {"correct": correct, "total": len(gt_fields)}
 
 
 def run(args: argparse.Namespace) -> dict[str, Any]:
@@ -106,6 +135,16 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     )
     assignments = [item for page in result.pages for item in page.assignments]
     evaluated_ids = {field.id for field in (gt_fields if args.fields == "gt" else fields)}
+    benchmark_b = None
+    if args.fields == "production":
+        benchmark_b = assignment_output(
+            result,
+            form_id=args.form_id or "",
+            source_sha256=gt_document.source_sha256,
+        )
+        problems = validate_output(benchmark_b, {field.id for field in fields})
+        if problems:
+            raise SystemExit("Benchmark-B export contract: " + ", ".join(problems[:8]))
     if args.fields == "production":
         assignments = [
             _copy_with_id(item, suggestion_to_gt[item.field_id])
@@ -144,10 +183,18 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             "ambiguous": sum(1 for item in assignments if item.status == "ambiguous"),
             "unresolved": sum(1 for item in assignments if item.status == "unresolved"),
         },
+        "assignmentClaims": evaluate(
+            _claims_only(assignments),
+            gt_fields,
+            field_ids=evaluated_ids,
+            candidate_labels=candidate_labels,
+            label="assignment-claims",
+        ),
         "types": {
             "checkbox": sum(1 for field in gt_fields if field.field_type == "checkbox"),
             "text": sum(1 for field in gt_fields if field.field_type in ("text", "multiline")),
         },
+        "fullyCorrect": _fully_correct(assignments, gt_fields, evaluated_ids),
     }
 
     if args.predictions and args.form_id:
@@ -205,9 +252,25 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                 label="assignment-on-detected-boxes",
             )
 
+    if benchmark_b is not None:
+        metrics["benchmarkB"] = {
+            "formId": benchmark_b["formId"],
+            "schemaVersion": benchmark_b["schemaVersion"],
+            "assignments": len(benchmark_b["assignments"]),
+            "status": {
+                name: sum(1 for item in benchmark_b["assignments"] if item["status"] == name)
+                for name in ("assigned", "ambiguous", "unresolved")
+            },
+            "violations": [],
+        }
     return {
         "assignmentResult": result.as_dict(),
         "metrics": metrics,
+        "benchmarkB": benchmark_b,
+        "_assignments": assignments,
+        "_gtFields": gt_fields,
+        "_fields": fields,
+        "_evaluatedIds": evaluated_ids,
     }
 
 
@@ -222,6 +285,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--text-source", default="text-layer", choices=("text-layer", "ocr-control"))
     parser.add_argument("--fields", default="gt", choices=("gt", "production"))
     parser.add_argument("--pages")
+    parser.add_argument(
+        "--export-dir",
+        help="write <form_id>.assignments.json there (requires --fields production)",
+    )
     args = parser.parse_args(argv)
 
     payload = run(args)
@@ -235,6 +302,17 @@ def main(argv: list[str] | None = None) -> int:
         json.dumps(payload["metrics"], indent=1, sort_keys=True) + "\n",
         encoding="utf-8",
     )
+    if args.export_dir:
+        if payload["benchmarkB"] is None:
+            raise SystemExit("--export-dir requires --fields production")
+        export_dir = Path(args.export_dir)
+        export_dir.mkdir(parents=True, exist_ok=True)
+        from .export import write_output
+
+        write_output(
+            export_dir / f"{payload['benchmarkB']['formId']}.assignments.json",
+            payload["benchmarkB"],
+        )
     print(json.dumps(payload["metrics"], indent=1, sort_keys=True))
     return 0
 

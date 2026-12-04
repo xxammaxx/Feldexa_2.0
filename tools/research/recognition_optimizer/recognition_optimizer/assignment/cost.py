@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from typing import Iterable
 
 from ..schema import Box, GtField
+from .blocks import TextBlock
 from .model import PairCost, PairEvidence, TextObservation
 from .structure import PageStructure
 from .text import (
@@ -36,6 +37,7 @@ class CostWeights:
     confidence: float = 0.18
     uncertainty: float = 0.18
     checkbox_with_option_above_penalty: float = 0.26
+    text_with_option_above_penalty: float = 0.42
     header_capacity_cost: float = 0.55
     ambiguity_margin: float = 0.06
     ambiguous_cost: float = 0.54
@@ -51,10 +53,101 @@ class CostWeights:
             "confidence": self.confidence,
             "uncertainty": self.uncertainty,
             "checkboxWithOptionAbovePenalty": self.checkbox_with_option_above_penalty,
+            "textWithOptionAbovePenalty": self.text_with_option_above_penalty,
             "headerCapacityCost": self.header_capacity_cost,
             "ambiguityMargin": self.ambiguity_margin,
             "ambiguousCost": self.ambiguous_cost,
         }
+
+
+@dataclass(frozen=True)
+class ColumnHeaderConfig:
+    """Tolerances for inferring ruled/table column headers from geometry."""
+
+    max_gap_pt: float = 420.0
+    max_nearest_gap_pt: float = 64.0
+    max_row_pitch_pt: float = 72.0
+    min_fields: int = 2
+    min_band_overlap: float = 0.60
+    max_header_width_ratio: float = 1.35
+    boundary_width_ratio: float = 0.60
+    boundary_band_overlap: float = 0.50
+
+
+def _band_overlap(first: Box, second: Box) -> float:
+    overlap = max(0.0, min(first.x1, second.x1) - max(first.x, second.x))
+    narrower = min(first.width, second.width)
+    return overlap / narrower if narrower > 0 else 0.0
+
+
+def _block_between(
+    boundary: TextBlock,
+    header: TextBlock,
+    field: GtField,
+    config: ColumnHeaderConfig,
+) -> bool:
+    """True when a label-shaped block sits between a header and a target field."""
+    if not (header.box.y1 + 0.5 < boundary.box.y < field.box.y - 0.5):
+        return False
+    if boundary.box.width < config.boundary_width_ratio * max(1.0, field.box.width):
+        return False
+    return _band_overlap(boundary.box, field.box) >= config.boundary_band_overlap
+
+
+def column_header_fields(
+    blocks: Iterable[TextBlock],
+    fields: Iterable[GtField],
+    config: ColumnHeaderConfig | None = None,
+) -> dict[str, list[str]]:
+    """Field ids in each block's column, without form-specific coordinates.
+
+    A block heads a column when it is heading-like (or a merged caption), sits
+    above at least two fields in the same horizontal band, is no wider than the
+    column it heads, and no other label-shaped block lies between it and a
+    target field. The last rule keeps an ordinary stacked-form label from
+    becoming a header for fields that have their own labels further down.
+    """
+    config = config or ColumnHeaderConfig()
+    fields = list(fields)
+    blocks = list(blocks)
+    result: dict[str, list[str]] = {}
+    for header in blocks:
+        if not header.text.strip():
+            continue
+        if not (is_heading_like(header.text) or len(header.lines) >= 2):
+            continue
+        candidates: list[GtField] = []
+        for field in fields:
+            gap = field.box.y - header.box.y1
+            if gap < -2.0 or gap > config.max_gap_pt:
+                continue
+            if header.box.width > config.max_header_width_ratio * max(1.0, field.box.width):
+                continue
+            if _band_overlap(header.box, field.box) < config.min_band_overlap:
+                continue
+            candidates.append(field)
+        if len(candidates) < config.min_fields:
+            continue
+        candidates.sort(key=lambda field: (round(field.box.y, 3), field.id))
+        nearest_gap = candidates[0].box.y - header.box.y1
+        if nearest_gap > config.max_nearest_gap_pt:
+            continue
+        domain: list[str] = []
+        previous = None
+        for field in candidates:
+            if any(
+                _block_between(other, header, field, config)
+                for other in blocks
+                if other.id != header.id
+            ):
+                break
+            if previous is not None and field.box.y - previous.box.y1 > config.max_row_pitch_pt:
+                break
+            domain.append(field.id)
+            previous = field
+        if len(domain) >= config.min_fields:
+            result[header.id] = sorted(domain)
+    return result
 
 
 _RELATION_BASE: dict[tuple[str, str], float] = {
@@ -103,7 +196,7 @@ def _above_alignment(unit: Box, box: Box) -> float:
 
 
 def relation_evidence(
-    observation: TextObservation,
+    observation: TextObservation | TextBlock,
     field: GtField,
     structure: PageStructure | None = None,
 ) -> PairEvidence | None:
@@ -117,7 +210,7 @@ def relation_evidence(
 
 
 def _relation_evidence_base(
-    observation: TextObservation,
+    observation: TextObservation | TextBlock,
     field: GtField,
 ) -> PairEvidence | None:
     unit = observation.box
@@ -184,7 +277,7 @@ def _relation_evidence_base(
 
 
 def _structure_evidence(
-    observation: TextObservation,
+    observation: TextObservation | TextBlock,
     field: GtField,
     structure: PageStructure,
 ) -> PairEvidence | None:
@@ -215,7 +308,7 @@ def _structure_evidence(
 
 def annotate_structure(
     evidence: PairEvidence,
-    observation: TextObservation,
+    observation: TextObservation | TextBlock,
     field: GtField,
     structure: PageStructure | None,
 ) -> PairEvidence:
@@ -237,7 +330,7 @@ def annotate_structure(
 
 
 def pair_cost(
-    observation: TextObservation,
+    observation: TextObservation | TextBlock,
     field: GtField,
     evidence: PairEvidence,
     weights: CostWeights,
@@ -324,6 +417,16 @@ def pair_cost(
             terms["type"] = 0.10
         elif relation == "inside":
             terms["type"] = 0.05
+        elif (
+            relation in ("above", "group-header")
+            and has_row_option
+            and word_count(observation.text) <= 2
+        ):
+            # A row that offers a credible same-row caption is a table cell;
+            # a short line above it (``ja``, ``nein``, ``Euro``) belongs to
+            # another cell and must not become this field's label. A longer
+            # caption above the field is not displaced by a side line.
+            terms["type"] = weights.text_with_option_above_penalty
         else:
             terms["type"] = 0.0
         if evidence.far and evidence.gap > 200.0:
@@ -334,10 +437,12 @@ def pair_cost(
 
 
 def page_pair_costs(
-    observations: Iterable[TextObservation],
+    observations: Iterable[TextObservation | TextBlock],
     fields: Iterable[GtField],
     structure: PageStructure | None,
     weights: CostWeights,
+    *,
+    column_headers: dict[str, list[str]] | None = None,
 ) -> tuple[dict[tuple[str, str], PairCost], dict[str, int]]:
     """All admissible pair costs on one page, with the checkbox two-pass rule.
 
@@ -347,6 +452,11 @@ def page_pair_costs(
     """
     fields = list(fields)
     observations = [item for item in observations if has_letters(item.text)]
+    header_pairs = {
+        (block_id, field_id)
+        for block_id, field_ids in (column_headers or {}).items()
+        for field_id in field_ids
+    }
     raw: dict[tuple[str, str], tuple[PairEvidence, dict[str, float], float]] = {}
     row_option: dict[str, bool] = {}
     stats = {"observations": len(observations), "admissible": 0, "fields": len(fields)}
@@ -358,15 +468,15 @@ def page_pair_costs(
                 continue
             evidence.value_like = is_value_like(observation.text)
             evidence.heading_like = is_heading_like(observation.text)
+            if (observation.id, field.id) in header_pairs:
+                evidence.column_header = True
             cost, terms = pair_cost(observation, field, evidence, weights)
             raw[(field.id, observation.id)] = (evidence, terms, cost)
             stats["admissible"] += 1
 
     for field in fields:
-        if field.field_type != "checkbox":
-            continue
         row_option[field.id] = any(
-            evidence.relation in ("right", "left") and cost <= 0.45
+            evidence.relation in ("right", "left") and cost <= 0.60
             for (field_id, _), (evidence, _terms, cost) in raw.items()
             if field_id == field.id
         )
@@ -378,11 +488,7 @@ def page_pair_costs(
         field_id, observation_id = key
         field = fields_by_id[field_id]
         observation = observations_by_id[observation_id]
-        if (
-            field.field_type == "checkbox"
-            and row_option.get(field_id, False)
-            and evidence.relation in ("above", "group-header")
-        ):
+        if row_option.get(field_id, False) and evidence.relation in ("above", "group-header"):
             cost, terms = pair_cost(
                 observation, field, evidence, weights, has_row_option=True
             )
