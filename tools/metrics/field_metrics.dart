@@ -1530,8 +1530,13 @@ _GtDocument _parseFieldGroundTruth(Map<String, Object?> root) {
       if (labelRequired && _whitespace(label).isEmpty) {
         throw _InputError('$path.label is empty but labelRequired is true');
       }
-    } else if (labelRequired) {
-      throw _InputError('$path.label is required but missing');
+    } else if (labelRequired && !raw.containsKey('label')) {
+      // An explicit null is a GT field whose label is required but not proven
+      // (corpus GT labelVerification: none). It stays in the recall denominator
+      // and can never match; a missing key is still a malformed document.
+      throw _InputError(
+        '$path.label key is required (use null for an unproven label)',
+      );
     }
     if (raw['labelRect'] != null) {
       _readRect(raw['labelRect'], '$path.labelRect', page);
