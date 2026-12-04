@@ -24,7 +24,7 @@
    138 / 148 / 159 / 161 are reconciled below by definition.
 3. The GT-audit P3 wording is corrected in `FEX-DE-GT-AUDIT.md` and `.json`.
 
-The full lab suite passes: **224 tests, OK** with the shared venv and the run reports root.
+The full lab suite passes: **225 tests, OK** with the shared venv and the run reports root.
 
 ## 2. P1-1 — export and loader schema
 
@@ -32,7 +32,7 @@ The full lab suite passes: **224 tests, OK** with the shared venv and the run re
 |---|---|---|
 | `engine` | string `recognition-optimizer-assignment/1` | object `{name: "recognition-optimizer-assignment", version: "1"}` |
 | `score` | `null` on 41 ambiguous/unresolved entries | number on every entry (`0.0` when the field has no cost) |
-| shared observation | 24 `observationId` values repeated by 2–6 fields; loader rejected them | repeated `observationId` allowed with distinct `fieldId`; `assignmentId` is unique |
+| shared observation | 24 `observationId` values repeated by up to 12 fields; loader rejected them | repeated `observationId` allowed with distinct `fieldId`; `assignmentId` is unique |
 | `fieldId` | unique | unique (unchanged) |
 | `textSource` | absent | `pdf-text-layer` |
 | `assignmentId` | absent | stable unique row key `<fieldId>:<slot>` |
@@ -133,7 +133,7 @@ REC_OPT_REPORTS_ROOT=<run>/reports \
   <shared-venv>/bin/python -m unittest discover -s tests
 ```
 
-Result: **224 tests, OK (0 skipped)**. Breakdown:
+Result: **225 tests, OK (0 skipped)**. Breakdown:
 
 | Suite | Tests |
 |---|---:|

@@ -206,11 +206,11 @@
   }
  },
  "tests": {
-  "total": 224,
+  "total": 225,
   "status": "OK",
   "skipped": 0,
   "breakdown": {
-   "assignment": 36,
+   "assignment": 37,
    "benchmark": 59,
    "textnorm": 67,
    "preprocess": 22,
