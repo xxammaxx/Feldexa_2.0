@@ -1,0 +1,151 @@
+{
+  "task": "FEX-DE-SCAN-NARROW",
+  "status": "DONE",
+  "branch": "fex-de-scan-narrow",
+  "base": "3da352e",
+  "codeCommit": "8b00f9d66273165647ca0a0e219a93ce894540c8",
+  "reportCommit": "follows on the branch",
+  "worktree": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-scan-narrow",
+  "provider": "deepseek/deepseek-v4-flash",
+  "regression": {
+    "emulatorCombinedSuggestions": 373,
+    "emulatorBaselineSuggestions": 337,
+    "extras": 36,
+    "textExtras": 30,
+    "checkboxExtras": 6,
+    "shortSidePtRange": [
+      7.125,
+      12.5
+    ],
+    "areaPt2Range": [
+      56,
+      252
+    ],
+    "page6Extras": 18,
+    "class": "white gaps inside a small printed stacked-document pictogram; whitespace / small_square cues"
+  },
+  "attribution": {
+    "method": "production mask + detector offline on all 8 Wohngeld pages rendered at 200 dpi (1654x2339); Poppler raster",
+    "offlineBaselineCandidates": 339,
+    "configurations": [
+      {
+        "name": "baseline (bridge 2, no sliver rule)",
+        "candidates": 339,
+        "delta": 0,
+        "extrasReproduced": 0
+      },
+      {
+        "name": "bridge 4 only",
+        "candidates": 342,
+        "delta": 3,
+        "extrasReproduced": 0
+      },
+      {
+        "name": "sliver rule only (bridge 2)",
+        "candidates": 358,
+        "delta": 19,
+        "extrasReproduced": 18
+      },
+      {
+        "name": "sliver rule + bridge 4 (d0f3eea)",
+        "candidates": 369,
+        "delta": 30,
+        "extrasReproduced": 20
+      },
+      {
+        "name": "narrow fix (guard + bridge 2)",
+        "candidates": 339,
+        "delta": 0,
+        "extrasReproduced": 0
+      },
+      {
+        "name": "guard + bridge 4 (control)",
+        "candidates": 350,
+        "delta": 11,
+        "extrasReproduced": null
+      }
+    ],
+    "perPageBaseline": [
+      38,
+      70,
+      53,
+      76,
+      53,
+      29,
+      14,
+      6
+    ],
+    "perPageNarrowFix": [
+      38,
+      70,
+      53,
+      76,
+      53,
+      29,
+      14,
+      6
+    ],
+    "candidateRectSetsEqual": true,
+    "conclusion": "border-connected ink exclusion causes the extras; the 2->4 px bridge is not needed and still perturbs real-form candidates"
+  },
+  "changes": {
+    "detector": [
+      "frameSliverMaxThicknessPt = 3 pt",
+      "frameSliverMaxDepthPt = 6 pt",
+      "_borderConnectedInk limited to line-shaped, border-adjacent ink (ported from d0f3eea)",
+      "size guard: both bbox sides + pixelSlack >= 2*depth + minFieldSidePt = 18 pt",
+      "native PDF rectangles unchanged"
+    ],
+    "mask": [
+      "underline centre probe falls back to the nearest inked pixel of a bridged rule"
+    ],
+    "bridge": "lineGapBridgePx remains 2; the 4 px widening is not ported"
+  },
+  "tests": {
+    "file": "packages/feldexa_recognition/test/scan_sliver_narrow_test.dart",
+    "count": 6,
+    "names": [
+      "+1 degree rotation keeps every field separable",
+      "+3 degree rotation keeps every field separable",
+      "printed bars touching a frame are not a new field",
+      "tiny printed fragments inside a small field are not candidates",
+      "1-2 px centre dropout keeps the underline field",
+      "3-4 px centre dropout stays two fragments at the narrow 2 px bridge"
+    ],
+    "redEvidence": {
+      "rotation1": "narrow base 4 of 5 fields; framed field lost",
+      "centreDropout": "narrow base 0 fields for a 1-2 px centre gap",
+      "tinyFragment": "d0f3eea emits 1 candidate from an 8x12 pt field with 4 thin strokes",
+      "printedBars": "b300e56 (unconstrained rule) emitted 1 field in the review probe"
+    }
+  },
+  "runs": {
+    "recognition": {
+      "passed": 582,
+      "status": "PASS"
+    },
+    "application": {
+      "passed": 224,
+      "status": "PASS"
+    },
+    "repoGuards": {
+      "tests": 19,
+      "status": "OK"
+    },
+    "analyze": {
+      "status": "No issues found!",
+      "seconds": 710.8,
+      "note": "host I/O contention from another session's recursive find"
+    },
+    "format": {
+      "files": 424,
+      "changed": 0,
+      "status": "PASS"
+    }
+  },
+  "limits": [
+    "short side 13-17 pt candidates keep the baseline measurement (no sliver discount); baseline behavior, no regression",
+    "offline attribution uses a Poppler 200 dpi raster, not PDFium; emulator E2E remains the acceptance gate",
+    "3-4 px centre dropout stays two fragments at the retained 2 px bridge, pinned by a test"
+  ]
+}

@@ -169,7 +169,12 @@ cd "$ROOT"
   || fail "flutter pub get --offline failed (see $RUN_DIR/pub-get.log)"
 
 cd "$APP"
-"$FLUTTER" test --no-pub "$TEST_FILE" -d "$SERIAL" >"$LOG" 2>&1 &
+if [[ -n "${T403_USE_APPLICATION_BINARY:-}" ]]; then
+  "$FLUTTER" drive --driver=test_driver/integration_test.dart --target="$TEST_FILE" \
+    -d "$SERIAL" --use-application-binary="$T403_USE_APPLICATION_BINARY" --no-pub >"$LOG" 2>&1 &
+else
+  "$FLUTTER" test --no-pub "$TEST_FILE" -d "$SERIAL" >"$LOG" 2>&1 &
+fi
 TEST_PID=$!
 record "TEST_STARTED:pid=$TEST_PID"
 
