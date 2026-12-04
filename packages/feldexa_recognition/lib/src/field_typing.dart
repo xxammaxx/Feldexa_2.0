@@ -1781,7 +1781,8 @@ final class FieldTyping {
         continue;
       }
       for (final int index in members) {
-        if (owned[index] != null) {
+        final _RankedLabel? existing = owned[index];
+        if (existing != null && !_isContinuationFragment(existing.text)) {
           continue;
         }
         final DisplayRect field = candidates[index].rect;
@@ -1848,11 +1849,49 @@ final class FieldTyping {
         // single "Ja" above a checkbox row) keep it on every group member.
         continue;
       }
+      // A fused option line can also be claimed as a below/left caption by a
+      // multiline writing block. The aligned checkbox subgroup still owns its
+      // options; the writing block falls back to its own shared header.
+      final List<int> checkboxOwners = owners
+          .where(
+            (int index) => candidates[index].kind == FormFieldKind.checkbox,
+          )
+          .toList();
+      if (checkboxOwners.length >= 2 &&
+          _isAlignedCheckboxGroup(
+            candidates,
+            checkboxOwners,
+            singleLineMedianHeightPt,
+          )) {
+        for (final int loser in owners) {
+          if (candidates[loser].kind != FormFieldKind.checkbox) {
+            owned[loser] = null;
+          }
+        }
+        continue;
+      }
       for (final int loser in sorted.skip(1)) {
         owned[loser] = null;
       }
     }
     return owned;
+  }
+
+  /// Whether [text] starts a wrapped continuation rather than a caption.
+  ///
+  /// A lowercase-starting OCR line is the tail of a wrapped instruction
+  /// (`dertem Blatt)`), not a field name. It may still be an ambiguity
+  /// witness, but it must not block a shared column header.
+  static bool _isContinuationFragment(String text) {
+    final String trimmed = text.trim();
+    if (trimmed.isEmpty) {
+      return false;
+    }
+    final int first = trimmed.runes.first;
+    return (first >= 0x61 && first <= 0x7a) ||
+        first == 0xe4 ||
+        first == 0xf6 ||
+        first == 0xfc;
   }
 
   /// The highest-ranked caption that may own the field.

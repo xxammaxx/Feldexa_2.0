@@ -432,6 +432,71 @@ void main() {
     }
   });
 
+  test('a fused option line keeps both checkbox labels over below texts', () {
+    final SyntheticFormPage page = _page()
+      ..fillRectPt(100, 220, 10, 10, _white)
+      ..fillRectPt(150, 220, 10, 10, _white)
+      ..fillRectPt(120, 260, 120, 30, _white);
+    final List<FormFieldCandidate> fields = _fields(page);
+    fields.sort(
+      (FormFieldCandidate a, FormFieldCandidate b) =>
+          a.rect.x.compareTo(b.rect.x),
+    );
+    final List<FormFieldCandidate> checkboxes = fields
+        .where((FormFieldCandidate f) => f.kind == FormFieldKind.checkbox)
+        .toList();
+    expect(checkboxes, hasLength(2));
+    checkboxes.sort(
+      (FormFieldCandidate a, FormFieldCandidate b) =>
+          a.rect.x.compareTo(b.rect.x),
+    );
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      _label(
+        'ja nein',
+        DisplayRect(
+          x: checkboxes.first.rect.x - 2,
+          y: checkboxes.first.rect.y,
+          width: 100,
+          height: 8,
+        ),
+      ),
+    ]);
+    for (final FormFieldCandidate checkbox in checkboxes) {
+      final FieldAssignment assignment = result.fields.firstWhere(
+        (FieldAssignment a) => a.id == checkbox.id,
+      );
+      expect(
+        assignment.labelText,
+        checkbox == checkboxes.first ? 'ja' : 'nein',
+        reason: assignment.id,
+      );
+    }
+  });
+
+  test('a wrapped fragment does not block the shared header', () {
+    final SyntheticFormPage page = _page()
+      ..fillRectPt(100, 220, 84, 28, _white)
+      ..fillRectPt(100, 280, 84, 28, _white);
+    final List<FormFieldCandidate> fields = _fields(page);
+    fields.sort(
+      (FormFieldCandidate a, FormFieldCandidate b) =>
+          a.rect.y.compareTo(b.rect.y),
+    );
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      _label(
+        'Höhe der (Brutto-)',
+        DisplayRect(x: 100, y: 120, width: 84, height: 8),
+      ),
+      _label(
+        'dertem Blatt)',
+        DisplayRect(x: 110, y: 200, width: 60, height: 8),
+      ),
+    ]);
+    for (final FieldAssignment assignment in result.fields) {
+      expect(assignment.labelText, 'Höhe der (Brutto-)', reason: assignment.id);
+    }
+  });
+
   test('the norm assignment is observation-order independent', () {
     final List<FormFieldCandidate> fields = _fields(_checkboxPairPage());
     expect(fields, hasLength(2));
