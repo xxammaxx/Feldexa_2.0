@@ -237,6 +237,7 @@ final class FieldTypingConfig {
     this.alignmentBonus = 0.15,
     this.inlineSignatureCaptionMaxGapPt = 4.0,
     this.maxSameRowLabelGapPt = double.infinity,
+    this.maxSameRowRightLabelGapPt = double.infinity,
     this.minLabelHeightPt = 0,
     this.maxLabelHeightPt = double.infinity,
   }) : assert(minLabelConfidence >= 0 && minLabelConfidence <= 1),
@@ -249,6 +250,7 @@ final class FieldTypingConfig {
        assert(alignmentBonus >= 0),
        assert(inlineSignatureCaptionMaxGapPt >= 0),
        assert(maxSameRowLabelGapPt >= 0),
+       assert(maxSameRowRightLabelGapPt >= 0),
        assert(minLabelHeightPt >= 0),
        assert(maxLabelHeightPt >= minLabelHeightPt);
 
@@ -286,12 +288,18 @@ final class FieldTypingConfig {
   /// same column cannot shadow it.
   final double inlineSignatureCaptionMaxGapPt;
 
-  /// Largest same-row horizontal gap for a left/right label.
+  /// Largest same-row horizontal gap for a left caption.
   ///
-  /// A printed label is adjacent to its field; text further away on the same
+  /// A printed caption is adjacent to its field; text further away on the same
   /// row is another cell's content. `infinity` means the historical unbounded
-  /// rule.
+  /// rule (the production calibration uses a finite 40 x line-height reach).
   final double maxSameRowLabelGapPt;
+
+  /// Largest same-row horizontal gap for a checkbox option word.
+  ///
+  /// An option word is printed immediately right of its square. `infinity`
+  /// means the historical unbounded rule.
+  final double maxSameRowRightLabelGapPt;
 
   /// Smallest credible label line height in points.
   ///
@@ -332,6 +340,8 @@ final class FieldTypingConfig {
       alignmentBonus: alignmentBonus,
       inlineSignatureCaptionMaxGapPt: (lineHeight * 0.6).clamp(2.0, 6.0),
       maxSameRowLabelGapPt: lineHeight * DocumentTypography.sameRowReachFactor,
+      maxSameRowRightLabelGapPt:
+          lineHeight * DocumentTypography.sameRowRightReachFactor,
       minLabelHeightPt: lineHeight * DocumentTypography.minLabelHeightFactor,
       maxLabelHeightPt: lineHeight * DocumentTypography.maxLabelHeightFactor,
     );
@@ -798,7 +808,10 @@ final class FieldTyping {
     if (labelRight <= field.x + config.rowTolerancePt &&
         verticalOverlap + 1e-9 >= config.rowOverlapFraction * shorterHeight) {
       final double gap = math.max(0, field.x - labelRight);
-      if (gap <= config.maxSameRowLabelGapPt + 1e-9) {
+      // The reach bounds a *caption*. A bare item number or a unit annotation
+      // is never owned, but it stays same-position evidence for the
+      // conservative ambiguity policy at any distance.
+      if (gap <= config.maxSameRowLabelGapPt + 1e-9 || !ownable) {
         // A same-row word between two printed squares is another checkbox's
         // option; a word in another cell's writable column is that cell's
         // content. Neither crosses the column boundary to become this field's
@@ -848,7 +861,7 @@ final class FieldTyping {
         labelCenterX + 1e-9 < optionZoneEnd &&
         verticalOverlap + 1e-9 >= config.rowOverlapFraction * shorterHeight) {
       final double gap = math.max(0, label.x - fieldRight);
-      if (gap <= config.maxSameRowLabelGapPt + 1e-9) {
+      if (gap <= config.maxSameRowRightLabelGapPt + 1e-9) {
         return ranked(FieldLabelPosition.right, gap);
       }
     }
@@ -1418,11 +1431,17 @@ final class FieldTyping {
   /// split across lines. An uppercase start is a new caption or option and is
   /// never merged.
   static bool _startsAsContinuation(String text, String previous) {
-    if (previous.trimRight().endsWith('-') ||
-        previous.trimRight().endsWith('\u2010') ||
-        previous.trimRight().endsWith('\u2013')) {
+    if (_endsWithHyphen(previous)) {
       return true;
     }
+    return _startsLowercase(text);
+  }
+
+  /// Whether [text] starts with a lowercase letter after trimming.
+  ///
+  /// German lowercase umlauts and sharp s count; an uppercase start is a new
+  /// caption or option.
+  static bool _startsLowercase(String text) {
     if (text.isEmpty) {
       return false;
     }
@@ -1430,8 +1449,156 @@ final class FieldTyping {
     if (first >= 0x61 && first <= 0x7a) {
       return true;
     }
-    // German lowercase umlauts and sharp s.
     return first == 0xe4 || first == 0xf6 || first == 0xfc || first == 0xdf;
+  }
+
+  /// Whether [text] ends in a printed word-break hyphen.
+  static bool _endsWithHyphen(String text) {
+    final String trimmed = text.trimRight();
+    return trimmed.endsWith('-') ||
+        trimmed.endsWith('\u2010') ||
+        trimmed.endsWith('\u2013');
+  }
+
+  /// Whether [label] may yield to a shared [header] because it is a line of a
+  /// wrapped help/instruction sentence rather than a field caption.
+  ///
+  /// The rule is structural, never lexical:
+  ///  * the owned line starts lowercase;
+  ///  * the line directly above it in the same column ends with a hyphen (a
+  ///    wrapped sentence word), not an ordinary new caption;
+  ///  * the chain head reached over those hyphen ends also starts lowercase
+  ///    and carries at least three tokens (a sentence fragment). A single
+  ///    hyphenated token such as `Verwandt-` is a wrapped noun and is kept;
+  ///    a two-token fragment such as `monatliche Bei-` is a wrapped caption,
+  ///    not an instruction, and keeps its own nearer line;
+  ///  * the shared header sits above the chain head.
+  ///
+  /// This lets a help band printed above a table cell fall back to its column
+  /// header without treating every lowercase fragment as help text (the
+  /// attempt-2 regression and the 2026-12-04 two-token caption probe).
+  static bool _isHelpContinuationOverride(
+    _RankedLabel label,
+    List<LabelObservation> observations,
+    DisplayRect header,
+    FieldTypingConfig config,
+  ) {
+    if (label.position != FieldLabelPosition.above) {
+      return false;
+    }
+    final int? headIndex = _helpContinuationHead(
+      label.observationIndex,
+      observations,
+      config,
+    );
+    if (headIndex == null) {
+      return false;
+    }
+    final DisplayRect head = observations[headIndex].rect;
+    return header.y + header.height <= head.y + config.rowTolerancePt;
+  }
+
+  /// The top line of the wrapped help chain that contains [labelIndex].
+  ///
+  /// Returns `null` unless the owned line is a lowercase continuation of a
+  /// hyphen-ended line and the chain head is a lowercase fragment of at least
+  /// [_helpContinuationMinHeadTokens] tokens.
+  static int? _helpContinuationHead(
+    int labelIndex,
+    List<LabelObservation> observations,
+    FieldTypingConfig config,
+  ) {
+    if (labelIndex < 0 || labelIndex >= observations.length) {
+      return null;
+    }
+    final LabelObservation owned = observations[labelIndex];
+    if (!_startsLowercase(owned.text.trim())) {
+      return null;
+    }
+    final Set<int> visited = <int>{labelIndex};
+    LabelObservation previous = owned;
+    int? head;
+    for (int guard = 0; guard < 32; guard++) {
+      final int? above = _lineAbove(previous, observations, config, visited);
+      if (above == null || !_endsWithHyphen(observations[above].text.trim())) {
+        break;
+      }
+      visited.add(above);
+      head = above;
+      previous = observations[above];
+    }
+    if (head == null) {
+      return null;
+    }
+    final String headText = observations[head].text.trim();
+    if (!_startsLowercase(headText)) {
+      return null;
+    }
+    final List<String> tokens = headText
+        .split(RegExp(r'\s+'))
+        .where((String token) => token.isNotEmpty)
+        .toList();
+    return tokens.length >= _helpContinuationMinHeadTokens ? head : null;
+  }
+
+  /// Minimum token count of a wrapped help/instruction chain head.
+  ///
+  /// The intended Wohngeld chain head `ggf. bitte auf geson-` has four tokens;
+  /// a wrapped two-token caption head such as `monatliche Bei-` is not a
+  /// sentence continuation. Three is the smallest observed instruction head.
+  static const int _helpContinuationMinHeadTokens = 3;
+
+  /// The nearest credible line directly above [line] in its column.
+  static int? _lineAbove(
+    LabelObservation line,
+    List<LabelObservation> observations,
+    FieldTypingConfig config,
+    Set<int> exclude,
+  ) {
+    final DisplayRect rect = line.rect;
+    final double lineHeight = rect.height;
+    int? bestIndex;
+    double? bestGap;
+    for (int index = 0; index < observations.length; index++) {
+      if (exclude.contains(index)) {
+        continue;
+      }
+      final LabelObservation candidate = observations[index];
+      if (candidate.text.trim().isEmpty) {
+        continue;
+      }
+      final DisplayRect other = candidate.rect;
+      final double gap = rect.y - (other.y + other.height);
+      if (gap < -0.2 * lineHeight || gap > 0.75 * lineHeight) {
+        continue;
+      }
+      final double overlap = _overlap(
+        rect.x,
+        rect.x + rect.width,
+        other.x,
+        other.x + other.width,
+      );
+      if ((other.x - rect.x).abs() > 0.75 * lineHeight &&
+          overlap + 1e-9 < 0.5 * math.min(rect.width, other.width)) {
+        continue;
+      }
+      if (bestGap == null || gap < bestGap - 1e-9) {
+        bestGap = gap;
+        bestIndex = index;
+        continue;
+      }
+      if ((gap - bestGap).abs() <= 1e-9) {
+        final int incumbentIndex = bestIndex!;
+        final DisplayRect incumbent = observations[incumbentIndex].rect;
+        if (other.x < incumbent.x - 1e-9 ||
+            ((other.x - incumbent.x).abs() <= 1e-9 &&
+                candidate.text.compareTo(observations[incumbentIndex].text) <
+                    0)) {
+          bestIndex = index;
+        }
+      }
+    }
+    return bestIndex;
   }
 
   static double _gapShare(double gap, double maxGap) {
@@ -1781,7 +1948,14 @@ final class FieldTyping {
         continue;
       }
       for (final int index in members) {
-        if (owned[index] != null) {
+        final _RankedLabel? existing = owned[index];
+        if (existing != null &&
+            !_isHelpContinuationOverride(
+              existing,
+              observations,
+              header,
+              config,
+            )) {
           continue;
         }
         final DisplayRect field = candidates[index].rect;

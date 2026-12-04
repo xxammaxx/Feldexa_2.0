@@ -56,7 +56,21 @@ final class DocumentTypography {
   static const double rowToleranceFactor = 0.3;
 
   /// Median factor applied to the measured line height for same-row reach.
+  ///
+  /// The historical bounded-by-config rule: a left caption within 40 body
+  /// line heights is the field's own. The 2026-12-04 FEX-DE-03 attempt replaced
+  /// this with a page-median statistic, but that dropped legitimate far captions
+  /// on mixed and sparse measured pages (independent review P1); the rule is
+  /// restored here unchanged from base `d92ab98`.
   static const double sameRowReachFactor = 40.0;
+
+  /// Factor applied to the measured line height for a checkbox option word.
+  ///
+  /// A printed option word sits 1.97–9.48 pt (median 3.48 pt) right of its
+  /// square at a 7.44 pt body line, i.e. at most ~1.3 line heights. Two and a
+  /// half line heights keeps the ordinary option and rejects text that has
+  /// crossed the option zone into another column.
+  static const double sameRowRightReachFactor = 2.5;
 
   /// Factor applied to the measured line height for the smallest label line.
   static const double minLabelHeightFactor = 0.45;
