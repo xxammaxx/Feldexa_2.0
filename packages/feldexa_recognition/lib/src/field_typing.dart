@@ -170,6 +170,21 @@
 // The date-guard keys `monat`, `zeitraum`, `von`, `bis` suppress a date
 // keyword that appears in the same label, exactly as §3.2 requires.
 //
+// Caption blocks. A block is one display unit, but its typing unit depends on
+// how the lines are printed. A wrapped caption (`Monatlicher Be-` /
+// `trag (in Euro)`) is typed from its joined text, because the value keyword
+// may be split across the lines. A stack of complete captions
+// (`Geburtsdatum,` over `Geburtsort`) keeps per-cell ownership: the place cell
+// types from `Geburtsort` and stays `text`, the date cells below type from the
+// date line. A shared stacked header never falls back to another cell's
+// claimed line; its unclaimed cells take the top (column-name) line.
+//
+// Compound heads. German compounds carry the type in their last component
+// (`Gesamtbetrag`, `Antragsdatum`, `Jahresmiete`). A forced-type lexicon key
+// of at least four characters matches as a compound head when no whole-word
+// key matches; this is the same morphological rule the label scorer applies
+// to value nouns, not a new vocabulary entry.
+//
 // Own-label date mask (#335, T389H). A printed `TT.MM.JJJJ` types a field as
 // `date` only when it belongs to the field's own label block:
 //  * the selected label text itself carries the mask; or
@@ -1456,10 +1471,19 @@ final class FieldTyping {
     if (label.position == FieldLabelPosition.above) {
       final _CaptionBlock? block = blockByLine[label.observationIndex];
       if (block != null && block.lineIndices.length > 1) {
+        // A wrapped caption is typed from its joined text: the value keyword
+        // may be split across the lines (`Monatlicher Be-` / `trag ...`).
+        // A stacked header keeps its per-cell anchor line, so a neutral
+        // `Geburtsort` line never inherits a `Geburtsdatum` type.
+        if (!block.wrapped && label.anchorText == null) {
+          return label;
+        }
         return _RankedLabel(
           observationIndex: label.observationIndex,
           text: block.text,
-          anchorText: label.anchorText ?? label.text,
+          anchorText: block.wrapped
+              ? block.text
+              : (label.anchorText ?? label.text),
           rect: label.rect,
           confidence: label.confidence,
           position: label.position,
@@ -2212,12 +2236,15 @@ final class FieldTyping {
           field,
           observations,
           claimedAnchors,
+          block.wrapped ? null : block.lineIndices.first,
         );
         claimedAnchors.add(anchorIndex);
         owned[index] = _RankedLabel(
           observationIndex: anchorIndex,
           text: text,
-          anchorText: observations[anchorIndex].text.trim(),
+          anchorText: block.wrapped
+              ? text
+              : observations[anchorIndex].text.trim(),
           rect: anchorRect,
           confidence: observations[block.anchorIndex].ocrConfidence,
           position: FieldLabelPosition.above,
@@ -2233,13 +2260,15 @@ final class FieldTyping {
   /// The reference anchor is the bottom line of a block, but a stacked table
   /// header may serve several cells: the nearest cell takes the bottom line
   /// and the next cell keeps the nearest remaining line. When every line is
-  /// already spent (a header over more rows than it has lines), the nearest
-  /// line overall is the conservative per-cell evidence.
+  /// already spent, [fallbackIndex] (the stacked header's top column-name
+  /// line) keeps later cells on the column's type; a wrapped block passes
+  /// null because it types from the joined text instead.
   static int _nearestHeaderAnchorLine(
     _CaptionBlock block,
     DisplayRect field,
     List<LabelObservation> observations,
     Set<int> claimed,
+    int? fallbackIndex,
   ) {
     final double fieldTop = field.y;
     int? nearestUnclaimed;
@@ -2262,7 +2291,7 @@ final class FieldTyping {
         nearestUnclaimed = index;
       }
     }
-    return nearestUnclaimed ?? nearestAny ?? block.anchorIndex;
+    return nearestUnclaimed ?? fallbackIndex ?? nearestAny ?? block.anchorIndex;
   }
 
   /// Whether label structure between a far header and its first cell
@@ -2506,6 +2535,48 @@ final class FieldTyping {
     return first.index.compareTo(second.index);
   }
 
+  /// Whether [chain] is one printed caption continued across its lines.
+  ///
+  /// Chaining decides the display unit; this decides the typing unit. A
+  /// continuation line starts lowercase, follows a hyphenated word, starts a
+  /// bullet/quote/parenthetical, or continues a connector. A stacked header
+  /// such as `Geburtsdatum,` over `Geburtsort` is two complete captions, even
+  /// though the shared block is displayed as one unit: the comma alone does
+  /// not continue across a new uppercase caption word.
+  static bool _isWrappedCaptionChain(List<_BlockLine> chain) {
+    for (int index = 1; index < chain.length; index++) {
+      if (!_isWrappedCaptionPair(chain[index - 1], chain[index])) {
+        return false;
+      }
+    }
+    return chain.length > 1;
+  }
+
+  static bool _isWrappedCaptionPair(_BlockLine upper, _BlockLine lower) {
+    final String top = upper.text.trimRight();
+    final String bottom = lower.text.trimLeft();
+    if (top.isEmpty || bottom.isEmpty) {
+      return false;
+    }
+    if (_endsWithDash(top) || _startsLowercase(bottom)) {
+      return true;
+    }
+    final String first = bottom.substring(0, 1);
+    if (_captionBulletStarts.contains(first) ||
+        _captionQuoteStarts.contains(first) ||
+        bottom.startsWith('(')) {
+      return true;
+    }
+    final List<String> words = top.split(RegExp(r'\s+'));
+    final String lastWord = words.last
+        .replaceAll(RegExp('$_softHyphen+\$'), '')
+        .toLowerCase();
+    if (_captionConnectors.contains(lastWord)) {
+      return true;
+    }
+    return _shortCentredCaptionHeading(upper, lower);
+  }
+
   static _CaptionBlock _makeCaptionBlock(List<_BlockLine> chain) {
     double x0 = chain.first.rect.x;
     double y0 = chain.first.rect.y;
@@ -2524,6 +2595,7 @@ final class FieldTyping {
       ]),
       rect: DisplayRect(x: x0, y: y0, width: x1 - x0, height: y1 - y0),
       anchorIndex: chain.last.index,
+      wrapped: _isWrappedCaptionChain(chain),
     );
   }
 
@@ -3430,6 +3502,17 @@ final class FieldTyping {
         index++;
         continue;
       }
+      // German compounds carry their type in the head (last component):
+      // `Gesamtbetrag`, `Antragsdatum`, `Jahresmiete`. Only a whole lexicon
+      // word is matched by the loop below; a compound head adds its key here.
+      final int wordEnd = _wordEnd(normalized, index);
+      final String word = normalized.substring(index, wordEnd);
+      if (!_lexemes.any((_Lexeme lexeme) => lexeme.normalized == word)) {
+        final String? head = _compoundHeadKey(word);
+        if (head != null && !keys.contains(head)) {
+          keys.add(head);
+        }
+      }
       _Lexeme? best;
       for (final _Lexeme lexeme in _lexemes) {
         if (best != null && lexeme.normalized.length < best.normalized.length) {
@@ -3457,6 +3540,41 @@ final class FieldTyping {
       }
     }
     return keys;
+  }
+
+  /// The end index of the word starting at [start].
+  static int _wordEnd(String normalized, int start) {
+    int end = start;
+    while (end < normalized.length && _isWordUnit(normalized.codeUnitAt(end))) {
+      end++;
+    }
+    return end;
+  }
+
+  /// The longest forced-type lexicon key that heads the compound [word].
+  ///
+  /// A key must be a proper suffix of the word and at least four characters
+  /// long; that keeps short neutral fragments (`ort`, `von`) and function
+  /// words out while matching printed value nouns (`betrag`, `datum`,
+  /// `miete`, `summe`). Neutral keys never force a type and are ignored.
+  static String? _compoundHeadKey(String word) {
+    String? best;
+    int bestLength = 0;
+    for (final _Lexeme lexeme in _lexemes) {
+      final int length = lexeme.normalized.length;
+      if (length < 4 || length >= word.length || length <= bestLength) {
+        continue;
+      }
+      if (keywordForcedType(lexeme.key) == null) {
+        continue;
+      }
+      if (!word.endsWith(lexeme.normalized)) {
+        continue;
+      }
+      best = lexeme.key;
+      bestLength = length;
+    }
+    return best;
   }
 
   static const int _combiningDiaeresis = 0x0308;
@@ -3705,6 +3823,7 @@ final class _CaptionBlock {
     required this.text,
     required this.rect,
     required this.anchorIndex,
+    required this.wrapped,
   });
 
   /// Observation indices in reading order (top to bottom).
@@ -3718,6 +3837,14 @@ final class _CaptionBlock {
 
   /// Observation index of the bottom line: the anchor for a field below.
   final int anchorIndex;
+
+  /// Whether every line is a typographic continuation of one printed caption.
+  ///
+  /// A wrapped caption may split a word or a phrase across lines, so its type
+  /// must be read from the joined text (`Monatlicher Be-` / `trag (in Euro)`).
+  /// A stack of independent captions (`Geburtsdatum,` / `Geburtsort`) is only
+  /// one display unit: each cell still types from its own anchor line.
+  final bool wrapped;
 }
 
 /// One OCR line considered by the caption block builder.

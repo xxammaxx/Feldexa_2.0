@@ -1111,11 +1111,12 @@ void main() {
       ),
     ]);
     // The printed `Geburtsdatum,` / `Geburtsort` stack is one caption block
-    // for ownership and display (FEX-DE-ASSIGNMENT-PORT), but each cell types
-    // from its own anchor line: the upper place cell stays `text`, the lower
-    // date cell stays `date`. The block text alone must not force one class.
+    // for the shared date cells, but each cell types from its own anchor line:
+    // the upper place cell keeps its neutral line and stays `text`, the lower
+    // date cell displays the block and stays `date`. The block text alone must
+    // not force one class.
     const String header = 'Geburtsdatum, Geburtsort';
-    expect(result.fields[0].labelText, header);
+    expect(result.fields[0].labelText, 'Geburtsort');
     expect(result.fields[0].proposedType, 'text');
     expect(result.fields[1].labelText, header);
     expect(result.fields[1].proposedType, 'date');
