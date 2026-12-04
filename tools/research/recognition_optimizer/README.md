@@ -18,7 +18,12 @@ pre-processing experiments, text normalization and error diagnosis.
 - `recognition_optimizer/schema.py` — shared dataclasses and box/IoU helpers.
 - `recognition_optimizer/io.py` — loaders for production run JSON, FEX-DE corpus GT and
   metrics GT.
-- `assignment/` — global label assignment (Hungarian/min-cost, multi-assignment aware).
+- `assignment/` — global label assignment across one page: pair-cost model
+  (geometry, ruled cells/columns, caption shape, OCR confidence, FEX-DE soft
+  tolerances) and a capacitated SciPy assignment with dummy nodes. Group/column
+  headers may label several fields; every other line labels at most one field.
+  `python -m recognition_optimizer.assignment.cli --pdf <form> --gt <gt.json>
+  --out <dir> [--reference <extract.json>]` writes assignments and metrics.
 - `preprocess/` — scan/photo experiments against the existing mask/text pipeline.
 - `textnorm/` — deterministic OCR post-processing with raw-evidence preservation.
 - `diagnostics/` — error classification.
