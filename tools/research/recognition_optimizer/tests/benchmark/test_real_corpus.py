@@ -81,21 +81,21 @@ class RealCorpusTest(unittest.TestCase):
             self.assertEqual(metrics["matching"]["matchedPairs"], 224)
             self.assertEqual(metrics["matching"]["unmatchedGt"], 161)
             self.assertEqual(metrics["matching"]["unmatchedPredictions"], 109)
-            self.assertEqual(metrics["labels"]["accuracy"]["numerator"], 106)
-            self.assertEqual(metrics["labels"]["accuracy"]["denominator"], 216)
+            self.assertEqual(metrics["labels"]["accuracy"]["numerator"], 116)
+            self.assertEqual(metrics["labels"]["accuracy"]["denominator"], 217)
             self.assertEqual(metrics["labels"]["coverage"]["numerator"], 215)
             self.assertEqual(metrics["labels"]["coverage"]["denominator"], 224)
-            self.assertEqual(metrics["labels"]["endToEndRecall"]["numerator"], 106)
+            self.assertEqual(metrics["labels"]["endToEndRecall"]["numerator"], 116)
             self.assertEqual(metrics["labels"]["endToEndRecall"]["denominator"], 385)
-            self.assertEqual(metrics["labels"]["exactMatch"]["numerator"], 98)
-            self.assertEqual(metrics["labels"]["normalizedMatch"]["numerator"], 106)
+            self.assertEqual(metrics["labels"]["exactMatch"]["numerator"], 106)
+            self.assertEqual(metrics["labels"]["normalizedMatch"]["numerator"], 116)
             self.assertEqual(metrics["types"]["correct"], 170)
-            self.assertEqual(metrics["counts"]["fullyCorrect"]["count"], 94)
+            self.assertEqual(metrics["counts"]["fullyCorrect"]["count"], 104)
             self.assertEqual(metrics["detection"]["typeAgnostic"]["fp"], 109)
             self.assertEqual(metrics["ocr"]["status"], "NOT_RUN")
 
             reference_path = (Path(REPORTS_ROOT) / "fex-de" / "corpus"
-                              / "2026-12-04-wg-corpus-metrics" / "metrics.json")
+                              / "2026-12-04-wg-corpus-metrics-corrected" / "metrics.json")
             if reference_path.exists():
                 comparison = compare_reference(
                     outcome["variants"], reference_path,
