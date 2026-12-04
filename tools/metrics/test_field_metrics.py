@@ -437,30 +437,84 @@ class FieldMetricsTest(unittest.TestCase):
             ],
         )
 
+    def assert_malformed(self, name):
+        path = FIXTURES / "malformed" / name
+        output = self.directory / f"{path.stem}.out.json"
+        result = subprocess.run(
+            [
+                DART,
+                "run",
+                str(TOOL),
+                "--run",
+                str(fixture("perfect.run.json")),
+                "--gt",
+                str(path),
+                "--output",
+                str(output),
+            ],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertFalse(output.exists(), f"{name} wrote output")
+        self.assertTrue(result.stderr.strip(), f"{name} was silent")
+        return result
+
+    def test_embedded_field_prediction_is_rejected(self):
+        result = self.assert_malformed("field-prediction.json")
+        self.assertIn("unknown key", result.stderr)
+        self.assertIn("prediction", result.stderr)
+
+    def test_embedded_document_run_is_rejected(self):
+        result = self.assert_malformed("document-run.json")
+        self.assertIn("unknown key", result.stderr)
+        self.assertIn("document", result.stderr)
+
+    def test_product_provenance_run_key_is_rejected(self):
+        result = self.assert_malformed("provenance-product-run.json")
+        self.assertIn("unknown key", result.stderr)
+        self.assertIn("provenance", result.stderr)
+
+    def test_page_product_predictions_are_rejected(self):
+        result = self.assert_malformed("page-product-predictions.json")
+        self.assertIn("unknown key", result.stderr)
+        self.assertIn("pages[0]", result.stderr)
+
     def test_malformed_gt_fails_closed(self):
         malformed = FIXTURES / "malformed"
         for path in sorted(malformed.glob("*.json")):
             with self.subTest(path=path.name):
-                output = self.directory / f"{path.stem}.out.json"
-                result = subprocess.run(
-                    [
-                        DART,
-                        "run",
-                        str(TOOL),
-                        "--run",
-                        str(fixture("perfect.run.json")),
-                        "--gt",
-                        str(path),
-                        "--output",
-                        str(output),
-                    ],
-                    cwd=str(ROOT),
-                    capture_output=True,
-                    text=True,
-                )
-                self.assertEqual(result.returncode, 2, result.stderr)
-                self.assertFalse(output.exists(), f"{path.name} wrote output")
-                self.assertTrue(result.stderr.strip(), f"{path.name} was silent")
+                self.assert_malformed(path.name)
+
+    # -- P3 regressions ----------------------------------------------------
+
+    def test_document_note_is_preserved(self):
+        data = read_json(fixture("perfect.gt.json"))
+        data["document"]["note"] = "vector-derived labels, reviewed by hand"
+        gt = self.directory / "document-note.gt.json"
+        gt.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        report = self.report(gt, fixture("perfect.run.json"))
+        self.assertEqual(
+            report["gt"]["document"]["note"],
+            "vector-derived labels, reviewed by hand",
+        )
+        self.assertEqual(report["gt"]["document"]["family"], "synthetic-form")
+
+    def test_label_accuracy_counts_matched_label_without_claim(self):
+        run = read_json(fixture("perfect.run.json"))
+        for prediction in run["suggestions"]:
+            if prediction["id"] == "p3":
+                del prediction["labelText"]
+        run_path = self.directory / "unlabeled-p3.run.json"
+        run_path.write_text(json.dumps(run, indent=2) + "\n", encoding="utf-8")
+        report = self.report(fixture("perfect.gt.json"), run_path)
+        # f3 has a GT label but is not label-required. The matched prediction
+        # makes no claim, so it is a wrong label assignment for accuracy and is
+        # outside the verifiable-claim denominator of normalized match.
+        self.assertRate(report["labels"]["accuracy"], 2 / 3, 2, 3)
+        self.assertRate(report["labels"]["normalizedMatch"], 1.0, 2, 2)
+        self.assertRate(report["labels"]["exactMatch"], 1.0, 2, 2)
 
 
 if __name__ == "__main__":

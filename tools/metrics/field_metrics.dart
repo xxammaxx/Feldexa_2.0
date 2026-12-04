@@ -63,6 +63,46 @@ const Set<String> _verificationMethods = <String>{
   'synthetic',
 };
 const Set<String> _provenanceKinds = <String>{'manual', 'vector', 'synthetic'};
+
+// Closed key sets for field GT v1, mirroring
+// `tools/metrics/gt/field-gt.v1.schema.json` (`additionalProperties: false`).
+// The runtime validator must reject unknown keys on every GT object so an
+// embedded product prediction can never pass as ground truth.
+const Set<String> _gtRootKeys = <String>{
+  'schemaVersion',
+  'suiteId',
+  'document',
+  'provenance',
+  'pages',
+  'fields',
+  'textLines',
+};
+const Set<String> _gtDocumentKeys = <String>{
+  'family',
+  'split',
+  'sourceSha256',
+  'fixtureSha256',
+  'note',
+};
+const Set<String> _gtProvenanceKeys = <String>{'kind', 'note'};
+const Set<String> _gtPageKeys = <String>{'index', 'width', 'height'};
+const Set<String> _gtTextLineKeys = <String>{'pageIndex', 'rect', 'text'};
+const Set<String> _gtFieldKeys = <String>{
+  'id',
+  'pageIndex',
+  'rect',
+  'type',
+  'labelRequired',
+  'label',
+  'labelRect',
+  'labelSpans',
+  'rowGroup',
+  'verification',
+};
+const Set<String> _gtVerificationKeys = <String>{'state', 'method', 'note'};
+const Set<String> _gtLabelSpanKeys = <String>{'text', 'rect'};
+const Set<String> _gtRectKeys = <String>{'x', 'y', 'width', 'height'};
+
 const List<String> _transitionCells = <String>[
   'correct->correct',
   'correct->wrong',
@@ -403,6 +443,7 @@ _LabelMetrics _labelMetrics({
   required List<_Pair> pairs,
   required List<String> rowGroups,
 }) {
+  int labeledMatches = 0;
   int verifiableClaims = 0;
   int accurate = 0;
   int exactMatches = 0;
@@ -437,11 +478,14 @@ _LabelMetrics _labelMetrics({
     final bool hasLabel = label != null && label.isNotEmpty;
     final bool correct =
         claim != null && hasLabel && _normalizedEquals(claim, label);
-    if (claim != null && hasLabel) {
-      verifiableClaims++;
+    if (hasLabel) {
+      labeledMatches++;
       if (correct) {
         accurate++;
       }
+    }
+    if (claim != null && hasLabel) {
+      verifiableClaims++;
       if (_whitespace(prediction.label!) == label) {
         exactMatches++;
       }
@@ -503,7 +547,11 @@ _LabelMetrics _labelMetrics({
       : 2 * precisionValue * recallValue / (precisionValue + recallValue);
 
   return _LabelMetrics(
-    accuracy: _rate(accurate, verifiableClaims),
+    // Accuracy is measured on every matched pair whose GT field has label
+    // text: a matched field that the run leaves unlabeled is still a wrong
+    // label assignment. Normalized Match stays limited to verifiable claims
+    // (both sides have text), so the two rates differ when a claim is absent.
+    accuracy: _rate(accurate, labeledMatches),
     coverage: _rate(coverageNumerator, coverageDenominator),
     endToEndRecall: recallRate,
     precision: precisionRate,
@@ -1350,6 +1398,7 @@ _GtDocument _parseFieldGroundTruth(Map<String, Object?> root) {
       );
     }
   }
+  _rejectUnknownKeys(root, 'GT', _gtRootKeys);
   final int schemaVersion = _int(root['schemaVersion'], 'schemaVersion');
   if (schemaVersion != 1) {
     throw _InputError(
@@ -1358,6 +1407,7 @@ _GtDocument _parseFieldGroundTruth(Map<String, Object?> root) {
   }
   final String suiteId = _nonEmptyString(root['suiteId'], 'suiteId');
   final Map<String, Object?> document = _map(root['document'], 'document');
+  _rejectUnknownKeys(document, 'document', _gtDocumentKeys);
   final String family = _nonEmptyString(document['family'], 'document.family');
   final String split = _nonEmptyString(document['split'], 'document.split');
   final String sourceSha256 = _sha256(
@@ -1376,10 +1426,14 @@ _GtDocument _parseFieldGroundTruth(Map<String, Object?> root) {
       'document.fixtureSha256',
     );
   }
+  if (document['note'] != null) {
+    normalizedDocument['note'] = _string(document['note'], 'document.note');
+  }
   final Map<String, Object?> provenance = _map(
     root['provenance'],
     'provenance',
   );
+  _rejectUnknownKeys(provenance, 'provenance', _gtProvenanceKeys);
   final String kind = _nonEmptyString(provenance['kind'], 'provenance.kind');
   if (!_provenanceKinds.contains(kind)) {
     throw _InputError(
@@ -1404,6 +1458,7 @@ _GtDocument _parseFieldGroundTruth(Map<String, Object?> root) {
   final Map<int, _Page> pages = <int, _Page>{};
   for (int index = 0; index < rawPages.length; index++) {
     final Map<String, Object?> raw = _map(rawPages[index], 'pages[$index]');
+    _rejectUnknownKeys(raw, 'pages[$index]', _gtPageKeys);
     final int pageIndex = _int(raw['index'], 'pages[$index].index');
     if (pageIndex < 0) {
       throw _InputError('pages[$index].index must be >= 0');
@@ -1427,6 +1482,7 @@ _GtDocument _parseFieldGroundTruth(Map<String, Object?> root) {
       rawTextLines[index],
       'textLines[$index]',
     );
+    _rejectUnknownKeys(raw, 'textLines[$index]', _gtTextLineKeys);
     final int pageIndex = _int(raw['pageIndex'], 'textLines[$index].pageIndex');
     final _Page? page = pages[pageIndex];
     if (page == null) {
@@ -1449,6 +1505,7 @@ _GtDocument _parseFieldGroundTruth(Map<String, Object?> root) {
   for (int index = 0; index < rawFields.length; index++) {
     final String path = 'fields[$index]';
     final Map<String, Object?> raw = _map(rawFields[index], path);
+    _rejectUnknownKeys(raw, path, _gtFieldKeys);
     final String id = _nonEmptyString(raw['id'], '$path.id');
     if (!ids.add(id)) {
       throw _InputError('duplicate field id "$id"');
@@ -1486,6 +1543,11 @@ _GtDocument _parseFieldGroundTruth(Map<String, Object?> root) {
           spans[span],
           '$path.labelSpans[$span]',
         );
+        _rejectUnknownKeys(
+          rawSpan,
+          '$path.labelSpans[$span]',
+          _gtLabelSpanKeys,
+        );
         _nonEmptyString(rawSpan['text'], '$path.labelSpans[$span].text');
         _readRect(rawSpan['rect'], '$path.labelSpans[$span].rect', page);
       }
@@ -1498,6 +1560,7 @@ _GtDocument _parseFieldGroundTruth(Map<String, Object?> root) {
       raw['verification'],
       '$path.verification',
     );
+    _rejectUnknownKeys(verification, '$path.verification', _gtVerificationKeys);
     final String state = _nonEmptyString(
       verification['state'],
       '$path.verification.state',
@@ -1732,6 +1795,7 @@ _Box _readPredictionRect(Object? value, String path) {
 
 _Box _readRect(Object? value, String path, _Page page) {
   final Map<String, Object?> rect = _map(value, path);
+  _rejectUnknownKeys(rect, path, _gtRectKeys);
   final double x = _num(rect['x'], '$path.x');
   final double y = _num(rect['y'], '$path.y');
   final double width = _positiveNumber(rect['width'], '$path.width');
@@ -1772,6 +1836,22 @@ Map<String, Object?> _readJsonObject(String path) {
     throw _InputError('$path must contain a JSON object');
   }
   return decoded.cast<String, Object?>();
+}
+
+/// Rejects any key that the closed field GT v1 schema does not declare.
+void _rejectUnknownKeys(
+  Map<String, Object?> map,
+  String path,
+  Set<String> allowed,
+) {
+  for (final String key in map.keys) {
+    if (!allowed.contains(key)) {
+      throw _InputError(
+        '$path contains unknown key "$key"; field GT v1 is closed and must not '
+        'carry product predictions or other undeclared keys',
+      );
+    }
+  }
 }
 
 Map<String, Object?> _map(Object? value, String name) {

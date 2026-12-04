@@ -104,6 +104,15 @@ Contract:
 | `fields[].verification.method` | `manual`, `vector` or `synthetic` |
 | `textLines[]` | optional page text lines for OCR CER/WER |
 
+Every GT object is closed exactly like the committed schema
+(`additionalProperties: false`): the root, `document`, `provenance`, each
+`pages[]` entry, each `textLines[]` entry, each `fields[]` entry, each label
+rect/span, each `verification` object and each rect object reject unknown
+keys. An unknown key anywhere exits 2 and writes no output file. In
+particular `fields[].prediction`, `document.run`, `provenance.productRun` and
+`pages[].productPredictions` are rejected even though none of them is a root
+key.
+
 Fail-closed validation also rejects: an unknown schema version, a root
 `suggestions`/`predictions`/`run` key (a GT must not embed product output),
 duplicate ids, undeclared page indexes, rectangles outside their page,
@@ -126,12 +135,15 @@ transition matrix. No type, label or id influences matching.
 ## Metric definitions
 
 `M` = matched pairs. `C` = matched pairs where the prediction makes a label
-claim (non-empty after whitespace collapse). `V` = claims in `C` whose GT
-field has label text (the verifiable claims). `L` = GT fields with
-`labelRequired = true`. All rates print `value`, `numerator`, `denominator`;
-a zero denominator reports `0.0`.
+claim (non-empty after whitespace collapse). `A` = matched pairs whose GT
+field has label text (whether or not the prediction claims anything).
+`V` = claims in `C` whose GT field has label text (the verifiable claims,
+`V ⊆ A`). `L` = GT fields with `labelRequired = true`. All rates print
+`value`, `numerator`, `denominator`; a zero denominator reports `0.0`.
 
-1. **Label Accuracy** = normalized-correct claims / `V`.
+1. **Label Accuracy** = normalized-correct claims / `A`. A matched GT field
+   with label text whose prediction makes no claim counts as a wrong label
+   assignment, so accuracy cannot be raised by staying silent.
 2. **Label Coverage** = matched `labelRequired` GT fields with a claim /
    matched `labelRequired` GT fields (both counts emitted).
 3. **End-to-End Label Recall** = normalized-correct matched `labelRequired`
@@ -165,7 +177,13 @@ a zero denominator reports `0.0`.
 
 A label claim with a different normalized text is wrong. A claim on a GT
 field without label text is not verifiable and only lowers Label Precision;
-it does not enter Accuracy, Exact Match or Normalized Match.
+it does not enter `A`, `V`, Exact Match or Normalized Match. On the committed
+synthetic fixtures every matched labeled GT field carries a claim, so Label
+Accuracy and Normalized Label Match print the same number; the definitions
+diverge only when a matched labeled field has no claim (accuracy counts that
+as wrong, normalized match excludes it). The dedicated regression test
+`test_label_accuracy_counts_matched_label_without_claim` pins that
+difference.
 
 ### Row groups and ambiguous claims
 
@@ -176,6 +194,13 @@ count matched GT fields (label-required or not) in the same page and row
 group that receive the same normalized label. `count` is the number of extra
 claims (claims beyond the first in each group); the group's field ids are
 listed. Its rate uses every matched claim as the denominator.
+
+An unmatched prediction has no GT field and therefore no GT row group, so it
+is not counted as an ambiguous claim even when its label repeats a matched
+field's label. That exclusion is deliberate: a row group is a GT-derived
+grouping and guessing one for a false positive would mix detection and label
+evidence. Unmatched predictions stay visible in
+`counts.falsePredictions` and `matching.unmatchedPredictions`.
 
 ### Label normalization (exact)
 
@@ -240,8 +265,9 @@ byte-identical output (covered by
 Committed synthetic fixtures live in `tools/metrics/testdata/field_metrics/`:
 perfect, empty, all-wrong, duplicates/ambiguity, transition (all nine cells
 plus an unmatched baseline prediction), OCR, geometry, exact-vs-normalized
-labels, the checkbox GT v2 adapter, an optional-label ambiguity case and twelve
-malformed GT files. No corpus
+labels, the checkbox GT v2 adapter, an optional-label ambiguity case and
+nineteen malformed GT files (including embedded field/document/provenance/page
+product keys and unknown keys on rect, label span and verification objects). No corpus
 PDF and no personal data are used.
 
 ```sh
