@@ -540,7 +540,7 @@ void main() {
         'p1-betrag-1': 'text/Meldebescheinigung',
         'p1-betrag-2': 'text/Beglaubigung einer Kopie',
         'p1-betrag-3': 'text/Versand mit Rückumschlag',
-        'p1-betrag-4': 'text/Summe',
+        'p1-betrag-4': 'number/Summe',
         'p1-zahlung-bar': 'checkbox/Barzahlung',
         'p1-zahlung-ueberweisung': 'checkbox/Überweisung',
         'p1-ort': 'text/Ort',

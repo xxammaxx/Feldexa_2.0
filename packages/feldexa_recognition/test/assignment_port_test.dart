@@ -78,6 +78,31 @@ SyntheticFormPage _householdTablePage() => _page()
   ..fillRectPt(170.625, 133.5, 84.25, 22.375, _white)
   ..fillRectPt(170.625, 163.0, 84.25, 22.375, _white);
 
+/// A five-row page-2 birth column under the stacked header.
+SyntheticFormPage _householdDateColumnPage() => _page()
+  ..fillRectPt(170.625, 104.0, 84.25, 14.75, _white)
+  ..fillRectPt(170.625, 133.5, 84.25, 22.375, _white)
+  ..fillRectPt(170.625, 163.0, 84.25, 22.375, _white)
+  ..fillRectPt(170.625, 193.0, 84.25, 22.375, _white)
+  ..fillRectPt(170.625, 223.0, 84.25, 22.375, _white);
+
+/// Two amount cells under a single `Gesamtbetrag in Euro` column header.
+SyntheticFormPage _amountTablePage() => _page()
+  ..fillRectPt(453.5, 638.875, 94.0, 37.5, _white)
+  ..fillRectPt(453.5, 744.375, 94.0, 37.375, _white);
+
+/// The same amount column with the real page-4 row's checkbox option above
+/// the first amount cell, so a neutral same-position sibling competes.
+SyntheticFormPage _amountRowOptionPage() =>
+    _amountTablePage()..fillRectPt(459.62, 611.5, 8.62, 8.62, _white);
+
+/// Two amount boxes under a wrapped `Monatlicher Betrag` header, with a
+/// same-row checkbox option to the right.
+SyntheticFormPage _monthlyAmountOptionPage() => _page()
+  ..fillRectPt(468.25, 668.375, 79.25, 34.25, _white)
+  ..fillRectPt(468.25, 703.375, 79.25, 36.0, _white)
+  ..fillRectPt(560.0, 650.0, 8.25, 8.625, _white);
+
 /// The real page-2 birth block: the place cell sits above the date cell.
 SyntheticFormPage _birthBlockPage() => _page()
   ..fillRectPt(170.625, 104.0, 84.25, 14.75, _white)
@@ -144,24 +169,20 @@ void main() {
       _label('Geburtsdatum,', date),
       _label('Geburtsort', place),
     ]);
-    for (final FieldAssignment assignment in result.fields) {
+    // The place cell owns the neutral `Geburtsort` line and keeps it for
+    // display; the date cells share the block label and type from the column's
+    // date line.
+    expect(result.fields[0].labelText, 'Geburtsort');
+    expect(result.fields[0].proposedType, 'text');
+    for (final FieldAssignment assignment in result.fields.skip(1)) {
       expect(
         assignment.labelText,
         'Geburtsdatum, Geburtsort',
         reason: assignment.id,
       );
       expect(assignment.ambiguousLabel, isFalse, reason: assignment.id);
+      expect(assignment.proposedType, 'date', reason: assignment.id);
     }
-    // Each cell types from its nearest unclaimed block line: the first row is
-    // the neutral `Geburtsort`, the next takes `Geburtsdatum,`, and the third
-    // has no line left (conservative neutral = text).
-    expect(
-      <String?>[
-        for (final FieldAssignment assignment in result.fields)
-          assignment.proposedType,
-      ],
-      <String?>['text', 'date', 'text'],
-    );
   });
 
   test(
@@ -183,17 +204,13 @@ void main() {
           DisplayRect(x: 175.58, y: 76.807, width: 37.844, height: 7.437),
         ),
       ]);
-      // The block is one owned/displayed label unit on both cells ...
+      // The place cell keeps the neutral line it owns; the date cell displays
+      // the shared block while typing from its own date line (P2-2).
+      expect(result.fields[0].labelText, 'Geburtsort');
+      expect(result.fields[1].labelText, 'Geburtsdatum, Geburtsort');
       for (final FieldAssignment assignment in result.fields) {
-        expect(
-          assignment.labelText,
-          'Geburtsdatum, Geburtsort',
-          reason: assignment.id,
-        );
         expect(assignment.ambiguousLabel, isFalse, reason: assignment.id);
       }
-      // ... but the place cell is typed from its own nearest line, not from the
-      // date keyword elsewhere in the block (P2-2).
       expect(result.fields[0].proposedType, 'text');
       expect(
         result.fields[0].addedCues,
@@ -430,5 +447,120 @@ void main() {
       expect(reverse[index].labelPosition, forward[index].labelPosition);
       expect(reverse[index].proposedType, forward[index].proposedType);
     }
+  });
+
+  test('regression: every date cell under the household header types date', () {
+    final List<FormFieldCandidate> fields = _fields(_householdDateColumnPage())
+      ..sort(
+        (FormFieldCandidate a, FormFieldCandidate b) =>
+            a.rect.y.compareTo(b.rect.y),
+      );
+    expect(fields, hasLength(5));
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      _label(
+        'Geburtsdatum,',
+        DisplayRect(x: 175.58, y: 67.667, width: 53.025, height: 7.437),
+      ),
+      _label(
+        'Geburtsort',
+        DisplayRect(x: 175.58, y: 76.787, width: 37.844, height: 7.437),
+      ),
+    ]);
+    // The place cell owns the neutral line; every date cell below it types
+    // date from the column's date line, not from the nearest place line.
+    expect(result.fields.first.labelText, 'Geburtsort');
+    expect(result.fields.first.proposedType, 'text');
+    for (final FieldAssignment assignment in result.fields.skip(1)) {
+      expect(assignment.labelText, 'Geburtsdatum, Geburtsort');
+      expect(assignment.proposedType, 'date', reason: assignment.id);
+      expect(assignment.addedCues, contains('keyword_geburtsdatum'));
+    }
+  });
+
+  test('regression: a compound amount header types the cells number', () {
+    final List<FormFieldCandidate> fields = _fields(_amountTablePage())
+      ..sort(
+        (FormFieldCandidate a, FormFieldCandidate b) =>
+            a.rect.y.compareTo(b.rect.y),
+      );
+    expect(fields, hasLength(2));
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      _label(
+        'Gesamtbetrag in Euro',
+        DisplayRect(x: 458.35, y: 631.287, width: 83.737, height: 7.437),
+      ),
+    ]);
+    for (final FieldAssignment assignment in result.fields) {
+      expect(assignment.labelText, 'Gesamtbetrag in Euro');
+      expect(assignment.proposedType, 'number', reason: assignment.id);
+      expect(assignment.addedCues, contains('keyword_betrag'));
+    }
+  });
+
+  test('regression: a neutral option above an amount cell keeps it number', () {
+    final List<FormFieldCandidate> fields = _fields(_amountRowOptionPage())
+      ..sort(
+        (FormFieldCandidate a, FormFieldCandidate b) =>
+            a.rect.y.compareTo(b.rect.y),
+      );
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      // The real page-4 row prints `ja`/`nein` option words above the amount
+      // column. The neutral sibling is evidence but no type claim.
+      _label('ja', DisplayRect(x: 472.2, y: 611.5, width: 7.0, height: 8.0)),
+      _label(
+        'Gesamtbetrag in Euro',
+        DisplayRect(x: 458.35, y: 631.287, width: 83.737, height: 7.437),
+      ),
+    ]);
+    final List<FieldAssignment> amounts = result.fields
+        .where((FieldAssignment field) => field.kind != FormFieldKind.checkbox)
+        .toList();
+    expect(amounts, hasLength(2));
+    for (final FieldAssignment assignment in amounts) {
+      expect(
+        assignment.labelText,
+        'Gesamtbetrag in Euro',
+        reason: assignment.id,
+      );
+      expect(assignment.proposedType, 'number', reason: assignment.id);
+      expect(assignment.addedCues, contains('keyword_betrag'));
+    }
+  });
+
+  test('regression: a wrapped amount header types its cells number', () {
+    final List<FormFieldCandidate> fields = _fields(_monthlyAmountOptionPage())
+      ..sort(
+        (FormFieldCandidate a, FormFieldCandidate b) =>
+            a.rect.y.compareTo(b.rect.y),
+      );
+    expect(fields.length, greaterThanOrEqualTo(2));
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      _label(
+        'Monatlicher Be-',
+        DisplayRect(x: 473.26, y: 620.0, width: 57.48, height: 7.437),
+      ),
+      _label(
+        'trag (in Euro)',
+        DisplayRect(x: 473.26, y: 629.12, width: 48.137, height: 7.437),
+      ),
+      _label('nein', DisplayRect(x: 570.0, y: 650.0, width: 18.0, height: 8.0)),
+    ]);
+    final List<FieldAssignment> amounts = result.fields
+        .where((FieldAssignment field) => field.kind != FormFieldKind.checkbox)
+        .toList();
+    expect(amounts, hasLength(2));
+    for (final FieldAssignment assignment in amounts) {
+      expect(
+        assignment.labelText,
+        'Monatlicher Betrag (in Euro)',
+        reason: assignment.id,
+      );
+      expect(assignment.proposedType, 'number', reason: assignment.id);
+    }
+    final FieldAssignment checkbox = result.fields.singleWhere(
+      (FieldAssignment field) => field.kind == FormFieldKind.checkbox,
+    );
+    expect(checkbox.labelText, 'nein');
+    expect(checkbox.proposedType, 'checkbox');
   });
 }
