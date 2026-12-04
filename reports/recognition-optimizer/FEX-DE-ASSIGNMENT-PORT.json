@@ -84,7 +84,7 @@
       "tests": 19,
       "result": "OK"
     },
-    "analyze": "dart analyze on all changed files: No issues found",
+    "analyze": "flutter analyze (whole workspace): No issues found (78.3 s); dart analyze on all changed files: No issues found",
     "format": "dart format --set-exit-if-changed: 4 files, 0 changed"
   },
   "metricsExpectation": {

@@ -138,13 +138,12 @@ cutover suite stays green.
 | Recognition suite (`packages/feldexa_recognition`) | 586/586 pass |
 | Application suite (`packages/feldexa_application`) | 224/224 pass |
 | Repository guards (`python3 -m unittest discover -s tools/repo`) | 19 tests, OK |
+| Analyzer (`flutter analyze`, whole workspace) | No issues found (78.3 s) |
 | Analyzer (`dart analyze` on all changed files) | No issues found |
 | Formatter (`dart format --set-exit-if-changed`) | 4 files, 0 changed |
 
-`flutter analyze` over the whole workspace was started twice but was starved
-by unrelated host I/O contention (long-running read-only searches in sibling
-worktrees); the scoped `dart analyze` covers every changed file and reports no
-issues.
+`flutter analyze` over the whole workspace reports no issues; the scoped
+`dart analyze` of every changed file also reports no issues.
 
 ## 6. Metrics expectation
 
@@ -176,6 +175,5 @@ reports/recognition-optimizer/FEX-DE-ASSIGNMENT-PORT.json
 
 ## 8. Blockers
 
-None for the port or the host-VM gates. The whole-workspace `flutter analyze`
-run is the only environment-limited check; it is replaced by a clean scoped
-`dart analyze` of every changed file.
+None for the port or the host-VM gates. Recognition, application, repo guards,
+whole-workspace analyze and format are all green. The parent runs the E2E.
