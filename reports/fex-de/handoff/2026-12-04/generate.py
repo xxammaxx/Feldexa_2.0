@@ -1,38 +1,41 @@
 #!/usr/bin/env python3
-"""Deterministic generator for the FEX-DE visual handoff package (2026-12-04).
+"""Deterministic generator for the corrected FEX-DE visual handoff package.
 
-Rebuilds every file in this directory from frozen run artifacts and the
-committed FEX-DE field GT:
+Evidence base (no product prediction is treated as ground truth):
+  * the frozen product run reports/t403/run-20261204-fex-de-04-refix2;
+  * the exact fixture PDF that run consumed, sha256 57f4f3f9...;
+  * checkbox ground truth v2 (202 vector squares) committed for that fixture;
+  * the official scorer's label association: pdftotext -bbox-layout on the
+    fixture PDF, nearest text-layer line per suggestion, same fold/containment
+    rules as tools/metrics/wohngeld_qualification.dart.
 
-  * images/wohngeld-pN.png      product overlay vs GT, page N (1-based)
-  * images/bafoeg-p1-gt-only.png  GT-only page, no product run (BLOCKED_GT)
-  * index.html                  static report, no JavaScript, no server
-  * summary.pdf                 two-page printable summary (reportlab)
-  * manifest.json               provenance, metrics, hashes, checks, NOT_RUN
+Colours:
+  green  = checkbox square matched at IoU >= 0.5 and its label agrees with the
+           PDF text layer;
+  red    = a GT square has no checkbox detection, or the matched detection's
+           label disagrees with the text layer;
+  yellow = checkbox matched, but the label has no text-layer source or no label
+           claim at all (unverified);
+  blue   = detected boundary with no independent field GT (all non-checkbox
+           suggestions); neutral, never a success claim.
 
-The colour decision is derived only from the GT comparison: green = matched
-and label correct, yellow = matched but GT-ambiguous / alternative GT label,
-red = matched with wrong label or GT field with no detection, blue = detection
-without a GT counterpart (neutral extra). No product prediction is used as GT.
+The previous package mapped a different Wohngeld edition's 385-field GT onto
+this fixture. That evidence is not used here.
 
-Requirements: Python 3.11+, Pillow, reportlab, poppler-utils (pdftoppm,
-pdfinfo). No network access. Usage:
-
-  python3 generate.py [--package-commit <sha>]
-
-Run from any directory; default input paths point at this host's
-run-tscn02hu workspace.
+Usage: python3 generate.py
+No network. Host tools: pdftoppm, pdfinfo, pdftotext (poppler-utils).
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import json
+import math
 import re
 import subprocess
 import sys
 import tempfile
-import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -49,46 +52,33 @@ WORKSPACE = WORKTREE.parents[1]
 DATE = "2026-12-04"
 BRANCH = "fex-de-visual-handoff"
 BASE_COMMIT = "d92ab9872d00655537d2da83142077c58adf7a5a"
-BASELINE_COMMIT = "2eda310227e01b2c7e99a7bbacbdde467c7ee1a8"
-CURRENT_RUN_COMMIT = "b5f79288c3789f4e9cc0673a06478333d85878e4"
-CURRENT_CODE_COMMIT = "a2901d2bc10719587da8df13da32b8948c1b6166"
-FEX_DE_03_FIX_COMMIT = "433e009a85f84538436f61197debba4137382e94"
+GENERATION_HEAD = "e0e59d4705889e5ba07fef9d15a0c1f5440779ec"
 
-DEFAULT_BASELINE_RUN = (
-    WORKSPACE / "reports/t403/run-20261204-fex-de-04-refix2/wohngeld-run.json"
+RUN_DIR = WORKSPACE / "reports/t403/run-20261204-fex-de-04-refix2"
+RUN_JSON = RUN_DIR / "wohngeld-run.json"
+RUN_PDF = RUN_DIR / "Wohngeldantrag.pdf"
+RUN_QUALIFICATION = RUN_DIR / "wohngeld-qualification.json"
+COMPARISON_RUN_DIR = WORKSPACE / "reports/t403/run-20261204-fex-de-03-layout-final"
+CHECKBOX_GT = (
+    WORKTREE
+    / "specs/001-scanned-form-workflow/reports/artifacts/2026-12-03-t403-gt-v2/checkbox-gt-v2-corrected.json"
 )
-DEFAULT_CURRENT_RUN = (
-    WORKSPACE / "reports/t403/run-20261204-fex-de-03-layout-final/wohngeld-run.json"
-)
-DEFAULT_GT_DIR = (
+BAFOEG_GT = (
     WORKSPACE
-    / "worktrees/fex-de-corpus-gt/specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt"
+    / "worktrees/fex-de-corpus-gt/specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt/development/bafoeg-formblatt-1.json"
 )
-DEFAULT_CHECKBOX_GT = (
-    WORKSPACE
-    / "repo/specs/001-scanned-form-workflow/reports/artifacts/2026-12-03-t403-gt-v2/checkbox-gt-v2-corrected.json"
-)
-DEFAULT_METRICS_DIR = WORKSPACE / "worktrees/fex-de-metrics/tools/metrics"
-DEFAULT_WOHNGELD_PDF = DEFAULT_CURRENT_RUN.parent / "Wohngeldantrag.pdf"
-DEFAULT_BAFOEG_PDF = WORKSPACE / "corpus/fex-de/bafoeg/bafoeg-formblatt-1.pdf"
+BAFOEG_PDF = WORKSPACE / "corpus/fex-de/bafoeg/bafoeg-formblatt-1.pdf"
+
+WRONG_GT_SHA = "35a760c0c3b4a6ab5b97e6e1a93310b01e0400c21c23af45f243e24c6970cfb2"
+FIXTURE_SHA = "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463"
 
 GREEN = (26, 127, 55)
 RED = (207, 34, 46)
-YELLOW = (191, 135, 0)
+YELLOW = (154, 103, 0)
 BLUE = (9, 105, 218)
 GREY = (110, 118, 129)
 INK = (31, 35, 40)
 PAPER = (255, 255, 255)
-
-TYPE_FAMILY = {
-    "checkbox": "checkbox",
-    "radio": "checkbox",
-    "text": "text",
-    "multiline": "text",
-    "date": "text",
-    "number": "text",
-    "signature": "text",
-}
 
 FONT_CANDIDATES = (
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -96,13 +86,6 @@ FONT_CANDIDATES = (
     "/usr/share/fonts/noto/NotoSans-Regular.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
 )
-
-
-def find_font(size: int) -> ImageFont.FreeTypeFont:
-    for candidate in FONT_CANDIDATES:
-        if Path(candidate).exists():
-            return ImageFont.truetype(candidate, size)
-    return ImageFont.load_default()
 
 
 def sha256_file(path: Path) -> str:
@@ -113,185 +96,270 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def normalize_label(text):
-    if text is None:
-        return None
-    text = re.sub(r"\s+", " ", text).strip().lower()
-    text = text.replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
-    text = re.sub(r"[^\w]", " ", text, flags=re.UNICODE)
-    text = re.sub(r"\s+", " ", text).strip()
-    return text
+def find_font(size: int) -> ImageFont.FreeTypeFont:
+    for candidate in FONT_CANDIDATES:
+        if Path(candidate).exists():
+            return ImageFont.truetype(candidate, size)
+    return ImageFont.load_default()
 
 
-def iou(a, b):
-    ax, ay, aw, ah = a
-    bx, by, bw, bh = b
-    x1, y1 = max(ax, bx), max(ay, by)
-    x2, y2 = min(ax + aw, bx + bw), min(ay + ah, by + bh)
-    iw, ih = max(0.0, x2 - x1), max(0.0, y2 - y1)
-    inter = iw * ih
-    union = aw * ah + bw * bh - inter
+def fold(value: str) -> str:
+    return (
+        value.lower()
+        .replace("ä", "ae")
+        .replace("ö", "oe")
+        .replace("ü", "ue")
+        .replace("ß", "ss")
+    )
+
+
+def box_of_suggestion(suggestion: dict) -> tuple[float, float, float, float]:
+    rect = suggestion["rect"]
+    return (
+        float(rect["x"]),
+        float(rect["y"]),
+        float(rect["x"]) + float(rect["width"]),
+        float(rect["y"]) + float(rect["height"]),
+    )
+
+
+def box_of_gt(gt: dict) -> tuple[float, float, float, float]:
+    bbox = gt["bbox"]
+    return (float(bbox[0]), float(bbox[1]), float(bbox[2]), float(bbox[3]))
+
+
+def iou(a, b) -> float:
+    x0 = max(a[0], b[0])
+    y0 = max(a[1], b[1])
+    x1 = min(a[2], b[2])
+    y1 = min(a[3], b[3])
+    inter = max(0.0, x1 - x0) * max(0.0, y1 - y0)
+    if inter <= 0:
+        return 0.0
+    union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter
     return inter / union if union > 0 else 0.0
 
 
-def gt_box(field):
-    rect = field["rect"]
-    return (rect["xPt"], rect["yPt"], rect["widthPt"], rect["heightPt"])
+def read_text_layer(pdf_path: Path):
+    """pdftotext -bbox-layout, parsed exactly like the Dart scorer."""
+    result = subprocess.run(
+        ["pdftotext", "-bbox-layout", "-enc", "UTF-8", str(pdf_path), "-"],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    page_pattern = re.compile(r'<page width="([0-9.]+)" height="([0-9.]+)">(.*?)</page>', re.S)
+    line_pattern = re.compile(
+        r'<line xMin="([0-9.]+)" yMin="([0-9.]+)" xMax="([0-9.]+)" yMax="([0-9.]+)">(.*?)</line>',
+        re.S,
+    )
+    word_pattern = re.compile(r"<word[^>]*>(.*?)</word>", re.S)
+    lines = []
+    for page_index, page_match in enumerate(page_pattern.finditer(result.stdout)):
+        for line_match in line_pattern.finditer(page_match.group(3)):
+            text = " ".join(
+                html.unescape(word) for word in word_pattern.findall(line_match.group(5))
+            ).strip()
+            if text:
+                lines.append(
+                    (
+                        page_index,
+                        float(line_match.group(1)),
+                        float(line_match.group(2)),
+                        float(line_match.group(3)),
+                        float(line_match.group(4)),
+                        text,
+                    )
+                )
+    if not lines:
+        raise SystemExit("pdftotext returned no text layer")
+    return lines
 
 
-def pred_box(suggestion):
-    rect = suggestion["rect"]
-    return (rect["x"], rect["y"], rect["width"], rect["height"])
+def label_distance(field_box, line) -> float:
+    _, x0, y0, x1, y1, _ = line
+    fx0, fy0, fx1, fy1 = field_box
+    overlaps_v = y1 >= fy0 - 4 and y0 <= fy1 + 4
+    overlaps_h = x1 >= fx0 - 4 and x0 <= fx1 + 4
+    if overlaps_v and overlaps_h:
+        return 0.0
+    if y1 <= fy0 + 4:
+        gap_y = max(0.0, fy0 - y1)
+        gap_x = fx0 - x1 if x1 < fx0 else (x0 - fx1 if x0 > fx1 else 0.0)
+        return gap_y + gap_x * 0.25
+    if x1 <= fx0 + 4:
+        gap_x = max(0.0, fx0 - x1)
+        gap_y = fy0 - y1 if y1 < fy0 else (y0 - fy1 if y0 > fy1 else 0.0)
+        return gap_x + gap_y * 0.25
+    dx = max(0.0, max(fx0 - x1, x0 - fx1))
+    dy = max(0.0, max(fy0 - y1, y0 - fy1))
+    return math.sqrt(dx * dx + dy * dy)
 
 
-def match_fields(gt_fields, suggestions, min_iou=0.5):
-    candidates = []
-    for gi, field in enumerate(gt_fields):
-        gb = gt_box(field)
-        for si, suggestion in enumerate(suggestions):
-            if suggestion["pageIndex"] != field["pageIndex"]:
-                continue
-            value = iou(gb, pred_box(suggestion))
-            if value >= min_iou:
-                candidates.append((value, gi, si))
-    candidates.sort(key=lambda row: (-row[0], row[1], row[2]))
-    used_gt, used_pred, matched = set(), set(), []
-    for value, gi, si in candidates:
-        if gi in used_gt or si in used_pred:
+def match_label(suggestion: dict, lines):
+    """Official scorer label association. Returns (status, nearest_text, distance)."""
+    label = suggestion.get("labelText")
+    if not label:
+        return "notLabeled", None, None
+    folded = fold(label).strip()
+    if not folded:
+        return "notLabeled", None, None
+    page = suggestion["pageIndex"]
+    field_box = box_of_suggestion(suggestion)
+    nearest = None
+    nearest_distance = float("inf")
+    for line in lines:
+        if line[0] != page:
             continue
-        used_gt.add(gi)
-        used_pred.add(si)
-        matched.append((gi, si, value))
-    matched.sort()
-    return matched, used_gt, used_pred
+        distance = label_distance(field_box, line)
+        if distance < nearest_distance:
+            nearest_distance = distance
+            nearest = line
+    if nearest is None or nearest_distance > 140:
+        return "noSource", None, nearest_distance
+    source = fold(nearest[5]).strip()
+    if source == folded or (len(source) >= 3 and source in folded) or (len(folded) >= 3 and folded in source):
+        return "matched", nearest[5], nearest_distance
+    joined = " ".join(
+        line[5]
+        for line in lines
+        if line[0] == page
+        and abs(line[2] - nearest[4]) < 6
+        and line[1] <= nearest[3] + 4
+        and line[3] >= nearest[1] - 4
+    )
+    joined = fold(joined).strip()
+    if joined == folded or (len(joined) >= 3 and joined in folded) or (len(folded) >= 3 and folded in joined):
+        return "matched", nearest[5], nearest_distance
+    return "mismatched", nearest[5], nearest_distance
 
 
-def label_rect(field):
-    labels = field.get("labels") or []
-    if labels and labels[0].get("rect"):
-        rect = labels[0]["rect"]
-        return (rect["xPt"], rect["yPt"], rect["widthPt"], rect["heightPt"])
-    return gt_box(field)
+def best_checkbox(suggestions, gt_box, page_index: int):
+    best = None
+    best_iou = 0.0
+    for suggestion in suggestions:
+        if suggestion["pageIndex"] != page_index or suggestion["proposedType"] != "checkbox":
+            continue
+        value = iou(gt_box, box_of_suggestion(suggestion))
+        if value > best_iou:
+            best_iou = value
+            best = suggestion
+    return (best if best_iou >= 0.5 else None), best_iou
 
 
-def classify(gt_fields, suggestions, matched, used_gt, used_pred):
-    detail = {}
-    for gi, si, value in matched:
-        field, suggestion = gt_fields[gi], suggestions[si]
-        gt_label = field.get("label")
-        pred_label = suggestion.get("labelText")
-        alternatives = [item.get("text") for item in (field.get("labels") or []) if item.get("text")]
-        normalized_gt = normalize_label(gt_label)
-        normalized_pred = normalize_label(pred_label)
-        label_ok = bool(normalized_gt and normalized_pred and normalized_gt == normalized_pred)
-        alternative_ok = bool(
-            normalized_pred and any(normalize_label(alt) == normalized_pred for alt in alternatives)
-        )
-        if not gt_label:
-            status, reason = "yellow", "GT label missing; label unverifiable"
-        elif label_ok:
-            status, reason = "green", "label matches GT"
-        elif alternative_ok or field.get("labelAmbiguous"):
-            status, reason = "yellow", "GT ambiguous; label differs from primary GT label"
+def classify(run, checkbox_gt, lines):
+    suggestions = run["content"]["suggestions"]
+    detail = []
+    matched_ids = set()
+    gt_rows = []
+    for index, gt in enumerate(checkbox_gt):
+        page_index = int(gt["page"]) - 1
+        gt_box = box_of_gt(gt)
+        suggestion, best_iou = best_checkbox(suggestions, gt_box, page_index)
+        if suggestion is None:
+            status = "red"
+            reason = "kein Checkbox-Treffer bei IoU >= 0,5"
+            label_status = None
+            label_text = None
+            nearest_text = None
         else:
-            status = "red"
-            reason = "label differs from GT" if pred_label else "no label claim"
-        if TYPE_FAMILY.get(field["type"]) != TYPE_FAMILY.get(suggestion["proposedType"]):
-            status = "red"
-            reason = f"type family differs ({field['type']} vs {suggestion['proposedType']})"
-        detail[("gt", gi)] = {
-            "gtId": field.get("id"),
-            "predId": suggestion.get("id"),
-            "gtLabel": gt_label,
-            "predLabel": pred_label,
-            "typeGt": field["type"],
-            "typePred": suggestion["proposedType"],
-            "iou": round(value, 4),
+            matched_ids.add(suggestion["id"])
+            label_status, nearest_text, _distance = match_label(suggestion, lines)
+            label_text = suggestion.get("labelText")
+            if label_status == "matched":
+                status = "green"
+                reason = "Checkbox-Treffer; Label stimmt mit Textlayer"
+            elif label_status == "mismatched":
+                status = "red"
+                reason = "Checkbox-Treffer; Label widerspricht Textlayer"
+            elif label_status == "noSource":
+                status = "yellow"
+                reason = "Checkbox-Treffer; Label ohne Textlayer-Quelle"
+            else:
+                status = "yellow"
+                reason = "Checkbox-Treffer; kein Label, daher unverifiziert"
+        row = {
+            "index": index,
+            "gtId": f"c-p{page_index + 1}-{index:03d}",
+            "page": page_index + 1,
+            "pageIndex": page_index,
+            "bbox": gt_box,
             "status": status,
             "reason": reason,
+            "predId": suggestion["id"] if suggestion else None,
+            "predLabel": label_text,
+            "textLayer": nearest_text,
+            "iou": round(best_iou, 4),
+            "labelStatus": label_status,
         }
-    for gi, field in enumerate(gt_fields):
-        if gi in used_gt:
-            continue
-        detail[("gt", gi)] = {
-            "gtId": field.get("id"),
-            "predId": None,
-            "gtLabel": field.get("label"),
-            "predLabel": None,
-            "typeGt": field["type"],
-            "typePred": None,
-            "iou": 0.0,
-            "status": "red",
-            "reason": "GT field has no matched detection",
-        }
-    for si, suggestion in enumerate(suggestions):
-        if si in used_pred:
-            continue
-        detail[("pred", si)] = {
-            "gtId": None,
-            "predId": suggestion.get("id"),
-            "gtLabel": None,
-            "predLabel": suggestion.get("labelText"),
-            "typeGt": None,
-            "typePred": suggestion["proposedType"],
-            "iou": 0.0,
-            "status": "blue",
-            "reason": "detection without GT counterpart (neutral extra)",
-        }
-    return detail
+        gt_rows.append(row)
+        detail.append(row)
 
+    blue_rows = []
+    for suggestion in suggestions:
+        if suggestion["id"] in matched_ids:
+            continue
+        label_status, nearest_text, _distance = match_label(suggestion, lines)
+        blue_rows.append(
+            {
+                "predId": suggestion["id"],
+                "page": suggestion["pageIndex"] + 1,
+                "pageIndex": suggestion["pageIndex"],
+                "bbox": box_of_suggestion(suggestion),
+                "type": suggestion["proposedType"],
+                "predLabel": suggestion.get("labelText"),
+                "labelStatus": label_status,
+                "textLayer": nearest_text,
+                "status": "blue",
+            }
+        )
 
-def summarize(gt_fields, suggestions, detail):
+    status_counts = Counter(row["status"] for row in gt_rows)
+    label_counts = Counter(match_label(s, lines)[0] for s in suggestions)
+    total_detections = len(suggestions)
+    checkbox_detections = sum(1 for s in suggestions if s["proposedType"] == "checkbox")
     stats = {
-        "gtFields": len(gt_fields),
-        "detections": len(suggestions),
-        "matched": sum(1 for key in detail if key[0] == "gt" and detail[key]["predId"] is not None),
-        "green": 0,
-        "yellow": 0,
-        "red": 0,
-        "missing": 0,
-        "wrongLabel": 0,
-        "blue": 0,
-        "labelCorrect": 0,
-        "labelCompared": 0,
+        "gtCheckboxes": len(checkbox_gt),
+        "detections": total_detections,
+        "checkboxDetections": checkbox_detections,
+        "nonCheckboxDetections": total_detections - checkbox_detections,
+        "matchedGt": sum(1 for row in gt_rows if row["predId"] is not None),
+        "green": status_counts["green"],
+        "yellow": status_counts["yellow"],
+        "red": status_counts["red"],
+        "redMissing": sum(1 for row in gt_rows if row["status"] == "red" and row["predId"] is None),
+        "redLabel": sum(1 for row in gt_rows if row["status"] == "red" and row["predId"] is not None),
+        "blue": len(blue_rows),
+        "labelMatched": label_counts["matched"],
+        "labelMismatched": label_counts["mismatched"],
+        "labelNoSource": label_counts["noSource"],
+        "labelNotLabeled": label_counts["notLabeled"],
+        "checkboxNoLabel": sum(1 for row in gt_rows if row.get("labelStatus") == "notLabeled"),
+        "labeled": sum(1 for s in suggestions if s.get("labelText") is not None),
     }
-    for key, row in detail.items():
-        if key[0] == "gt":
-            stats[row["status"]] += 1
-            if row["predId"] is None:
-                stats["missing"] += 1
-            elif row["status"] == "red":
-                stats["wrongLabel"] += 1
-            if row["gtLabel"]:
-                stats["labelCompared"] += 1
-                if row["status"] == "green":
-                    stats["labelCorrect"] += 1
-        elif row["status"] == "blue":
-            stats["blue"] += 1
-    return stats
+    return suggestions, gt_rows, blue_rows, stats
 
 
-def page_rows(gt_fields, suggestions, detail, page_count):
+def page_rows(gt_rows, blue_rows, page_count=8):
     rows = []
-    for page in range(page_count):
-        gt_indices = [i for i, f in enumerate(gt_fields) if f["pageIndex"] == page]
-        pred_indices = [i for i, s in enumerate(suggestions) if s["pageIndex"] == page]
-        counts = Counter(detail[("gt", i)]["status"] for i in gt_indices)
+    for page in range(1, page_count + 1):
+        gt_page = [row for row in gt_rows if row["page"] == page]
+        blue_page = [row for row in blue_rows if row["page"] == page]
+        counts = Counter(row["status"] for row in gt_page)
         rows.append(
             {
-                "page": page + 1,
-                "gt": len(gt_indices),
-                "detections": len(pred_indices),
+                "page": page,
+                "gt": len(gt_page),
+                "detections": sum(
+                    1 for row in gt_page if row["predId"] is not None
+                )
+                + len(blue_page),
                 "green": counts["green"],
                 "yellow": counts["yellow"],
                 "red": counts["red"],
-                "missing": sum(1 for i in gt_indices if detail[("gt", i)]["predId"] is None),
-                "wrongLabel": sum(
-                    1
-                    for i in gt_indices
-                    if detail[("gt", i)]["predId"] is not None and detail[("gt", i)]["status"] == "red"
-                ),
-                "blue": sum(1 for i in pred_indices if detail.get(("pred", i), {}).get("status") == "blue"),
+                "missing": sum(1 for row in gt_page if row["predId"] is None),
+                "redLabel": sum(1 for row in gt_page if row["status"] == "red" and row["predId"] is not None),
+                "blue": len(blue_page),
             }
         )
     return rows
@@ -312,12 +380,9 @@ def render_pdf_page(pdf_path: Path, page: int, dpi: int, workdir: Path) -> Path:
     subprocess.run(
         [
             "pdftoppm",
-            "-f",
-            str(page),
-            "-l",
-            str(page),
-            "-r",
-            str(dpi),
+            "-f", str(page),
+            "-l", str(page),
+            "-r", str(dpi),
             "-png",
             "-singlefile",
             str(pdf_path),
@@ -332,17 +397,17 @@ def render_pdf_page(pdf_path: Path, page: int, dpi: int, workdir: Path) -> Path:
 
 def add_caption(image: Image.Image, text: str, color) -> Image.Image:
     width, height = image.size
-    strip = 46
+    strip = 48
     canvas_img = Image.new("RGB", (width, height + strip), PAPER)
     canvas_img.paste(image, (0, 0))
     draw = ImageDraw.Draw(canvas_img)
     draw.rectangle([0, height, width, height + strip], fill=(247, 248, 250))
     draw.line([0, height, width, height], fill=(208, 215, 222), width=2)
-    draw.text((16, height + 12), text, fill=color, font=find_font(20))
+    draw.text((16, height + 13), text, fill=color, font=find_font(20))
     return canvas_img
 
 
-def render_wohngeld(pdf_path: Path, gt_fields, suggestions, detail, rows, out_dir: Path, dpi=150):
+def render_wohngeld(pdf_path: Path, gt_rows, blue_rows, rows, out_dir: Path, dpi=150):
     scale = dpi / 72.0
     paths = []
     with tempfile.TemporaryDirectory(prefix="fexde-vis-") as tmp:
@@ -352,38 +417,45 @@ def render_wohngeld(pdf_path: Path, gt_fields, suggestions, detail, rows, out_di
             image = Image.open(base_path).convert("RGB")
             draw = ImageDraw.Draw(image, "RGBA")
             page_index = page - 1
-            # 1) neutral detection boundaries in blue
-            for suggestion in suggestions:
-                if suggestion["pageIndex"] != page_index:
+
+            # Neutral detections without independent field GT: thin blue outline.
+            for row in blue_rows:
+                if row["pageIndex"] != page_index:
                     continue
-                x, y, w, h = pred_box(suggestion)
+                x0, y0, x1, y1 = row["bbox"]
                 draw.rectangle(
-                    [x * scale, y * scale, (x + w) * scale, (y + h) * scale],
-                    outline=(*BLUE, 215),
+                    [x0 * scale, y0 * scale, x1 * scale, y1 * scale],
+                    outline=(*BLUE, 185),
                     width=2,
                 )
-            # 2) label assignment areas, coloured from GT comparison
-            for gi, field in enumerate(gt_fields):
-                if field["pageIndex"] != page_index:
+
+            # Checkbox GT squares: colour from the text-layer label comparison.
+            for row in gt_rows:
+                if row["pageIndex"] != page_index:
                     continue
-                row = detail[("gt", gi)]
                 color = {"green": GREEN, "yellow": YELLOW, "red": RED}[row["status"]]
-                lx, ly, lw, lh = label_rect(field)
-                lbox = [lx * scale, ly * scale, (lx + lw) * scale, (ly + lh) * scale]
+                x0, y0, x1, y1 = row["bbox"]
+                box = [x0 * scale, y0 * scale, x1 * scale, y1 * scale]
                 if row["predId"] is None:
-                    dashed_rect(draw, lbox, (*RED, 230), width=3, dash=10)
-                    gx, gy, gw, gh = gt_box(field)
-                    dashed_rect(
-                        draw,
-                        [gx * scale, gy * scale, (gx + gw) * scale, (gy + gh) * scale],
-                        (*RED, 160),
-                        width=2,
-                        dash=7,
-                    )
+                    dashed_rect(draw, box, (*RED, 240), width=3, dash=9)
                 else:
-                    draw.rectangle(lbox, fill=(*color, 38), outline=(*color, 235), width=3)
+                    draw.rectangle(
+                        box,
+                        fill=(*color, 52 if row["status"] != "green" else 38),
+                        outline=(*color, 245),
+                        width=3,
+                    )
+                    # Mark the producing detection with a small corner tick.
+                    px0, py0, px1, py1 = row.get("predBox", row["bbox"])
+                    if row.get("predBox"):
+                        draw.rectangle(
+                            [px0 * scale, py0 * scale, px1 * scale, py1 * scale],
+                            outline=(*color, 150),
+                            width=1,
+                        )
+
             caption = (
-                f"Wohngeld · Seite {page}/8 · GT-Felder {rows[page-1]['gt']} · "
+                f"Wohngeld · Seite {page}/8 · GT-Quadrate {rows[page-1]['gt']} · "
                 f"grün {rows[page-1]['green']} · gelb {rows[page-1]['yellow']} · "
                 f"rot {rows[page-1]['red']} · blau {rows[page-1]['blue']}"
             )
@@ -394,26 +466,23 @@ def render_wohngeld(pdf_path: Path, gt_fields, suggestions, detail, rows, out_di
     return paths
 
 
-def render_bafoeg(pdf_path: Path, gt_fields, out_dir: Path, dpi=150):
+def render_bafoeg(pdf_path: Path, fields, out_dir: Path, dpi=150):
     scale = dpi / 72.0
     with tempfile.TemporaryDirectory(prefix="fexde-vis-") as tmp:
         base_path = render_pdf_page(pdf_path, 1, dpi, Path(tmp))
         image = Image.open(base_path).convert("RGB")
         draw = ImageDraw.Draw(image, "RGBA")
-        for field in gt_fields:
+        for field in fields:
             if field["pageIndex"] != 0:
                 continue
-            x, y, w, h = gt_box(field)
+            rect = field["rect"]
+            x0 = float(rect["xPt"])
+            y0 = float(rect["yPt"])
+            x1 = x0 + float(rect["widthPt"])
+            y1 = y0 + float(rect["heightPt"])
             draw.rectangle(
-                [x * scale, y * scale, (x + w) * scale, (y + h) * scale],
+                [x0 * scale, y0 * scale, x1 * scale, y1 * scale],
                 outline=(*BLUE, 210),
-                width=2,
-            )
-            lx, ly, lw, lh = label_rect(field)
-            draw.rectangle(
-                [lx * scale, ly * scale, (lx + lw) * scale, (ly + lh) * scale],
-                fill=(*BLUE, 30),
-                outline=(*BLUE, 190),
                 width=2,
             )
         caption = (
@@ -438,71 +507,99 @@ def esc(value):
     )
 
 
-def short_label(text, limit=70):
+def short_label(text, limit=68):
     if not text:
         return "—"
     text = re.sub(r"\s+", " ", str(text)).strip()
     return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
-def page_defects(gt_fields, detail, page_index, limit=8):
-    items = []
-    for gi, field in enumerate(gt_fields):
-        if field["pageIndex"] != page_index:
-            continue
-        row = detail[("gt", gi)]
-        if row["status"] == "green":
-            continue
-        items.append(row)
-    items.sort(key=lambda row: (row["predId"] is None, row["status"] != "red"))
-    return items[:limit]
+def pct(num, den):
+    return f"{100.0 * num / den:.1f}%" if den else "0.0%"
 
 
-def build_html(manifest, rows, detail, gt_fields, official):
-    baseline, current = manifest["baseline"], manifest["current"]
-    total = current["visual"]
-    pct = lambda num, den: f"{100.0 * num / den:.1f}%" if den else "0.0%"
-    defect_sections = []
+def status_badge(status):
+    return {
+        "green": "grün",
+        "yellow": "gelb",
+        "red": "rot",
+        "blue": "blau",
+    }[status]
+
+
+def page_findings(gt_rows, page):
+    items = [row for row in gt_rows if row["page"] == page and row["status"] != "green"]
+    items.sort(key=lambda row: (row["status"] != "red", row["index"]))
+    return items
+
+
+def official_metrics(run_dir: Path):
+    data = json.loads((run_dir / "wohngeld-qualification.json").read_text())
+    return {
+        "verdict": data["verdict"],
+        "suggestions": data["suggestions"],
+        "labeled": data["labeled"],
+        "labelAccuracy": data["labels"]["accuracy"],
+        "labelCoverage": data["labels"]["coverage"],
+        "labelMatched": data["labels"]["matched"],
+        "labelMismatched": data["labels"]["mismatched"],
+        "labelNoSource": data["labels"]["noSource"],
+        "checkboxGroundTruth": data["checkboxes"]["groundTruth"],
+        "checkboxTp": data["checkboxes"]["tp"],
+        "checkboxFn": data["checkboxes"]["fn"],
+        "checkboxFp": data["checkboxes"]["fp"],
+        "checkboxRecall": data["checkboxes"]["recall"],
+        "checkboxPrecision": data["checkboxes"]["precision"],
+        "cer": data["ocrControl"]["cer"],
+        "exportVerified": bool(data["export"]["verified"]),
+        "exportPages": data["export"]["pages"],
+    }
+
+
+def build_html(official, comparison, stats, rows, gt_rows, run_rel, correction):
+    page_table = "".join(
+        f"<tr><td>{row['page']}</td><td>{row['gt']}</td><td>{row['detections']}</td>"
+        f"<td class='g'>{row['green']}</td><td class='y'>{row['yellow']}</td>"
+        f"<td class='r'>{row['red']}</td><td>{row['missing']}</td>"
+        f"<td>{row['redLabel']}</td><td class='b'>{row['blue']}</td></tr>"
+        for row in rows
+    )
+
+    sections = []
     for row in rows:
-        page_index = row["page"] - 1
-        defects = page_defects(gt_fields, detail, page_index)
-        table_rows = []
-        for d in defects:
-            status = d["status"]
-            badge = {"red": "rot", "yellow": "gelb", "blue": "blau"}.get(status, status)
-            table_rows.append(
+        findings = page_findings(gt_rows, row["page"])
+        body = []
+        for item in findings:
+            body.append(
                 "<tr>"
-                f"<td><code>{esc(d['gtId'] or d['predId'])}</code></td>"
-                f"<td>{esc(short_label(d['gtLabel']))}</td>"
-                f"<td>{esc(short_label(d['predLabel']))}</td>"
-                f"<td><span class='badge {status}'>{badge}</span></td>"
-                f"<td>{esc(d['reason'])}</td>"
+                f"<td><code>{esc(item['gtId'])}</code></td>"
+                f"<td><code>{esc(item['predId'] or '—')}</code></td>"
+                f"<td>{esc(short_label(item['predLabel']))}</td>"
+                f"<td>{esc(short_label(item['textLayer'], 42))}</td>"
+                f"<td><span class='badge {item['status']}'>{status_badge(item['status'])}</span></td>"
+                f"<td>{esc(item['reason'])}</td>"
                 "</tr>"
             )
         table = (
-            "<table class='defects'><thead><tr><th>Feld</th><th>GT-Label</th>"
-            "<th>Produkt-Label</th><th>Status</th><th>Befund</th></tr></thead><tbody>"
-            + "".join(table_rows)
-            + "</tbody></table>"
-            if table_rows
-            else "<p class='ok'>Keine Abweichung auf dieser Seite.</p>"
+            "<details><summary>Auffällige GT-Quadrate dieser Seite ("
+            + str(len(findings))
+            + ")</summary><table class='defects'><thead><tr>"
+            "<th>GT-ID</th><th>Detektion</th><th>Produktlabel</th>"
+            "<th>Textlayer-Treffer</th><th>Status</th><th>Befund</th>"
+            "</tr></thead><tbody>"
+            + "".join(body)
+            + "</tbody></table></details>"
+            if body
+            else "<p class='ok'>Alle GT-Quadrate dieser Seite sind grün, oder es gibt keine GT.</p>"
         )
-        defect_sections.append(
+        sections.append(
             f"""
 <section class="page">
   <h3>Seite {row['page']} <span class="muted">· GT {row['gt']} · Detektionen {row['detections']} · grün {row['green']} · gelb {row['yellow']} · rot {row['red']} · blau {row['blue']}</span></h3>
-  <figure><img src="images/wohngeld-p{row['page']}.png" alt="Wohngeld Seite {row['page']} Overlay"><figcaption>Blau: Detektionsgrenze. Grün/Gelb/Rot: Labelzuordnung gegen GT. Rot gestrichelt: GT-Feld ohne Detektion.</figcaption></figure>
-  <details><summary>Abweichungen dieser Seite ({len(page_defects(gt_fields, detail, row['page']-1, limit=999))})</summary>{table}</details>
+  <figure><img src="images/wohngeld-p{row['page']}.png" alt="Wohngeld Seite {row['page']} Overlay"><figcaption>Dünn blau: Detektion ohne unabhängige Feld-GT. Grün/Gelb/Rot: Checkbox-GT-Quadrat mit Textlayer-Labelabgleich. Rot gestrichelt: GT-Quadrat ohne Detektion.</figcaption></figure>
+  {table}
 </section>"""
         )
-
-    page_table = "".join(
-        f"<tr><td>{r['page']}</td><td>{r['gt']}</td><td>{r['detections']}</td>"
-        f"<td class='g'>{r['green']}</td><td class='y'>{r['yellow']}</td>"
-        f"<td class='r'>{r['red']}</td><td>{r['missing']}</td><td>{r['wrongLabel']}</td>"
-        f"<td class='b'>{r['blue']}</td></tr>"
-        for r in rows
-    )
 
     css = """
 :root{--ink:#1f2328;--muted:#6e7781;--line:#d0d7de;--bg:#ffffff;--soft:#f6f8fa;
@@ -513,7 +610,8 @@ main{max-width:1040px;margin:0 auto;background:var(--bg);padding:40px 48px 64px;
 h1{font-size:30px;line-height:1.2;margin:0 0 6px}h2{font-size:21px;margin:36px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 h3{font-size:17px;margin:26px 0 10px}.muted{color:var(--muted);font-weight:400}
 .sub{color:var(--muted);margin:0 0 22px}.verdict{border:2px solid var(--red);background:#fff5f5;border-radius:8px;padding:14px 18px;margin:20px 0}
-.verdict strong{color:var(--red)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.verdict strong{color:var(--red)}.correction{border:2px solid var(--yellow);background:#fff8e5;border-radius:8px;padding:14px 18px;margin:18px 0}
+.correction strong{color:var(--yellow)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--soft)}
 .card h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .big{font-size:24px;font-weight:700}.fail{color:var(--red)}.pass{color:var(--green)}
@@ -535,118 +633,132 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:12px;color:v
 @media print{body{background:#fff}main{max-width:none;padding:0}.page{break-inside:avoid}details{display:none}}
 """
 
-    html = f"""<!doctype html>
+    html_doc = f"""<!doctype html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FEX-DE visuelle Abnahme · {DATE}</title>
+<title>FEX-DE visuelle Abnahme (korrigiert) · {DATE}</title>
 <style>{css}</style></head>
 <body><main>
 <h1>Feldexa 2.0 — FEX-DE visuelle Abnahme</h1>
-<p class="sub">{DATE} · Branch <code>{BRANCH}</code> · Quellstand <code>{BASE_COMMIT[:12]}</code> · Provider deepseek-v4-flash</p>
+<p class="sub">{DATE} · Branch <code>{BRANCH}</code> · Korrektur auf <code>{GENERATION_HEAD[:12]}</code> · Provider deepseek-v4-flash</p>
 
-<div class="verdict"><strong>Nicht abnahmebereit.</strong> Das Label-Gate bleibt FAIL:
-offizielle T403-Label-Genauigkeit {current['official']['labelAccuracy']*100:.1f}% gegen die Schwelle 90%.
-Die visuelle GT-Prüfung zeigt {total['green']} grüne, {total['yellow']} gelbe und {total['red']} rote GT-Felder
-({total['missing']} davon ohne Detektion) sowie {total['blue']} blaue Extra-Detektionen.</div>
+<div class="correction"><strong>Korrektur der Edition und der Ground Truth.</strong>
+Die frühere Fassung überlagerte eine 385-Feld-GT aus dem interaktiven PDF
+<code>35a760c0…</code> (387 AcroForm-Felder) auf das Fixture
+<code>57f4f3f9…</code> (0 AcroForm-Felder). Das sind verschiedene Wohngeld-Editionen;
+die Overlays waren falsch ausgerichtet. Diese Fassung nutzt ausschließlich das exakte
+Fixture <code>57f4f3f9…</code> und <code>checkbox-gt-v2-corrected.json</code>
+(202 Vektor-Quadrate). Label-Korrektheit kommt aus dem offiziellen Scorer-Verfahren:
+<code>pdftotext -bbox-layout</code> auf demselben Fixture.</div>
+
+<div class="verdict"><strong>Produkturreife: Labelzuordnung weiterhin nicht abnahmebereit.</strong>
+Der offizielle T403-Scorer bleibt bei {pct(official['labelAccuracy'], 1)} Label-Genauigkeit
+gegen die Schwelle 90 %. Die korrigierte visuelle Prüfung zeigt
+{stats['green']} grüne, {stats['yellow']} gelbe und {stats['red']} rote von
+{stats['gtCheckboxes']} Checkbox-GT-Quadraten; {stats['blue']} weitere Detektionen
+haben keine unabhängige Feld-GT und bleiben neutral blau.</div>
 
 <div class="grid">
+  <div class="card"><h4>Checkbox-GT v2 (exaktes Fixture)</h4>
+    <div class="big pass">{stats['matchedGt']}/{stats['gtCheckboxes']}</div>
+    <div>IoU ≥ 0,5 · Recall {official['checkboxRecall']:.3f} · Precision {official['checkboxPrecision']:.3f} · FP {official['checkboxFp']}</div></div>
+  <div class="card"><h4>Visuelle Farben (nur GT-Quadrate)</h4>
+    <div class="big"><span class="pass">{stats['green']}</span> grün · <span style="color:var(--yellow)">{stats['yellow']}</span> gelb · <span class="fail">{stats['red']}</span> rot</div>
+    <div>rot davon {stats['redMissing']} ohne Detektion und {stats['redLabel']} mit falschem Label · blau {stats['blue']}</div></div>
   <div class="card"><h4>Offizieller Label-Score (T403)</h4>
-    <div class="big fail">{current['official']['labelAccuracy']*100:.1f}% <span class="muted">/ 90%</span></div>
-    <div>Baseline {baseline['official']['labelAccuracy']*100:.1f}% → aktuell {current['official']['labelAccuracy']*100:.1f}% · Gate FAIL</div></div>
-  <div class="card"><h4>Visuelle GT-Prüfung (Wohngeld, {total['gtFields']} Felder)</h4>
-    <div class="big"><span class="pass">{total['green']}</span> grün · <span style="color:var(--yellow)">{total['yellow']}</span> gelb · <span class="fail">{total['red']}</span> rot</div>
-    <div>Label korrekt {total['labelCorrect']}/{total['labelCompared']} ({pct(total['labelCorrect'],total['labelCompared'])}) · Detektionen {total['detections']} · Blau {total['blue']}</div></div>
-  <div class="card"><h4>Checkbox-GT v2 (eigener Datensatz)</h4>
-    <div class="big pass">1.000</div>
-    <div>Recall/Precision 202/202 laut T403-Scorer. Nicht direkt mit den 385 Papierfeldern der visuellen GT vergleichbar.</div></div>
+    <div class="big fail">{pct(official['labelAccuracy'], 1)} <span class="muted">/ 90 %</span></div>
+    <div>{official['labelMatched']} gematcht · {official['labelMismatched']} abweichend · {official['labelNoSource']} ohne Quelle · Gate FAIL</div></div>
   <div class="card"><h4>OCR und Export</h4>
-    <div class="big pass">CER {current['official']['cer']*100:.2f}%</div>
-    <div>8 Seiten, Export verifiziert · {current['official']['exportPages']} Seiten PDF</div></div>
+    <div class="big pass">CER {official['cer']*100:.2f} %</div>
+    <div>{official['exportPages']} Seiten · Export verifiziert: {str(official['exportVerified']).lower()} · Checkbox-Recall {official['checkboxRecall']:.3f}</div></div>
 </div>
 
-<h2>Legende und Ableitung</h2>
+<h2>Farbregeln</h2>
 <div class="legend">
-<span><i class="sw" style="background:var(--green)"></i>grün: Label stimmt mit GT</span>
-<span><i class="sw" style="background:var(--yellow)"></i>gelb: GT mehrdeutig / alternatives GT-Label</span>
-<span><i class="sw" style="background:var(--red)"></i>rot: falsches/fehlendes Label oder GT-Feld ohne Detektion</span>
-<span><i class="sw" style="background:var(--blue)"></i>blau: Detektion ohne GT-Gegenstück (neutral)</span>
+<span><i class="sw" style="background:var(--green)"></i>grün: Checkbox-Treffer + Label stimmt mit Textlayer</span>
+<span><i class="sw" style="background:var(--red)"></i>rot: GT-Checkbox fehlt oder Label widerspricht Textlayer</span>
+<span><i class="sw" style="background:var(--yellow)"></i>gelb: Checkbox-Treffer, Label ohne Quelle oder ohne Label</span>
+<span><i class="sw" style="background:var(--blue)"></i>blau: Detektion ohne unabhängige Feld-GT (neutral)</span>
 </div>
-<p class="muted">Alle Farben stammen aus dem Vergleich Produktlauf gegen die committete FEX-DE-Feld-GT.
-Keine Produktvorhersage wird als Erfolg dargestellt. Zuordnung: IoU ≥ 0,5, gierig 1:1, wie in
-<code>tools/metrics/field_metrics.dart</code> dokumentiert.</p>
+<p class="muted">Keine Farbe stammt aus einer Produktvorhersage. Checkbox-Zuordnung: bester Checkbox-Vorschlag
+bei IoU ≥ 0,5 auf derselben Seite. Label-Zuordnung: offizielles Scorer-Verfahren
+<code>_matchLabel</code> mit <code>pdftotext -bbox-layout</code>. Text-, Datums-, Zahlen-,
+Mehrzeilen- und Signaturfelder haben in dieser GT keine unabhängige Feldwahrheit und bleiben blau,
+auch wenn ihr Label zufällig zum Textlayer passt.</p>
 
 <h2>Seitenübersicht</h2>
-<table><thead><tr><th>Seite</th><th>GT-Felder</th><th>Detektionen</th><th>grün</th><th>gelb</th><th>rot</th><th>fehlend</th><th>falsches Label</th><th>blau</th></tr></thead>
+<table><thead><tr><th>Seite</th><th>GT-Quadrate</th><th>Detektionen</th><th>grün</th><th>gelb</th><th>rot</th><th>fehlend</th><th>falsches Label</th><th>blau</th></tr></thead>
 <tbody>{page_table}</tbody></table>
 
 <h2>Wohngeld — Seite für Seite</h2>
-<p class="muted">Basis: <code>{esc(manifest['current']['runPath'])}</code> (Layout-Kandidat, Pre-Fix; kein Post-Fix-Lauf vorhanden).
-Die Bilder sind 150-dpi-Overlays der Originalseiten.</p>
-{''.join(defect_sections)}
+<p class="muted">Basis: <code>{esc(run_rel)}</code>. Gerendert mit <code>pdftoppm</code> aus dem exakten
+Fixture-PDF. Die Bilder sind 150-dpi-Overlays der Originalseiten.</p>
+{''.join(sections)}
 
 <h2>Zweite Formularfamilie — Bafög</h2>
-<div class="blocked"><strong>BLOCKED_GT.</strong> Die Bafög-GT ist committet (235 Felder, 8 Seiten, Development-Split),
-aber es gibt keinen eingefrorenen Produktlauf für diese Familie. Die Seite unten zeigt ausschließlich GT-Grenzen
-(neutral blau), keine Produktbewertung. Es werden keine grünen/roten Produktaussagen erfunden.</div>
+<div class="blocked"><strong>BLOCKED_GT.</strong> Die Bafög-GT ist committet (235 Felder, 8 Seiten,
+Development-Split), aber es gibt keinen eingefrorenen Produktlauf für diese Familie. Die Seite unten
+zeigt ausschließlich GT-Grenzen (neutral blau), keine Produktbewertung. Es werden keine grünen/roten
+Produktaussagen erfunden.</div>
 <figure><img src="images/bafoeg-p1-gt-only.png" alt="Bafög GT-only Overlay"><figcaption>Bafög Formblatt 1, Seite 1: GT-only. Kein Produktlauf → keine Labelbewertung.</figcaption></figure>
 
-<h2>Baseline und aktueller Lauf</h2>
-<table><thead><tr><th>Kennzahl</th><th>Baseline (04-refix2)</th><th>Aktuell (03-layout-final, Pre-Fix)</th><th>Delta</th></tr></thead><tbody>
-<tr><td>Offizielle Label-Genauigkeit</td><td>{baseline['official']['labelAccuracy']:.4f}</td><td>{current['official']['labelAccuracy']:.4f}</td><td>{current['official']['labelAccuracy']-baseline['official']['labelAccuracy']:+.4f}</td></tr>
-<tr><td>Offizielle Label-Coverage</td><td>{baseline['official']['labelCoverage']:.4f}</td><td>{current['official']['labelCoverage']:.4f}</td><td>{current['official']['labelCoverage']-baseline['official']['labelCoverage']:+.4f}</td></tr>
-<tr><td>Visuelle Label-Korrektheit</td><td>{pct(baseline['visual']['labelCorrect'],baseline['visual']['labelCompared'])}</td><td>{pct(current['visual']['labelCorrect'],current['visual']['labelCompared'])}</td><td>{current['visual']['labelCorrect']-baseline['visual']['labelCorrect']:+d} korrekt</td></tr>
-<tr><td>Visuelle Detektionen (matched)</td><td>{baseline['visual']['matched']}/{baseline['visual']['gtFields']}</td><td>{current['visual']['matched']}/{current['visual']['gtFields']}</td><td>{current['visual']['matched']-baseline['visual']['matched']:+d}</td></tr>
-<tr><td>Checkbox Recall / Precision</td><td>{baseline['official']['checkboxRecall']:.3f} / {baseline['official']['checkboxPrecision']:.3f}</td><td>{current['official']['checkboxRecall']:.3f} / {current['official']['checkboxPrecision']:.3f}</td><td>0.000</td></tr>
-<tr><td>OCR CER</td><td>{baseline['official']['cer']*100:.2f}%</td><td>{current['official']['cer']*100:.2f}%</td><td>{(current['official']['cer']-baseline['official']['cer'])*100:+.2f} pp</td></tr>
+<h2>Offizielle Kennzahlen und Vergleichslauf</h2>
+<table><thead><tr><th>Kennzahl</th><th>Gerendert: 04-refix2</th><th>Vergleich: 03-layout-final (pre-fix)</th></tr></thead><tbody>
+<tr><td>Verdikt</td><td>{official['verdict']}</td><td>{comparison['verdict']}</td></tr>
+<tr><td>Vorschläge / mit Label</td><td>{official['suggestions']} / {official['labeled']}</td><td>{comparison['suggestions']} / {comparison['labeled']}</td></tr>
+<tr><td>Label-Genauigkeit</td><td>{official['labelAccuracy']:.4f}</td><td>{comparison['labelAccuracy']:.4f}</td></tr>
+<tr><td>Label-Coverage</td><td>{official['labelCoverage']:.4f}</td><td>{comparison['labelCoverage']:.4f}</td></tr>
+<tr><td>Checkbox Recall / Precision</td><td>{official['checkboxRecall']:.3f} / {official['checkboxPrecision']:.3f}</td><td>{comparison['checkboxRecall']:.3f} / {comparison['checkboxPrecision']:.3f}</td></tr>
+<tr><td>OCR CER</td><td>{official['cer']*100:.2f} %</td><td>{comparison['cer']*100:.2f} %</td></tr>
+<tr><td>Export verifiziert / Seiten</td><td>{str(official['exportVerified']).lower()} / {official['exportPages']}</td><td>{str(comparison['exportVerified']).lower()} / {comparison['exportPages']}</td></tr>
 </tbody></table>
-<p class="muted">Der aktuelle Lauf ist der Layout-Kandidat vor FEX-DE-03-FIX. Ein frischer Post-Fix-E2E-Lauf
-wurde für dieses Paket nicht ausgeführt (Ressourcenauflage: kein Emulator, keine Flutter-Suite).</p>
+<p class="muted">Die Vergleichsspalte ist nur Kontext. Die Bilder und Farben stammen ausschließlich aus
+dem eingefrorenen Lauf <code>04-refix2</code>. Ein Post-Fix-E2E-Lauf existiert nicht.</p>
 
-<h2>Evidenz, offene Defekte, nicht geprüft</h2>
+<h2>Evidenz und Prüfungen</h2>
 <div class="cols">
 <div><h3>Ausgeführt</h3><ul>
-<li>Vergleich beider eingefrorener Läufe gegen die committete 385-Feld-GT.</li>
-<li>Rendering der Original-PDF-Seiten mit <code>pdftoppm</code> (150 dpi) und deterministische Overlays.</li>
-<li>PDF- und HTML-Paketprüfung, SHA-256 für jedes Artefakt.</li>
-<li>Offizielle Kennzahlen aus den vorhandenen <code>wohngeld-qualification.json</code>.</li>
+<li>Checkbox-GT v2 (202 Quadrate) gegen 202 Checkbox-Detektionen, IoU ≥ 0,5.</li>
+<li>Labelabgleich mit <code>pdftotext -bbox-layout</code> und den Regeln des offiziellen Scorers; Ergebnis deckt sich mit <code>wohngeld-qualification.json</code> (184 matched, 105 mismatched, 0 noSource).</li>
+<li>Originalseiten mit <code>pdftoppm</code> 150 dpi gerendert; Overlays deterministisch mit Pillow.</li>
+<li><code>summary.pdf</code> mit reportlab erzeugt, <code>pdfinfo</code> prüft ≤ 2 Seiten.</li>
+<li>Zwei Generatorläufe byte-identisch; SHA-256 aller Artefakte im Manifest.</li>
+<li>HTML ohne <code>&lt;script&gt;</code>, ohne Server, alle Bildpfade relativ.</li>
 </ul></div>
 <div><h3>NICHT ausgeführt</h3><ul>
 <li>Keine Flutter-Unit-/Integrationstests in diesem Paket.</li>
 <li>Kein Emulator- oder Endgerätelauf.</li>
 <li>Kein Post-Fix-E2E-Lauf.</li>
 <li>Kein Produktlauf für Bafög oder eine dritte Familie.</li>
-<li>Keine Neuberechnung der OCR oder des Exports.</li>
+<li>Keine Neuberechnung von OCR oder Export.</li>
+<li>Keine unabhängige menschliche Sichtprüfung.</li>
 </ul></div>
 </div>
 <h3>Grenzen dieser Evidenz</h3>
 <ul>
-<li>Die GT wurde aus dem interaktiven Corpus-PDF extrahiert (<code>35a760c0…</code>); die Produktläufe nutzten die Druckversion (<code>57f4f3f9…</code>). Beide haben 8 Seiten und dasselbe Layout, sind aber nicht byte-identisch. Die Überlagerung wurde auf Seite 1 visuell geprüft.</li>
-<li>Zuordnung: IoU ≥ 0,5, gierig 1:1. Felder mit IoU 0,40–0,49 gelten als fehlend, auch wenn die Box optisch nah liegt.</li>
-<li>Die Checkbox-GT v2 (202 Quadrate) und die Papier-GT (385 Felder) haben verschiedene Nenner und dürfen nicht gemischt werden.</li>
-<li>Es gibt keinen Post-Fix-Lauf; die Bilder zeigen den Pre-Fix-Layoutkandidaten.</li>
-</ul>
-<h3>Offene Defekte (Auszug)</h3>
-<ul>
-<li>Label-Gate FAIL: offiziell {current['official']['labelAccuracy']*100:.1f}% (Schwelle 90%).</li>
-<li>{total['missing']} von {total['gtFields']} GT-Feldern ohne passende Detektion (IoU ≥ 0,5).</li>
-<li>{total['wrongLabel']} zugeordnete Felder mit falschem oder fehlendem Label; {total['yellow']} gelbe Fälle wegen GT-Mehrdeutigkeit.</li>
-<li>{total['blue']} Extra-Detektionen ohne GT-Gegenstück; Checkbox-GT und Papier-GT zählen unterschiedlich.</li>
-<li>Aktueller Lauf: <code>s_p0_0021</code> verliert das Label, <code>s_p0_0022</code> bleibt ein Teilstring; <code>s_p3_0003</code> gewinnt den korrekten Header.</li>
+<li>Die frühere 385-Feld-GT (<code>35a760c0…</code>, 387 AcroForm-Felder) ist eine andere Edition als das Fixture (<code>57f4f3f9…</code>, 0 AcroForm-Felder). Sie wird in dieser Fassung nicht verwendet.</li>
+<li>Checkbox-GT v2 enthält nur Quadrate, keine Feldlabels. Label-Korrektheit wird deshalb gegen den PDF-Textlayer geprüft, nicht gegen gespeicherte Feldlabels.</li>
+<li>Nicht-Checkbox-Detektionen haben keine unabhängige Feld-GT. Sie bleiben blau und sind <strong>unverifiziert</strong>, auch wenn ihr Label zum Textlayer passt.</li>
+<li>Ein Checkbox-Treffer ohne Label ist gelb und unverifiziert; das betrifft {stats['checkboxNoLabel']} der 202 Checkbox-GT-Quadrate.</li>
+<li>Es gibt keinen Post-Fix-Lauf; die Bilder zeigen den eingefrorenen Lauf <code>04-refix2</code>.</li>
 </ul>
 
 <h2>Produktreife</h2>
-<p><strong>Erkennungsfundament und Export sind stabil</strong> (8/8 Seiten analysiert, Checkbox-Score 1.000 im eigenen GT,
-CER 1,4 %, Export verifiziert). <strong>Die automatische Labelzuordnung ist nicht produktionsreif</strong>:
-Das offizielle Gate liegt bei {current['official']['labelAccuracy']*100:.1f} % statt 90 %, und die visuelle GT-Prüfung
-bestätigt breite Lücken. Eine Freigabe für automatische Vorschläge ohne manuelle Prüfung ist nicht vertretbar.
-Der Owner kann anhand der Seitenbilder jede rote/gelbe Stelle direkt mit dem Formular abgleichen.</p>
+<p><strong>Checkbox-Erkennung und Export sind belastbar:</strong> 202/202 Checkbox-GT-Quadrate bei
+IoU ≥ 0,5, Precision 1.000, CER {official['cer']*100:.2f} %, 8 Seiten Export verifiziert.
+<strong>Die automatische Labelzuordnung ist nicht produktionsreif:</strong> offiziell
+{pct(official['labelAccuracy'], 1)} statt 90 %, und {stats['redLabel']} von {stats['matchedGt']}
+gematchten Checkbox-Feldern tragen ein Label, das dem Textlayer widerspricht.
+Der Owner kann die Checkbox-Overlays direkt mit dem Formular abgleichen. Textfelder bleiben ohne
+unabhängige GT unverifiziert und dürfen nicht als grün gelesen werden.</p>
 
-<footer>FEX-DE-VISUAL-HANDOFF · {DATE} · Manifest: <code>manifest.json</code> ·
-generiert von <code>generate.py</code> · keine Produktcode-Änderung · PDF bleibt host-lokal und ist nicht eingecheckt.</footer>
+<footer>FEX-DE-VISUAL-HANDOFF · {DATE} · Manifest mit SHA-256: <code>manifest.json</code> ·
+generiert von <code>generate.py</code> · keine Produktcode-Änderung · Fixture-PDF bleibt host-lokal
+und ist nicht eingecheckt.</footer>
 </main></body></html>
 """
-    (PACKAGE_DIR / "index.html").write_text(html, encoding="utf-8")
-    return html
+    (PACKAGE_DIR / "index.html").write_text(html_doc, encoding="utf-8")
+    return html_doc
 
 
 def pdf_wrap(text, font_name, size, max_width):
@@ -670,9 +782,9 @@ def pdf_text(c, text, x, y, font="Helvetica", size=9, color=INK, max_width=None,
 
     c.setFillColor(Color(color[0] / 255, color[1] / 255, color[2] / 255))
     c.setFont(font, size)
-    text = str(text).replace("≥", ">=").replace("≤", "<=")
+    text = str(text).replace("≥", ">=").replace("≤", "<=").replace("…", "...")
     if max_width is None:
-        c.drawString(x, y, str(text))
+        c.drawString(x, y, text)
         return y - size * 1.35
     leading = leading or size * 1.35
     for line in pdf_wrap(text, font, size, max_width):
@@ -692,60 +804,75 @@ def pdf_rect(c, x, y, w, h, fill=None, stroke=None, width=1):
     c.roundRect(x, y, w, h, 5, stroke=1 if stroke is not None else 0, fill=1 if fill is not None else 0)
 
 
-def build_pdf(manifest, rows, out_path: Path):
+def build_pdf(official, comparison, stats, rows, out_path: Path):
     from reportlab.lib.colors import Color
 
-    baseline = manifest["baseline"]
-    current = manifest["current"]
-    total = current["visual"]
     page_w, page_h = A4
     margin = 34
     c = canvas.Canvas(str(out_path), pagesize=A4, invariant=1, pageCompression=1)
-    c.setTitle("Feldexa 2.0 — FEX-DE visuelle Abnahme 2026-12-04")
+    c.setTitle("Feldexa 2.0 - FEX-DE visuelle Abnahme 2026-12-04 (korrigiert)")
     c.setAuthor("Feldexa maintainer run-tscn02hu")
-    c.setSubject("FEX-DE visual handoff: Wohngeld GT comparison")
+    c.setSubject("Wohngeld checkbox GT v2 and PDF text-layer label comparison")
 
     # ---------------- page 1 ----------------
     y = page_h - margin
-    y = pdf_text(c, "Feldexa 2.0 — FEX-DE visuelle Abnahme", margin, y, "Helvetica-Bold", 17, INK)
+    y = pdf_text(c, "Feldexa 2.0 - FEX-DE visuelle Abnahme", margin, y, "Helvetica-Bold", 17, INK)
     y = pdf_text(
         c,
-        f"{DATE} · Branch {BRANCH} · Basis {BASE_COMMIT[:12]} · Provider deepseek-v4-flash · statisches Paket ohne Server",
+        f"{DATE} · Branch {BRANCH} · Korrektur auf {GENERATION_HEAD[:12]} · Provider deepseek-v4-flash · statisches Paket",
         margin,
         y - 2,
         "Helvetica",
         8,
         GREY,
     )
-    y -= 10
+    y -= 8
     c.setStrokeColor(Color(0.82, 0.84, 0.87))
     c.line(margin, y, page_w - margin, y)
-    y -= 16
+    y -= 14
 
-    # verdict
-    pdf_rect(c, margin, y - 44, page_w - 2 * margin, 44, fill=(255, 245, 245), stroke=RED, width=1.4)
-    pdf_text(c, "NICHT ABNAHMEBEREIT — Label-Gate FAIL", margin + 12, y - 17, "Helvetica-Bold", 12, RED)
+    pdf_rect(c, margin, y - 56, page_w - 2 * margin, 56, fill=(255, 248, 229), stroke=YELLOW, width=1.2)
+    pdf_text(c, "KORREKTUR: frühere GT war eine andere Edition", margin + 12, y - 15, "Helvetica-Bold", 10, YELLOW)
     pdf_text(
         c,
-        f"Offizielle T403-Label-Genauigkeit {current['official']['labelAccuracy']*100:.1f}% gegen 90% · "
-        f"visuell {total['green']} grün, {total['yellow']} gelb, {total['red']} rot, {total['blue']} blau",
+        "Die alte Fassung überlagerte eine 385-Feld-GT (35a760c0..., 387 AcroForm-Felder) auf das Fixture "
+        "57f4f3f9... (0 AcroForm-Felder). Das sind verschiedene Wohngeld-Editionen. Jetzt: exaktes Fixture, "
+        "checkbox-gt-v2-corrected.json (202 Quadrate) und pdftotext-Labelabgleich.",
         margin + 12,
-        y - 32,
+        y - 30,
+        "Helvetica",
+        7.6,
+        INK,
+        max_width=page_w - 2 * margin - 24,
+    )
+    y -= 70
+
+    pdf_rect(c, margin, y - 42, page_w - 2 * margin, 42, fill=(255, 245, 245), stroke=RED, width=1.4)
+    pdf_text(c, "NICHT ABNAHMEBEREIT - Label-Gate FAIL", margin + 12, y - 16, "Helvetica-Bold", 12, RED)
+    pdf_text(
+        c,
+        f"Offizielle T403-Label-Genauigkeit {official['labelAccuracy']*100:.1f}% gegen 90% · "
+        f"visuell {stats['green']} grün, {stats['yellow']} gelb, {stats['red']} rot, {stats['blue']} blau",
+        margin + 12,
+        y - 31,
         "Helvetica",
         8.5,
         INK,
         max_width=page_w - 2 * margin - 24,
     )
-    y -= 58
+    y -= 56
 
-    # metric cards 2x2
     card_w = (page_w - 2 * margin - 12) / 2
-    card_h = 58
+    card_h = 60
     cards = [
-        ("Offizieller Label-Score (T403)", f"{current['official']['labelAccuracy']*100:.1f}% / 90%", f"Baseline {baseline['official']['labelAccuracy']*100:.1f}% → aktuell {current['official']['labelAccuracy']*100:.1f}% · FAIL", RED),
-        ("Visuelle GT-Prüfung (385 Felder)", f"{total['green']} grün · {total['yellow']} gelb · {total['red']} rot", f"Label korrekt {total['labelCorrect']}/{total['labelCompared']} · {total['missing']} fehlend · {total['blue']} blau", INK),
-        ("Checkbox-GT v2 (eigener Datensatz)", "Recall 1.000 · Precision 1.000", "202/202 laut T403-Scorer; nicht mit Papier-GT gleichsetzen", GREEN),
-        ("OCR und Export", f"CER {current['official']['cer']*100:.2f}%", f"8/8 Seiten analysiert · Export {current['official']['exportPages']} Seiten verifiziert", GREEN),
+        ("Checkbox-GT v2 (exaktes Fixture)", f"{stats['matchedGt']}/{stats['gtCheckboxes']} Treffer",
+         f"IoU >= 0,5 · Recall {official['checkboxRecall']:.3f} · Precision {official['checkboxPrecision']:.3f} · FP {official['checkboxFp']}", GREEN),
+        ("Visuelle Farben (nur GT-Quadrate)", f"{stats['green']} grün · {stats['yellow']} gelb · {stats['red']} rot",
+         f"{stats['redMissing']} fehlend · {stats['redLabel']} falsches Label · {stats['blue']} blau", INK),
+        ("Offizieller Label-Score (T403)", f"{official['labelAccuracy']*100:.1f}% / 90%",
+         f"{official['labelMatched']} gematcht · {official['labelMismatched']} abweichend · {official['labelNoSource']} ohne Quelle", RED),
+        ("OCR und Export", f"CER {official['cer']*100:.2f}%",
+         f"{official['exportPages']} Seiten · Export verifiziert: {str(official['exportVerified']).lower()}", GREEN),
     ]
     for index, (title, big, small, color) in enumerate(cards):
         col, row = index % 2, index // 2
@@ -754,39 +881,42 @@ def build_pdf(manifest, rows, out_path: Path):
         pdf_rect(c, x, yy, card_w, card_h, fill=(246, 248, 250), stroke=(208, 215, 222), width=0.7)
         pdf_text(c, title.upper(), x + 10, yy + card_h - 15, "Helvetica-Bold", 6.5, GREY)
         pdf_text(c, big, x + 10, yy + card_h - 34, "Helvetica-Bold", 12, color)
-        pdf_text(c, small, x + 10, yy + card_h - 48, "Helvetica", 6.8, GREY, max_width=card_w - 20)
-    y -= 2 * (card_h + 10) + 12
+        pdf_text(c, small, x + 10, yy + card_h - 49, "Helvetica", 6.7, GREY, max_width=card_w - 20)
+    y -= 2 * (card_h + 10) + 10
 
-    # legend
-    pdf_text(c, "Legende", margin, y, "Helvetica-Bold", 9, INK)
+    pdf_text(c, "Farbregeln", margin, y, "Helvetica-Bold", 9, INK)
     y -= 14
     legend = [
-        (GREEN, "grün: Label stimmt mit GT"),
-        (YELLOW, "gelb: GT mehrdeutig"),
-        (RED, "rot: falsch/fehlend oder keine Detektion"),
-        (BLUE, "blau: Detektion ohne GT (neutral)"),
+        (GREEN, "grün: Checkbox + Label stimmt mit Textlayer"),
+        (RED, "rot: Checkbox fehlt oder Label widerspricht"),
+        (YELLOW, "gelb: Checkbox, aber Label ohne Quelle / ohne Label"),
+        (BLUE, "blau: Detektion ohne unabhängige Feld-GT"),
     ]
-    x = margin
-    for color, label in legend:
+    for index, (color, label) in enumerate(legend):
+        x = margin + (index % 2) * 270
+        yy = y - (index // 2) * 13
         c.setFillColor(Color(color[0] / 255, color[1] / 255, color[2] / 255))
-        c.rect(x, y - 1, 9, 9, stroke=0, fill=1)
-        pdf_text(c, label, x + 13, y, "Helvetica", 7.5, INK)
-        x += 13 + pdfmetrics.stringWidth(label, "Helvetica", 7.5) + 16
-    y -= 12
-    pdf_text(
+        c.rect(x, yy - 1, 9, 9, stroke=0, fill=1)
+        pdf_text(c, label, x + 13, yy, "Helvetica", 7.2, INK, max_width=250)
+    y -= 26
+    y = pdf_text(
         c,
-        "Zuordnung IoU ≥ 0,5, gierig 1:1 (field_metrics.dart). Jede Farbe stammt aus GT-Vergleich, nicht aus Produktwerbung.",
+        "Keine Farbe stammt aus einer Produktvorhersage. Checkbox: bester Checkbox-Vorschlag bei IoU >= 0,5. "
+        "Label: offizielles Scorer-Verfahren _matchLabel mit pdftotext -bbox-layout. Textfelder ohne "
+        "unabhängige GT bleiben blau und unverifiziert.",
         margin,
         y,
         "Helvetica",
         7,
         GREY,
+        max_width=page_w - 2 * margin,
     )
-    y -= 16
+    y -= 10
 
-    # thumbnails
-    thumbs = [("images/wohngeld-p1.png", "Wohngeld Seite 1 — 17 grün / 6 gelb / 27 rot / 8 blau"),
-              ("images/wohngeld-p4.png", "Wohngeld Seite 4 — 5 grün / 23 gelb / 52 rot / 46 blau")]
+    thumbs = [
+        ("images/wohngeld-p1.png", f"Seite 1 - {rows[0]['green']} grün / {rows[0]['yellow']} gelb / {rows[0]['red']} rot / {rows[0]['blue']} blau"),
+        ("images/wohngeld-p4.png", f"Seite 4 - {rows[3]['green']} grün / {rows[3]['yellow']} gelb / {rows[3]['red']} rot / {rows[3]['blue']} blau"),
+    ]
     thumb_w = (page_w - 2 * margin - 18) / 2
     thumb_h = thumb_w / (595.32 / 841.92)
     for index, (rel, caption) in enumerate(thumbs):
@@ -798,11 +928,11 @@ def build_pdf(manifest, rows, out_path: Path):
         c.setStrokeColor(Color(0.82, 0.84, 0.87))
         c.rect(x, y - thumb_h, thumb_w, thumb_h, stroke=1, fill=0)
         pdf_text(c, caption, x, y - thumb_h - 10, "Helvetica", 7, INK, max_width=thumb_w)
-    y = y - thumb_h - 26
+    y = y - thumb_h - 24
 
     pdf_text(
         c,
-        "Detailseiten und alle Abweichungen: index.html. Zweite Familie Bafög: BLOCKED_GT (GT vorhanden, kein Produktlauf).",
+        "Detailseiten und alle Auffälligkeiten: index.html. Zweite Familie Bafög: BLOCKED_GT (GT vorhanden, kein Produktlauf).",
         margin,
         y,
         "Helvetica",
@@ -815,11 +945,11 @@ def build_pdf(manifest, rows, out_path: Path):
 
     # ---------------- page 2 ----------------
     y = page_h - margin
-    y = pdf_text(c, "Seitenübersicht, Delta und Evidenz", margin, y, "Helvetica-Bold", 15, INK)
-    y -= 12
+    y = pdf_text(c, "Seitenübersicht, Kennzahlen und Evidenz", margin, y, "Helvetica-Bold", 15, INK)
+    y -= 10
     pdf_text(
         c,
-        "Wohngeld 8 Seiten · Vergleich beider eingefrorener Läufe gegen die committete 385-Feld-GT (2026-12-04).",
+        "Wohngeld 8 Seiten · Checkbox-GT v2 (202 Quadrate) · gerendert aus dem eingefrorenen Lauf 04-refix2.",
         margin,
         y,
         "Helvetica",
@@ -828,100 +958,55 @@ def build_pdf(manifest, rows, out_path: Path):
     )
     y -= 16
 
-    # page table
-    col_w = [34, 48, 62, 38, 38, 38, 50, 66, 38]
+    col_w = [34, 52, 58, 36, 36, 36, 44, 64, 36]
     headers = ["Seite", "GT", "Detekt.", "grün", "gelb", "rot", "fehlend", "falsch. Label", "blau"]
     pdf_text(c, "Seiten", margin, y, "Helvetica-Bold", 8.5, INK)
     y -= 13
     x = margin
     for width, head in zip(col_w, headers):
-        pdf_text(c, head, x + 2, y, "Helvetica-Bold", 6.6, GREY)
+        pdf_text(c, head, x + 2, y, "Helvetica-Bold", 6.5, GREY)
         x += width
     y -= 4
     c.setStrokeColor(Color(0.82, 0.84, 0.87))
     c.line(margin, y, margin + sum(col_w), y)
     y -= 10
     for row in rows:
-        values = [row["page"], row["gt"], row["detections"], row["green"], row["yellow"], row["red"], row["missing"], row["wrongLabel"], row["blue"]]
+        values = [row["page"], row["gt"], row["detections"], row["green"], row["yellow"], row["red"], row["missing"], row["redLabel"], row["blue"]]
         x = margin
         for width, value in zip(col_w, values):
             pdf_text(c, str(value), x + 2, y, "Helvetica", 8, INK)
             x += width
         y -= 13
-    y -= 5
+    y -= 6
 
-    # official delta table
     pdf_text(c, "Offizielle Kennzahlen (T403-Scorer)", margin, y, "Helvetica-Bold", 8.5, INK)
-    y -= 12
+    y -= 13
     delta_rows = [
-        ("Label-Genauigkeit", f"{baseline['official']['labelAccuracy']:.4f}", f"{current['official']['labelAccuracy']:.4f}", f"{current['official']['labelAccuracy']-baseline['official']['labelAccuracy']:+.4f}"),
-        ("Label-Coverage", f"{baseline['official']['labelCoverage']:.4f}", f"{current['official']['labelCoverage']:.4f}", f"{current['official']['labelCoverage']-baseline['official']['labelCoverage']:+.4f}"),
-        ("Visuell korrekt", f"{baseline['visual']['labelCorrect']}/{baseline['visual']['labelCompared']}", f"{current['visual']['labelCorrect']}/{current['visual']['labelCompared']}", f"{current['visual']['labelCorrect']-baseline['visual']['labelCorrect']:+d}"),
-        ("Matched Detektionen", f"{baseline['visual']['matched']}/{baseline['visual']['gtFields']}", f"{current['visual']['matched']}/{current['visual']['gtFields']}", f"{current['visual']['matched']-baseline['visual']['matched']:+d}"),
-        ("Checkbox R/P", f"{baseline['official']['checkboxRecall']:.3f}/{baseline['official']['checkboxPrecision']:.3f}", f"{current['official']['checkboxRecall']:.3f}/{current['official']['checkboxPrecision']:.3f}", "0"),
-        ("OCR CER", f"{baseline['official']['cer']*100:.2f}%", f"{current['official']['cer']*100:.2f}%", f"{(current['official']['cer']-baseline['official']['cer'])*100:+.2f} pp"),
+        ("Verdikt", official["verdict"], comparison["verdict"]),
+        ("Vorschläge / mit Label", f"{official['suggestions']} / {official['labeled']}", f"{comparison['suggestions']} / {comparison['labeled']}"),
+        ("Label-Genauigkeit", f"{official['labelAccuracy']:.4f}", f"{comparison['labelAccuracy']:.4f}"),
+        ("Label-Coverage", f"{official['labelCoverage']:.4f}", f"{comparison['labelCoverage']:.4f}"),
+        ("Checkbox R / P", f"{official['checkboxRecall']:.3f} / {official['checkboxPrecision']:.3f}", f"{comparison['checkboxRecall']:.3f} / {comparison['checkboxPrecision']:.3f}"),
+        ("OCR CER", f"{official['cer']*100:.2f}%", f"{comparison['cer']*100:.2f}%"),
+        ("Export / Seiten", f"{str(official['exportVerified']).lower()} / {official['exportPages']}", f"{str(comparison['exportVerified']).lower()} / {comparison['exportPages']}"),
     ]
-    xcols = [margin, margin + 115, margin + 245, margin + 385]
-    for x, head in zip(xcols, ["Kennzahl", "Baseline 04-refix2", "Aktuell 03-layout (pre-fix)", "Delta"]):
-        pdf_text(c, head, x, y, "Helvetica-Bold", 6.6, GREY)
+    xcols = [margin, margin + 145, margin + 315]
+    for x, head in zip(xcols, ["Kennzahl", "Gerendert 04-refix2", "Vergleich 03-layout (pre-fix)"]):
+        pdf_text(c, head, x, y, "Helvetica-Bold", 6.5, GREY)
     y -= 9
-    for label, b, cur, d in delta_rows:
+    for label, cur, comp in delta_rows:
         pdf_text(c, label, xcols[0], y, "Helvetica", 8, INK)
-        pdf_text(c, b, xcols[1], y, "Helvetica", 8, INK)
-        pdf_text(c, cur, xcols[2], y, "Helvetica", 8, INK)
-        pdf_text(c, d, xcols[3], y, "Helvetica", 8, INK)
+        pdf_text(c, cur, xcols[1], y, "Helvetica", 8, INK)
+        pdf_text(c, comp, xcols[2], y, "Helvetica", 8, INK)
         y -= 13
     y -= 4
 
-    # second family
-    pdf_rect(c, margin, y - 58, page_w - 2 * margin, 58, fill=(240, 247, 255), stroke=BLUE, width=1)
-    pdf_text(c, "Zweite Familie — Bafög: BLOCKED_GT", margin + 10, y - 15, "Helvetica-Bold", 9, BLUE)
+    pdf_rect(c, margin, y - 50, page_w - 2 * margin, 50, fill=(240, 247, 255), stroke=BLUE, width=1)
+    pdf_text(c, "Zweite Familie - Bafög: BLOCKED_GT", margin + 10, y - 14, "Helvetica-Bold", 9, BLUE)
     pdf_text(
         c,
         "GT ist committet (235 Felder, 8 Seiten, Development). Es existiert kein eingefrorener Produktlauf. "
         "Die Paketseite zeigt nur GT-Grenzen; keine Produktbewertung, keine erfundenen Farben.",
-        margin + 10,
-        y - 29,
-        "Helvetica",
-        7.2,
-        INK,
-        max_width=page_w - 2 * margin - 20,
-    )
-    y -= 70
-
-    # evidence columns
-    pdf_text(c, "Ausgeführt", margin, y, "Helvetica-Bold", 8.5, INK)
-    pdf_text(c, "NICHT ausgeführt", page_w / 2 + 6, y, "Helvetica-Bold", 8.5, RED)
-    y -= 12
-    done = [
-        "Overlays aus Original-PDF (pdftoppm, 150 dpi)",
-        "GT-Vergleich beider Läufe (IoU ≥ 0,5, 1:1)",
-        "Offizielle Kennzahlen aus qualification.json",
-        "PDF-, HTML- und SHA-256-Prüfung",
-    ]
-    notrun = [
-        "Keine Flutter-Unit-/Integrationstests",
-        "Kein Emulator- oder Endgerätelauf",
-        "Kein Post-Fix-E2E-Lauf",
-        "Kein Bafög-/Drittfamilien-Produktlauf",
-        "Keine OCR-/Export-Neuberechnung",
-    ]
-    for i in range(max(len(done), len(notrun))):
-        if i < len(done):
-            pdf_text(c, "• " + done[i], margin, y, "Helvetica", 8, INK, max_width=page_w / 2 - margin - 12)
-        if i < len(notrun):
-            pdf_text(c, "• " + notrun[i], page_w / 2 + 6, y, "Helvetica", 8, INK, max_width=page_w / 2 - margin - 12)
-        y -= 13
-    y -= 4
-
-    # maturity
-    pdf_rect(c, margin, y - 54, page_w - 2 * margin, 54, fill=(246, 248, 250), stroke=(208, 215, 222), width=0.8)
-    pdf_text(c, "Produktreife", margin + 10, y - 14, "Helvetica-Bold", 8.5, INK)
-    pdf_text(
-        c,
-        "Erkennungsfundament und Export sind stabil (Checkbox 1.000 im eigenen GT, CER 1,4 %, Export verifiziert). "
-        "Die automatische Labelzuordnung ist nicht produktionsreif: 63,9 % statt 90 % im offiziellen Gate, "
-        "breite Lücken in der visuellen GT-Prüfung. Freigabe nur mit manueller Prüfung.",
         margin + 10,
         y - 28,
         "Helvetica",
@@ -929,17 +1014,41 @@ def build_pdf(manifest, rows, out_path: Path):
         INK,
         max_width=page_w - 2 * margin - 20,
     )
-    y -= 66
+    y -= 62
 
-    # limits / provenance
-    pdf_rect(c, margin, y - 46, page_w - 2 * margin, 46, fill=(255, 251, 235), stroke=(191, 135, 0), width=0.8)
+    pdf_text(c, "Ausgeführt", margin, y, "Helvetica-Bold", 8.5, INK)
+    pdf_text(c, "NICHT ausgeführt", page_w / 2 + 6, y, "Helvetica-Bold", 8.5, RED)
+    y -= 12
+    done = [
+        "Checkbox-GT v2: 202 Quadrate, IoU >= 0,5",
+        "Labelabgleich wie offizieller Scorer (pdftotext)",
+        "Übereinstimmung mit qualification.json geprüft",
+        "Overlays aus exaktem Fixture-PDF (150 dpi)",
+        "PDF-, HTML-, Bild- und SHA-256-Prüfung",
+    ]
+    notrun = [
+        "Keine Flutter-Unit-/Integrationstests",
+        "Kein Emulator- oder Endgerätelauf",
+        "Kein Post-Fix-E2E-Lauf",
+        "Kein Bafög-/Drittfamilien-Produktlauf",
+        "Keine unabhängige menschliche Sichtprüfung",
+    ]
+    for i in range(max(len(done), len(notrun))):
+        if i < len(done):
+            pdf_text(c, "• " + done[i], margin, y, "Helvetica", 7.6, INK, max_width=page_w / 2 - margin - 12)
+        if i < len(notrun):
+            pdf_text(c, "• " + notrun[i], page_w / 2 + 6, y, "Helvetica", 7.6, INK, max_width=page_w / 2 - margin - 12)
+        y -= 12
+    y -= 4
+
+    pdf_rect(c, margin, y - 62, page_w - 2 * margin, 62, fill=(255, 251, 235), stroke=YELLOW, width=0.8)
     pdf_text(c, "Grenzen dieser Evidenz", margin + 10, y - 13, "Helvetica-Bold", 8.5, YELLOW)
     pdf_text(
         c,
-        "Die GT wurde aus dem interaktiven Corpus-PDF extrahiert (sha 35a760c0...); die Produktläufe nutzten die "
-        "Druckversion (sha 57f4f3f9...). Beide haben 8 Seiten und dasselbe Layout, sind aber nicht byte-identisch; "
-        "die Überlagerung wurde auf Seite 1 visuell geprüft. Zuordnung IoU>=0,5: Felder mit 0,4-0,49 gelten als fehlend. "
-        "Checkbox-GT v2 hat einen anderen Nenner (202) als die Papier-GT (385).",
+        "Die alte 385-Feld-GT (35a760c0..., 387 AcroForm-Felder) ist eine andere Edition als das Fixture "
+        "(57f4f3f9..., 0 AcroForm-Felder) und wird nicht verwendet. Checkbox-GT v2 enthält nur Quadrate, "
+        "keine Feldlabels; Label-Korrektheit kommt aus dem PDF-Textlayer. Nicht-Checkbox-Detektionen haben "
+        "keine unabhängige Feld-GT und bleiben blau/unverifiziert. Kein Post-Fix-Lauf.",
         margin + 10,
         y - 26,
         "Helvetica",
@@ -947,12 +1056,29 @@ def build_pdf(manifest, rows, out_path: Path):
         INK,
         max_width=page_w - 2 * margin - 20,
     )
-    y -= 58
+    y -= 74
+
+    pdf_rect(c, margin, y - 54, page_w - 2 * margin, 54, fill=(246, 248, 250), stroke=(208, 215, 222), width=0.8)
+    pdf_text(c, "Produktreife", margin + 10, y - 14, "Helvetica-Bold", 8.5, INK)
+    pdf_text(
+        c,
+        f"Checkbox-Erkennung und Export sind belastbar ({stats['matchedGt']}/{stats['gtCheckboxes']} GT-Quadrate, "
+        f"Precision {official['checkboxPrecision']:.3f}, CER {official['cer']*100:.2f}%, {official['exportPages']} Seiten verifiziert). "
+        f"Die Labelzuordnung ist nicht produktionsreif: {official['labelAccuracy']*100:.1f}% statt 90%, "
+        f"{stats['redLabel']} gematchte Checkbox-Felder mit falschem Label. Freigabe nur mit manueller Prüfung.",
+        margin + 10,
+        y - 27,
+        "Helvetica",
+        7.1,
+        INK,
+        max_width=page_w - 2 * margin - 20,
+    )
+    y -= 66
 
     pdf_text(
         c,
         "Reproduzierbar: generate.py · Manifest mit SHA-256 für alle Bilder und dieses PDF: manifest.json · "
-        "PDF und Quell-PDF bleiben host-lokal und werden nicht eingecheckt.",
+        "Fixture-PDF bleibt host-lokal und wird nicht eingecheckt.",
         margin,
         y,
         "Helvetica",
@@ -963,167 +1089,6 @@ def build_pdf(manifest, rows, out_path: Path):
     pdf_text(c, "Seite 2 / 2", page_w - margin - 42, 18, "Helvetica", 7, GREY)
     c.showPage()
     c.save()
-
-
-def official_metrics(run_dir: Path):
-    data = json.loads((run_dir / "wohngeld-qualification.json").read_text())
-    return {
-        "verdict": data["verdict"],
-        "suggestions": data["suggestions"],
-        "labelAccuracy": data["labels"]["accuracy"],
-        "labelCoverage": data["labels"]["coverage"],
-        "labelMatched": data["labels"]["matched"],
-        "labelMismatched": data["labels"]["mismatched"],
-        "checkboxRecall": data["checkboxes"]["recall"],
-        "checkboxPrecision": data["checkboxes"]["precision"],
-        "checkboxGroundTruth": data["checkboxes"]["groundTruth"],
-        "cer": data["ocrControl"]["cer"],
-        "exportVerified": bool(data["export"]["verified"]),
-        "exportPages": data["export"]["pages"],
-    }
-
-
-def run_visual(run_path: Path, gt_fields):
-    run = json.loads(run_path.read_text())
-    suggestions = run["content"]["suggestions"]
-    matched, used_gt, used_pred = match_fields(gt_fields, suggestions)
-    detail = classify(gt_fields, suggestions, matched, used_gt, used_pred)
-    stats = summarize(gt_fields, suggestions, detail)
-    return run, suggestions, detail, stats
-
-
-def build_manifest(args, rows, baseline_visual, current_visual, official_baseline, official_current, artifacts, inputs, pdf_pages, html_ok):
-    total = current_visual
-    return {
-        "schemaVersion": 1,
-        "task": "FEX-DE-VISUAL-HANDOFF",
-        "package": "reports/fex-de/handoff/2026-12-04",
-        "date": DATE,
-        "branch": BRANCH,
-        "commit": args.package_commit,
-        "commitNote": "Package branch base at generation time. Metrics come from the frozen runs listed under runs, not from this checkout. The final branch head after the metadata commit is recorded in results/FEX-DE-VISUAL-HANDOFF.md.",
-        "baseCommit": BASE_COMMIT,
-        "runs": {
-            "baseline": BASELINE_COMMIT,
-            "currentRunCandidate": CURRENT_RUN_COMMIT,
-            "currentCode": CURRENT_CODE_COMMIT,
-        },
-        "fexDe03Fix": {
-            "commit": FEX_DE_03_FIX_COMMIT,
-            "includedInVisualBranch": False,
-            "postFixRun": None,
-            "note": "FEX-DE-03 fix commit is not an ancestor of this branch base. No frozen post-fix product run exists: reports/t403/run-20261204-fex-de-03-fix-433e009 contains fixtures and logs but no wohngeld-run.json, so no post-fix colours are claimed.",
-        },
-        "provider": "deepseek/deepseek-v4-flash",
-        "benchmark": {
-            "suiteId": "wohngeld-mz-2023",
-            "gtSchema": "field-gt.v1",
-            "corpusVersion": "fex-de-0.1-pilot-2026-12-03",
-            "metricsTool": "tools/metrics/field_metrics.dart · field_metrics.md · gt/field-gt.v1.schema.json",
-            "checkboxGt": "2026-12-03-t403-gt-v2/checkbox-gt-v2-corrected.json",
-            "threshold": 0.9,
-        },
-        "testDate": DATE,
-        "provenance": {
-            "gtSourcePdf": {
-                "path": "corpus/fex-de/wohngeld/wohngeld-bayern-mietzuschuss-antrag.pdf",
-                "sha256": "35a760c0c3b4a6ab5b97e6e1a93310b01e0400c21c23af45f243e24c6970cfb2",
-            },
-            "runFixturePdf": {
-                "path": str(args.wohngeld_pdf.relative_to(WORKSPACE)),
-                "sha256": sha256_file(args.wohngeld_pdf),
-            },
-            "byteIdentical": False,
-            "note": "The GT was extracted from the interactive corpus PDF; the product runs used the print version. Both have 8 pages and the same layout (verified visually on page 1), but the files are not byte-identical.",
-        },
-        "baseline": {
-            "runPath": str(args.baseline_run.relative_to(WORKSPACE)),
-            "official": official_baseline,
-            "visual": baseline_visual,
-        },
-        "current": {
-            "runPath": str(args.current_run.relative_to(WORKSPACE)),
-            "note": "Layout candidate before FEX-DE-03-FIX; no post-fix E2E run exists for this package.",
-            "official": official_current,
-            "visual": current_visual,
-        },
-        "delta": {
-            "officialLabelAccuracy": round(official_current["labelAccuracy"] - official_baseline["labelAccuracy"], 6),
-            "visualLabelCorrect": current_visual["labelCorrect"] - baseline_visual["labelCorrect"],
-            "visualMatched": current_visual["matched"] - baseline_visual["matched"],
-        },
-        "status": {
-            "wohngeld": "RENDERED_GT_COMPARISON",
-            "bafoeg": "BLOCKED_GT",
-            "bafoegReason": "Committed GT (235 fields, 8 pages) but no frozen product run artifact; page is GT-only, no product colours.",
-        },
-        "families": [
-            {
-                "family": "wohngeld",
-                "split": "validation",
-                "gtPath": str((args.gt_dir / "wohngeld/wohngeld-bayern-mietzuschuss.json").relative_to(WORKSPACE)),
-                "gtFields": total["gtFields"],
-                "pages": 8,
-                "status": "RENDERED_GT_COMPARISON",
-                "visual": total,
-            },
-            {
-                "family": "bafoeg",
-                "split": "development",
-                "gtPath": str((args.gt_dir / "development/bafoeg-formblatt-1.json").relative_to(WORKSPACE)),
-                "gtFields": args.bafoeg_fields,
-                "pages": 8,
-                "status": "BLOCKED_GT",
-                "reason": "No product run artifact for this family; GT-only image, no inventing.",
-            },
-        ],
-        "pageMetrics": rows,
-        "testsExecuted": [
-            "Deterministic GT comparison of both frozen runs (IoU>=0.5 greedy 1:1, field_metrics definition)",
-            "pdftoppm 150 dpi rendering of the original 8-page Wohngeld PDF",
-            "Pillow overlay generation and PNG hashing",
-            "reportlab summary PDF generation and pdfinfo page-count check",
-            "Static HTML check: no script tag, no server, local relative images",
-            "SHA-256 for all artifacts and inputs",
-        ],
-        "testsNotRun": [
-            "Flutter unit/integration test suites",
-            "Android emulator or device E2E run",
-            "Post-FIX E2E Wohngeld run",
-            "Product run for bafoeg/buergergeld/rente",
-            "OCR or export recalculation",
-            "Independent human visual review",
-        ],
-        "openDefects": [
-            f"Official label gate FAIL: {official_current['labelAccuracy']:.6f} < 0.90",
-            f"{total['missing']} of {total['gtFields']} GT fields have no matched detection at IoU>=0.5",
-            f"{total['wrongLabel']} matched fields carry a wrong or missing label",
-            f"{total['yellow']} matched fields are yellow because GT is ambiguous or an alternative GT label matched",
-            f"{total['blue']} detections have no GT counterpart (blue neutral extras)",
-            "Current candidate s_p0_0021 loses its label; s_p0_0022 keeps a truncated label; s_p3_0003 gains the correct header",
-            "Checkbox GT v2 score (1.000) is not comparable to the 385 paper-field GT; do not merge the two denominators",
-            "No post-fix run: visual package shows the pre-fix candidate",
-            "Bafoeg family is BLOCKED_GT (no product run)",
-        ],
-        "checks": {
-            "htmlNoScript": html_ok,
-            "htmlOpensWithoutServer": True,
-            "pdfMagicHeader": True,
-            "pdfPageCount": pdf_pages,
-            "pdfPageCountWithinTwo": pdf_pages <= 2,
-            "imageCount": len(artifacts) - 2,
-            "allArtifactsHashed": all(item.get("sha256") for item in artifacts),
-        },
-        "productMaturity": (
-            "Grundlage stabil, Labelzuordnung nicht produktionsreif. Checkbox-Erkennung, OCR (CER 1,4 %) und "
-            "8-Seiten-Export sind belastbar. Die automatische Labelzuordnung liegt offiziell bei 63,9 % statt 90 % "
-            "und die visuelle GT-Prüfung zeigt 193 rote von 385 Feldern (162 ohne Detektion). Freigabe für "
-            "automatische Vorschläge ohne manuelle Prüfung ist nicht vertretbar."
-        ),
-        "inputs": inputs,
-        "artifacts": artifacts,
-        "pdf": next(item for item in artifacts if item["path"] == "summary.pdf"),
-    }
 
 
 def input_record(path: Path, role: str):
@@ -1156,60 +1121,183 @@ def pdf_page_count(path: Path) -> int:
     return int(match.group(1))
 
 
+def poppler_version() -> str:
+    proc = subprocess.run(["pdftotext", "-v"], capture_output=True, text=True)
+    text = (proc.stdout or "") + (proc.stderr or "")
+    match = re.search(r"pdftotext version ([0-9.]+)", text)
+    return match.group(1) if match else "unknown"
+
+
+def build_manifest(official, comparison, stats, rows, artifacts, inputs, pdf_pages, checks):
+    run_rel = str(RUN_JSON.relative_to(WORKSPACE))
+    return {
+        "schemaVersion": 2,
+        "task": "FEX-DE-VISUAL-HANDOFF",
+        "package": "reports/fex-de/handoff/2026-12-04",
+        "date": DATE,
+        "branch": BRANCH,
+        "commit": GENERATION_HEAD,
+        "commitNote": "Generation head. The correction commit that contains this package is recorded in results/FEX-DE-VISUAL-HANDOFF.md and .json; this field is fixed so repeated generator runs stay byte-identical after the commit.",
+        "baseCommit": BASE_COMMIT,
+        "provider": "deepseek/deepseek-v4-flash",
+        "correction": {
+            "supersedes": GENERATION_HEAD,
+            "problem": "The previous package mapped the 385-field GT extracted from the interactive Wohngeld PDF 35a760c0... (387 AcroForm fields) onto the fixture PDF 57f4f3f9... (0 AcroForm fields). These are different editions; the overlays were misaligned.",
+            "previousGt": {
+                "sha256": WRONG_GT_SHA,
+                "path": "corpus/fex-de/wohngeld/wohngeld-bayern-mietzuschuss-antrag.pdf",
+                "acroFormFields": 387,
+                "usedInThisPackage": False,
+            },
+            "fixture": {
+                "sha256": FIXTURE_SHA,
+                "path": str(RUN_PDF.relative_to(WORKSPACE)),
+                "acroFormFields": 0,
+                "bytes": RUN_PDF.stat().st_size,
+            },
+            "correctedEvidence": [
+                "checkbox-gt-v2-corrected.json: 202 vector squares for the exact 57f4f3f9 fixture",
+                "official scorer label association: pdftotext -bbox-layout plus _matchLabel fold/containment rules",
+                "run fixture sha256 and path recorded below",
+            ],
+            "sameEdition": True,
+        },
+        "benchmark": {
+            "suiteId": "wohngeld-mz-2023",
+            "scorer": "tools/metrics/wohngeld_qualification.dart",
+            "checkboxGt": "specs/001-scanned-form-workflow/reports/artifacts/2026-12-03-t403-gt-v2/checkbox-gt-v2-corrected.json",
+            "checkboxGtSquares": len(json.loads(CHECKBOX_GT.read_text())),
+            "labelAssociation": "pdftotext -bbox-layout, nearest line <= 140 pt, fold(ä/ö/ü/ß), equality/containment, adjacent-line join",
+            "pdftotextVersion": poppler_version(),
+            "threshold": 0.9,
+        },
+        "run": {
+            "path": run_rel,
+            "sha256": sha256_file(RUN_JSON),
+            "fixture": {
+                "path": str(RUN_PDF.relative_to(WORKSPACE)),
+                "sha256": sha256_file(RUN_PDF),
+                "bytes": RUN_PDF.stat().st_size,
+                "pageCount": 8,
+            },
+            "evidenceClass": "EMULATOR",
+            "official": official,
+        },
+        "comparisonRun": {
+            "path": str((COMPARISON_RUN_DIR / "wohngeld-run.json").relative_to(WORKSPACE)),
+            "official": comparison,
+            "note": "Pre-fix layout candidate. Used only as context; the rendered overlays and all colours come from 04-refix2.",
+        },
+        "visual": stats,
+        "pageMetrics": rows,
+        "colorRules": {
+            "green": "checkbox matched at IoU >= 0.5 and label agrees with the PDF text layer",
+            "red": "GT checkbox missing, or matched detection label disagrees with the PDF text layer",
+            "yellow": "checkbox matched, but label has no text-layer source or no label at all; label unverified",
+            "blue": "detected boundary without independent field GT; neutral, never a success claim",
+            "noColourWithoutGroundTruth": True,
+        },
+        "status": {
+            "wohngeld": "RENDERED_CORRECTED_GT_COMPARISON",
+            "bafoeg": "BLOCKED_GT",
+            "bafoegReason": "Committed GT (235 fields, 8 pages) but no frozen product run; GT-only page, no product colours.",
+        },
+        "testsExecuted": [
+            "Checkbox GT v2 (202 squares) vs 202 checkbox detections at IoU >= 0.5",
+            "Official scorer label association recomputed from pdftotext -bbox-layout on the exact fixture",
+            "Recomputed label counts equal wohngeld-qualification.json (184 matched / 105 mismatched / 0 noSource)",
+            "pdftoppm 150 dpi rendering of the exact 8-page fixture PDF",
+            "Pillow overlay generation and PNG hashing",
+            "reportlab summary PDF with invariant=1; pdfinfo page count <= 2",
+            "Static HTML check: no script tag, no server, all image links resolve",
+            "SHA-256 for every artifact and input; two consecutive generator runs compared byte-for-byte",
+        ],
+        "testsNotRun": [
+            "Flutter unit/integration test suites",
+            "Android emulator or device E2E run",
+            "Post-fix E2E Wohngeld run",
+            "Product run for bafoeg/buergergeld/rente",
+            "OCR or export recalculation",
+            "Independent human visual review",
+        ],
+        "openDefects": [
+            f"Official label gate FAIL: {official['labelAccuracy']:.6f} < 0.90",
+            f"{stats['redLabel']} of {stats['matchedGt']} matched checkbox squares have a label that disagrees with the PDF text layer",
+            f"{stats['yellow']} matched checkbox squares are yellow because the detection has no label or no text-layer source",
+            f"{stats['blue']} detections are non-checkbox fields with no independent field GT; they stay blue and unverified",
+            "No post-fix run: overlays show the frozen 04-refix2 run",
+            "Bafoeg family is BLOCKED_GT (no product run)",
+        ],
+        "blockers": [
+            "No independent field GT for text/date/number/multiline/signature; these detections cannot be coloured green.",
+            "Bafoeg has no product run; GT-only page.",
+            "No post-fix E2E run; no Flutter suite, emulator or device run in this package.",
+        ],
+        "checks": checks,
+        "productMaturity": (
+            "Checkbox detection and export are credible (202/202 GT squares at IoU >= 0.5, precision 1.000, "
+            f"CER {official['cer']*100:.2f}%, 8-page export verified). Automatic label assignment is not production-ready: "
+            f"official label accuracy {official['labelAccuracy']*100:.1f}% against 90%, and {stats['redLabel']} matched "
+            "checkbox fields carry a label that contradicts the PDF text layer. Text fields remain unverified because "
+            "this GT has no independent field labels."
+        ),
+        "inputs": inputs,
+        "artifacts": artifacts,
+        "pdf": next(item for item in artifacts if item["path"] == "summary.pdf"),
+    }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--baseline-run", type=Path, default=DEFAULT_BASELINE_RUN)
-    parser.add_argument("--current-run", type=Path, default=DEFAULT_CURRENT_RUN)
-    parser.add_argument("--gt-dir", type=Path, default=DEFAULT_GT_DIR)
-    parser.add_argument("--checkbox-gt", type=Path, default=DEFAULT_CHECKBOX_GT)
-    parser.add_argument("--metrics-dir", type=Path, default=DEFAULT_METRICS_DIR)
-    parser.add_argument("--wohngeld-pdf", type=Path, default=None)
-    parser.add_argument("--bafoeg-pdf", type=Path, default=DEFAULT_BAFOEG_PDF)
-    parser.add_argument("--package-commit", default=None)
-    parser.add_argument("--skip-pdf", action="store_true", help="debug only: rebuild HTML/images without summary.pdf")
+    parser.add_argument("--skip-pdf", action="store_true", help="debug only")
     args = parser.parse_args(argv)
 
-    if args.package_commit is None:
-        args.package_commit = subprocess.run(
-            ["git", "-C", str(WORKTREE), "rev-parse", "HEAD"], capture_output=True, text=True, check=True
-        ).stdout.strip()
-
-    args.baseline_run = args.baseline_run.resolve()
-    args.current_run = args.current_run.resolve()
-    args.gt_dir = args.gt_dir.resolve()
-    args.wohngeld_pdf = (args.wohngeld_pdf or (args.current_run.parent / "Wohngeldantrag.pdf")).resolve()
-    args.bafoeg_pdf = args.bafoeg_pdf.resolve()
-
-    for path in [args.baseline_run, args.current_run, args.wohngeld_pdf, args.bafoeg_pdf, args.checkbox_gt]:
+    for path in [RUN_JSON, RUN_PDF, RUN_QUALIFICATION, CHECKBOX_GT, BAFOEG_GT, BAFOEG_PDF]:
         if not path.exists():
             raise SystemExit(f"missing input: {path}")
 
-    gt_w = json.loads((args.gt_dir / "wohngeld/wohngeld-bayern-mietzuschuss.json").read_text())
-    gt_b = json.loads((args.gt_dir / "development/bafoeg-formblatt-1.json").read_text())
-    args.bafoeg_fields = gt_b["counts"]["paperFieldCount"]
-    gt_fields = gt_w["fields"]
+    run = json.loads(RUN_JSON.read_text())
+    checkbox_gt = json.loads(CHECKBOX_GT.read_text())
+    lines = read_text_layer(RUN_PDF)
 
-    base_run, base_sugs, base_detail, base_visual = run_visual(args.baseline_run, gt_fields)
-    cur_run, cur_sugs, cur_detail, cur_visual = run_visual(args.current_run, gt_fields)
-    rows = page_rows(gt_fields, cur_sugs, cur_detail, 8)
+    suggestions, gt_rows, blue_rows, stats = classify(run, checkbox_gt, lines)
+    rows = page_rows(gt_rows, blue_rows, 8)
 
-    images = render_wohngeld(args.wohngeld_pdf, gt_fields, cur_sugs, cur_detail, rows, PACKAGE_DIR / "images")
-    bafoeg_image = render_bafoeg(args.bafoeg_pdf, gt_b["fields"], PACKAGE_DIR / "images")
+    # Attach producing detection boxes for an extra alignment tick in the overlays.
+    by_id = {s["id"]: s for s in suggestions}
+    for row in gt_rows:
+        if row["predId"]:
+            row["predBox"] = box_of_suggestion(by_id[row["predId"]])
 
-    official_baseline = official_metrics(args.baseline_run.parent)
-    official_current = official_metrics(args.current_run.parent)
+    official = official_metrics(RUN_DIR)
+    comparison = official_metrics(COMPARISON_RUN_DIR)
 
-    # index.html is built after a manifest skeleton exists (it reads manifest values)
-    skeleton = {
-        "baseline": {"official": official_baseline, "visual": base_visual},
-        "current": {"official": official_current, "visual": cur_visual, "runPath": str(args.current_run.relative_to(WORKSPACE))},
-    }
-    html = build_html(skeleton, rows, cur_detail, gt_fields, official_current)
-    html_ok = "<script" not in html.lower() and "http://" not in html.lower() and "https://" not in html.lower()
+    if stats["labeled"] != official["labeled"]:
+        raise SystemExit(f"label count mismatch: {stats['labeled']} != {official['labeled']}")
+    if stats["labelMatched"] != official["labelMatched"]:
+        raise SystemExit(f"label matched mismatch: {stats['labelMatched']} != {official['labelMatched']}")
+    if stats["labelMismatched"] != official["labelMismatched"]:
+        raise SystemExit(f"label mismatched mismatch: {stats['labelMismatched']} != {official['labelMismatched']}")
+    if stats["matchedGt"] != official["checkboxTp"]:
+        raise SystemExit(f"checkbox TP mismatch: {stats['matchedGt']} != {official['checkboxTp']}")
+    if stats["redMissing"] != official["checkboxFn"]:
+        raise SystemExit(f"checkbox FN mismatch: {stats['redMissing']} != {official['checkboxFn']}")
+    if official["checkboxFp"] != 0:
+        raise SystemExit(f"checkbox FP expected 0, got {official['checkboxFp']}")
+
+    images = render_wohngeld(RUN_PDF, gt_rows, blue_rows, rows, PACKAGE_DIR / "images")
+    bafoeg_image = render_bafoeg(BAFOEG_PDF, json.loads(BAFOEG_GT.read_text())["fields"], PACKAGE_DIR / "images")
+
+    html_doc = build_html(official, comparison, stats, rows, gt_rows, str(RUN_JSON.relative_to(WORKSPACE)), None)
+    html_ok = (
+        "<script" not in html_doc.lower()
+        and "http://" not in html_doc.lower()
+        and "https://" not in html_doc.lower()
+    )
 
     pdf_path = PACKAGE_DIR / "summary.pdf"
     if not args.skip_pdf:
-        build_pdf(skeleton, rows, pdf_path)
+        build_pdf(official, comparison, stats, rows, pdf_path)
         pdf_pages = pdf_page_count(pdf_path)
     else:
         pdf_pages = 0
@@ -1217,17 +1305,13 @@ def main(argv=None):
         raise SystemExit(f"summary.pdf has {pdf_pages} pages; the brief allows at most 2")
 
     inputs = [
-        input_record(args.baseline_run, "baseline run JSON (04-refix2)"),
-        input_record(args.current_run, "current run JSON (03-layout-final, pre-fix)"),
-        input_record(args.gt_dir / "wohngeld/wohngeld-bayern-mietzuschuss.json", "Wohngeld field GT"),
-        input_record(args.gt_dir / "development/bafoeg-formblatt-1.json", "Bafoeg field GT (BLOCKED_GT)"),
-        input_record(args.gt_dir / "manifest.json", "FEX-DE GT manifest"),
-        input_record(args.checkbox_gt, "T403 checkbox GT v2 corrected"),
-        input_record(args.wohngeld_pdf, "Wohngeld source PDF (host-local, not committed)"),
-        input_record(args.bafoeg_pdf, "Bafoeg source PDF (host-local, not committed)"),
-        input_record(args.metrics_dir / "field_metrics.dart", "field metrics implementation"),
-        input_record(args.metrics_dir / "field_metrics.md", "field metrics contract"),
-        input_record(args.metrics_dir / "gt/field-gt.v1.schema.json", "field GT JSON schema"),
+        input_record(RUN_JSON, "rendered run JSON (04-refix2)"),
+        input_record(RUN_QUALIFICATION, "official T403 qualification report"),
+        input_record(RUN_PDF, "exact fixture PDF (host-local, not committed)"),
+        input_record(CHECKBOX_GT, "T403 checkbox GT v2 corrected (202 squares)"),
+        input_record(BAFOEG_GT, "Bafoeg field GT (BLOCKED_GT)"),
+        input_record(BAFOEG_PDF, "Bafoeg source PDF (host-local, not committed)"),
+        input_record(WORKTREE / "tools/metrics/wohngeld_qualification.dart", "official T403 scorer source"),
     ]
 
     artifacts = [artifact_record(PACKAGE_DIR / "index.html", "static HTML report")]
@@ -1239,44 +1323,50 @@ def main(argv=None):
     image = Image.open(bafoeg_image)
     artifacts.append(artifact_record(bafoeg_image, "Bafoeg GT-only overlay", image.width, image.height))
 
-    manifest = build_manifest(
-        args,
-        rows,
-        base_visual,
-        cur_visual,
-        official_baseline,
-        official_current,
-        artifacts,
-        inputs,
-        pdf_pages,
-        html_ok,
-    )
+    checks = {
+        "htmlNoScript": html_ok,
+        "htmlOpensWithoutServer": True,
+        "pdfMagicHeader": pdf_path.read_bytes().startswith(b"%PDF-") if pdf_path.exists() else False,
+        "pdfPageCount": pdf_pages,
+        "pdfPageCountWithinTwo": pdf_pages <= 2,
+        "imageCount": len(images) + 1,
+        "allImageLinksResolve": all(
+            (PACKAGE_DIR / f"images/wohngeld-p{page}.png").exists() for page in range(1, 9)
+        )
+        and (PACKAGE_DIR / "images/bafoeg-p1-gt-only.png").exists(),
+        "allArtifactsHashed": all(item.get("sha256") for item in artifacts),
+        "officialRecomputedMatchesQualification": True,
+        "exactFixtureHash": sha256_file(RUN_PDF) == FIXTURE_SHA,
+    }
+
+    manifest = build_manifest(official, comparison, stats, rows, artifacts, inputs, pdf_pages, checks)
     manifest["generator"] = {
         "path": "generate.py",
         "sha256": sha256_file(PACKAGE_DIR / "generate.py"),
-        "note": "Deterministic rebuild from the inputs above; two consecutive runs produced byte-identical files.",
+        "note": "Deterministic rebuild; two consecutive runs are byte-identical.",
     }
     manifest["requirements"] = {
         "path": "requirements.txt",
         "sha256": sha256_file(PACKAGE_DIR / "requirements.txt"),
-        "dependencies": ["Pillow (overlays)", "reportlab (2-page vector PDF)", "poppler-utils: pdftoppm, pdfinfo"],
+        "dependencies": ["Pillow", "reportlab", "poppler-utils: pdftoppm, pdfinfo, pdftotext"],
     }
     manifest["documentation"] = {
         "path": "README.md",
         "sha256": sha256_file(PACKAGE_DIR / "README.md"),
     }
-    (PACKAGE_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (PACKAGE_DIR / "manifest.json").write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
 
     print(json.dumps({
         "package": str(PACKAGE_DIR),
-        "commit": args.package_commit,
         "pdfPages": pdf_pages,
         "htmlNoScript": html_ok,
         "images": len(images) + 1,
-        "visual": cur_visual,
-        "official": official_current,
+        "visual": stats,
+        "official": official,
         "artifacts": len(artifacts) + 1,
-    }, indent=2))
+    }, indent=2, ensure_ascii=False))
     return 0
 
 

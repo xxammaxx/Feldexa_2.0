@@ -1,10 +1,24 @@
-# FEX-DE visuelle Abnahme — 2026-12-04
+# FEX-DE visuelle Abnahme — 2026-12-04 (korrigiert)
 
 Statisches, reproduzierbares Abnahmepaket für die FEX-DE-Formularerkennung.
-Es vergleicht zwei eingefrorene Wohngeld-Läufe mit der committeten
-385-Feld-Ground-Truth und zeigt die Abweichungen als farbige Overlays.
+Es vergleicht den eingefrorenen Wohngeld-Lauf `04-refix2` mit der Checkbox-GT v2
+(202 Vektor-Quadrate) für das exakt selbe Fixture-PDF (`57f4f3f9…`) und prüft
+Label-Korrektheit mit dem PDF-Textlayer-Verfahren des offiziellen Scorers.
 Bafög ist als zweite Familie vorhanden, aber ohne Produktlauf und deshalb
 ehrlich als `BLOCKED_GT` markiert.
+
+## Korrektur gegenüber e0e59d4
+
+Die frühere Fassung überlagerte eine 385-Feld-GT aus dem interaktiven PDF
+`35a760c0…` (387 AcroForm-Felder) auf das Fixture `57f4f3f9…`
+(0 AcroForm-Felder). Das sind verschiedene Wohngeld-Editionen; die Overlays
+waren falsch ausgerichtet. Diese Fassung verwendet ausschließlich:
+
+- das exakte Fixture-PDF mit sha256 `57f4f3f9…`;
+- `checkbox-gt-v2-corrected.json` (202 Quadrate, exakt dieses Fixture);
+- `pdftotext -bbox-layout` auf demselben Fixture für die Labelzuordnung,
+  mit denselben Fold-/Containment-Regeln wie
+  `tools/metrics/wohngeld_qualification.dart`.
 
 ## Inhalt
 
@@ -12,9 +26,9 @@ ehrlich als `BLOCKED_GT` markiert.
 |---|---|
 | `index.html` | Statischer Bericht, kein JavaScript, kein Server, relative Bilder |
 | `summary.pdf` | Druckbare Kurzfassung, genau 2 Seiten A4 |
-| `images/wohngeld-p1..p8.png` | Overlays der Originalseiten: Blau = Detektion, Grün/Gelb/Rot = Labelzuordnung gegen GT, rot gestrichelt = GT-Feld ohne Detektion |
+| `images/wohngeld-p1..p8.png` | Overlays: dünn blau = Detektion ohne Feld-GT; grün/gelb/rot = Checkbox-GT-Quadrat mit Textlayer-Labelabgleich; rot gestrichelt = GT-Quadrat ohne Detektion |
 | `images/bafoeg-p1-gt-only.png` | GT-only-Seite für Bafög; keine Produktbewertung |
-| `manifest.json` | Commit, Benchmark, Kennzahlen, Tests, NOT_RUN, offene Defekte, SHA-256 aller Artefakte |
+| `manifest.json` | Provenienz, Kennzahlen, Tests, NOT_RUN, offene Defekte, SHA-256 aller Artefakte |
 | `generate.py` | Deterministischer Generator |
 | `requirements.txt` | Python-Abhängigkeiten (Pillow, reportlab) |
 
@@ -24,52 +38,34 @@ ehrlich als `BLOCKED_GT` markiert.
 python3 generate.py
 ```
 
-Optionen überschreiben die Host-Pfade, z. B.:
-
-```sh
-python3 generate.py \
-  --baseline-run  <...>/wohngeld-run.json \
-  --current-run   <...>/wohngeld-run.json \
-  --gt-dir        <...>/2026-12-04-fex-de-gt \
-  --wohngeld-pdf  <...>/Wohngeldantrag.pdf
-```
-
 Der Generator nutzt standardmäßig die Pfade dieses Arbeitsbereichs
-(`run-tscn02hu`) und braucht kein Netzwerk.
+(`run-tscn02hu`) und braucht kein Netzwerk. Das Fixture-PDF wird nicht
+eingecheckt.
 
 ## Abhängigkeiten
 
 - **Pillow** — Overlay-Zeichnung auf den gerenderten Seiten.
-- **reportlab** — echte, zweistufige Vektor-PDF-Kurzfassung. Eine
-  HTML-zu-PDF-Kette (Browser, wkhtmltopdf, weasyprint) ist auf diesem Host
-  nicht installiert; reportlab ist die kleinste belastbare Lösung.
-- **poppler-utils** (`pdftoppm`, `pdfinfo`) — Seitenrendering und
-  PDF-Seitenzahlnachweis.
+- **reportlab** — echte zweistufige Vektor-PDF-Kurzfassung.
+- **poppler-utils** (`pdftoppm`, `pdfinfo`, `pdftotext`) — Seitenrendering,
+  PDF-Seitenzahlnachweis und Textlayer-Extraktion.
 
-Installation in einer beliebigen Python-Umgebung:
-
-```sh
-python3 -m pip install -r requirements.txt
-```
-
-## Determinismus
+## Determinismus und Prüfungen
 
 Zwei aufeinanderfolgende Läufe erzeugen byte-identische Dateien. Das PDF
 verwendet `invariant=1` (keine Zeitstempel), die PNGs enthalten keine
-Metadaten mit Zeitbezug, und der Generator schreibt keine Wanduhr-Zeit in
-HTML oder Manifest.
+zeitbezogenen Metadaten, und der Generator schreibt keine Wanduhr-Zeit in
+HTML oder Manifest. Das Manifest enthält SHA-256 für jede Datei.
 
 ## Evidenzgrenzen
 
-- Die GT wurde aus dem interaktiven Corpus-PDF extrahiert
-  (`35a760c0…`); die Produktläufe nutzten die Druckversion
-  (`57f4f3f9…`). Beide haben 8 Seiten und dasselbe Layout, sind aber nicht
-  byte-identisch. Die Überlagerung wurde auf Seite 1 visuell geprüft.
-- Die Zuordnung folgt `field_metrics.dart`: IoU ≥ 0,5, gierig 1:1.
-  Felder mit IoU 0,40–0,49 gelten als fehlend.
-- Die Checkbox-GT v2 (202 Quadrate) und die Papier-GT (385 Felder) haben
-  verschiedene Nenner und werden nicht gemischt.
+- Die Checkbox-GT v2 enthält nur Quadrate, keine Feldlabels. Label-Korrektheit
+  wird deshalb gegen den PDF-Textlayer geprüft, nicht gegen gespeicherte
+  Feldlabels.
+- Text-, Datums-, Zahlen-, Mehrzeilen- und Signaturfelder haben keine
+  unabhängige Feld-GT. Sie bleiben blau und **unverifiziert**, auch wenn ihr
+  Label zum Textlayer passt.
+- Ein Checkbox-Treffer ohne Label ist gelb und unverifiziert.
 - Es wurde kein Flutter-Test, kein Emulator- und kein Post-Fix-Lauf
-  ausgeführt. Die Bilder zeigen den Pre-Fix-Layoutkandidaten.
+  ausgeführt. Die Bilder zeigen den eingefrorenen Lauf `04-refix2`.
 - Das Quell-PDF und `summary.pdf` bleiben host-lokal; das Quell-PDF wird
   nicht eingecheckt.
