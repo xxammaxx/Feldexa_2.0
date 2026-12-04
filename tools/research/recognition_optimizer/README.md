@@ -33,6 +33,9 @@ pre-processing experiments, text normalization and error diagnosis.
   [--fields production --export-dir <dir>]` is the single-form entry point.
 - `preprocess/` — scan/photo experiments against the existing mask/text pipeline.
 - `textnorm/` — deterministic OCR post-processing with raw-evidence preservation.
+- `geometry/` — field-geometry research: structural cause classification from PDF rules
+  and words, plus an OpenCV raster prototype for option squares, table-cell writing
+  bands, writing lines, open frames, multiline areas and shaded bands.
 - `diagnostics/` — error classification.
 - `benchmark/` — reproducible A/B/C/D comparison and reports.
 
