@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FEX-DE visuelle Abnahme · 2026-12-04</title>
+<style>
+:root{--ink:#1f2328;--muted:#6e7781;--line:#d0d7de;--bg:#ffffff;--soft:#f6f8fa;
+--green:#1a7f37;--red:#cf222e;--yellow:#9a6700;--blue:#0969da;}
+*{box-sizing:border-box}body{margin:0;background:#eef1f4;color:var(--ink);
+font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;background:var(--bg);padding:40px 48px 64px;min-height:100vh}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}h2{font-size:21px;margin:36px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 10px}.muted{color:var(--muted);font-weight:400}
+.sub{color:var(--muted);margin:0 0 22px}.verdict{border:2px solid var(--red);background:#fff5f5;border-radius:8px;padding:14px 18px;margin:20px 0}
+.verdict strong{color:var(--red)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--soft)}
+.card h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.big{font-size:24px;font-weight:700}.fail{color:var(--red)}.pass{color:var(--green)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:8px}
+.legend span{display:flex;align-items:center;gap:8px}.sw{width:18px;height:18px;border-radius:4px;display:inline-block}
+table{border-collapse:collapse;width:100%;margin:8px 0 18px;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}td.g{color:var(--green);font-weight:600}td.y{color:var(--yellow);font-weight:600}
+td.r{color:var(--red);font-weight:600}td.b{color:var(--blue);font-weight:600}
+.badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;color:#fff;font-weight:600}
+.badge.green{background:var(--green)}.badge.red{background:var(--red)}.badge.yellow{background:var(--yellow)}.badge.blue{background:var(--blue)}
+.page{margin:30px 0 42px}figure{margin:0}img{width:100%;max-width:920px;border:1px solid var(--line);border-radius:4px;display:block}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}details{margin-top:10px}summary{cursor:pointer;color:var(--blue)}
+.ok{color:var(--green)}.blocked{border:2px solid var(--blue);background:#f0f7ff;border-radius:8px;padding:16px 18px}
+.blocked strong{color:var(--blue)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+ul{margin:6px 0 14px;padding-left:22px}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:13px}
+@media (max-width:760px){main{padding:24px 18px}.grid,.cols{grid-template-columns:1fr}}
+@media print{body{background:#fff}main{max-width:none;padding:0}.page{break-inside:avoid}details{display:none}}
+</style></head>
+<body><main>
+<h1>Feldexa 2.0 — FEX-DE visuelle Abnahme</h1>
+<p class="sub">2026-12-04 · Branch <code>fex-de-visual-handoff</code> · Quellstand <code>d92ab9872d00</code> · Provider deepseek-v4-flash</p>
+
+<div class="verdict"><strong>Nicht abnahmebereit.</strong> Das Label-Gate bleibt FAIL:
+offizielle T403-Label-Genauigkeit 63.9% gegen die Schwelle 90%.
+Die visuelle GT-Prüfung zeigt 119 grüne, 73 gelbe und 193 rote GT-Felder
+(162 davon ohne Detektion) sowie 114 blaue Extra-Detektionen.</div>
+
+<div class="grid">
+  <div class="card"><h4>Offizieller Label-Score (T403)</h4>
+    <div class="big fail">63.9% <span class="muted">/ 90%</span></div>
+    <div>Baseline 63.7% → aktuell 63.9% · Gate FAIL</div></div>
+  <div class="card"><h4>Visuelle GT-Prüfung (Wohngeld, 385 Felder)</h4>
+    <div class="big"><span class="pass">119</span> grün · <span style="color:var(--yellow)">73</span> gelb · <span class="fail">193</span> rot</div>
+    <div>Label korrekt 119/370 (32.2%) · Detektionen 337 · Blau 114</div></div>
+  <div class="card"><h4>Checkbox-GT v2 (eigener Datensatz)</h4>
+    <div class="big pass">1.000</div>
+    <div>Recall/Precision 202/202 laut T403-Scorer. Nicht direkt mit den 385 Papierfeldern der visuellen GT vergleichbar.</div></div>
+  <div class="card"><h4>OCR und Export</h4>
+    <div class="big pass">CER 1.39%</div>
+    <div>8 Seiten, Export verifiziert · 8 Seiten PDF</div></div>
+</div>
+
+<h2>Legende und Ableitung</h2>
+<div class="legend">
+<span><i class="sw" style="background:var(--green)"></i>grün: Label stimmt mit GT</span>
+<span><i class="sw" style="background:var(--yellow)"></i>gelb: GT mehrdeutig / alternatives GT-Label</span>
+<span><i class="sw" style="background:var(--red)"></i>rot: falsches/fehlendes Label oder GT-Feld ohne Detektion</span>
+<span><i class="sw" style="background:var(--blue)"></i>blau: Detektion ohne GT-Gegenstück (neutral)</span>
+</div>
+<p class="muted">Alle Farben stammen aus dem Vergleich Produktlauf gegen die committete FEX-DE-Feld-GT.
+Keine Produktvorhersage wird als Erfolg dargestellt. Zuordnung: IoU ≥ 0,5, gierig 1:1, wie in
+<code>tools/metrics/field_metrics.dart</code> dokumentiert.</p>
+
+<h2>Seitenübersicht</h2>
+<table><thead><tr><th>Seite</th><th>GT-Felder</th><th>Detektionen</th><th>grün</th><th>gelb</th><th>rot</th><th>fehlend</th><th>falsches Label</th><th>blau</th></tr></thead>
+<tbody><tr><td>1</td><td>50</td><td>37</td><td class='g'>17</td><td class='y'>6</td><td class='r'>27</td><td>21</td><td>6</td><td class='b'>8</td></tr><tr><td>2</td><td>85</td><td>70</td><td class='g'>15</td><td class='y'>27</td><td class='r'>43</td><td>38</td><td>5</td><td class='b'>23</td></tr><tr><td>3</td><td>51</td><td>52</td><td class='g'>27</td><td class='y'>7</td><td class='r'>17</td><td>13</td><td>4</td><td class='b'>14</td></tr><tr><td>4</td><td>80</td><td>76</td><td class='g'>5</td><td class='y'>23</td><td class='r'>52</td><td>50</td><td>2</td><td class='b'>46</td></tr><tr><td>5</td><td>55</td><td>53</td><td class='g'>30</td><td class='y'>8</td><td class='r'>17</td><td>10</td><td>7</td><td class='b'>8</td></tr><tr><td>6</td><td>40</td><td>29</td><td class='g'>17</td><td class='y'>1</td><td class='r'>22</td><td>17</td><td>5</td><td class='b'>6</td></tr><tr><td>7</td><td>21</td><td>14</td><td class='g'>8</td><td class='y'>1</td><td class='r'>12</td><td>10</td><td>2</td><td class='b'>3</td></tr><tr><td>8</td><td>3</td><td>6</td><td class='g'>0</td><td class='y'>0</td><td class='r'>3</td><td>3</td><td>0</td><td class='b'>6</td></tr></tbody></table>
+
+<h2>Wohngeld — Seite für Seite</h2>
+<p class="muted">Basis: <code>reports/t403/run-20261204-fex-de-03-layout-final/wohngeld-run.json</code> (Layout-Kandidat, Pre-Fix; kein Post-Fix-Lauf vorhanden).
+Die Bilder sind 150-dpi-Overlays der Originalseiten.</p>
+
+<section class="page">
+  <h3>Seite 1 <span class="muted">· GT 50 · Detektionen 37 · grün 17 · gelb 6 · rot 27 · blau 8</span></h3>
+  <figure><img src="images/wohngeld-p1.png" alt="Wohngeld Seite 1 Overlay"><figcaption>Blau: Detektionsgrenze. Grün/Gelb/Rot: Labelzuordnung gegen GT. Rot gestrichelt: GT-Feld ohne Detektion.</figcaption></figure>
+  <details><summary>Abweichungen dieser Seite (33)</summary><table class='defects'><thead><tr><th>Feld</th><th>GT-Label</th><th>Produkt-Label</th><th>Status</th><th>Befund</th></tr></thead><tbody><tr><td><code>p01-check-010</code></td><td>k.A.</td><td>kA.</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p01-radio-008</code></td><td>Student/in oder Auszubildende/r</td><td>oder Auszubildendelr Derzeit</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p01-radio-014</code></td><td>Rentner/in oder Pensionär/in</td><td>Rentnerlin oder Pensionär/in</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p01-check-011</code></td><td>ja</td><td>2 Haben Sie in den letzten zwölf Monaten bereits Wohngeld beantragt o…</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p01-check-012</code></td><td>nein</td><td>2 Haben Sie in den letzten zwölf Monaten bereits Wohngeld beantragt o…</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p01-check-020</code></td><td>in anderem Wohnraum (bitte Anschrift angeben)</td><td>D in anderem Wohnraum (bitte Anschrift angeben)</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p01-check-008</code></td><td>weiblich</td><td>männlich</td><td><span class='badge yellow'>gelb</span></td><td>GT ambiguous; label differs from primary GT label</td></tr><tr><td><code>p01-radio-010</code></td><td>Selbständige/r</td><td>Selbständige/rBeamter/Beamtin</td><td><span class='badge yellow'>gelb</span></td><td>GT ambiguous; label differs from primary GT label</td></tr></tbody></table></details>
+</section>
+<section class="page">
+  <h3>Seite 2 <span class="muted">· GT 85 · Detektionen 70 · grün 15 · gelb 27 · rot 43 · blau 23</span></h3>
+  <figure><img src="images/wohngeld-p2.png" alt="Wohngeld Seite 2 Overlay"><figcaption>Blau: Detektionsgrenze. Grün/Gelb/Rot: Labelzuordnung gegen GT. Rot gestrichelt: GT-Feld ohne Detektion.</figcaption></figure>
+  <details><summary>Abweichungen dieser Seite (70)</summary><table class='defects'><thead><tr><th>Feld</th><th>GT-Label</th><th>Produkt-Label</th><th>Status</th><th>Befund</th></tr></thead><tbody><tr><td><code>p02-text-008</code></td><td>Name, Vorname,</td><td>ggf. Geburtsname</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p02-text-012</code></td><td>Derzeit ausgeübte</td><td>Täigkeit</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p02-check-025</code></td><td>ja</td><td>—</td><td><span class='badge red'>rot</span></td><td>no label claim</td></tr><tr><td><code>p02-check-029</code></td><td>ja</td><td>—</td><td><span class='badge red'>rot</span></td><td>no label claim</td></tr><tr><td><code>p02-check-031</code></td><td>ja</td><td>Bei nicht nur vorübergehend getrennt lebenden Eltern oder Pflegeelter…</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p02-text-001</code></td><td>Geburtsdatum, Geburtsort</td><td>Geburtsort</td><td><span class='badge yellow'>gelb</span></td><td>GT ambiguous; label differs from primary GT label</td></tr><tr><td><code>p02-text-002</code></td><td>Name, Vorname, ggf. Geburtsname</td><td>ggf. Geburtsname</td><td><span class='badge yellow'>gelb</span></td><td>GT ambiguous; label differs from primary GT label</td></tr><tr><td><code>p02-text-003</code></td><td>Staatsange­ hörigkeit</td><td>hörigkeit</td><td><span class='badge yellow'>gelb</span></td><td>GT ambiguous; label differs from primary GT label</td></tr></tbody></table></details>
+</section>
+<section class="page">
+  <h3>Seite 3 <span class="muted">· GT 51 · Detektionen 52 · grün 27 · gelb 7 · rot 17 · blau 14</span></h3>
+  <figure><img src="images/wohngeld-p3.png" alt="Wohngeld Seite 3 Overlay"><figcaption>Blau: Detektionsgrenze. Grün/Gelb/Rot: Labelzuordnung gegen GT. Rot gestrichelt: GT-Feld ohne Detektion.</figcaption></figure>
+  <details><summary>Abweichungen dieser Seite (24)</summary><table class='defects'><thead><tr><th>Feld</th><th>GT-Label</th><th>Produkt-Label</th><th>Status</th><th>Befund</th></tr></thead><tbody><tr><td><code>p03-check-007</code></td><td>ja</td><td>Hat die verstorbene Person eine Transferleistung zum Zeitpunkt ihres …</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p03-check-014</code></td><td>Grundsicherung im Alter oder</td><td>Leistungen der Kinder- und Jugendhilfe nach</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p03-check-019</code></td><td>Ergänzende Hilfe zum Le-</td><td>Ergänzende Hilfe zum Le- bensunterhalt nach dem BVG</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p03-text-012</code></td><td>* soweit nicht bereits unter Nummer 11angekreuzt Genaue Bezeichnung d…</td><td>Genaue Bezeichnung der Leistungsart</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p03-check-011</code></td><td>Erhalten Sie oder ein anderes Haushaltsmitglied eine der folgenden Le…</td><td>Bürgergeld (SGB II, früher</td><td><span class='badge yellow'>gelb</span></td><td>GT ambiguous; label differs from primary GT label</td></tr><tr><td><code>p03-check-013</code></td><td>Grundsicherung im Alter oder</td><td>Grundsicherung im Alter oder bei Erwerbsminderung nach</td><td><span class='badge yellow'>gelb</span></td><td>GT ambiguous; label differs from primary GT label</td></tr><tr><td><code>p03-check-017</code></td><td>—</td><td>Asylbewerberleistung</td><td><span class='badge yellow'>gelb</span></td><td>GT label missing; label unverifiable</td></tr><tr><td><code>p03-text-009</code></td><td>und Jugendhilfe nach SGB VIII Asylbewerberleistung</td><td>Genaue Bezeichnung der Leistungsart</td><td><span class='badge yellow'>gelb</span></td><td>GT ambiguous; label differs from primary GT label</td></tr></tbody></table></details>
+</section>
+<section class="page">
+  <h3>Seite 4 <span class="muted">· GT 80 · Detektionen 76 · grün 5 · gelb 23 · rot 52 · blau 46</span></h3>
+  <figure><img src="images/wohngeld-p4.png" alt="Wohngeld Seite 4 Overlay"><figcaption>Blau: Detektionsgrenze. Grün/Gelb/Rot: Labelzuordnung gegen GT. Rot gestrichelt: GT-Feld ohne Detektion.</figcaption></figure>
+  <details><summary>Abweichungen dieser Seite (75)</summary><table class='defects'><thead><tr><th>Feld</th><th>GT-Label</th><th>Produkt-Label</th><th>Status</th><th>Befund</th></tr></thead><tbody><tr><td><code>p04-text-001</code></td><td>- ausländische Einkünfte / Ein­ nahmen - Sachleistungen</td><td>(Name, Vorname)</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p04-check-040</code></td><td>ja</td><td>nein</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p04-text-002</code></td><td>(erhöhte Werbungs­ kosten und Kinder­ betreuungskosten</td><td>Höhe der (Brutto-)</td><td><span class='badge yellow'>gelb</span></td><td>GT ambiguous; label differs from primary GT label</td></tr><tr><td><code>p04-text-004</code></td><td>- Zinsen aus Kapital - Unterhalt - Vermietung und Verpachtung</td><td>Sachleistungen</td><td><span class='badge yellow'>gelb</span></td><td>GT ambiguous; label differs from primary GT label</td></tr><tr><td><code>p04-text-005</code></td><td>betreuungskosten ggf. bitte auf geson­ dertem Blatt)</td><td>Höhe der (Brutto-)</td><td><span class='badge yellow'>gelb</span></td><td>GT ambiguous; label differs from primary GT label</td></tr><tr><td><code>p04-text-006</code></td><td>- Elterngeld - ausländische Einkünfte / Ein­ nahmen</td><td>Haushaltsmitglied</td><td><span class='badge yellow'>gelb</span></td><td>GT ambiguous; label differs from primary GT label</td></tr><tr><td><code>p04-text-007</code></td><td>- in Euro ­</td><td>Höhe der (Brutto-)</td><td><span class='badge yellow'>gelb</span></td><td>GT ambiguous; label differs from primary GT label</td></tr><tr><td><code>p04-text-009</code></td><td>- ausländische Einkünfte / Ein­ nahmen - Sachleistungen</td><td>Einnahmen/Einkünfte</td><td><span class='badge yellow'>gelb</span></td><td>GT ambiguous; label differs from primary GT label</td></tr></tbody></table></details>
+</section>
+<section class="page">
+  <h3>Seite 5 <span class="muted">· GT 55 · Detektionen 53 · grün 30 · gelb 8 · rot 17 · blau 8</span></h3>
+  <figure><img src="images/wohngeld-p5.png" alt="Wohngeld Seite 5 Overlay"><figcaption>Blau: Detektionsgrenze. Grün/Gelb/Rot: Labelzuordnung gegen GT. Rot gestrichelt: GT-Feld ohne Detektion.</figcaption></figure>
+  <details><summary>Abweichungen dieser Seite (25)</summary><table class='defects'><thead><tr><th>Feld</th><th>GT-Label</th><th>Produkt-Label</th><th>Status</th><th>Befund</th></tr></thead><tbody><tr><td><code>p05-check-014</code></td><td>in teilstationärer Pflege</td><td>Din teilstationärer Pflege</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p05-check-015</code></td><td>in Kurzzeitpflege</td><td>Oin Kurzzeitpflege</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p05-check-017</code></td><td>Verfolgung oder ihnen Gleich­ gestellte im Sinne des Bundes­ entschäd…</td><td>—</td><td><span class='badge red'>rot</span></td><td>no label claim</td></tr><tr><td><code>p05-check-019</code></td><td>in Kurzzeitpflege</td><td>Oin Kurzzeitpflege</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p05-check-020</code></td><td>ja</td><td>ja O</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p05-text-022</code></td><td>An wen? (Name, Vorname der kindergeldberechtigten Person)</td><td>ja</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p05-text-026</code></td><td>Monatlicher Be­ trag (in Euro)</td><td>trag (in Euro)</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p05-text-011</code></td><td>behinderung (Grad der Behinderung)</td><td>Behinderung)</td><td><span class='badge yellow'>gelb</span></td><td>GT ambiguous; label differs from primary GT label</td></tr></tbody></table></details>
+</section>
+<section class="page">
+  <h3>Seite 6 <span class="muted">· GT 40 · Detektionen 29 · grün 17 · gelb 1 · rot 22 · blau 6</span></h3>
+  <figure><img src="images/wohngeld-p6.png" alt="Wohngeld Seite 6 Overlay"><figcaption>Blau: Detektionsgrenze. Grün/Gelb/Rot: Labelzuordnung gegen GT. Rot gestrichelt: GT-Feld ohne Detektion.</figcaption></figure>
+  <details><summary>Abweichungen dieser Seite (23)</summary><table class='defects'><thead><tr><th>Feld</th><th>GT-Label</th><th>Produkt-Label</th><th>Status</th><th>Befund</th></tr></thead><tbody><tr><td><code>p06-check-005</code></td><td>sonstige(r) Nutzungsberechtigte(r) (z. B. Inhaber(in) einer Genossens…</td><td>D sonstige(r) Nutzungsberechtigte(r) (z. B. Inhaber(in) einer Genosse…</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p06-check-010</code></td><td>Kosten der Haushaltsenergie (Strom-/Gasverbrauch für Haushaltsgeräte/…</td><td>Kostern der Haushaltsenergie (Strom-/Gasverbrauch für Haushaltsgeräte…</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p06-check-013</code></td><td>ja</td><td>—</td><td><span class='badge red'>rot</span></td><td>no label claim</td></tr><tr><td><code>p06-check-021</code></td><td>nein</td><td>—</td><td><span class='badge red'>rot</span></td><td>no label claim</td></tr><tr><td><code>p06-check-022</code></td><td>ja</td><td>—</td><td><span class='badge red'>rot</span></td><td>no label claim</td></tr><tr><td><code>p06-check-008</code></td><td>Kosten für Heizung und Warmwasser</td><td>Kosten für Heizurng und Warmwasser</td><td><span class='badge yellow'>gelb</span></td><td>GT ambiguous; label differs from primary GT label</td></tr><tr><td><code>p06-text-001</code></td><td>(Name, Vorname, ggf. Geburtsname, Anschrift)</td><td>—</td><td><span class='badge red'>rot</span></td><td>GT field has no matched detection</td></tr><tr><td><code>p06-text-003</code></td><td>Sie bitte als Mietwert den Betrag an, den Sie für vergleichbaren Wohn…</td><td>—</td><td><span class='badge red'>rot</span></td><td>GT field has no matched detection</td></tr></tbody></table></details>
+</section>
+<section class="page">
+  <h3>Seite 7 <span class="muted">· GT 21 · Detektionen 14 · grün 8 · gelb 1 · rot 12 · blau 3</span></h3>
+  <figure><img src="images/wohngeld-p7.png" alt="Wohngeld Seite 7 Overlay"><figcaption>Blau: Detektionsgrenze. Grün/Gelb/Rot: Labelzuordnung gegen GT. Rot gestrichelt: GT-Feld ohne Detektion.</figcaption></figure>
+  <details><summary>Abweichungen dieser Seite (13)</summary><table class='defects'><thead><tr><th>Feld</th><th>GT-Label</th><th>Produkt-Label</th><th>Status</th><th>Befund</th></tr></thead><tbody><tr><td><code>p07-text-005</code></td><td>Anschrift</td><td>O für einen anderen Wohnraum (bitte Anschrift angeben)</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p07-check-006</code></td><td>für einen anderen Wohnraum (bitte Anschrift angeben)</td><td>O für einen anderen Wohnraum (bitte Anschrift angeben)</td><td><span class='badge red'>rot</span></td><td>label differs from GT</td></tr><tr><td><code>p07-check-005</code></td><td>Wenn ja,</td><td>O für den Wohnraum, für den Wohngeld beantragt wird</td><td><span class='badge yellow'>gelb</span></td><td>GT ambiguous; label differs from primary GT label</td></tr><tr><td><code>p07-text-001</code></td><td>Erhalten Sie private oder öffentliche Leistungen / Zuschüsse zur Beza…</td><td>—</td><td><span class='badge red'>rot</span></td><td>GT field has no matched detection</td></tr><tr><td><code>p07-text-002</code></td><td>Behörde)</td><td>—</td><td><span class='badge red'>rot</span></td><td>GT field has no matched detection</td></tr><tr><td><code>p07-text-003</code></td><td>In welcher Höhe? (Angabe in Euro)</td><td>—</td><td><span class='badge red'>rot</span></td><td>GT field has no matched detection</td></tr><tr><td><code>p07-text-004</code></td><td>Seit wann?</td><td>—</td><td><span class='badge red'>rot</span></td><td>GT field has no matched detection</td></tr><tr><td><code>p07-text-006</code></td><td>Aufenthaltsgesetzes verpflichtet, die Kosten für den Lebensunterhalt …</td><td>—</td><td><span class='badge red'>rot</span></td><td>GT field has no matched detection</td></tr></tbody></table></details>
+</section>
+<section class="page">
+  <h3>Seite 8 <span class="muted">· GT 3 · Detektionen 6 · grün 0 · gelb 0 · rot 3 · blau 6</span></h3>
+  <figure><img src="images/wohngeld-p8.png" alt="Wohngeld Seite 8 Overlay"><figcaption>Blau: Detektionsgrenze. Grün/Gelb/Rot: Labelzuordnung gegen GT. Rot gestrichelt: GT-Feld ohne Detektion.</figcaption></figure>
+  <details><summary>Abweichungen dieser Seite (3)</summary><table class='defects'><thead><tr><th>Feld</th><th>GT-Label</th><th>Produkt-Label</th><th>Status</th><th>Befund</th></tr></thead><tbody><tr><td><code>p08-text-001</code></td><td>Ort, Datum</td><td>—</td><td><span class='badge red'>rot</span></td><td>GT field has no matched detection</td></tr><tr><td><code>p08-text-002</code></td><td>Ort, Datum</td><td>—</td><td><span class='badge red'>rot</span></td><td>GT field has no matched detection</td></tr><tr><td><code>p08-text-003</code></td><td>Ort, Datum</td><td>—</td><td><span class='badge red'>rot</span></td><td>GT field has no matched detection</td></tr></tbody></table></details>
+</section>
+
+<h2>Zweite Formularfamilie — Bafög</h2>
+<div class="blocked"><strong>BLOCKED_GT.</strong> Die Bafög-GT ist committet (235 Felder, 8 Seiten, Development-Split),
+aber es gibt keinen eingefrorenen Produktlauf für diese Familie. Die Seite unten zeigt ausschließlich GT-Grenzen
+(neutral blau), keine Produktbewertung. Es werden keine grünen/roten Produktaussagen erfunden.</div>
+<figure><img src="images/bafoeg-p1-gt-only.png" alt="Bafög GT-only Overlay"><figcaption>Bafög Formblatt 1, Seite 1: GT-only. Kein Produktlauf → keine Labelbewertung.</figcaption></figure>
+
+<h2>Baseline und aktueller Lauf</h2>
+<table><thead><tr><th>Kennzahl</th><th>Baseline (04-refix2)</th><th>Aktuell (03-layout-final, Pre-Fix)</th><th>Delta</th></tr></thead><tbody>
+<tr><td>Offizielle Label-Genauigkeit</td><td>0.6367</td><td>0.6389</td><td>+0.0022</td></tr>
+<tr><td>Offizielle Label-Coverage</td><td>0.8576</td><td>0.8546</td><td>-0.0030</td></tr>
+<tr><td>Visuelle Label-Korrektheit</td><td>32.2%</td><td>32.2%</td><td>+0 korrekt</td></tr>
+<tr><td>Visuelle Detektionen (matched)</td><td>223/385</td><td>223/385</td><td>+0</td></tr>
+<tr><td>Checkbox Recall / Precision</td><td>1.000 / 1.000</td><td>1.000 / 1.000</td><td>0.000</td></tr>
+<tr><td>OCR CER</td><td>1.39%</td><td>1.39%</td><td>+0.00 pp</td></tr>
+</tbody></table>
+<p class="muted">Der aktuelle Lauf ist der Layout-Kandidat vor FEX-DE-03-FIX. Ein frischer Post-Fix-E2E-Lauf
+wurde für dieses Paket nicht ausgeführt (Ressourcenauflage: kein Emulator, keine Flutter-Suite).</p>
+
+<h2>Evidenz, offene Defekte, nicht geprüft</h2>
+<div class="cols">
+<div><h3>Ausgeführt</h3><ul>
+<li>Vergleich beider eingefrorener Läufe gegen die committete 385-Feld-GT.</li>
+<li>Rendering der Original-PDF-Seiten mit <code>pdftoppm</code> (150 dpi) und deterministische Overlays.</li>
+<li>PDF- und HTML-Paketprüfung, SHA-256 für jedes Artefakt.</li>
+<li>Offizielle Kennzahlen aus den vorhandenen <code>wohngeld-qualification.json</code>.</li>
+</ul></div>
+<div><h3>NICHT ausgeführt</h3><ul>
+<li>Keine Flutter-Unit-/Integrationstests in diesem Paket.</li>
+<li>Kein Emulator- oder Endgerätelauf.</li>
+<li>Kein Post-Fix-E2E-Lauf.</li>
+<li>Kein Produktlauf für Bafög oder eine dritte Familie.</li>
+<li>Keine Neuberechnung der OCR oder des Exports.</li>
+</ul></div>
+</div>
+<h3>Grenzen dieser Evidenz</h3>
+<ul>
+<li>Die GT wurde aus dem interaktiven Corpus-PDF extrahiert (<code>35a760c0…</code>); die Produktläufe nutzten die Druckversion (<code>57f4f3f9…</code>). Beide haben 8 Seiten und dasselbe Layout, sind aber nicht byte-identisch. Die Überlagerung wurde auf Seite 1 visuell geprüft.</li>
+<li>Zuordnung: IoU ≥ 0,5, gierig 1:1. Felder mit IoU 0,40–0,49 gelten als fehlend, auch wenn die Box optisch nah liegt.</li>
+<li>Die Checkbox-GT v2 (202 Quadrate) und die Papier-GT (385 Felder) haben verschiedene Nenner und dürfen nicht gemischt werden.</li>
+<li>Es gibt keinen Post-Fix-Lauf; die Bilder zeigen den Pre-Fix-Layoutkandidaten.</li>
+</ul>
+<h3>Offene Defekte (Auszug)</h3>
+<ul>
+<li>Label-Gate FAIL: offiziell 63.9% (Schwelle 90%).</li>
+<li>162 von 385 GT-Feldern ohne passende Detektion (IoU ≥ 0,5).</li>
+<li>31 zugeordnete Felder mit falschem oder fehlendem Label; 73 gelbe Fälle wegen GT-Mehrdeutigkeit.</li>
+<li>114 Extra-Detektionen ohne GT-Gegenstück; Checkbox-GT und Papier-GT zählen unterschiedlich.</li>
+<li>Aktueller Lauf: <code>s_p0_0021</code> verliert das Label, <code>s_p0_0022</code> bleibt ein Teilstring; <code>s_p3_0003</code> gewinnt den korrekten Header.</li>
+</ul>
+
+<h2>Produktreife</h2>
+<p><strong>Erkennungsfundament und Export sind stabil</strong> (8/8 Seiten analysiert, Checkbox-Score 1.000 im eigenen GT,
+CER 1,4 %, Export verifiziert). <strong>Die automatische Labelzuordnung ist nicht produktionsreif</strong>:
+Das offizielle Gate liegt bei 63.9 % statt 90 %, und die visuelle GT-Prüfung
+bestätigt breite Lücken. Eine Freigabe für automatische Vorschläge ohne manuelle Prüfung ist nicht vertretbar.
+Der Owner kann anhand der Seitenbilder jede rote/gelbe Stelle direkt mit dem Formular abgleichen.</p>
+
+<footer>FEX-DE-VISUAL-HANDOFF · 2026-12-04 · Manifest: <code>manifest.json</code> ·
+generiert von <code>generate.py</code> · keine Produktcode-Änderung · PDF bleibt host-lokal und ist nicht eingecheckt.</footer>
+</main></body></html>

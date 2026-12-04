@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "task": "FEX-DE-VISUAL-HANDOFF",
+  "package": "reports/fex-de/handoff/2026-12-04",
+  "date": "2026-12-04",
+  "branch": "fex-de-visual-handoff",
+  "commit": "d92ab9872d00655537d2da83142077c58adf7a5a",
+  "commitNote": "Package branch base at generation time. Metrics come from the frozen runs listed under runs, not from this checkout. The final branch head after the metadata commit is recorded in results/FEX-DE-VISUAL-HANDOFF.md.",
+  "baseCommit": "d92ab9872d00655537d2da83142077c58adf7a5a",
+  "runs": {
+    "baseline": "2eda310227e01b2c7e99a7bbacbdde467c7ee1a8",
+    "currentRunCandidate": "b5f79288c3789f4e9cc0673a06478333d85878e4",
+    "currentCode": "a2901d2bc10719587da8df13da32b8948c1b6166"
+  },
+  "fexDe03Fix": {
+    "commit": "433e009a85f84538436f61197debba4137382e94",
+    "includedInVisualBranch": false,
+    "postFixRun": null,
+    "note": "FEX-DE-03 fix commit is not an ancestor of this branch base. No frozen post-fix product run exists: reports/t403/run-20261204-fex-de-03-fix-433e009 contains fixtures and logs but no wohngeld-run.json, so no post-fix colours are claimed."
+  },
+  "provider": "deepseek/deepseek-v4-flash",
+  "benchmark": {
+    "suiteId": "wohngeld-mz-2023",
+    "gtSchema": "field-gt.v1",
+    "corpusVersion": "fex-de-0.1-pilot-2026-12-03",
+    "metricsTool": "tools/metrics/field_metrics.dart · field_metrics.md · gt/field-gt.v1.schema.json",
+    "checkboxGt": "2026-12-03-t403-gt-v2/checkbox-gt-v2-corrected.json",
+    "threshold": 0.9
+  },
+  "testDate": "2026-12-04",
+  "provenance": {
+    "gtSourcePdf": {
+      "path": "corpus/fex-de/wohngeld/wohngeld-bayern-mietzuschuss-antrag.pdf",
+      "sha256": "35a760c0c3b4a6ab5b97e6e1a93310b01e0400c21c23af45f243e24c6970cfb2"
+    },
+    "runFixturePdf": {
+      "path": "reports/t403/run-20261204-fex-de-03-layout-final/Wohngeldantrag.pdf",
+      "sha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463"
+    },
+    "byteIdentical": false,
+    "note": "The GT was extracted from the interactive corpus PDF; the product runs used the print version. Both have 8 pages and the same layout (verified visually on page 1), but the files are not byte-identical."
+  },
+  "baseline": {
+    "runPath": "reports/t403/run-20261204-fex-de-04-refix2/wohngeld-run.json",
+    "official": {
+      "verdict": "FAIL",
+      "suggestions": 337,
+      "labelAccuracy": 0.6366782006920415,
+      "labelCoverage": 0.857566765578635,
+      "labelMatched": 184,
+      "labelMismatched": 105,
+      "checkboxRecall": 1.0,
+      "checkboxPrecision": 1.0,
+      "checkboxGroundTruth": 202,
+      "cer": 0.01386748844375963,
+      "exportVerified": true,
+      "exportPages": 8
+    },
+    "visual": {
+      "gtFields": 385,
+      "detections": 337,
+      "matched": 223,
+      "green": 119,
+      "yellow": 73,
+      "red": 193,
+      "missing": 162,
+      "wrongLabel": 31,
+      "blue": 114,
+      "labelCorrect": 119,
+      "labelCompared": 370
+    }
+  },
+  "current": {
+    "runPath": "reports/t403/run-20261204-fex-de-03-layout-final/wohngeld-run.json",
+    "note": "Layout candidate before FEX-DE-03-FIX; no post-fix E2E run exists for this package.",
+    "official": {
+      "verdict": "FAIL",
+      "suggestions": 337,
+      "labelAccuracy": 0.6388888888888888,
+      "labelCoverage": 0.8545994065281899,
+      "labelMatched": 184,
+      "labelMismatched": 104,
+      "checkboxRecall": 1.0,
+      "checkboxPrecision": 1.0,
+      "checkboxGroundTruth": 202,
+      "cer": 0.01386748844375963,
+      "exportVerified": true,
+      "exportPages": 8
+    },
+    "visual": {
+      "gtFields": 385,
+      "detections": 337,
+      "matched": 223,
+      "green": 119,
+      "yellow": 73,
+      "red": 193,
+      "missing": 162,
+      "wrongLabel": 31,
+      "blue": 114,
+      "labelCorrect": 119,
+      "labelCompared": 370
+    }
+  },
+  "delta": {
+    "officialLabelAccuracy": 0.002211,
+    "visualLabelCorrect": 0,
+    "visualMatched": 0
+  },
+  "status": {
+    "wohngeld": "RENDERED_GT_COMPARISON",
+    "bafoeg": "BLOCKED_GT",
+    "bafoegReason": "Committed GT (235 fields, 8 pages) but no frozen product run artifact; page is GT-only, no product colours."
+  },
+  "families": [
+    {
+      "family": "wohngeld",
+      "split": "validation",
+      "gtPath": "worktrees/fex-de-corpus-gt/specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt/wohngeld/wohngeld-bayern-mietzuschuss.json",
+      "gtFields": 385,
+      "pages": 8,
+      "status": "RENDERED_GT_COMPARISON",
+      "visual": {
+        "gtFields": 385,
+        "detections": 337,
+        "matched": 223,
+        "green": 119,
+        "yellow": 73,
+        "red": 193,
+        "missing": 162,
+        "wrongLabel": 31,
+        "blue": 114,
+        "labelCorrect": 119,
+        "labelCompared": 370
+      }
+    },
+    {
+      "family": "bafoeg",
+      "split": "development",
+      "gtPath": "worktrees/fex-de-corpus-gt/specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt/development/bafoeg-formblatt-1.json",
+      "gtFields": 235,
+      "pages": 8,
+      "status": "BLOCKED_GT",
+      "reason": "No product run artifact for this family; GT-only image, no inventing."
+    }
+  ],
+  "pageMetrics": [
+    {
+      "page": 1,
+      "gt": 50,
+      "detections": 37,
+      "green": 17,
+      "yellow": 6,
+      "red": 27,
+      "missing": 21,
+      "wrongLabel": 6,
+      "blue": 8
+    },
+    {
+      "page": 2,
+      "gt": 85,
+      "detections": 70,
+      "green": 15,
+      "yellow": 27,
+      "red": 43,
+      "missing": 38,
+      "wrongLabel": 5,
+      "blue": 23
+    },
+    {
+      "page": 3,
+      "gt": 51,
+      "detections": 52,
+      "green": 27,
+      "yellow": 7,
+      "red": 17,
+      "missing": 13,
+      "wrongLabel": 4,
+      "blue": 14
+    },
+    {
+      "page": 4,
+      "gt": 80,
+      "detections": 76,
+      "green": 5,
+      "yellow": 23,
+      "red": 52,
+      "missing": 50,
+      "wrongLabel": 2,
+      "blue": 46
+    },
+    {
+      "page": 5,
+      "gt": 55,
+      "detections": 53,
+      "green": 30,
+      "yellow": 8,
+      "red": 17,
+      "missing": 10,
+      "wrongLabel": 7,
+      "blue": 8
+    },
+    {
+      "page": 6,
+      "gt": 40,
+      "detections": 29,
+      "green": 17,
+      "yellow": 1,
+      "red": 22,
+      "missing": 17,
+      "wrongLabel": 5,
+      "blue": 6
+    },
+    {
+      "page": 7,
+      "gt": 21,
+      "detections": 14,
+      "green": 8,
+      "yellow": 1,
+      "red": 12,
+      "missing": 10,
+      "wrongLabel": 2,
+      "blue": 3
+    },
+    {
+      "page": 8,
+      "gt": 3,
+      "detections": 6,
+      "green": 0,
+      "yellow": 0,
+      "red": 3,
+      "missing": 3,
+      "wrongLabel": 0,
+      "blue": 6
+    }
+  ],
+  "testsExecuted": [
+    "Deterministic GT comparison of both frozen runs (IoU>=0.5 greedy 1:1, field_metrics definition)",
+    "pdftoppm 150 dpi rendering of the original 8-page Wohngeld PDF",
+    "Pillow overlay generation and PNG hashing",
+    "reportlab summary PDF generation and pdfinfo page-count check",
+    "Static HTML check: no script tag, no server, local relative images",
+    "SHA-256 for all artifacts and inputs"
+  ],
+  "testsNotRun": [
+    "Flutter unit/integration test suites",
+    "Android emulator or device E2E run",
+    "Post-FIX E2E Wohngeld run",
+    "Product run for bafoeg/buergergeld/rente",
+    "OCR or export recalculation",
+    "Independent human visual review"
+  ],
+  "openDefects": [
+    "Official label gate FAIL: 0.638889 < 0.90",
+    "162 of 385 GT fields have no matched detection at IoU>=0.5",
+    "31 matched fields carry a wrong or missing label",
+    "73 matched fields are yellow because GT is ambiguous or an alternative GT label matched",
+    "114 detections have no GT counterpart (blue neutral extras)",
+    "Current candidate s_p0_0021 loses its label; s_p0_0022 keeps a truncated label; s_p3_0003 gains the correct header",
+    "Checkbox GT v2 score (1.000) is not comparable to the 385 paper-field GT; do not merge the two denominators",
+    "No post-fix run: visual package shows the pre-fix candidate",
+    "Bafoeg family is BLOCKED_GT (no product run)"
+  ],
+  "checks": {
+    "htmlNoScript": true,
+    "htmlOpensWithoutServer": true,
+    "pdfMagicHeader": true,
+    "pdfPageCount": 2,
+    "pdfPageCountWithinTwo": true,
+    "imageCount": 9,
+    "allArtifactsHashed": true
+  },
+  "productMaturity": "Grundlage stabil, Labelzuordnung nicht produktionsreif. Checkbox-Erkennung, OCR (CER 1,4 %) und 8-Seiten-Export sind belastbar. Die automatische Labelzuordnung liegt offiziell bei 63,9 % statt 90 % und die visuelle GT-Prüfung zeigt 193 rote von 385 Feldern (162 ohne Detektion). Freigabe für automatische Vorschläge ohne manuelle Prüfung ist nicht vertretbar.",
+  "inputs": [
+    {
+      "role": "baseline run JSON (04-refix2)",
+      "path": "reports/t403/run-20261204-fex-de-04-refix2/wohngeld-run.json",
+      "sha256": "357f25b01e774b492f5ab7a6232263c4877fdcfec2f395b4fd48bb107e000eaf",
+      "bytes": 233826
+    },
+    {
+      "role": "current run JSON (03-layout-final, pre-fix)",
+      "path": "reports/t403/run-20261204-fex-de-03-layout-final/wohngeld-run.json",
+      "sha256": "2e1171188338fe86e9dc29e92c7b72585406263986310b69bb7789909e028c5e",
+      "bytes": 233861
+    },
+    {
+      "role": "Wohngeld field GT",
+      "path": "worktrees/fex-de-corpus-gt/specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt/wohngeld/wohngeld-bayern-mietzuschuss.json",
+      "sha256": "4b8e46c8b74b0afaac2eb30b223cc2d8bce4ab828a7f688697b75895d367cc03",
+      "bytes": 1034804
+    },
+    {
+      "role": "Bafoeg field GT (BLOCKED_GT)",
+      "path": "worktrees/fex-de-corpus-gt/specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt/development/bafoeg-formblatt-1.json",
+      "sha256": "83845a6b401e961a8923e35c0de4932a606ae403d3fef0f7812d8aa0b1618f42",
+      "bytes": 573607
+    },
+    {
+      "role": "FEX-DE GT manifest",
+      "path": "worktrees/fex-de-corpus-gt/specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt/manifest.json",
+      "sha256": "c9b29c3e4598081442dfc3c089f4d52034222c3b8375c5512c5eaca1476febb5",
+      "bytes": 9811
+    },
+    {
+      "role": "T403 checkbox GT v2 corrected",
+      "path": "repo/specs/001-scanned-form-workflow/reports/artifacts/2026-12-03-t403-gt-v2/checkbox-gt-v2-corrected.json",
+      "sha256": "01cd134d0628cee159b2e6ec1ea8e15536c5f1a5bdd628343f5d30f4c5642b86",
+      "bytes": 15779
+    },
+    {
+      "role": "Wohngeld source PDF (host-local, not committed)",
+      "path": "reports/t403/run-20261204-fex-de-03-layout-final/Wohngeldantrag.pdf",
+      "sha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463",
+      "bytes": 525339
+    },
+    {
+      "role": "Bafoeg source PDF (host-local, not committed)",
+      "path": "corpus/fex-de/bafoeg/bafoeg-formblatt-1.pdf",
+      "sha256": "db226f6a2357bb2095246a5291f9e91b67286775378bdfa0d4e0c008d3b8ffcf",
+      "bytes": 416207
+    },
+    {
+      "role": "field metrics implementation",
+      "path": "worktrees/fex-de-metrics/tools/metrics/field_metrics.dart",
+      "sha256": "f76954a75156a4329c182f0c4db5da6cbb0e1cac59325d1c2e9ef346b820a014",
+      "bytes": 63462
+    },
+    {
+      "role": "field metrics contract",
+      "path": "worktrees/fex-de-metrics/tools/metrics/field_metrics.md",
+      "sha256": "565d135bbc3cebbec0586c4f78c09a04f4c53fb90de03dd4634a577d8198eb3a",
+      "bytes": 13314
+    },
+    {
+      "role": "field GT JSON schema",
+      "path": "worktrees/fex-de-metrics/tools/metrics/gt/field-gt.v1.schema.json",
+      "sha256": "69c58d811d12364234620a3a74ec0ebb742e39c299dc28f2d1c18f67e206ae95",
+      "bytes": 5398
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "index.html",
+      "role": "static HTML report",
+      "sha256": "935e9dcc2f2ae5eac9d7b9882d11da1625c1e933f5eab364446b06c61be00d8a",
+      "bytes": 27642
+    },
+    {
+      "path": "summary.pdf",
+      "role": "printable summary PDF",
+      "sha256": "6c877ddc2e13cea6aba78bb8a7729686400023f3e74e71866cf037efe27e70dd",
+      "bytes": 879906
+    },
+    {
+      "path": "images/wohngeld-p1.png",
+      "role": "Wohngeld overlay",
+      "sha256": "e929bbf13603855e71755d4986a95705a0bad7081f64a737315cad617d5cd064",
+      "bytes": 334131,
+      "width": 1241,
+      "height": 1800
+    },
+    {
+      "path": "images/wohngeld-p2.png",
+      "role": "Wohngeld overlay",
+      "sha256": "49b0da3143c5e730b4f8f032e7fddebc0fbf371b24576a18998a2356d59f51d7",
+      "bytes": 241197,
+      "width": 1241,
+      "height": 1800
+    },
+    {
+      "path": "images/wohngeld-p3.png",
+      "role": "Wohngeld overlay",
+      "sha256": "6e61cd394a6a44636af3a0adb1597eb96a3241ed06d42f571c457634a83fa15e",
+      "bytes": 351557,
+      "width": 1241,
+      "height": 1800
+    },
+    {
+      "path": "images/wohngeld-p4.png",
+      "role": "Wohngeld overlay",
+      "sha256": "3e36549230f81cc44d92f4abed9a08e902f79d16a0e538b8927be4b1895c71d5",
+      "bytes": 291833,
+      "width": 1241,
+      "height": 1800
+    },
+    {
+      "path": "images/wohngeld-p5.png",
+      "role": "Wohngeld overlay",
+      "sha256": "e08c0848ba58a2f06149057f90aa3b7a76f8ca5544c96143f0598a19e072eb2d",
+      "bytes": 281407,
+      "width": 1241,
+      "height": 1800
+    },
+    {
+      "path": "images/wohngeld-p6.png",
+      "role": "Wohngeld overlay",
+      "sha256": "3101abc913b3ddef2ab0e27c00116f02d4a1ec6365991b64bd811d08684ea598",
+      "bytes": 334784,
+      "width": 1241,
+      "height": 1800
+    },
+    {
+      "path": "images/wohngeld-p7.png",
+      "role": "Wohngeld overlay",
+      "sha256": "76178dbae623a1528ad1c1a8f21af3a65cb5221a6802557c6f8d0ca4f35c938d",
+      "bytes": 408983,
+      "width": 1241,
+      "height": 1800
+    },
+    {
+      "path": "images/wohngeld-p8.png",
+      "role": "Wohngeld overlay",
+      "sha256": "beaf50d1df38a7de143c3671177d2b28c384610529e25c3c4a475a3eea2174c2",
+      "bytes": 392129,
+      "width": 1241,
+      "height": 1800
+    },
+    {
+      "path": "images/bafoeg-p1-gt-only.png",
+      "role": "Bafoeg GT-only overlay",
+      "sha256": "821752157f2141f25390f03f763843e126f5b639dc6c596efc3640d9448e5be3",
+      "bytes": 450611,
+      "width": 1241,
+      "height": 1800
+    }
+  ],
+  "pdf": {
+    "path": "summary.pdf",
+    "role": "printable summary PDF",
+    "sha256": "6c877ddc2e13cea6aba78bb8a7729686400023f3e74e71866cf037efe27e70dd",
+    "bytes": 879906
+  },
+  "generator": {
+    "path": "generate.py",
+    "sha256": "d9cb963bd3abfc1b85cef6a908da512c7fcf178a0c102e72b60996235dc78a7b",
+    "note": "Deterministic rebuild from the inputs above; two consecutive runs produced byte-identical files."
+  },
+  "requirements": {
+    "path": "requirements.txt",
+    "sha256": "8a0179bb4073859d4de625455988e12565a05ea945d838b1af792a4f6feec5a9",
+    "dependencies": [
+      "Pillow (overlays)",
+      "reportlab (2-page vector PDF)",
+      "poppler-utils: pdftoppm, pdfinfo"
+    ]
+  },
+  "documentation": {
+    "path": "README.md",
+    "sha256": "c77aa0f1a1a71e5509d797000705da668da1eccff384439a98ae6ddf11f66ce8"
+  }
+}
