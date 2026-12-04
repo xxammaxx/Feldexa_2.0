@@ -1,0 +1,126 @@
+{
+  "task": "FEX-DE-ASSIGNMENT-PORT",
+  "date": "2026-12-04",
+  "worktree": "worktrees/fex-de-assignment-port",
+  "branch": "fex-de-assignment-port",
+  "base": "8ca2770",
+  "codeCommit": "d54814f",
+  "model": "deepseek/deepseek-v4-flash",
+  "scope": "dart-recognition-label-ownership",
+  "reference": {
+    "python": "rec-opt-assignment@9c89fc6",
+    "report": "FEX-DE-ASSIGNMENT-CONT.md"
+  },
+  "portedRules": [
+    {
+      "id": "caption-blocks",
+      "where": "field_typing.dart: _CaptionBlock, _BlockLine, _ChainChoice, _buildCaptionBlocks, _canContinueCaption, _strongCaptionContinuation, _joinCaptionText",
+      "summary": "Stacked OCR lines become one label unit on hyphen/comma/colon/connector/parenthesis/bullet/quote/short-centred-heading/lowercase cues with geometry guards; block text rejoins hyphenated breaks.",
+      "tolerances": {
+        "maxGapRatio": 0.9,
+        "minGapPt": -2.5,
+        "minOverlapRatio": 0.55,
+        "maxHeightRatio": 1.55,
+        "indentTolerancePt": 6.0,
+        "maxHeadingWords": 4,
+        "centreToleranceRatio": 0.2,
+        "weakGapRatio": 0.4
+      }
+    },
+    {
+      "id": "guarded-column-headers",
+      "where": "field_typing.dart: _shareColumnHeaders, _hasInterveningHeaderBlock, _isHelpChainBlock, _isHeadingLikeText",
+      "summary": "Nearest header first; heading-like single line or multi-line block; unit/mask/numeric and help chains excluded; 72 pt row pitch; intervening label block stops the column; one-to-many sharing preserved.",
+      "limits": {
+        "maxGapPt": 300,
+        "maxRowPitchPt": 72,
+        "maxWidthFactor": 2.0,
+        "memberOverlapFraction": 0.5,
+        "boundaryWidthRatio": 0.6,
+        "boundaryBandOverlap": 0.5,
+        "headingMaxWords": 5,
+        "headingMaxChars": 70
+      }
+    },
+    {
+      "id": "same-row-option-ownership",
+      "where": "field_typing.dart: existing _positionPriority + block expansion restricted to above/group headers",
+      "summary": "A short line above loses to a credible side caption (existing left>above / right>left>above). Side labels keep the anchor option line; above/group headers use the full block."
+    },
+    {
+      "id": "checkbox-groups-and-visible-non-claims",
+      "where": "field_typing.dart: _resolveOwnership/_isAlignedCheckboxGroup and unlabelled FieldAssignment path",
+      "summary": "Aligned checkbox groups may share one header (no forced 1:1); unlabelled/ambiguous fields remain in the result with null label."
+    }
+  ],
+  "kept": [
+    "existing 300 pt header reach, 2.0 x width factor and 0.5 column overlap",
+    "existing position priority, ambiguity policy and typing precedence",
+    "no GT, threshold, form id, page number, coordinate or form-specific label vocabulary changes",
+    "one path only: blocks are computed inside FieldTyping.assign"
+  ],
+  "tests": {
+    "newFile": "packages/feldexa_recognition/test/assignment_port_test.dart",
+    "newTestCount": 10,
+    "redOnBase": [
+      "page-2 household table: a stacked header is one label unit",
+      "page-4 income table: a bullet legend block is one label unit",
+      "a parenthetical continuation is one caption",
+      "a shared header labels every aligned cell with the full block"
+    ],
+    "greenOnPort": {
+      "tests": 10,
+      "passed": 10
+    },
+    "recognitionSuite": {
+      "tests": 586,
+      "passed": 586
+    },
+    "applicationSuite": {
+      "tests": 224,
+      "passed": 224
+    },
+    "repoGuards": {
+      "tests": 19,
+      "result": "OK"
+    },
+    "analyze": "dart analyze on all changed files: No issues found",
+    "format": "dart format --set-exit-if-changed: 4 files, 0 changed"
+  },
+  "metricsExpectation": {
+    "assertedHere": false,
+    "reason": "No GT/threshold change; parent runs the Android/device E2E.",
+    "expectedDirection": "page-2 household-table and page-4 income-table label coverage/accuracy rise; single-line and committed sf-001/sf-006 labels unchanged",
+    "pythonLabReference": {
+      "gtBoxes": {
+        "labelAccuracy": [
+          0.7568,
+          0.7946
+        ],
+        "coverage": [
+          0.8286,
+          0.9688
+        ],
+        "e2eRecall": [
+          0.7273,
+          0.7636
+        ]
+      },
+      "productionBoxes": {
+        "labelAccuracy": [
+          0.6528,
+          0.7454
+        ],
+        "coverage": [
+          0.7277,
+          0.9643
+        ],
+        "e2eRecall": [
+          0.6295,
+          0.7188
+        ]
+      }
+    }
+  },
+  "blockers": []
+}
