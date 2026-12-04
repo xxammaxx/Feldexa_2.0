@@ -1110,15 +1110,21 @@ void main() {
         DisplayRect(x: 175.58, y: 76.807, width: 37.844, height: 7.437),
       ),
     ]);
-    // The upper cell owns `Geburtsort`; the lower date cell takes the shared
-    // `Geburtsdatum,` header. The nearer neutral sibling label must not
-    // demote the date.
-    expect(result.fields[0].labelText, 'Geburtsort');
-    expect(result.fields[0].proposedType, 'text');
-    expect(result.fields[1].labelText, 'Geburtsdatum,');
-    expect(result.fields[1].proposedType, 'date');
-    expect(result.fields[1].addedCues, contains('keyword_geburtsdatum'));
-    expect(result.fields[1].ambiguousLabel, isFalse);
+    // The printed `Geburtsdatum,` / `Geburtsort` stack is one caption block
+    // and one column header (FEX-DE-ASSIGNMENT-PORT). Both cells own the full
+    // block; the date keyword in the block still types them `date`, and the
+    // neutral sibling word cannot demote it.
+    const String header = 'Geburtsdatum, Geburtsort';
+    for (final FieldAssignment assignment in result.fields) {
+      expect(assignment.labelText, header, reason: assignment.id);
+      expect(assignment.proposedType, 'date', reason: assignment.id);
+      expect(
+        assignment.addedCues,
+        contains('keyword_geburtsdatum'),
+        reason: assignment.id,
+      );
+      expect(assignment.ambiguousLabel, isFalse, reason: assignment.id);
+    }
   });
 
   test('date vs signature co-labels stay conservative text', () {
