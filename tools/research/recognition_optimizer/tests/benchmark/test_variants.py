@@ -15,7 +15,7 @@ from recognition_optimizer.benchmark.variants import (  # noqa: E402
     parse_assignment_payload, parse_preprocess_payload,
 )
 from _fixtures import (  # noqa: E402
-    SHA_DEV, SHA_VAL, assignment, field, proxy_page, rect, suggestion,
+    SHA_DEV, SHA_HOLD, SHA_VAL, assignment, field, proxy_page, rect, suggestion,
     write_assignments, write_field_gt, write_manifest, write_preprocess, write_run,
     write_run_index,
 )
@@ -41,11 +41,20 @@ class VariantTest(unittest.TestCase):
         write_field_gt(self.gt_root / "validation/v.json", suite_id="v",
                        family="valfam", split="validation", source_sha=SHA_VAL,
                        fields=self.validation_fields)
+        self.holdout_fields = [
+            field("h1", 0, rect(10, 10, 100, 12), label="Kennzeichen"),
+            field("h2", 0, rect(10, 40, 100, 12), label="Stelle"),
+        ]
+        write_field_gt(self.gt_root / "holdout/h.json", suite_id="h",
+                       family="holdfam", split="holdout", source_sha=SHA_HOLD,
+                       fields=self.holdout_fields)
         write_manifest(self.root / "manifest.json", [
             {"id": "a", "family": "devfam", "split": "development",
              "path": "development/a.json", "sha256": SHA_DEV},
             {"id": "v", "family": "valfam", "split": "validation",
              "path": "validation/v.json", "sha256": SHA_VAL},
+            {"id": "h", "family": "holdfam", "split": "holdout",
+             "path": "holdout/h.json", "sha256": SHA_HOLD},
         ])
         write_run(self.root / "runs/a.json", form_id="a", family="devfam",
                   split="development", source_sha=SHA_DEV,
@@ -55,10 +64,16 @@ class VariantTest(unittest.TestCase):
                   split="validation", source_sha=SHA_VAL,
                   suggestions=[suggestion("q1", 0, rect(10, 10, 100, 12), label="falsch"),
                                suggestion("q2", 0, rect(10, 40, 100, 12), label="Ort")])
+        write_run(self.root / "runs/h.json", form_id="h", family="holdfam",
+                  split="holdout", source_sha=SHA_HOLD,
+                  suggestions=[suggestion("r1", 0, rect(10, 10, 100, 12), label="falsch"),
+                               suggestion("r2", 0, rect(10, 40, 100, 12), label="Stelle")])
         write_run_index(self.root / "runs/index.json", {
             "a": {"A": {"path": "a.json", "sourceSha256": SHA_DEV,
                         "evidenceClass": "EMULATOR"}},
             "v": {"A": {"path": "v.json", "sourceSha256": SHA_VAL,
+                        "evidenceClass": "EMULATOR"}},
+            "h": {"A": {"path": "h.json", "sourceSha256": SHA_HOLD,
                         "evidenceClass": "EMULATOR"}},
         })
 
@@ -155,6 +170,8 @@ class VariantTest(unittest.TestCase):
         self.assertNotIn("metrics", c)
         self.assertTrue(outcome["selection"]["cEligible"])
         self.assertIn("C", outcome["selection"]["selected"])
+        self.assertEqual(outcome["variants"]["C"]["aggregate"]["kind"], "PROXY")
+        self.assertNotIn("labels", outcome["variants"]["C"]["aggregate"])
         d = outcome["variants"]["D"]["forms"][0]
         self.assertEqual(d["status"], "RUN")
         self.assertIn("C is proxy-only", d["detail"])
@@ -173,10 +190,12 @@ class VariantTest(unittest.TestCase):
             "schemaVersion": 1, "kind": "rec-opt-assignment-output",
             "engine": {"name": "unit", "version": "1"},
             "formId": "a", "sourceSha256": SHA_DEV,
+            "textSource": "pdf-text-layer",
             "assignments": [assignment("p1", "Miete")],
         }
         parsed = parse_assignment_payload(base, path_label="x")
         self.assertEqual(parsed.by_field()["p1"].label_text, "Miete")
+        self.assertEqual(parsed.text_source, "pdf-text-layer")
         cases = []
         missing = json.loads(json.dumps(base))
         missing["assignments"][0]["labelText"] = None
@@ -207,6 +226,129 @@ class VariantTest(unittest.TestCase):
             field_count=2, label_required_count=2)
         with self.assertRaises(InputError):
             parse_preprocess_payload(payload, path_label="x", entry=entry)
+
+    def test_missing_run_is_not_run_not_guessed(self):
+        (self.root / "runs/a.json").unlink()
+        index = load_run_index(self.root / "runs/index.json", build_registry(
+            self.root / "manifest.json", self.gt_root), allow_missing=True)
+        self.assertEqual(len(index.mismatches), 1)
+        self.assertEqual(index.mismatches[0].reason, "missing-run")
+        outcome = BenchmarkRunner(
+            build_registry(self.root / "manifest.json", self.gt_root),
+            self.gt_root, index).run(("A",))
+        block = [form for form in outcome["variants"]["A"]["forms"]
+                 if form["formId"] == "a"][0]
+        self.assertEqual(block["status"], "NOT_RUN")
+        self.assertEqual(block["missingInput"], "run-index")
+
+    def test_wrong_embedded_source_sha_is_not_run(self):
+        write_run(self.root / "runs/a.json", form_id="a", family="devfam",
+                  split="development", source_sha=SHA_VAL,
+                  suggestions=[suggestion("p1", 0, rect(10, 10, 100, 12),
+                                          label="Kaltmiete")])
+        outcome = self.runner().run(("A",))
+        block = [form for form in outcome["variants"]["A"]["forms"]
+                 if form["formId"] == "a"][0]
+        self.assertEqual(block["status"], "NOT_RUN")
+        self.assertEqual(block["missingInput"], "source-sha")
+
+    def test_edition_mismatch_is_excluded_and_never_scored(self):
+        index_path = self.root / "runs/index.json"
+        payload = json.loads(index_path.read_text(encoding="utf-8"))
+        payload["runs"].pop("a")
+        payload["excluded"] = [{
+            "formId": "a", "variant": "A", "pathLabel": "t403-print.json",
+            "sourceSha256": "9" * 64, "reason": "edition-mismatch",
+            "note": "print fixture, not the corpus edition"}]
+        index_path.write_text(json.dumps(payload), encoding="utf-8")
+        registry = build_registry(self.root / "manifest.json", self.gt_root)
+        index = load_run_index(index_path, registry)
+        self.assertEqual(len(index.mismatches), 1)
+        self.assertEqual(index.mismatches[0].reason, "edition-mismatch")
+        outcome = BenchmarkRunner(registry, self.gt_root, index).run(("A",))
+        self.assertEqual(outcome["runIndex"]["excluded"][0]["reason"],
+                         "edition-mismatch")
+        block = [form for form in outcome["variants"]["A"]["forms"]
+                 if form["formId"] == "a"][0]
+        self.assertEqual(block["status"], "NOT_RUN")
+        self.assertEqual(block["missingInput"], "run-index")
+
+    def test_holdout_wins_are_never_used_for_selection(self):
+        write_assignments(
+            self.root / "assignments/h.assignments.json", form_id="h",
+            source_sha=SHA_HOLD,
+            assignments=[assignment("r1", "Kennzeichen"),
+                         assignment("r2", "Stelle")])
+        outcome = self.runner(assignment_dir=self.root / "assignments").run(
+            ("A", "B", "D"))
+        self.assertFalse(outcome["selection"]["bEligible"])
+        self.assertEqual(outcome["selection"]["selected"], [])
+        self.assertEqual(outcome["selection"]["selectionSplits"], ["development"])
+        self.assertFalse(outcome["selection"]["holdoutConsulted"])
+        holdout = [form for form in outcome["variants"]["B"]["forms"]
+                   if form["formId"] == "h"][0]
+        self.assertEqual(holdout["metrics"]["labels"]["accuracy"]["numerator"], 2)
+        d_holdout = [form for form in outcome["variants"]["D"]["forms"]
+                     if form["formId"] == "h"][0]
+        self.assertEqual(
+            d_holdout["metrics"]["labels"]["accuracy"]["numerator"], 1)
+
+    def test_invalid_assignment_status_is_reported_not_applied(self):
+        write_assignments(
+            self.root / "assignments/a.assignments.json", form_id="a",
+            source_sha=SHA_DEV,
+            assignments=[assignment("p1", "Miete", status="maybe")])
+        outcome = self.runner(assignment_dir=self.root / "assignments").run(("B",))
+        block = [form for form in outcome["variants"]["B"]["forms"]
+                 if form["formId"] == "a"][0]
+        self.assertEqual(block["status"], "NOT_RUN")
+        self.assertEqual(block["missingInput"], "assignment-input")
+        self.assertIn("status", block["detail"])
+
+    def test_preprocess_android_metric_claim_is_rejected(self):
+        write_preprocess(
+            self.root / "preprocess/a.preprocess.json", form_id="a",
+            source_sha=SHA_DEV,
+            pages=[{"pageIndex": 0, "transforms": [
+                {"id": "identity", "metrics": {"lineF1": 0.5}},
+                {"id": "flatten", "metrics": {"lineF1": 0.8,
+                                              "androidOcrCer": 0.01},
+                 "selected": True},
+            ]}])
+        outcome = self.runner(preprocess_dir=self.root / "preprocess").run(("C",))
+        block = [form for form in outcome["variants"]["C"]["forms"]
+                 if form["formId"] == "a"][0]
+        self.assertEqual(block["status"], "NOT_RUN")
+        self.assertEqual(block["missingInput"], "preprocess-input")
+        self.assertIn("Android", block["detail"])
+
+    def test_compositions_are_distinguishable_and_do_not_change_labels(self):
+        self.write_dev_assignments()
+        write_preprocess(self.root / "preprocess/a.preprocess.json", form_id="a",
+                         source_sha=SHA_DEV,
+                         pages=[proxy_page(0, 0.5, 0.9)])
+        outcome = self.runner(
+            assignment_dir=self.root / "assignments",
+            preprocess_dir=self.root / "preprocess").run(
+                ("A", "B", "C", "AB", "AC", "ABC"))
+        variants = outcome["variants"]
+        self.assertEqual(variants["AB"]["composition"]["components"], ["A", "B"])
+        self.assertEqual(variants["AC"]["composition"]["components"], ["A", "C"])
+        self.assertEqual(variants["ABC"]["composition"]["components"],
+                         ["A", "B", "C"])
+        ab = [form for form in variants["AB"]["forms"] if form["formId"] == "a"][0]
+        b = [form for form in variants["B"]["forms"] if form["formId"] == "a"][0]
+        ac = [form for form in variants["AC"]["forms"] if form["formId"] == "a"][0]
+        a = [form for form in variants["A"]["forms"] if form["formId"] == "a"][0]
+        abc = [form for form in variants["ABC"]["forms"] if form["formId"] == "a"][0]
+        self.assertEqual(ab["metrics"], b["metrics"])
+        self.assertEqual(ab["equivalentTo"], "B")
+        self.assertEqual(ac["metrics"], a["metrics"])
+        self.assertIsNotNone(ac["proxy"])
+        self.assertEqual(abc["metrics"], b["metrics"])
+        self.assertIsNotNone(abc["proxy"])
+        self.assertEqual(variants["C"]["aggregate"]["kind"], "PROXY")
+        self.assertEqual(variants["AC"]["aggregate"]["proxy"]["kind"], "PROXY")
 
     def test_apply_assignments_rejects_unknown_fields(self):
         prediction = load_prediction_run(self.root / "runs/a.json").predictions

@@ -11,7 +11,16 @@ product prediction as ground truth.
 | A | frozen production run (`content.suggestions` or flat `suggestions`) | field metrics |
 | B | A detections + Python global assignment (`*.assignments.json` or `recognition_optimizer.assignment.benchmark_api`) | field metrics with replaced labels |
 | C | `*.preprocess.json` proxy report (`evidenceClass: "PROXY"`) | geometric proxy metrics only |
-| D | A, plus B/C only if they improved on **development** forms | field metrics (B or A) |
+| D | A, plus B/C only if they improved on **development** forms | field metrics (B or A), C proxy if selected |
+| AB | explicit composition: A detections + B labels | field metrics, equivalent to B |
+| AC | explicit composition: A field metrics + C proxy | field metrics, equivalent to A, plus C proxy |
+| ABC | explicit composition: B labels + C proxy | field metrics, equivalent to B, plus C proxy |
+
+`B` is the isolated assignment improvement measured on the A detection set;
+`AB` is the same composition recorded as an explicit arm. `C` is proxy-only,
+so `AC`/`ABC` cannot change field labels; the report records their
+`equivalentTo` variant. `D` may select B and/or C from development results
+only.
 
 Variant selection reads development results only. `validation` is report-only
 for variant wiring checks and `holdout` is report-only; the registry rejects a
@@ -58,6 +67,7 @@ is never scored.
   "engine": {"name": "global-hungarian", "version": "1"},
   "formId": "wohngeld-bayern-mietzuschuss",
   "sourceSha256": "<64 hex>",
+  "textSource": "pdf-text-layer",
   "assignments": [
     {
       "observationId": "line-17",
@@ -111,6 +121,7 @@ tools/research/recognition_optimizer/.venv/bin/python -m \
   --gt-manifest <gt-root>/manifest.json \
   --run-index <run-index.json> \
   --variant A --variant B --variant C --variant D \
+  --variant AB --variant AC --variant ABC \
   --reference-metrics <official-field-metrics.json> \
   --out-json <report.json> --out-md <report.md>
 ```

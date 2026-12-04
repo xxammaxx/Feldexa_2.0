@@ -3,6 +3,10 @@
 Variant definitions (this task; module names in the sibling briefs differ):
 
 * **A** — the frozen production run, loaded unchanged.
+* **AB / AC / ABC** — explicit composition arms. AB is A detections plus B
+  labels; AC is A field metrics plus the C proxy; ABC is B field metrics plus
+  the C proxy. C is proxy-only and can never change field labels, so AC and
+  ABC record their field metrics as equivalent to A and B by construction.
 * **B** — production detections plus a Python global label assignment. The
   benchmark consumes either a ``*.assignments.json`` artifact (contract below)
   or, when an observations file exists, a ``recognition_optimizer.assignment``
@@ -33,6 +37,25 @@ from .runs import (
 )
 
 ASSIGNMENT_STATUS = ("assigned", "unresolved", "ambiguous")
+COMPOSITES = {"AB": ("A", "B"), "AC": ("A", "C"), "ABC": ("A", "B", "C")}
+ALL_VARIANTS = ("A", "B", "C", "D") + tuple(COMPOSITES)
+PROXY_ONLY_VARIANTS = ("C",)
+COMPOSITION = {
+    "A": {"kind": "base", "components": ["A"],
+          "fieldMetricsFrom": "A", "proxyFrom": None},
+    "B": {"kind": "assignment", "components": ["A", "B"],
+          "fieldMetricsFrom": "B", "proxyFrom": None},
+    "C": {"kind": "proxy", "components": ["C"],
+          "fieldMetricsFrom": None, "proxyFrom": "C"},
+    "D": {"kind": "selection", "components": ["A"],
+          "fieldMetricsFrom": "A", "proxyFrom": None},
+    "AB": {"kind": "combination", "components": ["A", "B"],
+           "fieldMetricsFrom": "B", "proxyFrom": None},
+    "AC": {"kind": "combination", "components": ["A", "C"],
+           "fieldMetricsFrom": "A", "proxyFrom": "C"},
+    "ABC": {"kind": "combination", "components": ["A", "B", "C"],
+            "fieldMetricsFrom": "B", "proxyFrom": "C"},
+}
 PROXY_EVIDENCE_CLASS = "PROXY"
 FORBIDDEN_PROXY_METRIC_PREFIXES = ("android", "emulator", "ocr")
 
@@ -55,6 +78,7 @@ class AssignmentOutput:
     form_id: str
     source_sha256: str
     assignments: list[AssignmentEntry]
+    text_source: str | None = None
 
     def by_field(self) -> dict[str, AssignmentEntry]:
         return {item.field_id: item for item in self.assignments}
@@ -125,11 +149,15 @@ def parse_assignment_payload(payload: Any, *, path_label: str) -> AssignmentOutp
     engine = payload.get("engine") or {}
     if not isinstance(engine, dict):
         raise InputError("assignment engine must be an object")
+    text_source = payload.get("textSource")
+    if text_source is not None and not isinstance(text_source, str):
+        raise InputError("assignment textSource must be a string or null")
     return AssignmentOutput(
         path_label=path_label,
         engine_name=str(engine.get("name", "unknown")),
         engine_version=str(engine.get("version", "unknown")),
-        form_id=form_id, source_sha256=source_sha, assignments=entries)
+        form_id=form_id, source_sha256=source_sha, assignments=entries,
+        text_source=text_source)
 
 
 def load_assignments(directory: str | Path | None, entry: DatasetEntry
@@ -344,6 +372,9 @@ class FormResult:
     timing: Timing | None = None
     memory: Memory | None = None
     assignment: dict[str, Any] | None = None
+    components: tuple[str, ...] = ()
+    composition: dict[str, Any] | None = None
+    equivalent_to: str | None = None
 
     def public(self) -> dict[str, Any]:
         block: dict[str, Any] = {
@@ -362,6 +393,10 @@ class FormResult:
             block["proxy"] = self.proxy
         if self.assignment is not None:
             block["assignment"] = self.assignment
+        if self.composition is not None:
+            block["composition"] = self.composition
+        if self.equivalent_to is not None:
+            block["equivalentTo"] = self.equivalent_to
         if self.timing is not None:
             block["timing"] = dataclasses.asdict(self.timing)
         if self.memory is not None:
@@ -393,6 +428,41 @@ def _evaluate_predictions(entry: DatasetEntry, variant: str, run: PredictionRun,
         metrics=metrics, run=reference, predictions=len(predictions),
         labeled=sum(1 for item in predictions if item.label_text),
         timing=run.timing, memory=run.memory, assignment=assignment)
+
+
+def aggregate_proxy(results: Sequence[FormResult]) -> dict[str, Any]:
+    """Proxy-only aggregate: page/transform evidence, never field metrics."""
+    running = [result for result in results
+               if result.status == "RUN" and result.proxy is not None]
+    line_values: dict[str, list[float]] = {}
+    selected: dict[str, int] = {}
+    improved = 0
+    pages = 0
+    for result in running:
+        proxy = result.proxy or {}
+        if proxy.get("improvedOverIdentity") is True:
+            improved += 1
+        pages += len(proxy.get("pages") or [])
+        for name in proxy.get("selectedTransforms") or []:
+            selected[name] = selected.get(name, 0) + 1
+        for name, values in (proxy.get("meanMetrics") or {}).items():
+            if "lineF1" in values:
+                line_values.setdefault(name, []).append(float(values["lineF1"]))
+    return {
+        "kind": "PROXY",
+        "evidenceClass": PROXY_EVIDENCE_CLASS,
+        "forms": len(results),
+        "formsRun": len(running),
+        "formsNotRun": len(results) - len(running),
+        "missingInputs": sorted({result.missing_input for result in results
+                                 if result.status != "RUN" and result.missing_input}),
+        "pages": pages,
+        "improvedForms": improved,
+        "selectedTransforms": {name: selected[name] for name in sorted(selected)},
+        "meanLineF1": {
+            name: round(sum(values) / len(values), 6)
+            for name, values in sorted(line_values.items())},
+    }
 
 
 class BenchmarkRunner:
@@ -506,6 +576,7 @@ class BenchmarkRunner:
                 assignment={"engine": assignment_output.engine_name,
                             "engineVersion": assignment_output.engine_version,
                             "file": assignment_output.path_label,
+                            "textSource": assignment_output.text_source,
                             **stats})
         return results
 
@@ -538,6 +609,94 @@ class BenchmarkRunner:
                                         for metric, value in sorted(proxy.identity_metrics.items())},
                     "improvedOverIdentity": proxy.improved_over_identity,
                 })
+        return results
+
+    # -- compositions ---------------------------------------------------
+
+    def _compose(self, entry: DatasetEntry, variant: str, source: FormResult,
+                 *, missing: str | None = None, proxy: dict[str, Any] | None = None,
+                 detail: str | None = None,
+                 equivalent_to: str | None = None) -> FormResult:
+        if source.status != "RUN":
+            return _not_run(entry, variant, missing or source.missing_input or "variant",
+                            source.detail, source.run)
+        composition = dict(COMPOSITION[variant])
+        composition["components"] = list(COMPOSITION[variant]["components"])
+        composition["proxyFrom"] = "C" if proxy is not None else None
+        composition["equivalentTo"] = equivalent_to
+        return FormResult(
+            variant=variant, form_id=entry.form_id, split=entry.split, status="RUN",
+            metrics=source.metrics, run=source.run, predictions=source.predictions,
+            labeled=source.labeled, timing=source.timing, memory=source.memory,
+            assignment=source.assignment, proxy=proxy, detail=detail,
+            components=tuple(composition["components"]), composition=composition,
+            equivalent_to=equivalent_to)
+
+    def compose_ab(self, a_results: dict[str, FormResult],
+                   b_results: dict[str, FormResult]) -> dict[str, FormResult]:
+        """A detections plus B labels, recorded as its own composition arm."""
+        results: dict[str, FormResult] = {}
+        for entry in self.registry.entries:
+            base = a_results.get(entry.form_id)
+            if base is None or base.status != "RUN":
+                results[entry.form_id] = _not_run(
+                    entry, "AB", "variant-A", "A+B needs a running A base")
+                continue
+            b_result = b_results.get(entry.form_id)
+            if b_result is None or b_result.status != "RUN":
+                results[entry.form_id] = _not_run(
+                    entry, "AB", "variant-B",
+                    b_result.detail if b_result is not None else "B did not run",
+                    b_result.run if b_result is not None else base.run)
+                continue
+            results[entry.form_id] = self._compose(
+                entry, "AB", b_result, detail="A detections relabelled by B",
+                equivalent_to="B")
+        return results
+
+    def compose_ac(self, a_results: dict[str, FormResult],
+                   c_results: dict[str, FormResult]) -> dict[str, FormResult]:
+        """A field metrics plus the C proxy; C cannot change labels."""
+        results: dict[str, FormResult] = {}
+        for entry in self.registry.entries:
+            base = a_results.get(entry.form_id)
+            if base is None or base.status != "RUN":
+                results[entry.form_id] = _not_run(
+                    entry, "AC", "variant-A", "A+C needs a running A base")
+                continue
+            c_result = c_results.get(entry.form_id)
+            if c_result is None or c_result.status != "RUN":
+                results[entry.form_id] = _not_run(
+                    entry, "AC", "variant-C",
+                    c_result.detail if c_result is not None else "C did not run")
+                continue
+            results[entry.form_id] = self._compose(
+                entry, "AC", base, proxy=c_result.proxy,
+                detail="C proxy attached; C cannot change field labels",
+                equivalent_to="A")
+        return results
+
+    def compose_abc(self, b_results: dict[str, FormResult],
+                    c_results: dict[str, FormResult]) -> dict[str, FormResult]:
+        """B field metrics plus the C proxy, recorded as A+B+C."""
+        results: dict[str, FormResult] = {}
+        for entry in self.registry.entries:
+            b_result = b_results.get(entry.form_id)
+            if b_result is None or b_result.status != "RUN":
+                results[entry.form_id] = _not_run(
+                    entry, "ABC", "variant-B",
+                    b_result.detail if b_result is not None else "B did not run")
+                continue
+            c_result = c_results.get(entry.form_id)
+            if c_result is None or c_result.status != "RUN":
+                results[entry.form_id] = _not_run(
+                    entry, "ABC", "variant-C",
+                    c_result.detail if c_result is not None else "C did not run")
+                continue
+            results[entry.form_id] = self._compose(
+                entry, "ABC", b_result, proxy=c_result.proxy,
+                detail="A+B labels plus C proxy; C cannot change field labels",
+                equivalent_to="B")
         return results
 
     # -- selection ------------------------------------------------------
@@ -585,6 +744,9 @@ class BenchmarkRunner:
     def evaluate_d(self, a_results: dict[str, FormResult],
                    b_results: dict[str, FormResult],
                    c_results: dict[str, FormResult]) -> tuple[dict[str, FormResult], dict[str, Any]]:
+        development = self._development_forms()
+        for entry in development:
+            self.registry.assert_split_allowed(entry.form_id, "development-tuning")
         b_ok, b_wins = self._b_improved(a_results, b_results)
         c_ok, c_wins = self._c_improved(c_results)
         development_ids = [entry.form_id for entry in self._development_forms()]
@@ -601,6 +763,8 @@ class BenchmarkRunner:
         selection = {
             "policy": "development-only; strict improvement over A",
             "margin": self.selection_margin,
+            "selectionSplits": ["development"],
+            "holdoutConsulted": False,
             "developmentForms": development_ids,
             "bDevelopmentFormsChecked": b_checked,
             "cDevelopmentFormsChecked": c_checked,
@@ -615,9 +779,18 @@ class BenchmarkRunner:
                 results[entry.form_id] = _not_run(
                     entry, "D", "variant-A", "variant D needs a running A base")
                 continue
+            c_result = c_results.get(entry.form_id)
+            proxy = (c_result.proxy if c_ok and c_result is not None
+                     and c_result.status == "RUN" else None)
             if b_ok:
                 b = b_results.get(entry.form_id)
                 if b is not None and b.status == "RUN":
+                    composition = dict(COMPOSITION["D"])
+                    composition.update(
+                        {"components": ["A", "B"] + (["C"] if c_ok else []),
+                         "fieldMetricsFrom": "B",
+                         "proxyFrom": "C" if proxy is not None else None,
+                         "selected": list(selection["selected"])})
                     results[entry.form_id] = FormResult(
                         variant="D", form_id=entry.form_id, split=entry.split,
                         status="RUN", metrics=b.metrics, run=b.run,
@@ -625,13 +798,26 @@ class BenchmarkRunner:
                         timing=b.timing, memory=b.memory,
                         assignment={"selectedFrom": "B",
                                     "bAssignment": b.assignment},
-                        detail="B selected on development data")
+                        proxy=proxy,
+                        components=tuple(composition["components"]),
+                        composition=composition,
+                        equivalent_to="B",
+                        detail="B selected on development data"
+                        + ("; C proxy attached" if proxy is not None else ""))
                     continue
+            composition = dict(COMPOSITION["D"])
+            composition.update(
+                {"components": ["A"] + (["C"] if c_ok and proxy is not None else []),
+                 "fieldMetricsFrom": "A",
+                 "proxyFrom": "C" if proxy is not None else None,
+                 "selected": list(selection["selected"])})
             results[entry.form_id] = FormResult(
                 variant="D", form_id=entry.form_id, split=entry.split,
                 status="RUN", metrics=base.metrics, run=base.run,
                 predictions=base.predictions, labeled=base.labeled,
                 timing=base.timing, memory=base.memory,
+                proxy=proxy, components=tuple(composition["components"]),
+                composition=composition, equivalent_to="A",
                 detail=("A retained; C is proxy-only and cannot change field labels"
                         if c_ok and not b_ok else
                         "A retained; no development improvement" if not b_ok else
@@ -798,28 +984,48 @@ class BenchmarkRunner:
         block["bySplit"] = by_split
         return block
 
-    def run(self, variants: Iterable[str] = VARIANTS) -> dict[str, Any]:
-        requested = tuple(variants)
-        unknown = [name for name in requested if name not in VARIANTS]
+    def run(self, variants: Iterable[str] = ALL_VARIANTS) -> dict[str, Any]:
+        requested = tuple(dict.fromkeys(variants))
+        unknown = [name for name in requested if name not in ALL_VARIANTS]
         if unknown:
             raise InputError(f"unknown variants: {unknown}")
         a_results = self.evaluate_a()
-        b_results = self.evaluate_b(a_results) if "B" in requested or "D" in requested else {}
-        c_results = self.evaluate_c() if "C" in requested or "D" in requested else {}
+        needs_b = any(name in requested for name in ("B", "AB", "ABC", "D"))
+        needs_c = any(name in requested for name in ("C", "AC", "ABC", "D"))
+        b_results = self.evaluate_b(a_results) if needs_b else {}
+        c_results = self.evaluate_c() if needs_c else {}
         d_results: dict[str, FormResult] = {}
+        ab_results: dict[str, FormResult] = {}
+        ac_results: dict[str, FormResult] = {}
+        abc_results: dict[str, FormResult] = {}
         selection: dict[str, Any] | None = None
         if "D" in requested:
             d_results, selection = self.evaluate_d(a_results, b_results, c_results)
+        if "AB" in requested:
+            ab_results = self.compose_ab(a_results, b_results)
+        if "AC" in requested:
+            ac_results = self.compose_ac(a_results, c_results)
+        if "ABC" in requested:
+            abc_results = self.compose_abc(b_results, c_results)
         variants_block: dict[str, Any] = {}
         for name, results in (("A", a_results), ("B", b_results),
-                              ("C", c_results), ("D", d_results)):
+                              ("C", c_results), ("D", d_results),
+                              ("AB", ab_results), ("AC", ac_results),
+                              ("ABC", abc_results)):
             if name not in requested:
                 continue
             ordered = [results[entry.form_id] for entry in self.registry.entries]
+            if name in PROXY_ONLY_VARIANTS:
+                aggregate = aggregate_proxy(ordered)
+            else:
+                aggregate = self.aggregate(ordered)
+                if name in ("AC", "ABC"):
+                    aggregate["proxy"] = aggregate_proxy(ordered)
             variants_block[name] = {
                 "status": ("RUN" if any(result.status == "RUN" for result in ordered)
                            else "NOT_RUN"),
-                "aggregate": self.aggregate(ordered),
+                "composition": dict(COMPOSITION[name]),
+                "aggregate": aggregate,
                 "forms": [result.public() for result in ordered],
             }
         return {

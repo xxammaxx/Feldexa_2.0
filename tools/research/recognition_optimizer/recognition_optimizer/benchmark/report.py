@@ -16,6 +16,8 @@ from .registry import DatasetRegistry
 from .runs import InputError
 
 FROZEN_BASELINE = Path(__file__).with_name("data") / "frozen_baseline.json"
+REPORT_VARIANTS = ("A", "B", "C", "D", "AB", "AC", "ABC")
+PROXY_ONLY_VARIANTS = ("C",)
 
 
 def load_frozen_baseline(path: str | Path | None = None) -> dict[str, Any]:
@@ -110,7 +112,8 @@ def _rate_summary(value: dict[str, Any]) -> dict[str, Any]:
 def build_report(*, registry: DatasetRegistry, outcome: dict[str, Any],
                  frozen_baseline: dict[str, Any],
                  reference: dict[str, Any] | None = None,
-                 tool_version: str | None = None) -> dict[str, Any]:
+                 tool_version: str | None = None,
+                 task: str = "REC-OPT-BENCHMARK") -> dict[str, Any]:
     variants = outcome["variants"]
     comparability: list[dict[str, Any]] = []
 
@@ -126,8 +129,26 @@ def build_report(*, registry: DatasetRegistry, outcome: dict[str, Any],
     add("A vs frozen T403 label-words baseline", "REFERENCE_ONLY",
         "the frozen run uses the T403 print fixture 57f4f3..., not the corpus "
         "edition 35a760...; its scorer is wohngeld_qualification.dart, not field_metrics")
-    for name, label in (("B", "A vs B (Python global assignment)"),
-                        ("C", "A vs C (pre-processing proxy)"),
+    def _assignment_summary(block: dict[str, Any]) -> str:
+        sources = sorted({
+            str(form["assignment"].get("textSource"))
+            for form in block["forms"]
+            if form.get("status") == "RUN" and form.get("assignment")
+            and form["assignment"].get("textSource")})
+        engines = sorted({
+            f"{form['assignment'].get('engine')}@"
+            f"{form['assignment'].get('engineVersion')}"
+            for form in block["forms"]
+            if form.get("status") == "RUN" and form.get("assignment")})
+        return ("A detections relabelled by "
+                + (", ".join(engines) or "an external engine")
+                + "; text source: " + (", ".join(sources) or "unspecified"))
+
+    for name, label in (("B", "B isolated (Python global assignment)"),
+                        ("C", "C isolated (pre-processing proxy)"),
+                        ("AB", "A+B (A detections + B labels)"),
+                        ("AC", "A+C (A field metrics + C proxy)"),
+                        ("ABC", "A+B+C (B labels + C proxy)"),
                         ("D", "D (development-selected combination)")):
         block = variants.get(name)
         if block is None:
@@ -136,8 +157,17 @@ def build_report(*, registry: DatasetRegistry, outcome: dict[str, Any],
             if name == "C":
                 add(label, "PROXY_ONLY",
                     "C emits geometric proxy metrics only; no OCR or field metrics")
+            elif name in ("B", "AB"):
+                add(label, "RUN", _assignment_summary(block))
+            elif name == "AC":
+                add(label, "RUN", "A field metrics unchanged; C proxy attached")
+            elif name == "ABC":
+                add(label, "RUN", _assignment_summary(block)
+                    + "; C proxy attached without changing labels")
             else:
-                add(label, "RUN", "field metrics emitted on the same GT and matching")
+                add(label, "RUN",
+                    "development-selected combination; components: "
+                    + ",".join(block.get("composition", {}).get("components", [])))
         else:
             missing_values = [value for value in block["aggregate"]["missingInputs"]
                               if value not in ("variant-A", "run-index", "source-sha")]
@@ -158,7 +188,7 @@ def build_report(*, registry: DatasetRegistry, outcome: dict[str, Any],
                            if entry.form_id not in a_run]
     other_missing = sorted(set(a_missing) - set(development_missing))
     missing_inputs: dict[str, list[str]] = {}
-    for name in ("B", "C"):
+    for name in ("B", "C", "AB", "AC", "ABC"):
         block = variants.get(name)
         if block is not None:
             missing_inputs[name] = block["aggregate"]["missingInputs"]
@@ -175,15 +205,49 @@ def build_report(*, registry: DatasetRegistry, outcome: dict[str, Any],
         "tools/metrics/field_metrics.dart; it is validated against the committed "
         "synthetic fixtures and the published corpus Wohngeld metrics.",
     ]
+    b_text_sources = sorted({
+        str(form["assignment"].get("textSource"))
+        for name in ("B", "AB", "ABC")
+        for form in variants.get(name, {}).get("forms", [])
+        if form.get("status") == "RUN" and form.get("assignment")
+        and form["assignment"].get("textSource")})
+    if "pdf-text-layer" in b_text_sources:
+        limitations.append(
+            "Variant B uses the PDF text layer as its observation source; production "
+            "OCR lines are persisted only for the OCR-control page. B therefore "
+            "measures assignment quality without OCR noise, and its labels are "
+            "computed in the lab rather than on the device.")
+    if selection and not selection.get("bDevelopmentFormsChecked"):
+        limitations.append(
+            "No development form had both a production run and a B assignment "
+            "artifact, so D had no development field evidence and retained A even "
+            "where B improved on Wohngeld validation. Validation and holdout wins "
+            "are report-only.")
+    if selection and not selection.get("cDevelopmentFormsChecked"):
+        limitations.append(
+            "No development form had a C proxy report, so D had no development "
+            "proxy evidence.")
+    limitations.append(
+        "C proxy reports are descriptive per form, including report-only holdout "
+        "forms; only development forms can make C eligible for D.")
+    limitations.append(
+        "C proxy metrics come from the preprocess lab artifact; this benchmark "
+        "does not re-run image transforms, so C has no runtime or memory "
+        "measurement here. Runtime and memory are reported for field-metric "
+        "variants from the immutable run artifacts.")
     if missing_inputs:
         limitations.append(
             "Variant B input: " + (", ".join(missing_inputs.get("B", [])) or "present") + ".")
         limitations.append(
             "Variant C input: " + (", ".join(missing_inputs.get("C", [])) or "present") + ".")
+        limitations.append(
+            "Composite inputs: AB " + (", ".join(missing_inputs.get("AB", [])) or "present")
+            + "; AC " + (", ".join(missing_inputs.get("AC", [])) or "present")
+            + "; ABC " + (", ".join(missing_inputs.get("ABC", [])) or "present") + ".")
     return {
         "schemaVersion": 1,
         "kind": "rec-opt-benchmark-report",
-        "task": "REC-OPT-BENCHMARK",
+        "task": task,
         "tool": {
             "name": "recognition_optimizer.benchmark",
             "version": tool_version or __version__,
@@ -230,8 +294,9 @@ def _fmt_check(value: Any) -> str:
 def render_markdown(report: dict[str, Any]) -> str:
     lines: list[str] = []
     add = lines.append
-    add("# FEX-DE recognition benchmark (A/B/C/D)")
+    add("# FEX-DE recognition benchmark (A/B/C/D and isolated combinations)")
     add("")
+    add(f"- Task: `{report.get('task', '-')}`")
     add(f"- Tool: `{report['tool']['name']}` v{report['tool']['version']}")
     add(f"- Metrics semantics: `{report['tool']['metricsSemantics']}` (IoU >= 0.5)")
     add("- Deterministic report: no timestamps, no host paths, no live wall clock")
@@ -292,39 +357,74 @@ def render_markdown(report: dict[str, Any]) -> str:
     add("")
     add("## Variant status")
     add("")
-    add("| Variant | Status | Forms run | Label accuracy | Label F1 | Fully correct |")
-    add("|---|---|---:|---|---|---|")
-    for name in ("A", "B", "C", "D"):
+    add("| Variant | Components | Status | Forms run | Label accuracy | Label F1 | Fully correct |")
+    add("|---|---|---|---:|---|---|---|")
+    for name in REPORT_VARIANTS:
         block = report["variants"].get(name)
         if block is None:
-            add(f"| {name} | NOT_REQUESTED | - | - | - | - |")
+            add(f"| {name} | - | NOT_REQUESTED | - | - | - | - |")
             continue
         aggregate = block["aggregate"]
-        if name == "C":
-            add(f"| C | {block['status']} | {aggregate['formsRun']} | proxy only | proxy only | proxy only |")
+        components = "+".join(block.get("composition", {}).get("components", [])) or "-"
+        if name in PROXY_ONLY_VARIANTS:
+            add(f"| {name} | {components} | {block['status']} | "
+                f"{aggregate['formsRun']}/{aggregate['forms']} | "
+                f"proxy only | proxy only | proxy only |")
             continue
         labels = aggregate.get("labels", {})
-        add(f"| {name} | {block['status']} | {aggregate['formsRun']}/{aggregate['forms']} | "
-            f"{_fmt_rate(labels.get('accuracy'))} | "
+        proxy_note = " (+C proxy)" if aggregate.get("proxy") else ""
+        add(f"| {name} | {components} | {block['status']} | "
+            f"{aggregate['formsRun']}/{aggregate['forms']} | "
+            f"{_fmt_rate(labels.get('accuracy'))}{proxy_note} | "
             f"{labels.get('f1', '-')} | "
             f"{aggregate['counts']['fullyCorrect']['count']}/"
             f"{aggregate['counts']['fullyCorrect']['denominator']} |")
     add("")
-    for name in ("A", "B", "C", "D"):
+    for name in REPORT_VARIANTS:
         block = report["variants"].get(name)
         if block is None:
             continue
         add(f"## Variant {name}")
         add("")
         aggregate = block["aggregate"]
-        if name == "C":
+        composition = block.get("composition") or {}
+        if composition:
+            add(f"- Composition: {'+'.join(composition.get('components', [])) or '-'}; "
+                f"field metrics from `{composition.get('fieldMetricsFrom') or 'none'}`; "
+                f"proxy from `{composition.get('proxyFrom') or 'none'}`.")
+            if composition.get("equivalentTo"):
+                add(f"- Field metrics equivalent to variant {composition['equivalentTo']} "
+                    "by construction.")
+            add("")
+        if name in PROXY_ONLY_VARIANTS:
             add("Proxy-only variant: no field metrics are claimed.")
+            add("")
+            add(f"- Forms {aggregate['formsRun']}/{aggregate['forms']}, pages "
+                f"{aggregate['pages']}, improved over identity "
+                f"{aggregate['improvedForms']}/{aggregate['formsRun']}")
+            if aggregate.get("selectedTransforms"):
+                add("- Selected transforms: " + ", ".join(
+                    f"{key} ({value})" for key, value in
+                    aggregate["selectedTransforms"].items()))
+            if aggregate.get("meanLineF1"):
+                add("- Mean lineF1: " + ", ".join(
+                    f"{key} {value:.6f}" for key, value in
+                    aggregate["meanLineF1"].items()))
             add("")
             for form in block["forms"]:
                 if form["status"] == "RUN":
                     proxy = form["proxy"]
-                    add(f"- `{form['formId']}`: selected {', '.join(proxy['selectedTransforms'])}; "
-                        f"improved over identity: {proxy['improvedOverIdentity']}")
+                    mean = proxy["meanMetrics"]
+                    identity = mean.get("identity", {}).get("lineF1")
+                    selected_values = [mean[name].get("lineF1", 0.0)
+                                       for name in proxy["selectedTransforms"]
+                                       if name in mean]
+                    best = max(selected_values) if selected_values else 0.0
+                    add(f"- `{form['formId']}`: selected "
+                        f"{', '.join(proxy['selectedTransforms'])}; lineF1 identity "
+                        f"{identity if identity is not None else 0.0:.4f} -> best "
+                        f"{best:.4f}; improved over identity: "
+                        f"{proxy['improvedOverIdentity']}")
                 else:
                     add(f"- `{form['formId']}`: {form['status']} ({form['missingInput']})")
             add("")
@@ -357,6 +457,23 @@ def render_markdown(report: dict[str, Any]) -> str:
         if name == "D" and report.get("selection"):
             add(f"- Selected source: "
                 f"{', '.join(report['selection']['selected']) or 'A (no development improvement)'}")
+        if aggregate.get("proxy"):
+            proxy = aggregate["proxy"]
+            add(f"- C proxy: {proxy['formsRun']}/{proxy['forms']} forms, pages "
+                f"{proxy['pages']}, improved over identity "
+                f"{proxy['improvedForms']}/{proxy['formsRun']}; selected "
+                + (", ".join(f"{key} ({value})" for key, value in
+                             proxy.get("selectedTransforms", {}).items()) or "none"))
+        if name in ("B", "AB", "ABC"):
+            for form in block["forms"]:
+                if form.get("status") == "RUN" and form.get("assignment"):
+                    assignment = form["assignment"]
+                    add(f"- `{form['formId']}`: engine {assignment.get('engine')}"
+                        f"@{assignment.get('engineVersion')}, text source "
+                        f"`{assignment.get('textSource')}`, applied "
+                        f"{assignment.get('applied')}, unresolved "
+                        f"{assignment.get('unresolved')}, ambiguous "
+                        f"{assignment.get('ambiguous')}")
         if aggregate["ocr"]["status"] == "RUN":
             add(f"- OCR CER {aggregate['ocr']['cer']['value']:.6f}, "
                 f"WER {aggregate['ocr']['wer']['value']:.6f} "
@@ -407,6 +524,8 @@ def render_markdown(report: dict[str, Any]) -> str:
         add("## Development-only selection")
         add("")
         add(f"- Policy: {selection['policy']}")
+        add(f"- Selection splits: {', '.join(selection.get('selectionSplits', ['development']))}; "
+            f"holdout consulted: {selection.get('holdoutConsulted', False)}")
         add(f"- B eligible: {selection['bEligible']} (development forms checked: "
             f"{', '.join(selection.get('bDevelopmentFormsChecked', [])) or 'none'}; "
             f"wins: {', '.join(selection['bDevelopmentWins']) or 'none'})")
@@ -435,6 +554,7 @@ def render_markdown(report: dict[str, Any]) -> str:
     add("  --gt-manifest specs/001-scanned-form-workflow/reports/artifacts/"
         "2026-12-04-fex-de-gt/manifest.json \\")
     add("  --run-index <run-index.json> --variant A --variant B --variant C --variant D \\")
+    add("  --variant AB --variant AC --variant ABC \\")
     add("  --out-json <report.json> --out-md <report.md>")
     add("```")
     add("")

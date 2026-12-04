@@ -13,7 +13,7 @@ from typing import Sequence
 from .registry import RegistryError, build_registry, load_run_index
 from .report import build_report, compare_reference, load_frozen_baseline, write_report
 from .runs import InputError
-from .variants import BenchmarkRunner
+from .variants import ALL_VARIANTS, BenchmarkRunner
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -30,8 +30,8 @@ def _parser() -> argparse.ArgumentParser:
                         help="directory with <form>.assignments.json (variant B)")
     parser.add_argument("--preprocess-dir", default=None,
                         help="directory with <form>.preprocess.json (variant C)")
-    parser.add_argument("--variant", action="append", choices=list("ABCD"),
-                        help="variant to evaluate (repeatable; default: all)")
+    parser.add_argument("--variant", action="append", choices=list(ALL_VARIANTS),
+                        help="variant or composition to evaluate (repeatable; default: all)")
     parser.add_argument("--baseline", default=None,
                         help="frozen baseline JSON (default: bundled)")
     parser.add_argument("--reference-metrics", default=None,
@@ -40,6 +40,8 @@ def _parser() -> argparse.ArgumentParser:
                         help="form id for --reference-metrics")
     parser.add_argument("--selection-margin", type=float, default=0.0,
                         help="strict improvement margin for variant D selection")
+    parser.add_argument("--task", default="REC-OPT-BENCHMARK-CONT",
+                        help="task label stored in the report")
     parser.add_argument("--out-json", required=True)
     parser.add_argument("--out-md", required=True)
     parser.add_argument("--allow-missing-runs", action="store_true",
@@ -49,7 +51,7 @@ def _parser() -> argparse.ArgumentParser:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = _parser().parse_args(argv)
-    variants = tuple(args.variant) if args.variant else ("A", "B", "C", "D")
+    variants = tuple(args.variant) if args.variant else ALL_VARIANTS
     manifest = Path(args.gt_manifest)
     gt_root = Path(args.gt_root) if args.gt_root else manifest.parent
     try:
@@ -69,7 +71,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             reference = compare_reference(outcome["variants"], args.reference_metrics,
                                           args.reference_form)
         report = build_report(registry=registry, outcome=outcome,
-                              frozen_baseline=baseline, reference=reference)
+                              frozen_baseline=baseline, reference=reference,
+                              task=args.task)
         write_report(report, args.out_json, args.out_md)
     except (InputError, RegistryError, ValueError) as error:
         print(f"benchmark: {error}", file=sys.stderr)
