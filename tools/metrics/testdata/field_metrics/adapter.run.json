@@ -1,0 +1,67 @@
+{
+  "evidenceClass": "EMULATOR",
+  "fixtureSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "content": {
+    "pages": [
+      {
+        "index": 0,
+        "analysis": "complete"
+      },
+      {
+        "index": 1,
+        "analysis": "complete"
+      }
+    ],
+    "suggestions": [
+      {
+        "id": "c1",
+        "pageIndex": 0,
+        "rect": {
+          "x": 10,
+          "y": 10,
+          "width": 8,
+          "height": 8
+        },
+        "proposedType": "checkbox",
+        "labelText": "ja",
+        "evidence": {
+          "ocrUsed": false
+        }
+      },
+      {
+        "id": "c2",
+        "pageIndex": 1,
+        "rect": {
+          "x": 20,
+          "y": 30,
+          "width": 8,
+          "height": 8
+        },
+        "proposedType": "checkbox",
+        "labelText": null,
+        "evidence": {
+          "ocrUsed": false
+        }
+      },
+      {
+        "id": "c3",
+        "pageIndex": 1,
+        "rect": {
+          "x": 100,
+          "y": 100,
+          "width": 8,
+          "height": 8
+        },
+        "proposedType": "checkbox",
+        "labelText": null,
+        "evidence": {
+          "ocrUsed": false
+        }
+      }
+    ]
+  },
+  "ocrControl": {
+    "pageIndex": 0,
+    "lines": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "suiteId": "empty-v1",
+  "document": {
+    "family": "synthetic-form",
+    "split": "test",
+    "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "provenance": {
+    "kind": "synthetic",
+    "note": "hand-built fixture, no product prediction"
+  },
+  "pages": [
+    {
+      "index": 0,
+      "width": 612.0,
+      "height": 792.0
+    }
+  ],
+  "fields": []
+}

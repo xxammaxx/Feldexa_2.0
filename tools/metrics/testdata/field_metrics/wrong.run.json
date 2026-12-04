@@ -1,0 +1,49 @@
+{
+  "suggestions": [
+    {
+      "id": "p1",
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 10,
+        "width": 100,
+        "height": 12
+      },
+      "proposedType": "number",
+      "labelText": "Kaltmiete",
+      "evidence": {
+        "ocrUsed": false
+      }
+    },
+    {
+      "id": "p2",
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 40,
+        "width": 100,
+        "height": 12
+      },
+      "proposedType": "number",
+      "labelText": "Betrag",
+      "evidence": {
+        "ocrUsed": false
+      }
+    },
+    {
+      "id": "p3",
+      "pageIndex": 0,
+      "rect": {
+        "x": 400,
+        "y": 400,
+        "width": 30,
+        "height": 12
+      },
+      "proposedType": "text",
+      "labelText": "Extra",
+      "evidence": {
+        "ocrUsed": false
+      }
+    }
+  ]
+}

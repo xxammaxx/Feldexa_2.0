@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "suiteId": "ocr-v1",
+  "document": {
+    "family": "synthetic-form",
+    "split": "test",
+    "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "provenance": {
+    "kind": "synthetic",
+    "note": "hand-built fixture, no product prediction"
+  },
+  "pages": [
+    {
+      "index": 0,
+      "width": 612.0,
+      "height": 792.0
+    }
+  ],
+  "fields": [
+    {
+      "id": "o1",
+      "pageIndex": 0,
+      "rect": {
+        "x": 72,
+        "y": 690,
+        "width": 60,
+        "height": 12
+      },
+      "type": "text",
+      "labelRequired": true,
+      "label": "Miete",
+      "verification": {
+        "state": "verified",
+        "method": "synthetic"
+      }
+    }
+  ],
+  "textLines": [
+    {
+      "pageIndex": 0,
+      "rect": {
+        "x": 72,
+        "y": 690,
+        "width": 60,
+        "height": 12
+      },
+      "text": "Miete 500"
+    },
+    {
+      "pageIndex": 0,
+      "rect": {
+        "x": 72,
+        "y": 660,
+        "width": 120,
+        "height": 12
+      },
+      "text": "Betrag 250 EUR"
+    }
+  ]
+}
