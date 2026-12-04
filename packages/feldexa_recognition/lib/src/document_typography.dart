@@ -55,15 +55,14 @@ final class DocumentTypography {
   /// Median factor applied to the measured line height for row tolerance.
   static const double rowToleranceFactor = 0.3;
 
-  /// Floor factor applied to the measured line height for a same-row left
-  /// caption.
+  /// Median factor applied to the measured line height for same-row reach.
   ///
-  /// The page's own median left-caption gap supplies the actual reach; this
-  /// factor is the floor for a page whose captions are all close. The observed
-  /// Wohngeld left captions sit 12.62–62.46 pt away at a 7.44 pt body line,
-  /// i.e. at most ~8.4 line heights. The historical 40-factor (~298 pt) was an
-  /// effectively unbounded caption reach.
-  static const double sameRowLeftReachFactor = 10.0;
+  /// The historical bounded-by-config rule: a left caption within 40 body
+  /// line heights is the field's own. The 2026-12-04 FEX-DE-03 attempt replaced
+  /// this with a page-median statistic, but that dropped legitimate far captions
+  /// on mixed and sparse measured pages (independent review P1); the rule is
+  /// restored here unchanged from base `d92ab98`.
+  static const double sameRowReachFactor = 40.0;
 
   /// Factor applied to the measured line height for a checkbox option word.
   ///

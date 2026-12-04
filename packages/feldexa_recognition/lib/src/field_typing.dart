@@ -236,6 +236,7 @@ final class FieldTypingConfig {
     this.ambiguousConfidenceFactor = 0.5,
     this.alignmentBonus = 0.15,
     this.inlineSignatureCaptionMaxGapPt = 4.0,
+    this.maxSameRowLabelGapPt = double.infinity,
     this.maxSameRowRightLabelGapPt = double.infinity,
     this.minLabelHeightPt = 0,
     this.maxLabelHeightPt = double.infinity,
@@ -248,6 +249,7 @@ final class FieldTypingConfig {
        assert(ambiguousConfidenceFactor >= 0 && ambiguousConfidenceFactor <= 1),
        assert(alignmentBonus >= 0),
        assert(inlineSignatureCaptionMaxGapPt >= 0),
+       assert(maxSameRowLabelGapPt >= 0),
        assert(maxSameRowRightLabelGapPt >= 0),
        assert(minLabelHeightPt >= 0),
        assert(maxLabelHeightPt >= minLabelHeightPt);
@@ -285,6 +287,13 @@ final class FieldTypingConfig {
   /// unrelated left or above label, so a repeated signature prompt in the
   /// same column cannot shadow it.
   final double inlineSignatureCaptionMaxGapPt;
+
+  /// Largest same-row horizontal gap for a left caption.
+  ///
+  /// A printed caption is adjacent to its field; text further away on the same
+  /// row is another cell's content. `infinity` means the historical unbounded
+  /// rule (the production calibration uses a finite 40 x line-height reach).
+  final double maxSameRowLabelGapPt;
 
   /// Largest same-row horizontal gap for a checkbox option word.
   ///
@@ -330,6 +339,7 @@ final class FieldTypingConfig {
       ambiguousConfidenceFactor: ambiguousConfidenceFactor,
       alignmentBonus: alignmentBonus,
       inlineSignatureCaptionMaxGapPt: (lineHeight * 0.6).clamp(2.0, 6.0),
+      maxSameRowLabelGapPt: lineHeight * DocumentTypography.sameRowReachFactor,
       maxSameRowRightLabelGapPt:
           lineHeight * DocumentTypography.sameRowRightReachFactor,
       minLabelHeightPt: lineHeight * DocumentTypography.minLabelHeightFactor,
@@ -529,12 +539,6 @@ final class FieldTyping {
       observations,
       effectiveConfig,
     );
-    final double sameRowLeftReachPt = _sameRowLeftReach(
-      candidates,
-      observations,
-      typography,
-      effectiveConfig,
-    );
     final List<List<_RankedLabel>> ranked = <List<_RankedLabel>>[
       for (final FormFieldCandidate candidate in candidates)
         _rank(
@@ -543,7 +547,6 @@ final class FieldTyping {
           candidates,
           effectiveConfig,
           singleLineMedianHeightPt,
-          sameRowLeftReachPt,
         ),
     ];
     final List<_RankedLabel?> owned = _resolveOwnership(
@@ -627,80 +630,12 @@ final class FieldTyping {
     }
   }
 
-  /// Page-measured reach for a same-row left caption.
-  ///
-  /// A table row's caption may sit in a left column far from its value cell
-  /// (a labelled amount column is a normal table layout), while an unrelated
-  /// word on a dense option row is close. The page's own left-caption gaps
-  /// supply the scale: twice their median, floored at ten body line heights.
-  /// This replaces the historical 40x line-height reach, which was
-  /// effectively unbounded. Sparse pages keep the historical unbounded rule.
-  static double _sameRowLeftReach(
-    List<FormFieldCandidate> candidates,
-    List<LabelObservation> observations,
-    DocumentTypography typography,
-    FieldTypingConfig config,
-  ) {
-    if (!typography.isMeasured) {
-      return double.infinity;
-    }
-    final double floor =
-        typography.lineHeightPt * DocumentTypography.sameRowLeftReachFactor;
-    final List<double> gaps = <double>[];
-    for (final FormFieldCandidate candidate in candidates) {
-      if (candidate.kind == FormFieldKind.checkbox) {
-        continue;
-      }
-      final DisplayRect field = candidate.rect;
-      double? nearestRight;
-      for (final LabelObservation observation in observations) {
-        if (observation.ocrConfidence + 1e-9 < config.minLabelConfidence) {
-          continue;
-        }
-        final String text = observation.text.trim();
-        if (text.isEmpty ||
-            !_hasCaptionLetter(text) ||
-            _isBareDateMask(text) ||
-            _isUnitAnnotation(text)) {
-          continue;
-        }
-        final DisplayRect label = observation.rect;
-        final double labelRight = label.x + label.width;
-        if (labelRight > field.x + config.rowTolerancePt) {
-          continue;
-        }
-        final double overlap = _overlap(
-          label.y,
-          label.y + label.height,
-          field.y,
-          field.y + field.height,
-        );
-        if (overlap + 1e-9 <
-            config.rowOverlapFraction * math.min(label.height, field.height)) {
-          continue;
-        }
-        if (nearestRight == null || labelRight > nearestRight + 1e-9) {
-          nearestRight = labelRight;
-        }
-      }
-      if (nearestRight != null) {
-        gaps.add(field.x - nearestRight);
-      }
-    }
-    if (gaps.length < 3) {
-      return floor;
-    }
-    gaps.sort();
-    return math.max(floor, _medianValue(gaps) * 2);
-  }
-
   static List<_RankedLabel> _rank(
     FormFieldCandidate candidate,
     List<LabelObservation> observations,
     List<FormFieldCandidate> allCandidates,
     FieldTypingConfig config,
     double? singleLineMedianHeightPt,
-    double sameRowLeftReachPt,
   ) {
     final List<_RankedLabel> plausible = <_RankedLabel>[];
     final bool isCheckbox = candidate.kind == FormFieldKind.checkbox;
@@ -710,25 +645,11 @@ final class FieldTyping {
     // The checkbox's option label is printed between its own square and the
     // next printed square on the row. A label that starts at or beyond that
     // next square belongs to that next option, never to this checkbox.
-    final double nextWritableBoundary = isCheckbox
-        ? _nextWritableBoundary(candidate, allCandidates, config)
-        : double.infinity;
-    // After the last square only a vertically fused multi-baseline line (an
-    // option fused with a neighbouring column header) is bounded by the row's
-    // measured option zone. A normal single-baseline option phrase keeps the
-    // historical open end, so a long option is never clipped.
-    final double boundedLastOptionZoneEnd =
-        isCheckbox && !nextWritableBoundary.isFinite
-        ? _lastOptionZoneLimit(candidate, allCandidates, config)
+    final double optionZoneEnd = isCheckbox
+        ? _rightOptionBoundary(candidate, allCandidates, config)
         : double.infinity;
     for (int index = 0; index < observations.length; index++) {
       final LabelObservation observation = observations[index];
-      final double optionZoneEnd = nextWritableBoundary.isFinite
-          ? nextWritableBoundary
-          : (isCheckbox &&
-                    _isVerticallyFused(observation, singleLineMedianHeightPt)
-                ? boundedLastOptionZoneEnd
-                : double.infinity);
       final String text = observation.text.trim();
       if (text.isEmpty ||
           observation.ocrConfidence + 1e-9 < config.minLabelConfidence) {
@@ -812,7 +733,6 @@ final class FieldTyping {
         optionZoneEnd: optionZoneEnd,
         ownable: ownable,
         isWritingBlock: isWritingBlock,
-        sameRowLeftReachPt: sameRowLeftReachPt,
       );
       if (ranked != null) {
         plausible.add(ranked);
@@ -837,7 +757,6 @@ final class FieldTyping {
     double optionZoneEnd = double.infinity,
     bool ownable = true,
     bool isWritingBlock = false,
-    double sameRowLeftReachPt = double.infinity,
   }) {
     final DisplayRect label = labelRect ?? observation.rect;
     // A wide heading that spans several input areas is a section/group
@@ -892,7 +811,7 @@ final class FieldTyping {
       // The reach bounds a *caption*. A bare item number or a unit annotation
       // is never owned, but it stays same-position evidence for the
       // conservative ambiguity policy at any distance.
-      if (gap <= sameRowLeftReachPt + 1e-9 || !ownable) {
+      if (gap <= config.maxSameRowLabelGapPt + 1e-9 || !ownable) {
         // A same-row word between two printed squares is another checkbox's
         // option; a word in another cell's writable column is that cell's
         // content. Neither crosses the column boundary to become this field's
@@ -968,33 +887,10 @@ final class FieldTyping {
   ///
   /// The returned x coordinate is the right edge of the checkbox's own option
   /// label zone; a label at or beyond it belongs to the next writable area.
-  /// The next area is the next detected field (its own blank column) or the
-  /// next printed square. For the last option of a row the zone ends at a
-  /// bounded multiple of the row's measured option-zone width, so a distant
-  /// column header cannot be absorbed as the option. Returns
-  /// [double.infinity] only when the page has no adjacent-square gap to
-  /// measure.
+  /// The next area is the next printed square or, for the last option of a
+  /// row, the next detected field (its own blank column). Returns
+  /// [double.infinity] when the row has no further input.
   static double _rightOptionBoundary(
-    FormFieldCandidate candidate,
-    List<FormFieldCandidate> allCandidates,
-    FieldTypingConfig config,
-  ) {
-    final double boundary = _nextWritableBoundary(
-      candidate,
-      allCandidates,
-      config,
-    );
-    return boundary.isFinite
-        ? boundary
-        : _lastOptionZoneLimit(candidate, allCandidates, config);
-  }
-
-  /// The next detected field or printed square to the right on the row.
-  ///
-  /// Returns [double.infinity] when the option is the last writable area on
-  /// the row; the caller then decides whether the row's measured option zone
-  /// bounds it.
-  static double _nextWritableBoundary(
     FormFieldCandidate candidate,
     List<FormFieldCandidate> allCandidates,
     FieldTypingConfig config,
@@ -1026,171 +922,6 @@ final class FieldTyping {
     }
     return boundary;
   }
-
-  /// Whether [observation] spans more than one printed baseline.
-  ///
-  /// ML Kit can fuse an option phrase and a neighbouring column header into a
-  /// box taller than the page's body line. A normal option line stays within
-  /// the body type scale and is never clipped by the last-option limit.
-  static bool _isVerticallyFused(
-    LabelObservation observation,
-    double? singleLineMedianHeightPt,
-  ) {
-    return singleLineMedianHeightPt != null &&
-        singleLineMedianHeightPt > 0 &&
-        observation.rect.height > singleLineMedianHeightPt * 1.45;
-  }
-
-  /// Bounded search limit after the last printed square on [candidate]'s row.
-  ///
-  /// Adjacent squares on a row delimit the document's own option zones. Their
-  /// median width is measured on this row first, then on the page; the limit
-  /// is [_lastOptionZoneMedianFactor] times that width. The statistic is
-  /// evidence from the document, never a form-specific constant. A factor of
-  /// two fits the observed long last options (e.g. 147.8 pt of option text in
-  /// an 84.9 pt median zone) while excluding an adjacent column header.
-  static double _lastOptionZoneLimit(
-    FormFieldCandidate candidate,
-    List<FormFieldCandidate> allCandidates,
-    FieldTypingConfig config,
-  ) {
-    final double? rowMedian = _adjacentOptionZoneMedian(
-      candidate,
-      allCandidates,
-      config,
-      sameRowOnly: true,
-    );
-    final double? median =
-        rowMedian ??
-        _adjacentOptionZoneMedian(
-          candidate,
-          allCandidates,
-          config,
-          sameRowOnly: false,
-        );
-    if (median == null) {
-      return double.infinity;
-    }
-    final DisplayRect field = candidate.rect;
-    return field.x + field.width + median * _lastOptionZoneMedianFactor;
-  }
-
-  /// Median open gap between two adjacent squares that share a row.
-  static double? _adjacentOptionZoneMedian(
-    FormFieldCandidate candidate,
-    List<FormFieldCandidate> allCandidates,
-    FieldTypingConfig config, {
-    required bool sameRowOnly,
-  }) {
-    final List<DisplayRect> squares = <DisplayRect>[
-      for (final FormFieldCandidate other in allCandidates)
-        if (other.kind == FormFieldKind.checkbox) other.rect,
-    ];
-    final DisplayRect field = candidate.rect;
-    final List<double> gaps = <double>[];
-    for (int first = 0; first < squares.length; first++) {
-      for (int second = 0; second < squares.length; second++) {
-        if (first == second) {
-          continue;
-        }
-        final DisplayRect a = squares[first];
-        final DisplayRect b = squares[second];
-        final double gap = b.x - (a.x + a.width);
-        if (gap <= config.rowTolerancePt) {
-          continue;
-        }
-        final double rowOverlap = _overlap(
-          a.y,
-          a.y + a.height,
-          b.y,
-          b.y + b.height,
-        );
-        if (rowOverlap + 1e-9 <
-            config.rowOverlapFraction * math.min(a.height, b.height)) {
-          continue;
-        }
-        // Only adjacent squares delimit one option zone. A square printed
-        // between the pair means the wider gap spans two zones, not one.
-        bool interposed = false;
-        for (final DisplayRect third in squares) {
-          if (identical(third, a) || identical(third, b)) {
-            continue;
-          }
-          if (third.x + third.width <= a.x + config.rowTolerancePt ||
-              third.x >= b.x - config.rowTolerancePt) {
-            continue;
-          }
-          final double withA = _overlap(
-            a.y,
-            a.y + a.height,
-            third.y,
-            third.y + third.height,
-          );
-          final double withB = _overlap(
-            b.y,
-            b.y + b.height,
-            third.y,
-            third.y + third.height,
-          );
-          if (withA + 1e-9 >=
-                  config.rowOverlapFraction *
-                      math.min(a.height, third.height) &&
-              withB + 1e-9 >=
-                  config.rowOverlapFraction *
-                      math.min(b.height, third.height)) {
-            interposed = true;
-            break;
-          }
-        }
-        if (interposed) {
-          continue;
-        }
-        if (sameRowOnly) {
-          final double aOnRow = _overlap(
-            field.y,
-            field.y + field.height,
-            a.y,
-            a.y + a.height,
-          );
-          final double bOnRow = _overlap(
-            field.y,
-            field.y + field.height,
-            b.y,
-            b.y + b.height,
-          );
-          if (aOnRow + 1e-9 <
-                  config.rowOverlapFraction *
-                      math.min(field.height, a.height) ||
-              bOnRow + 1e-9 <
-                  config.rowOverlapFraction *
-                      math.min(field.height, b.height)) {
-            continue;
-          }
-        }
-        gaps.add(gap);
-      }
-    }
-    if (gaps.isEmpty) {
-      return null;
-    }
-    gaps.sort();
-    return _medianValue(gaps);
-  }
-
-  static double _medianValue(List<double> sorted) {
-    final int middle = sorted.length ~/ 2;
-    if (sorted.length.isOdd) {
-      return sorted[middle];
-    }
-    return (sorted[middle - 1] + sorted[middle]) / 2;
-  }
-
-  /// Factor applied to the measured adjacent-square gap for the last option.
-  ///
-  /// The last option's text is a single option phrase; a bounded multiple of
-  /// the document's own inter-square gap keeps it whole while excluding a
-  /// neighbouring column. It is a search limit, not a type/caption gate.
-  static const double _lastOptionZoneMedianFactor = 2.0;
 
   /// Whether [text] is only a printed unit/currency annotation.
   ///
@@ -1737,13 +1468,15 @@ final class FieldTyping {
   ///  * the line directly above it in the same column ends with a hyphen (a
   ///    wrapped sentence word), not an ordinary new caption;
   ///  * the chain head reached over those hyphen ends also starts lowercase
-  ///    and carries several tokens (a sentence fragment). A single hyphenated
-  ///    token such as `Verwandt-` is a wrapped noun and is kept;
+  ///    and carries at least three tokens (a sentence fragment). A single
+  ///    hyphenated token such as `Verwandt-` is a wrapped noun and is kept;
+  ///    a two-token fragment such as `monatliche Bei-` is a wrapped caption,
+  ///    not an instruction, and keeps its own nearer line;
   ///  * the shared header sits above the chain head.
   ///
   /// This lets a help band printed above a table cell fall back to its column
   /// header without treating every lowercase fragment as help text (the
-  /// attempt-2 regression).
+  /// attempt-2 regression and the 2026-12-04 two-token caption probe).
   static bool _isHelpContinuationOverride(
     _RankedLabel label,
     List<LabelObservation> observations,
@@ -1768,7 +1501,8 @@ final class FieldTyping {
   /// The top line of the wrapped help chain that contains [labelIndex].
   ///
   /// Returns `null` unless the owned line is a lowercase continuation of a
-  /// hyphen-ended line and the chain head is a multi-token lowercase fragment.
+  /// hyphen-ended line and the chain head is a lowercase fragment of at least
+  /// [_helpContinuationMinHeadTokens] tokens.
   static int? _helpContinuationHead(
     int labelIndex,
     List<LabelObservation> observations,
@@ -1804,8 +1538,15 @@ final class FieldTyping {
         .split(RegExp(r'\s+'))
         .where((String token) => token.isNotEmpty)
         .toList();
-    return tokens.length >= 2 ? head : null;
+    return tokens.length >= _helpContinuationMinHeadTokens ? head : null;
   }
+
+  /// Minimum token count of a wrapped help/instruction chain head.
+  ///
+  /// The intended Wohngeld chain head `ggf. bitte auf geson-` has four tokens;
+  /// a wrapped two-token caption head such as `monatliche Bei-` is not a
+  /// sentence continuation. Three is the smallest observed instruction head.
+  static const int _helpContinuationMinHeadTokens = 3;
 
   /// The nearest credible line directly above [line] in its column.
   static int? _lineAbove(
