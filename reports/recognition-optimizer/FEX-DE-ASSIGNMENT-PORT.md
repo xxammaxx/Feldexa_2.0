@@ -89,9 +89,13 @@ pin both behaviours.
 
 ## 3. Deliberately kept / not changed
 
-- The existing 300 pt header reach, 2.0 x width factor, 0.5 column overlap,
-  2.5 x above-gap factor, position priority, ambiguity and typing precedence
-  are unchanged.
+- The existing 300 pt outer header reach, 2.5 x above-gap factor, position
+  priority, ambiguity and typing precedence are unchanged. The reference
+  64 pt nearest-row cap is added as a guard. The 2.0 x width factor and 0.5
+  boundary band overlap are kept instead of the reference 1.35 / 0.60: the
+  committed sf-001/sf-006 projections are pinned to the existing tolerances,
+  and the new nearest-row/corroboration guard now bounds the precision risk
+  the looser factor exposed (see §9).
 - No GT label, threshold, form id, page number, coordinate or form-specific
   label vocabulary was added. The only new word list is a closed grammatical
   connector/preposition set used by the caption cue.
@@ -101,20 +105,24 @@ pin both behaviours.
 ## 4. Tests
 
 New file: `packages/feldexa_recognition/test/assignment_port_test.dart` (10
-tests). It builds real synthetic rasters through
+tests at the original port; 12 after FEX-DE-ASSIGNMENT-PORT-P2FIX). It builds
+real synthetic rasters through
 `FormFieldMaskBuilder -> FormFieldDetector -> FieldTyping.assign`.
 
-RED cases on base (4):
+RED cases on base (5, corrected — the original report listed 4):
 
 1. `page-2 household table: a stacked header is one label unit`
 2. `page-4 income table: a bullet legend block is one label unit`
 3. `a parenthetical continuation is one caption`
 4. `a shared header labels every aligned cell with the full block`
+5. `regression: a far header and an intervening block end the column`
 
-On base all four failed; on the port all 10 pass. The six regression tests
-pin no duplicate ordinary ownership, no far/intervening header, a short line
-above losing to a credible side caption, an aligned checkbox group sharing one
-header, unresolved fields staying visible, and observation-order independence.
+On base all five failed; on the pre-P2 fix port all 10 passed. The six
+regression tests pin no duplicate ordinary ownership, no far/intervening
+header, a short line above losing to a credible side caption, an aligned
+checkbox group sharing one header, unresolved fields staying visible, and
+observation-order independence. FEX-DE-ASSIGNMENT-PORT-P2FIX adds two more
+tests (12 total): the 64 pt nearest-row cap and the per-cell birth-block type.
 
 Existing expectations updated to the fuller block labels (intended port
 effect, not correct loss):
@@ -124,7 +132,8 @@ effect, not correct loss):
 - `writing_line_layout_test.dart`: `monatliche Bei-` / `träge` ->
   `monatliche Beiträge` on both cells; `Verwandt-` / `schaftsverhältnis` ->
   `Verwandtschaftsverhältnis`; `antragstellen-` / `den Person` ->
-  `antragstellenden Person`.
+  `antragstellenden Person`. The stale test name "a two-token wrapped caption
+  keeps its nearer line" is now "… is one shared block" (P3).
 
 Committed sf-001 / sf-006 fixture labels are unchanged; the application
 cutover suite stays green.
@@ -133,13 +142,13 @@ cutover suite stays green.
 
 | Check | Result |
 |---|---|
-| New file on base | 4 RED failures (the four cases above) |
-| New file on port | 10/10 pass |
-| Recognition suite (`packages/feldexa_recognition`) | 586/586 pass |
-| Application suite (`packages/feldexa_application`) | 224/224 pass |
+| New file on base (original 10 tests) | 5 RED failures (four cases plus the far/intervening guard) |
+| New file on base (final 12 tests) | 7 RED failures (the five above plus the two P2FIX regressions) |
+| New file on port (final) | 12/12 pass |
+| Recognition suite (`packages/feldexa_recognition`) | 588/588 pass (1:57) |
+| Application suite (`packages/feldexa_application`) | 224/224 pass (0:32) |
 | Repository guards (`python3 -m unittest discover -s tools/repo`) | 19 tests, OK |
-| Analyzer (`flutter analyze`, whole workspace) | No issues found (78.3 s) |
-| Analyzer (`dart analyze` on all changed files) | No issues found |
+| Analyzer (`flutter analyze`, whole workspace) | No issues found (202.5 s) |
 | Formatter (`dart format --set-exit-if-changed`) | 4 files, 0 changed |
 
 `flutter analyze` over the whole workspace reports no issues; the scoped
@@ -177,3 +186,64 @@ reports/recognition-optimizer/FEX-DE-ASSIGNMENT-PORT.json
 
 None for the port or the host-VM gates. Recognition, application, repo guards,
 whole-workspace analyze and format are all green. The parent runs the E2E.
+
+## 9. P2FIX closure (2026-12-04)
+
+Review `FEX-DE-ASSIGNMENT-PORT-REVIEW.md` returned PARTIAL with two P2 and
+several P3 notes. This follow-up closes both P2s and the cheap P3s. No product
+pipeline, threshold, GT or fixture geometry changed beyond the typing fix; the
+single `FieldTyping.assign` path stays the only owner.
+
+### 9.1 P2-1 — 64 pt nearest-row column-header cap
+
+`_tableHeaderMaxNearestGapPt = 64` is applied after the members are sorted:
+a header whose first member top is more than 64 pt below the header bottom no
+longer claims the column. The reviewed probe (header at y=100 h=8, two cells
+at y=349.875/399.875, nearest gap 241.875 pt) now stays unresolved. The guard
+does not break the pinned long-column cases:
+
+- a header over >= 3 aligned rows is corroborated by the table itself
+  (`a column header may be far above a long table`, 70 pt);
+- a two-cell header keeps its share when help/instruction prose, a unit
+  annotation, or another field/row lies between the header and the bottom of
+  the first member cell (the page-4 help chain, `- in Euro -`, and the
+  lower-row occupation case).
+
+Without the corroboration rule the literal 64 pt cap regressed three pinned
+product tests (92–120 pt headers with intervening structure), so it is an
+explicit Dart adaptation, not a weakening: a lone far header is rejected, as
+the review requires.
+
+### 9.2 P2-2 — typing side effect removed
+
+A caption block stays one label unit for ownership and display
+(`Geburtsdatum, Geburtsort` on both birth cells). Typing now reads the block
+line that grounds that cell (`_RankedLabel.anchorText`): the upper place cell
+uses `Geburtsort` and stays `text`, the lower date cell uses `Geburtsdatum,`
+and stays `date`. Shared headers distribute their lines nearest-cell first and
+fall back to the nearest line when a header covers more rows than it has
+lines. `field_typing_test`'s original expectation is restored and a new
+regression asserts the per-cell split; no label assertion was weakened.
+
+### 9.3 P3 resolutions
+
+- Display join is a space (not the reference `\n`); canonical matching is
+  whitespace-insensitive and the suggestion surface is one line. Documented on
+  `_joinCaptionText`.
+- 2.0 x width and 0.5 boundary band overlap are kept and justified against the
+  reference 1.35 / 0.60; the 64 pt nearest-row guard closes the precision risk.
+- The base RED count is corrected to 5; the stale `writing_line_layout_test`
+  name is renamed.
+- Help-chain exclusion (`_isHelpChainBlock`) remains a documented Dart-only
+  adaptation; it has no direct `column_header_fields` equivalent and its test
+  is green.
+
+### 9.4 P2FIX tests and gates
+
+- New file on `origin/main` base with the P2FIX tests: **7 failing** — the five
+  pre-existing base failures plus the two new P2FIX regressions.
+- New file on the fix: 12/12 pass.
+- Recognition suite: 588/588 pass (1:57). Application suite: 224/224 pass
+  (0:32). Repository guards: 19 tests, OK. Whole-workspace analyzer: no issues
+  (202.5 s). Formatter: 4 files, 0 changed. Full JSON is
+  `results/FEX-DE-ASSIGNMENT-PORT-P2FIX.json`.

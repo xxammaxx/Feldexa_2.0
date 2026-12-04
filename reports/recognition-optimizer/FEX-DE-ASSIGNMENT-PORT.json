@@ -30,7 +30,7 @@
     {
       "id": "guarded-column-headers",
       "where": "field_typing.dart: _shareColumnHeaders, _hasInterveningHeaderBlock, _isHelpChainBlock, _isHeadingLikeText",
-      "summary": "Nearest header first; heading-like single line or multi-line block; unit/mask/numeric and help chains excluded; 72 pt row pitch; intervening label block stops the column; one-to-many sharing preserved.",
+      "summary": "Nearest header first; heading-like single line or multi-line block; unit/mask/numeric and help chains excluded; 64 pt nearest-row cap with long-table/intervening-structure corroboration; 72 pt row pitch; intervening label block stops the column; one-to-many sharing preserved.",
       "limits": {
         "maxGapPt": 300,
         "maxRowPitchPt": 72,
@@ -39,7 +39,8 @@
         "boundaryWidthRatio": 0.6,
         "boundaryBandOverlap": 0.5,
         "headingMaxWords": 5,
-        "headingMaxChars": 70
+        "headingMaxChars": 70,
+        "maxNearestGapPt": 64
       }
     },
     {
@@ -54,27 +55,30 @@
     }
   ],
   "kept": [
-    "existing 300 pt header reach, 2.0 x width factor and 0.5 column overlap",
-    "existing position priority, ambiguity policy and typing precedence",
+    "existing 300 pt outer header reach, 2.5 x above-gap factor, position priority, ambiguity policy and typing precedence",
+    "existing 2.0 x width factor and 0.5 boundary band overlap kept (reference 1.35/0.60) because sf-001/sf-006 projections are pinned and the 64 pt nearest-row guard bounds the risk",
     "no GT, threshold, form id, page number, coordinate or form-specific label vocabulary changes",
     "one path only: blocks are computed inside FieldTyping.assign"
   ],
   "tests": {
     "newFile": "packages/feldexa_recognition/test/assignment_port_test.dart",
-    "newTestCount": 10,
+    "newTestCount": 12,
     "redOnBase": [
       "page-2 household table: a stacked header is one label unit",
       "page-4 income table: a bullet legend block is one label unit",
       "a parenthetical continuation is one caption",
-      "a shared header labels every aligned cell with the full block"
+      "a shared header labels every aligned cell with the full block",
+      "regression: a far header and an intervening block end the column",
+      "regression: the mixed birth block types each cell from its own line",
+      "regression: a header beyond the nearest-row cap claims no column"
     ],
     "greenOnPort": {
-      "tests": 10,
-      "passed": 10
+      "tests": 12,
+      "passed": 12
     },
     "recognitionSuite": {
-      "tests": 586,
-      "passed": 586
+      "tests": 588,
+      "passed": 588
     },
     "applicationSuite": {
       "tests": 224,
@@ -84,8 +88,9 @@
       "tests": 19,
       "result": "OK"
     },
-    "analyze": "flutter analyze (whole workspace): No issues found (78.3 s); dart analyze on all changed files: No issues found",
-    "format": "dart format --set-exit-if-changed: 4 files, 0 changed"
+    "analyze": "flutter analyze (whole workspace): No issues found (202.5 s)",
+    "format": "dart format --set-exit-if-changed: 4 files, 0 changed",
+    "baseRedCount": 7
   },
   "metricsExpectation": {
     "assertedHere": false,
@@ -122,5 +127,12 @@
       }
     }
   },
-  "blockers": []
+  "blockers": [],
+  "p2fixCommit": "d85ebae",
+  "review": "FEX-DE-ASSIGNMENT-PORT-REVIEW.md (PARTIAL; P2-1, P2-2 closed by FEX-DE-ASSIGNMENT-PORT-P2FIX)",
+  "p2fix": {
+    "P2-1": "64 pt nearest-row cap added; lone far header 241.875 pt above two aligned cells stays unresolved; long tables (>=3 rows) and headers with intervening help/unit/adjacent-row structure keep their legacy share",
+    "P2-2": "typing reads the per-cell anchor line (anchorText) while labelText stays the full block; Geburtsort text, Geburtsdatum date; original field_typing test restored plus regression",
+    "p3": "space display join documented; 2.0/0.5 kept and justified; RED count corrected to 5; stale wrapped-caption test renamed; help-chain adaptation noted"
+  }
 }
