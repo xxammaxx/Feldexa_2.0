@@ -74,7 +74,10 @@
 //  * photometric components whose immediate ring neither matches the measured
 //    form background nor encloses a proven framed field (a thin frame around a
 //    light interior is kept; a table cell is dropped only by the grid rule),
-//  * enclosed components smaller than `minEnclosedHoleAreaPt2` (raster noise),
+//  * enclosed components smaller than `minEnclosedHoleAreaPt2` (raster
+//    noise), unless the hole is the blank interior of one closed, thin drawn
+//    frame: then the nominal drawn area (interior plus the measured stroke on
+//    each side) is the gate value, so a 6.5 pt option square survives,
 //  * small enclosed holes that are not thin rectangular frames (glyph
 //    counters such as o/e/a/0, which otherwise can pass the 4 pt checkbox
 //    gate once their scaled size reaches ~24 pt text),
@@ -1186,6 +1189,7 @@ final class FormFieldMaskBuilder {
       1,
       (config.gridNeighbourProbePt * minPixelsPerPt).round(),
     );
+    final int frameProbePx = probePx + 2 * maxLineThicknessPx;
     final Set<int> gridHoles = _gridHoleIds(
       holes,
       width: width,
@@ -1197,7 +1201,19 @@ final class FormFieldMaskBuilder {
     int holeCount = 0;
     for (int label = 0; label < holes.components.length; label++) {
       final _Component component = holes.components[label];
-      if (component.pixelCount < minHoleAreaPx) {
+      if (component.pixelCount < minHoleAreaPx &&
+          !_smallHoleNominalAreaReachesGate(
+            component: component,
+            ink: ink,
+            inkComponents: inkComponents,
+            width: width,
+            height: height,
+            probePx: frameProbePx,
+            maxStrokePx: maxLineThicknessPx,
+            pixelsPerPtX: pixelsPerPtX,
+            pixelsPerPtY: pixelsPerPtY,
+            minAreaPt2: config.minEnclosedHoleAreaPt2,
+          )) {
         continue;
       }
       // A grid cell with printed content is a table cell. An empty grid cell
@@ -1218,7 +1234,7 @@ final class FormFieldMaskBuilder {
           width: width,
         );
         if (cellInkFraction >= config.gridCellInkMinFraction) {
-          final _CaptionBand? captionBand = _bottomCaptionBand(
+          final _CaptionBand? captionBand = _captionBand(
             component: component,
             ink: ink,
             width: width,
@@ -1307,9 +1323,33 @@ final class FormFieldMaskBuilder {
       if (rule.heightPx > maxLineThicknessPx + 1) {
         continue;
       }
-      final int centerX = (rule.minX + rule.maxX) ~/ 2;
-      final int centerY = (rule.minY + rule.maxY) ~/ 2;
-      final int inkLabel = inkComponents.labels[centerY * width + centerX];
+      int centerX = (rule.minX + rule.maxX) ~/ 2;
+      int centerY = (rule.minY + rule.maxY) ~/ 2;
+      int inkLabel = inkComponents.labels[centerY * width + centerX];
+      if (inkLabel < 0) {
+        // `_lineRuns` bridges a small dropout gap, so the exact centre of a
+        // bridged rule can be blank. Probe the nearest inked pixel of the run
+        // instead of dropping the whole underline.
+        final int referenceX = centerX;
+        final int referenceY = centerY;
+        int bestDistance = 1 << 30;
+        for (int y = rule.minY; y <= rule.maxY; y++) {
+          for (int x = rule.minX; x <= rule.maxX; x++) {
+            if (ink[y * width + x] == 0) {
+              continue;
+            }
+            final int dx = x - referenceX;
+            final int dy = y - referenceY;
+            final int distance = dx * dx + dy * dy;
+            if (distance < bestDistance) {
+              bestDistance = distance;
+              centerX = x;
+              centerY = y;
+              inkLabel = inkComponents.labels[y * width + x];
+            }
+          }
+        }
+      }
       if (inkLabel < 0) {
         continue;
       }
@@ -2292,6 +2332,225 @@ final class FormFieldMaskBuilder {
       return null;
     }
     return _CaptionBand(top: component.minY, bottom: inkTop - 1);
+  }
+
+  /// The largest blank writing band inside a printed grid cell, or `null`.
+  ///
+  /// [_bottomCaptionBand] runs first, so the signature layout and its inline
+  /// `below` label keep their exact geometry and signature typing never
+  /// regresses. When that bottom-only split fails, the general split takes the
+  /// largest maximal run of ink-free rows anywhere in the cell (bottom-most on
+  /// a tie). The run must touch one cell edge and all remaining ink must be one
+  /// compact caption block at the opposite edge. A cell with a caption at the
+  /// top therefore keeps the band below it, while a two-line caption, a caption
+  /// in the middle or printed content between two blocks stays a printed table
+  /// cell. Geometry-only: no OCR, field id or form vocabulary.
+  static _CaptionBand? _captionBand({
+    required _Component component,
+    required Uint8List ink,
+    required int width,
+    required double pixelsPerPtY,
+    required FormFieldMaskConfig config,
+  }) {
+    final _CaptionBand? bottom = _bottomCaptionBand(
+      component: component,
+      ink: ink,
+      width: width,
+      pixelsPerPtY: pixelsPerPtY,
+      config: config,
+    );
+    if (bottom != null) {
+      return bottom;
+    }
+    final int cellHeightPx = component.heightPx;
+    final int cellWidthPx = component.widthPx;
+    if (cellHeightPx <= 0 || cellWidthPx <= 0) {
+      return null;
+    }
+    final List<bool> rowHasInk = List<bool>.filled(cellHeightPx, false);
+    int inkTop = -1;
+    int inkBottom = -1;
+    int inkMinX = component.maxX;
+    int inkMaxX = component.minX;
+    for (int y = component.minY; y <= component.maxY; y++) {
+      final int row = y * width;
+      bool rowHasInkNow = false;
+      for (int x = component.minX; x <= component.maxX; x++) {
+        if (ink[row + x] != 0) {
+          rowHasInkNow = true;
+          if (x < inkMinX) {
+            inkMinX = x;
+          }
+          if (x > inkMaxX) {
+            inkMaxX = x;
+          }
+        }
+      }
+      rowHasInk[y - component.minY] = rowHasInkNow;
+      if (rowHasInkNow) {
+        if (inkTop < 0) {
+          inkTop = y;
+        }
+        inkBottom = y;
+      }
+    }
+    if (inkTop < 0 || inkBottom < 0) {
+      return null;
+    }
+    // Longest maximal run of ink-free rows; the lower run wins a tie.
+    int bestStart = -1;
+    int bestLength = 0;
+    int runStart = -1;
+    for (int index = 0; index <= cellHeightPx; index++) {
+      final bool blank = index < cellHeightPx && !rowHasInk[index];
+      if (blank && runStart < 0) {
+        runStart = index;
+      } else if (!blank && runStart >= 0) {
+        final int length = index - runStart;
+        if (length > bestLength ||
+            (length == bestLength && runStart > bestStart)) {
+          bestStart = runStart;
+          bestLength = length;
+        }
+        runStart = -1;
+      }
+    }
+    if (bestStart < 0) {
+      return null;
+    }
+    if (bestLength / pixelsPerPtY < config.bottomCaptionMinBlankHeightPt ||
+        bestLength / cellHeightPx <
+            config.bottomCaptionMinBlankHeightFraction) {
+      return null;
+    }
+    final int bandTop = component.minY + bestStart;
+    final int bandBottom = bandTop + bestLength - 1;
+    final bool touchesTop = bestStart == 0;
+    final bool touchesBottom = bestStart + bestLength == cellHeightPx;
+    if (!touchesTop && !touchesBottom) {
+      return null;
+    }
+    // The remaining ink is the caption. It must stay a single compact line at
+    // the cell edge opposite the band; this is what rejects a two-line caption
+    // and content between two printed blocks.
+    if (touchesBottom) {
+      if (inkBottom >= bandTop) {
+        return null;
+      }
+      final double captionEdgeGapPt = (inkTop - component.minY) / pixelsPerPtY;
+      if (captionEdgeGapPt > config.bottomCaptionMaxBottomGapPt) {
+        return null;
+      }
+    } else {
+      if (inkTop <= bandBottom) {
+        return null;
+      }
+      final double captionEdgeGapPt =
+          (component.maxY - inkBottom) / pixelsPerPtY;
+      if (captionEdgeGapPt > config.bottomCaptionMaxBottomGapPt) {
+        return null;
+      }
+    }
+    final int captionPx = inkBottom - inkTop + 1;
+    if (captionPx / pixelsPerPtY > config.bottomCaptionMaxCaptionHeightPt ||
+        captionPx / cellHeightPx >
+            config.bottomCaptionMaxCaptionHeightFraction) {
+      return null;
+    }
+    final int maxRowGapPx = math.max(
+      1,
+      (config.bottomCaptionMaxRowGapPt * pixelsPerPtY).round(),
+    );
+    int rowGapPx = 0;
+    for (int y = inkTop; y <= inkBottom; y++) {
+      if (rowHasInk[y - component.minY]) {
+        rowGapPx = 0;
+      } else {
+        rowGapPx++;
+        if (rowGapPx > maxRowGapPx) {
+          return null;
+        }
+      }
+    }
+    final int inkWidthPx = inkMaxX - inkMinX + 1;
+    if (inkWidthPx / cellWidthPx < config.bottomCaptionMinInkWidthFraction) {
+      return null;
+    }
+    return _CaptionBand(top: bandTop, bottom: bandBottom);
+  }
+
+  /// Whether a sub-gate hole is the blank interior of a thin closed frame.
+  ///
+  /// [minEnclosedHoleAreaPt2] drops raster noise. A drawn option square can be
+  /// small enough that its white interior falls under the gate while its
+  /// nominal drawn square (interior plus the full measured stroke on each
+  /// side) does not. The four side strokes are measured at the hole's mid-rays;
+  /// the nominal drawn area is the gate value. Only a closed, thin frame passes:
+  /// a thick stroke, a missing side or two different enclosing ink components
+  /// stay dropped, and [_spansBoundingBox] still rejects elliptical glyph
+  /// counters.
+  static bool _smallHoleNominalAreaReachesGate({
+    required _Component component,
+    required Uint8List ink,
+    required _LabeledMask inkComponents,
+    required int width,
+    required int height,
+    required int probePx,
+    required int maxStrokePx,
+    required double pixelsPerPtX,
+    required double pixelsPerPtY,
+    required double minAreaPt2,
+  }) {
+    int measureStroke(int startX, int startY, int stepX, int stepY) {
+      int count = 0;
+      int x = startX;
+      int y = startY;
+      for (int step = 0; step < probePx; step++) {
+        if (x < 0 || y < 0 || x >= width || y >= height) {
+          break;
+        }
+        if (ink[y * width + x] == 0) {
+          break;
+        }
+        count++;
+        x += stepX;
+        y += stepY;
+      }
+      return count;
+    }
+
+    final int centerX = (component.minX + component.maxX) ~/ 2;
+    final int centerY = (component.minY + component.maxY) ~/ 2;
+    final int left = measureStroke(component.minX - 1, centerY, -1, 0);
+    final int right = measureStroke(component.maxX + 1, centerY, 1, 0);
+    final int top = measureStroke(centerX, component.minY - 1, 0, -1);
+    final int bottom = measureStroke(centerX, component.maxY + 1, 0, 1);
+    if (left == 0 ||
+        right == 0 ||
+        top == 0 ||
+        bottom == 0 ||
+        left > maxStrokePx ||
+        right > maxStrokePx ||
+        top > maxStrokePx ||
+        bottom > maxStrokePx) {
+      return false;
+    }
+    final int frameLabel = _enclosingInkLabel(
+      hole: component,
+      ink: ink,
+      inkComponents: inkComponents,
+      width: width,
+      height: height,
+      probePx: probePx,
+    );
+    if (frameLabel < 0) {
+      return false;
+    }
+    final double nominalWidthPt =
+        (component.widthPx + left + right) / pixelsPerPtX;
+    final double nominalHeightPt =
+        (component.heightPx + top + bottom) / pixelsPerPtY;
+    return nominalWidthPt * nominalHeightPt >= minAreaPt2;
   }
 
   /// Whether a small hole is rectangular enough to be a frame, not a counter.
