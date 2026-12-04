@@ -38,6 +38,11 @@ __all__ = [
 
 _PAGE_SIZE = re.compile(r"Page(?:\s+\d+)?\s+size:\s+([0-9.]+)\s+x\s+([0-9.]+)\s+pts")
 
+# ``pdftotext -bbox-layout`` copies glyphs verbatim; a text layer may contain
+# XML-1.0-invalid control characters (for example BEL) that make the document
+# unparseable. They carry no geometry, so drop them before parsing.
+_XML_INVALID = re.compile(r"[\x00-\x08\x0B\x0C\x0E-\x1F]")
+
 
 @dataclass(frozen=True)
 class PageRender:
@@ -122,7 +127,7 @@ def text_boxes_pt(pdf: str | Path, page_index: int) -> list[PixelBox]:
         raise RuntimeError(f"pdftotext failed: {completed.stderr.strip()}")
     if not completed.stdout.strip():
         return []
-    root = ET.fromstring(completed.stdout)
+    root = ET.fromstring(_XML_INVALID.sub("", completed.stdout))
     namespace = "{http://www.w3.org/1999/xhtml}"
     pages = list(root.iter(namespace + "page"))
     if not pages:

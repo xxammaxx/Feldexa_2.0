@@ -29,7 +29,33 @@ pre-processing experiments, text normalization and error diagnosis.
 ```bash
 uv venv .venv
 uv pip install --python .venv/bin/python -r requirements.txt
-.venv/bin/python -m pytest tests
+.venv/bin/python -m unittest discover -s tests
 ```
 
 Real corpus PDFs stay host-local; no document content is committed.
+
+## Measured pre-processing comparison
+
+`preprocess/compare.py` renders host-local PDF pages at 150/200/300 dpi, applies a
+fixed set of transform variants and writes deterministic JSON plus a Markdown table.
+All metrics are **PROXY** (Python masks and printed-frame geometry); the command does
+not run Android OCR and does not use product predictions.
+
+```bash
+.venv/bin/python -m recognition_optimizer.preprocess.compare \
+  --config /tmp/preprocess-cases.json \
+  --dpi 150 --dpi 200 --dpi 300 --repeat 3 \
+  --output-json reports/recognition-optimizer/FEX-DE-PREPROCESS-CONT.json \
+  --output-markdown reports/recognition-optimizer/FEX-DE-PREPROCESS-CONT.md
+```
+
+The case file lists host-local PDFs, zero-based page indices and optional GT paths:
+
+```json
+{"cases": [
+  {"id": "t403", "pdf": "/host/Wohngeldantrag.pdf", "pages": [0, 1, 4],
+   "gt": "/host/checkbox-gt.json"},
+  {"id": "bafoeg-formblatt-1", "pdf": "/host/bafoeg-formblatt-1.pdf",
+   "pages": [0, 4], "gt": "/host/development/bafoeg-formblatt-1.json"}
+]}
+```
