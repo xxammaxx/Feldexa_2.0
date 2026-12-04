@@ -4,9 +4,13 @@ The text-layer scanner is deliberately heuristic: it looks for structured
 personal-data patterns (e-mail, IBAN, phone, street address, label-adjacent
 person names) and classifies a match as ``personal-data`` unless its immediate
 context is an official authority contact block or a fictional ``Muster``
-example. It cannot prove the absence of free-form applicant names; every
-manifest entry records the scan method, match counts and categories so the
-evidence is reproducible instead of asserted.
+example. The ±2-line context is deliberately broad: a real personal contact
+printed near an authority letterhead or a ``Muster*`` example is not fatal, and
+the label list covers only common field labels. It cannot prove the absence of
+free-form applicant names; every manifest entry records the scan method, match
+counts and categories so the evidence is reproducible instead of asserted.
+Replay assumes the same poppler ``pdftotext`` text extraction; the verifier
+fails closed on any count/category drift.
 """
 
 from __future__ import annotations
@@ -22,6 +26,8 @@ ALLOWED_VALUE_KINDS = frozenset(
     {"calculated-zero", "date-default", "checkbox-default"}
 )
 
+# Evidence is replayable only with a compatible poppler pdftotext extraction;
+# the verifier rejects any count/category drift rather than guessing.
 TEXT_SCAN_METHOD = "pdftotext-utf8-regex-v1"
 
 _PERSONAL = "personal-data"
@@ -168,6 +174,12 @@ def classify_field_value(
 
 
 def _classification(category: str, window: str, match_text: str) -> str:
+    # Bounded heuristic: any authority marker in the +/-2-line window makes an
+    # e-mail/phone/address official-contact, and any Muster* marker makes every
+    # hit fictional. A personal contact printed inside an authority letterhead
+    # (or near a Muster example) is therefore not fatal. This is intentional
+    # corpus hygiene, not a semantic guarantee; the evidence keeps the context
+    # counts inspectable and filled AcroForm values are rejected separately.
     if category == "fictional-marker":
         return _FICTIONAL
     if _FICTIONAL_MARKER.search(window):
@@ -267,6 +279,13 @@ def is_calculate_action(text: str) -> bool:
 
 
 def _qpdf_show_object(pdf: Path, reference: str, qpdf: str) -> str:
+    """Show one PDF object via qpdf.
+
+    qpdf exits 3 after printing a usable object when it repaired a malformed
+    stream (the same warning mode accepted elsewhere). Exit 3 is accepted only
+    when stdout is non-empty; an empty warning is a probe failure. Other
+    non-zero exits always fail closed.
+    """
     match = _REFERENCE.match(reference.strip())
     if not match:
         raise CalculationProbeError(f"unsupported object reference {reference!r}")
@@ -274,14 +293,38 @@ def _qpdf_show_object(pdf: Path, reference: str, qpdf: str) -> str:
         [qpdf, f"--show-object={match.group(1)}", str(pdf)],
         capture_output=True,
     )
-    if completed.returncode != 0:
+    stderr = completed.stderr.decode("latin-1", "replace").strip()
+    if completed.returncode not in (0, 3) or (
+        completed.returncode == 3 and not completed.stdout.strip()
+    ):
         raise CalculationProbeError(
-            f"qpdf --show-object={match.group(1)} failed on {pdf}: "
-            f"{completed.stderr.decode('latin-1', 'replace').strip()[:300]}"
+            f"qpdf --show-object={match.group(1)} failed on {pdf} "
+            f"(exit {completed.returncode}): {stderr[:300]}"
         )
     # Object dictionaries can contain PDFDocEncoding bytes, not UTF-8; the
     # tokens we match (``/AA``, ``/C``, ``/S``, ``AFSimple_Calculate``) are ASCII.
     return completed.stdout.decode("latin-1", errors="replace")
+
+
+def _field_object_roots(field: dict[str, Any]) -> list[str]:
+    """Candidate field/annotation object references, most specific first."""
+    roots = []
+    for value in (field.get("parent"), field.get("object")):
+        if isinstance(value, str) and value.strip():
+            roots.append(value)
+    annotation = field.get("annotation")
+    if isinstance(annotation, dict):
+        value = annotation.get("object")
+        if isinstance(value, str) and value.strip():
+            roots.append(value)
+    return list(dict.fromkeys(roots))
+
+
+def _parent_reference(text: str) -> str | None:
+    match = re.search(
+        r"/Parent\s+(\d+\s+\d+\s+R)", _comment_stripped(text)
+    )
+    return match.group(1) if match else None
 
 
 def field_calculation_action(
@@ -290,33 +333,34 @@ def field_calculation_action(
     *,
     qpdf: str = "qpdf",
 ) -> str | None:
-    """Return the field's ``/AA /C`` action text, walking up ``/Parent``.
+    """Return the field's ``/AA /C`` action text.
 
-    ``None`` means no calculation action was found. The caller decides whether
-    the returned JavaScript is an ``AFSimple_Calculate`` action. qpdf failures
-    raise :class:`CalculationProbeError` so a probe error is never mistaken for
-    a missing action.
+    The probe starts with qpdf's field ``parent`` object, falls back to the
+    field/widget ``object`` and the ``annotation.object``, and walks ``/Parent``
+    up to five levels per root. ``None`` means no calculation action was found.
+    qpdf failures raise :class:`CalculationProbeError` so a probe error is never
+    mistaken for a missing action.
     """
-    reference = field.get("parent") or field.get("object")
     seen: set[str] = set()
-    for _ in range(5):
-        if not reference or reference in seen:
-            return None
-        seen.add(reference)
-        text = _qpdf_show_object(pdf, str(reference), qpdf)
-        indirect = re.search(
-            r"/AA\s+(\d+\s+\d+\s+R)", _comment_stripped(text)
-        )
-        if indirect:
-            action = _action_from_aa_text(
-                _qpdf_show_object(pdf, indirect.group(1), qpdf)
+    for root in _field_object_roots(field):
+        reference = root
+        for _ in range(5):
+            if not reference or reference in seen:
+                break
+            seen.add(reference)
+            text = _qpdf_show_object(pdf, reference, qpdf)
+            indirect = re.search(
+                r"/AA\s+(\d+\s+\d+\s+R)", _comment_stripped(text)
             )
-        else:
-            action = _action_from_annotation_text(text)
-        if action is not None:
-            if action.strip().startswith("<<"):
-                return action
-            return _qpdf_show_object(pdf, action, qpdf)
-        parent = re.search(r"/Parent\s+(\d+)\s+\d+\s+R", _comment_stripped(text))
-        reference = parent.group(0) if parent else None
+            if indirect:
+                action = _action_from_aa_text(
+                    _qpdf_show_object(pdf, indirect.group(1), qpdf)
+                )
+            else:
+                action = _action_from_annotation_text(text)
+            if action is not None:
+                if action.strip().startswith("<<"):
+                    return action
+                return _qpdf_show_object(pdf, action, qpdf)
+            reference = _parent_reference(text)
     return None
