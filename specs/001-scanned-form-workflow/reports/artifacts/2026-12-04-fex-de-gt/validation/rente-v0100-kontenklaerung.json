@@ -35,13 +35,19 @@
     "excluded": {
       "calculation-helper": 0,
       "hidden": 0,
+      "out-of-page": 0,
       "pushbutton": 0,
       "screen-only": 0,
       "zero-size": 0
     },
-    "labelAmbiguous": 71,
+    "labelAmbiguous": 76,
     "labelAssigned": 152,
     "labelRequired": 156,
+    "labelVerification": {
+      "ambiguous": 76,
+      "none": 4,
+      "text-confirmed": 76
+    },
     "paperFieldCount": 156,
     "types": {
       "checkbox": 62,
@@ -66,6 +72,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 6.61,
@@ -134,6 +141,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 6.61,
@@ -236,6 +244,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.37,
@@ -354,6 +363,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.37,
@@ -481,6 +491,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.49,
@@ -599,6 +610,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.49,
@@ -717,6 +729,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.49,
@@ -819,6 +832,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.59,
@@ -937,6 +951,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.6,
@@ -1064,6 +1079,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 6.48,
@@ -1182,6 +1198,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 13.06,
@@ -1238,6 +1255,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 15.57,
@@ -1319,6 +1337,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 12.25,
@@ -1375,6 +1394,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 14.32,
@@ -1456,6 +1476,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.71,
@@ -1574,6 +1595,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.82,
@@ -1692,6 +1714,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 3.05,
@@ -1810,6 +1833,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.3,
@@ -1928,6 +1952,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.46,
@@ -2046,6 +2071,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.46,
@@ -2164,6 +2190,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.45,
@@ -2282,6 +2309,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.45,
@@ -2400,6 +2428,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.38,
@@ -2506,6 +2535,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.38,
@@ -2612,6 +2642,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 7.61,
@@ -2680,6 +2711,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 7.61,
@@ -2782,6 +2814,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 4.43,
@@ -2900,6 +2933,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 14.06,
@@ -2981,6 +3015,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 14.02,
@@ -3037,6 +3072,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.9,
@@ -3155,6 +3191,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.57,
@@ -3261,6 +3298,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.75,
@@ -3397,6 +3435,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 8.07,
@@ -3512,6 +3551,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 10.92,
@@ -3627,6 +3667,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 12.97,
@@ -3683,6 +3724,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 13.86,
@@ -3764,6 +3806,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.95,
@@ -3882,6 +3925,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.25,
@@ -4000,6 +4044,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.1,
@@ -4118,6 +4163,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.22,
@@ -4236,6 +4282,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.4,
@@ -4342,6 +4389,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.42,
@@ -4457,6 +4505,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 37.8,
@@ -4608,6 +4657,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 50.14,
@@ -4725,6 +4775,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 65.79,
@@ -4843,6 +4894,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 3.81,
@@ -5006,6 +5058,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 63.81,
@@ -5160,6 +5213,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 65.79,
@@ -5287,6 +5341,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 75.68,
@@ -5432,6 +5487,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 63.68,
@@ -5604,6 +5660,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 63.68,
@@ -5767,6 +5824,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 87.68,
@@ -5894,6 +5952,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 111.48,
@@ -6039,6 +6098,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 75.48,
@@ -6211,6 +6271,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 99.48,
@@ -6374,6 +6435,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 123.48,
@@ -6501,6 +6563,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 5.4,
@@ -6569,6 +6632,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 5.4,
@@ -6671,6 +6735,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 65.93,
@@ -6807,6 +6872,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 3.94,
@@ -6961,6 +7027,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 63.94,
@@ -7115,6 +7182,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 65.93,
@@ -7242,6 +7310,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 75.98,
@@ -7387,6 +7456,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 64.01,
@@ -7550,6 +7620,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 64.01,
@@ -7713,6 +7784,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 88.02,
@@ -7840,6 +7912,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 111.86,
@@ -7985,6 +8058,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 75.9,
@@ -8157,6 +8231,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 99.9,
@@ -8320,6 +8395,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 123.91,
@@ -8447,6 +8523,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 7.98,
@@ -8524,11 +8601,37 @@
       "fieldName": "AW_BZEITEN_BEITRITTSG_1",
       "group": "AW_BZEITEN_BEITRITTSG_1",
       "id": "p03-check-002",
-      "label": "Versicherungsverlauf fehlen?",
-      "labelAmbiguous": false,
+      "label": "nein",
+      "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 14.37,
+          "lineIndex": 46,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.28,
+            "widthPt": 18.45,
+            "xPt": 89.94,
+            "yPt": 352.84
+          },
+          "relation": "left",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.28,
+                "widthPt": 18.45,
+                "xPt": 89.94,
+                "yPt": 352.84
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        },
         {
           "distancePt": 8.18,
           "lineIndex": 2,
@@ -8578,31 +8681,6 @@
             }
           ],
           "text": "3.2 Haben Sie Zeiten in der DDR oder den neuen Bundesländern bis 31.12.1991 zurückgelegt, die im"
-        },
-        {
-          "distancePt": 14.37,
-          "lineIndex": 46,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.28,
-            "widthPt": 18.45,
-            "xPt": 89.94,
-            "yPt": 352.84
-          },
-          "relation": "left",
-          "score": 0.34,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.28,
-                "widthPt": 18.45,
-                "xPt": 89.94,
-                "yPt": 352.84
-              },
-              "text": "nein"
-            }
-          ],
-          "text": "nein"
         }
       ],
       "notes": null,
@@ -8634,6 +8712,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 8.02,
@@ -8724,6 +8803,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 32.07,
@@ -8839,6 +8919,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 2.12,
@@ -8957,6 +9038,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 2.57,
@@ -9075,6 +9157,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 19.97,
@@ -9213,11 +9296,37 @@
       "fieldName": "AW_AUSLANDZEITEN_2",
       "group": "AW_AUSLANDZEITEN_2",
       "id": "p03-check-006",
-      "label": "Selbständige, Landwirte).",
+      "label": "nein",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 14.0,
+          "lineIndex": 43,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.28,
+            "widthPt": 18.46,
+            "xPt": 89.94,
+            "yPt": 538.84
+          },
+          "relation": "left",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.28,
+                "widthPt": 18.46,
+                "xPt": 89.94,
+                "yPt": 538.84
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        },
         {
           "distancePt": 19.97,
           "lineIndex": 15,
@@ -9285,31 +9394,6 @@
             }
           ],
           "text": "ja\n4.2 Haben Sie Zeiten in einem ausländischen Versicherungssystem zurückgelegt (zum Beispiel, weil Sie im\nAusland gearbeitet haben)? Anzugeben sind auch Zeiten in Sondersystemen (zum Beispiel für Beamte,"
-        },
-        {
-          "distancePt": 14.0,
-          "lineIndex": 43,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.28,
-            "widthPt": 18.46,
-            "xPt": 89.94,
-            "yPt": 538.84
-          },
-          "relation": "left",
-          "score": 0.35,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.28,
-                "widthPt": 18.46,
-                "xPt": 89.94,
-                "yPt": 538.84
-              },
-              "text": "nein"
-            }
-          ],
-          "text": "nein"
         }
       ],
       "notes": null,
@@ -9341,6 +9425,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.57,
@@ -9459,6 +9544,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.21,
@@ -9577,6 +9663,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.0,
@@ -9695,6 +9782,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 2.84,
@@ -9813,6 +9901,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 2.94,
@@ -9931,6 +10020,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 19.7,
@@ -10060,11 +10150,37 @@
       "fieldName": "AW_AUSLANDZEITEN_3",
       "group": "AW_AUSLANDZEITEN_3",
       "id": "p03-check-008",
-      "label": "4.3 Haben Sie sich nach Vollendung des 15. Lebensjahres in Dänemark oder in den Niederlanden\nbeziehungsweise nach Vollendung des 16. Lebensjahres gewöhnlich in einem der folgenden Länder aufgehalten:\nAustralien, Finnland, Island, Israel, Kanada / Quebec, Liechtenstein, Norwegen, Schweden, Schweiz?",
+      "label": "nein",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 14.01,
+          "lineIndex": 24,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.28,
+            "widthPt": 18.46,
+            "xPt": 89.94,
+            "yPt": 712.84
+          },
+          "relation": "left",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.28,
+                "widthPt": 18.46,
+                "xPt": 89.94,
+                "yPt": 712.84
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        },
         {
           "distancePt": 19.7,
           "lineIndex": 21,
@@ -10141,31 +10257,6 @@
             }
           ],
           "text": "4.3 Haben Sie sich nach Vollendung des 15. Lebensjahres in Dänemark oder in den Niederlanden\nbeziehungsweise nach Vollendung des 16. Lebensjahres gewöhnlich in einem der folgenden Länder aufgehalten:"
-        },
-        {
-          "distancePt": 14.01,
-          "lineIndex": 24,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.28,
-            "widthPt": 18.46,
-            "xPt": 89.94,
-            "yPt": 712.84
-          },
-          "relation": "left",
-          "score": 0.35,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.28,
-                "widthPt": 18.46,
-                "xPt": 89.94,
-                "yPt": 712.84
-              },
-              "text": "nein"
-            }
-          ],
-          "text": "nein"
         }
       ],
       "notes": null,
@@ -10197,6 +10288,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.48,
@@ -10315,6 +10407,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.4,
@@ -10383,6 +10476,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 4.4,
@@ -10485,6 +10579,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 7.87,
@@ -10537,36 +10632,12 @@
       "fieldName": "AW_VERTRIEBEN_1",
       "group": "AW_VERTRIEBEN_1",
       "id": "p04-check-002",
-      "label": "4.4 Sind Sie Vertriebener / Spätaussiedler im Sinne des Bundesvertriebenengesetzes?",
-      "labelAmbiguous": false,
+      "label": "nein",
+      "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
-        {
-          "distancePt": 8.27,
-          "lineIndex": 54,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 9.38,
-            "widthPt": 383.89,
-            "xPt": 28.8,
-            "yPt": 88.72
-          },
-          "relation": "group-header",
-          "score": 0.56,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 9.38,
-                "widthPt": 383.89,
-                "xPt": 28.8,
-                "yPt": 88.72
-              },
-              "text": "4.4 Sind Sie Vertriebener / Spätaussiedler im Sinne des Bundesvertriebenengesetzes?"
-            }
-          ],
-          "text": "4.4 Sind Sie Vertriebener / Spätaussiedler im Sinne des Bundesvertriebenengesetzes?"
-        },
         {
           "distancePt": 14.07,
           "lineIndex": 55,
@@ -10591,6 +10662,31 @@
             }
           ],
           "text": "nein"
+        },
+        {
+          "distancePt": 8.27,
+          "lineIndex": 54,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 383.89,
+            "xPt": 28.8,
+            "yPt": 88.72
+          },
+          "relation": "group-header",
+          "score": 0.56,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 383.89,
+                "xPt": 28.8,
+                "yPt": 88.72
+              },
+              "text": "4.4 Sind Sie Vertriebener / Spätaussiedler im Sinne des Bundesvertriebenengesetzes?"
+            }
+          ],
+          "text": "4.4 Sind Sie Vertriebener / Spätaussiedler im Sinne des Bundesvertriebenengesetzes?"
         }
       ],
       "notes": null,
@@ -10622,6 +10718,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 7.87,
@@ -10721,6 +10818,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 8.12,
@@ -10881,6 +10979,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "none",
       "labels": [
         {
           "distancePt": 11.31,
@@ -10937,6 +11036,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 8.03,
@@ -11079,6 +11179,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 8.0,
@@ -11192,11 +11293,37 @@
       "fieldName": "AW_GEWAUFENTHALT_311290_1",
       "group": "AW_GEWAUFENTHALT_311290_1",
       "id": "p04-check-008",
-      "label": "4.5.1 Sind diese Zeiten im Versicherungsverlauf enthalten?\nbitte Vordruck V0720 ausfüllen und beifügen, bitte weiter bei Ziffer 5\n4.5.2 Haben Sie sich am 31.12.1990 und seitdem ununterbrochen gewöhnlich in Deutschland aufgehalten?",
+      "label": "nein",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 13.97,
+          "lineIndex": 50,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.28,
+            "widthPt": 18.46,
+            "xPt": 50.4,
+            "yPt": 382.84
+          },
+          "relation": "left",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.28,
+                "widthPt": 18.46,
+                "xPt": 50.4,
+                "yPt": 382.84
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        },
         {
           "distancePt": 8.21,
           "lineIndex": 92,
@@ -11282,31 +11409,6 @@
             }
           ],
           "text": "ja\n4.5.1 Sind diese Zeiten im Versicherungsverlauf enthalten?\nbitte Vordruck V0720 ausfüllen und beifügen, bitte weiter bei Ziffer 5"
-        },
-        {
-          "distancePt": 13.97,
-          "lineIndex": 50,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.28,
-            "widthPt": 18.46,
-            "xPt": 50.4,
-            "yPt": 382.84
-          },
-          "relation": "left",
-          "score": 0.35,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.28,
-                "widthPt": 18.46,
-                "xPt": 50.4,
-                "yPt": 382.84
-              },
-              "text": "nein"
-            }
-          ],
-          "text": "nein"
         }
       ],
       "notes": null,
@@ -11334,11 +11436,37 @@
       "fieldName": "AW_ANRECHZEITEN_1",
       "group": "AW_ANRECHZEITEN_1",
       "id": "p04-check-009",
-      "label": "bitte Vordruck V0720 ausfüllen und beifügen\nAnrechnungszeiten (zum Beispiel Krankheit, Arbeitslosigkeit, Ausbildungszeiten)\n5.1 Haben Sie Anrechnungszeiten zurückgelegt, die im Versicherungsverlauf fehlen?",
+      "label": "nein",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 14.32,
+          "lineIndex": 53,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.28,
+            "widthPt": 18.46,
+            "xPt": 50.4,
+            "yPt": 448.84
+          },
+          "relation": "left",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.28,
+                "widthPt": 18.46,
+                "xPt": 50.4,
+                "yPt": 448.84
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        },
         {
           "distancePt": 7.77,
           "lineIndex": 19,
@@ -11424,31 +11552,6 @@
             }
           ],
           "text": "4.5.2 Haben Sie sich am 31.12.1990 und seitdem ununterbrochen gewöhnlich in Deutschland aufgehalten?\nbitte Vordruck V0720 ausfüllen und beifügen\nAnrechnungszeiten (zum Beispiel Krankheit, Arbeitslosigkeit, Ausbildungszeiten)"
-        },
-        {
-          "distancePt": 14.32,
-          "lineIndex": 53,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.28,
-            "widthPt": 18.46,
-            "xPt": 50.4,
-            "yPt": 448.84
-          },
-          "relation": "left",
-          "score": 0.34,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.28,
-                "widthPt": 18.46,
-                "xPt": 50.4,
-                "yPt": 448.84
-              },
-              "text": "nein"
-            }
-          ],
-          "text": "nein"
         }
       ],
       "notes": null,
@@ -11480,6 +11583,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 8.03,
@@ -11579,6 +11683,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 7.87,
@@ -11735,11 +11840,37 @@
       "fieldName": "AW_AUZEITEN_300683_1",
       "group": "AW_AUZEITEN_300683_1",
       "id": "p04-check-012",
-      "label": "5.2 Wurden Zeiten der Arbeitsunfähigkeit durch einen Unfall oder durch andere Personen nach dem 30.06.1983\nverursacht? Soweit bereits in der Vergangenheit hierzu Angaben gemacht worden sind und kein weiterer\nSchadensfall vorliegt, beantworten Sie die Frage bitte mit \"nein\".",
-      "labelAmbiguous": false,
+      "label": "nein",
+      "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 14.14,
+          "lineIndex": 52,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.28,
+            "widthPt": 18.46,
+            "xPt": 50.4,
+            "yPt": 514.84
+          },
+          "relation": "left",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.28,
+                "widthPt": 18.46,
+                "xPt": 50.4,
+                "yPt": 514.84
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        },
         {
           "distancePt": 7.87,
           "lineIndex": 24,
@@ -11825,49 +11956,6 @@
             }
           ],
           "text": "bitte Vordruck V0410 ausfüllen und beifügen\n5.2 Wurden Zeiten der Arbeitsunfähigkeit durch einen Unfall oder durch andere Personen nach dem 30.06.1983\nverursacht? Soweit bereits in der Vergangenheit hierzu Angaben gemacht worden sind und kein weiterer"
-        },
-        {
-          "distancePt": 31.87,
-          "lineIndex": 22,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 51.32,
-            "widthPt": 495.32,
-            "xPt": 28.8,
-            "yPt": 424.66
-          },
-          "relation": "group-header",
-          "score": 0.35,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 9.38,
-                "widthPt": 377.96,
-                "xPt": 28.8,
-                "yPt": 424.66
-              },
-              "text": "5.1 Haben Sie Anrechnungszeiten zurückgelegt, die im Versicherungsverlauf fehlen?"
-            },
-            {
-              "rect": {
-                "heightPt": 9.38,
-                "widthPt": 194.11,
-                "xPt": 129.6,
-                "yPt": 448.72
-              },
-              "text": "bitte Vordruck V0410 ausfüllen und beifügen"
-            },
-            {
-              "rect": {
-                "heightPt": 9.38,
-                "widthPt": 495.32,
-                "xPt": 28.8,
-                "yPt": 466.6
-              },
-              "text": "5.2 Wurden Zeiten der Arbeitsunfähigkeit durch einen Unfall oder durch andere Personen nach dem 30.06.1983"
-            }
-          ],
-          "text": "5.1 Haben Sie Anrechnungszeiten zurückgelegt, die im Versicherungsverlauf fehlen?\nbitte Vordruck V0410 ausfüllen und beifügen\n5.2 Wurden Zeiten der Arbeitsunfähigkeit durch einen Unfall oder durch andere Personen nach dem 30.06.1983"
         }
       ],
       "notes": null,
@@ -11895,11 +11983,37 @@
       "fieldName": "AW_KINDERZEITEN_1",
       "group": "AW_KINDERZEITEN_1",
       "id": "p04-check-013",
-      "label": "Angaben zu Kindern\n6.1 Haben Sie Kinder innerhalb der ersten 10 Lebensjahre erzogen, für die Zeiten der Kindererziehung bisher\nnicht oder nicht vollständig bei Ihnen angerechnet wurden?",
+      "label": "nein",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 14.37,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.28,
+            "widthPt": 18.46,
+            "xPt": 50.4,
+            "yPt": 592.84
+          },
+          "relation": "left",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.28,
+                "widthPt": 18.46,
+                "xPt": 50.4,
+                "yPt": 592.84
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        },
         {
           "distancePt": 7.73,
           "lineIndex": 37,
@@ -11976,49 +12090,6 @@
             }
           ],
           "text": "ja,\nAngaben zu Kindern"
-        },
-        {
-          "distancePt": 19.73,
-          "lineIndex": 36,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 51.32,
-            "widthPt": 483.01,
-            "xPt": 28.8,
-            "yPt": 514.72
-          },
-          "relation": "group-header",
-          "score": 0.43,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 9.38,
-                "widthPt": 188.1,
-                "xPt": 129.6,
-                "yPt": 514.72
-              },
-              "text": "bitte Vordruck F870 ausfüllen und beifügen"
-            },
-            {
-              "rect": {
-                "heightPt": 9.26,
-                "widthPt": 95.14,
-                "xPt": 53.52,
-                "yPt": 538.84
-              },
-              "text": "Angaben zu Kindern"
-            },
-            {
-              "rect": {
-                "heightPt": 9.38,
-                "widthPt": 483.01,
-                "xPt": 28.8,
-                "yPt": 556.66
-              },
-              "text": "6.1 Haben Sie Kinder innerhalb der ersten 10 Lebensjahre erzogen, für die Zeiten der Kindererziehung bisher"
-            }
-          ],
-          "text": "bitte Vordruck F870 ausfüllen und beifügen\nAngaben zu Kindern\n6.1 Haben Sie Kinder innerhalb der ersten 10 Lebensjahre erzogen, für die Zeiten der Kindererziehung bisher"
         }
       ],
       "notes": null,
@@ -12050,6 +12121,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 8.13,
@@ -12167,6 +12239,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 2.66,
@@ -12285,6 +12358,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 2.77,
@@ -12399,11 +12473,37 @@
       "fieldName": "AW_KINDPFLEGE_010192_1",
       "group": "AW_KINDPFLEGE_010192_1",
       "id": "p04-check-015",
-      "label": "anderen Berechtigten angerechnet wurden beziehungsweise angerechnet werden sollen\n6.2 Haben Sie ab dem 1.1.1992 Zeiten der nicht erwerbsmäßigen Pflege eines pflegebedürftigen Kindes bis zur\nVollendung des 18. Lebensjahres zurückgelegt, die im Versicherungsverlauf fehlen?",
+      "label": "nein",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 13.68,
+          "lineIndex": 41,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.28,
+            "widthPt": 18.46,
+            "xPt": 50.4,
+            "yPt": 670.84
+          },
+          "relation": "left",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.28,
+                "widthPt": 18.46,
+                "xPt": 50.4,
+                "yPt": 670.84
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        },
         {
           "distancePt": 19.84,
           "lineIndex": 18,
@@ -12489,31 +12589,6 @@
             }
           ],
           "text": "ja,\nanderen Berechtigten angerechnet wurden beziehungsweise angerechnet werden sollen\n6.2 Haben Sie ab dem 1.1.1992 Zeiten der nicht erwerbsmäßigen Pflege eines pflegebedürftigen Kindes bis zur"
-        },
-        {
-          "distancePt": 13.68,
-          "lineIndex": 41,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.28,
-            "widthPt": 18.46,
-            "xPt": 50.4,
-            "yPt": 670.84
-          },
-          "relation": "left",
-          "score": 0.35,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.28,
-                "widthPt": 18.46,
-                "xPt": 50.4,
-                "yPt": 670.84
-              },
-              "text": "nein"
-            }
-          ],
-          "text": "nein"
         }
       ],
       "notes": null,
@@ -12545,6 +12620,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 20.08,
@@ -12662,6 +12738,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 15.17,
@@ -12786,6 +12863,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 11.41,
@@ -12910,6 +12988,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "none",
       "labels": [
         {
           "distancePt": 55.49,
@@ -12966,6 +13045,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 9.38,
@@ -13043,11 +13123,37 @@
       "fieldName": "AW_NACHWEISE_1",
       "group": "AW_NACHWEISE_1",
       "id": "p04-check-021",
-      "label": "leibliches Kind / Adoptivkind\nzum Haushalt gehörendes Stiefkind",
-      "labelAmbiguous": false,
+      "label": "liegt nicht vor",
+      "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 10.09,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.26,
+            "widthPt": 57.19,
+            "xPt": 321.73,
+            "yPt": 742.78
+          },
+          "relation": "left",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.26,
+                "widthPt": 57.19,
+                "xPt": 321.73,
+                "yPt": 742.78
+              },
+              "text": "liegt nicht vor"
+            }
+          ],
+          "text": "liegt nicht vor"
+        },
         {
           "distancePt": 8.35,
           "lineIndex": 27,
@@ -13081,31 +13187,6 @@
             }
           ],
           "text": "leibliches Kind / Adoptivkind\nzum Haushalt gehörendes Stiefkind"
-        },
-        {
-          "distancePt": 10.09,
-          "lineIndex": 30,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 9.26,
-            "widthPt": 57.19,
-            "xPt": 321.73,
-            "yPt": 742.78
-          },
-          "relation": "left",
-          "score": 0.42,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 9.26,
-                "widthPt": 57.19,
-                "xPt": 321.73,
-                "yPt": 742.78
-              },
-              "text": "liegt nicht vor"
-            }
-          ],
-          "text": "liegt nicht vor"
         },
         {
           "distancePt": 79.83,
@@ -13158,11 +13239,37 @@
       "fieldName": "AW_NACHWEISE_1",
       "group": "AW_NACHWEISE_1",
       "id": "p04-check-022",
-      "label": "leibliches Kind / Adoptivkind\nzum Haushalt gehörendes Stiefkind",
+      "label": "ist beigefügt",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 10.81,
+          "lineIndex": 29,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 52.59,
+            "xPt": 235.32,
+            "yPt": 742.66
+          },
+          "relation": "left",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 52.59,
+                "xPt": 235.32,
+                "yPt": 742.66
+              },
+              "text": "ist beigefügt"
+            }
+          ],
+          "text": "ist beigefügt"
+        },
         {
           "distancePt": 8.37,
           "lineIndex": 27,
@@ -13221,31 +13328,6 @@
             }
           ],
           "text": "leibliches Kind / Adoptivkind"
-        },
-        {
-          "distancePt": 10.81,
-          "lineIndex": 29,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 9.38,
-            "widthPt": 52.59,
-            "xPt": 235.32,
-            "yPt": 742.66
-          },
-          "relation": "left",
-          "score": 0.4,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 9.38,
-                "widthPt": 52.59,
-                "xPt": 235.32,
-                "yPt": 742.66
-              },
-              "text": "ist beigefügt"
-            }
-          ],
-          "text": "ist beigefügt"
         }
       ],
       "notes": null,
@@ -13277,6 +13359,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 6.61,
@@ -13345,6 +13428,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 6.61,
@@ -13447,6 +13531,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 7.98,
@@ -13508,11 +13593,37 @@
       "fieldName": "AW_AUSBILDZEITEN_1",
       "group": "AW_AUSBILDZEITEN_1",
       "id": "p05-check-002",
-      "label": "Sonstige Angaben\n7.1 Haben Sie Zeiten der Berufsausbildung (auch ohne Abschluss) zurückgelegt?",
+      "label": "nein",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 14.28,
+          "lineIndex": 40,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.28,
+            "widthPt": 18.45,
+            "xPt": 90.0,
+            "yPt": 124.84
+          },
+          "relation": "left",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.28,
+                "widthPt": 18.45,
+                "xPt": 90.0,
+                "yPt": 124.84
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        },
         {
           "distancePt": 8.03,
           "lineIndex": 34,
@@ -13571,31 +13682,6 @@
             }
           ],
           "text": "Sonstige Angaben"
-        },
-        {
-          "distancePt": 14.28,
-          "lineIndex": 40,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.28,
-            "widthPt": 18.45,
-            "xPt": 90.0,
-            "yPt": 124.84
-          },
-          "relation": "left",
-          "score": 0.34,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.28,
-                "widthPt": 18.45,
-                "xPt": 90.0,
-                "yPt": 124.84
-              },
-              "text": "nein"
-            }
-          ],
-          "text": "nein"
         }
       ],
       "notes": null,
@@ -13627,6 +13713,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 2.04,
@@ -13745,6 +13832,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 2.82,
@@ -13863,6 +13951,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 2.66,
@@ -13981,6 +14070,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.56,
@@ -14099,6 +14189,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 2.57,
@@ -14217,6 +14308,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 2.66,
@@ -14335,6 +14427,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 2.66,
@@ -14453,6 +14546,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 3.01,
@@ -14571,6 +14665,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 7.77,
@@ -14682,11 +14777,37 @@
       "fieldName": "AW_NACHWEISE_2",
       "group": "AW_NACHWEISE_2",
       "id": "p05-check-004",
-      "label": "Nachweise (zum Beispiel Lehrvertrag, Prüfungszeugnis, Gesellenbrief,",
+      "label": "sind beigefügt",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 11.35,
+          "lineIndex": 35,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 60.91,
+            "xPt": 194.4,
+            "yPt": 400.66
+          },
+          "relation": "left",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 60.91,
+                "xPt": 194.4,
+                "yPt": 400.66
+              },
+              "text": "sind beigefügt"
+            }
+          ],
+          "text": "sind beigefügt"
+        },
         {
           "distancePt": 19.05,
           "lineIndex": 38,
@@ -14745,31 +14866,6 @@
             }
           ],
           "text": "Nachweise (zum Beispiel Lehrvertrag, Prüfungszeugnis, Gesellenbrief,\nVerdienstbescheinigung)"
-        },
-        {
-          "distancePt": 11.35,
-          "lineIndex": 35,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 9.38,
-            "widthPt": 60.91,
-            "xPt": 194.4,
-            "yPt": 400.66
-          },
-          "relation": "left",
-          "score": 0.39,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 9.38,
-                "widthPt": 60.91,
-                "xPt": 194.4,
-                "yPt": 400.66
-              },
-              "text": "sind beigefügt"
-            }
-          ],
-          "text": "sind beigefügt"
         }
       ],
       "notes": null,
@@ -14797,36 +14893,12 @@
       "fieldName": "AW_NACHWEISE_2",
       "group": "AW_NACHWEISE_2",
       "id": "p05-check-005",
-      "label": "Nachweise (zum Beispiel Lehrvertrag, Prüfungszeugnis, Gesellenbrief,",
+      "label": "liegen nicht mehr vor",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
-        {
-          "distancePt": 19.05,
-          "lineIndex": 38,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 9.38,
-            "widthPt": 311.09,
-            "xPt": 169.21,
-            "yPt": 365.38
-          },
-          "relation": "group-header",
-          "score": 0.44,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 9.38,
-                "widthPt": 311.09,
-                "xPt": 169.21,
-                "yPt": 365.38
-              },
-              "text": "Nachweise (zum Beispiel Lehrvertrag, Prüfungszeugnis, Gesellenbrief,"
-            }
-          ],
-          "text": "Nachweise (zum Beispiel Lehrvertrag, Prüfungszeugnis, Gesellenbrief,"
-        },
         {
           "distancePt": 13.29,
           "lineIndex": 36,
@@ -14851,6 +14923,31 @@
             }
           ],
           "text": "liegen nicht mehr vor"
+        },
+        {
+          "distancePt": 19.05,
+          "lineIndex": 38,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 311.09,
+            "xPt": 169.21,
+            "yPt": 365.38
+          },
+          "relation": "group-header",
+          "score": 0.44,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 311.09,
+                "xPt": 169.21,
+                "yPt": 365.38
+              },
+              "text": "Nachweise (zum Beispiel Lehrvertrag, Prüfungszeugnis, Gesellenbrief,"
+            }
+          ],
+          "text": "Nachweise (zum Beispiel Lehrvertrag, Prüfungszeugnis, Gesellenbrief,"
         },
         {
           "distancePt": 11.04,
@@ -14907,6 +15004,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.55,
@@ -15034,6 +15132,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 20.25,
@@ -15190,11 +15289,37 @@
       "fieldName": "AW_EIGENEVERSORGUNG_1",
       "group": "AW_EIGENEVERSORGUNG_1",
       "id": "p05-check-007",
-      "label": "7.2 Haben Sie eine Anwartschaft oder einen Anspruch auf eigene Versorgung nach beamtenrechtlichen\nVorschriften oder Grundsätzen aus einem öffentlich-rechtlichen Dienstverhältnis oder Arbeitsverhältnis?\nGemeint sind auch entsprechende kirchenrechtliche Regelungen.",
+      "label": "nein",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 13.98,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.28,
+            "widthPt": 18.46,
+            "xPt": 90.0,
+            "yPt": 478.78
+          },
+          "relation": "left",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.28,
+                "widthPt": 18.46,
+                "xPt": 90.0,
+                "yPt": 478.78
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        },
         {
           "distancePt": 20.25,
           "lineIndex": 33,
@@ -15237,31 +15362,6 @@
             }
           ],
           "text": "7.2 Haben Sie eine Anwartschaft oder einen Anspruch auf eigene Versorgung nach beamtenrechtlichen\nVorschriften oder Grundsätzen aus einem öffentlich-rechtlichen Dienstverhältnis oder Arbeitsverhältnis?\nGemeint sind auch entsprechende kirchenrechtliche Regelungen."
-        },
-        {
-          "distancePt": 13.98,
-          "lineIndex": 21,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.28,
-            "widthPt": 18.46,
-            "xPt": 90.0,
-            "yPt": 478.78
-          },
-          "relation": "left",
-          "score": 0.35,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.28,
-                "widthPt": 18.46,
-                "xPt": 90.0,
-                "yPt": 478.78
-              },
-              "text": "nein"
-            }
-          ],
-          "text": "nein"
         },
         {
           "distancePt": 34.23,
@@ -15336,6 +15436,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.2,
@@ -15454,6 +15555,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 10.12,
@@ -15556,36 +15658,12 @@
       "fieldName": "AW_EIGENEVERSORGUNG_2",
       "group": "AW_EIGENEVERSORGUNG_2",
       "id": "p05-check-009",
-      "label": "Festsetzungsblatt über die ruhegehaltfähigen beziehungsweise altersgeldfähigen",
+      "label": "ist beigefügt",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
-        {
-          "distancePt": 20.17,
-          "lineIndex": 22,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 9.38,
-            "widthPt": 352.48,
-            "xPt": 169.2,
-            "yPt": 520.66
-          },
-          "relation": "group-header",
-          "score": 0.43,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 9.38,
-                "widthPt": 352.48,
-                "xPt": 169.2,
-                "yPt": 520.66
-              },
-              "text": "Festsetzungsblatt über die ruhegehaltfähigen beziehungsweise altersgeldfähigen"
-            }
-          ],
-          "text": "Festsetzungsblatt über die ruhegehaltfähigen beziehungsweise altersgeldfähigen"
-        },
         {
           "distancePt": 12.04,
           "lineIndex": 24,
@@ -15610,6 +15688,31 @@
             }
           ],
           "text": "ist beigefügt"
+        },
+        {
+          "distancePt": 20.17,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 352.48,
+            "xPt": 169.2,
+            "yPt": 520.66
+          },
+          "relation": "group-header",
+          "score": 0.43,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 352.48,
+                "xPt": 169.2,
+                "yPt": 520.66
+              },
+              "text": "Festsetzungsblatt über die ruhegehaltfähigen beziehungsweise altersgeldfähigen"
+            }
+          ],
+          "text": "Festsetzungsblatt über die ruhegehaltfähigen beziehungsweise altersgeldfähigen"
         },
         {
           "distancePt": 11.13,
@@ -15662,36 +15765,12 @@
       "fieldName": "AW_EIGENEVERSORGUNG_2",
       "group": "AW_EIGENEVERSORGUNG_2",
       "id": "p05-check-010",
-      "label": "Festsetzungsblatt über die ruhegehaltfähigen beziehungsweise altersgeldfähigen",
+      "label": "liegt nicht vor",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
-        {
-          "distancePt": 20.17,
-          "lineIndex": 22,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 9.38,
-            "widthPt": 352.48,
-            "xPt": 169.2,
-            "yPt": 520.66
-          },
-          "relation": "group-header",
-          "score": 0.43,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 9.38,
-                "widthPt": 352.48,
-                "xPt": 169.2,
-                "yPt": 520.66
-              },
-              "text": "Festsetzungsblatt über die ruhegehaltfähigen beziehungsweise altersgeldfähigen"
-            }
-          ],
-          "text": "Festsetzungsblatt über die ruhegehaltfähigen beziehungsweise altersgeldfähigen"
-        },
         {
           "distancePt": 11.88,
           "lineIndex": 25,
@@ -15716,6 +15795,31 @@
             }
           ],
           "text": "liegt nicht vor"
+        },
+        {
+          "distancePt": 20.17,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 352.48,
+            "xPt": 169.2,
+            "yPt": 520.66
+          },
+          "relation": "group-header",
+          "score": 0.43,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 352.48,
+                "xPt": 169.2,
+                "yPt": 520.66
+              },
+              "text": "Festsetzungsblatt über die ruhegehaltfähigen beziehungsweise altersgeldfähigen"
+            }
+          ],
+          "text": "Festsetzungsblatt über die ruhegehaltfähigen beziehungsweise altersgeldfähigen"
         },
         {
           "distancePt": 11.15,
@@ -15772,6 +15876,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 2.8,
@@ -15890,6 +15995,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 2.81,
@@ -16004,11 +16110,37 @@
       "fieldName": "AW_PRIVATRENTE_1",
       "group": "AW_PRIVATRENTE_1",
       "id": "p05-check-011",
-      "label": "beantragt (auch im Ausland)?",
+      "label": "nein",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 14.24,
+          "lineIndex": 1,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.28,
+            "widthPt": 18.46,
+            "xPt": 90.0,
+            "yPt": 622.78
+          },
+          "relation": "left",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.28,
+                "widthPt": 18.46,
+                "xPt": 90.0,
+                "yPt": 622.78
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        },
         {
           "distancePt": 19.86,
           "lineIndex": 17,
@@ -16067,31 +16199,6 @@
             }
           ],
           "text": "ist beigefügt\n7.3 Beziehen oder bezogen Sie bereits eine Rente aus eigener Versicherung oder haben Sie eine solche"
-        },
-        {
-          "distancePt": 14.24,
-          "lineIndex": 1,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.28,
-            "widthPt": 18.46,
-            "xPt": 90.0,
-            "yPt": 622.78
-          },
-          "relation": "left",
-          "score": 0.34,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.28,
-                "widthPt": 18.46,
-                "xPt": 90.0,
-                "yPt": 622.78
-              },
-              "text": "nein"
-            }
-          ],
-          "text": "nein"
         }
       ],
       "notes": null,
@@ -16123,6 +16230,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 19.88,
@@ -16213,6 +16321,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 2.99,
@@ -16331,6 +16440,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.25,
@@ -16449,6 +16559,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 3.01,
@@ -16567,6 +16678,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 5.4,
@@ -16635,6 +16747,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 5.4,
@@ -16737,6 +16850,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 8.65,
@@ -16861,6 +16975,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 32.7,
@@ -16942,6 +17057,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 56.77,
@@ -16998,6 +17114,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "none",
       "labels": [],
       "notes": null,
       "pageIndex": 5,
@@ -17028,6 +17145,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "none",
       "labels": [],
       "notes": null,
       "pageIndex": 5,
@@ -17058,6 +17176,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 28.62,
@@ -17212,6 +17331,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 10.46,
@@ -17366,6 +17486,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 63.41,
@@ -17486,11 +17607,37 @@
       "fieldName": "AW_BESTAETIGUNG_1",
       "group": "AW_BESTAETIGUNG_1",
       "id": "p06-check-006",
-      "label": "Bestätigung der Personenstandsdaten\nDie Personenstandsdaten des Antragstellers (Ziffer 1) werden bestätigt durch:",
+      "label": "Geburtsurkunde",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 11.8,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.4,
+            "widthPt": 70.96,
+            "xPt": 50.4,
+            "yPt": 556.72
+          },
+          "relation": "left",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.4,
+                "widthPt": 70.96,
+                "xPt": 50.4,
+                "yPt": 556.72
+              },
+              "text": "Geburtsurkunde"
+            }
+          ],
+          "text": "Geburtsurkunde"
+        },
         {
           "distancePt": 8.21,
           "lineIndex": 18,
@@ -17549,31 +17696,6 @@
             }
           ],
           "text": "Bestätigung der Personenstandsdaten"
-        },
-        {
-          "distancePt": 11.8,
-          "lineIndex": 21,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.4,
-            "widthPt": 70.96,
-            "xPt": 50.4,
-            "yPt": 556.72
-          },
-          "relation": "left",
-          "score": 0.38,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.4,
-                "widthPt": 70.96,
-                "xPt": 50.4,
-                "yPt": 556.72
-              },
-              "text": "Geburtsurkunde"
-            }
-          ],
-          "text": "Geburtsurkunde"
         }
       ],
       "notes": null,
@@ -17601,11 +17723,37 @@
       "fieldName": "AW_BESTAETIGUNG_1",
       "group": "AW_BESTAETIGUNG_1",
       "id": "p06-check-007",
-      "label": "Bestätigung der Personenstandsdaten\nDie Personenstandsdaten des Antragstellers (Ziffer 1) werden bestätigt durch:",
-      "labelAmbiguous": false,
+      "label": "Personalausweis",
+      "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 12.0,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.28,
+            "widthPt": 74.17,
+            "xPt": 158.4,
+            "yPt": 556.84
+          },
+          "relation": "left",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.28,
+                "widthPt": 74.17,
+                "xPt": 158.4,
+                "yPt": 556.84
+              },
+              "text": "Personalausweis"
+            }
+          ],
+          "text": "Personalausweis"
+        },
         {
           "distancePt": 8.23,
           "lineIndex": 18,
@@ -17639,31 +17787,6 @@
             }
           ],
           "text": "Bestätigung der Personenstandsdaten\nDie Personenstandsdaten des Antragstellers (Ziffer 1) werden bestätigt durch:"
-        },
-        {
-          "distancePt": 12.0,
-          "lineIndex": 17,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.28,
-            "widthPt": 74.17,
-            "xPt": 158.4,
-            "yPt": 556.84
-          },
-          "relation": "left",
-          "score": 0.38,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.28,
-                "widthPt": 74.17,
-                "xPt": 158.4,
-                "yPt": 556.84
-              },
-              "text": "Personalausweis"
-            }
-          ],
-          "text": "Personalausweis"
         }
       ],
       "notes": null,
@@ -17695,6 +17818,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 8.27,
@@ -17760,6 +17884,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 134.17,
@@ -17828,6 +17953,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 3.39,
@@ -17910,8 +18036,8 @@
   "kind": "fex-de-field-ground-truth",
   "metricsCompatibility": {
     "excludedWidgetPolicy": "non-paper widgets are listed in excludedWidgets with a reason and are never scored",
-    "fieldCore": "id,type,pageIndex,rect,label,labelRequired map directly onto tools/metrics field GT fields",
-    "labelRequiredMeaning": "true for every accepted paper field; a null label with unverified verification marks a missing/unproven label instead of guessing",
+    "fieldCore": "id,type,pageIndex,rect,label,labelRequired,labelVerification map directly onto tools/metrics field GT fields",
+    "labelRequiredMeaning": "true for every accepted paper field; labelVerification=none marks a missing/unproven label instead of guessing, independent of the widget-geometry verification",
     "rect": "tools/corpus/manifest.schema.json#/$defs/rect (xPt,yPt,widthPt,heightPt, display points, top-left)",
     "typeExtension": "radio,choice are extra types; pushbutton widgets are excluded, never fields"
   },
@@ -18043,9 +18169,29 @@
       "writingLineCount": 8
     }
   ],
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "source": {
     "coordinateSpace": "page-display-points-top-left",
+    "determinismScope": {
+      "byteIdenticalRuns": 2,
+      "host": "Linux x86_64",
+      "note": "Byte determinism is verified only on this host with these tool versions; sorted keys, fixed rounding and no timestamps remove run-to-run variance. Other hosts or tool versions are not claimed.",
+      "pythonVersion": "3.14.8",
+      "toolVersions": [
+        {
+          "name": "qpdf",
+          "version": "qpdf version 12.4.2"
+        },
+        {
+          "name": "mutool",
+          "version": "mutool version 1.28.5"
+        },
+        {
+          "name": "pdfinfo",
+          "version": "26.10.0"
+        }
+      ]
+    },
     "evidence": [
       "acroform-qpdf-json",
       "acroform-widget-rect-qpdf-show-object",
@@ -18055,9 +18201,18 @@
       "pdfinfo-page-geometry"
     ],
     "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
-    "extractorVersion": "1.0.0",
+    "extractorVersion": "1.1.0",
     "generatedWithoutNetwork": true,
     "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
+    "sourceBinding": {
+      "acroFormFieldCount": 156,
+      "bindingNote": "This GT is valid only for the exact source PDF edition above. Applying it to another sha256 requires a documented correspondence entry; filename, template lineage or family similarity is not sufficient.",
+      "correspondence": [],
+      "kind": "exact-source-pdf-sha256",
+      "paperFieldCount": 156,
+      "sourcePdfLocalPath": "rente/rente-v0100-kontenklaerung.pdf",
+      "sourcePdfSha256": "dc44df1b5c26ef63912c6d7e1798ef4842984a5420fcfe8d580d2715a03086af"
+    },
     "tools": [
       {
         "name": "qpdf",

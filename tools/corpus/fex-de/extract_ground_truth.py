@@ -11,8 +11,15 @@ The ground truth is built only from primary document evidence:
   printed vector rectangles and writing lines.
 
 No product recognition output, no network and no cloud service is used. The
-extractor is deterministic: identical PDF + manifest + tool versions produce
-byte-identical JSON (sorted keys, fixed rounding, no timestamps).
+extractor is deterministic on one host: identical PDF + manifest + tool
+versions produce byte-identical JSON (sorted keys, fixed rounding, no
+timestamps). ``source.determinismScope`` records that this byte guarantee is
+verified only for the named host and tool versions.
+
+Every emitted document is bound to the exact source PDF by sha256
+(``source.sourceBinding``). ``require_source_binding`` refuses to apply a
+ground truth to a different PDF edition unless that edition is listed as a
+documented correspondence in the binding.
 
 Coordinate space: page-display points (PDF points, top-left origin, y down),
 after page rotation and crop-box offset, matching the recognition pipeline and
@@ -34,6 +41,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import platform
 import re
 import shutil
 import subprocess
@@ -43,10 +51,13 @@ import xml.etree.ElementTree as ElementTree
 from pathlib import Path
 from typing import Any, Iterable
 
-SCHEMA_VERSION = "1.0.0"
-EXTRACTOR_VERSION = "1.0.0"
+SCHEMA_VERSION = "1.1.0"
+EXTRACTOR_VERSION = "1.1.0"
+ARTIFACT_MANIFEST_VERSION = "1.1.0"
 KIND = "fex-de-field-ground-truth"
 REQUIRED_TOOLS = ("qpdf", "mutool", "pdfinfo")
+PAGE_BOUND_TOLERANCE = 0.01
+LABEL_VERIFICATION = ("none", "text-confirmed", "ambiguous")
 ROTATION_TRANSFORM = (
     "crop-relative user space (u,v), crop width W, crop height H; display "
     "(x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; "
@@ -89,6 +100,44 @@ class ExtractionError(Exception):
 
 class ToolUnavailable(Exception):
     """A required host tool is missing."""
+
+
+class SourceBindingError(ExtractionError):
+    """The ground truth is bound to a different source PDF edition."""
+
+
+def require_source_binding(document: dict[str, Any], source_sha256: str) -> None:
+    """Refuse to apply a GT document to an unbound PDF edition.
+
+    A GT is valid only for the exact source sha256 it was measured from.
+    Another edition is accepted only when the document records a documented
+    correspondence entry for that sha256 (for example a byte-level re-issue of
+    the same template). No implicit path, filename, template-lineage or
+    family match is accepted.
+    """
+    binding = document.get("source", {}).get("sourceBinding", {})
+    bound = binding.get("sourcePdfSha256")
+    if source_sha256 == bound:
+        return
+    for correspondence in binding.get("correspondence", []):
+        if correspondence.get("sha256") == source_sha256:
+            return
+    raise SourceBindingError(
+        f"ground truth {document.get('form', {}).get('id')} is bound to "
+        f"{bound} and has no documented correspondence for {source_sha256}"
+    )
+
+
+def _within_page(
+    rect: tuple[float, float, float, float], geometry: dict[str, Any]
+) -> bool:
+    """True when a display rect lies inside the display page box."""
+    return (
+        rect[0] >= -PAGE_BOUND_TOLERANCE
+        and rect[1] >= -PAGE_BOUND_TOLERANCE
+        and rect[2] <= geometry["widthPt"] + PAGE_BOUND_TOLERANCE
+        and rect[3] <= geometry["heightPt"] + PAGE_BOUND_TOLERANCE
+    )
 
 
 def _run(command: list[str], *, accept: tuple[int, ...] = (0,)) -> bytes:
@@ -636,7 +685,15 @@ def choose_label(
     runs: list[dict[str, Any]],
     *,
     reserved: set[tuple[int, tuple[float, ...]]] | None = None,
+    prefer_same_row: bool = False,
 ) -> tuple[dict[str, Any] | None, list[dict[str, Any]], bool]:
+    """Pick the label candidate and keep other candidates visible.
+
+    ``prefer_same_row`` is used for checkbox fields: a left/right option on the
+    widget's own row is the option text, while a group header above the row is
+    only the question. A same-row option that clears ``LABEL_MIN_SCORE`` is
+    ranked first, and its header competitor still makes the choice ambiguous.
+    """
     ranked = []
     for relation, run, distance, score, overlap, spans in candidates:
         if reserved and _run_key(run) in reserved:
@@ -647,17 +704,35 @@ def choose_label(
             reserved,
         )
         ranked.append(candidate)
-    ranked.sort(key=lambda item: (-item["score"], item["text"], item["lineIndex"]))
+    if prefer_same_row:
+        ranked.sort(
+            key=lambda item: (
+                0
+                if item["relation"] in ("left", "right")
+                and item["score"] >= LABEL_MIN_SCORE
+                else 1,
+                -item["score"],
+                item["text"],
+                item["lineIndex"],
+            )
+        )
+    else:
+        ranked.sort(key=lambda item: (-item["score"], item["text"], item["lineIndex"]))
     trimmed = ranked[:MAX_LABEL_CANDIDATES]
     for item in trimmed:
         item.pop("_run", None)
         item.pop("_fontSize", None)
     chosen = trimmed[0] if trimmed and trimmed[0]["score"] >= LABEL_MIN_SCORE else None
     ambiguous = False
-    if len(trimmed) >= 2:
-        first, second = trimmed[0], trimmed[1]
-        if first["text"] != second["text"] and second["score"] >= AMBIGUOUS_RATIO * first["score"]:
-            ambiguous = True
+    if chosen is not None:
+        # Any visible competitor can make the choice ambiguous, not only the
+        # second ranked one: preferring a same-row option can push the strong
+        # group header to third place.
+        ambiguous = any(
+            item["text"] != chosen["text"]
+            and item["score"] >= AMBIGUOUS_RATIO * chosen["score"]
+            for item in trimmed[1:]
+        )
     return chosen, trimmed, ambiguous
 
 
@@ -921,6 +996,12 @@ def extract_document(
             reason, details = "calculation-helper", "calculation action without fill semantics"
         elif rect_value is None or rect_value["widthPt"] < 0.5 or rect_value["heightPt"] < 0.5:
             reason, details = "zero-size", "widget rect missing or below 0.5 pt"
+        elif display is not None and not _within_page(display, geometry):
+            reason = "out-of-page"
+            details = (
+                f"display rect {tuple(round(v, 2) for v in display)} is outside "
+                f"page box 0,0,{geometry['widthPt']},{geometry['heightPt']}"
+            )
         if reason:
             excluded.append(
                 {
@@ -969,8 +1050,17 @@ def extract_document(
         for widget in page_items:
             blocked = reserved if widget["gtType"] not in ("checkbox", "radio") else None
             chosen, trimmed, ambiguous = choose_label(
-                widget["_candidates"], runs, reserved=blocked
+                widget["_candidates"],
+                runs,
+                reserved=blocked,
+                prefer_same_row=widget["gtType"] == "checkbox",
             )
+            if chosen is None:
+                label_verification = "none"
+            elif ambiguous:
+                label_verification = "ambiguous"
+            else:
+                label_verification = "text-confirmed"
             evidence = vector_match(
                 _rect_tuple(widget["rect"]), shapes_by_page.get(page_index + 1, [])
             )
@@ -995,6 +1085,7 @@ def extract_document(
                     "label": chosen["text"] if chosen else None,
                     "labels": trimmed,
                     "labelAmbiguous": ambiguous,
+                    "labelVerification": label_verification,
                     "group": _group_name(widget["field"], sibling_count),
                     "source": {
                         "kind": "acroform-widget",
@@ -1021,7 +1112,15 @@ def extract_document(
             for ordinal, square in enumerate(squares, start=1):
                 rect = _rect_dict(*square["rect"])
                 candidates = label_candidates(_rect_tuple(rect), runs)
-                chosen, trimmed, ambiguous = choose_label(candidates, runs)
+                chosen, trimmed, ambiguous = choose_label(
+                    candidates, runs, prefer_same_row=True
+                )
+                if chosen is None:
+                    label_verification = "none"
+                elif ambiguous:
+                    label_verification = "ambiguous"
+                else:
+                    label_verification = "text-confirmed"
                 vector_only_fields.append(
                     {
                         "id": _field_id(page_index, "check", ordinal),
@@ -1034,6 +1133,7 @@ def extract_document(
                         "label": chosen["text"] if chosen else None,
                         "labels": trimmed,
                         "labelAmbiguous": ambiguous,
+                        "labelVerification": label_verification,
                         "group": None,
                         "source": {
                             "kind": "printed-vector-box",
@@ -1070,11 +1170,13 @@ def extract_document(
         "vector-only": 0,
         "unverified": 0,
     }
+    label_verification_counts = {key: 0 for key in LABEL_VERIFICATION}
     type_counts: dict[str, int] = {}
     ambiguous_count = 0
     label_assigned = 0
     for field in fields:
         verification_counts[field["verification"]] += 1
+        label_verification_counts[field["labelVerification"]] += 1
         type_counts[field["type"]] = type_counts.get(field["type"], 0) + 1
         ambiguous_count += 1 if field["labelAmbiguous"] else 0
         label_assigned += 1 if field["label"] else 0
@@ -1084,6 +1186,7 @@ def extract_document(
         "screen-only": 0,
         "zero-size": 0,
         "calculation-helper": 0,
+        "out-of-page": 0,
     }
     for item in excluded:
         excluded_counts[item["excludeReason"]] += 1
@@ -1122,6 +1225,7 @@ def extract_document(
             }
         )
 
+    versions = tool_versions()
     document = {
         "schemaVersion": SCHEMA_VERSION,
         "kind": KIND,
@@ -1146,7 +1250,7 @@ def extract_document(
         "source": {
             "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
             "extractorVersion": EXTRACTOR_VERSION,
-            "tools": tool_versions(),
+            "tools": versions,
             "evidence": [
                 "acroform-qpdf-json",
                 "acroform-widget-rect-qpdf-show-object",
@@ -1158,6 +1262,32 @@ def extract_document(
             "coordinateSpace": "page-display-points-top-left",
             "rotationTransform": ROTATION_TRANSFORM,
             "generatedWithoutNetwork": True,
+            "sourceBinding": {
+                "kind": "exact-source-pdf-sha256",
+                "sourcePdfSha256": sha256,
+                "sourcePdfLocalPath": entry["localPath"],
+                "acroFormFieldCount": len(fields_payload),
+                "paperFieldCount": len(fields),
+                "bindingNote": (
+                    "This GT is valid only for the exact source PDF edition above. "
+                    "Applying it to another sha256 requires a documented "
+                    "correspondence entry; filename, template lineage or family "
+                    "similarity is not sufficient."
+                ),
+                "correspondence": [],
+            },
+            "determinismScope": {
+                "host": f"{platform.system()} {platform.machine()}",
+                "pythonVersion": platform.python_version(),
+                "toolVersions": versions,
+                "byteIdenticalRuns": 2,
+                "note": (
+                    "Byte determinism is verified only on this host with these "
+                    "tool versions; sorted keys, fixed rounding and no timestamps "
+                    "remove run-to-run variance. Other hosts or tool versions are "
+                    "not claimed."
+                ),
+            },
         },
         "counts": {
             "widgetCount": len(widgets),
@@ -1165,6 +1295,7 @@ def extract_document(
             "labelRequired": len(fields),
             "labelAssigned": label_assigned,
             "labelAmbiguous": ambiguous_count,
+            "labelVerification": label_verification_counts,
             "verification": verification_counts,
             "types": dict(sorted(type_counts.items())),
             "excluded": excluded_counts,
@@ -1175,9 +1306,9 @@ def extract_document(
         "excludedWidgets": sorted(excluded, key=lambda item: (item["pageIndex"], item["object"])),
         "metricsCompatibility": {
             "rect": "tools/corpus/manifest.schema.json#/$defs/rect (xPt,yPt,widthPt,heightPt, display points, top-left)",
-            "fieldCore": "id,type,pageIndex,rect,label,labelRequired map directly onto tools/metrics field GT fields",
+            "fieldCore": "id,type,pageIndex,rect,label,labelRequired,labelVerification map directly onto tools/metrics field GT fields",
             "typeExtension": "radio,choice are extra types; pushbutton widgets are excluded, never fields",
-            "labelRequiredMeaning": "true for every accepted paper field; a null label with unverified verification marks a missing/unproven label instead of guessing",
+            "labelRequiredMeaning": "true for every accepted paper field; labelVerification=none marks a missing/unproven label instead of guessing, independent of the widget-geometry verification",
             "excludedWidgetPolicy": "non-paper widgets are listed in excludedWidgets with a reason and are never scored",
         },
     }
@@ -1216,6 +1347,70 @@ def validate_document(document: dict[str, Any]) -> None:
     require(form["split"] in ("development", "validation", "holdout"), "form.split")
     require(form.get("containsPersonalData") is False, "form.containsPersonalData")
     require(len(document["pages"]) == form["pageCount"], "page count")
+    source = document["source"]
+    for key in (
+        "extractor",
+        "extractorVersion",
+        "tools",
+        "evidence",
+        "coordinateSpace",
+        "rotationTransform",
+        "generatedWithoutNetwork",
+        "sourceBinding",
+        "determinismScope",
+    ):
+        require(key in source, f"source.{key}")
+    binding = source["sourceBinding"]
+    for key in (
+        "kind",
+        "sourcePdfSha256",
+        "sourcePdfLocalPath",
+        "acroFormFieldCount",
+        "paperFieldCount",
+        "bindingNote",
+        "correspondence",
+    ):
+        require(key in binding, f"source.sourceBinding.{key}")
+    require(
+        binding["kind"] == "exact-source-pdf-sha256", "sourceBinding.kind"
+    )
+    require(
+        binding["sourcePdfSha256"] == form["sha256"],
+        "sourceBinding.sourcePdfSha256 must equal form.sha256",
+    )
+    require(
+        re.fullmatch(r"[0-9a-f]{64}", binding["sourcePdfSha256"]) is not None,
+        "sourceBinding.sourcePdfSha256",
+    )
+    require(
+        isinstance(binding["acroFormFieldCount"], int)
+        and binding["acroFormFieldCount"] >= 0,
+        "sourceBinding.acroFormFieldCount",
+    )
+    require(
+        binding["paperFieldCount"] == len(document["fields"]),
+        "sourceBinding.paperFieldCount",
+    )
+    require(isinstance(binding["bindingNote"], str) and binding["bindingNote"].strip(), "sourceBinding.bindingNote")
+    require(isinstance(binding["correspondence"], list), "sourceBinding.correspondence")
+    for correspondence in binding["correspondence"]:
+        require(
+            re.fullmatch(r"[0-9a-f]{64}", str(correspondence.get("sha256", ""))) is not None,
+            "sourceBinding.correspondence.sha256",
+        )
+        require(
+            isinstance(correspondence.get("note"), str)
+            and correspondence["note"].strip(),
+            "sourceBinding.correspondence.note",
+        )
+    determinism = source["determinismScope"]
+    for key in ("host", "pythonVersion", "toolVersions", "byteIdenticalRuns", "note"):
+        require(key in determinism, f"determinismScope.{key}")
+    require(
+        isinstance(determinism["byteIdenticalRuns"], int)
+        and determinism["byteIdenticalRuns"] >= 1,
+        "determinismScope.byteIdenticalRuns",
+    )
     for page in document["pages"]:
         for key in ("index", "widthPt", "heightPt", "rotation"):
             require(key in page, f"pages[].{key}")
@@ -1227,6 +1422,23 @@ def validate_document(document: dict[str, Any]) -> None:
         sum(counts["verification"].values()) == len(document["fields"]),
         "verification counts",
     )
+    require(
+        set(counts["labelVerification"]) == set(LABEL_VERIFICATION),
+        "labelVerification keys",
+    )
+    require(
+        sum(counts["labelVerification"].values()) == len(document["fields"]),
+        "labelVerification counts",
+    )
+    for reason in (
+        "pushbutton",
+        "hidden",
+        "screen-only",
+        "zero-size",
+        "calculation-helper",
+        "out-of-page",
+    ):
+        require(reason in counts["excluded"], f"excluded count {reason}")
     seen_rects = set()
     seen_ids = set()
     for field in document["fields"]:
@@ -1241,6 +1453,7 @@ def validate_document(document: dict[str, Any]) -> None:
             "label",
             "labels",
             "labelAmbiguous",
+            "labelVerification",
             "group",
             "source",
             "verification",
@@ -1254,10 +1467,35 @@ def validate_document(document: dict[str, Any]) -> None:
             "text", "number", "date", "multiline", "checkbox", "radio", "choice", "signature"
         ), "field type")
         require(field["verification"] in counts["verification"], "field verification")
+        require(
+            field["labelVerification"] in LABEL_VERIFICATION,
+            "field.labelVerification",
+        )
+        if field["label"] is None:
+            require(
+                field["labelVerification"] == "none",
+                "null label requires labelVerification none",
+            )
+        else:
+            require(
+                field["labelVerification"]
+                == ("ambiguous" if field["labelAmbiguous"] else "text-confirmed"),
+                "labelVerification must mirror label/labelAmbiguous",
+            )
         require(field["labelRequired"] is True, "field.labelRequired")
         require(0 <= field["pageIndex"] < form["pageCount"], "field.pageIndex")
         rect = field["rect"]
         require(rect["widthPt"] >= 0.5 and rect["heightPt"] >= 0.5, "field rect size")
+        page = document["pages"][field["pageIndex"]]
+        require(
+            rect["xPt"] >= -PAGE_BOUND_TOLERANCE
+            and rect["yPt"] >= -PAGE_BOUND_TOLERANCE
+            and rect["xPt"] + rect["widthPt"]
+            <= page["widthPt"] + PAGE_BOUND_TOLERANCE
+            and rect["yPt"] + rect["heightPt"]
+            <= page["heightPt"] + PAGE_BOUND_TOLERANCE,
+            f"field rect outside page {field['id']}",
+        )
         key = (
             field["pageIndex"],
             round(rect["xPt"], 2),
@@ -1281,13 +1519,48 @@ def validate_document(document: dict[str, Any]) -> None:
             require(len(candidate["spans"]) >= 1, "label spans")
     for item in document["excludedWidgets"]:
         require(item["excludeReason"] in (
-            "pushbutton", "hidden", "screen-only", "zero-size", "calculation-helper"
+            "pushbutton",
+            "hidden",
+            "screen-only",
+            "zero-size",
+            "calculation-helper",
+            "out-of-page",
         ), "exclude reason")
 
 
 # --------------------------------------------------------------------------
 # Artifact manifest and CLI
 # --------------------------------------------------------------------------
+
+SPLIT_PATH_EXCEPTIONS = {
+    ("wohngeld-bayern-mietzuschuss", "wohngeld"): (
+        "the Wohngeld reference fixture is stored in its own top-level lane and "
+        "its corpus split is validation"
+    )
+}
+
+
+def _artifact_directory(document: dict[str, Any]) -> str:
+    """Return the directory the document must be stored under.
+
+    The directory is the form split. The single documented exception is the
+    Wohngeld reference lane, which is kept separate from the sample splits.
+    """
+    return document["form"]["split"]
+
+
+def _validate_artifact_path(document: dict[str, Any], relative: str) -> None:
+    first = relative.split("/", 1)[0]
+    expected = _artifact_directory(document)
+    if first == expected:
+        return
+    if (document["form"]["id"], first) in SPLIT_PATH_EXCEPTIONS:
+        return
+    raise ExtractionError(
+        f"artifact path {relative} does not match form.split={expected} for "
+        f"{document['form']['id']}"
+    )
+
 
 def build_artifact_manifest(root: Path) -> dict[str, Any]:
     forms = []
@@ -1296,12 +1569,14 @@ def build_artifact_manifest(root: Path) -> dict[str, Any]:
             continue
         document = json.loads(path.read_text(encoding="utf-8"))
         validate_document(document)
+        relative = path.relative_to(root).as_posix()
+        _validate_artifact_path(document, relative)
         forms.append(
             {
                 "id": document["form"]["id"],
                 "family": document["form"]["family"],
                 "split": document["form"]["split"],
-                "path": path.relative_to(root).as_posix(),
+                "path": relative,
                 "sha256": document["form"]["sha256"],
                 "pageCount": document["form"]["pageCount"],
                 "counts": document["counts"],
@@ -1318,18 +1593,26 @@ def build_artifact_manifest(root: Path) -> dict[str, Any]:
             "vector-only": 0,
             "unverified": 0,
         },
+        "labelVerification": {"none": 0, "text-confirmed": 0, "ambiguous": 0},
     }
     for form in forms:
         split = form["split"]
         total["bySplit"][split] = total["bySplit"].get(split, 0) + 1
         for key, value in form["counts"]["verification"].items():
             total["verification"][key] += value
+        for key, value in form["counts"]["labelVerification"].items():
+            total["labelVerification"][key] += value
     return {
-        "schemaVersion": "1.0.0",
+        "schemaVersion": ARTIFACT_MANIFEST_VERSION,
         "kind": "fex-de-gt-artifact-manifest",
         "extractorVersion": EXTRACTOR_VERSION,
         "coordinateSpace": "page-display-points-top-left",
         "containsPersonalData": False,
+        "splitPathPolicy": (
+            "each document must live under a directory equal to form.split; the "
+            "only exception is the Wohngeld reference lane wohngeld/ for "
+            "wohngeld-bayern-mietzuschuss"
+        ),
         "forms": forms,
         "totals": total,
     }

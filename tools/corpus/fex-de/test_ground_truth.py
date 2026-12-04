@@ -133,11 +133,13 @@ def build_fixture() -> bytes:
         b"<< /Type /Annot /Subtype /Widget /FT /Tx /T (anschrift) /Ff 16777216 /Rect [300 382 500 442] /F 4 /P 3 0 R >>",
         # 18: field on the rotated page
         b"<< /Type /Annot /Subtype /Widget /FT /Tx /T (rotated) /Rect [100 690 200 708] /F 4 /P 4 0 R >>",
+        # 19: widget whose rectangle lies outside the page box
+        b"<< /Type /Annot /Subtype /Widget /FT /Tx /T (ausserhalb) /Rect [700 900 750 950] /F 4 /P 3 0 R >>",
     ]
     objects = [
-        b"<< /Type /Catalog /Pages 2 0 R /AcroForm << /Fields [8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 17 0 R 18 0 R] /DA (/Helv 0 Tf 0 g) /DR << /Font << /Helv 5 0 R >> >> >> >>",
+        b"<< /Type /Catalog /Pages 2 0 R /AcroForm << /Fields [8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 17 0 R 18 0 R 19 0 R] /DA (/Helv 0 Tf 0 g) /DR << /Font << /Helv 5 0 R >> >> >> >>",
         b"<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>",
-        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Rotate 0 /Resources << /Font << /F1 5 0 R >> >> /Contents 6 0 R /Annots [8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 17 0 R] >>",
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Rotate 0 /Resources << /Font << /F1 5 0 R >> >> /Contents 6 0 R /Annots [8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 17 0 R 19 0 R] >>",
         b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Rotate 90 /Resources << /Font << /F1 5 0 R >> >> /Contents 7 0 R /Annots [18 0 R] >>",
         b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
         _stream(page1),
@@ -316,6 +318,34 @@ class LabelGeometryTests(unittest.TestCase):
         self.assertEqual(chosen["text"], "ja")
         self.assertEqual(chosen["relation"], "right")
 
+    def test_checkbox_same_row_option_beats_group_header(self) -> None:
+        group = {
+            "text": "8 Bitte kreuzen Sie die zutreffenden Angaben an.",
+            "rect": (60, 70, 460, 79),
+            "lineIndex": 0,
+            "fontSize": 10.0,
+        }
+        option = {
+            "text": "Verheiratet oder verpartnert, aber dauernd getrennt lebend",
+            "rect": (75, 100, 470, 109),
+            "lineIndex": 1,
+            "fontSize": 10.0,
+        }
+        candidates = [
+            ("group-header", group, 21.0, 0.63, 1.0, None),
+            ("right", option, 6.0, 0.51, 1.0, None),
+        ]
+        chosen, trimmed, ambiguous = gt.choose_label(
+            candidates, [group, option], prefer_same_row=True
+        )
+        self.assertEqual(chosen["relation"], "right")
+        self.assertEqual(chosen["text"], option["text"])
+        self.assertTrue(ambiguous, "the group header stays visible as a competitor")
+        legacy, _, _ = gt.choose_label(
+            candidates, [group, option], prefer_same_row=False
+        )
+        self.assertEqual(legacy["relation"], "group-header")
+
     def test_above_multiline_label(self) -> None:
         runs = [
             self._run("Anschrift", (80, 80, 140, 88), line=0),
@@ -379,7 +409,15 @@ class SyntheticFixtureTests(unittest.TestCase):
 
     def test_schema_validation(self) -> None:
         gt.validate_document(self.document)
-        self.assertEqual(self.document["schemaVersion"], "1.0.0")
+        self.assertEqual(self.document["schemaVersion"], "1.1.0")
+        binding = self.document["source"]["sourceBinding"]
+        self.assertEqual(
+            binding["sourcePdfSha256"], self.document["form"]["sha256"]
+        )
+        gt.require_source_binding(self.document, self.document["form"]["sha256"])
+        with self.assertRaises(gt.SourceBindingError):
+            gt.require_source_binding(self.document, "0" * 64)
+        self.assertIn("determinismScope", self.document["source"])
 
     def test_rotation_end_to_end(self) -> None:
         rotated = [field for field in self.document["fields"] if field["fieldName"] == "rotated"]
@@ -402,8 +440,9 @@ class SyntheticFixtureTests(unittest.TestCase):
         self.assertIn("reset", reasons["pushbutton"])
         self.assertIn("submit", reasons["pushbutton"])
         self.assertIn("summe", reasons["calculation-helper"])
+        self.assertIn("ausserhalb", reasons["out-of-page"])
         names = {field["fieldName"] for field in self.document["fields"]}
-        for excluded in ("nein", "leer", "reset", "submit", "summe"):
+        for excluded in ("nein", "leer", "reset", "submit", "summe", "ausserhalb"):
             self.assertNotIn(excluded, names)
 
     def test_types_and_radio_group(self) -> None:
@@ -421,6 +460,7 @@ class SyntheticFixtureTests(unittest.TestCase):
         by_name = {field["fieldName"]: field for field in self.document["fields"] if field["fieldName"] != "familienstand"}
         self.assertEqual(by_name["name"]["label"], "Familienname der antragstellenden Person:")
         self.assertEqual(by_name["name"]["verification"], "widget-rect+text-confirmed")
+        self.assertEqual(by_name["name"]["labelVerification"], "text-confirmed")
         self.assertEqual(by_name["ja"]["label"], "ja")
         self.assertEqual(by_name["ja"]["verification"], "widget-rect+vector-confirmed")
         self.assertEqual(by_name["anschrift"]["label"], "Anschrift")
@@ -469,7 +509,7 @@ class SchemaFileTests(unittest.TestCase):
     def test_schema_is_valid_json_and_versioned(self) -> None:
         schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
         self.assertEqual(schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
-        self.assertEqual(schema["properties"]["schemaVersion"]["const"], "1.0.0")
+        self.assertEqual(schema["properties"]["schemaVersion"]["const"], "1.1.0")
         self.assertIn("rect", schema["$defs"])
         self.assertEqual(
             set(schema["properties"]["fields"]["items"]["$ref"].split("/")[-1:]),
@@ -528,6 +568,131 @@ class ArtifactHygieneTests(unittest.TestCase):
             local_path = document["form"]["localPath"]
             self.assertFalse(local_path.startswith("/"), local_path)
             self.assertNotIn("..", local_path.split("/"))
+
+
+class ArtifactManifestGuardTests(unittest.TestCase):
+    def test_split_directory_mismatch_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="fex-de-gt-manifest-") as name:
+            root = Path(name)
+            pdf, manifest = write_fixture(root)
+            document = gt.extract_document(pdf, manifest)
+            self.assertEqual(document["form"]["split"], "development")
+            wrong = root / "holdout" / "synthetic-gt-fixture.json"
+            wrong.parent.mkdir()
+            wrong.write_bytes(gt.dump(document))
+            with self.assertRaises(gt.ExtractionError):
+                gt.build_artifact_manifest(root)
+            wrong.unlink()
+            right = root / "development" / "synthetic-gt-fixture.json"
+            right.parent.mkdir()
+            right.write_bytes(gt.dump(document))
+            artifact_manifest = gt.build_artifact_manifest(root)
+            self.assertEqual(len(artifact_manifest["forms"]), 1)
+            self.assertEqual(
+                artifact_manifest["forms"][0]["path"],
+                "development/synthetic-gt-fixture.json",
+            )
+
+
+class CommittedContractTests(unittest.TestCase):
+    """Contract checks on the six committed GT documents (P2 closure)."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        if not GT_ROOT.is_dir():
+            raise unittest.SkipTest(f"committed ground truth not present at {GT_ROOT}")
+        cls.documents = {
+            path.relative_to(GT_ROOT).as_posix(): json.loads(path.read_text(encoding="utf-8"))
+            for path in sorted(GT_ROOT.glob("*/*.json"))
+        }
+
+    def test_source_binding_is_exact_for_every_form(self) -> None:
+        for name, document in self.documents.items():
+            binding = document["source"]["sourceBinding"]
+            self.assertEqual(binding["kind"], "exact-source-pdf-sha256", name)
+            self.assertEqual(binding["sourcePdfSha256"], document["form"]["sha256"], name)
+            self.assertEqual(binding["correspondence"], [], name)
+            gt.require_source_binding(document, document["form"]["sha256"])
+            with self.assertRaises(gt.SourceBindingError):
+                gt.require_source_binding(
+                    document, "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463"
+                )
+            self.assertIn("determinismScope", document["source"], name)
+
+    def test_label_verification_is_separate_from_geometry(self) -> None:
+        totals = {"none": 0, "text-confirmed": 0, "ambiguous": 0}
+        null_geometry = {"unverified": 0, "widget-rect+vector-confirmed": 0}
+        for name, document in self.documents.items():
+            counts = document["counts"]["labelVerification"]
+            self.assertEqual(sum(counts.values()), len(document["fields"]), name)
+            for key in totals:
+                totals[key] += counts[key]
+            for field in document["fields"]:
+                if field["label"] is None:
+                    self.assertEqual(field["labelVerification"], "none", field["id"])
+                    null_geometry[field["verification"]] += 1
+                else:
+                    expected = "ambiguous" if field["labelAmbiguous"] else "text-confirmed"
+                    self.assertEqual(field["labelVerification"], expected, field["id"])
+        self.assertEqual(totals["none"], 68)
+        self.assertEqual(null_geometry["unverified"], 20)
+        self.assertEqual(null_geometry["widget-rect+vector-confirmed"], 48)
+        self.assertEqual(totals["text-confirmed"] + totals["ambiguous"], 998)
+
+    def test_checkbox_same_row_option_over_group_header(self) -> None:
+        offenders = []
+        for name, document in self.documents.items():
+            for field in document["fields"]:
+                if field["type"] != "checkbox":
+                    continue
+                has_same_row = any(
+                    candidate["relation"] in ("left", "right")
+                    for candidate in field["labels"]
+                )
+                if has_same_row and field["labels"]:
+                    if field["labels"][0]["relation"] == "group-header":
+                        offenders.append(f"{name}:{field['id']}")
+        self.assertEqual(offenders, [])
+
+    def test_review_four_unflagged_checkbox_cases(self) -> None:
+        document = self.documents["validation/rente-v0100-kontenklaerung.json"]
+        expected = {
+            "p03-check-002": "nein",
+            "p04-check-002": "nein",
+            "p04-check-021": "liegt nicht vor",
+            "p06-check-007": "Personalausweis",
+        }
+        by_id = {field["id"]: field for field in document["fields"]}
+        for field_id, label in expected.items():
+            field = by_id[field_id]
+            self.assertEqual(field["label"], label, field_id)
+            self.assertEqual(field["labels"][0]["relation"], "left", field_id)
+            self.assertTrue(field["labelAmbiguous"], field_id)
+            self.assertEqual(field["labelVerification"], "ambiguous", field_id)
+
+    def test_buergergeld_verheiratet_uses_option_text(self) -> None:
+        document = self.documents["development/buergergeld-anlage-uh1.json"]
+        field = next(
+            item
+            for item in document["fields"]
+            if item["fieldName"] == "chbxUHBVerheiratet"
+        )
+        self.assertEqual(field["labels"][0]["relation"], "right")
+        self.assertTrue(field["label"].startswith("Verheiratet oder verpartnert"))
+        self.assertTrue(field["labelAmbiguous"])
+
+    def test_artifact_manifest_totals_include_label_verification(self) -> None:
+        manifest = json.loads((GT_ROOT / "manifest.json").read_text(encoding="utf-8"))
+        totals = manifest["totals"]
+        self.assertEqual(totals["labelVerification"]["none"], 68)
+        self.assertEqual(
+            sum(totals["labelVerification"].values()), totals["fields"]
+        )
+        self.assertEqual(
+            totals["labelVerification"]["text-confirmed"]
+            + totals["labelVerification"]["ambiguous"],
+            totals["labelAssigned"],
+        )
 
 
 class WohngeldReconciliationTests(unittest.TestCase):

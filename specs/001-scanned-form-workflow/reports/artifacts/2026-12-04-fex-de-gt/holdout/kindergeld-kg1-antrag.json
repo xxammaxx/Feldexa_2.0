@@ -30,6 +30,7 @@
     "excluded": {
       "calculation-helper": 0,
       "hidden": 0,
+      "out-of-page": 0,
       "pushbutton": 3,
       "screen-only": 0,
       "zero-size": 0
@@ -37,6 +38,11 @@
     "labelAmbiguous": 30,
     "labelAssigned": 92,
     "labelRequired": 92,
+    "labelVerification": {
+      "ambiguous": 30,
+      "none": 0,
+      "text-confirmed": 62
+    },
     "paperFieldCount": 92,
     "types": {
       "checkbox": 9,
@@ -110,6 +116,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.16,
@@ -178,6 +185,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 1.15,
@@ -305,6 +313,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 3.16,
@@ -398,6 +407,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 3.88,
@@ -525,6 +535,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 3.88,
@@ -652,6 +663,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 12.28,
@@ -779,6 +791,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 12.28,
@@ -872,6 +885,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.1,
@@ -990,6 +1004,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.24,
@@ -1083,6 +1098,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.24,
@@ -1210,6 +1226,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 0.65,
@@ -1328,6 +1345,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.24,
@@ -1446,6 +1464,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.24,
@@ -1539,6 +1558,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 0.64,
@@ -1657,6 +1677,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.46,
@@ -1725,6 +1746,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 0.5,
@@ -1852,6 +1874,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.4,
@@ -1944,6 +1967,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.53,
@@ -2045,6 +2069,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 3.34,
@@ -2138,6 +2163,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.17,
@@ -2255,6 +2281,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.4,
@@ -2347,6 +2374,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.74,
@@ -2414,6 +2442,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.4,
@@ -2481,6 +2510,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.74,
@@ -2548,6 +2578,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 3.89,
@@ -2675,6 +2706,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 3.89,
@@ -2811,6 +2843,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 26.1,
@@ -2913,6 +2946,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 26.1,
@@ -3040,6 +3074,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.1,
@@ -3158,6 +3193,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.24,
@@ -3251,6 +3287,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.39,
@@ -3369,6 +3406,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 0.5,
@@ -3487,6 +3525,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.24,
@@ -3605,6 +3644,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.24,
@@ -3698,6 +3738,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 0.65,
@@ -3816,6 +3857,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 0.69,
@@ -3934,6 +3976,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.18,
@@ -4052,6 +4095,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.09,
@@ -4170,6 +4214,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 0.65,
@@ -4284,36 +4329,12 @@
       "fieldName": "topmostSubform[0].Seite1[0].Punkt-3[0].Antragsteller[0]",
       "group": "topmostSubform[0]",
       "id": "p02-check-008",
-      "label": "Kontoinhaber(in) ist",
+      "label": "antragstellende Person wie unter Nr. 1",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
-        {
-          "distancePt": 5.62,
-          "lineIndex": 51,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.98,
-            "widthPt": 73.69,
-            "xPt": 60.91,
-            "yPt": 759.91
-          },
-          "relation": "group-header",
-          "score": 0.6,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.98,
-                "widthPt": 73.69,
-                "xPt": 60.91,
-                "yPt": 759.91
-              },
-              "text": "Kontoinhaber(in) ist"
-            }
-          ],
-          "text": "Kontoinhaber(in) ist"
-        },
         {
           "distancePt": 4.18,
           "lineIndex": 52,
@@ -4363,6 +4384,31 @@
             }
           ],
           "text": "KG 1 - 01.25 - Stand September 2025"
+        },
+        {
+          "distancePt": 5.62,
+          "lineIndex": 51,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.98,
+            "widthPt": 73.69,
+            "xPt": 60.91,
+            "yPt": 759.91
+          },
+          "relation": "group-header",
+          "score": 0.6,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.98,
+                "widthPt": 73.69,
+                "xPt": 60.91,
+                "yPt": 759.91
+              },
+              "text": "Kontoinhaber(in) ist"
+            }
+          ],
+          "text": "Kontoinhaber(in) ist"
         }
       ],
       "notes": null,
@@ -4405,6 +4451,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 1.2,
@@ -4523,6 +4570,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 4.18,
@@ -4550,31 +4598,6 @@
           "text": "nicht antragstellende Person, sondern:"
         },
         {
-          "distancePt": 17.78,
-          "lineIndex": 51,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.98,
-            "widthPt": 73.69,
-            "xPt": 60.91,
-            "yPt": 759.91
-          },
-          "relation": "group-header",
-          "score": 0.45,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.98,
-                "widthPt": 73.69,
-                "xPt": 60.91,
-                "yPt": 759.91
-              },
-              "text": "Kontoinhaber(in) ist"
-            }
-          ],
-          "text": "Kontoinhaber(in) ist"
-        },
-        {
           "distancePt": 10.12,
           "lineIndex": 55,
           "overlap": 1.0,
@@ -4598,6 +4621,31 @@
             }
           ],
           "text": "KG 1 - 01.25 - Stand September 2025"
+        },
+        {
+          "distancePt": 17.78,
+          "lineIndex": 51,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.98,
+            "widthPt": 73.69,
+            "xPt": 60.91,
+            "yPt": 759.91
+          },
+          "relation": "group-header",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.98,
+                "widthPt": 73.69,
+                "xPt": 60.91,
+                "yPt": 759.91
+              },
+              "text": "Kontoinhaber(in) ist"
+            }
+          ],
+          "text": "Kontoinhaber(in) ist"
         }
       ],
       "notes": null,
@@ -4640,6 +4688,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.1,
@@ -4758,6 +4807,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.1,
@@ -4876,6 +4926,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 0.51,
@@ -4994,6 +5045,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 9.31,
@@ -5121,6 +5173,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 14.9,
@@ -5248,6 +5301,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 14.9,
@@ -5375,6 +5429,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 9.31,
@@ -5502,6 +5557,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 29.15,
@@ -5629,6 +5685,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 34.74,
@@ -5731,6 +5788,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 34.74,
@@ -5833,6 +5891,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 29.15,
@@ -5960,6 +6019,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 122.06,
@@ -6087,6 +6147,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 54.58,
@@ -6155,6 +6216,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 54.58,
@@ -6223,6 +6285,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 48.99,
@@ -6350,6 +6413,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 68.84,
@@ -6477,6 +6541,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 74.43,
@@ -6545,6 +6610,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 74.43,
@@ -6613,6 +6679,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 68.84,
@@ -6740,6 +6807,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 88.68,
@@ -6867,6 +6935,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 94.27,
@@ -6935,6 +7004,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 94.27,
@@ -7003,6 +7073,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 88.68,
@@ -7130,6 +7201,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 9.31,
@@ -7266,6 +7338,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 14.89,
@@ -7384,6 +7457,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 14.89,
@@ -7502,6 +7576,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 9.31,
@@ -7629,6 +7704,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 9.31,
@@ -7731,6 +7807,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 29.15,
@@ -7867,6 +7944,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 34.73,
@@ -7985,6 +8063,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 34.73,
@@ -8103,6 +8182,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 29.15,
@@ -8230,6 +8310,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 29.15,
@@ -8332,6 +8413,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 49.0,
@@ -8468,6 +8550,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 221.83,
@@ -8561,6 +8644,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 221.83,
@@ -8654,6 +8738,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 49.0,
@@ -8756,6 +8841,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 49.0,
@@ -8858,6 +8944,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 68.84,
@@ -8985,6 +9072,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 74.42,
@@ -9078,6 +9166,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 74.42,
@@ -9171,6 +9260,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 68.84,
@@ -9273,6 +9363,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 68.84,
@@ -9375,6 +9466,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 88.68,
@@ -9511,6 +9603,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 94.26,
@@ -9579,6 +9672,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 94.26,
@@ -9647,6 +9741,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 88.68,
@@ -9749,6 +9844,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 88.68,
@@ -9851,6 +9947,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 1.7,
@@ -10005,6 +10102,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 1.7,
@@ -10137,8 +10235,8 @@
   "kind": "fex-de-field-ground-truth",
   "metricsCompatibility": {
     "excludedWidgetPolicy": "non-paper widgets are listed in excludedWidgets with a reason and are never scored",
-    "fieldCore": "id,type,pageIndex,rect,label,labelRequired map directly onto tools/metrics field GT fields",
-    "labelRequiredMeaning": "true for every accepted paper field; a null label with unverified verification marks a missing/unproven label instead of guessing",
+    "fieldCore": "id,type,pageIndex,rect,label,labelRequired,labelVerification map directly onto tools/metrics field GT fields",
+    "labelRequiredMeaning": "true for every accepted paper field; labelVerification=none marks a missing/unproven label instead of guessing, independent of the widget-geometry verification",
     "rect": "tools/corpus/manifest.schema.json#/$defs/rect (xPt,yPt,widthPt,heightPt, display points, top-left)",
     "typeExtension": "radio,choice are extra types; pushbutton widgets are excluded, never fields"
   },
@@ -10249,9 +10347,29 @@
       "writingLineCount": 1
     }
   ],
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "source": {
     "coordinateSpace": "page-display-points-top-left",
+    "determinismScope": {
+      "byteIdenticalRuns": 2,
+      "host": "Linux x86_64",
+      "note": "Byte determinism is verified only on this host with these tool versions; sorted keys, fixed rounding and no timestamps remove run-to-run variance. Other hosts or tool versions are not claimed.",
+      "pythonVersion": "3.14.8",
+      "toolVersions": [
+        {
+          "name": "qpdf",
+          "version": "qpdf version 12.4.2"
+        },
+        {
+          "name": "mutool",
+          "version": "mutool version 1.28.5"
+        },
+        {
+          "name": "pdfinfo",
+          "version": "26.10.0"
+        }
+      ]
+    },
     "evidence": [
       "acroform-qpdf-json",
       "acroform-widget-rect-qpdf-show-object",
@@ -10261,9 +10379,18 @@
       "pdfinfo-page-geometry"
     ],
     "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
-    "extractorVersion": "1.0.0",
+    "extractorVersion": "1.1.0",
     "generatedWithoutNetwork": true,
     "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
+    "sourceBinding": {
+      "acroFormFieldCount": 95,
+      "bindingNote": "This GT is valid only for the exact source PDF edition above. Applying it to another sha256 requires a documented correspondence entry; filename, template lineage or family similarity is not sufficient.",
+      "correspondence": [],
+      "kind": "exact-source-pdf-sha256",
+      "paperFieldCount": 92,
+      "sourcePdfLocalPath": "kindergeld/kindergeld-kg1-antrag.pdf",
+      "sourcePdfSha256": "53651bbe336039b6ca3852f1fa7288b4841349afd1978a4b91469fea15eaac43"
+    },
     "tools": [
       {
         "name": "qpdf",

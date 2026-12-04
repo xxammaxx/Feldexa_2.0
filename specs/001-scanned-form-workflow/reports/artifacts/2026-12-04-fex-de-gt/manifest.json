@@ -1,7 +1,7 @@
 {
   "containsPersonalData": false,
   "coordinateSpace": "page-display-points-top-left",
-  "extractorVersion": "1.0.0",
+  "extractorVersion": "1.1.0",
   "forms": [
     {
       "counts": {
@@ -50,6 +50,7 @@
         "excluded": {
           "calculation-helper": 0,
           "hidden": 0,
+          "out-of-page": 0,
           "pushbutton": 0,
           "screen-only": 0,
           "zero-size": 0
@@ -57,6 +58,11 @@
         "labelAmbiguous": 44,
         "labelAssigned": 188,
         "labelRequired": 235,
+        "labelVerification": {
+          "ambiguous": 44,
+          "none": 47,
+          "text-confirmed": 144
+        },
         "paperFieldCount": 235,
         "types": {
           "checkbox": 16,
@@ -101,6 +107,7 @@
         "excluded": {
           "calculation-helper": 0,
           "hidden": 0,
+          "out-of-page": 0,
           "pushbutton": 0,
           "screen-only": 0,
           "zero-size": 0
@@ -108,6 +115,11 @@
         "labelAmbiguous": 10,
         "labelAssigned": 44,
         "labelRequired": 44,
+        "labelVerification": {
+          "ambiguous": 10,
+          "none": 0,
+          "text-confirmed": 34
+        },
         "paperFieldCount": 44,
         "types": {
           "checkbox": 7,
@@ -161,6 +173,7 @@
         "excluded": {
           "calculation-helper": 0,
           "hidden": 0,
+          "out-of-page": 0,
           "pushbutton": 0,
           "screen-only": 0,
           "zero-size": 0
@@ -168,6 +181,11 @@
         "labelAmbiguous": 56,
         "labelAssigned": 152,
         "labelRequired": 154,
+        "labelVerification": {
+          "ambiguous": 56,
+          "none": 2,
+          "text-confirmed": 96
+        },
         "paperFieldCount": 154,
         "types": {
           "checkbox": 33,
@@ -220,6 +238,7 @@
         "excluded": {
           "calculation-helper": 0,
           "hidden": 0,
+          "out-of-page": 0,
           "pushbutton": 3,
           "screen-only": 0,
           "zero-size": 0
@@ -227,6 +246,11 @@
         "labelAmbiguous": 30,
         "labelAssigned": 92,
         "labelRequired": 92,
+        "labelVerification": {
+          "ambiguous": 30,
+          "none": 0,
+          "text-confirmed": 62
+        },
         "paperFieldCount": 92,
         "types": {
           "checkbox": 9,
@@ -285,13 +309,19 @@
         "excluded": {
           "calculation-helper": 0,
           "hidden": 0,
+          "out-of-page": 0,
           "pushbutton": 0,
           "screen-only": 0,
           "zero-size": 0
         },
-        "labelAmbiguous": 71,
+        "labelAmbiguous": 76,
         "labelAssigned": 152,
         "labelRequired": 156,
+        "labelVerification": {
+          "ambiguous": 76,
+          "none": 4,
+          "text-confirmed": 76
+        },
         "paperFieldCount": 156,
         "types": {
           "checkbox": 62,
@@ -360,6 +390,7 @@
         "excluded": {
           "calculation-helper": 0,
           "hidden": 0,
+          "out-of-page": 0,
           "pushbutton": 2,
           "screen-only": 0,
           "zero-size": 0
@@ -367,6 +398,11 @@
         "labelAmbiguous": 109,
         "labelAssigned": 370,
         "labelRequired": 385,
+        "labelVerification": {
+          "ambiguous": 109,
+          "none": 15,
+          "text-confirmed": 261
+        },
         "paperFieldCount": 385,
         "types": {
           "checkbox": 188,
@@ -391,7 +427,8 @@
     }
   ],
   "kind": "fex-de-gt-artifact-manifest",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
+  "splitPathPolicy": "each document must live under a directory equal to form.split; the only exception is the Wohngeld reference lane wohngeld/ for wohngeld-bayern-mietzuschuss",
   "totals": {
     "bySplit": {
       "development": 2,
@@ -401,6 +438,11 @@
     "fields": 1066,
     "forms": 6,
     "labelAssigned": 998,
+    "labelVerification": {
+      "ambiguous": 325,
+      "none": 68,
+      "text-confirmed": 673
+    },
     "verification": {
       "unverified": 20,
       "vector-only": 0,

@@ -20,6 +20,7 @@
     "excluded": {
       "calculation-helper": 0,
       "hidden": 0,
+      "out-of-page": 0,
       "pushbutton": 0,
       "screen-only": 0,
       "zero-size": 0
@@ -27,6 +28,11 @@
     "labelAmbiguous": 10,
     "labelAssigned": 44,
     "labelRequired": 44,
+    "labelVerification": {
+      "ambiguous": 10,
+      "none": 0,
+      "text-confirmed": 34
+    },
     "paperFieldCount": 44,
     "types": {
       "checkbox": 7,
@@ -51,6 +57,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.91,
@@ -169,6 +176,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.91,
@@ -287,6 +295,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 0.93,
@@ -405,6 +414,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 0.93,
@@ -523,6 +533,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.91,
@@ -641,6 +652,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.91,
@@ -759,6 +771,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 0.93,
@@ -873,11 +886,37 @@
       "fieldName": "chbxUHBVerheiratet",
       "group": "chbxUHBVerheiratet",
       "id": "p01-check-001",
-      "label": "8 Bitte kreuzen Sie diejenigen Angaben an, die auf die unter Abschnitt B angegebene Person zutreffen.",
+      "label": "Verheiratet oder verpartnert (nach dem Lebenspartnerschaftsgesetz), aber dauernd getrennt lebend",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 24,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 396.72,
+            "xPt": 75.0,
+            "yPt": 628.78
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 396.72,
+                "xPt": 75.0,
+                "yPt": 628.78
+              },
+              "text": "Verheiratet oder verpartnert (nach dem Lebenspartnerschaftsgesetz), aber dauernd getrennt lebend"
+            }
+          ],
+          "text": "Verheiratet oder verpartnert (nach dem Lebenspartnerschaftsgesetz), aber dauernd getrennt lebend"
+        },
         {
           "distancePt": 3.68,
           "lineIndex": 22,
@@ -927,31 +966,6 @@
             }
           ],
           "text": "C. Familiäre Situation"
-        },
-        {
-          "distancePt": 6.0,
-          "lineIndex": 24,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 9.29,
-            "widthPt": 396.72,
-            "xPt": 75.0,
-            "yPt": 628.78
-          },
-          "relation": "right",
-          "score": 0.51,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 9.29,
-                "widthPt": 396.72,
-                "xPt": 75.0,
-                "yPt": 628.78
-              },
-              "text": "Verheiratet oder verpartnert (nach dem Lebenspartnerschaftsgesetz), aber dauernd getrennt lebend"
-            }
-          ],
-          "text": "Verheiratet oder verpartnert (nach dem Lebenspartnerschaftsgesetz), aber dauernd getrennt lebend"
         }
       ],
       "notes": null,
@@ -983,6 +997,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 10.81,
@@ -1076,6 +1091,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 3.93,
@@ -1194,6 +1210,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 12.58,
@@ -1287,6 +1304,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 6.0,
@@ -1343,6 +1361,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 12.57,
@@ -1436,6 +1455,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 6.0,
@@ -1492,6 +1512,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.91,
@@ -1619,6 +1640,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.91,
@@ -1737,6 +1759,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 0.93,
@@ -1864,6 +1887,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 0.93,
@@ -1953,36 +1977,12 @@
       "fieldName": "chbxUHBEheVerstorben",
       "group": "chbxUHBEheVerstorben",
       "id": "p02-check-001",
-      "label": "13 Falls die nachfolgende Aussage zutrifft, kreuzen Sie diese bitte an.",
+      "label": "Die Person aus der (früheren) Ehe oder (früheren) eingetragenen Lebenspartnerschaft ist verstorben.",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
-        {
-          "distancePt": 3.72,
-          "lineIndex": 8,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 8.72,
-            "widthPt": 279.33,
-            "xPt": 57.0,
-            "yPt": 188.16
-          },
-          "relation": "group-header",
-          "score": 0.63,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 8.72,
-                "widthPt": 279.33,
-                "xPt": 57.0,
-                "yPt": 188.16
-              },
-              "text": "13 Falls die nachfolgende Aussage zutrifft, kreuzen Sie diese bitte an."
-            }
-          ],
-          "text": "13 Falls die nachfolgende Aussage zutrifft, kreuzen Sie diese bitte an."
-        },
         {
           "distancePt": 6.0,
           "lineIndex": 10,
@@ -2007,6 +2007,31 @@
             }
           ],
           "text": "Die Person aus der (früheren) Ehe oder (früheren) eingetragenen Lebenspartnerschaft ist verstorben."
+        },
+        {
+          "distancePt": 3.72,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 279.33,
+            "xPt": 57.0,
+            "yPt": 188.16
+          },
+          "relation": "group-header",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 279.33,
+                "xPt": 57.0,
+                "yPt": 188.16
+              },
+              "text": "13 Falls die nachfolgende Aussage zutrifft, kreuzen Sie diese bitte an."
+            }
+          ],
+          "text": "13 Falls die nachfolgende Aussage zutrifft, kreuzen Sie diese bitte an."
         },
         {
           "distancePt": 39.53,
@@ -2063,6 +2088,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.91,
@@ -2199,6 +2225,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.91,
@@ -2335,6 +2362,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.91,
@@ -2471,6 +2499,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.91,
@@ -2607,6 +2636,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.91,
@@ -2734,6 +2764,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 0.94,
@@ -2852,6 +2883,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 3.72,
@@ -2958,6 +2990,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 6.0,
@@ -3064,6 +3097,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 1.12,
@@ -3182,6 +3216,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 3.54,
@@ -3297,6 +3332,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 6.0,
@@ -3412,6 +3448,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 1.12,
@@ -3539,6 +3576,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 3.53,
@@ -3645,6 +3683,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 6.0,
@@ -3747,11 +3786,37 @@
       "fieldName": "chbxVertretungRechtsanwalt",
       "group": "chbxVertretungRechtsanwalt",
       "id": "p02-check-002",
-      "label": "Ja\nNein (weiter mit Abschnitt G)\n25 Bitte geben Sie an, durch wen Sie vertreten werden.",
+      "label": "Rechtsanwältin/Rechtsanwalt",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 43,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.3,
+            "widthPt": 119.3,
+            "xPt": 75.0,
+            "yPt": 701.25
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.3,
+                "widthPt": 119.3,
+                "xPt": 75.0,
+                "yPt": 701.25
+              },
+              "text": "Rechtsanwältin/Rechtsanwalt"
+            }
+          ],
+          "text": "Rechtsanwältin/Rechtsanwalt"
+        },
         {
           "distancePt": 3.72,
           "lineIndex": 41,
@@ -3794,31 +3859,6 @@
             }
           ],
           "text": "Ja\nNein (weiter mit Abschnitt G)\n25 Bitte geben Sie an, durch wen Sie vertreten werden."
-        },
-        {
-          "distancePt": 6.0,
-          "lineIndex": 43,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.3,
-            "widthPt": 119.3,
-            "xPt": 75.0,
-            "yPt": 701.25
-          },
-          "relation": "right",
-          "score": 0.51,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.3,
-                "widthPt": 119.3,
-                "xPt": 75.0,
-                "yPt": 701.25
-              },
-              "text": "Rechtsanwältin/Rechtsanwalt"
-            }
-          ],
-          "text": "Rechtsanwältin/Rechtsanwalt"
         },
         {
           "distancePt": 54.53,
@@ -3875,6 +3915,7 @@
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
       "labels": [
         {
           "distancePt": 6.0,
@@ -3974,6 +4015,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 6.0,
@@ -4073,6 +4115,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 1.12,
@@ -4191,6 +4234,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.91,
@@ -4309,6 +4353,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.91,
@@ -4377,6 +4422,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.91,
@@ -4445,6 +4491,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.91,
@@ -4513,6 +4560,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 1.12,
@@ -4631,6 +4679,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.92,
@@ -4758,6 +4807,7 @@
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.91,
@@ -4865,8 +4915,8 @@
   "kind": "fex-de-field-ground-truth",
   "metricsCompatibility": {
     "excludedWidgetPolicy": "non-paper widgets are listed in excludedWidgets with a reason and are never scored",
-    "fieldCore": "id,type,pageIndex,rect,label,labelRequired map directly onto tools/metrics field GT fields",
-    "labelRequiredMeaning": "true for every accepted paper field; a null label with unverified verification marks a missing/unproven label instead of guessing",
+    "fieldCore": "id,type,pageIndex,rect,label,labelRequired,labelVerification map directly onto tools/metrics field GT fields",
+    "labelRequiredMeaning": "true for every accepted paper field; labelVerification=none marks a missing/unproven label instead of guessing, independent of the widget-geometry verification",
     "rect": "tools/corpus/manifest.schema.json#/$defs/rect (xPt,yPt,widthPt,heightPt, display points, top-left)",
     "typeExtension": "radio,choice are extra types; pushbutton widgets are excluded, never fields"
   },
@@ -4935,9 +4985,29 @@
       "writingLineCount": 1
     }
   ],
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "source": {
     "coordinateSpace": "page-display-points-top-left",
+    "determinismScope": {
+      "byteIdenticalRuns": 2,
+      "host": "Linux x86_64",
+      "note": "Byte determinism is verified only on this host with these tool versions; sorted keys, fixed rounding and no timestamps remove run-to-run variance. Other hosts or tool versions are not claimed.",
+      "pythonVersion": "3.14.8",
+      "toolVersions": [
+        {
+          "name": "qpdf",
+          "version": "qpdf version 12.4.2"
+        },
+        {
+          "name": "mutool",
+          "version": "mutool version 1.28.5"
+        },
+        {
+          "name": "pdfinfo",
+          "version": "26.10.0"
+        }
+      ]
+    },
     "evidence": [
       "acroform-qpdf-json",
       "acroform-widget-rect-qpdf-show-object",
@@ -4947,9 +5017,18 @@
       "pdfinfo-page-geometry"
     ],
     "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
-    "extractorVersion": "1.0.0",
+    "extractorVersion": "1.1.0",
     "generatedWithoutNetwork": true,
     "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
+    "sourceBinding": {
+      "acroFormFieldCount": 44,
+      "bindingNote": "This GT is valid only for the exact source PDF edition above. Applying it to another sha256 requires a documented correspondence entry; filename, template lineage or family similarity is not sufficient.",
+      "correspondence": [],
+      "kind": "exact-source-pdf-sha256",
+      "paperFieldCount": 44,
+      "sourcePdfLocalPath": "buergergeld/buergergeld-anlage-uh1.pdf",
+      "sourcePdfSha256": "3bc7d4141d154fc4d3b1b3966bb2e88387c68e9198be08d89007fe16c398feb0"
+    },
     "tools": [
       {
         "name": "qpdf",
