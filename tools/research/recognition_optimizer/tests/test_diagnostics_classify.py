@@ -383,25 +383,66 @@ class GeometryTest(_FixtureCase):
 
 
 class GroundTruthDefectTest(_FixtureCase):
-    def test_no_reference_label(self):
+    def test_missing_reference_label_is_a_product_label_error(self):
         report = self.classify(
             [_gt_field("a", None)], [_pred("p", "Betrag")]
         )
         finding = self.one(report, gt_id="a")
-        self.assertEqual(finding.primary_class, "gt_reference_defect")
-        self.assertEqual(finding.signals["reference"], "no_reference_label")
+        self.assertEqual(finding.primary_class, "wrong_label")
+        self.assertIn("wrong_label", finding.classes)
+        self.assertNotIn("gt_reference_defect", finding.classes)
+        self.assertEqual(finding.signals["reference"], "label_missing")
         self.assertEqual(report.reference_quality["missingLabels"], 1)
 
-    def test_unverified_reference_on_matched_pair(self):
+    def test_unverified_reference_on_matched_pair_is_not_a_defect(self):
         report = self.classify(
             [_gt_field("a", "Betrag", verification="unverified")],
             [_pred("p", "Name")],
         )
         finding = self.one(report, gt_id="a")
-        self.assertEqual(finding.primary_class, "gt_reference_defect")
+        self.assertEqual(finding.primary_class, "wrong_label")
         self.assertIn("wrong_label", finding.classes)
-        self.assertIn("gt_reference_defect", finding.classes)
-        self.assertEqual(finding.signals["reference"], "unverified_reference")
+        self.assertNotIn("gt_reference_defect", finding.classes)
+        self.assertEqual(finding.signals["referenceVerification"], "unverified")
+
+    def test_unverified_matching_label_produces_no_finding(self):
+        report = self.classify(
+            [_gt_field("a", "Betrag", verification="unverified")],
+            [_pred("p", "Betrag")],
+        )
+        self.assertEqual(report.findings, ())
+
+    def test_fragment_span_is_not_an_alternate_candidate(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "gt.json"
+            path.write_text(
+                json.dumps(
+                    {
+                        "fields": [
+                            {
+                                "id": "a",
+                                "label": "Geburtsdatum,\nGeburtsort",
+                                "labelAmbiguous": True,
+                                "verification": "widget-rect+text-confirmed",
+                                "labels": [
+                                    {
+                                        "text": "Geburtsdatum,\nGeburtsort",
+                                        "spans": [
+                                            {"text": "Geburtsdatum,"},
+                                            {"text": "Geburtsort"},
+                                        ],
+                                    }
+                                ],
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            extras = load_reference_extras(path)
+        self.assertEqual(
+            extras["a"].candidate_labels, ("Geburtsdatum,\nGeburtsort",)
+        )
 
     def test_alternate_candidate_is_a_reference_defect(self):
         report = self.classify(
@@ -420,23 +461,40 @@ class GroundTruthDefectTest(_FixtureCase):
         self.assertIn("wrong_label", finding.classes)
         self.assertEqual(finding.signals["reference"], "alternate_candidate")
 
-    def test_unverified_reference_on_unmatched_gt(self):
+    def test_truncated_gt_label_with_complete_candidate_is_reference_defect(self):
+        report = self.classify(
+            [
+                _gt_field(
+                    "a",
+                    "Staatsange-",
+                    label_ambiguous=True,
+                    candidates=("Staatsange-", "Staatsangeh\u00f6rigkeit"),
+                )
+            ],
+            [_pred("p", "Staatsangeh\u00f6rigkeit")],
+        )
+        finding = self.one(report, gt_id="a")
+        self.assertEqual(finding.primary_class, "gt_reference_defect")
+        self.assertIn("wrong_label", finding.classes)
+
+    def test_unverified_reference_on_unmatched_gt_is_geometry(self):
         report = self.classify(
             [_gt_field("a", "Betrag", verification="unverified")], []
         )
         finding = self.one(report, gt_id="a", kind="unmatched_gt")
-        self.assertEqual(finding.primary_class, "gt_reference_defect")
-        self.assertEqual(finding.signals["reference"], "unverified_reference")
+        self.assertEqual(finding.primary_class, "field_geometry")
+        self.assertNotIn("gt_reference_defect", finding.classes)
+        self.assertEqual(finding.signals["geometry"], "no_candidate")
 
-    def test_reference_defect_outranks_image_quality(self):
+    def test_unverified_reference_does_not_outrank_image_quality(self):
         report = self.classify(
             [_gt_field("a", "Betrag", verification="unverified")],
             [_pred("p", "Name", evidence={"contrast": "low"})],
         )
         finding = self.one(report, gt_id="a")
-        self.assertEqual(finding.primary_class, "gt_reference_defect")
+        self.assertEqual(finding.primary_class, "image_quality")
         self.assertIn("image_quality", finding.classes)
-        self.assertIn("gt_reference_defect", finding.classes)
+        self.assertNotIn("gt_reference_defect", finding.classes)
 
 
 class PrimaryPriorityTest(_FixtureCase):
@@ -619,7 +677,7 @@ class DeterminismAndShapeTest(_FixtureCase):
 
 
 class ReferenceExtrasTest(_FixtureCase):
-    def test_labels_and_spans_become_candidates(self):
+    def test_complete_label_texts_become_candidates(self):
         path = self.dir / "gt-extras.json"
         path.write_text(
             json.dumps(
@@ -645,7 +703,7 @@ class ReferenceExtrasTest(_FixtureCase):
         self.assertTrue(extra.label_ambiguous)
         self.assertEqual(extra.label_verification, "ambiguous")
         self.assertEqual(extra.verification, "verified")
-        self.assertEqual(extra.candidate_labels, ("Miete", "Mietzuschuss"))
+        self.assertEqual(extra.candidate_labels, ("Miete",))
 
     def test_empty_extras_file_returns_empty_map(self):
         path = self.dir / "gt-empty.json"

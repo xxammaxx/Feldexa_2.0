@@ -52,8 +52,8 @@ from pathlib import Path
 from typing import Any, Iterable
 
 SCHEMA_VERSION = "1.1.0"
-EXTRACTOR_VERSION = "1.1.0"
-ARTIFACT_MANIFEST_VERSION = "1.1.0"
+EXTRACTOR_VERSION = "1.2.0"
+ARTIFACT_MANIFEST_VERSION = "1.2.0"
 KIND = "fex-de-field-ground-truth"
 REQUIRED_TOOLS = ("qpdf", "mutool", "pdfinfo")
 PAGE_BOUND_TOLERANCE = 0.01
@@ -535,8 +535,15 @@ def _label_candidate(
 def label_candidates(
     widget: tuple[float, float, float, float],
     runs: list[dict[str, Any]],
+    *,
+    row_caption_radius: float | None = None,
 ) -> list[dict[str, Any]]:
-    """Build geometric label candidates (left/above/inside/right/below)."""
+    """Build geometric label candidates (left/above/inside/right/below).
+
+    ``row_caption_radius`` widens the accepted same-row left/right distance.
+    It is used as a fallback for a field that has no label at all, so that a
+    visible caption printed beside its box is still accepted.
+    """
     wx0, wy0, wx1, wy1 = widget
     ww = wx1 - wx0
     wh = wy1 - wy0
@@ -552,12 +559,18 @@ def label_candidates(
         same_row = oy >= 0.45 * min(wh, rh) and wh > 0
         left_gap = wx0 - x1
         if x1 <= wx0 + 1.5 and same_row:
-            if left_gap <= max(20.0, 0.55 * wh + 8.0):
+            left_limit = max(20.0, 0.55 * wh + 8.0)
+            if row_caption_radius is not None:
+                left_limit = max(left_limit, row_caption_radius)
+            if left_gap <= left_limit:
                 score = 0.95 / (1.0 + max(0.0, left_gap) / 8.0)
                 candidates.append(("left", run, max(0.0, left_gap), score, 1.0, None))
         right_gap = x0 - wx1
         if x0 >= wx1 - 1.5 and same_row:
-            if right_gap <= max(8.0, 0.25 * wh + 4.0):
+            right_limit = max(8.0, 0.25 * wh + 4.0)
+            if row_caption_radius is not None:
+                right_limit = max(right_limit, row_caption_radius)
+            if right_gap <= right_limit:
                 score = 0.90 / (1.0 + max(0.0, right_gap) / 8.0)
                 candidates.append(("right", run, max(0.0, right_gap), score, 1.0, None))
         above_gap = wy0 - y1
@@ -618,6 +631,123 @@ def attach_group_headers(
                 candidates[index] = ("group-header", run, distance, score * 0.70, overlap, spans)
 
 
+def claim_option_captions(
+    types: list[str],
+    per_field: list[list[dict[str, Any]]],
+    *,
+    radius: float = 20.0,
+) -> None:
+    """Give a same-row run to the option square it is the caption of.
+
+    Official forms print an option caption to the right of its tick box. The
+    same run is also geometrically a left candidate of the next box in the
+    row. Without ownership, the next box can capture its neighbour's caption
+    (systematic in the paired Geschlecht options). A run that is a right
+    caption of one option is therefore removed from the left candidates of
+    every other option.
+    """
+    claimed: set[tuple[int, tuple[float, ...]]] = set()
+    for gt_type, candidates in zip(types, per_field):
+        if gt_type not in ("checkbox", "radio"):
+            continue
+        for relation, run, distance, _score, _overlap, _spans in candidates:
+            if relation == "right" and distance <= radius:
+                claimed.add(_run_key(run))
+    if not claimed:
+        return
+    for gt_type, candidates in zip(types, per_field):
+        if gt_type not in ("checkbox", "radio"):
+            continue
+        candidates[:] = [
+            candidate
+            for candidate in candidates
+            if not (
+                candidate[0] == "left" and _run_key(candidate[1]) in claimed
+            )
+        ]
+
+
+def contiguous_header_block(
+    headers: list[dict[str, Any]],
+    anchor: dict[str, Any],
+    *,
+    max_lines: int = 4,
+) -> list[dict[str, Any]]:
+    """Return the stacked printed header block around ``anchor``.
+
+    Only lines that touch the anchor (gap at most 1.7 line heights) are part
+    of the same block, and at most four lines are joined. A dense page column
+    or a section title far above the field is never pulled in.
+    """
+    x0 = anchor[1]["rect"][0]
+    column = [
+        candidate
+        for candidate in headers
+        if abs(candidate[1]["rect"][0] - x0) <= 6.0
+    ]
+    column.sort(key=lambda candidate: candidate[1]["rect"][1])
+    index = column.index(anchor)
+    anchor_rect = anchor[1]["rect"]
+    line_height = max(1.0, anchor_rect[3] - anchor_rect[1])
+    block = [anchor]
+    top = anchor_rect[1]
+    bottom = anchor_rect[3]
+    cursor = index - 1
+    while cursor >= 0 and len(block) < max_lines:
+        previous = column[cursor]
+        previous_rect = previous[1]["rect"]
+        if top - previous_rect[3] > 1.7 * line_height:
+            break
+        block.insert(0, previous)
+        top = previous_rect[1]
+        cursor -= 1
+    cursor = index + 1
+    while cursor < len(column) and len(block) < max_lines:
+        following = column[cursor]
+        following_rect = following[1]["rect"]
+        if following_rect[1] - bottom > 1.7 * line_height:
+            break
+        block.append(following)
+        bottom = following_rect[3]
+        cursor += 1
+    return block
+
+
+def option_subheader_keys(
+    types: list[str],
+    per_field: list[list[dict[str, Any]]],
+    rects: list[dict[str, Any]],
+    *,
+    max_distance: float = 35.0,
+) -> set[tuple[int, tuple[float, ...]]]:
+    """Return runs that are a header of an option control in this column.
+
+    Such a run labels the tick-box rows below it. A free-text cell in the same
+    column belongs to the column header above that control sub-header, not to
+    the sub-header itself (Wohngeld ``Familienstand`` vs ``Geschlecht``).
+    The run must actually sit over the option widget; a header elsewhere on
+    the page is not a sub-header of this control.
+    """
+    keys: set[tuple[int, tuple[float, ...]]] = set()
+    for gt_type, candidates, rect in zip(types, per_field, rects):
+        if gt_type not in ("checkbox", "radio"):
+            continue
+        wx0 = rect["xPt"]
+        wx1 = wx0 + rect["widthPt"]
+        for relation, run, distance, _score, _row_overlap, _spans in candidates:
+            if relation not in ("above", "group-header") or distance > max_distance:
+                continue
+            x0, _y0, x1, _y1 = run["rect"]
+            # A column sub-header is a short caption over the box, not a wide
+            # paragraph or section title that happens to cross the column.
+            if x1 - x0 > 160.0 or abs(x0 - wx0) > 40.0:
+                continue
+            overlap = _overlap(x0, x1, wx0, wx1)
+            if overlap >= 0.3 * min(x1 - x0, wx1 - wx0):
+                keys.add(_run_key(run))
+    return keys
+
+
 def _run_key(run: dict[str, Any]) -> tuple[int, tuple[float, ...]]:
     return (run["lineIndex"], tuple(round(v, 2) for v in run["rect"]))
 
@@ -627,9 +757,12 @@ def extend_multiline(
     runs: list[dict[str, Any]],
     reserved: set[tuple[int, tuple[float, ...]]] | None = None,
 ) -> dict[str, Any]:
-    """Prepend up to two stacked lines that continue the same label block."""
-    if candidate["relation"] not in ("above", "group-header"):
-        return candidate
+    """Join stacked lines that continue the same label block.
+
+    Above/header candidates may prepend up to two lines above the base line;
+    every relation may append a hyphenated continuation below it.
+    """
+    allow_prepend = candidate["relation"] in ("above", "group-header")
     rect = _rect_tuple(candidate["rect"])
     spans = list(candidate["spans"])
     line_height = max(1.0, rect[3] - rect[1])
@@ -637,7 +770,7 @@ def extend_multiline(
     base_size = float(candidate.get("_fontSize", 0.0))
     current_top = rect[1]
     used = {candidate["lineIndex"]}
-    for _ in range(2):
+    for _ in range(2 if allow_prepend else 0):
         best = None
         for run in runs:
             if run["lineIndex"] in used or not _has_letters(run["text"]):
@@ -667,6 +800,42 @@ def extend_multiline(
         spans.insert(0, {"text": run["text"], "rect": _rect_dict(*run["rect"])})
         used.add(run["lineIndex"])
         current_top = run["rect"][1]
+    # A truncated header often ends with a hyphen and continues below
+    # ("Staatsange-" + "hörigkeit"). Join that continuation line.
+    while True:
+        last = spans[-1]
+        tail = last["text"].rstrip()
+        # Only a word broken at the margin joins: a soft hyphen or a hyphen
+        # directly after a letter. A spaced dash in a title is not a
+        # continuation cue.
+        if not (tail.endswith("\u00ad") or re.search(r"[^\s]-$", tail)):
+            break
+        last_rect = _rect_tuple(last["rect"])
+        continuation = None
+        for run in runs:
+            if run["lineIndex"] in used or not _has_letters(run["text"]):
+                continue
+            if reserved and _run_key(run) in reserved:
+                continue
+            x0, y0, x1, y1 = run["rect"]
+            gap = y0 - last_rect[3]
+            if gap < -1.0 or gap > 1.7 * line_height:
+                continue
+            if not run["text"].lstrip()[:1].islower():
+                continue
+            if base_size and abs(run["fontSize"] - base_size) > 1.5:
+                continue
+            overlap = _overlap(x0, x1, last_rect[0], last_rect[2])
+            if overlap < 0.6 * min(x1 - x0, last_rect[2] - last_rect[0]):
+                continue
+            if continuation is None or y0 < continuation[1][1]:
+                continuation = (run, run["rect"])
+        if continuation is None:
+            break
+        run = continuation[0]
+        spans.append({"text": run["text"], "rect": _rect_dict(*run["rect"])})
+        used.add(run["lineIndex"])
+        line_height = max(1.0, run["rect"][3] - run["rect"][1])
     if len(spans) > 1:
         candidate = dict(candidate)
         candidate["text"] = "\n".join(span["text"] for span in spans)
@@ -686,6 +855,7 @@ def choose_label(
     *,
     reserved: set[tuple[int, tuple[float, ...]]] | None = None,
     prefer_same_row: bool = False,
+    topmost_header: bool = False,
 ) -> tuple[dict[str, Any] | None, list[dict[str, Any]], bool]:
     """Pick the label candidate and keep other candidates visible.
 
@@ -704,7 +874,22 @@ def choose_label(
             reserved,
         )
         ranked.append(candidate)
-    if prefer_same_row:
+    if topmost_header:
+        # A stacked column header is read from its first line. The nearest
+        # subsections below it may belong to another control (the tick-box
+        # sub-header inside a column); the topmost header block names the
+        # whole column. Longer candidates at the same top line are the full
+        # multi-line header.
+        ranked.sort(
+            key=lambda item: (
+                item["rect"]["yPt"],
+                -len(item["spans"]),
+                -len(item["text"]),
+                item["text"],
+                item["lineIndex"],
+            )
+        )
+    elif prefer_same_row:
         ranked.sort(
             key=lambda item: (
                 0
@@ -722,7 +907,11 @@ def choose_label(
     for item in trimmed:
         item.pop("_run", None)
         item.pop("_fontSize", None)
-    chosen = trimmed[0] if trimmed and trimmed[0]["score"] >= LABEL_MIN_SCORE else None
+    chosen = (
+        trimmed[0]
+        if trimmed and (topmost_header or trimmed[0]["score"] >= LABEL_MIN_SCORE)
+        else None
+    )
     ambiguous = False
     if chosen is not None:
         # Any visible competitor can make the choice ambiguous, not only the
@@ -1038,23 +1227,93 @@ def extract_document(
         for widget in page_items:
             widget["_candidates"] = label_candidates(_rect_tuple(widget["rect"]), runs)
         attach_group_headers([widget["_candidates"] for widget in page_items])
+        page_types = [widget["gtType"] for widget in page_items]
+        per_field = [widget["_candidates"] for widget in page_items]
+        claim_option_captions(page_types, per_field)
+        option_subheaders = option_subheader_keys(
+            page_types, per_field, [widget["rect"] for widget in page_items]
+        )
+        option_caption_keys: set[tuple[int, tuple[float, ...]]] = set()
+        for widget, gt_type in zip(page_items, page_types):
+            if gt_type not in ("checkbox", "radio"):
+                continue
+            for relation, run, distance, _score, _row_overlap, _spans in widget["_candidates"]:
+                if relation in ("left", "right", "inside") and distance <= 20.0:
+                    option_caption_keys.add(_run_key(run))
         # Tick-box option labels are reserved so the same printed option word
         # cannot become the label of a neighbouring text cell.
         reserved: set[tuple[int, tuple[float, ...]]] = set()
         for widget in page_items:
             if widget["gtType"] not in ("checkbox", "radio"):
                 continue
-            for relation, run, distance, _score, _overlap, _spans in widget["_candidates"]:
+            for relation, run, distance, _score, _row_overlap, _spans in widget["_candidates"]:
                 if relation in ("left", "right") and distance <= 12.0:
                     reserved.add(_run_key(run))
         for widget in page_items:
             blocked = reserved if widget["gtType"] not in ("checkbox", "radio") else None
+            candidates = widget["_candidates"]
+            topmost_header = False
+            if widget["gtType"] not in ("checkbox", "radio"):
+                headers = [
+                    candidate
+                    for candidate in candidates
+                    if candidate[0] in ("above", "group-header")
+                    and _run_key(candidate[1]) not in option_caption_keys
+                ]
+                if headers:
+                    # The label block that governs this cell is the one whose
+                    # nearest line is closest to the cell.
+                    anchor = min(
+                        headers,
+                        key=lambda candidate: (
+                            candidate[2],
+                            -candidate[3],
+                            candidate[1]["text"],
+                        ),
+                    )
+                    block = contiguous_header_block(headers, anchor)
+                    subheader_y = [
+                        candidate[1]["rect"][1]
+                        for candidate in block
+                        if _run_key(candidate[1]) in option_subheaders
+                    ]
+                    if subheader_y:
+                        lowest_subheader = max(subheader_y)
+                        stack = [
+                            candidate
+                            for candidate in block
+                            if _run_key(candidate[1]) not in option_subheaders
+                        ]
+                        if stack and any(
+                            candidate[1]["rect"][1] < lowest_subheader - 1.0
+                            for candidate in stack
+                        ):
+                            candidates = stack
+                            topmost_header = True
+
             chosen, trimmed, ambiguous = choose_label(
-                widget["_candidates"],
+                candidates,
                 runs,
                 reserved=blocked,
-                prefer_same_row=widget["gtType"] == "checkbox",
+                prefer_same_row=widget["gtType"] in ("checkbox", "radio"),
+                topmost_header=topmost_header,
             )
+            if chosen is None and widget["gtType"] in ("checkbox", "radio"):
+                # A visible caption beside a box the extractor otherwise left
+                # unlabelled: accept a wider same-row distance, right first.
+                relaxed = [
+                    candidate
+                    for candidate in label_candidates(
+                        _rect_tuple(widget["rect"]),
+                        runs,
+                        row_caption_radius=24.0,
+                    )
+                    if candidate[0] in ("left", "right")
+                ]
+                if relaxed:
+                    chosen, trimmed, ambiguous = choose_label(
+                        relaxed, runs, prefer_same_row=True
+                    )
             if chosen is None:
                 label_verification = "none"
             elif ambiguous:

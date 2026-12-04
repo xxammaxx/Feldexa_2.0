@@ -10,8 +10,10 @@ additional class that the deterministic evidence supports:
 
 Evidence is geometric and symbolic only: rectangles, IoU, type, normalized
 text and the reference flags. Product predictions are never treated as ground
-truth; a ground-truth field with an unverified rectangle or an ambiguous label
-is reported as a reference defect instead of being scored against the product.
+truth. A ground-truth field with an unverified rectangle or a missing label is
+reported as a reference limitation (``referenceQuality`` and a signal), never as
+a wrong reference value; only a complete alternate candidate or a provably
+wrong GT value is ``gt_reference_defect``.
 """
 from __future__ import annotations
 
@@ -176,11 +178,11 @@ def load_reference_extras(path: str | Path) -> dict[str, ReferenceExtra]:
     for raw in data.get("fields", []):
         texts: set[str] = set()
         for label in raw.get("labels") or []:
+            # Only complete candidate labels count. A span is often a
+            # first/last-line fragment and must not become an "alternate
+            # candidate" that hides a product label error.
             if label.get("text"):
                 texts.add(str(label["text"]))
-            for span in label.get("spans") or []:
-                if span.get("text"):
-                    texts.add(str(span["text"]))
         extras[str(raw["id"])] = ReferenceExtra(
             label_ambiguous=bool(raw.get("labelAmbiguous", False)),
             label_verification=str(raw.get("labelVerification", "none")),
@@ -265,8 +267,11 @@ def _label_classes(
 
     if gt.label is None:
         if claim_fold:
-            classes.append("gt_reference_defect")
-            signals["reference"] = "no_reference_label"
+            # No GT label is a reference limitation, not a provably wrong GT
+            # value. The product claim is unsupported, so it is a product
+            # label error.
+            classes.append("wrong_label")
+            signals["reference"] = "label_missing"
         return classes, signals
 
     if not claim_fold:
@@ -315,8 +320,8 @@ def _label_classes(
         signals["reference"] = "alternate_candidate"
 
     if extra.verification == "unverified":
-        classes.append("gt_reference_defect")
-        signals["reference"] = "unverified_reference"
+        # A verification status is not a wrong reference value.
+        signals["referenceVerification"] = "unverified"
     return classes, signals
 
 
@@ -417,9 +422,9 @@ def classify(
             signals["gtType"] = field.field_type
             signals["predictionType"] = pred.field_type
         if field.label is None and bool(claim_fold):
-            if "gt_reference_defect" not in classes:
-                classes.append("gt_reference_defect")
-                signals["reference"] = "no_reference_label"
+            if "wrong_label" not in classes:
+                classes.append("wrong_label")
+            signals["reference"] = "label_missing"
         if not classes:
             classes = ["wrong_label"]
         if field.page_index in quality:
@@ -451,9 +456,6 @@ def classify(
         if field.page_index in quality:
             classes.append("image_quality")
             signals["imageQuality"] = quality[field.page_index]
-        elif extra.verification == "unverified":
-            classes.append("gt_reference_defect")
-            signals["reference"] = "unverified_reference"
         elif best_iou >= iou_threshold * 0.4:
             classes.append("field_geometry")
             signals["geometry"] = "near_miss_iou"

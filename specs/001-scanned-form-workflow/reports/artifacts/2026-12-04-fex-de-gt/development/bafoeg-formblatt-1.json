@@ -50,13 +50,13 @@
       "screen-only": 0,
       "zero-size": 0
     },
-    "labelAmbiguous": 44,
+    "labelAmbiguous": 43,
     "labelAssigned": 188,
     "labelRequired": 235,
     "labelVerification": {
-      "ambiguous": 44,
+      "ambiguous": 43,
       "none": 47,
-      "text-confirmed": 144
+      "text-confirmed": 145
     },
     "paperFieldCount": 235,
     "types": {
@@ -608,31 +608,6 @@
             }
           ],
           "text": "nein"
-        },
-        {
-          "distancePt": 13.37,
-          "lineIndex": 27,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.41,
-            "widthPt": 6.22,
-            "xPt": 340.16,
-            "yPt": 349.47
-          },
-          "relation": "left",
-          "score": 0.36,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.41,
-                "widthPt": 6.22,
-                "xPt": 340.16,
-                "yPt": 349.47
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
         }
       ],
       "notes": null,
@@ -769,31 +744,6 @@
             }
           ],
           "text": "nein"
-        },
-        {
-          "distancePt": 14.35,
-          "lineIndex": 26,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.41,
-            "widthPt": 6.22,
-            "xPt": 340.16,
-            "yPt": 364.35
-          },
-          "relation": "left",
-          "score": 0.34,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.41,
-                "widthPt": 6.22,
-                "xPt": 340.16,
-                "yPt": 364.35
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
         }
       ],
       "notes": null,
@@ -3113,31 +3063,6 @@
             }
           ],
           "text": "nein"
-        },
-        {
-          "distancePt": 13.58,
-          "lineIndex": 64,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.41,
-            "widthPt": 6.22,
-            "xPt": 340.16,
-            "yPt": 703.89
-          },
-          "relation": "left",
-          "score": 0.35,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.41,
-                "widthPt": 6.22,
-                "xPt": 340.16,
-                "yPt": 703.89
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
         }
       ],
       "notes": null,
@@ -3299,31 +3224,6 @@
             }
           ],
           "text": "nein"
-        },
-        {
-          "distancePt": 13.58,
-          "lineIndex": 65,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.41,
-            "widthPt": 6.22,
-            "xPt": 340.16,
-            "yPt": 722.05
-          },
-          "relation": "left",
-          "score": 0.35,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.41,
-                "widthPt": 6.22,
-                "xPt": 340.16,
-                "yPt": 722.05
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
         }
       ],
       "notes": null,
@@ -4924,31 +4824,6 @@
           "text": "die von mir bevollmächtigte Person"
         },
         {
-          "distancePt": 9.28,
-          "lineIndex": 11,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.51,
-            "widthPt": 103.6,
-            "xPt": 70.87,
-            "yPt": 192.4
-          },
-          "relation": "left",
-          "score": 0.44,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.51,
-                "widthPt": 103.6,
-                "xPt": 70.87,
-                "yPt": 192.4
-              },
-              "text": "meine/-n Sorgeberechtigte/-n"
-            }
-          ],
-          "text": "meine/-n Sorgeberechtigte/-n"
-        },
-        {
           "distancePt": 38.81,
           "lineIndex": 4,
           "overlap": 1.0,
@@ -5600,7 +5475,7 @@
       "fieldName": "Krankenversicherung",
       "group": "Krankenversicherung",
       "id": "p02-radio-007",
-      "label": "gesetzlich familien­",
+      "label": "gesetzlich familien­\nversichert",
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
@@ -5611,7 +5486,7 @@
           "lineIndex": 31,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.51,
+            "heightPt": 15.52,
             "widthPt": 67.74,
             "xPt": 242.36,
             "yPt": 346.14
@@ -5627,34 +5502,18 @@
                 "yPt": 346.14
               },
               "text": "gesetzlich familien­"
-            }
-          ],
-          "text": "gesetzlich familien­"
-        },
-        {
-          "distancePt": 14.4,
-          "lineIndex": 43,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 8.14,
-            "widthPt": 218.8,
-            "xPt": 56.69,
-            "yPt": 323.46
-          },
-          "relation": "group-header",
-          "score": 0.48,
-          "spans": [
+            },
             {
               "rect": {
-                "heightPt": 8.14,
-                "widthPt": 218.8,
-                "xPt": 56.69,
-                "yPt": 323.46
+                "heightPt": 5.82,
+                "widthPt": 34.67,
+                "xPt": 242.36,
+                "yPt": 355.84
               },
-              "text": "KRANKEN- UND PFLEGEVERSICHERUNG"
+              "text": "versichert"
             }
           ],
-          "text": "KRANKEN- UND PFLEGEVERSICHERUNG"
+          "text": "gesetzlich familien­\nversichert"
         },
         {
           "distancePt": 13.11,
@@ -5680,6 +5539,31 @@
             }
           ],
           "text": "Krankenversicherung: Ich bin während der"
+        },
+        {
+          "distancePt": 14.4,
+          "lineIndex": 43,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.14,
+            "widthPt": 218.8,
+            "xPt": 56.69,
+            "yPt": 323.46
+          },
+          "relation": "group-header",
+          "score": 0.48,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.14,
+                "widthPt": 218.8,
+                "xPt": 56.69,
+                "yPt": 323.46
+              },
+              "text": "KRANKEN- UND PFLEGEVERSICHERUNG"
+            }
+          ],
+          "text": "KRANKEN- UND PFLEGEVERSICHERUNG"
         }
       ],
       "notes": null,
@@ -5718,18 +5602,18 @@
       "fieldName": "Krankenversicherung",
       "group": "Krankenversicherung",
       "id": "p02-radio-008",
-      "label": "studentisch gesetz­",
-      "labelAmbiguous": true,
+      "label": "studentisch gesetz­\nlich versichert",
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.22,
           "lineIndex": 35,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.41,
+            "heightPt": 15.42,
             "widthPt": 68.31,
             "xPt": 328.54,
             "yPt": 346.24
@@ -5745,34 +5629,18 @@
                 "yPt": 346.24
               },
               "text": "studentisch gesetz­"
-            }
-          ],
-          "text": "studentisch gesetz­"
-        },
-        {
-          "distancePt": 4.88,
-          "lineIndex": 31,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.51,
-            "widthPt": 67.74,
-            "xPt": 242.36,
-            "yPt": 346.14
-          },
-          "relation": "left",
-          "score": 0.59,
-          "spans": [
+            },
             {
               "rect": {
-                "heightPt": 7.51,
-                "widthPt": 67.74,
-                "xPt": 242.36,
-                "yPt": 346.14
+                "heightPt": 5.82,
+                "widthPt": 48.9,
+                "xPt": 328.54,
+                "yPt": 355.84
               },
-              "text": "gesetzlich familien­"
+              "text": "lich versichert"
             }
           ],
-          "text": "gesetzlich familien­"
+          "text": "studentisch gesetz­\nlich versichert"
         }
       ],
       "notes": null,
@@ -5934,31 +5802,6 @@
             }
           ],
           "text": "freiwillig gesetzlich"
-        },
-        {
-          "distancePt": 16.16,
-          "lineIndex": 33,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.32,
-            "widthPt": 56.46,
-            "xPt": 242.36,
-            "yPt": 367.7
-          },
-          "relation": "left",
-          "score": 0.31,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.32,
-                "widthPt": 56.46,
-                "xPt": 242.36,
-                "yPt": 367.7
-              },
-              "text": "privat versichert"
-            }
-          ],
-          "text": "privat versichert"
         }
       ],
       "notes": null,
@@ -6233,29 +6076,47 @@
           "text": "versichert\nprivat versichert\nanders versichert"
         },
         {
-          "distancePt": 14.39,
-          "lineIndex": 39,
+          "distancePt": 36.42,
+          "lineIndex": 33,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.41,
-            "widthPt": 6.22,
+            "heightPt": 28.88,
+            "widthPt": 67.74,
             "xPt": 242.36,
-            "yPt": 414.27
+            "yPt": 346.14
           },
-          "relation": "left",
-          "score": 0.34,
+          "relation": "group-header",
+          "score": 0.33,
           "spans": [
             {
               "rect": {
-                "heightPt": 7.41,
-                "widthPt": 6.22,
+                "heightPt": 7.51,
+                "widthPt": 67.74,
                 "xPt": 242.36,
-                "yPt": 414.27
+                "yPt": 346.14
               },
-              "text": "ja"
+              "text": "gesetzlich familien­"
+            },
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 34.67,
+                "xPt": 242.36,
+                "yPt": 355.84
+              },
+              "text": "versichert"
+            },
+            {
+              "rect": {
+                "heightPt": 7.32,
+                "widthPt": 56.46,
+                "xPt": 242.36,
+                "yPt": 367.7
+              },
+              "text": "privat versichert"
             }
           ],
-          "text": "ja"
+          "text": "gesetzlich familien­\nversichert\nprivat versichert"
         }
       ],
       "notes": null,
@@ -9252,31 +9113,6 @@
             }
           ],
           "text": "ja, aber dauernd getrennt"
-        },
-        {
-          "distancePt": 18.03,
-          "lineIndex": 23,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.41,
-            "widthPt": 6.22,
-            "xPt": 246.61,
-            "yPt": 779.79
-          },
-          "relation": "left",
-          "score": 0.29,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.41,
-                "widthPt": 6.22,
-                "xPt": 246.61,
-                "yPt": 779.79
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
         }
       ],
       "notes": null,
@@ -9578,7 +9414,7 @@
       "fieldName": "Leistungen SGB II oder SGB III",
       "group": "Leistungen SGB II oder SGB III",
       "id": "p03-check-002",
-      "label": "Leistungen für die berufliche Aus- oder Weiter bildung (z. B. Bildungs­",
+      "label": "Leistungen für die berufliche Aus- oder Weiter bildung (z. B. Bildungs­\ngutschein) nach dem SGB II  oder SGB III",
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
@@ -9589,7 +9425,7 @@
           "lineIndex": 11,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.51,
+            "heightPt": 17.11,
             "widthPt": 239.53,
             "xPt": 72.28,
             "yPt": 140.32
@@ -9605,9 +9441,18 @@
                 "yPt": 140.32
               },
               "text": "Leistungen für die berufliche Aus- oder Weiter bildung (z. B. Bildungs­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 154.26,
+                "xPt": 72.28,
+                "yPt": 149.92
+              },
+              "text": "gutschein) nach dem SGB II  oder SGB III"
             }
           ],
-          "text": "Leistungen für die berufliche Aus- oder Weiter bildung (z. B. Bildungs­"
+          "text": "Leistungen für die berufliche Aus- oder Weiter bildung (z. B. Bildungs­\ngutschein) nach dem SGB II  oder SGB III"
         },
         {
           "distancePt": 28.99,
@@ -10181,7 +10026,7 @@
           "lineIndex": 69,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.51,
+            "heightPt": 17.11,
             "widthPt": 164.41,
             "xPt": 56.69,
             "yPt": 335.65
@@ -10197,9 +10042,18 @@
                 "yPt": 335.65
               },
               "text": "förderungsgesetz [AFBG] oder dem Unter­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 137.35,
+                "xPt": 56.69,
+                "yPt": 345.25
+              },
+              "text": "haltsvorschussgesetz [UhVorschG])"
             }
           ],
-          "text": "förderungsgesetz [AFBG] oder dem Unter­"
+          "text": "förderungsgesetz [AFBG] oder dem Unter­\nhaltsvorschussgesetz [UhVorschG])"
         }
       ],
       "notes": null,
@@ -10504,31 +10358,6 @@
             }
           ],
           "text": "nein"
-        },
-        {
-          "distancePt": 9.54,
-          "lineIndex": 63,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.41,
-            "widthPt": 6.22,
-            "xPt": 248.03,
-            "yPt": 411.52
-          },
-          "relation": "left",
-          "score": 0.43,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.41,
-                "widthPt": 6.22,
-                "xPt": 248.03,
-                "yPt": 411.52
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
         }
       ],
       "notes": null,
@@ -10730,7 +10559,7 @@
           "lineIndex": 23,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.45,
+            "heightPt": 17.04,
             "widthPt": 164.41,
             "xPt": 56.69,
             "yPt": 496.41
@@ -10746,9 +10575,18 @@
                 "yPt": 496.41
               },
               "text": "Darin ist ein Arbeitgeberanteil zu vermögens­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 114.72,
+                "xPt": 56.69,
+                "yPt": 506.04
+              },
+              "text": "wirksamen Leistungen enthalten"
             }
           ],
-          "text": "Darin ist ein Arbeitgeberanteil zu vermögens­"
+          "text": "Darin ist ein Arbeitgeberanteil zu vermögens­\nwirksamen Leistungen enthalten"
         },
         {
           "distancePt": 41.08,
@@ -10984,7 +10822,7 @@
           "lineIndex": 26,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.41,
+            "heightPt": 15.42,
             "widthPt": 166.63,
             "xPt": 56.69,
             "yPt": 566.67
@@ -11000,9 +10838,18 @@
                 "yPt": 566.67
               },
               "text": "betrieb, Vermietung und Verpachtung, Land-"
+            },
+            {
+              "rect": {
+                "heightPt": 5.92,
+                "widthPt": 69.8,
+                "xPt": 56.69,
+                "yPt": 576.17
+              },
+              "text": "und Forstwirtschaft"
             }
           ],
-          "text": "betrieb, Vermietung und Verpachtung, Land-"
+          "text": "betrieb, Vermietung und Verpachtung, Land-\nund Forstwirtschaft"
         },
         {
           "distancePt": 96.5,
@@ -11842,12 +11689,37 @@
       "fieldName": "u30J+Verm u10.000E",
       "group": "u30J+Verm u10.000E",
       "id": "p04-radio-001",
-      "label": "Bei Antragstellung bin ich unter 30 Jahre alt und meine Ver­\nmögenswerte der nachfolgenden Positionen in den Zeilen\n65 bis 75 betragen insgesamt weniger als 10.000 Euro.",
+      "label": "ja",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
       "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 3.64,
+          "lineIndex": 105,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 8.45,
+            "xPt": 248.74,
+            "yPt": 125.93
+          },
+          "relation": "right",
+          "score": 0.62,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 8.45,
+                "xPt": 248.74,
+                "yPt": 125.93
+              },
+              "text": "ja"
+            }
+          ],
+          "text": "ja"
+        },
         {
           "distancePt": 3.27,
           "lineIndex": 99,
@@ -11890,31 +11762,6 @@
             }
           ],
           "text": "Bei Antragstellung bin ich unter 30 Jahre alt und meine Ver­\nmögenswerte der nachfolgenden Positionen in den Zeilen\n65 bis 75 betragen insgesamt weniger als 10.000 Euro."
-        },
-        {
-          "distancePt": 3.64,
-          "lineIndex": 105,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.41,
-            "widthPt": 8.45,
-            "xPt": 248.74,
-            "yPt": 125.93
-          },
-          "relation": "right",
-          "score": 0.62,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.41,
-                "widthPt": 8.45,
-                "xPt": 248.74,
-                "yPt": 125.93
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
         },
         {
           "distancePt": 14.27,
@@ -11987,12 +11834,37 @@
       "fieldName": "u30J+Verm u10.000E",
       "group": "u30J+Verm u10.000E",
       "id": "p04-radio-002",
-      "label": "Bei Antragstellung bin ich unter 30 Jahre alt und meine Ver­\nmögenswerte der nachfolgenden Positionen in den Zeilen\n65 bis 75 betragen insgesamt weniger als 10.000 Euro.",
+      "label": "nein",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
       "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 3.21,
+          "lineIndex": 107,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 17.34,
+            "xPt": 286.3,
+            "yPt": 126.63
+          },
+          "relation": "right",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 17.34,
+                "xPt": 286.3,
+                "yPt": 126.63
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        },
         {
           "distancePt": 3.27,
           "lineIndex": 99,
@@ -12035,31 +11907,6 @@
             }
           ],
           "text": "Bei Antragstellung bin ich unter 30 Jahre alt und meine Ver­\nmögenswerte der nachfolgenden Positionen in den Zeilen\n65 bis 75 betragen insgesamt weniger als 10.000 Euro."
-        },
-        {
-          "distancePt": 3.21,
-          "lineIndex": 107,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 5.82,
-            "widthPt": 17.34,
-            "xPt": 286.3,
-            "yPt": 126.63
-          },
-          "relation": "right",
-          "score": 0.64,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 5.82,
-                "widthPt": 17.34,
-                "xPt": 286.3,
-                "yPt": 126.63
-              },
-              "text": "nein"
-            }
-          ],
-          "text": "nein"
         },
         {
           "distancePt": 14.27,
@@ -12132,12 +11979,37 @@
       "fieldName": "ü30J+Verm u30.000E",
       "group": "ü30J+Verm u30.000E",
       "id": "p04-radio-003",
-      "label": "Bei Antragstellung bin ich über 30 Jahre alt und meine Ver­\nmögenswerte der nachfolgenden Positionen in den Zeilen\n65 bis 75 betragen insgesamt weniger als 30.000 Euro.",
+      "label": "ja",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
       "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 3.64,
+          "lineIndex": 106,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 8.45,
+            "xPt": 248.74,
+            "yPt": 181.48
+          },
+          "relation": "right",
+          "score": 0.62,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 8.45,
+                "xPt": 248.74,
+                "yPt": 181.48
+              },
+              "text": "ja"
+            }
+          ],
+          "text": "ja"
+        },
         {
           "distancePt": 3.68,
           "lineIndex": 102,
@@ -12180,31 +12052,6 @@
             }
           ],
           "text": "Bei Antragstellung bin ich über 30 Jahre alt und meine Ver­\nmögenswerte der nachfolgenden Positionen in den Zeilen\n65 bis 75 betragen insgesamt weniger als 30.000 Euro."
-        },
-        {
-          "distancePt": 3.64,
-          "lineIndex": 106,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.41,
-            "widthPt": 8.45,
-            "xPt": 248.74,
-            "yPt": 181.48
-          },
-          "relation": "right",
-          "score": 0.62,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.41,
-                "widthPt": 8.45,
-                "xPt": 248.74,
-                "yPt": 181.48
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
         },
         {
           "distancePt": 14.68,
@@ -21428,37 +21275,12 @@
       "fieldName": "Sorgeberechtigte/r",
       "group": "Sorgeberechtigte/r",
       "id": "p06-radio-001",
-      "label": "Die elterliche Sorge/das Aufenthaltsbestimmungsrecht ist/war durch ein Vormundschafts- oder Familiengericht zuerkannt worden.",
+      "label": "nein",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
       "labelVerification": "ambiguous",
       "labels": [
-        {
-          "distancePt": 3.45,
-          "lineIndex": 46,
-          "overlap": 0.99,
-          "rect": {
-            "heightPt": 7.51,
-            "widthPt": 457.54,
-            "xPt": 56.69,
-            "yPt": 85.61
-          },
-          "relation": "group-header",
-          "score": 0.63,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.51,
-                "widthPt": 457.54,
-                "xPt": 56.69,
-                "yPt": 85.61
-              },
-              "text": "Die elterliche Sorge/das Aufenthaltsbestimmungsrecht ist/war durch ein Vormundschafts- oder Familiengericht zuerkannt worden."
-            }
-          ],
-          "text": "Die elterliche Sorge/das Aufenthaltsbestimmungsrecht ist/war durch ein Vormundschafts- oder Familiengericht zuerkannt worden."
-        },
         {
           "distancePt": 3.76,
           "lineIndex": 51,
@@ -21483,6 +21305,31 @@
             }
           ],
           "text": "nein"
+        },
+        {
+          "distancePt": 3.45,
+          "lineIndex": 46,
+          "overlap": 0.99,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 457.54,
+            "xPt": 56.69,
+            "yPt": 85.61
+          },
+          "relation": "group-header",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 457.54,
+                "xPt": 56.69,
+                "yPt": 85.61
+              },
+              "text": "Die elterliche Sorge/das Aufenthaltsbestimmungsrecht ist/war durch ein Vormundschafts- oder Familiengericht zuerkannt worden."
+            }
+          ],
+          "text": "Die elterliche Sorge/das Aufenthaltsbestimmungsrecht ist/war durch ein Vormundschafts- oder Familiengericht zuerkannt worden."
         },
         {
           "distancePt": 26.05,
@@ -21546,37 +21393,12 @@
       "fieldName": "Sorgeberechtigte/r",
       "group": "Sorgeberechtigte/r",
       "id": "p06-radio-002",
-      "label": "Die elterliche Sorge/das Aufenthaltsbestimmungsrecht ist/war durch ein Vormundschafts- oder Familiengericht zuerkannt worden.",
+      "label": "ja, und zwar",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
       "labelVerification": "ambiguous",
       "labels": [
-        {
-          "distancePt": 3.45,
-          "lineIndex": 46,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.51,
-            "widthPt": 457.54,
-            "xPt": 56.69,
-            "yPt": 85.61
-          },
-          "relation": "group-header",
-          "score": 0.63,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.51,
-                "widthPt": 457.54,
-                "xPt": 56.69,
-                "yPt": 85.61
-              },
-              "text": "Die elterliche Sorge/das Aufenthaltsbestimmungsrecht ist/war durch ein Vormundschafts- oder Familiengericht zuerkannt worden."
-            }
-          ],
-          "text": "Die elterliche Sorge/das Aufenthaltsbestimmungsrecht ist/war durch ein Vormundschafts- oder Familiengericht zuerkannt worden."
-        },
         {
           "distancePt": 4.26,
           "lineIndex": 52,
@@ -21603,29 +21425,54 @@
           "text": "ja, und zwar"
         },
         {
-          "distancePt": 6.43,
-          "lineIndex": 51,
+          "distancePt": 3.45,
+          "lineIndex": 46,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 5.82,
-            "widthPt": 15.12,
-            "xPt": 71.72,
-            "yPt": 99.17
+            "heightPt": 7.51,
+            "widthPt": 457.54,
+            "xPt": 56.69,
+            "yPt": 85.61
           },
-          "relation": "left",
-          "score": 0.53,
+          "relation": "group-header",
+          "score": 0.63,
           "spans": [
             {
               "rect": {
-                "heightPt": 5.82,
-                "widthPt": 15.12,
-                "xPt": 71.72,
-                "yPt": 99.17
+                "heightPt": 7.51,
+                "widthPt": 457.54,
+                "xPt": 56.69,
+                "yPt": 85.61
               },
-              "text": "nein"
+              "text": "Die elterliche Sorge/das Aufenthaltsbestimmungsrecht ist/war durch ein Vormundschafts- oder Familiengericht zuerkannt worden."
             }
           ],
-          "text": "nein"
+          "text": "Die elterliche Sorge/das Aufenthaltsbestimmungsrecht ist/war durch ein Vormundschafts- oder Familiengericht zuerkannt worden."
+        },
+        {
+          "distancePt": 26.05,
+          "lineIndex": 42,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.59,
+            "widthPt": 231.0,
+            "xPt": 56.69,
+            "yPt": 60.91
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.59,
+                "widthPt": 231.0,
+                "xPt": 56.69,
+                "yPt": 60.91
+              },
+              "text": "NUR FÜR SCHÜLERINNEN UND SCHÜLER"
+            }
+          ],
+          "text": "NUR FÜR SCHÜLERINNEN UND SCHÜLER"
         }
       ],
       "notes": null,
@@ -22822,7 +22669,7 @@
       "pdfinfo-page-geometry"
     ],
     "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
-    "extractorVersion": "1.1.0",
+    "extractorVersion": "1.2.0",
     "generatedWithoutNetwork": true,
     "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
     "sourceBinding": {
