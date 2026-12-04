@@ -1,0 +1,250 @@
+{
+ "schemaVersion": 1,
+ "kind": "fex-de-integration-fix",
+ "task": "REC-OPT-INTEGRATION-FIX",
+ "date": "2026-12-04",
+ "worktree": "worktrees/rec-opt-integration",
+ "branch": "rec-opt-integration",
+ "codeHead": "2cee371",
+ "model": "deepseek/deepseek-v4-flash",
+ "zaiUsed": false,
+ "verdict": "PASS",
+ "p1": {
+  "exportSchema": {
+   "status": "FIXED",
+   "engine": {
+    "name": "recognition-optimizer-assignment",
+    "version": "1"
+   },
+   "score": "numeric on every entry; 0.0 when cost is null",
+   "assignmentId": "stable unique row key <fieldId>:<slot>",
+   "fieldId": "unique",
+   "observationId": "may repeat for a one-to-many group header",
+   "textSource": "pdf-text-layer",
+   "exportFile": "reports/recognition-optimizer/benchmark-B/export/wohngeld-bayern-mietzuschuss.assignments.json",
+   "exportSha256": "5bec13fbbed5cb4e59a9c9ae6b309a2950a44c241906f0b729fefd2f0de30f90",
+   "assignments": 333,
+   "statusCounts": {
+    "assigned": 277,
+    "ambiguous": 27,
+    "unresolved": 29
+   },
+   "duplicateFieldIds": 0,
+   "duplicateAssignmentIds": 0,
+   "repeatedObservationGroups": 24,
+   "repeatSolveByteIdentical": true,
+   "benchmarkBStatus": "RUN"
+  },
+  "normalization": {
+   "status": "FIXED",
+   "headlineNormalizer": "tools/metrics/field_metrics.dart _normalizeLabel",
+   "headlineSemantics": "claim: only status=assigned carries labelText",
+   "diagnosticNormalizer": "recognition_optimizer.assignment.text.canonical_text",
+   "fieldSet": "same-page IoU>=0.5 one-to-one; 224 matched production fields; 216 GT-labelled",
+   "reconciliation": [
+    {
+     "count": 138,
+     "correct": 138,
+     "denominator": 216,
+     "value": 0.6389,
+     "artifact": "predecessor export artifacts/assignments",
+     "engine": "d3d1bc0",
+     "normalizer": "official",
+     "semantics": "claim"
+    },
+    {
+     "count": 148,
+     "correct": 148,
+     "denominator": 216,
+     "value": 0.6852,
+     "artifact": "head export benchmark-B/export",
+     "engine": "recognition-optimizer-assignment@1 (2cee371)",
+     "normalizer": "official",
+     "semantics": "claim"
+    },
+    {
+     "count": 159,
+     "correct": 159,
+     "denominator": 216,
+     "value": 0.7361,
+     "artifact": "head solver claim rows",
+     "engine": "recognition-optimizer-assignment@1 (2cee371)",
+     "normalizer": "canonical_text",
+     "semantics": "claim"
+    },
+    {
+     "count": 161,
+     "correct": 161,
+     "denominator": 216,
+     "value": 0.7454,
+     "artifact": "head solver all labels",
+     "engine": "recognition-optimizer-assignment@1 (2cee371)",
+     "normalizer": "canonical_text",
+     "semantics": "all solver labels, ambiguous retained"
+    }
+   ],
+   "gapNotes": {
+    "138to148": "head solver improves official-normalization claim count by 10 fields",
+    "148to159": "11 GT labels contain a soft hyphen; official normalizer does not rejoin, canonical_text does",
+    "159to161": "2 ambiguous solver labels match GT but the export claim contract clears them"
+   }
+  },
+  "gtAudit": {
+   "status": "FIXED",
+   "p02Text006": "status propose; inferential, not one of the 42 findings",
+   "tier1Arithmetic": "8 real GT corrections + 6 additional provable corrections + 1 proposal (p02-text-006) = 15 Tier-1 rows (14 apply + 1 propose)",
+   "p06Text009": "diagnostic rule artifact; GT label is also missing"
+  }
+ },
+ "benchmark": {
+  "reportJson": "reports/recognition-optimizer/FEX-DE-BENCHMARK-INTEGRATION-FIX.json",
+  "reportMd": "reports/recognition-optimizer/FEX-DE-BENCHMARK-INTEGRATION-FIX.md",
+  "regeneratedContReport": "reports/recognition-optimizer/FEX-DE-BENCHMARK-CONT.json",
+  "referenceMetrics": "MATCH",
+  "variants": {
+   "A": {
+    "status": "RUN",
+    "formsRun": 1,
+    "forms": 6,
+    "labelAccuracy": {
+     "correct": 106,
+     "denominator": 216,
+     "value": 0.490741
+    },
+    "coverage": {
+     "numerator": 215,
+     "denominator": 224,
+     "value": 0.959821
+    },
+    "endToEndRecall": {
+     "numerator": 106,
+     "denominator": 385,
+     "value": 0.275325
+    },
+    "f1": 0.318318,
+    "fullyCorrect": 94
+   },
+   "B": {
+    "status": "RUN",
+    "formsRun": 1,
+    "forms": 6,
+    "labelAccuracy": {
+     "correct": 148,
+     "denominator": 216,
+     "value": 0.685185
+    },
+    "coverage": {
+     "numerator": 209,
+     "denominator": 224,
+     "value": 0.933036
+    },
+    "endToEndRecall": {
+     "numerator": 148,
+     "denominator": 385,
+     "value": 0.384416
+    },
+    "precision": {
+     "numerator": 148,
+     "denominator": 277,
+     "value": 0.534296
+    },
+    "f1": 0.44713,
+    "fullyCorrect": 132,
+    "assignment": {
+     "engine": "recognition-optimizer-assignment",
+     "engineVersion": "1",
+     "textSource": "pdf-text-layer",
+     "applied": 277,
+     "unresolved": 29,
+     "ambiguous": 27
+    }
+   },
+   "AB": {
+    "status": "RUN",
+    "formsRun": 1,
+    "forms": 6,
+    "labelAccuracy": {
+     "correct": 148,
+     "denominator": 216,
+     "value": 0.685185
+    },
+    "coverage": {
+     "numerator": 209,
+     "denominator": 224,
+     "value": 0.933036
+    },
+    "endToEndRecall": {
+     "numerator": 148,
+     "denominator": 385,
+     "value": 0.384416
+    },
+    "f1": 0.44713,
+    "fullyCorrect": 132
+   },
+   "ABC": {
+    "status": "RUN",
+    "formsRun": 1,
+    "forms": 6,
+    "labelAccuracy": {
+     "correct": 148,
+     "denominator": 216,
+     "value": 0.685185
+    },
+    "coverage": {
+     "numerator": 209,
+     "denominator": 224,
+     "value": 0.933036
+    },
+    "endToEndRecall": {
+     "numerator": 148,
+     "denominator": 385,
+     "value": 0.384416
+    },
+    "f1": 0.44713,
+    "fullyCorrect": 132
+   }
+  }
+ },
+ "tests": {
+  "total": 225,
+  "status": "OK",
+  "skipped": 0,
+  "breakdown": {
+   "assignment": 37,
+   "benchmark": 59,
+   "textnorm": 67,
+   "preprocess": 22,
+   "core": 40
+  },
+  "command": "cd tools/research/recognition_optimizer && REC_OPT_REPORTS_ROOT=<run>/reports <shared-venv>/bin/python -m unittest discover -s tests"
+ },
+ "constraints": {
+  "productDartKotlinChanged": false,
+  "gtChanged": false,
+  "thresholdsChanged": false,
+  "pushed": false
+ },
+ "blockers": [
+  "Only Wohngeld has a variant-A production run; B/AB/ABC cover 1/6 registry forms.",
+  "AB and ABC equal B for field metrics because C is proxy-only.",
+  "B numbers are lab results on PDF text-layer observations, not device OCR field metrics."
+ ],
+ "files": [
+  "tools/research/recognition_optimizer/recognition_optimizer/normalization.py",
+  "tools/research/recognition_optimizer/recognition_optimizer/assignment/export.py",
+  "tools/research/recognition_optimizer/recognition_optimizer/assignment/evaluate.py",
+  "tools/research/recognition_optimizer/recognition_optimizer/assignment/cli.py",
+  "tools/research/recognition_optimizer/recognition_optimizer/assignment/benchmark_b.py",
+  "tools/research/recognition_optimizer/recognition_optimizer/benchmark/metrics.py",
+  "tools/research/recognition_optimizer/recognition_optimizer/benchmark/variants.py",
+  "tools/research/recognition_optimizer/tests/test_assignment_export.py",
+  "tools/research/recognition_optimizer/tests/benchmark/test_variants.py",
+  "tools/research/recognition_optimizer/tests/benchmark/test_metrics.py",
+  "tools/research/recognition_optimizer/README.md",
+  "tools/research/recognition_optimizer/recognition_optimizer/benchmark/README.md",
+  "reports/recognition-optimizer/FEX-DE-GT-AUDIT.md",
+  "reports/recognition-optimizer/FEX-DE-GT-AUDIT.json",
+  "reports/recognition-optimizer/FEX-DE-INTEGRATION-FIX.md",
+  "reports/recognition-optimizer/FEX-DE-INTEGRATION-FIX.json"
+ ]
+}

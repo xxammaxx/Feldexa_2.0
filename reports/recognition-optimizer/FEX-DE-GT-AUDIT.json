@@ -1,0 +1,2072 @@
+{
+  "schemaVersion": 1,
+  "kind": "fex-de-gt-audit",
+  "task": "REC-OPT-GT-AUDIT",
+  "inputs": {
+    "run": "reports/fex-de/corpus/2026-12-04-smoke-2forms-r2/forms/wohngeld-bayern-mietzuschuss.json",
+    "gt": "worktrees/fex-de-corpus-gt/specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt/wohngeld/wohngeld-bayern-mietzuschuss.json",
+    "diagnostics": "reports/recognition-optimizer/diagnostics/report.json",
+    "corpusPdf": "corpus/fex-de/wohngeld/wohngeld-bayern-mietzuschuss-antrag.pdf",
+    "t403Fixture": "reports/t403/run-20261204-label-words-r2/Wohngeldantrag.pdf",
+    "t403Run": "reports/t403/run-20261204-label-words-r2/wohngeld-run.json",
+    "assignmentGt": "reports/recognition-optimizer/assignment-run/metrics.json",
+    "assignmentProduction": "reports/recognition-optimizer/assignment-production-fields/metrics.json"
+  },
+  "question1": {
+    "reportedTotal": 42,
+    "reportedByRule": {
+      "alternate_candidate": 30,
+      "no_reference_label": 5,
+      "unverified_reference": 7
+    },
+    "independentCounts": {
+      "real_gt_defect": 8,
+      "gt_incomplete_and_product_error": 2,
+      "product_label_error": 25,
+      "diagnostics_artifact": 7,
+      "edition_mismatch": 0
+    },
+    "classDefinitions": {
+      "real_gt_defect": "GT value is provably wrong and the prediction is a valid correct value for the field.",
+      "gt_incomplete_and_product_error": "GT label is provably incomplete, but the prediction is also wrong/incomplete; correcting GT alone would not resolve the mismatch.",
+      "product_label_error": "GT label is defensible; the prediction is a wrong option, a swapped column, a distant caption, or a strict substring/fragment of the label.",
+      "diagnostics_artifact": "The class follows only from a GT status flag (label absent or verification=unverified); the GT rectangle is a real printed field and no wrong GT value is shown.",
+      "edition_mismatch": "The finding would be explained by comparing different document editions; none of the 42 is such a case."
+    },
+    "rows": [
+      {
+        "gtId": "p01-check-008",
+        "pageIndex": 0,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "wrong_label",
+          "gt_reference_defect"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "checkbox",
+        "gtLabel": "weiblich",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+vector-confirmed",
+        "gtRect": {
+          "heightPt": 7.13,
+          "widthPt": 6.48,
+          "xPt": 496.87,
+          "yPt": 354.7
+        },
+        "predictionId": "s_p0_0008",
+        "predictionLabel": "männlich",
+        "predictionType": "checkbox",
+        "predictionRect": {
+          "x": 497.375,
+          "y": 355.625,
+          "width": 5.125,
+          "height": 5.0
+        },
+        "iou": 0.5546,
+        "independentClass": "real_gt_defect",
+        "correctedGtLabel": "männlich",
+        "reason": "GT repeats 'weiblich'; printed box is 'männlich' (systematic in 6 Geschlecht groups)."
+      },
+      {
+        "gtId": "p01-check-017",
+        "pageIndex": 0,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "wrong_label",
+          "gt_reference_defect"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "checkbox",
+        "gtLabel": "ja",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+vector-confirmed",
+        "gtRect": {
+          "heightPt": 9.96,
+          "widthPt": 9.96,
+          "xPt": 438.55,
+          "yPt": 691.22
+        },
+        "predictionId": "s_p0_0033",
+        "predictionLabel": "bewilligt oder beantragt?",
+        "predictionType": "checkbox",
+        "predictionRect": {
+          "x": 439.125,
+          "y": 691.875,
+          "width": 8.625,
+          "height": 8.625
+        },
+        "iou": 0.7499,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction claims the question tail, not the 'ja' option caption."
+      },
+      {
+        "gtId": "p01-radio-007",
+        "pageIndex": 0,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "wrong_label",
+          "gt_reference_defect"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "radio",
+        "gtLabel": "getrennt lebend",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+vector-confirmed",
+        "gtRect": {
+          "heightPt": 9.64,
+          "widthPt": 9.64,
+          "xPt": 343.13,
+          "yPt": 492.31
+        },
+        "predictionId": "s_p0_0017",
+        "predictionLabel": "nichteheliche Lebensgemeinschaft",
+        "predictionType": "checkbox",
+        "predictionRect": {
+          "x": 344.5,
+          "y": 493.5,
+          "width": 7.125,
+          "height": 7.5
+        },
+        "iou": 0.575,
+        "independentClass": "real_gt_defect",
+        "correctedGtLabel": "nichteheliche Lebensgemeinschaft",
+        "reason": "GT repeats 'getrennt lebend'; printed box is 'nichteheliche Lebensgemeinschaft'."
+      },
+      {
+        "gtId": "p02-check-028",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "wrong_label",
+          "gt_reference_defect"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "checkbox",
+        "gtLabel": "ja •",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+vector-confirmed",
+        "gtRect": {
+          "heightPt": 9.96,
+          "widthPt": 9.96,
+          "xPt": 445.85,
+          "yPt": 497.03
+        },
+        "predictionId": "s_p1_0065",
+        "predictionLabel": "bewilligt oder beantragt?",
+        "predictionType": "checkbox",
+        "predictionRect": {
+          "x": 446.25,
+          "y": 497.75,
+          "width": 8.75,
+          "height": 8.375
+        },
+        "iou": 0.7387,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction claims the question tail, not the 'ja •' option caption."
+      },
+      {
+        "gtId": "p02-text-001",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "wrong_label",
+          "gt_reference_defect"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Geburtsdatum,\nGeburtsort",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 14.52,
+          "widthPt": 82.92,
+          "xPt": 171.01,
+          "yPt": 104.38
+        },
+        "predictionId": "s_p1_0002",
+        "predictionLabel": "Geburtsort",
+        "predictionType": "text",
+        "predictionRect": {
+          "x": 170.625,
+          "y": 104.0,
+          "width": 84.25,
+          "height": 14.75
+        },
+        "iou": 0.9494,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction 'Geburtsort' on the date sub-field; date/place labels are swapped."
+      },
+      {
+        "gtId": "p02-text-002",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "wrong_label",
+          "gt_reference_defect",
+          "wrong_type"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Name, Vorname,\nggf. Geburtsname",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 36.48,
+          "widthPt": 110.52,
+          "xPt": 58.98,
+          "yPt": 105.1
+        },
+        "predictionId": "s_p1_0001",
+        "predictionLabel": "ggf. Geburtsname",
+        "predictionType": "multiline",
+        "predictionRect": {
+          "x": 57.25,
+          "y": 104.0,
+          "width": 112.625,
+          "height": 37.875
+        },
+        "iou": 0.9452,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction is only the second line 'ggf. Geburtsname'; GT label is the full header."
+      },
+      {
+        "gtId": "p02-text-003",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "wrong_label",
+          "gt_reference_defect"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Staatsange­\nhörigkeit",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 36.6,
+          "widthPt": 52.68,
+          "xPt": 341.89,
+          "yPt": 105.1
+        },
+        "predictionId": "s_p1_0004",
+        "predictionLabel": "hörigkeit",
+        "predictionType": "text",
+        "predictionRect": {
+          "x": 340.875,
+          "y": 104.0,
+          "width": 54.625,
+          "height": 37.875
+        },
+        "iou": 0.9319,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction is only the fragment 'hörigkeit'; GT label is the full header."
+      },
+      {
+        "gtId": "p02-text-004",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "wrong_label",
+          "gt_reference_defect"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Verhältnis zur\nantragstellen­\nden Person",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 36.6,
+          "widthPt": 63.84,
+          "xPt": 397.45,
+          "yPt": 105.1
+        },
+        "predictionId": "s_p1_0005",
+        "predictionLabel": "den Person",
+        "predictionType": "text",
+        "predictionRect": {
+          "x": 396.25,
+          "y": 104.0,
+          "width": 65.875,
+          "height": 37.875
+        },
+        "iou": 0.9365,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction is only the last line 'den Person'; GT label is the full header."
+      },
+      {
+        "gtId": "p02-text-007",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "ocr_text_error",
+          "gt_reference_defect",
+          "wrong_type"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Geburtsdatum,\nGeburtsort",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 21.48,
+          "widthPt": 82.92,
+          "xPt": 170.35,
+          "yPt": 120.25
+        },
+        "predictionId": "s_p1_0007",
+        "predictionLabel": "Geburtsdatum,",
+        "predictionType": "date",
+        "predictionRect": {
+          "x": 170.625,
+          "y": 119.5,
+          "width": 84.25,
+          "height": 22.375
+        },
+        "iou": 0.9388,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction 'Geburtsdatum,' on the place sub-field; date/place labels are swapped."
+      },
+      {
+        "gtId": "p02-text-009",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "ocr_text_error",
+          "gt_reference_defect",
+          "wrong_type"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Geburtsdatum,\nGeburtsort",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 14.52,
+          "widthPt": 82.92,
+          "xPt": 171.01,
+          "yPt": 143.12
+        },
+        "predictionId": "s_p1_0013",
+        "predictionLabel": "Geburtsdatum,",
+        "predictionType": "date",
+        "predictionRect": {
+          "x": 170.625,
+          "y": 142.5,
+          "width": 84.25,
+          "height": 14.75
+        },
+        "iou": 0.9189,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction 'Geburtsdatum,' on the place sub-field; labels are swapped."
+      },
+      {
+        "gtId": "p02-text-013",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "wrong_label",
+          "gt_reference_defect"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "(z. B. ledig, verheiratet)",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 14.52,
+          "widthPt": 84.12,
+          "xPt": 255.73,
+          "yPt": 143.65
+        },
+        "predictionId": "s_p1_0014",
+        "predictionLabel": "Familienstand",
+        "predictionType": "text",
+        "predictionRect": {
+          "x": 255.5,
+          "y": 142.5,
+          "width": 84.625,
+          "height": 14.75
+        },
+        "iou": 0.863,
+        "independentClass": "real_gt_defect",
+        "correctedGtLabel": "Familienstand",
+        "reason": "GT kept only the example line; the field's header is 'Familienstand'."
+      },
+      {
+        "gtId": "p02-text-014",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "ocr_text_error",
+          "gt_reference_defect",
+          "wrong_type"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Geburtsdatum,\nGeburtsort",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 21.36,
+          "widthPt": 82.92,
+          "xPt": 171.66,
+          "yPt": 158.62
+        },
+        "predictionId": "s_p1_0018",
+        "predictionLabel": "Geburtsdatum,",
+        "predictionType": "date",
+        "predictionRect": {
+          "x": 170.625,
+          "y": 158.0,
+          "width": 84.25,
+          "height": 22.0
+        },
+        "iou": 0.9556,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction 'Geburtsdatum,' on the place sub-field; labels are swapped."
+      },
+      {
+        "gtId": "p02-text-017",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "ocr_text_error",
+          "gt_reference_defect"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Verhältnis zur\nantragstellen­\nden Person",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 36.6,
+          "widthPt": 63.84,
+          "xPt": 397.45,
+          "yPt": 181.78
+        },
+        "predictionId": "s_p1_0027",
+        "predictionLabel": "Verhältnis zur",
+        "predictionType": "text",
+        "predictionRect": {
+          "x": 396.25,
+          "y": 180.75,
+          "width": 65.875,
+          "height": 37.375
+        },
+        "iou": 0.9362,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction is only the first line 'Verhältnis zur'; GT label is the full header."
+      },
+      {
+        "gtId": "p02-text-018",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "ocr_text_error",
+          "gt_reference_defect",
+          "wrong_type"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Derzeit ausgeübte\nTätigkeit",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 36.6,
+          "widthPt": 81.96,
+          "xPt": 464.17,
+          "yPt": 181.78
+        },
+        "predictionId": "s_p1_0028",
+        "predictionLabel": "Derzeit ausgeübte",
+        "predictionType": "multiline",
+        "predictionRect": {
+          "x": 462.875,
+          "y": 180.75,
+          "width": 84.625,
+          "height": 37.375
+        },
+        "iou": 0.9356,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction is only the first line 'Derzeit ausgeübte'; GT label is the full header."
+      },
+      {
+        "gtId": "p02-text-019",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "wrong_label",
+          "gt_reference_defect"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Geschlecht",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 14.52,
+          "widthPt": 84.12,
+          "xPt": 255.73,
+          "yPt": 181.93
+        },
+        "predictionId": "s_p1_0025",
+        "predictionLabel": "Familienstand",
+        "predictionType": "text",
+        "predictionRect": {
+          "x": 255.5,
+          "y": 180.75,
+          "width": 84.625,
+          "height": 14.75
+        },
+        "iou": 0.8595,
+        "independentClass": "real_gt_defect",
+        "correctedGtLabel": "Familienstand",
+        "reason": "GT used the 'Geschlecht' sub-header; the free-text field belongs to 'Familienstand'."
+      },
+      {
+        "gtId": "p02-text-020",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "ocr_text_error",
+          "gt_reference_defect",
+          "wrong_type"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Geburtsdatum,\nGeburtsort",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 14.52,
+          "widthPt": 82.92,
+          "xPt": 171.01,
+          "yPt": 182.06
+        },
+        "predictionId": "s_p1_0024",
+        "predictionLabel": "Geburtsdatum,",
+        "predictionType": "date",
+        "predictionRect": {
+          "x": 170.625,
+          "y": 180.75,
+          "width": 84.25,
+          "height": 14.75
+        },
+        "iou": 0.8365,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction 'Geburtsdatum,' on the place sub-field; labels are swapped."
+      },
+      {
+        "gtId": "p02-text-021",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "ocr_text_error",
+          "gt_reference_defect",
+          "wrong_type"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Geburtsdatum,\nGeburtsort",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 21.36,
+          "widthPt": 82.92,
+          "xPt": 171.01,
+          "yPt": 196.9
+        },
+        "predictionId": "s_p1_0029",
+        "predictionLabel": "Geburtsdatum,",
+        "predictionType": "date",
+        "predictionRect": {
+          "x": 170.625,
+          "y": 196.125,
+          "width": 84.25,
+          "height": 22.0
+        },
+        "iou": 0.9438,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction 'Geburtsdatum,' on the place sub-field; labels are swapped."
+      },
+      {
+        "gtId": "p02-text-022",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "wrong_label",
+          "gt_reference_defect"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Geschlecht",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 14.52,
+          "widthPt": 84.12,
+          "xPt": 255.73,
+          "yPt": 218.87
+        },
+        "predictionId": "s_p1_0036",
+        "predictionLabel": "Familienstand",
+        "predictionType": "text",
+        "predictionRect": {
+          "x": 255.5,
+          "y": 218.875,
+          "width": 84.625,
+          "height": 15.125
+        },
+        "iou": 0.9536,
+        "independentClass": "real_gt_defect",
+        "correctedGtLabel": "Familienstand",
+        "reason": "GT used the 'Geschlecht' sub-header; the free-text field belongs to 'Familienstand'."
+      },
+      {
+        "gtId": "p02-text-023",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "ocr_text_error",
+          "gt_reference_defect",
+          "wrong_type"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Geburtsdatum,\nGeburtsort",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 14.52,
+          "widthPt": 82.92,
+          "xPt": 171.01,
+          "yPt": 219.25
+        },
+        "predictionId": "s_p1_0035",
+        "predictionLabel": "Geburtsdatum,",
+        "predictionType": "date",
+        "predictionRect": {
+          "x": 170.625,
+          "y": 218.875,
+          "width": 84.25,
+          "height": 15.125
+        },
+        "iou": 0.9448,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction 'Geburtsdatum,' on the place sub-field; labels are swapped."
+      },
+      {
+        "gtId": "p02-text-026",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "ocr_text_error",
+          "gt_reference_defect"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Verhältnis zur\nantragstellen­\nden Person",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 36.6,
+          "widthPt": 63.84,
+          "xPt": 397.45,
+          "yPt": 220.06
+        },
+        "predictionId": "s_p1_0038",
+        "predictionLabel": "Verhältnis zur",
+        "predictionType": "text",
+        "predictionRect": {
+          "x": 396.25,
+          "y": 218.875,
+          "width": 65.875,
+          "height": 37.75
+        },
+        "iou": 0.9378,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction is only the first line 'Verhältnis zur'; GT label is the full header."
+      },
+      {
+        "gtId": "p02-text-027",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "ocr_text_error",
+          "gt_reference_defect",
+          "wrong_type"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Derzeit ausgeübte\nTätigkeit",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 36.6,
+          "widthPt": 81.96,
+          "xPt": 464.17,
+          "yPt": 220.06
+        },
+        "predictionId": "s_p1_0039",
+        "predictionLabel": "Derzeit ausgeübte",
+        "predictionType": "multiline",
+        "predictionRect": {
+          "x": 462.875,
+          "y": 218.875,
+          "width": 84.625,
+          "height": 37.75
+        },
+        "iou": 0.9373,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction is only the first line 'Derzeit ausgeübte'; GT label is the full header."
+      },
+      {
+        "gtId": "p02-text-029",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "ocr_text_error",
+          "gt_reference_defect"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Verhältnis zur\nantragstellen­\nden Person",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 36.6,
+          "widthPt": 63.84,
+          "xPt": 397.45,
+          "yPt": 257.56
+        },
+        "predictionId": "s_p1_0049",
+        "predictionLabel": "Verhältnis zur",
+        "predictionType": "text",
+        "predictionRect": {
+          "x": 396.25,
+          "y": 257.375,
+          "width": 65.875,
+          "height": 37.375
+        },
+        "iou": 0.949,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction is only the first line 'Verhältnis zur'; GT label is the full header."
+      },
+      {
+        "gtId": "p02-text-032",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "wrong_label",
+          "gt_reference_defect"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Staatsange­",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 36.48,
+          "widthPt": 52.68,
+          "xPt": 341.89,
+          "yPt": 257.68
+        },
+        "predictionId": "s_p1_0048",
+        "predictionLabel": "Staatsange- hörigkeit",
+        "predictionType": "text",
+        "predictionRect": {
+          "x": 340.875,
+          "y": 257.375,
+          "width": 54.625,
+          "height": 37.375
+        },
+        "iou": 0.9413,
+        "independentClass": "real_gt_defect",
+        "correctedGtLabel": "Staatsange-\nhörigkeit",
+        "reason": "GT stored only the first fragment 'Staatsange-'; printed header is 'Staatsange- + hörigkeit'."
+      },
+      {
+        "gtId": "p02-text-034",
+        "pageIndex": 1,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "wrong_label",
+          "gt_reference_defect"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Geschlecht",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 14.52,
+          "widthPt": 84.12,
+          "xPt": 255.73,
+          "yPt": 258.49
+        },
+        "predictionId": "s_p1_0047",
+        "predictionLabel": "Familienstand",
+        "predictionType": "text",
+        "predictionRect": {
+          "x": 255.5,
+          "y": 257.375,
+          "width": 84.625,
+          "height": 14.75
+        },
+        "iou": 0.8672,
+        "independentClass": "real_gt_defect",
+        "correctedGtLabel": "Familienstand",
+        "reason": "GT used the 'Geschlecht' sub-header; the free-text field belongs to 'Familienstand'."
+      },
+      {
+        "gtId": "p03-check-017",
+        "pageIndex": 2,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "gt_reference_defect"
+        ],
+        "reportedRule": "no_reference_label",
+        "gtType": "checkbox",
+        "gtLabel": null,
+        "gtLabelAmbiguous": false,
+        "gtLabelVerification": "none",
+        "gtVerification": "widget-rect+vector-confirmed",
+        "gtRect": {
+          "heightPt": 7.68,
+          "widthPt": 7.68,
+          "xPt": 444.41,
+          "yPt": 258.75
+        },
+        "predictionId": "s_p2_0018",
+        "predictionLabel": "Asylbewerberleistung",
+        "predictionType": "checkbox",
+        "predictionRect": {
+          "x": 445.25,
+          "y": 259.5,
+          "width": 6.125,
+          "height": 6.5
+        },
+        "iou": 0.675,
+        "independentClass": "real_gt_defect",
+        "correctedGtLabel": "Asylbewerberleistung",
+        "reason": "GT label is missing; printed line 'Asylbewerberleistung' is 9 pt from the widget."
+      },
+      {
+        "gtId": "p04-text-022",
+        "pageIndex": 3,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "gt_reference_defect",
+          "wrong_type"
+        ],
+        "reportedRule": "no_reference_label",
+        "gtType": "text",
+        "gtLabel": null,
+        "gtLabelAmbiguous": false,
+        "gtLabelVerification": "none",
+        "gtVerification": "unverified",
+        "gtRect": {
+          "heightPt": 27.08,
+          "widthPt": 83.24,
+          "xPt": 291.14,
+          "yPt": 482.69
+        },
+        "predictionId": "s_p3_0047",
+        "predictionLabel": "betreuungskosten ggf. bitte auf geson-",
+        "predictionType": "multiline",
+        "predictionRect": {
+          "x": 290.875,
+          "y": 481.25,
+          "width": 84.125,
+          "height": 28.125
+        },
+        "iou": 0.926,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction copies a distant unrelated line; GT has no label for this shared-column cell."
+      },
+      {
+        "gtId": "p04-text-024",
+        "pageIndex": 3,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "gt_reference_defect",
+          "wrong_type"
+        ],
+        "reportedRule": "no_reference_label",
+        "gtType": "text",
+        "gtLabel": null,
+        "gtLabelAmbiguous": false,
+        "gtLabelVerification": "none",
+        "gtVerification": "unverified",
+        "gtRect": {
+          "heightPt": 27.08,
+          "widthPt": 132.9,
+          "xPt": 157.1,
+          "yPt": 511.09
+        },
+        "predictionId": "s_p3_0052",
+        "predictionLabel": "Haben Sie oder ein anderes Haushaltsmitglied innerhalb der letzten zwölf Monate eine",
+        "predictionType": "multiline",
+        "predictionRect": {
+          "x": 155.875,
+          "y": 510.0,
+          "width": 134.25,
+          "height": 28.5
+        },
+        "iou": 0.9406,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction copies a distant section line; GT has no label for this shared-column cell."
+      },
+      {
+        "gtId": "p04-text-026",
+        "pageIndex": 3,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "gt_reference_defect",
+          "wrong_type"
+        ],
+        "reportedRule": "no_reference_label",
+        "gtType": "text",
+        "gtLabel": null,
+        "gtLabelAmbiguous": false,
+        "gtLabelVerification": "none",
+        "gtVerification": "unverified",
+        "gtRect": {
+          "heightPt": 27.08,
+          "widthPt": 132.9,
+          "xPt": 157.1,
+          "yPt": 540.44
+        },
+        "predictionId": "s_p3_0057",
+        "predictionLabel": "Haushaltsmitglied",
+        "predictionType": "multiline",
+        "predictionRect": {
+          "x": 155.875,
+          "y": 539.25,
+          "width": 134.25,
+          "height": 28.0
+        },
+        "iou": 0.9389,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction copies a far left-cell caption; GT has no label for this shared-column cell."
+      },
+      {
+        "gtId": "p04-text-029",
+        "pageIndex": 3,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "gt_reference_defect",
+          "wrong_type"
+        ],
+        "reportedRule": "no_reference_label",
+        "gtType": "text",
+        "gtLabel": null,
+        "gtLabelAmbiguous": false,
+        "gtLabelVerification": "none",
+        "gtVerification": "unverified",
+        "gtRect": {
+          "heightPt": 27.08,
+          "widthPt": 132.9,
+          "xPt": 157.1,
+          "yPt": 569.49
+        },
+        "predictionId": "s_p3_0063",
+        "predictionLabel": "Haben Sie oder ein anderes Haushaltsmitglied innerhalb der letzten zwölf Monate eine",
+        "predictionType": "multiline",
+        "predictionRect": {
+          "x": 155.875,
+          "y": 568.0,
+          "width": 134.25,
+          "height": 28.75
+        },
+        "iou": 0.9324,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction copies a distant section line; GT has no label for this shared-column cell."
+      },
+      {
+        "gtId": "p05-check-013",
+        "pageIndex": 4,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "wrong_label",
+          "gt_reference_defect"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "checkbox",
+        "gtLabel": "Verfolgung oder ihnen Gleich­\ngestellte im Sinne des Bundes­\nentschädigungsgesetzes",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+vector-confirmed",
+        "gtRect": {
+          "heightPt": 10.03,
+          "widthPt": 9.78,
+          "xPt": 475.93,
+          "yPt": 417.8
+        },
+        "predictionId": "s_p4_0017",
+        "predictionLabel": "entschädigungsgesetzes",
+        "predictionType": "checkbox",
+        "predictionRect": {
+          "x": 476.5,
+          "y": 418.625,
+          "width": 8.625,
+          "height": 8.25
+        },
+        "iou": 0.7254,
+        "independentClass": "gt_incomplete_and_product_error",
+        "correctedGtLabel": "Opfer nationalsozialistischer Verfolgung oder ihnen Gleichgestellte im Sinne des Bundesentschädigungsgesetzes",
+        "reason": "GT drops the first option line 'Opfer nationalsozialistischer'; prediction is only the last-line fragment."
+      },
+      {
+        "gtId": "p05-text-011",
+        "pageIndex": 4,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "ocr_text_error",
+          "gt_reference_defect"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "behinderung\n(Grad der\nBehinderung)",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 36.0,
+          "widthPt": 59.64,
+          "xPt": 215.03,
+          "yPt": 404.61
+        },
+        "predictionId": "s_p4_0014",
+        "predictionLabel": "Behinderung)",
+        "predictionType": "text",
+        "predictionRect": {
+          "x": 213.125,
+          "y": 404.25,
+          "width": 61.875,
+          "height": 37.0
+        },
+        "iou": 0.9378,
+        "independentClass": "gt_incomplete_and_product_error",
+        "correctedGtLabel": "Schwerbehinderung\n(Grad der Behinderung)",
+        "reason": "GT drops the first header line 'Schwer-'; prediction is only the last-line fragment 'Behinderung)'."
+      },
+      {
+        "gtId": "p05-text-015",
+        "pageIndex": 4,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "wrong_label",
+          "gt_reference_defect"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Pflege­\ngrad",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 36.0,
+          "widthPt": 36.84,
+          "xPt": 375.5,
+          "yPt": 442.41
+        },
+        "predictionId": "s_p4_0023",
+        "predictionLabel": "grad",
+        "predictionType": "text",
+        "predictionRect": {
+          "x": 374.625,
+          "y": 442.0,
+          "width": 38.875,
+          "height": 37.125
+        },
+        "iou": 0.9189,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction is only the line fragment 'grad'; GT label 'Pflege- + grad' is correct."
+      },
+      {
+        "gtId": "p05-text-024",
+        "pageIndex": 4,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "ambiguous_assignment",
+          "gt_reference_defect",
+          "wrong_type"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Wenn ja, wer?\n(Name, Vorname)",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 30.12,
+          "widthPt": 96.6,
+          "xPt": 58.19,
+          "yPt": 671.41
+        },
+        "predictionId": "s_p4_0040",
+        "predictionLabel": "(Name, Vorname)",
+        "predictionType": "multiline",
+        "predictionRect": {
+          "x": 56.875,
+          "y": 668.375,
+          "width": 98.25,
+          "height": 34.25
+        },
+        "iou": 0.8646,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction is only the second line '(Name, Vorname)'; GT label is the full header."
+      },
+      {
+        "gtId": "p05-text-025",
+        "pageIndex": 4,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "wrong_label",
+          "gt_reference_defect"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Verwandt­\nschaftsverhältnis",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 30.12,
+          "widthPt": 75.84,
+          "xPt": 391.0,
+          "yPt": 671.41
+        },
+        "predictionId": "s_p4_0042",
+        "predictionLabel": "schaftsverhältnis",
+        "predictionType": "text",
+        "predictionRect": {
+          "x": 390.125,
+          "y": 668.375,
+          "width": 77.375,
+          "height": 34.25
+        },
+        "iou": 0.862,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction is only the line fragment 'schaftsverhältnis'; GT label is correct."
+      },
+      {
+        "gtId": "p05-text-027",
+        "pageIndex": 4,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "ambiguous_assignment",
+          "gt_reference_defect",
+          "wrong_type"
+        ],
+        "reportedRule": "alternate_candidate",
+        "gtType": "text",
+        "gtLabel": "Wenn ja, wer?\n(Name, Vorname)",
+        "gtLabelAmbiguous": true,
+        "gtLabelVerification": "ambiguous",
+        "gtVerification": "widget-rect+text-confirmed",
+        "gtRect": {
+          "heightPt": 30.48,
+          "widthPt": 96.6,
+          "xPt": 57.76,
+          "yPt": 707.17
+        },
+        "predictionId": "s_p4_0045",
+        "predictionLabel": "(Name, Vorname)",
+        "predictionType": "multiline",
+        "predictionRect": {
+          "x": 56.875,
+          "y": 703.375,
+          "width": 98.25,
+          "height": 36.0
+        },
+        "iou": 0.8324,
+        "independentClass": "product_label_error",
+        "correctedGtLabel": null,
+        "reason": "Prediction is only the second line '(Name, Vorname)'; GT label is the full header."
+      },
+      {
+        "gtId": "p06-text-009",
+        "pageIndex": 5,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "gt_reference_defect"
+        ],
+        "reportedRule": "unverified_reference",
+        "gtType": "text",
+        "gtLabel": null,
+        "gtLabelAmbiguous": false,
+        "gtLabelVerification": "none",
+        "gtVerification": "unverified",
+        "gtRect": {
+          "heightPt": 15.37,
+          "widthPt": 186.03,
+          "xPt": 243.97,
+          "yPt": 420.13
+        },
+        "predictionId": null,
+        "predictionLabel": null,
+        "predictionType": null,
+        "predictionRect": null,
+        "iou": 0.0,
+        "independentClass": "diagnostics_artifact",
+        "correctedGtLabel": null,
+        "reason": "Diagnostic rule artifact: GT widget is a real printed box, verification=unverified is a status rather than a wrong value, and product made no prediction; the GT label is also missing (see Tier 2)."
+      },
+      {
+        "gtId": "p06-text-012",
+        "pageIndex": 5,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "gt_reference_defect"
+        ],
+        "reportedRule": "unverified_reference",
+        "gtType": "text",
+        "gtLabel": null,
+        "gtLabelAmbiguous": false,
+        "gtLabelVerification": "none",
+        "gtVerification": "unverified",
+        "gtRect": {
+          "heightPt": 17.67,
+          "widthPt": 42.16,
+          "xPt": 489.51,
+          "yPt": 549.38
+        },
+        "predictionId": null,
+        "predictionLabel": null,
+        "predictionType": null,
+        "predictionRect": null,
+        "iou": 0.0,
+        "independentClass": "diagnostics_artifact",
+        "correctedGtLabel": null,
+        "reason": "GT widget is a real printed box; verification=unverified is a status, not a defect; product made no prediction."
+      },
+      {
+        "gtId": "p06-text-013",
+        "pageIndex": 5,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "gt_reference_defect"
+        ],
+        "reportedRule": "unverified_reference",
+        "gtType": "text",
+        "gtLabel": null,
+        "gtLabelAmbiguous": false,
+        "gtLabelVerification": "none",
+        "gtVerification": "unverified",
+        "gtRect": {
+          "heightPt": 17.67,
+          "widthPt": 42.16,
+          "xPt": 489.01,
+          "yPt": 569.4
+        },
+        "predictionId": null,
+        "predictionLabel": null,
+        "predictionType": null,
+        "predictionRect": null,
+        "iou": 0.0,
+        "independentClass": "diagnostics_artifact",
+        "correctedGtLabel": null,
+        "reason": "GT widget is a real printed box; verification=unverified is a status, not a defect; product made no prediction."
+      },
+      {
+        "gtId": "p06-text-014",
+        "pageIndex": 5,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "gt_reference_defect"
+        ],
+        "reportedRule": "unverified_reference",
+        "gtType": "text",
+        "gtLabel": null,
+        "gtLabelAmbiguous": false,
+        "gtLabelVerification": "none",
+        "gtVerification": "unverified",
+        "gtRect": {
+          "heightPt": 17.67,
+          "widthPt": 42.16,
+          "xPt": 489.51,
+          "yPt": 591.04
+        },
+        "predictionId": null,
+        "predictionLabel": null,
+        "predictionType": null,
+        "predictionRect": null,
+        "iou": 0.0,
+        "independentClass": "diagnostics_artifact",
+        "correctedGtLabel": null,
+        "reason": "GT widget is a real printed box; verification=unverified is a status, not a defect; product made no prediction."
+      },
+      {
+        "gtId": "p06-text-016",
+        "pageIndex": 5,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "gt_reference_defect"
+        ],
+        "reportedRule": "unverified_reference",
+        "gtType": "text",
+        "gtLabel": null,
+        "gtLabelAmbiguous": false,
+        "gtLabelVerification": "none",
+        "gtVerification": "unverified",
+        "gtRect": {
+          "heightPt": 18.6,
+          "widthPt": 63.56,
+          "xPt": 467.79,
+          "yPt": 659.96
+        },
+        "predictionId": null,
+        "predictionLabel": null,
+        "predictionType": null,
+        "predictionRect": null,
+        "iou": 0.0,
+        "independentClass": "diagnostics_artifact",
+        "correctedGtLabel": null,
+        "reason": "GT widget is a real printed box; verification=unverified is a status, not a defect; product made no prediction."
+      },
+      {
+        "gtId": "p06-text-017",
+        "pageIndex": 5,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "gt_reference_defect"
+        ],
+        "reportedRule": "unverified_reference",
+        "gtType": "text",
+        "gtLabel": null,
+        "gtLabelAmbiguous": false,
+        "gtLabelVerification": "none",
+        "gtVerification": "unverified",
+        "gtRect": {
+          "heightPt": 18.6,
+          "widthPt": 63.56,
+          "xPt": 468.04,
+          "yPt": 682.26
+        },
+        "predictionId": null,
+        "predictionLabel": null,
+        "predictionType": null,
+        "predictionRect": null,
+        "iou": 0.0,
+        "independentClass": "diagnostics_artifact",
+        "correctedGtLabel": null,
+        "reason": "GT widget is a real printed box; verification=unverified is a status, not a defect; product made no prediction."
+      },
+      {
+        "gtId": "p06-text-018",
+        "pageIndex": 5,
+        "reportedPrimaryClass": "gt_reference_defect",
+        "reportedClasses": [
+          "gt_reference_defect"
+        ],
+        "reportedRule": "unverified_reference",
+        "gtType": "text",
+        "gtLabel": null,
+        "gtLabelAmbiguous": false,
+        "gtLabelVerification": "none",
+        "gtVerification": "unverified",
+        "gtRect": {
+          "heightPt": 18.6,
+          "widthPt": 63.56,
+          "xPt": 468.04,
+          "yPt": 703.02
+        },
+        "predictionId": null,
+        "predictionLabel": null,
+        "predictionType": null,
+        "predictionRect": null,
+        "iou": 0.0,
+        "independentClass": "diagnostics_artifact",
+        "correctedGtLabel": null,
+        "reason": "GT widget is a real printed box; verification=unverified is a status, not a defect; product made no prediction."
+      }
+    ],
+    "recomputeMethod": "Independently re-read the corpus PDF text layer (pdftotext -bbox-layout), PDF widget/vector geometry (qpdf/mutool + pdf_vector_boxes.py), GT 1.1.0 and run predictions. Re-ran the diagnostics CLI in the shared venv; it reproduced report.json byte-for-byte (397 findings, 42 gt_reference_defect). The class rules were then evaluated per finding, not accepted from the class name."
+  },
+  "question2": {
+    "measurements": [
+      {
+        "id": "t403_label_accuracy",
+        "value": 0.640138,
+        "numerator": 185,
+        "denominator": 289,
+        "edition": "T403 print fixture 57f4f3...",
+        "candidateSet": "all labeled suggestions (289)",
+        "observationSource": "T403 raster run + PDF text layer",
+        "scorer": "wohngeld_qualification.dart: nearest same-page text line within 140 pt, case/umlaut fold plus substring containment",
+        "comparable": "only to the T403 baseline"
+      },
+      {
+        "id": "t403_coverage",
+        "value": 0.857567,
+        "numerator": 289,
+        "denominator": 337,
+        "edition": "T403 print fixture",
+        "candidateSet": "all suggestions",
+        "observationSource": "T403 run",
+        "scorer": "labeled / suggestions",
+        "comparable": "T403 only"
+      },
+      {
+        "id": "t403_exact_only_independent",
+        "value": 0.574,
+        "numerator": 166,
+        "denominator": 289,
+        "edition": "T403 print fixture",
+        "candidateSet": "labeled suggestions",
+        "observationSource": "independent re-read of PDF text layer",
+        "scorer": "folded exact equality to nearest line (no substring/adjacent-line tolerance)",
+        "comparable": "sensitivity check only; not the official metric"
+      },
+      {
+        "id": "corpus_label_accuracy",
+        "value": 0.4907,
+        "numerator": 106,
+        "denominator": 216,
+        "edition": "corpus AcroForm 35a760...",
+        "candidateSet": "224 IoU-matched GT/prediction pairs; 216 with a GT label",
+        "observationSource": "corpus run predictions (emulator OCR)",
+        "scorer": "field_metrics.dart normalized label equality; missing prediction label counts wrong",
+        "comparable": "equal to assignment production-labelText baseline; same denominator as assignment production-field 0.6528"
+      },
+      {
+        "id": "corpus_exact_match",
+        "value": 0.4667,
+        "numerator": 98,
+        "denominator": 210,
+        "edition": "corpus AcroForm",
+        "candidateSet": "matched pairs with both labels (210)",
+        "observationSource": "corpus run",
+        "scorer": "field_metrics exact whitespace equality",
+        "comparable": "corpus only"
+      },
+      {
+        "id": "corpus_normalized_match",
+        "value": 0.5048,
+        "numerator": 106,
+        "denominator": 210,
+        "edition": "corpus AcroForm",
+        "candidateSet": "matched pairs with both labels (210)",
+        "observationSource": "corpus run",
+        "scorer": "field_metrics normalized equality",
+        "comparable": "corpus only"
+      },
+      {
+        "id": "corpus_fully_correct",
+        "value": 0.2442,
+        "numerator": 94,
+        "denominator": 385,
+        "edition": "corpus AcroForm",
+        "candidateSet": "all 385 GT fields",
+        "observationSource": "corpus run",
+        "scorer": "field_metrics: detected at IoU>=0.5, exact type (radio scored as checkbox), non-empty matching label",
+        "comparable": "corpus only; not comparable to 106/216 label accuracy"
+      },
+      {
+        "id": "assignment_gt_label_accuracy",
+        "value": 0.7568,
+        "numerator": 280,
+        "denominator": 370,
+        "edition": "corpus AcroForm",
+        "candidateSet": "385 GT boxes; 370 with truth labels",
+        "observationSource": "PDF text layer observations (730)",
+        "scorer": "Python global assignment; canonical_text equality",
+        "comparable": "not directly comparable to 106/216 (different field set/source); same solver as production-field 0.6528"
+      },
+      {
+        "id": "assignment_gt_candidate_aware",
+        "value": 0.8054,
+        "numerator": 298,
+        "denominator": 370,
+        "edition": "corpus AcroForm",
+        "candidateSet": "370 truth-labelled GT fields; candidate labels from GT spans",
+        "observationSource": "PDF text layer",
+        "scorer": "Python assignment; any extracted candidate counts",
+        "comparable": "GT-field subset only"
+      },
+      {
+        "id": "assignment_gt_text_confirmed",
+        "value": 0.9119,
+        "numerator": 238,
+        "denominator": 261,
+        "edition": "corpus AcroForm",
+        "candidateSet": "261 text-confirmed GT fields",
+        "observationSource": "PDF text layer",
+        "scorer": "Python assignment; canonical_text equality",
+        "comparable": "within text-confirmed stratum only"
+      },
+      {
+        "id": "assignment_production_field",
+        "value": 0.6528,
+        "numerator": 141,
+        "denominator": 216,
+        "edition": "corpus AcroForm",
+        "candidateSet": "224 production boxes matched to GT; 216 with truth",
+        "observationSource": "PDF text layer",
+        "scorer": "Python global assignment on production boxes; canonical_text equality",
+        "comparable": "same field set and denominator as corpus label accuracy 0.4907; measures assignment method, not product labelText"
+      },
+      {
+        "id": "assignment_production_candidate_aware",
+        "value": 0.6898,
+        "numerator": 149,
+        "denominator": 216,
+        "edition": "corpus AcroForm",
+        "candidateSet": "216 matched truth fields",
+        "observationSource": "PDF text layer",
+        "scorer": "Python assignment; candidate-aware",
+        "comparable": "same subset only"
+      },
+      {
+        "id": "assignment_production_text_confirmed",
+        "value": 0.877,
+        "numerator": 107,
+        "denominator": 122,
+        "edition": "corpus AcroForm",
+        "candidateSet": "122 matched text-confirmed fields",
+        "observationSource": "PDF text layer",
+        "scorer": "Python assignment",
+        "comparable": "within matched text-confirmed subset only"
+      },
+      {
+        "id": "product_labeltext_baseline",
+        "value": 0.4907,
+        "numerator": 106,
+        "denominator": 216,
+        "edition": "corpus AcroForm",
+        "candidateSet": "224 matched boxes; 216 with truth",
+        "observationSource": "product OCR labelText",
+        "scorer": "same assignment metric function; canonical_text equality",
+        "comparable": "identical to field_metrics label accuracy"
+      },
+      {
+        "id": "product_labeltext_candidate_aware",
+        "value": 0.588,
+        "numerator": 127,
+        "denominator": 216,
+        "edition": "corpus AcroForm",
+        "candidateSet": "216 matched truth fields",
+        "observationSource": "product OCR labelText",
+        "scorer": "candidate-aware",
+        "comparable": "same subset only"
+      },
+      {
+        "id": "product_labeltext_fuzzy",
+        "value": 0.5556,
+        "numerator": 120,
+        "denominator": 216,
+        "edition": "corpus AcroForm",
+        "candidateSet": "216 matched truth fields",
+        "observationSource": "product OCR labelText",
+        "scorer": "RapidFuzz ratio >=92",
+        "comparable": "same subset only"
+      }
+    ],
+    "explanation": [
+      "T403 0.640138 is 185/289 labelled suggestions, scored by proximity to a PDF text line on the print fixture, with substring containment. It is not GT-field label equality. An independent exact-equality re-read gives about 166/289 (0.574), so the official number is inflated by substring and adjacent-line matches.",
+      "Corpus 0.4907 is 106/216 matched pairs with a GT label, scored against GT label equality. The same matched pairs give 98/210 exact and 106/210 normalized when both labels are present; the 216 denominator counts six GT-labelled pairs whose prediction has no label as wrong.",
+      "Python assignment GT-field 0.7568 is 280/370 truth-labelled GT boxes with PDF text layer observations. It is an upper-bound-style assignment test on GT boxes and has a different field universe from 106/216.",
+      "Python assignment production-field 0.6528 is 141/216: the Python solver on production boxes restricted to the 224 GT-matched pairs. It is not the product labelText accuracy. The product labelText on the same 216 fields is 0.4907, identical to field_metrics.",
+      "Therefore 0.640138, 0.4907, 0.7568 and 0.6528 are four different measurements. Only 0.4907 (field_metrics) and 0.4907 (product labelText baseline) are the same measurement. 0.6528 and 0.4907 share a denominator but differ in label source. 0.7568 and 0.6528 share a solver but differ in field set. 0.640138 shares nothing with the corpus numbers."
+    ]
+  },
+  "question3": {
+    "corpus": {
+      "sha256": "35a760c0c3b4a6ab5b97e6e1a93310b01e0400c21c23af45f243e24c6970cfb2",
+      "sizeBytes": 770414,
+      "pageCount": 8,
+      "pageSize": {
+        "widthPt": 595.32,
+        "heightPt": 841.92
+      },
+      "rotation": 0,
+      "mediaBox": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 595.32,
+        "height": 841.92
+      },
+      "cropBox": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 595.32,
+        "height": 841.92
+      },
+      "coordinateSpace": "page-display PDF points, top-left origin",
+      "acroFormFields": "387 widgets: 385 scored fields + 2 pushbuttons (zuruecksetzen, Drucken)",
+      "metadata": {
+        "creator": "Microsoft Word 2010",
+        "creationDate": "2015-11-26",
+        "modDate": "2022-12-20",
+        "subject": "Mietzuschuss",
+        "javascript": true,
+        "encryption": "AES, print yes / copy no / change no"
+      }
+    },
+    "t403": {
+      "sha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463",
+      "sizeBytes": 525339,
+      "pageCount": 8,
+      "pageSize": {
+        "widthPt": 595.32,
+        "heightPt": 841.92
+      },
+      "rotation": 0,
+      "mediaBox": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 595.32,
+        "height": 841.92
+      },
+      "cropBox": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 595.32,
+        "height": 841.92
+      },
+      "coordinateSpace": "page-display PDF points, top-left origin (run rects), raster at 150 dpi for OCR",
+      "acroFormFields": "/Fields [] - no interactive widgets",
+      "metadata": {
+        "creator": "Microsoft Word 2010",
+        "creationDate": "2018-04-13",
+        "modDate": "2022-12-05",
+        "subject": "Mietzuschuss - nur zum Ausdrucken",
+        "javascript": false,
+        "encryption": "AES, print yes / copy no / change no"
+      }
+    },
+    "layoutComparison": {
+      "pageGrid": "identical: 8 pages, A4 595.32 x 841.92 pt, rotation 0, crop = media box",
+      "wordCoordinates": "3113 corpus words vs 3111 T403 words on the same text layer; 3055 words matched by text; 80.3% at identical coordinates (<=1 pt), 94.6% within 2 pt, 2.7% displaced >5 pt",
+      "displacements": "page 1 Familienstand options shifted 6-30 pt; page 3 rows shifted 6-15 pt; a few lines missing/re-wrapped; checkbox squares 165/202 identical, 26/202 displaced >1 pt, max 28.4 pt",
+      "conclusion": "The editions share the printed page grid and most text coordinates, but they are not interchangeable: the field/widget layer differs completely (387 widgets vs 0) and some option positions differ by up to 30 pt. T403 GT and corpus GT must not be mixed.",
+      "note": "The parent brief says the editions do not share a layout. That is true for the interactive field layout; it is only partly true for the printed page layout, which is largely the same official template."
+    }
+  },
+  "question4": {
+    "sourceIndependence": "GT extractor uses qpdf/mutool/pdfinfo only (AcroForm widgets + structured text + vector trace); no product recognition output. Source binding sha256 35a760...; GT file sha256 cf8ca6b307a8...; manifest schema 1.1.0; extractor 1.1.0.",
+    "nativeWidgetCoverage": {
+      "widgets": 387,
+      "fields": 385,
+      "excluded": {
+        "pushbutton": 2,
+        "hidden": 0,
+        "out-of-page": 0,
+        "zero-size": 0,
+        "screen-only": 0,
+        "calculation-helper": 0
+      }
+    },
+    "visibleOptionCoverage": "202 printed vector squares map 1:1 to the 202 checkbox/radio widgets (188+14), max centre distance 1.11 pt. 20 page-2 widget rects are larger than the printed square (IoU 0.45) but contain it; not a missing field.",
+    "radioCheckboxMapping": "14 radio widgets in 2 groups: Familienstand (7) and Taetigkeit (7). One Familienstand widget is mislabelled (p01-radio-007). 65 multi-widget groups cover 156 widgets; GT scores each widget, not each group.",
+    "labelMetadata": {
+      "labelRequired": 385,
+      "labelAssigned": 370,
+      "labelVerification": {
+        "text-confirmed": 261,
+        "ambiguous": 109,
+        "none": 15
+      },
+      "verification": {
+        "widget-rect+text-confirmed": 156,
+        "widget-rect+vector-confirmed": 215,
+        "unverified": 14
+      },
+      "missingLabels": 15
+    },
+    "holdout": {
+      "develop": [
+        "bafoeg-formblatt-1",
+        "buergergeld-anlage-uh1"
+      ],
+      "validation": [
+        "rente-v0100-kontenklaerung",
+        "wohngeld-bayern-mietzuschuss"
+      ],
+      "holdout": [
+        "auslaender-aa-nationales-visum",
+        "kindergeld-kg1-antrag"
+      ],
+      "holdoutSealed": true,
+      "validationSealed": false,
+      "note": "Wohngeld is validation, not holdout; holdout GT stays sealed."
+    },
+    "completenessVerdict": "Geometry coverage is complete for visible option controls. Label completeness is not: 15 fields have no label and 14 fields are unverified. Those are declared limitations, not automatically reference defects. Systematic label errors were found in the Geschlecht groups, one Familienstand radio option, the Familienstand text column, and two Staatsangehoerigkeit rows."
+  },
+  "corrections": {
+    "changeList": [
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p01-check-008",
+        "old": "weiblich",
+        "new": "männlich",
+        "evidence": "Printed Geschlecht1, page 1: left option weiblich (x≈261/460), right option männlich (x≈292/497); GT repeats weiblich for both.",
+        "tier": 1,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p02-check-001",
+        "old": "weiblich",
+        "new": "männlich",
+        "evidence": "Printed Geschlecht4-1, page 2: left option weiblich (x≈261/460), right option männlich (x≈292/497); GT repeats weiblich for both.",
+        "tier": 1,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p02-check-006",
+        "old": "weiblich",
+        "new": "männlich",
+        "evidence": "Printed Geschlecht4-2, page 2: left option weiblich (x≈261/460), right option männlich (x≈292/497); GT repeats weiblich for both.",
+        "tier": 1,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p02-check-010",
+        "old": "weiblich",
+        "new": "männlich",
+        "evidence": "Printed Geschlecht4-3, page 2: left option weiblich (x≈261/460), right option männlich (x≈292/497); GT repeats weiblich for both.",
+        "tier": 1,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p02-check-014",
+        "old": "weiblich",
+        "new": "männlich",
+        "evidence": "Printed Geschlecht4-4, page 2: left option weiblich (x≈261/460), right option männlich (x≈292/497); GT repeats weiblich for both.",
+        "tier": 1,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p02-check-018",
+        "old": "weiblich",
+        "new": "männlich",
+        "evidence": "Printed Geschlecht4-5, page 2: left option weiblich (x≈261/460), right option männlich (x≈292/497); GT repeats weiblich for both.",
+        "tier": 1,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p01-radio-007",
+        "old": "getrennt lebend",
+        "new": "nichteheliche Lebensgemeinschaft",
+        "evidence": "Printed Familienstand second-row right option at (343.1,492.3) is nichteheliche Lebensgemeinschaft; GT duplicates the first-row getrennt lebend option at (296.1,475.8).",
+        "tier": 1,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p02-text-006",
+        "old": "Geschlecht",
+        "new": "Familienstand",
+        "evidence": "Inferential, not one of the 42 findings: the printed Familienstand column header sits at (260.3,67.7) with the example line at (260.3,76.5), and Geschlecht at (260.3,91.1) is the checkbox sub-header; no adjacent caption on this field alone proves the assignment.",
+        "tier": 1,
+        "status": "propose"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p02-text-013",
+        "old": "(z. B. ledig, verheiratet)",
+        "new": "Familienstand",
+        "evidence": "Printed column header: Familienstand at (260.3,67.7) plus (z. B. ledig, verheiratet) at (260.3,76.5). Geschlecht at (260.3,91.1) is the checkbox sub-header below, not the free-text field.",
+        "tier": 1,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p02-text-019",
+        "old": "Geschlecht",
+        "new": "Familienstand",
+        "evidence": "Printed column header: Familienstand at (260.3,67.7) plus (z. B. ledig, verheiratet) at (260.3,76.5). Geschlecht at (260.3,91.1) is the checkbox sub-header below, not the free-text field.",
+        "tier": 1,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p02-text-022",
+        "old": "Geschlecht",
+        "new": "Familienstand",
+        "evidence": "Printed column header: Familienstand at (260.3,67.7) plus (z. B. ledig, verheiratet) at (260.3,76.5). Geschlecht at (260.3,91.1) is the checkbox sub-header below, not the free-text field.",
+        "tier": 1,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p02-text-034",
+        "old": "Geschlecht",
+        "new": "Familienstand",
+        "evidence": "Printed column header: Familienstand at (260.3,67.7) plus (z. B. ledig, verheiratet) at (260.3,76.5). Geschlecht at (260.3,91.1) is the checkbox sub-header below, not the free-text field.",
+        "tier": 1,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p02-text-010",
+        "old": "Staatsange-",
+        "new": "Staatsange-\nhörigkeit",
+        "evidence": "Printed header spans Staatsange- at (346.4,67.7) and hörigkeit at (352.9,76.8); GT stored only the first fragment.",
+        "tier": 1,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p02-text-032",
+        "old": "Staatsange-",
+        "new": "Staatsange-\nhörigkeit",
+        "evidence": "Printed header spans Staatsange- at (346.4,67.7) and hörigkeit at (352.9,76.8); GT stored only the first fragment.",
+        "tier": 1,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p03-check-017",
+        "old": null,
+        "new": "Asylbewerberleistung",
+        "evidence": "Text-layer line Asylbewerberleistung at (461.1,259.8) lies 9 pt right of the widget rect (444.4,258.8); GT label is missing.",
+        "tier": 1,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p04-text-022",
+        "old": null,
+        "new": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte",
+        "evidence": "Visible shared column header on page 4 (Einnahmen table); no adjacent per-row caption. GT policy currently leaves label none instead of guessing.",
+        "tier": 2,
+        "status": "propose-policy"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p04-text-024",
+        "old": null,
+        "new": "Art der Einnahmen, z. B. Gehalt/Lohn, Renten, Arbeitslosengeld, Kindergeld, Zinsen, Unterhalt",
+        "evidence": "Visible shared column header on page 4 (Einnahmen table); no adjacent per-row caption. GT policy currently leaves label none instead of guessing.",
+        "tier": 2,
+        "status": "propose-policy"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p04-text-025",
+        "old": null,
+        "new": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte",
+        "evidence": "Visible shared column header on page 4 (Einnahmen table); no adjacent per-row caption. GT policy currently leaves label none instead of guessing.",
+        "tier": 2,
+        "status": "propose-policy"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p04-text-026",
+        "old": null,
+        "new": "Art der Einnahmen, z. B. Gehalt/Lohn, Renten, Arbeitslosengeld, Kindergeld, Zinsen, Unterhalt",
+        "evidence": "Visible shared column header on page 4 (Einnahmen table); no adjacent per-row caption. GT policy currently leaves label none instead of guessing.",
+        "tier": 2,
+        "status": "propose-policy"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p04-text-027",
+        "old": null,
+        "new": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte",
+        "evidence": "Visible shared column header on page 4 (Einnahmen table); no adjacent per-row caption. GT policy currently leaves label none instead of guessing.",
+        "tier": 2,
+        "status": "propose-policy"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p04-text-029",
+        "old": null,
+        "new": "Art der Einnahmen, z. B. Gehalt/Lohn, Renten, Arbeitslosengeld, Kindergeld, Zinsen, Unterhalt",
+        "evidence": "Visible shared column header on page 4 (Einnahmen table); no adjacent per-row caption. GT policy currently leaves label none instead of guessing.",
+        "tier": 2,
+        "status": "propose-policy"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p04-text-030",
+        "old": null,
+        "new": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte",
+        "evidence": "Visible shared column header on page 4 (Einnahmen table); no adjacent per-row caption. GT policy currently leaves label none instead of guessing.",
+        "tier": 2,
+        "status": "propose-policy"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p06-text-009",
+        "old": null,
+        "new": "sonstige Kosten (z. B. Servicepauschale)",
+        "evidence": "Visible row caption at x=75 on page 6, same row as the empty input cell; GT label is missing.",
+        "tier": 2,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p06-text-012",
+        "old": null,
+        "new": "ausschließlich beruflich oder gewerblich genutzt",
+        "evidence": "Visible row caption at x=75 on page 6, same row as the empty input cell; GT label is missing.",
+        "tier": 2,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p06-text-013",
+        "old": null,
+        "new": "anderen Personen entgeltlich (bitte Untermietvertrag vorlegen) oder unentgeltlich überlassen",
+        "evidence": "Visible row caption at x=75 on page 6, same row as the empty input cell; GT label is missing.",
+        "tier": 2,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p06-text-014",
+        "old": null,
+        "new": "von anderen Personen entgeltlich (bitte Vertrag vorlegen) oder unentgeltlich mitbewohnt",
+        "evidence": "Visible row caption at x=75 on page 6, same row as the empty input cell; GT label is missing.",
+        "tier": 2,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p06-text-016",
+        "old": null,
+        "new": "Kosten für Heizung und Warmwasser",
+        "evidence": "Visible row caption at x=75 on page 6, same row as the empty input cell; GT label is missing.",
+        "tier": 2,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p06-text-017",
+        "old": null,
+        "new": "Kosten für Haushaltsenergie (Strom-/Gasverbrauch für Haushaltsgeräte/Beleuchtung)",
+        "evidence": "Visible row caption at x=75 on page 6, same row as the empty input cell; GT label is missing.",
+        "tier": 2,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p06-text-018",
+        "old": null,
+        "new": "Garage/Stellplatz/Carport",
+        "evidence": "Visible row caption at x=75 on page 6, same row as the empty input cell; GT label is missing.",
+        "tier": 2,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p05-text-011",
+        "old": "behinderung\n(Grad der\nBehinderung)",
+        "new": "Schwer-\nbehinderung\n(Grad der\nBehinderung)",
+        "evidence": "Printed header starts with Schwer-; GT dropped the first line. Product claim Behinderung) is only the last line, so this is also a product fragment error.",
+        "tier": 3,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p05-check-013",
+        "old": "Verfolgung oder ihnen Gleich-\ngestellte im Sinne des Bundes-\nentschädigungsgesetzes",
+        "new": "Opfer nationalsozialistischer\nVerfolgung oder ihnen Gleich-\ngestellte im Sinne des Bundes-\nentschädigungsgesetzes",
+        "evidence": "Printed option starts with Opfer nationalsozialistischer; GT dropped the first line. Product claim is only the last line.",
+        "tier": 3,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p02-text-028",
+        "old": "Geburtsdatum,",
+        "new": "Geburtsort",
+        "evidence": "Printed second header line 'Geburtsort' labels the place sub-field; GT stored only the first line 'Geburtsdatum,'.",
+        "tier": 3,
+        "status": "apply"
+      },
+      {
+        "file": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+        "fieldId": "p02-text-035",
+        "old": "Geburtsdatum,",
+        "new": "Geburtsort",
+        "evidence": "Printed second header line 'Geburtsort' labels the place sub-field; GT stored only the first line 'Geburtsdatum,'.",
+        "tier": 3,
+        "status": "apply"
+      }
+    ],
+    "diagnosticsRuleCorrections": [
+      "Do not emit gt_reference_defect for verification=unverified alone; use a status field such as reference_unverified.",
+      "Do not emit gt_reference_defect for label=null alone; emit reference_label_missing and only upgrade to a defect when a visible caption is confirmed.",
+      "For labelAmbiguous fields, accept alternate_candidate only if the prediction is a complete canonical candidate and not a strict substring/fragment of the GT label; fragments are product label errors.",
+      "Keep gt_reference_defect for cases where the GT value is provably wrong and the prediction is a valid correct value (the 8 real cases here).",
+      "Report a separate product label extraction class for first/last-line fragments of multi-line labels; those account for 14 of the 42 findings."
+    ],
+    "projectedEffect": {
+      "status": "illustrative only; no GT was edited and no metric was targeted",
+      "current": {
+        "labelAccuracy": "106/216 (0.4907)",
+        "fullyCorrect": "94/385"
+      },
+      "tier1CorrectionsApplied": {
+        "labelAccuracy": "114/217 (0.5253)",
+        "fullyCorrect": "102/385"
+      },
+      "note": "Adding missing labels to unlabelled fields increases the label denominator and can lower the measured rate. GT correction must not be selected by metric movement."
+    }
+  },
+  "limits": [
+    "The audit did not modify GT, product code or thresholds.",
+    "T403 print fixture and corpus AcroForm edition are different documents; no cross-edition score is valid.",
+    "The text-layer line grouping differs slightly between tools, so exact-only T403 count is approximate (166/289) while the official 185/289 uses the scorer's own text extraction.",
+    "Tier-2 missing labels for the Einnahmen table use shared column headers; they are objectively visible but require the GT policy decision to replace label=none."
+  ]
+}
