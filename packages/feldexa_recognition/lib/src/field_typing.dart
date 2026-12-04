@@ -1459,6 +1459,7 @@ final class FieldTyping {
         return _RankedLabel(
           observationIndex: label.observationIndex,
           text: block.text,
+          anchorText: label.anchorText ?? label.text,
           rect: label.rect,
           confidence: label.confidence,
           position: label.position,
@@ -1987,15 +1988,32 @@ final class FieldTyping {
   static const int _tableHeaderMinGroupSize = 2;
 
   /// A header wider than this factor of a member cell is a section title.
+  ///
+  /// The reference uses 1.35; this keeps the historical 2.0 because the
+  /// existing production headers and the committed sf-001/sf-006 projections
+  /// are pinned to it, and P2-1's 64 pt nearest-row cap now bounds the
+  /// precision risk the looser factor exposes. A later measured change can
+  /// tighten it without touching ownership.
   static const double _tableHeaderMaxWidthFactor = 2.0;
 
   /// Maximum row pitch between two cells one column header may span.
   static const double _tableHeaderMaxRowPitchPt = 72;
 
+  /// Maximum gap from a header to its nearest member cell.
+  ///
+  /// The reference `ColumnHeaderConfig.max_nearest_gap_pt` is 64 pt: a lone
+  /// heading more than one row above the first cell is a section title, not a
+  /// table-column header. The outer reach stays at [_tableHeaderMaxGapPt].
+  static const double _tableHeaderMaxNearestGapPt = 64;
+
   /// A block narrower than this share of a cell is not a column boundary.
   static const double _tableHeaderBoundaryWidthRatio = 0.60;
 
   /// A block whose band overlap with a cell is below this share is elsewhere.
+  ///
+  /// The reference uses 0.60 for the boundary band. The existing 0.50 is kept
+  /// for the same pinned-projection reason as the width factor above; the
+  /// width ratio itself is already the reference 0.60.
   static const double _tableHeaderBoundaryBandOverlap = 0.50;
 
   /// Shares a printed table-column header with the aligned cells below it.
@@ -2099,6 +2117,24 @@ final class FieldTyping {
         }
         return first.compareTo(second);
       });
+      // A header must sit in the first member row: the nearest cell may be at
+      // most one row pitch below it. Without this cap a lone section heading
+      // 65-300 pt above a table could still claim the column (P2-1). A long
+      // table (>= 3 aligned rows) or intervening help/unit/adjacent-row
+      // structure corroborates the header, so the legacy long-column cases
+      // keep their shared header.
+      final double nearestGap = candidates[members.first].rect.y - headerBottom;
+      if (nearestGap > _tableHeaderMaxNearestGapPt + 1e-9 &&
+          members.length < 3 &&
+          !_hasNearestRowSupport(
+            block,
+            candidates[members.first].rect,
+            members,
+            candidates,
+            blocks,
+          )) {
+        continue;
+      }
       final List<int> domain = <int>[];
       FormFieldCandidate? previous;
       for (final int index in members) {
@@ -2145,6 +2181,17 @@ final class FieldTyping {
         continue;
       }
       final DisplayRect anchorRect = observations[block.anchorIndex].rect;
+      // A block is one label unit for display, but each member keeps the
+      // single block line that grounds its own type. Lines already owned by a
+      // nearer cell are spent, so the page-2 `Geburtsdatum,` / `Geburtsort`
+      // stack types the place cell from `Geburtsort` and the date cell from
+      // `Geburtsdatum,` instead of forcing one keyword class on both (P2-2).
+      final Set<int> claimedAnchors = <int>{
+        for (final int index in domain)
+          if (owned[index] case final _RankedLabel label)
+            if (block.lineIndices.contains(label.observationIndex))
+              label.observationIndex,
+      };
       for (final int index in domain) {
         final _RankedLabel? existing = owned[index];
         if (existing != null &&
@@ -2157,9 +2204,17 @@ final class FieldTyping {
           continue;
         }
         final DisplayRect field = candidates[index].rect;
+        final int anchorIndex = _nearestHeaderAnchorLine(
+          block,
+          field,
+          observations,
+          claimedAnchors,
+        );
+        claimedAnchors.add(anchorIndex);
         owned[index] = _RankedLabel(
-          observationIndex: block.anchorIndex,
+          observationIndex: anchorIndex,
           text: text,
+          anchorText: observations[anchorIndex].text.trim(),
           rect: anchorRect,
           confidence: observations[block.anchorIndex].ocrConfidence,
           position: FieldLabelPosition.above,
@@ -2168,6 +2223,81 @@ final class FieldTyping {
         );
       }
     }
+  }
+
+  /// The block line nearest above [field] that no closer cell has claimed.
+  ///
+  /// The reference anchor is the bottom line of a block, but a stacked table
+  /// header may serve several cells: the nearest cell takes the bottom line
+  /// and the next cell keeps the nearest remaining line. When every line is
+  /// already spent (a header over more rows than it has lines), the nearest
+  /// line overall is the conservative per-cell evidence.
+  static int _nearestHeaderAnchorLine(
+    _CaptionBlock block,
+    DisplayRect field,
+    List<LabelObservation> observations,
+    Set<int> claimed,
+  ) {
+    final double fieldTop = field.y;
+    int? nearestUnclaimed;
+    double nearestUnclaimedGap = double.infinity;
+    int? nearestAny;
+    double nearestAnyGap = double.infinity;
+    for (final int index in block.lineIndices) {
+      final DisplayRect rect = observations[index].rect;
+      final double bottom = rect.y + rect.height;
+      if (bottom > fieldTop + 1e-9) {
+        continue;
+      }
+      final double gap = fieldTop - bottom;
+      if (gap < nearestAnyGap) {
+        nearestAnyGap = gap;
+        nearestAny = index;
+      }
+      if (!claimed.contains(index) && gap < nearestUnclaimedGap) {
+        nearestUnclaimedGap = gap;
+        nearestUnclaimed = index;
+      }
+    }
+    return nearestUnclaimed ?? nearestAny ?? block.anchorIndex;
+  }
+
+  /// Whether structure between a far header and its first cell corroborates it.
+  ///
+  /// A header more than [_tableHeaderMaxNearestGapPt] above a two-cell column
+  /// is normally a section title. It stays a column header only when the page
+  /// prints help/instruction prose, a unit annotation or another field/row
+  /// between the header and the bottom of the first member cell. The reviewed
+  /// far-header probe has none of these; the pinned long-column cases do.
+  static bool _hasNearestRowSupport(
+    _CaptionBlock header,
+    DisplayRect firstMember,
+    List<int> members,
+    List<FormFieldCandidate> candidates,
+    List<_CaptionBlock> blocks,
+  ) {
+    final double top = header.rect.y + header.rect.height;
+    final double bottom = firstMember.y + firstMember.height;
+    final Set<int> memberIndices = members.toSet();
+    for (int index = 0; index < candidates.length; index++) {
+      if (memberIndices.contains(index)) {
+        continue;
+      }
+      final double y = candidates[index].rect.y;
+      if (y > top + 0.5 && y < bottom - 0.5) {
+        return true;
+      }
+    }
+    for (final _CaptionBlock other in blocks) {
+      if (identical(other, header)) {
+        continue;
+      }
+      final double y = other.rect.y;
+      if (y > top + 0.5 && y < bottom - 0.5) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /// Whether [block] is a label block between [header] and [field].
@@ -2497,6 +2627,12 @@ final class FieldTyping {
     return narrower > 0 ? overlap / narrower : 0;
   }
 
+  /// Joins block lines for display.
+  ///
+  /// The Python reference's `display_text` joins with `\n`; canonical label
+  /// normalization treats whitespace runs the same, and the Dart suggestion
+  /// surface shows one line, so a space is the display separator. Hyphenated
+  /// breaks still re-join without a space.
   static String _joinCaptionText(List<String> spans) {
     String result = spans.first.trim();
     for (int index = 1; index < spans.length; index++) {
@@ -2808,6 +2944,11 @@ final class FieldTyping {
       observations,
       config,
     );
+    // A caption block is displayed and owned as one unit, but its semantic
+    // type comes from the single anchor line nearest this cell. The joined
+    // block can mix classes (a `Geburtsdatum,` / `Geburtsort` stack); reading
+    // the whole text would force the date keyword onto the place cell (P2-2).
+    final String typingText = label.anchorText ?? label.text;
     // The field's own label is the closest single-line reference: a small
     // page median (fine print) must not turn a normally-sized single-line
     // field into a multiline block. The page median remains the fallback for
@@ -2828,7 +2969,7 @@ final class FieldTyping {
     final bool measurementValue =
         candidate.kind != FormFieldKind.checkbox &&
         _isMeasurementValue(
-          labelText: label.text,
+          labelText: typingText,
           multilineGeometry: multilineGeometry,
         );
     // §3.2 step 1: a checkbox-kind candidate is `checkbox` from geometry, no
@@ -2840,7 +2981,7 @@ final class FieldTyping {
     final _Semantics? semantics = candidate.kind == FormFieldKind.checkbox
         ? null
         : _semantics(
-            label.text,
+            typingText,
             hasDateMask,
             multilineGeometry: multilineGeometry,
             measurementValue: measurementValue,
@@ -3622,10 +3763,20 @@ final class _RankedLabel {
     required this.gapPt,
     required this.score,
     this.ownable = true,
+    this.anchorText,
   });
 
   final int observationIndex;
   final String text;
+
+  /// The single printed line that grounds this label's semantic type.
+  ///
+  /// A caption block is one label unit for ownership and display, but its
+  /// lines can name different value classes (the page-2
+  /// `Geburtsdatum,` / `Geburtsort` stack). Typing reads this anchor line,
+  /// not the joined display text, so a neutral line cannot inherit a date
+  /// keyword from its sibling (P2-2). Null means [text] is already the line.
+  final String? anchorText;
   final DisplayRect rect;
   final double confidence;
   final FieldLabelPosition position;

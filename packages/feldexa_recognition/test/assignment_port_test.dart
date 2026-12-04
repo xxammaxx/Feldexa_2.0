@@ -78,6 +78,16 @@ SyntheticFormPage _householdTablePage() => _page()
   ..fillRectPt(170.625, 133.5, 84.25, 22.375, _white)
   ..fillRectPt(170.625, 163.0, 84.25, 22.375, _white);
 
+/// The real page-2 birth block: the place cell sits above the date cell.
+SyntheticFormPage _birthBlockPage() => _page()
+  ..fillRectPt(170.625, 104.0, 84.25, 14.75, _white)
+  ..fillRectPt(170.625, 119.5, 84.25, 22.375, _white);
+
+/// Two aligned table cells far below a lone section heading.
+SyntheticFormPage _farHeaderPage() => _page()
+  ..fillRectPt(99.875, 349.875, 84, 20.25, _white)
+  ..fillRectPt(99.875, 399.875, 84, 20.125, _white);
+
 /// Three income rows under a bullet legend block.
 SyntheticFormPage _incomeTablePage() => _page()
   ..fillRectPt(295.85, 170.0, 84.125, 28.0, _white)
@@ -128,8 +138,83 @@ void main() {
         'Geburtsdatum, Geburtsort',
         reason: assignment.id,
       );
-      expect(assignment.proposedType, 'date', reason: assignment.id);
       expect(assignment.ambiguousLabel, isFalse, reason: assignment.id);
+    }
+    // Each cell types from its nearest unclaimed block line: the first row is
+    // the neutral `Geburtsort`, the next takes `Geburtsdatum,`, and the third
+    // has no line left (conservative neutral = text).
+    expect(
+      <String?>[
+        for (final FieldAssignment assignment in result.fields)
+          assignment.proposedType,
+      ],
+      <String?>['text', 'date', 'text'],
+    );
+  });
+
+  test(
+    'regression: the mixed birth block types each cell from its own line',
+    () {
+      final List<FormFieldCandidate> fields = _fields(_birthBlockPage())
+        ..sort(
+          (FormFieldCandidate a, FormFieldCandidate b) =>
+              a.rect.y.compareTo(b.rect.y),
+        );
+      expect(fields, hasLength(2));
+      final FieldTypingResult result = _assign(fields, <LabelObservation>[
+        _label(
+          'Geburtsdatum,',
+          DisplayRect(x: 175.58, y: 67.667, width: 53.025, height: 7.437),
+        ),
+        _label(
+          'Geburtsort',
+          DisplayRect(x: 175.58, y: 76.807, width: 37.844, height: 7.437),
+        ),
+      ]);
+      // The block is one owned/displayed label unit on both cells ...
+      for (final FieldAssignment assignment in result.fields) {
+        expect(
+          assignment.labelText,
+          'Geburtsdatum, Geburtsort',
+          reason: assignment.id,
+        );
+        expect(assignment.ambiguousLabel, isFalse, reason: assignment.id);
+      }
+      // ... but the place cell is typed from its own nearest line, not from the
+      // date keyword elsewhere in the block (P2-2).
+      expect(result.fields[0].proposedType, 'text');
+      expect(
+        result.fields[0].addedCues,
+        isNot(contains('keyword_geburtsdatum')),
+      );
+      expect(result.fields[1].proposedType, 'date');
+      expect(result.fields[1].addedCues, contains('keyword_geburtsdatum'));
+    },
+  );
+
+  test('regression: a header beyond the nearest-row cap claims no column', () {
+    final List<FormFieldCandidate> far = _fields(_farHeaderPage())
+      ..sort(
+        (FormFieldCandidate a, FormFieldCandidate b) =>
+            a.rect.y.compareTo(b.rect.y),
+      );
+    expect(far, hasLength(2));
+    final FieldTypingResult rejected = _assign(far, <LabelObservation>[
+      _label('Geburtsdatum', _rect(100, 100, 70, 8)),
+    ]);
+    // Nearest member gap 241.875 pt: a lone heading, not a column header.
+    for (final FieldAssignment assignment in rejected.fields) {
+      expect(assignment.labelText, isNull, reason: assignment.id);
+    }
+
+    // Control: the same header one row above the first cell (41.875 pt) still
+    // shares the column, so the 64 pt cap does not break the normal table path.
+    final FieldTypingResult shared = _assign(far, <LabelObservation>[
+      _label('Geburtsdatum', _rect(100, 300, 70, 8)),
+    ]);
+    for (final FieldAssignment assignment in shared.fields) {
+      expect(assignment.labelText, 'Geburtsdatum', reason: assignment.id);
+      expect(assignment.proposedType, 'date', reason: assignment.id);
     }
   });
 

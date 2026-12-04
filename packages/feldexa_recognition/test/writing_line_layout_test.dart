@@ -154,7 +154,7 @@ void main() {
     }
   });
 
-  test('a two-token wrapped caption keeps its nearer line', () {
+  test('a two-token wrapped caption is one shared block', () {
     final SyntheticFormPage page = _page()
       ..fillRectPt(100, 250, 84, 28, _white)
       ..fillRectPt(100, 300, 84, 28, _white);

@@ -1111,20 +1111,16 @@ void main() {
       ),
     ]);
     // The printed `Geburtsdatum,` / `Geburtsort` stack is one caption block
-    // and one column header (FEX-DE-ASSIGNMENT-PORT). Both cells own the full
-    // block; the date keyword in the block still types them `date`, and the
-    // neutral sibling word cannot demote it.
+    // for ownership and display (FEX-DE-ASSIGNMENT-PORT), but each cell types
+    // from its own anchor line: the upper place cell stays `text`, the lower
+    // date cell stays `date`. The block text alone must not force one class.
     const String header = 'Geburtsdatum, Geburtsort';
-    for (final FieldAssignment assignment in result.fields) {
-      expect(assignment.labelText, header, reason: assignment.id);
-      expect(assignment.proposedType, 'date', reason: assignment.id);
-      expect(
-        assignment.addedCues,
-        contains('keyword_geburtsdatum'),
-        reason: assignment.id,
-      );
-      expect(assignment.ambiguousLabel, isFalse, reason: assignment.id);
-    }
+    expect(result.fields[0].labelText, header);
+    expect(result.fields[0].proposedType, 'text');
+    expect(result.fields[1].labelText, header);
+    expect(result.fields[1].proposedType, 'date');
+    expect(result.fields[1].addedCues, contains('keyword_geburtsdatum'));
+    expect(result.fields[1].ambiguousLabel, isFalse);
   });
 
   test('date vs signature co-labels stay conservative text', () {
