@@ -174,6 +174,22 @@ class FieldMetricsTest(unittest.TestCase):
         self.assertEqual(report["transition"]["status"], "NOT_RUN")
         self.assertEqual(report["transition"]["missingInput"], "--baseline")
 
+    def test_label_required_but_unproven_is_measurable(self):
+        document = read_json(fixture("perfect.gt.json"))
+        document["fields"][0]["label"] = None
+        gt = self.directory / "unproven.gt.json"
+        gt.write_text(json.dumps(document), encoding="utf-8")
+        report = self.report(gt, fixture("perfect.run.json"))
+        labels = report["labels"]
+        # The null label stays in the end-to-end denominator and can never match.
+        self.assertRate(labels["endToEndRecall"], 0.5, 1, 2)
+        self.assertRate(labels["coverage"], 1.0, 2, 2)
+        self.assertRate(labels["accuracy"], 1.0, 2, 2)
+        self.assertEqual(
+            report["counts"]["fullyCorrect"]["count"], 2,
+            "the unproven-label field is not fully correct; the optional-label field is",
+        )
+
     def test_empty_case_emits_zero_rates_with_zero_denominators(self):
         report = self.report(fixture("empty.gt.json"), fixture("empty.run.json"))
         self.assertEqual(report["gt"]["fieldCount"], 0)

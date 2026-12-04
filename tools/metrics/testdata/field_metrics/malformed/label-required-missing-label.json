@@ -29,7 +29,6 @@
       },
       "type": "text",
       "labelRequired": true,
-      "label": null,
       "verification": {
         "state": "verified",
         "method": "synthetic"
