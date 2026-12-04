@@ -315,8 +315,6 @@ def _label_classes(
         and claim_fold
         and claim_fold != gt_fold
         and claim_fold in {fold_for_comparison(text) for text in extra.candidate_labels}
-        and claim_fold not in gt_fold
-        and gt_fold not in claim_fold
     ):
         classes.append("gt_reference_defect")
         signals["reference"] = "alternate_candidate"

@@ -461,6 +461,22 @@ class GroundTruthDefectTest(_FixtureCase):
         self.assertIn("wrong_label", finding.classes)
         self.assertEqual(finding.signals["reference"], "alternate_candidate")
 
+    def test_truncated_gt_label_with_complete_candidate_is_reference_defect(self):
+        report = self.classify(
+            [
+                _gt_field(
+                    "a",
+                    "Staatsange-",
+                    label_ambiguous=True,
+                    candidates=("Staatsange-", "Staatsangeh\u00f6rigkeit"),
+                )
+            ],
+            [_pred("p", "Staatsangeh\u00f6rigkeit")],
+        )
+        finding = self.one(report, gt_id="a")
+        self.assertEqual(finding.primary_class, "gt_reference_defect")
+        self.assertIn("wrong_label", finding.classes)
+
     def test_unverified_reference_on_unmatched_gt_is_geometry(self):
         report = self.classify(
             [_gt_field("a", "Betrag", verification="unverified")], []
