@@ -540,6 +540,18 @@ final class FieldTyping {
     );
     final FieldTypingConfig effectiveConfig = config.calibrated(typography);
 
+    // Group the page's OCR lines into deterministic caption blocks once. The
+    // block is the label unit: a wrapped caption is not split between fields
+    // and a stacked column header is not reduced to its bottom line.
+    final List<_CaptionBlock> captionBlocks = _buildCaptionBlocks(
+      observations,
+      effectiveConfig,
+    );
+    final Map<int, _CaptionBlock> blockByLine = <int, _CaptionBlock>{
+      for (final _CaptionBlock block in captionBlocks)
+        for (final int index in block.lineIndices) index: block,
+    };
+
     final double? singleLineMedianHeightPt = _singleLineMedianHeight(
       observations,
       effectiveConfig,
@@ -570,7 +582,13 @@ final class FieldTyping {
         owned[index] != null &&
             _hasPositionConflict(ranked[index], owned[index]!, effectiveConfig),
     ];
-    _shareColumnHeaders(candidates, observations, owned, effectiveConfig);
+    _shareColumnHeaders(
+      candidates,
+      observations,
+      owned,
+      effectiveConfig,
+      captionBlocks,
+    );
     for (int index = 0; index < owned.length; index++) {
       owned[index] = _joinTypographicContinuation(
         owned[index],
@@ -578,6 +596,7 @@ final class FieldTyping {
         observations,
         typography,
         effectiveConfig,
+        blockByLine,
       );
     }
 
@@ -1425,9 +1444,30 @@ final class FieldTyping {
     List<LabelObservation> observations,
     DocumentTypography typography,
     FieldTypingConfig config,
+    Map<int, _CaptionBlock> blockByLine,
   ) {
     if (label == null) {
       return null;
+    }
+    // An above/group-header label is a printed caption block: every stacked
+    // line joined by the deterministic continuation cues is one label unit.
+    // A side label keeps its anchor option line (the legacy continuation join
+    // below reads only downward from that line).
+    if (label.position == FieldLabelPosition.above) {
+      final _CaptionBlock? block = blockByLine[label.observationIndex];
+      if (block != null && block.lineIndices.length > 1) {
+        return _RankedLabel(
+          observationIndex: label.observationIndex,
+          text: block.text,
+          anchorText: label.anchorText ?? label.text,
+          rect: label.rect,
+          confidence: label.confidence,
+          position: label.position,
+          gapPt: label.gapPt,
+          score: label.score,
+          ownable: label.ownable,
+        );
+      }
     }
     final double lineHeight = typography.isMeasured
         ? typography.lineHeightPt
@@ -1948,15 +1988,45 @@ final class FieldTyping {
   static const int _tableHeaderMinGroupSize = 2;
 
   /// A header wider than this factor of a member cell is a section title.
+  ///
+  /// The reference uses 1.35; this keeps the historical 2.0 because the
+  /// existing production headers and the committed sf-001/sf-006 projections
+  /// are pinned to it, and P2-1's 64 pt nearest-row cap now bounds the
+  /// precision risk the looser factor exposes. A later measured change can
+  /// tighten it without touching ownership.
   static const double _tableHeaderMaxWidthFactor = 2.0;
+
+  /// Maximum row pitch between two cells one column header may span.
+  static const double _tableHeaderMaxRowPitchPt = 72;
+
+  /// Maximum gap from a header to its nearest member cell.
+  ///
+  /// The reference `ColumnHeaderConfig.max_nearest_gap_pt` is 64 pt: a lone
+  /// heading more than one row above the first cell is a section title, not a
+  /// table-column header. The outer reach stays at [_tableHeaderMaxGapPt].
+  static const double _tableHeaderMaxNearestGapPt = 64;
+
+  /// A block narrower than this share of a cell is not a column boundary.
+  static const double _tableHeaderBoundaryWidthRatio = 0.60;
+
+  /// A block whose band overlap with a cell is below this share is elsewhere.
+  ///
+  /// The reference uses 0.60 for the boundary band. The existing 0.50 is kept
+  /// for the same pinned-projection reason as the width factor above; the
+  /// width ratio itself is already the reference 0.60.
+  static const double _tableHeaderBoundaryBandOverlap = 0.50;
 
   /// Shares a printed table-column header with the aligned cells below it.
   ///
   /// Contract §2's one-label-per-field rule is relaxed only for a header that
   /// is printed above a deterministic column group: at least two candidates
   /// whose x-ranges overlap, whose gap is at most [_tableHeaderMaxGapPt], and
-  /// whose width bound excludes a full-width section title. A cell that
-  /// already owns a nearer label keeps it; only null cells receive the header.
+  /// whose width bound excludes a full-width section title. The header is the
+  /// nearest eligible caption block above the cells; a candidate further down
+  /// keeps its own nearer label. A cell that already owns a nearer label keeps
+  /// it; only null cells receive the header. The cell domain stops at the first
+  /// intervening label block and at a row pitch beyond
+  /// [_tableHeaderMaxRowPitchPt], so a header never leaks across a new section.
   /// This is what lets a Word-table form type a `Geburtsdatum` column as
   /// `date` and a `Betrag` column as `number`.
   static void _shareColumnHeaders(
@@ -1964,40 +2034,46 @@ final class FieldTyping {
     List<LabelObservation> observations,
     List<_RankedLabel?> owned,
     FieldTypingConfig config,
+    List<_CaptionBlock> blocks,
   ) {
-    final List<int> order =
-        List<int>.generate(observations.length, (int i) => i)
-          ..sort((int first, int second) {
-            final LabelObservation a = observations[first];
-            final LabelObservation b = observations[second];
-            final int byY = a.rect.y.compareTo(b.rect.y);
-            if (byY != 0) {
-              return byY;
-            }
-            final int byX = a.rect.x.compareTo(b.rect.x);
-            if (byX != 0) {
-              return byX;
-            }
-            final int byText = a.text.compareTo(b.text);
-            if (byText != 0) {
-              return byText;
-            }
-            return first.compareTo(second);
-          });
-    for (final int observationIndex in order) {
-      final LabelObservation observation = observations[observationIndex];
-      final String text = observation.text.trim();
+    // Nearest header first: when two stacked headers cover the same cell, the
+    // header physically closest to the cell owns it. A far header must not win
+    // merely because it is printed higher on the page.
+    final List<_CaptionBlock> ordered = List<_CaptionBlock>.of(blocks)
+      ..sort((_CaptionBlock a, _CaptionBlock b) {
+        final double aBottom = a.rect.y + a.rect.height;
+        final double bBottom = b.rect.y + b.rect.height;
+        final int byBottom = bBottom.compareTo(aBottom);
+        if (byBottom != 0) {
+          return byBottom;
+        }
+        final int byY = b.rect.y.compareTo(a.rect.y);
+        if (byY != 0) {
+          return byY;
+        }
+        final int byX = a.rect.x.compareTo(b.rect.x);
+        if (byX != 0) {
+          return byX;
+        }
+        return a.text.compareTo(b.text);
+      });
+    for (final _CaptionBlock block in ordered) {
+      final String text = block.text.trim();
       if (text.isEmpty ||
-          observation.ocrConfidence + 1e-9 < config.minLabelConfidence ||
-          _isBareDateMask(text) ||
           !_hasCaptionLetter(text) ||
-          _isUnitAnnotation(text)) {
+          _isBareDateMask(text) ||
+          _isUnitAnnotation(text) ||
+          (!_isHeadingLikeText(text) && block.lineIndices.length < 2)) {
         continue;
       }
-      final DisplayRect header = observation.rect;
+      // A wrapped help/instruction chain is not a header: its lines yield to
+      // the real column header above them.
+      if (_isHelpChainBlock(block, observations, config)) {
+        continue;
+      }
+      final DisplayRect header = block.rect;
       // A printed header is outside every input area. Text inside a detected
-      // field is that field's content/value, never a header for lower cells;
-      // `_rank` already excludes it for the field itself.
+      // field is that field's content/value, never a header for lower cells.
       if (candidates.any(
         (FormFieldCandidate candidate) =>
             _isInsideField(header, candidate.rect),
@@ -2007,8 +2083,7 @@ final class FieldTyping {
       final double headerBottom = header.y + header.height;
       final List<int> members = <int>[];
       for (int index = 0; index < candidates.length; index++) {
-        final FormFieldCandidate candidate = candidates[index];
-        final DisplayRect field = candidate.rect;
+        final DisplayRect field = candidates[index].rect;
         if (headerBottom > field.y + config.rowTolerancePt) {
           continue;
         }
@@ -2033,11 +2108,65 @@ final class FieldTyping {
       if (members.length < _tableHeaderMinGroupSize) {
         continue;
       }
+      members.sort((int first, int second) {
+        final int byY = candidates[first].rect.y.compareTo(
+          candidates[second].rect.y,
+        );
+        if (byY != 0) {
+          return byY;
+        }
+        return first.compareTo(second);
+      });
+      // A header must sit in the first member row: the nearest cell may be at
+      // most [_tableHeaderMaxNearestGapPt] below it. A long table (>= 3
+      // aligned rows) may print its header one row pitch above the first row,
+      // no further: beyond that the line is a section title, not a column
+      // header (P2-1). A far header survives only when label/help/unit
+      // structure in its own column band corroborates it.
+      final double nearestGap = candidates[members.first].rect.y - headerBottom;
+      final double nearestRowCap = members.length >= 3
+          ? _tableHeaderMaxRowPitchPt
+          : _tableHeaderMaxNearestGapPt;
+      if (nearestGap > nearestRowCap + 1e-9 &&
+          !_hasNearestRowSupport(
+            block,
+            candidates[members.first].rect,
+            members,
+            candidates,
+            blocks,
+            config,
+          )) {
+        continue;
+      }
+      final List<int> domain = <int>[];
+      FormFieldCandidate? previous;
+      for (final int index in members) {
+        final FormFieldCandidate candidate = candidates[index];
+        if (_hasInterveningHeaderBlock(
+          block,
+          candidate,
+          blocks,
+          observations,
+          config,
+        )) {
+          break;
+        }
+        if (previous != null &&
+            candidate.rect.y - (previous.rect.y + previous.rect.height) >
+                _tableHeaderMaxRowPitchPt + 1e-9) {
+          break;
+        }
+        domain.add(index);
+        previous = candidate;
+      }
+      if (domain.length < _tableHeaderMinGroupSize) {
+        continue;
+      }
       bool aligned = true;
-      for (int first = 0; first < members.length && aligned; first++) {
-        for (int second = first + 1; second < members.length; second++) {
-          final DisplayRect a = candidates[members[first]].rect;
-          final DisplayRect b = candidates[members[second]].rect;
+      for (int first = 0; first < domain.length && aligned; first++) {
+        for (int second = first + 1; second < domain.length; second++) {
+          final DisplayRect a = candidates[domain[first]].rect;
+          final DisplayRect b = candidates[domain[second]].rect;
           final double overlap = _overlap(
             a.x,
             a.x + a.width,
@@ -2054,29 +2183,601 @@ final class FieldTyping {
       if (!aligned) {
         continue;
       }
-      for (final int index in members) {
+      final DisplayRect anchorRect = observations[block.anchorIndex].rect;
+      // A block is one label unit for display, but each member keeps the
+      // single block line that grounds its own type. Lines already owned by a
+      // nearer cell are spent, so the page-2 `Geburtsdatum,` / `Geburtsort`
+      // stack types the place cell from `Geburtsort` and the date cell from
+      // `Geburtsdatum,` instead of forcing one keyword class on both (P2-2).
+      final Set<int> claimedAnchors = <int>{
+        for (final int index in domain)
+          if (owned[index] case final _RankedLabel label)
+            if (block.lineIndices.contains(label.observationIndex))
+              label.observationIndex,
+      };
+      for (final int index in domain) {
         final _RankedLabel? existing = owned[index];
         if (existing != null &&
             !_isHelpContinuationOverride(
               existing,
               observations,
-              header,
+              anchorRect,
               config,
             )) {
           continue;
         }
         final DisplayRect field = candidates[index].rect;
+        final int anchorIndex = _nearestHeaderAnchorLine(
+          block,
+          field,
+          observations,
+          claimedAnchors,
+        );
+        claimedAnchors.add(anchorIndex);
         owned[index] = _RankedLabel(
-          observationIndex: observationIndex,
+          observationIndex: anchorIndex,
           text: text,
-          rect: header,
-          confidence: observation.ocrConfidence,
+          anchorText: observations[anchorIndex].text.trim(),
+          rect: anchorRect,
+          confidence: observations[block.anchorIndex].ocrConfidence,
           position: FieldLabelPosition.above,
           gapPt: field.y - headerBottom,
           score: 0.5,
         );
       }
     }
+  }
+
+  /// The block line nearest above [field] that no closer cell has claimed.
+  ///
+  /// The reference anchor is the bottom line of a block, but a stacked table
+  /// header may serve several cells: the nearest cell takes the bottom line
+  /// and the next cell keeps the nearest remaining line. When every line is
+  /// already spent (a header over more rows than it has lines), the nearest
+  /// line overall is the conservative per-cell evidence.
+  static int _nearestHeaderAnchorLine(
+    _CaptionBlock block,
+    DisplayRect field,
+    List<LabelObservation> observations,
+    Set<int> claimed,
+  ) {
+    final double fieldTop = field.y;
+    int? nearestUnclaimed;
+    double nearestUnclaimedGap = double.infinity;
+    int? nearestAny;
+    double nearestAnyGap = double.infinity;
+    for (final int index in block.lineIndices) {
+      final DisplayRect rect = observations[index].rect;
+      final double bottom = rect.y + rect.height;
+      if (bottom > fieldTop + 1e-9) {
+        continue;
+      }
+      final double gap = fieldTop - bottom;
+      if (gap < nearestAnyGap) {
+        nearestAnyGap = gap;
+        nearestAny = index;
+      }
+      if (!claimed.contains(index) && gap < nearestUnclaimedGap) {
+        nearestUnclaimedGap = gap;
+        nearestUnclaimed = index;
+      }
+    }
+    return nearestUnclaimed ?? nearestAny ?? block.anchorIndex;
+  }
+
+  /// Whether label structure between a far header and its first cell
+  /// corroborates it.
+  ///
+  /// A header more than [_tableHeaderMaxNearestGapPt] above a two-cell column
+  /// is normally a section title. It stays a column header only when the page
+  /// prints help/instruction prose, a unit annotation or another field in the
+  /// header's own column band between the header and the bottom of the first
+  /// member cell. The band test is the same column-overlap rule the header
+  /// membership uses, so unrelated page content in the vertical gap (another
+  /// column's field or caption) does not defeat the cap. The reviewed
+  /// far-header probe and its unrelated field have no such support; the pinned
+  /// help-chain and unit-annotation cases do.
+  static bool _hasNearestRowSupport(
+    _CaptionBlock header,
+    DisplayRect firstMember,
+    List<int> members,
+    List<FormFieldCandidate> candidates,
+    List<_CaptionBlock> blocks,
+    FieldTypingConfig config,
+  ) {
+    final double top = header.rect.y + header.rect.height;
+    final double bottom = firstMember.y + firstMember.height;
+    final Set<int> memberIndices = members.toSet();
+    bool inGap(DisplayRect rect) => rect.y > top + 0.5 && rect.y < bottom - 0.5;
+    bool inBand(DisplayRect rect) =>
+        _sharesHeaderBand(header.rect, rect, config) ||
+        _sharesHeaderBand(firstMember, rect, config);
+    for (int index = 0; index < candidates.length; index++) {
+      if (memberIndices.contains(index)) {
+        continue;
+      }
+      final DisplayRect rect = candidates[index].rect;
+      if (inGap(rect) && inBand(rect)) {
+        return true;
+      }
+    }
+    for (final _CaptionBlock other in blocks) {
+      if (identical(other, header)) {
+        continue;
+      }
+      if (inGap(other.rect) && inBand(other.rect)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /// Whether [other] overlaps [band] by the column-overlap share.
+  static bool _sharesHeaderBand(
+    DisplayRect band,
+    DisplayRect other,
+    FieldTypingConfig config,
+  ) {
+    final double overlap = _overlap(
+      band.x,
+      band.x + band.width,
+      other.x,
+      other.x + other.width,
+    );
+    return overlap + 1e-9 >=
+        config.columnOverlapFraction * math.min(band.width, other.width);
+  }
+
+  /// Whether [block] is a label block between [header] and [field].
+  ///
+  /// A block that is wide enough to occupy the field's band and sits entirely
+  /// between the header and the cell starts a new label region; the header
+  /// must not jump over it. Help/instruction prose is not a label block and
+  /// keeps the existing help-chain override.
+  static bool _hasInterveningHeaderBlock(
+    _CaptionBlock header,
+    FormFieldCandidate field,
+    List<_CaptionBlock> blocks,
+    List<LabelObservation> observations,
+    FieldTypingConfig config,
+  ) {
+    final double headerBottom = header.rect.y + header.rect.height;
+    for (final _CaptionBlock block in blocks) {
+      if (identical(block, header)) {
+        continue;
+      }
+      final String boundaryText = block.text.trim();
+      if (_isUnitAnnotation(boundaryText) ||
+          _isBareDateMask(boundaryText) ||
+          !_hasCaptionLetter(boundaryText)) {
+        // A unit/currency annotation, a printed mask or a numeric fragment is
+        // value evidence, not a label block: it cannot end a column.
+        continue;
+      }
+      final double top = block.rect.y;
+      final double bottom = top + block.rect.height;
+      if (!(headerBottom + 0.5 < top && bottom < field.rect.y - 0.5)) {
+        continue;
+      }
+      if (block.rect.width <
+          _tableHeaderBoundaryWidthRatio * math.max(1.0, field.rect.width)) {
+        continue;
+      }
+      final double overlap = _overlap(
+        block.rect.x,
+        block.rect.x + block.rect.width,
+        field.rect.x,
+        field.rect.x + field.rect.width,
+      );
+      if (overlap <
+          _tableHeaderBoundaryBandOverlap *
+              math.min(block.rect.width, field.rect.width)) {
+        continue;
+      }
+      if (_isHelpChainBlock(block, observations, config)) {
+        continue;
+      }
+      return true;
+    }
+    return false;
+  }
+
+  /// Whether a block is a wrapped help/instruction chain, not a label block.
+  ///
+  /// Any lowercase line of the block that continues a hyphen-ended line and
+  /// whose chain head is a lowercase fragment of at least three tokens marks
+  /// the whole block as prose/instruction. A wrapped noun-phrase caption
+  /// (`Verwandt-` / `schaftsverhältnis`) has a one- or two-token continuation
+  /// and keeps its own label.
+  static bool _isHelpChainBlock(
+    _CaptionBlock block,
+    List<LabelObservation> observations,
+    FieldTypingConfig config,
+  ) {
+    for (final int index in block.lineIndices) {
+      if (_helpContinuationHead(index, observations, config) != null) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  // -- deterministic caption blocks -------------------------------------
+
+  /// Groups stacked OCR lines into one printed caption unit.
+  ///
+  /// The cues are geometric and text-shape based, never form-specific:
+  /// vertical rhythm, horizontal continuity, line-height similarity and an
+  /// explicit continuation (hyphen, comma/colon/slash, trailing connector,
+  /// bullet/quote, opening parenthesis, a short centred heading, or a weak
+  /// lowercase continuation with at least two words on both lines). A block
+  /// is the label unit for an above/group header; a side label keeps the
+  /// anchor line that names the control.
+  static List<_CaptionBlock> _buildCaptionBlocks(
+    List<LabelObservation> observations,
+    FieldTypingConfig config,
+  ) {
+    final List<_BlockLine> lines = <_BlockLine>[];
+    for (int index = 0; index < observations.length; index++) {
+      final LabelObservation observation = observations[index];
+      final String text = observation.text.trim();
+      if (text.isEmpty ||
+          observation.ocrConfidence + 1e-9 < config.minLabelConfidence) {
+        continue;
+      }
+      lines.add(
+        _BlockLine(
+          index: index,
+          text: text,
+          rect: observation.rect,
+          confidence: observation.ocrConfidence,
+        ),
+      );
+    }
+    lines.sort(_compareBlockLines);
+    final List<List<_BlockLine>> chains = <List<_BlockLine>>[];
+    for (final _BlockLine line in lines) {
+      int? bestChain;
+      _ChainChoice? bestChoice;
+      for (int index = 0; index < chains.length; index++) {
+        final _BlockLine last = chains[index].last;
+        if (!_canContinueCaption(last, line, config)) {
+          continue;
+        }
+        final _ChainChoice choice = _ChainChoice(
+          gap: line.rect.y - (last.rect.y + last.rect.height),
+          overlap: -_blockOverlapRatio(last.rect, line.rect),
+          bottom: last.rect.y + last.rect.height,
+          text: last.text,
+          x: last.rect.x,
+        );
+        if (bestChoice == null || choice.compareTo(bestChoice) < 0) {
+          bestChoice = choice;
+          bestChain = index;
+        }
+      }
+      if (bestChain == null) {
+        chains.add(<_BlockLine>[line]);
+      } else {
+        chains[bestChain].add(line);
+      }
+    }
+    chains.sort((List<_BlockLine> first, List<_BlockLine> second) {
+      final int byY = first.first.rect.y.compareTo(second.first.rect.y);
+      if (byY != 0) {
+        return byY;
+      }
+      final int byX = first.first.rect.x.compareTo(second.first.rect.x);
+      if (byX != 0) {
+        return byX;
+      }
+      return first.last.text.compareTo(second.last.text);
+    });
+    return <_CaptionBlock>[
+      for (final List<_BlockLine> chain in chains) _makeCaptionBlock(chain),
+    ];
+  }
+
+  static int _compareBlockLines(_BlockLine first, _BlockLine second) {
+    int result = first.rect.y.compareTo(second.rect.y);
+    if (result != 0) {
+      return result;
+    }
+    result = first.rect.x.compareTo(second.rect.x);
+    if (result != 0) {
+      return result;
+    }
+    result = first.text.compareTo(second.text);
+    if (result != 0) {
+      return result;
+    }
+    result = first.rect.width.compareTo(second.rect.width);
+    if (result != 0) {
+      return result;
+    }
+    result = first.rect.height.compareTo(second.rect.height);
+    if (result != 0) {
+      return result;
+    }
+    result = second.confidence.compareTo(first.confidence);
+    if (result != 0) {
+      return result;
+    }
+    return first.index.compareTo(second.index);
+  }
+
+  static _CaptionBlock _makeCaptionBlock(List<_BlockLine> chain) {
+    double x0 = chain.first.rect.x;
+    double y0 = chain.first.rect.y;
+    double x1 = chain.first.rect.x + chain.first.rect.width;
+    double y1 = chain.first.rect.y + chain.first.rect.height;
+    for (final _BlockLine line in chain.skip(1)) {
+      x0 = math.min(x0, line.rect.x);
+      y0 = math.min(y0, line.rect.y);
+      x1 = math.max(x1, line.rect.x + line.rect.width);
+      y1 = math.max(y1, line.rect.y + line.rect.height);
+    }
+    return _CaptionBlock(
+      lineIndices: <int>[for (final _BlockLine line in chain) line.index],
+      text: _joinCaptionText(<String>[
+        for (final _BlockLine line in chain) line.text,
+      ]),
+      rect: DisplayRect(x: x0, y: y0, width: x1 - x0, height: y1 - y0),
+      anchorIndex: chain.last.index,
+    );
+  }
+
+  static bool _canContinueCaption(
+    _BlockLine upper,
+    _BlockLine lower,
+    FieldTypingConfig config,
+  ) {
+    if (!_hasTwoLetters(upper.text) || !_hasTwoLetters(lower.text)) {
+      return false;
+    }
+    if (_isValueLikeText(upper.text) || _isValueLikeText(lower.text)) {
+      return false;
+    }
+    final double upperHeight = math.max(1.0, upper.rect.height);
+    final double lowerHeight = math.max(1.0, lower.rect.height);
+    final double ratio =
+        math.max(upperHeight, lowerHeight) / math.min(upperHeight, lowerHeight);
+    if (ratio > _captionMaxHeightRatio) {
+      return false;
+    }
+    final double gap = lower.rect.y - (upper.rect.y + upper.rect.height);
+    if (gap < _captionMinGapPt) {
+      return false;
+    }
+    if (gap >
+        math.max(
+          3.5,
+          _captionMaxGapRatio * math.max(upperHeight, lowerHeight),
+        )) {
+      return false;
+    }
+    if (!_horizontallyContinuous(upper.rect, lower.rect)) {
+      return false;
+    }
+    if (_strongCaptionContinuation(upper, lower)) {
+      return true;
+    }
+    if (!_startsLowercase(lower.text)) {
+      return false;
+    }
+    if (_captionWordCount(upper.text) < 2 ||
+        _captionWordCount(lower.text) < 2) {
+      return false;
+    }
+    return gap <= _captionWeakGapRatio * math.max(upperHeight, lowerHeight);
+  }
+
+  static bool _strongCaptionContinuation(_BlockLine upper, _BlockLine lower) {
+    final String top = upper.text.trimRight();
+    final String bottom = lower.text.trimLeft();
+    if (top.isEmpty || bottom.isEmpty) {
+      return false;
+    }
+    if (top.endsWith('?') || top.endsWith('.')) {
+      if (bottom.startsWith('(')) {
+        return true;
+      }
+    }
+    if (top.endsWith('.') || top.endsWith('?') || top.endsWith('!')) {
+      return false;
+    }
+    if (top.endsWith(_softHyphen) || _endsWithDash(top)) {
+      return true;
+    }
+    if (top.endsWith(',') ||
+        top.endsWith('/') ||
+        top.endsWith('&') ||
+        top.endsWith(':') ||
+        top.endsWith(';')) {
+      return true;
+    }
+    final List<String> words = top.split(RegExp(r'\s+'));
+    final String lastWord = words.last
+        .replaceAll(RegExp('$_softHyphen+\$'), '')
+        .toLowerCase();
+    if (_captionConnectors.contains(lastWord)) {
+      return true;
+    }
+    final String first = bottom.substring(0, 1);
+    if (_captionBulletStarts.contains(first) ||
+        _captionQuoteStarts.contains(first)) {
+      return true;
+    }
+    if (bottom.startsWith('(')) {
+      return true;
+    }
+    return _shortCentredCaptionHeading(upper, lower);
+  }
+
+  static bool _shortCentredCaptionHeading(_BlockLine upper, _BlockLine lower) {
+    if (_captionWordCount(upper.text) > _captionMaxHeadingWords) {
+      return false;
+    }
+    if (!_startsUppercase(lower.text)) {
+      return false;
+    }
+    final double upperRight = upper.rect.x + upper.rect.width;
+    final double lowerRight = lower.rect.x + lower.rect.width;
+    if (!(upper.rect.x + 1.0 <= lower.rect.x &&
+        lowerRight <= upperRight - 1.0)) {
+      return false;
+    }
+    final double upperCentre = upper.rect.x + upper.rect.width / 2;
+    final double lowerCentre = lower.rect.x + lower.rect.width / 2;
+    return (upperCentre - lowerCentre).abs() <=
+        _captionCentreToleranceRatio * math.max(1.0, lower.rect.width);
+  }
+
+  static bool _horizontallyContinuous(DisplayRect upper, DisplayRect lower) {
+    final double ratio = _blockOverlapRatio(upper, lower);
+    if (ratio >= _captionMinOverlapRatio) {
+      return true;
+    }
+    return (upper.x - lower.x).abs() <= _captionIndentTolerancePt &&
+        ratio >= 0.35 &&
+        math.max(upper.width, lower.width) <=
+            1.9 * math.min(upper.width, lower.width);
+  }
+
+  static double _blockOverlapRatio(DisplayRect first, DisplayRect second) {
+    final double overlap = _overlap(
+      first.x,
+      first.x + first.width,
+      second.x,
+      second.x + second.width,
+    );
+    final double narrower = math.min(first.width, second.width);
+    return narrower > 0 ? overlap / narrower : 0;
+  }
+
+  /// Joins block lines for display.
+  ///
+  /// The Python reference's `display_text` joins with `\n`; canonical label
+  /// normalization treats whitespace runs the same, and the Dart suggestion
+  /// surface shows one line, so a space is the display separator. Hyphenated
+  /// breaks still re-join without a space.
+  static String _joinCaptionText(List<String> spans) {
+    String result = spans.first.trim();
+    for (int index = 1; index < spans.length; index++) {
+      final String next = spans[index].trim();
+      if (result.endsWith(_softHyphen)) {
+        result = '${result.substring(0, result.length - 1)}$next';
+      } else if (_endsWithDash(result) && _startsLowercase(next)) {
+        result = '${result.substring(0, result.length - 1)}$next';
+      } else {
+        result = '$result $next';
+      }
+    }
+    return result;
+  }
+
+  static bool _hasTwoLetters(String text) {
+    int count = 0;
+    for (final int rune in text.runes) {
+      if (_isLetterRune(rune)) {
+        count++;
+        if (count >= 2) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  static bool _isLetterRune(int rune) {
+    return (rune >= 0x41 && rune <= 0x5A) ||
+        (rune >= 0x61 && rune <= 0x7A) ||
+        (rune >= 0xC0 && rune <= 0x24F);
+  }
+
+  static bool _startsUppercase(String text) {
+    if (text.isEmpty) {
+      return false;
+    }
+    final int first = text.runes.first;
+    return (first >= 0x41 && first <= 0x5A) ||
+        first == 0xC4 ||
+        first == 0xD6 ||
+        first == 0xDC;
+  }
+
+  static int _captionWordCount(String text) {
+    return text
+        .split(RegExp(r'\s+'))
+        .where((String part) => part.isNotEmpty)
+        .length;
+  }
+
+  /// Whether [text] is a short noun-phrase-like heading.
+  ///
+  /// A single-line caption heads a column only when it is heading-like; a
+  /// multi-line block is a printed caption unit and may head a column on its
+  /// own. A sentence or a long question stays an ordinary field caption.
+  static bool _isHeadingLikeText(String text) {
+    final String stripped = text.trim();
+    if (!_hasTwoLetters(stripped)) {
+      return false;
+    }
+    if (_captionWordCount(stripped) > 5 || stripped.length > 70) {
+      return false;
+    }
+    return !stripped.endsWith('.') && !stripped.endsWith(';');
+  }
+
+  static bool _endsWithDash(String text) {
+    final String trimmed = text.trimRight();
+    if (trimmed.isEmpty) {
+      return false;
+    }
+    final int last = trimmed.runes.last;
+    return last == 0x2D ||
+        last == 0x2010 ||
+        last == 0x2011 ||
+        last == 0x2012 ||
+        last == 0x2013 ||
+        last == 0x2014;
+  }
+
+  static bool _isValueLikeText(String text) {
+    final String value = text.trim();
+    if (value.isEmpty) {
+      return true;
+    }
+    final String folded = _normalizeForMatching(value);
+    if (folded.isEmpty) {
+      return true;
+    }
+    if (_blockDatePattern.hasMatch(value.replaceAll(' ', ''))) {
+      return true;
+    }
+    if (_blockNumberPattern.hasMatch(value) &&
+        value.replaceAll(RegExp(r'[^0-9]'), '').length >= 2) {
+      return true;
+    }
+    if (_blockCurrencyPattern.hasMatch(folded.replaceAll(' ', ''))) {
+      return true;
+    }
+    final String mask = value.toLowerCase().replaceAll(' ', '');
+    if (_blockMaskPattern.hasMatch(mask) &&
+        (_digitPattern.hasMatch(value) || _separatorCount(mask) >= 2)) {
+      return true;
+    }
+    return false;
+  }
+
+  static int _separatorCount(String value) {
+    int count = 0;
+    for (final int rune in value.runes) {
+      if (rune == 0x2E || rune == 0x2D || rune == 0x2F) {
+        count++;
+      }
+    }
+    return count;
   }
 
   /// Resolves best-label ownership; returns the owned label per candidate.
@@ -2271,6 +2972,11 @@ final class FieldTyping {
       observations,
       config,
     );
+    // A caption block is displayed and owned as one unit, but its semantic
+    // type comes from the single anchor line nearest this cell. The joined
+    // block can mix classes (a `Geburtsdatum,` / `Geburtsort` stack); reading
+    // the whole text would force the date keyword onto the place cell (P2-2).
+    final String typingText = label.anchorText ?? label.text;
     // The field's own label is the closest single-line reference: a small
     // page median (fine print) must not turn a normally-sized single-line
     // field into a multiline block. The page median remains the fallback for
@@ -2291,7 +2997,7 @@ final class FieldTyping {
     final bool measurementValue =
         candidate.kind != FormFieldKind.checkbox &&
         _isMeasurementValue(
-          labelText: label.text,
+          labelText: typingText,
           multilineGeometry: multilineGeometry,
         );
     // §3.2 step 1: a checkbox-kind candidate is `checkbox` from geometry, no
@@ -2303,7 +3009,7 @@ final class FieldTyping {
     final _Semantics? semantics = candidate.kind == FormFieldKind.checkbox
         ? null
         : _semantics(
-            label.text,
+            typingText,
             hasDateMask,
             multilineGeometry: multilineGeometry,
             measurementValue: measurementValue,
@@ -2806,6 +3512,94 @@ final class FieldTyping {
   }
 }
 
+// -- FEX-DE-ASSIGNMENT-PORT caption grouping (form-independent) ----------
+
+/// Maximum vertical gap between two lines of one caption, as a factor of the
+/// taller line height.
+const double _captionMaxGapRatio = 0.90;
+
+/// Smallest allowed (negative) overlap of two stacked caption lines.
+const double _captionMinGapPt = -2.5;
+
+/// Minimum horizontal overlap share for two lines of one caption.
+const double _captionMinOverlapRatio = 0.55;
+
+/// Maximum line-height ratio of two lines of one caption.
+const double _captionMaxHeightRatio = 1.55;
+
+/// Indent tolerance for a caption continuation that is not fully overlapped.
+const double _captionIndentTolerancePt = 6.0;
+
+/// Maximum words in a short centred heading over its continuation.
+const int _captionMaxHeadingWords = 4;
+
+/// Centre tolerance of a short heading, as a share of the lower line width.
+const double _captionCentreToleranceRatio = 0.20;
+
+/// Maximum gap of a weak lowercase continuation, as a factor of line height.
+const double _captionWeakGapRatio = 0.40;
+
+const String _softHyphen = '\u00ad';
+
+const Set<String> _captionBulletStarts = <String>{
+  '-',
+  '\u2013',
+  '\u2014',
+  '\u2022',
+};
+
+const Set<String> _captionQuoteStarts = <String>{'\u201e', '\u201c', "'", '"'};
+
+/// Grammatical connectors/prepositions that leave a caption open.
+///
+/// These are function words, not form-specific label vocabulary: a printed
+/// caption ending in one of them continues on the next line.
+const Set<String> _captionConnectors = <String>{
+  'und',
+  'oder',
+  'bzw.',
+  'sowie',
+  'der',
+  'die',
+  'das',
+  'zur',
+  'zum',
+  'des',
+  'den',
+  'dem',
+  'in',
+  'im',
+  'am',
+  'an',
+  'auf',
+  'aus',
+  'bei',
+  'beim',
+  'für',
+  'von',
+  'vom',
+  'vor',
+  'mit',
+  'nach',
+  'über',
+  'unter',
+  'zwischen',
+  'durch',
+  'gegen',
+  'ohne',
+  'um',
+  'zu',
+  'per',
+};
+
+final RegExp _blockDatePattern = RegExp(r'^\d{1,2}[.\-/]\d{1,2}[.\-/]\d{2,4}$');
+final RegExp _blockNumberPattern = RegExp(r'^[\d\s.,:/-]+$');
+final RegExp _blockCurrencyPattern = RegExp(r'^[\d\s.,]+(?:euro|eur|€)$');
+final RegExp _blockMaskPattern = RegExp(
+  r'^(?:[a-z]{0,4}[.\-/]){1,4}[a-z]{0,4}$',
+);
+final RegExp _digitPattern = RegExp(r'\d');
+
 /// Maximum displayed label length in Unicode code points (§2).
 const int _maxLabelTextRunes = 200;
 
@@ -2904,6 +3698,81 @@ final List<_Lexeme> _lexemes =
           .compareTo(SuggestionSchema.keywordLexiconV1.indexOf(second.key));
     });
 
+/// One deterministic caption block: stacked OCR lines that form one label.
+final class _CaptionBlock {
+  const _CaptionBlock({
+    required this.lineIndices,
+    required this.text,
+    required this.rect,
+    required this.anchorIndex,
+  });
+
+  /// Observation indices in reading order (top to bottom).
+  final List<int> lineIndices;
+
+  /// Display text of the block; hyphenated breaks are re-joined.
+  final String text;
+
+  /// Union rectangle of the block in page points.
+  final DisplayRect rect;
+
+  /// Observation index of the bottom line: the anchor for a field below.
+  final int anchorIndex;
+}
+
+/// One OCR line considered by the caption block builder.
+final class _BlockLine {
+  const _BlockLine({
+    required this.index,
+    required this.text,
+    required this.rect,
+    required this.confidence,
+  });
+
+  final int index;
+  final String text;
+  final DisplayRect rect;
+  final double confidence;
+}
+
+/// Deterministic chain-selection key for the caption block builder.
+final class _ChainChoice implements Comparable<_ChainChoice> {
+  const _ChainChoice({
+    required this.gap,
+    required this.overlap,
+    required this.bottom,
+    required this.text,
+    required this.x,
+  });
+
+  final double gap;
+  final double overlap;
+  final double bottom;
+  final String text;
+  final double x;
+
+  @override
+  int compareTo(_ChainChoice other) {
+    int result = gap.compareTo(other.gap);
+    if (result != 0) {
+      return result;
+    }
+    result = overlap.compareTo(other.overlap);
+    if (result != 0) {
+      return result;
+    }
+    result = bottom.compareTo(other.bottom);
+    if (result != 0) {
+      return result;
+    }
+    result = text.compareTo(other.text);
+    if (result != 0) {
+      return result;
+    }
+    return x.compareTo(other.x);
+  }
+}
+
 /// A checkbox option label after the field's writable square was separated.
 final class _OptionLabel {
   const _OptionLabel({required this.text, required this.rect});
@@ -2922,10 +3791,20 @@ final class _RankedLabel {
     required this.gapPt,
     required this.score,
     this.ownable = true,
+    this.anchorText,
   });
 
   final int observationIndex;
   final String text;
+
+  /// The single printed line that grounds this label's semantic type.
+  ///
+  /// A caption block is one label unit for ownership and display, but its
+  /// lines can name different value classes (the page-2
+  /// `Geburtsdatum,` / `Geburtsort` stack). Typing reads this anchor line,
+  /// not the joined display text, so a neutral line cannot inherit a date
+  /// keyword from its sibling (P2-2). Null means [text] is already the line.
+  final String? anchorText;
   final DisplayRect rect;
   final double confidence;
   final FieldLabelPosition position;

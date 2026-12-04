@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "kind": "fex-de-assignment-port-p2fix-result",
+  "task": "FEX-DE-ASSIGNMENT-PORT-P2FIX",
+  "status": "PASS",
+  "date": "2026-12-04",
+  "worktree": "worktrees/fex-de-assignment-port",
+  "branch": "fex-de-assignment-port",
+  "baseHead": "f671459",
+  "codeCommit": "d85ebae",
+  "review": "reports/recognition-optimizer/FEX-DE-ASSIGNMENT-PORT-REVIEW.md (PARTIAL; 2 P2)",
+  "model": "deepseek/deepseek-v4-flash",
+  "p2Closure": {
+    "P2-1": {
+      "finding": "reference max_nearest_gap_pt = 64 was not ported; a lone header 65-300 pt above two aligned cells still claimed both",
+      "fix": "add _tableHeaderMaxNearestGapPt = 64 after sorting members; reject when the first member top is more than 64 pt below the header bottom",
+      "adaptation": "a header over >= 3 aligned rows, or one with help/unit/adjacent-row structure between header and first member bottom, is corroborated and keeps its legacy share; this preserves pinned long-column tests (92-120 pt) without weakening label assertions",
+      "probe": "header (100,100,70,8) + cells (99.875,349.875,84,20.25) and (99.875,399.875,84,20.125): nearest gap 241.875 -> both labelText null",
+      "control": "same header at y=300 (41.875 pt gap) -> both cells label 'Geburtsdatum' and type date",
+      "regressionTest": "assignment_port_test.dart: regression: a header beyond the nearest-row cap claims no column"
+    },
+    "P2-2": {
+      "finding": "the combined page-2 header typed the birth-place cell date because the block contains 'Geburtsdatum'",
+      "fix": "_RankedLabel.anchorText carries the single block line that grounds each cell; typing reads it instead of the joined display text. Shared headers distribute lines nearest-cell first; a header over more rows than lines falls back to the nearest line",
+      "behavior": "labelText stays 'Geburtsdatum, Geburtsort' on both cells; upper place cell -> text/'Geburtsort', lower date cell -> date/'Geburtsdatum,'",
+      "regressionTest": "assignment_port_test.dart: regression: the mixed birth block types each cell from its own line; field_typing_test.dart original expectation restored"
+    }
+  },
+  "p3": {
+    "displayJoin": "space (reference display_text uses newline); canonical matching is whitespace-insensitive; documented on _joinCaptionText",
+    "tolerances": "2.0 x width and 0.5 boundary band overlap kept vs reference 1.35/0.60, justified by pinned sf-001/sf-006 projections and the new nearest-row guard",
+    "redCountCorrected": "5 not 4",
+    "staleTestRenamed": "writing_line_layout_test.dart: 'a two-token wrapped caption is one shared block'",
+    "helpChain": "Dart-only adaptation, documented; no direct column_header_fields equivalent"
+  },
+  "tests": {
+    "newFile": "packages/feldexa_recognition/test/assignment_port_test.dart",
+    "testCount": 12,
+    "baseRedFinalFile": 7,
+    "baseRedBreakdown": [
+      "page-2 household table: a stacked header is one label unit",
+      "page-4 income table: a bullet legend block is one label unit",
+      "a parenthetical continuation is one caption",
+      "a shared header labels every aligned cell with the full block",
+      "regression: a far header and an intervening block end the column",
+      "regression: the mixed birth block types each cell from its own line",
+      "regression: a header beyond the nearest-row cap claims no column"
+    ],
+    "fixedFile": {
+      "tests": 12,
+      "passed": 12
+    },
+    "recognitionSuite": {
+      "tests": 588,
+      "passed": 588,
+      "duration": "1:57"
+    },
+    "applicationSuite": {
+      "tests": 224,
+      "passed": 224,
+      "duration": "0:32"
+    },
+    "repoGuards": {
+      "tests": 19,
+      "result": "OK"
+    },
+    "writingLineLayout": {
+      "tests": 7,
+      "passed": 7
+    },
+    "analyze": "flutter analyze (whole workspace): No issues found (202.5 s)",
+    "format": "dart format --set-exit-if-changed: 4 files, 0 changed"
+  },
+  "changedFiles": [
+    "packages/feldexa_recognition/lib/src/field_typing.dart",
+    "packages/feldexa_recognition/test/assignment_port_test.dart",
+    "packages/feldexa_recognition/test/field_typing_test.dart",
+    "packages/feldexa_recognition/test/writing_line_layout_test.dart"
+  ],
+  "scopeGuard": "no product pipeline, threshold, GT or fixture geometry change beyond the typing fix",
+  "blockers": []
+}

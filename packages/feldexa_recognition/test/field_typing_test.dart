@@ -1110,12 +1110,14 @@ void main() {
         DisplayRect(x: 175.58, y: 76.807, width: 37.844, height: 7.437),
       ),
     ]);
-    // The upper cell owns `Geburtsort`; the lower date cell takes the shared
-    // `Geburtsdatum,` header. The nearer neutral sibling label must not
-    // demote the date.
-    expect(result.fields[0].labelText, 'Geburtsort');
+    // The printed `Geburtsdatum,` / `Geburtsort` stack is one caption block
+    // for ownership and display (FEX-DE-ASSIGNMENT-PORT), but each cell types
+    // from its own anchor line: the upper place cell stays `text`, the lower
+    // date cell stays `date`. The block text alone must not force one class.
+    const String header = 'Geburtsdatum, Geburtsort';
+    expect(result.fields[0].labelText, header);
     expect(result.fields[0].proposedType, 'text');
-    expect(result.fields[1].labelText, 'Geburtsdatum,');
+    expect(result.fields[1].labelText, header);
     expect(result.fields[1].proposedType, 'date');
     expect(result.fields[1].addedCues, contains('keyword_geburtsdatum'));
     expect(result.fields[1].ambiguousLabel, isFalse);

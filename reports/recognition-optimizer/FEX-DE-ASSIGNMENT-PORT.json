@@ -1,0 +1,138 @@
+{
+  "task": "FEX-DE-ASSIGNMENT-PORT",
+  "date": "2026-12-04",
+  "worktree": "worktrees/fex-de-assignment-port",
+  "branch": "fex-de-assignment-port",
+  "base": "8ca2770",
+  "codeCommit": "d54814f",
+  "model": "deepseek/deepseek-v4-flash",
+  "scope": "dart-recognition-label-ownership",
+  "reference": {
+    "python": "rec-opt-assignment@9c89fc6",
+    "report": "FEX-DE-ASSIGNMENT-CONT.md"
+  },
+  "portedRules": [
+    {
+      "id": "caption-blocks",
+      "where": "field_typing.dart: _CaptionBlock, _BlockLine, _ChainChoice, _buildCaptionBlocks, _canContinueCaption, _strongCaptionContinuation, _joinCaptionText",
+      "summary": "Stacked OCR lines become one label unit on hyphen/comma/colon/connector/parenthesis/bullet/quote/short-centred-heading/lowercase cues with geometry guards; block text rejoins hyphenated breaks.",
+      "tolerances": {
+        "maxGapRatio": 0.9,
+        "minGapPt": -2.5,
+        "minOverlapRatio": 0.55,
+        "maxHeightRatio": 1.55,
+        "indentTolerancePt": 6.0,
+        "maxHeadingWords": 4,
+        "centreToleranceRatio": 0.2,
+        "weakGapRatio": 0.4
+      }
+    },
+    {
+      "id": "guarded-column-headers",
+      "where": "field_typing.dart: _shareColumnHeaders, _hasInterveningHeaderBlock, _isHelpChainBlock, _isHeadingLikeText",
+      "summary": "Nearest header first; heading-like single line or multi-line block; unit/mask/numeric and help chains excluded; 64 pt nearest-row cap with long-table/intervening-structure corroboration; 72 pt row pitch; intervening label block stops the column; one-to-many sharing preserved.",
+      "limits": {
+        "maxGapPt": 300,
+        "maxRowPitchPt": 72,
+        "maxWidthFactor": 2.0,
+        "memberOverlapFraction": 0.5,
+        "boundaryWidthRatio": 0.6,
+        "boundaryBandOverlap": 0.5,
+        "headingMaxWords": 5,
+        "headingMaxChars": 70,
+        "maxNearestGapPt": 64
+      }
+    },
+    {
+      "id": "same-row-option-ownership",
+      "where": "field_typing.dart: existing _positionPriority + block expansion restricted to above/group headers",
+      "summary": "A short line above loses to a credible side caption (existing left>above / right>left>above). Side labels keep the anchor option line; above/group headers use the full block."
+    },
+    {
+      "id": "checkbox-groups-and-visible-non-claims",
+      "where": "field_typing.dart: _resolveOwnership/_isAlignedCheckboxGroup and unlabelled FieldAssignment path",
+      "summary": "Aligned checkbox groups may share one header (no forced 1:1); unlabelled/ambiguous fields remain in the result with null label."
+    }
+  ],
+  "kept": [
+    "existing 300 pt outer header reach, 2.5 x above-gap factor, position priority, ambiguity policy and typing precedence",
+    "existing 2.0 x width factor and 0.5 boundary band overlap kept (reference 1.35/0.60) because sf-001/sf-006 projections are pinned and the 64 pt nearest-row guard bounds the risk",
+    "no GT, threshold, form id, page number, coordinate or form-specific label vocabulary changes",
+    "one path only: blocks are computed inside FieldTyping.assign"
+  ],
+  "tests": {
+    "newFile": "packages/feldexa_recognition/test/assignment_port_test.dart",
+    "newTestCount": 12,
+    "redOnBase": [
+      "page-2 household table: a stacked header is one label unit",
+      "page-4 income table: a bullet legend block is one label unit",
+      "a parenthetical continuation is one caption",
+      "a shared header labels every aligned cell with the full block",
+      "regression: a far header and an intervening block end the column",
+      "regression: the mixed birth block types each cell from its own line",
+      "regression: a header beyond the nearest-row cap claims no column"
+    ],
+    "greenOnPort": {
+      "tests": 12,
+      "passed": 12
+    },
+    "recognitionSuite": {
+      "tests": 588,
+      "passed": 588
+    },
+    "applicationSuite": {
+      "tests": 224,
+      "passed": 224
+    },
+    "repoGuards": {
+      "tests": 19,
+      "result": "OK"
+    },
+    "analyze": "flutter analyze (whole workspace): No issues found (202.5 s)",
+    "format": "dart format --set-exit-if-changed: 4 files, 0 changed",
+    "baseRedCount": 7
+  },
+  "metricsExpectation": {
+    "assertedHere": false,
+    "reason": "No GT/threshold change; parent runs the Android/device E2E.",
+    "expectedDirection": "page-2 household-table and page-4 income-table label coverage/accuracy rise; single-line and committed sf-001/sf-006 labels unchanged",
+    "pythonLabReference": {
+      "gtBoxes": {
+        "labelAccuracy": [
+          0.7568,
+          0.7946
+        ],
+        "coverage": [
+          0.8286,
+          0.9688
+        ],
+        "e2eRecall": [
+          0.7273,
+          0.7636
+        ]
+      },
+      "productionBoxes": {
+        "labelAccuracy": [
+          0.6528,
+          0.7454
+        ],
+        "coverage": [
+          0.7277,
+          0.9643
+        ],
+        "e2eRecall": [
+          0.6295,
+          0.7188
+        ]
+      }
+    }
+  },
+  "blockers": [],
+  "p2fixCommit": "d85ebae",
+  "review": "FEX-DE-ASSIGNMENT-PORT-REVIEW.md (PARTIAL; P2-1, P2-2 closed by FEX-DE-ASSIGNMENT-PORT-P2FIX)",
+  "p2fix": {
+    "P2-1": "64 pt nearest-row cap added; lone far header 241.875 pt above two aligned cells stays unresolved; long tables (>=3 rows) and headers with intervening help/unit/adjacent-row structure keep their legacy share",
+    "P2-2": "typing reads the per-cell anchor line (anchorText) while labelText stays the full block; Geburtsort text, Geburtsdatum date; original field_typing test restored plus regression",
+    "p3": "space display join documented; 2.0/0.5 kept and justified; RED count corrected to 5; stale wrapped-caption test renamed; help-chain adaptation noted"
+  }
+}

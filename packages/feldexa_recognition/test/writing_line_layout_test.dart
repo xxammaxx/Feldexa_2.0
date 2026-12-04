@@ -154,7 +154,7 @@ void main() {
     }
   });
 
-  test('a two-token wrapped caption keeps its nearer line', () {
+  test('a two-token wrapped caption is one shared block', () {
     final SyntheticFormPage page = _page()
       ..fillRectPt(100, 250, 84, 28, _white)
       ..fillRectPt(100, 300, 84, 28, _white);
@@ -174,9 +174,9 @@ void main() {
       for (final FieldAssignment assignment in result.fields)
         assignment.labelText,
     ];
-    // The nearer wrapped caption stays; the shared header only labels the
-    // cell that has no nearer caption (review P2 probe).
-    expect(labels, <String?>['träge', 'Betrag']);
+    // The nearer wrapped caption is one deterministic caption block; it is
+    // the shared header for both cells and is never reduced to its last line.
+    expect(labels, <String?>['monatliche Beiträge', 'monatliche Beiträge']);
   });
 
   test('a wrapped noun phrase keeps its own continuation line', () {
@@ -194,7 +194,7 @@ void main() {
       _label('Verwandt-', _rect(100, 150, 60, 8)),
       _label('schaftsverhältnis', _rect(100, 160, 70, 8)),
     ]);
-    expect(result.fields.first.labelText, 'schaftsverhältnis');
+    expect(result.fields.first.labelText, 'Verwandtschaftsverhältnis');
   });
 
   test('a single-token lowercase prefix is not a help sentence', () {
@@ -212,7 +212,7 @@ void main() {
       _label('antragstellen-', _rect(100, 180, 60, 8)),
       _label('den Person', _rect(100, 190, 50, 8)),
     ]);
-    expect(result.fields.first.labelText, 'den Person');
+    expect(result.fields.first.labelText, 'antragstellenden Person');
   });
 
   test('a long single-baseline last option is never clipped', () {
