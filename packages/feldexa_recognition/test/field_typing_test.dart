@@ -296,6 +296,38 @@ void main() {
     expect(assignment.addedCues, contains('numeric_context'));
   });
 
+  test('a prose instruction keeps its number beside a neutral heading', () {
+    final List<FormFieldCandidate> fields = _fields(_areaFieldPage());
+    expect(fields, hasLength(1));
+    final DisplayRect field = fields.single.rect;
+    const String labelText =
+        '(Falls Sie in Untermiete wohnen, geben Sie bitte nur die Quadratmeter '
+        'der Räume an, die Sie gemietet haben.)';
+    final FieldAssignment assignment = _assign(fields, <LabelObservation>[
+      // The real page-6 block: the instruction shares its row with the
+      // neutral `Gesamtfläche des Wohnraums` heading. The heading is neutral
+      // evidence above/left of the cell; it must not demote the measurement.
+      _label(
+        labelText,
+        DisplayRect(
+          x: field.x - 406.33,
+          y: field.y + 18.55,
+          width: 393.7,
+          height: 7.4,
+        ),
+      ),
+      _label(
+        'Gesamtfläche des Wohnraums',
+        DisplayRect(x: 61.92, y: 214.3, width: 146.0, height: 7.4),
+      ),
+    ]).fields.single;
+    expect(assignment.labelText, labelText);
+    expect(assignment.proposedType, 'number');
+    expect(assignment.addedCues, contains('numeric_context'));
+    // A prose instruction is not a `Miete` caption: no compound-head claim.
+    expect(assignment.addedCues, isNot(contains('keyword_miete')));
+  });
+
   test('a short measurement value label types number', () {
     for (final String text in <String>[
       'Quadratmeter',

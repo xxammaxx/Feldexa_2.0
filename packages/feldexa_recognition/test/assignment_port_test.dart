@@ -91,6 +91,11 @@ SyntheticFormPage _amountTablePage() => _page()
   ..fillRectPt(453.5, 638.875, 94.0, 37.5, _white)
   ..fillRectPt(453.5, 744.375, 94.0, 37.375, _white);
 
+/// The same amount column with the real page-4 row's checkbox option above
+/// the first amount cell, so a neutral same-position sibling competes.
+SyntheticFormPage _amountRowOptionPage() =>
+    _amountTablePage()..fillRectPt(459.62, 611.5, 8.62, 8.62, _white);
+
 /// Two amount boxes under a wrapped `Monatlicher Betrag` header, with a
 /// same-row checkbox option to the right.
 SyntheticFormPage _monthlyAmountOptionPage() => _page()
@@ -487,6 +492,36 @@ void main() {
     ]);
     for (final FieldAssignment assignment in result.fields) {
       expect(assignment.labelText, 'Gesamtbetrag in Euro');
+      expect(assignment.proposedType, 'number', reason: assignment.id);
+      expect(assignment.addedCues, contains('keyword_betrag'));
+    }
+  });
+
+  test('regression: a neutral option above an amount cell keeps it number', () {
+    final List<FormFieldCandidate> fields = _fields(_amountRowOptionPage())
+      ..sort(
+        (FormFieldCandidate a, FormFieldCandidate b) =>
+            a.rect.y.compareTo(b.rect.y),
+      );
+    final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      // The real page-4 row prints `ja`/`nein` option words above the amount
+      // column. The neutral sibling is evidence but no type claim.
+      _label('ja', DisplayRect(x: 472.2, y: 611.5, width: 7.0, height: 8.0)),
+      _label(
+        'Gesamtbetrag in Euro',
+        DisplayRect(x: 458.35, y: 631.287, width: 83.737, height: 7.437),
+      ),
+    ]);
+    final List<FieldAssignment> amounts = result.fields
+        .where((FieldAssignment field) => field.kind != FormFieldKind.checkbox)
+        .toList();
+    expect(amounts, hasLength(2));
+    for (final FieldAssignment assignment in amounts) {
+      expect(
+        assignment.labelText,
+        'Gesamtbetrag in Euro',
+        reason: assignment.id,
+      );
       expect(assignment.proposedType, 'number', reason: assignment.id);
       expect(assignment.addedCues, contains('keyword_betrag'));
     }

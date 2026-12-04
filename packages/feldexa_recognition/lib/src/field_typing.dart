@@ -103,8 +103,11 @@
 // keeps a `Geburtsdatum` header from being demoted to `text` by a neutral
 // `Geburtsort` label. A co-label that forces a different type (`number`,
 // numeric-looking or date-guarded `text`, `signature`) still contradicts the
-// date and keeps the conservative text result. Every other keyword class
-// keeps the conservative comparison. A
+// date and keeps the conservative text result. Number ownership follows the
+// same rule: a neutral co-label (an option word above the page-4 amount cell,
+// the `Gesamtfläche` heading beside the page-6 measurement instruction) does
+// not demote a `Betrag` caption; only a competing forced type does. Every
+// other keyword class keeps the conservative comparison. A
 // label in a lower-priority position class does not compete:
 // strict position priority already decided which label the field owns, so an
 // unrelated heading above or a neighbouring row below cannot demote the
@@ -183,7 +186,11 @@
 // (`Gesamtbetrag`, `Antragsdatum`, `Jahresmiete`). A forced-type lexicon key
 // of at least four characters matches as a compound head when no whole-word
 // key matches; this is the same morphological rule the label scorer applies
-// to value nouns, not a new vocabulary entry.
+// to value nouns, not a new vocabulary entry. The rule is scoped to a short
+// printed value caption (sentence punctuation and a token limit, mirroring the
+// scorer's value-label guard): a prose instruction such as `(Falls Sie in
+// Untermiete wohnen, ...)` contains a value-noun compound but asks for a
+// measurement, so `Untermiete` must not add a `Miete` number claim.
 //
 // Own-label date mask (#335, T389H). A printed `TT.MM.JJJJ` types a field as
 // `date` only when it belongs to the field's own label block:
@@ -1996,6 +2003,30 @@ final class FieldTyping {
       }
       return false;
     }
+    // Number keyword ownership mirrors the date rule: a neutral label (a
+    // stacked `Geburtsort` header, a bare item number, page prose, the option
+    // word above an amount cell) supplies evidence but forces no type, so it
+    // must not demote a `Gesamtbetrag`/`Betrag` caption to text. Only a
+    // competing label that forces a different type still contradicts the
+    // number and keeps the conservative text result. The page-4 amount header
+    // is printed under the same row's neutral option words, and the page-6
+    // measurement instruction sits beside its neutral `Gesamtfläche` heading.
+    bool hasNumberClaim = false;
+    for (final _RankedLabel label in ranked) {
+      if (_semanticClaim(label.text) == 'number') {
+        hasNumberClaim = true;
+        break;
+      }
+    }
+    if (hasNumberClaim) {
+      for (final _RankedLabel label in ranked) {
+        final String? claim = _semanticClaim(label.text);
+        if (claim != null && claim != 'number') {
+          return true;
+        }
+      }
+      return false;
+    }
     final String bestType = _semanticType(ranked[0].text);
     for (int index = 1; index < ranked.length; index++) {
       if (_semanticType(ranked[index].text) != bestType) {
@@ -3495,6 +3526,7 @@ final class FieldTyping {
     if (normalized.isEmpty) {
       return const <String>[];
     }
+    final bool compoundCaption = _isShortValueCaption(text);
     final List<String> keys = <String>[];
     int index = 0;
     while (index < normalized.length) {
@@ -3507,7 +3539,8 @@ final class FieldTyping {
       // word is matched by the loop below; a compound head adds its key here.
       final int wordEnd = _wordEnd(normalized, index);
       final String word = normalized.substring(index, wordEnd);
-      if (!_lexemes.any((_Lexeme lexeme) => lexeme.normalized == word)) {
+      if (compoundCaption &&
+          !_lexemes.any((_Lexeme lexeme) => lexeme.normalized == word)) {
         final String? head = _compoundHeadKey(word);
         if (head != null && !keys.contains(head)) {
           keys.add(head);
@@ -3551,12 +3584,38 @@ final class FieldTyping {
     return end;
   }
 
+  /// Maximum token count of a printed value caption.
+  ///
+  /// Mirrors the label scorer's value-label limit; a longer line is prose.
+  static const int _compoundHeadMaxCaptionTokens = 8;
+
+  /// Whether [text] is a short printed caption rather than a prose sentence.
+  ///
+  /// A German compound head is value-noun evidence only inside a caption
+  /// (`Gesamtbetrag in Euro`, `Jahresmiete`). A form instruction
+  /// (`(Falls Sie in Untermiete wohnen, ...)`) contains value-noun compounds
+  /// but asks for a measurement, not for a `Miete` amount; it must not add a
+  /// number claim. The guard mirrors the label scorer's value-label rule with
+  /// sentence punctuation and a token limit; it is structural, not a word
+  /// list.
+  static bool _isShortValueCaption(String text) {
+    final String trimmed = text.trim();
+    if (trimmed.isEmpty || RegExp(r'[,;:!?]').hasMatch(trimmed)) {
+      return false;
+    }
+    if (trimmed.endsWith('.')) {
+      return false;
+    }
+    return _captionWordCount(trimmed) <= _compoundHeadMaxCaptionTokens;
+  }
+
   /// The longest forced-type lexicon key that heads the compound [word].
   ///
   /// A key must be a proper suffix of the word and at least four characters
   /// long; that keeps short neutral fragments (`ort`, `von`) and function
   /// words out while matching printed value nouns (`betrag`, `datum`,
-  /// `miete`, `summe`). Neutral keys never force a type and are ignored.
+  /// `miete`, `summe`). Neutral keys never force a type and are ignored, and
+  /// only a short value caption qualifies (see [_isShortValueCaption]).
   static String? _compoundHeadKey(String word) {
     String? best;
     int bestLength = 0;
