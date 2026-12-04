@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "kind": "fex-de-crossform-smoke-fix-result",
+  "task": "FEX-DE-CROSSFORM-SMOKE-FIX",
+  "status": "PASS",
+  "branch": "fex-de-crossform-harness",
+  "baseHead": "0db8d9c",
+  "device": {
+    "serial": "emulator-5554",
+    "api": 35,
+    "avd": "T025_Pixel7_API35_KVM_20261115"
+  },
+  "failure": {
+    "where": "integration_test/android_corpus_recognition_test.dart:550",
+    "cause": "WidgetTester.pageBack() looks for an English Back tooltip; the German app exposes a Material BackButton with tooltip 'Zurück'."
+  },
+  "fix": {
+    "file": "apps/feldexa_app/integration_test/android_corpus_recognition_test.dart",
+    "summary": "Tap the production BackButton, wait for the start surface, assert the stored document count per form and the final count.",
+    "driverChanged": false,
+    "productBehaviorChanged": false
+  },
+  "verification": {
+    "pythonContractTests": {
+      "command": "python3 -m unittest tools/corpus/fex-de/test_driver_contract.py tools/corpus/fex-de/test_select_corpus.py tools/corpus/fex-de/test_corpus_predictions.py",
+      "tests": 38,
+      "result": "OK"
+    },
+    "bashSyntax": {
+      "command": "bash -n tools/android/fex_corpus_drive.sh",
+      "exitCode": 0
+    },
+    "dartFormat": {
+      "command": "dart format --output=none --set-exit-if-changed apps/feldexa_app/integration_test/android_corpus_recognition_test.dart",
+      "changed": 0,
+      "exitCode": 0
+    }
+  },
+  "smoke": {
+    "evidenceDir": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/fex-de/corpus/2026-12-04-smoke-2forms-r2",
+    "driverStatus": "PASS",
+    "driverExitCode": 0,
+    "markers": [
+      "CORPUS_RUN_START:FORMS=2",
+      "CORPUS_BACK_TO_START:justiz-beratungshilfe:DOCUMENTS=1",
+      "CORPUS_BACK_TO_START:wohngeld-bayern-mietzuschuss:DOCUMENTS=2",
+      "CORPUS_START_FORMS:2"
+    ],
+    "totals": {
+      "forms": 2,
+      "pages": 18,
+      "suggestions": 436,
+      "labeled": 370,
+      "ocrUsed": 436,
+      "ocrControlLines": 142,
+      "timingMs": {
+        "importMs": 5138,
+        "analysisMs": 243292,
+        "productionAnalysisMs": 237597,
+        "ocrControlMs": 21470,
+        "totalMs": 269941
+      }
+    },
+    "forms": [
+      {
+        "id": "justiz-beratungshilfe",
+        "pageCount": 10,
+        "suggestionCount": 103,
+        "labeledCount": 89,
+        "ocrControlLines": 70
+      },
+      {
+        "id": "wohngeld-bayern-mietzuschuss",
+        "pageCount": 8,
+        "suggestionCount": 333,
+        "labeledCount": 281,
+        "ocrControlLines": 72
+      }
+    ]
+  },
+  "paths": {
+    "predictions": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/fex-de/corpus/2026-12-04-smoke-2forms-r2/predictions.json",
+    "summary": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/fex-de/corpus/2026-12-04-smoke-2forms-r2/summary.json",
+    "evidence": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/fex-de/corpus/2026-12-04-smoke-2forms-r2/evidence.json",
+    "integrationLog": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/fex-de/corpus/2026-12-04-smoke-2forms-r2/integration.log",
+    "forms": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/fex-de/corpus/2026-12-04-smoke-2forms-r2/forms"
+  },
+  "blockers": []
+}

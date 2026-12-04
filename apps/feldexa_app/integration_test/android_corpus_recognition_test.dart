@@ -198,6 +198,16 @@ _StagedCorpus _loadCorpus() {
   return _StagedCorpus(version: version, forms: forms);
 }
 
+/// Number of document entries the start surface currently shows, or -1 while
+/// the start surface is not mounted.
+int _startDocumentCount(WidgetTester tester) {
+  final Finder finder = find.byType(StoredItemsView);
+  if (finder.evaluate().isEmpty) {
+    return -1;
+  }
+  return tester.widget<StoredItemsView>(finder).documents.length;
+}
+
 Future<void> _pumpUntil(
   WidgetTester tester,
   bool Function() condition, {
@@ -547,16 +557,41 @@ void main() {
           'MS=${ocrDone.difference(formStart).inMilliseconds}',
         );
 
-        await tester.pageBack();
+        // Close the editor through the production back control. The app runs
+        // in German, so the implicit AppBar leading has the localized
+        // "Zurück" tooltip and `WidgetTester.pageBack` (which looks for the
+        // English "Back" tooltip) cannot find it. The editor route has no
+        // unsaved-changes guard: the analysis autosave has already been
+        // verified before FORM_READY, so this pop discards no user data.
+        final Finder backButton = find.byType(BackButton);
+        expect(
+          backButton,
+          findsOneWidget,
+          reason: 'one production back control for ${form.id}',
+        );
+        await tester.tap(backButton);
+        await tester.pump();
         await _pumpUntil(
           tester,
           () =>
               find.byKey(_startScreenKey).evaluate().isNotEmpty &&
-              find.byType(StoredItemsView).evaluate().isNotEmpty,
+              find.byType(StoredItemsView).evaluate().isNotEmpty &&
+              _startDocumentCount(tester) == index + 1,
           timeout: const Duration(seconds: 120),
-          reason: 'the start surface did not return after the editor closed',
+          reason:
+              'the start surface did not list ${index + 1} document(s) '
+              'after ${form.id} closed',
+        );
+        _marker(
+          'BACK_TO_START:${form.id}:DOCUMENTS=${_startDocumentCount(tester)}',
         );
       }
+      expect(
+        _startDocumentCount(tester),
+        forms.length,
+        reason: 'every processed form must remain listed on the start surface',
+      );
+      _marker('START_FORMS:${forms.length}');
     } finally {
       if (hookArmed) {
         try {
