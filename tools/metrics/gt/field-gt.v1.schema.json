@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://feldexa.example/schemas/field-gt.v1.schema.json",
+  "title": "Feldexa field ground truth v1",
+  "description": "Ground truth for the separated field metrics CLI. Rectangles are page display points (origin top-left). Product predictions must never be stored here.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "suiteId",
+    "document",
+    "provenance",
+    "pages",
+    "fields"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "suiteId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "document": {
+      "type": "object",
+      "required": [
+        "family",
+        "split",
+        "sourceSha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "split": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "fixtureSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "index",
+          "width",
+          "height"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "width": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "height": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/field"
+      }
+    },
+    "textLines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "pageIndex",
+          "rect",
+          "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "pageIndex": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rect": {
+            "$ref": "#/$defs/rect"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "manual",
+            "vector",
+            "synthetic"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "rect": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "state",
+        "method"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "verified",
+            "unverified"
+          ]
+        },
+        "method": {
+          "enum": [
+            "manual",
+            "vector",
+            "synthetic"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "labelSpan": {
+      "type": "object",
+      "required": [
+        "text",
+        "rect"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rect": {
+          "$ref": "#/$defs/rect"
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "required": [
+        "id",
+        "pageIndex",
+        "rect",
+        "type",
+        "labelRequired",
+        "verification"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pageIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rect": {
+          "$ref": "#/$defs/rect"
+        },
+        "type": {
+          "enum": [
+            "text",
+            "number",
+            "date",
+            "checkbox",
+            "multiline",
+            "signature"
+          ]
+        },
+        "labelRequired": {
+          "type": "boolean"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "labelRect": {
+          "$ref": "#/$defs/rect"
+        },
+        "labelSpans": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/labelSpan"
+          }
+        },
+        "rowGroup": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification": {
+          "$ref": "#/$defs/verification"
+        }
+      }
+    }
+  }
+}

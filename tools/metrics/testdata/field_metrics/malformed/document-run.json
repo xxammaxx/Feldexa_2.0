@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "suiteId": "perfect-v1",
+  "document": {
+    "family": "synthetic-form",
+    "split": "test",
+    "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "run": {
+      "suggestions": []
+    }
+  },
+  "provenance": {
+    "kind": "synthetic",
+    "note": "hand-built fixture, no product prediction"
+  },
+  "pages": [
+    {
+      "index": 0,
+      "width": 612.0,
+      "height": 792.0
+    }
+  ],
+  "fields": [
+    {
+      "id": "f1",
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 10,
+        "width": 100,
+        "height": 12
+      },
+      "type": "text",
+      "labelRequired": true,
+      "label": "Miete",
+      "verification": {
+        "state": "verified",
+        "method": "synthetic"
+      }
+    },
+    {
+      "id": "f2",
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 40,
+        "width": 100,
+        "height": 12
+      },
+      "type": "number",
+      "labelRequired": true,
+      "label": "Betrag",
+      "verification": {
+        "state": "verified",
+        "method": "synthetic"
+      }
+    },
+    {
+      "id": "f3",
+      "pageIndex": 0,
+      "rect": {
+        "x": 200,
+        "y": 10,
+        "width": 10,
+        "height": 10
+      },
+      "type": "checkbox",
+      "labelRequired": false,
+      "label": "ja",
+      "verification": {
+        "state": "verified",
+        "method": "synthetic"
+      }
+    }
+  ],
+  "textLines": [
+    {
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 10,
+        "width": 100,
+        "height": 12
+      },
+      "text": "Miete 500"
+    },
+    {
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 40,
+        "width": 100,
+        "height": 12
+      },
+      "text": "Betrag 250 EUR"
+    },
+    {
+      "pageIndex": 0,
+      "rect": {
+        "x": 200,
+        "y": 10,
+        "width": 10,
+        "height": 10
+      },
+      "text": "ja"
+    }
+  ]
+}

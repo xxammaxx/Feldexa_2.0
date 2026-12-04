@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "suiteId": "transition-v1",
+  "document": {
+    "family": "synthetic-form",
+    "split": "test",
+    "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "provenance": {
+    "kind": "synthetic",
+    "note": "hand-built fixture, no product prediction"
+  },
+  "pages": [
+    {
+      "index": 0,
+      "width": 612.0,
+      "height": 792.0
+    }
+  ],
+  "fields": [
+    {
+      "id": "f1",
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 10,
+        "width": 100,
+        "height": 12
+      },
+      "type": "text",
+      "labelRequired": true,
+      "label": "Feld 1",
+      "verification": {
+        "state": "verified",
+        "method": "synthetic"
+      }
+    },
+    {
+      "id": "f2",
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 90,
+        "width": 100,
+        "height": 12
+      },
+      "type": "text",
+      "labelRequired": true,
+      "label": "Feld 2",
+      "verification": {
+        "state": "verified",
+        "method": "synthetic"
+      }
+    },
+    {
+      "id": "f3",
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 170,
+        "width": 100,
+        "height": 12
+      },
+      "type": "text",
+      "labelRequired": true,
+      "label": "Feld 3",
+      "verification": {
+        "state": "verified",
+        "method": "synthetic"
+      }
+    },
+    {
+      "id": "f4",
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 250,
+        "width": 100,
+        "height": 12
+      },
+      "type": "text",
+      "labelRequired": true,
+      "label": "Feld 4",
+      "verification": {
+        "state": "verified",
+        "method": "synthetic"
+      }
+    },
+    {
+      "id": "f5",
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 330,
+        "width": 100,
+        "height": 12
+      },
+      "type": "text",
+      "labelRequired": true,
+      "label": "Feld 5",
+      "verification": {
+        "state": "verified",
+        "method": "synthetic"
+      }
+    },
+    {
+      "id": "f6",
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 410,
+        "width": 100,
+        "height": 12
+      },
+      "type": "text",
+      "labelRequired": true,
+      "label": "Feld 6",
+      "verification": {
+        "state": "verified",
+        "method": "synthetic"
+      }
+    },
+    {
+      "id": "f7",
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 490,
+        "width": 100,
+        "height": 12
+      },
+      "type": "text",
+      "labelRequired": true,
+      "label": "Feld 7",
+      "verification": {
+        "state": "verified",
+        "method": "synthetic"
+      }
+    },
+    {
+      "id": "f8",
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 570,
+        "width": 100,
+        "height": 12
+      },
+      "type": "text",
+      "labelRequired": true,
+      "label": "Feld 8",
+      "verification": {
+        "state": "verified",
+        "method": "synthetic"
+      }
+    },
+    {
+      "id": "f9",
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 650,
+        "width": 100,
+        "height": 12
+      },
+      "type": "text",
+      "labelRequired": true,
+      "label": "Feld 9",
+      "verification": {
+        "state": "verified",
+        "method": "synthetic"
+      }
+    }
+  ]
+}

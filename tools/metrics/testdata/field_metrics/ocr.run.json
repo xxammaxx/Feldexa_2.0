@@ -1,0 +1,26 @@
+{
+  "suggestions": [],
+  "ocrControl": {
+    "pageIndex": 0,
+    "lines": [
+      {
+        "text": "Miet3 500",
+        "rect": {
+          "x": 72,
+          "y": 690,
+          "width": 60,
+          "height": 12
+        }
+      },
+      {
+        "text": "Betrag 250 EUR",
+        "rect": {
+          "x": 72,
+          "y": 660,
+          "width": 120,
+          "height": 12
+        }
+      }
+    ]
+  }
+}

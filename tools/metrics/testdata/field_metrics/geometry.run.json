@@ -1,0 +1,49 @@
+{
+  "suggestions": [
+    {
+      "id": "q1",
+      "pageIndex": 0,
+      "rect": {
+        "x": 12,
+        "y": 13,
+        "width": 104,
+        "height": 10
+      },
+      "proposedType": "text",
+      "labelText": "Miete",
+      "evidence": {
+        "ocrUsed": false
+      }
+    },
+    {
+      "id": "q2",
+      "pageIndex": 0,
+      "rect": {
+        "x": 20,
+        "y": 40,
+        "width": 100,
+        "height": 12
+      },
+      "proposedType": "text",
+      "labelText": "Betrag",
+      "evidence": {
+        "ocrUsed": false
+      }
+    },
+    {
+      "id": "q3",
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 70,
+        "width": 100,
+        "height": 12
+      },
+      "proposedType": "text",
+      "labelText": "Datum",
+      "evidence": {
+        "ocrUsed": false
+      }
+    }
+  ]
+}

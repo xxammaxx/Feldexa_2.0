@@ -1,0 +1,49 @@
+{
+  "suggestions": [
+    {
+      "id": "s1",
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 10,
+        "width": 100,
+        "height": 12
+      },
+      "proposedType": "text",
+      "labelText": "wohn nutzflaeche",
+      "evidence": {
+        "ocrUsed": false
+      }
+    },
+    {
+      "id": "s2",
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 40,
+        "width": 100,
+        "height": 12
+      },
+      "proposedType": "text",
+      "labelText": "Miete ",
+      "evidence": {
+        "ocrUsed": false
+      }
+    },
+    {
+      "id": "s3",
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 70,
+        "width": 100,
+        "height": 12
+      },
+      "proposedType": "text",
+      "labelText": "GROESSE",
+      "evidence": {
+        "ocrUsed": false
+      }
+    }
+  ]
+}

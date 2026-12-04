@@ -72,3 +72,21 @@ Per font:
   proportions (`1.2 × fontSizePt`, `1.5 + 0.8 × fontSizePt`). The raw
   ascender/descender/line-gap values are exposed so later layout work can
   justify or revise those proportions with evidence.
+
+# Separated field metrics (FEX-DE-METRICS)
+
+`field_metrics.dart` scores a recognition run against an explicit field GT v1
+file and emits label, detection, geometry, type, duplicate/ambiguity, OCR
+CER/WER, fully-correct-field and baseline transition metrics. It is additive;
+the T403 Wohngeld scorer and its verdict are unchanged. GT schema, metric
+definitions, normalization/tokenization rules and the CLI are documented in
+`field_metrics.md`; the JSON Schema is `gt/field-gt.v1.schema.json`.
+
+```sh
+dart run tools/metrics/field_metrics.dart \
+  --run tools/metrics/testdata/field_metrics/perfect.run.json \
+  --gt tools/metrics/testdata/field_metrics/perfect.gt.json \
+  --output /tmp/perfect-metrics.json
+
+python3 -m unittest tools.metrics.test_field_metrics -v
+```

@@ -1,0 +1,41 @@
+{
+  "suggestions": [
+    {
+      "id": "q1",
+      "pageIndex": 0,
+      "rect": {
+        "x": 10,
+        "y": 10,
+        "width": 100,
+        "height": 12
+      },
+      "proposedType": "text",
+      "labelText": "betrag",
+      "evidence": {
+        "ocrUsed": false
+      }
+    },
+    {
+      "id": "q2",
+      "pageIndex": 0,
+      "rect": {
+        "x": 200,
+        "y": 10,
+        "width": 100,
+        "height": 12
+      },
+      "proposedType": "text",
+      "labelText": "betrag",
+      "evidence": {
+        "ocrUsed": false
+      }
+    }
+  ],
+  "pages": [
+    {
+      "index": 0,
+      "width": 612.0,
+      "height": 792.0
+    }
+  ]
+}
