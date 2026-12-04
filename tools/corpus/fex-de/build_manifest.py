@@ -126,11 +126,21 @@ class BuildError(Exception):
     """The source inventory or host corpus is inconsistent."""
 
 
-def _run(command: list[str]) -> subprocess.CompletedProcess[str]:
+def _run(
+    command: list[str], *, accept_warning: bool = False
+) -> subprocess.CompletedProcess[str]:
+    """Run one host tool, fail-closed unless a qpdf warning is accepted.
+
+    qpdf can exit 3 after a repair while still printing valid JSON (the
+    Kindergeld KG14 warning); only the qpdf call opts into that warning mode.
+    ``pdftotext`` and ``pdfinfo`` must exit 0 so empty/partial output cannot
+    silently weaken the text scan.
+    """
     completed = subprocess.run(command, capture_output=True, text=True)
-    if completed.returncode not in (0, 3):
+    allowed = (0, 3) if accept_warning else (0,)
+    if completed.returncode not in allowed:
         raise BuildError(
-            f"{' '.join(command[:3])} failed: "
+            f"{' '.join(command[:3])} failed (exit {completed.returncode}): "
             f"{(completed.stderr or completed.stdout).strip()[:400]}"
         )
     return completed
@@ -164,7 +174,8 @@ def _pdf_text(pdf: Path) -> str:
 
 def _fields(pdf: Path) -> list[dict[str, Any]]:
     output = _run(
-        ["qpdf", "--json", "--json-key=acroform", str(pdf)]
+        ["qpdf", "--json", "--json-key=acroform", str(pdf)],
+        accept_warning=True,
     ).stdout
     try:
         payload = json.loads(output)

@@ -53,7 +53,11 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fex_de_common import (  # noqa: E402  (path bootstrap for script/test use)
+    CalculationProbeError,
     classify_field_value,
+    field_calculation_action,
+    is_calculate_action,
+    is_numeric_zero,
 )
 
 SCHEMA_VERSION = "1.0.0"
@@ -528,7 +532,9 @@ def _parse_trace(xml_text: str) -> dict[str, Any]:
     }
 
 
-def _summarize_acroform(fields: list[dict[str, Any]]) -> dict[str, Any]:
+def _summarize_acroform(
+    fields: list[dict[str, Any]], pdf: Path
+) -> dict[str, Any]:
     field_types: Counter[str] = Counter()
     kinds: Counter[str] = Counter()
     groups: Counter[str] = Counter()
@@ -540,7 +546,16 @@ def _summarize_acroform(fields: list[dict[str, Any]]) -> dict[str, Any]:
         top_group = name.split(".", 1)[0] if name else ""
         if top_group:
             groups[top_group] += 1
-        kind = classify_field_value(field)
+        verified = False
+        if is_numeric_zero(field.get("value")):
+            try:
+                action = field_calculation_action(pdf, field)
+            except CalculationProbeError as error:
+                raise ExtractionError(
+                    f"cannot inspect calculation action: {error}"
+                ) from error
+            verified = action is not None and is_calculate_action(action)
+        kind = classify_field_value(field, calculated_zero_verified=verified)
         if kind:
             kinds[kind] += 1
         widget: dict[str, Any] = {
@@ -672,7 +687,7 @@ def extract(
         for page in trace["pages"]
         for background in page["backgrounds"]
     ]
-    acroform = _summarize_acroform(fields)
+    acroform = _summarize_acroform(fields, pdf)
 
     pdf_metadata: dict[str, Any] = {
         "sha256": sha256,

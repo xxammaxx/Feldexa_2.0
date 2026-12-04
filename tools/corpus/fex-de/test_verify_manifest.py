@@ -11,6 +11,8 @@ import copy
 import hashlib
 import importlib.util
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -22,6 +24,13 @@ SPEC = importlib.util.spec_from_file_location("verify_manifest", VERIFIER_PATH)
 assert SPEC is not None and SPEC.loader is not None
 verifier = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(verifier)
+common = importlib.import_module("fex_de_common")
+
+BUILDER_PATH = SCRIPT_DIR / "build_manifest.py"
+BSPEC = importlib.util.spec_from_file_location("build_manifest", BUILDER_PATH)
+assert BSPEC is not None and BSPEC.loader is not None
+builder = importlib.util.module_from_spec(BSPEC)
+BSPEC.loader.exec_module(builder)
 
 FIXTURE = SCRIPT_DIR.parent / "synthetic" / "sf-001.pdf"
 COMMITTED_MANIFEST = SCRIPT_DIR / "manifest.json"
@@ -159,16 +168,23 @@ def _escape_pdf(text: str) -> str:
     return text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
 
 
-def _simple_pdf(text: str, *, calculation: bool) -> bytes:
-    """Build a deterministic one-page PDF, optionally with a calculated field."""
+def _simple_pdf(
+    text: str, *, calculation: bool = False, field: bool = False
+) -> bytes:
+    """Build a one-page PDF with an optional ``/V (0)`` field.
+
+    ``calculation=True`` adds ``/AA /C`` with ``AFSimple_Calculate``;
+    ``field=True`` adds the same numeric-zero field without the action.
+    """
+    has_field = calculation or field
     content = (
         f"BT /F1 10 Tf 56 780 Td ({_escape_pdf(text)}) Tj ET\n"
     ).encode("latin-1")
-    page_extra = b" /Annots [6 0 R]" if calculation else b""
+    page_extra = b" /Annots [6 0 R]" if has_field else b""
     catalog_extra = (
         b" /AcroForm << /Fields [6 0 R] /DA (/Helv 0 Tf 0 g) "
         b"/DR << /Font << /Helv 5 0 R >> >> >>"
-        if calculation
+        if has_field
         else b""
     )
     objects = [
@@ -186,16 +202,58 @@ def _simple_pdf(text: str, *, calculation: bool) -> bytes:
             b"/Encoding /WinAnsiEncoding >>"
         ),
     ]
-    if calculation:
-        objects.append(
+    if has_field:
+        widget = (
             b"<< /Type /Annot /Subtype /Widget /FT /Tx /T (sum) /V (0) "
-            b"/Rect [56 690 356 708] /F 4 /P 3 0 R /DA (/Helv 10 Tf 0 g) "
-            b"/AA << /C 7 0 R >> >>"
+            b"/Rect [56 690 356 708] /F 4 /P 3 0 R /DA (/Helv 10 Tf 0 g)"
         )
-        objects.append(
-            b"<< /S /JavaScript "
-            b'/JS (AFSimple_Calculate\\("SUM", new Array \\("a"\\)\\);) >>'
-        )
+        if calculation:
+            widget += b" /AA << /C 7 0 R >>"
+        objects.append(widget + b" >>")
+        if calculation:
+            objects.append(
+                b"<< /S /JavaScript "
+                b'/JS (AFSimple_Calculate\\("SUM", new Array \\("a"\\)\\);) >>'
+            )
+    output = bytearray(b"%PDF-1.7\n%\xe2\xe3\xcf\xd3\n")
+    offsets = []
+    for number, body in enumerate(objects, start=1):
+        offsets.append(len(output))
+        output += b"%d 0 obj\n" % number + body + b"\nendobj\n"
+    xref = len(output)
+    output += b"xref\n0 %d\n" % (len(objects) + 1)
+    output += b"0000000000 65535 f \n"
+    for offset in offsets:
+        output += b"%010d 00000 n \n" % offset
+    output += (
+        b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n"
+        % (len(objects) + 1, xref)
+    )
+    return bytes(output)
+
+
+def _split_parent_pdf() -> bytes:
+    """One field split into a parent field and a widget holding ``/AA /C``."""
+    content = (
+        b"BT /F1 10 Tf 56 780 Td (Synthetic split field) Tj ET\n"
+    )
+    objects = [
+        b"<< /Type /Catalog /Pages 2 0 R /AcroForm << /Fields [6 0 R] "
+        b"/DA (/Helv 0 Tf 0 g) /DR << /Font << /Helv 5 0 R >> >> >> >>",
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] "
+        b"/Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R "
+        b"/Annots [7 0 R] >>",
+        b"<< /Length %d >>\nstream\n" % len(content) + content + b"endstream",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica "
+        b"/Encoding /WinAnsiEncoding >>",
+        b"<< /FT /Tx /T (sum) /V (0) /Kids [7 0 R] >>",
+        b"<< /Type /Annot /Subtype /Widget /Parent 6 0 R "
+        b"/Rect [56 690 356 708] /F 4 /P 3 0 R /DA (/Helv 10 Tf 0 g) "
+        b"/AA << /C 8 0 R >> >>",
+        b"<< /S /JavaScript "
+        b'/JS (AFSimple_Calculate\\("SUM", new Array \\("a"\\)\\);) >>',
+    ]
     output = bytearray(b"%PDF-1.7\n%\xe2\xe3\xcf\xd3\n")
     offsets = []
     for number, body in enumerate(objects, start=1):
@@ -259,6 +317,13 @@ class VerifyManifestTest(unittest.TestCase):
     def assert_fails(self, manifest: dict[str, Any] | None = None) -> None:
         with self.assertRaises(verifier.VerificationError):
             self.verify(manifest)
+
+    def assert_fails_with(
+        self, fragment: str, manifest: dict[str, Any] | None = None
+    ) -> None:
+        with self.assertRaises(verifier.VerificationError) as context:
+            self.verify(manifest)
+        self.assertIn(fragment, str(context.exception))
 
     def test_valid_manifest_passes(self) -> None:
         report = self.verify()
@@ -440,6 +505,14 @@ class VerifyManifestTest(unittest.TestCase):
         entry["blankEvidence"]["textLayerScan"] = actual
         self.assert_fails(manifest)
 
+    def test_calculation_action_falls_back_to_widget_object(self) -> None:
+        data = _split_parent_pdf()
+        self.pdf.write_bytes(data)
+        fields = verifier._acroform_fields(self.pdf)
+        action = verifier.field_calculation_action(self.pdf, fields[0])
+        self.assertIsNotNone(action)
+        self.assertTrue(verifier.is_calculate_action(action))
+
     def test_calculated_zero_requires_calculate_action(self) -> None:
         action_data = _simple_pdf("Synthetic calculation fixture", calculation=True)
         self.pdf.write_bytes(action_data)
@@ -468,13 +541,25 @@ class VerifyManifestTest(unittest.TestCase):
         self.assertEqual(self.verify(manifest)["status"], "PASS")
 
         plain_data = _simple_pdf(
-            "Synthetic calculation fixture", calculation=False
+            "Synthetic calculation fixture", field=True
         )
         self.pdf.write_bytes(plain_data)
         entry["sha256"] = hashlib.sha256(plain_data).hexdigest()
         entry["sizeBytes"] = len(plain_data)
         entry["blankEvidence"]["textLayerScan"] = _scan_evidence(self.pdf)
-        self.assert_fails(manifest)
+        self.assert_fails_with("unconfirmed-zero", manifest)
+
+
+class BuildRunPolicyTest(unittest.TestCase):
+    def test_exit_3_is_fatal_by_default(self) -> None:
+        command = [sys.executable, "-c", "import sys; sys.exit(3)"]
+        with self.assertRaises(builder.BuildError):
+            builder._run(command)
+
+    def test_exit_3_is_accepted_only_with_warning_opt_in(self) -> None:
+        command = [sys.executable, "-c", "import sys; sys.exit(3)"]
+        completed = builder._run(command, accept_warning=True)
+        self.assertEqual(completed.returncode, 3)
 
 
 class TextScanTest(unittest.TestCase):
@@ -530,6 +615,46 @@ class CalculationClassifierTest(unittest.TestCase):
                 {"value": "u:0"}, calculated_zero_verified=True
             ),
             "calculated-zero",
+        )
+
+    def test_qpdf_exit_3_accepts_only_nonempty_output(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            qpdf = Path(directory) / "qpdf"
+            qpdf.write_text(
+                "#!/bin/sh\n"
+                'printf "<< /S /JavaScript /JS (AFSimple_Calculate) >>"\n'
+                "exit 3\n",
+                encoding="utf-8",
+            )
+            qpdf.chmod(0o755)
+            text = common._qpdf_show_object(
+                Path("ignored.pdf"), "1 0 R", qpdf=str(qpdf)
+            )
+            self.assertIn("AFSimple_Calculate", text)
+
+            qpdf.write_text("#!/bin/sh\nexit 3\n", encoding="utf-8")
+            qpdf.chmod(0o755)
+            with self.assertRaises(common.CalculationProbeError):
+                common._qpdf_show_object(
+                    Path("ignored.pdf"), "1 0 R", qpdf=str(qpdf)
+                )
+
+    def test_parent_reference_is_bare(self) -> None:
+        self.assertEqual(
+            common._parent_reference("<< /Parent 9 0 R /V (0) >>"),
+            "9 0 R",
+        )
+
+    def test_field_object_roots_prefer_parent_then_widget(self) -> None:
+        self.assertEqual(
+            common._field_object_roots(
+                {
+                    "parent": "6 0 R",
+                    "object": "7 0 R",
+                    "annotation": {"object": "7 0 R"},
+                }
+            ),
+            ["6 0 R", "7 0 R"],
         )
 
     def test_calculate_action_detection(self) -> None:

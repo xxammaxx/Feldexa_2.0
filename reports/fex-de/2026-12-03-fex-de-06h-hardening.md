@@ -7,12 +7,18 @@
 - Provider disclosure: `SAME_PROVIDER` — deepseek/deepseek-flash
 - Report location: `reports/fex-de/2026-12-03-fex-de-06h-hardening.md`
   (`reports/fex-de/` is the repository convention for FEX-DE reports)
+- Amendment: FEX-DE-06H-P3 (#456) corrected the wording and test evidence
+  noted in reviews A/B; the follow-up evidence is
+  `reports/fex-de/2026-12-04-fex-de-06h-p3.md`.
 
 ## Result
 
-**PASS — all P3 findings from reviews A/B are fixed or explicitly bounded.**
-No corpus PDF, document content, ground-truth geometry or product code was
-changed. The frozen manifest was re-frozen as schema 1.1.0 only because a new
+**PASS — the FEX-DE-06H hardening items are implemented and bounded; this
+report was later corrected for the wording/test-evidence nits in reviews A/B.**
+Review A's date-default heuristic (a date equal to its own default is accepted
+without a `/DV` provenance check) remains an accepted, documented heuristic,
+not a completed fix. No corpus PDF, document content, ground-truth geometry or
+product code was changed. The frozen manifest was re-frozen as schema 1.1.0 only because a new
 `blankEvidence.textLayerScan` field and a schema bump were required; the
 rebuild is byte-identical.
 
@@ -24,7 +30,7 @@ rebuild is byte-identical.
 | Provenance re-validated | 57/57 (offline structural checks) |
 | Text-layer / AcroForm-value scan | 57/57, 0 personal-data matches |
 | Calculated zeros with verified `AFSimple_Calculate` | 7/7 (2 + 5) |
-| Corpus tests | 45/45 pass (was 32) |
+| Corpus tests | 45/45 at 06H; 52/52 after the P3 follow-up |
 | Repository guards | 19/19 pass |
 | Deterministic manifest rebuild | byte-identical |
 | Manifest SHA-256 (schema 1.1.0) | `b088f9db02af50280ad3869fbdff995cadd14e1568a6b7be6ebb14692b6a89f5` |
@@ -64,8 +70,9 @@ readable evidence, not a bare assertion.
 `/AA` dictionaries plus inline and indirect actions, and requires
 `/S /JavaScript` with `AFSimple_Calculate`. Both builder and verifier refuse an
 unconfirmed zero. The corpus's seven zero values all resolve to
-`AFSimple_Calculate("SUM", …)`; the negative synthetic fixture with a `/V (0)`
-but no `/AA /C` is rejected by the test suite.
+`AFSimple_Calculate("SUM", …)`. The FEX-DE-06H-P3 follow-up replaced the
+wrong-reason negative leg with a genuine `/V (0)` field fixture: with the
+action it passes, without `/AA /C` it fails on `unconfirmed-zero`.
 
 ### 3. Verifier re-derives geometry and provenance
 
@@ -129,14 +136,17 @@ PASS: FEX-DE corpus manifest fex-de-0.1-pilot-2026-12-03 (schema 1.1.0)
 
 ## Manifest re-freeze
 
-The manifest changed only in these ways:
+The manifest changed in these ways:
 
 - `schemaVersion` 1.0.0 → 1.1.0 and schema `$id`/title updated;
 - `freeze.baseCommit` → `992efbbe0661c03ade3d66d89016076d2364248a`;
 - `freeze.verification` names geometry and text-layer checks;
 - every entry gains `blankEvidence.textLayerScan`;
-- the two entries with non-empty defaults have the note text clarified to
-  "calculated zeros with verified calculation actions".
+- all four entries with non-empty values have the note text clarified to
+  "calculated zeros with verified calculation actions";
+- one limitation entry is rewritten to name the verified
+  `AFSimple_Calculate` actions, and one limitation entry is added for the
+  heuristic text-layer scan caveat.
 
 All 57 PDF hashes, sizes, page counts, page geometry, AcroForm summaries, split
 membership and terms are unchanged. The rebuild from the host corpus is
@@ -148,9 +158,15 @@ byte-identical (`b088f9db…`).
   label-adjacent names, not free-form applicant names in arbitrary prose; it is
   not a semantic NER model. A filled text field is still rejected independently
   by the AcroForm value classifier.
-- Official-contact classification can hide a personal contact deliberately
-  placed inside an authority letterhead block; the evidence records the context
-  count so a reviewer can inspect it.
+- Official-contact classification can hide a personal contact printed inside
+  an authority letterhead block; any `Muster*` token in the ±2-line window also
+  makes every hit non-fatal. The label list omits labels such as
+  `Antragsteller`, `Versicherte/r` and `Steuerpflichtige/r`. The evidence
+  records context counts so a reviewer can inspect them; this is not a semantic
+  guarantee.
+- Review A's date-default heuristic remains: a date equal to its own default is
+  accepted as `date-default` without a `/DV` provenance check. It is documented
+  and unchanged by this hardening.
 - The phone pattern intentionally excludes slash-separated numbers to avoid
   matching date periods (`08/2025`); phone numbers written only with `/` may be
   missed.
@@ -165,7 +181,11 @@ byte-identical (`b088f9db…`).
   carried over from FEX-DE-06.
 - Kindergeld KG14 still makes qpdf exit 3 with a warning; the verifier accepts
   that warning mode only when a page count is printed, cross-checked with
-  `pdfinfo`.
+  `pdfinfo`. The `/AA /C` object probe accepts qpdf exit 3 only with non-empty
+  output; the builder now requires `pdftotext` exit 0.
+- The text-scan evidence is replayable only with a compatible poppler
+  `pdftotext` extraction; a version difference is caught as a count/category
+  mismatch, not silently normalized.
 
 ## Changed files
 
@@ -174,8 +194,8 @@ byte-identical (`b088f9db…`).
 - `tools/corpus/fex-de/verify_manifest.py` — geometry/provenance/text-layer re-derivation, verified zeros.
 - `tools/corpus/fex-de/manifest.schema.json` — schema 1.1.0 + `textLayerScan`.
 - `tools/corpus/fex-de/manifest.json` — re-frozen manifest.
-- `tools/corpus/fex-de/test_verify_manifest.py` — 13 new verifier/scanner/calc tests.
-- `tools/corpus/fex-de/test_extract_reference.py` — unconfirmed-zero expectation.
+- `tools/corpus/fex-de/test_verify_manifest.py` — 13 new verifier/scanner/calc tests at 06H; 7 more added by the P3 follow-up (52 total).
+- `tools/corpus/fex-de/test_extract_reference.py` — unconfirmed-zero expectation; P3 follow-up verifies the extractor reports `calculated-zero` for a real action.
 - `reports/fex-de/2026-12-03-fex-de-06-corpus.md` — sanitized path/wording and report location.
 - No PDF, no document content, no ground-truth geometry, no product recognition
   code, no threshold change.

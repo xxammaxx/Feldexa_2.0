@@ -31,6 +31,51 @@ SPEC.loader.exec_module(extractor)
 FIXTURE = SCRIPT_DIR.parent / "synthetic" / "sf-acroform-001.pdf"
 
 
+def _zero_field_pdf(*, calculation: bool) -> bytes:
+    """One-page PDF with a ``/V (0)`` field, optionally with ``/AA /C``."""
+    content = (
+        b"BT /F1 10 Tf 56 780 Td (Synthetic calculation fixture) Tj ET\n"
+    )
+    objects = [
+        b"<< /Type /Catalog /Pages 2 0 R /AcroForm << /Fields [6 0 R] "
+        b"/DA (/Helv 0 Tf 0 g) /DR << /Font << /Helv 5 0 R >> >> >> >>",
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] "
+        b"/Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R "
+        b"/Annots [6 0 R] >>",
+        b"<< /Length %d >>\nstream\n" % len(content) + content + b"endstream",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica "
+        b"/Encoding /WinAnsiEncoding >>",
+    ]
+    widget = (
+        b"<< /Type /Annot /Subtype /Widget /FT /Tx /T (sum) /V (0) "
+        b"/Rect [56 690 356 708] /F 4 /P 3 0 R /DA (/Helv 10 Tf 0 g)"
+    )
+    if calculation:
+        widget += b" /AA << /C 7 0 R >>"
+    objects.append(widget + b" >>")
+    if calculation:
+        objects.append(
+            b"<< /S /JavaScript "
+            b'/JS (AFSimple_Calculate\\("SUM", new Array \\("a"\\)\\);) >>'
+        )
+    output = bytearray(b"%PDF-1.7\n%\xe2\xe3\xcf\xd3\n")
+    offsets = []
+    for number, body in enumerate(objects, start=1):
+        offsets.append(len(output))
+        output += b"%d 0 obj\n" % number + body + b"\nendobj\n"
+    xref = len(output)
+    output += b"xref\n0 %d\n" % (len(objects) + 1)
+    output += b"0000000000 65535 f \n"
+    for offset in offsets:
+        output += b"%010d 00000 n \n" % offset
+    output += (
+        b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n"
+        % (len(objects) + 1, xref)
+    )
+    return bytes(output)
+
+
 class PdfinfoAndValueTest(unittest.TestCase):
     def test_pdfinfo_fields(self) -> None:
         info = extractor._parse_pdfinfo(
@@ -236,6 +281,23 @@ class ExtractorIntegrationTest(unittest.TestCase):
         self.assertNotIn("Synthetisches", serialized)
         self.assertNotIn("Feldwert", serialized)
         self.assertNotIn("Familienname:", serialized)
+
+    def test_calculated_zero_matches_verified_verifier_semantics(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "calc.pdf"
+            path.write_bytes(_zero_field_pdf(calculation=True))
+            calculated = extractor.extract(path)
+            self.assertEqual(
+                calculated["acroForm"]["filledValueKinds"],
+                {"calculated-zero": 1},
+            )
+
+            path.write_bytes(_zero_field_pdf(calculation=False))
+            unconfirmed = extractor.extract(path)
+            self.assertEqual(
+                unconfirmed["acroForm"]["filledValueKinds"],
+                {"unconfirmed-zero": 1},
+            )
 
     def test_manifest_association_by_checksum(self) -> None:
         digest = hashlib.sha256(FIXTURE.read_bytes()).hexdigest()
