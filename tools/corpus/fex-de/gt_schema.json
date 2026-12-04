@@ -1,0 +1,998 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://feldexa.invalid/schemas/fex-de-field-ground-truth.schema.json",
+  "title": "Feldexa FEX-DE independent field and label ground truth",
+  "description": "Versioned ground truth for one official German blank form. Rectangles are page-display points. Every field is derived from a native AcroForm widget (/Rect) or a printed vector box, never from a product prediction. Compatible with the metrics GT contract: a metrics consumer can read id/type/pageIndex/rect/label/required from `fields`; `type` extends the recognition enum with radio/pushbutton/choice, and non-scorable widgets appear only in `excludedWidgets`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "form",
+    "source",
+    "counts",
+    "pages",
+    "fields",
+    "excludedWidgets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1.0"
+    },
+    "kind": {
+      "const": "fex-de-field-ground-truth"
+    },
+    "form": {
+      "$ref": "#/$defs/form"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "counts": {
+      "$ref": "#/$defs/counts"
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/page"
+      }
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/field"
+      }
+    },
+    "excludedWidgets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/excludedWidget"
+      }
+    },
+    "metricsCompatibility": {
+      "$ref": "#/$defs/metricsCompatibility"
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sourceBinding": {
+      "description": "Binds this GT to the exact source PDF edition. Another sha256 may only be used when it is listed in correspondence with a note.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "sourcePdfSha256",
+        "sourcePdfLocalPath",
+        "acroFormFieldCount",
+        "paperFieldCount",
+        "bindingNote",
+        "correspondence"
+      ],
+      "properties": {
+        "kind": {
+          "const": "exact-source-pdf-sha256"
+        },
+        "sourcePdfSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "sourcePdfLocalPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "acroFormFieldCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "paperFieldCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bindingNote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "correspondence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sha256",
+              "note"
+            ],
+            "properties": {
+              "sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "determinismScope": {
+      "description": "Byte determinism is claimed only for the recorded host and tool versions.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "host",
+        "pythonVersion",
+        "toolVersions",
+        "byteIdenticalRuns",
+        "note"
+      ],
+      "properties": {
+        "host": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pythonVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "toolVersions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "version"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "byteIdenticalRuns": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "labelVerification": {
+      "description": "Label evidence class, independent of widget-geometry verification: none = no label emitted, text-confirmed = one text label chosen without a close competitor, ambiguous = a label was chosen but a competitor is close.",
+      "enum": [
+        "none",
+        "text-confirmed",
+        "ambiguous"
+      ]
+    },
+    "rect": {
+      "description": "Rectangle in page-display points (PDF points, top-left origin, y down) after page rotation; identical to tools/corpus/manifest.schema.json#/$defs/rect except that GT rects may also describe zero-size excluded widgets, which use widthPt/heightPt >= 0.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "xPt",
+        "yPt",
+        "widthPt",
+        "heightPt"
+      ],
+      "properties": {
+        "xPt": {
+          "type": "number"
+        },
+        "yPt": {
+          "type": "number"
+        },
+        "widthPt": {
+          "type": "number",
+          "minimum": 0
+        },
+        "heightPt": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "form": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "family",
+        "split",
+        "title",
+        "sha256",
+        "pageCount",
+        "pageSize",
+        "rotation",
+        "holdoutSealed",
+        "corpusVersion",
+        "manifestSchemaVersion",
+        "localPath"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+        },
+        "family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "split": {
+          "enum": [
+            "development",
+            "validation",
+            "holdout"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "pageCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pageSize": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "widthPt",
+            "heightPt"
+          ],
+          "properties": {
+            "widthPt": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "heightPt": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "rotation": {
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ]
+        },
+        "holdoutSealed": {
+          "type": "boolean"
+        },
+        "corpusVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifestSchemaVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "localPath": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Corpus-relative source path; the PDF itself is host-local and never committed."
+        },
+        "containsPersonalData": {
+          "const": false
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "extractor",
+        "extractorVersion",
+        "tools",
+        "evidence",
+        "coordinateSpace",
+        "rotationTransform",
+        "generatedWithoutNetwork",
+        "sourceBinding",
+        "determinismScope"
+      ],
+      "properties": {
+        "extractor": {
+          "const": "tools/corpus/fex-de/extract_ground_truth.py"
+        },
+        "extractorVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tools": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "version"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "acroform-qpdf-json",
+              "acroform-widget-rect-qpdf-show-object",
+              "mupdf-stext-char-quads",
+              "mupdf-trace-rectangles",
+              "mupdf-trace-writing-lines",
+              "pdfinfo-page-geometry"
+            ]
+          }
+        },
+        "coordinateSpace": {
+          "const": "page-display-points-top-left"
+        },
+        "rotationTransform": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generatedWithoutNetwork": {
+          "const": true
+        },
+        "sourceBinding": {
+          "$ref": "#/$defs/sourceBinding"
+        },
+        "determinismScope": {
+          "$ref": "#/$defs/determinismScope"
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "widgetCount",
+        "paperFieldCount",
+        "labelRequired",
+        "labelAssigned",
+        "labelAmbiguous",
+        "labelVerification",
+        "verification",
+        "types",
+        "excluded",
+        "byPage"
+      ],
+      "properties": {
+        "widgetCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "paperFieldCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "labelRequired": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "labelAssigned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "labelAmbiguous": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "labelVerification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "none",
+            "text-confirmed",
+            "ambiguous"
+          ],
+          "properties": {
+            "none": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "text-confirmed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ambiguous": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "widget-rect+vector-confirmed",
+            "widget-rect+text-confirmed",
+            "vector-only",
+            "unverified"
+          ],
+          "properties": {
+            "widget-rect+vector-confirmed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "widget-rect+text-confirmed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "vector-only": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unverified": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "types": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "excluded": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pushbutton",
+            "hidden",
+            "screen-only",
+            "zero-size",
+            "calculation-helper",
+            "out-of-page"
+          ],
+          "properties": {
+            "pushbutton": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "hidden": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "screen-only": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "zero-size": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "calculation-helper": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "out-of-page": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "byPage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pageIndex",
+              "widgets",
+              "fields"
+            ],
+            "properties": {
+              "pageIndex": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "widgets": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "fields": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index",
+        "widthPt",
+        "heightPt",
+        "rotation",
+        "mediaBox",
+        "textRunCount",
+        "vectorRectCount",
+        "writingLineCount"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "widthPt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "heightPt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rotation": {
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ]
+        },
+        "mediaBox": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "number"
+          }
+        },
+        "cropBox": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "number"
+          }
+        },
+        "textRunCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "vectorRectCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "writingLineCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "fieldType": {
+      "enum": [
+        "text",
+        "number",
+        "date",
+        "multiline",
+        "checkbox",
+        "radio",
+        "choice",
+        "signature"
+      ]
+    },
+    "relation": {
+      "enum": [
+        "left",
+        "above",
+        "below",
+        "right",
+        "inside",
+        "group-header"
+      ]
+    },
+    "verification": {
+      "enum": [
+        "widget-rect+vector-confirmed",
+        "widget-rect+text-confirmed",
+        "vector-only",
+        "unverified"
+      ]
+    },
+    "labelSpan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "rect"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rect": {
+          "$ref": "#/$defs/rect"
+        }
+      }
+    },
+    "labelCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "relation",
+        "rect",
+        "spans",
+        "distancePt",
+        "overlap",
+        "score",
+        "lineIndex"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relation": {
+          "$ref": "#/$defs/relation"
+        },
+        "rect": {
+          "$ref": "#/$defs/rect"
+        },
+        "spans": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/labelSpan"
+          }
+        },
+        "distancePt": {
+          "type": "number",
+          "minimum": 0
+        },
+        "overlap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "lineIndex": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "fieldSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "object",
+        "fieldName",
+        "fieldType",
+        "fieldFlags",
+        "widgetFlags",
+        "parentObject"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "acroform-widget",
+            "printed-vector-box",
+            "printed-writing-line"
+          ]
+        },
+        "object": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fieldName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fieldType": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fieldFlags": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "widgetFlags": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "parentObject": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "vectorEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "rect",
+        "iou",
+        "containment",
+        "distancePt"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "stroke-rect",
+            "fill-rect",
+            "writing-line"
+          ]
+        },
+        "rect": {
+          "$ref": "#/$defs/rect"
+        },
+        "iou": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "containment": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "distancePt": {
+          "type": "number",
+          "minimum": 0
+        },
+        "lineWidth": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "fieldName",
+        "pageIndex",
+        "rect",
+        "labelRequired",
+        "labelRequiredBasis",
+        "label",
+        "labels",
+        "labelAmbiguous",
+        "labelVerification",
+        "group",
+        "source",
+        "verification",
+        "vectorEvidence",
+        "notes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+        },
+        "type": {
+          "$ref": "#/$defs/fieldType"
+        },
+        "fieldName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pageIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rect": {
+          "$ref": "#/$defs/rect"
+        },
+        "labelRequired": {
+          "type": "boolean"
+        },
+        "labelRequiredBasis": {
+          "enum": [
+            "paper-field-rule",
+            "print-only-vector"
+          ]
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "labels": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/labelCandidate"
+          }
+        },
+        "labelAmbiguous": {
+          "type": "boolean"
+        },
+        "labelVerification": {
+          "$ref": "#/$defs/labelVerification"
+        },
+        "group": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/fieldSource"
+        },
+        "verification": {
+          "$ref": "#/$defs/verification"
+        },
+        "vectorEvidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/vectorEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "excludedWidget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object",
+        "fieldName",
+        "type",
+        "pageIndex",
+        "rect",
+        "excludeReason",
+        "annotationFlags",
+        "fieldFlags",
+        "details"
+      ],
+      "properties": {
+        "object": {
+          "type": "string"
+        },
+        "fieldName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pageIndex": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "rect": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/rect"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "excludeReason": {
+          "enum": [
+            "pushbutton",
+            "hidden",
+            "screen-only",
+            "zero-size",
+            "calculation-helper",
+            "out-of-page"
+          ]
+        },
+        "annotationFlags": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "fieldFlags": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "details": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "metricsCompatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rect",
+        "fieldCore",
+        "typeExtension",
+        "labelRequiredMeaning",
+        "excludedWidgetPolicy"
+      ],
+      "properties": {
+        "rect": {
+          "const": "tools/corpus/manifest.schema.json#/$defs/rect (xPt,yPt,widthPt,heightPt, display points, top-left)"
+        },
+        "fieldCore": {
+          "const": "id,type,pageIndex,rect,label,labelRequired,labelVerification map directly onto tools/metrics field GT fields"
+        },
+        "typeExtension": {
+          "const": "radio,choice are extra types; pushbutton widgets are excluded, never fields"
+        },
+        "labelRequiredMeaning": {
+          "const": "true for every accepted paper field; labelVerification=none marks a missing/unproven label instead of guessing, independent of the widget-geometry verification"
+        },
+        "excludedWidgetPolicy": {
+          "const": "non-paper widgets are listed in excludedWidgets with a reason and are never scored"
+        }
+      }
+    }
+  }
+}

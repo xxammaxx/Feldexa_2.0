@@ -1,0 +1,453 @@
+{
+  "containsPersonalData": false,
+  "coordinateSpace": "page-display-points-top-left",
+  "extractorVersion": "1.1.0",
+  "forms": [
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 37,
+            "pageIndex": 0,
+            "widgets": 37
+          },
+          {
+            "fields": 52,
+            "pageIndex": 1,
+            "widgets": 52
+          },
+          {
+            "fields": 22,
+            "pageIndex": 2,
+            "widgets": 22
+          },
+          {
+            "fields": 31,
+            "pageIndex": 3,
+            "widgets": 31
+          },
+          {
+            "fields": 81,
+            "pageIndex": 4,
+            "widgets": 81
+          },
+          {
+            "fields": 12,
+            "pageIndex": 5,
+            "widgets": 12
+          },
+          {
+            "fields": 0,
+            "pageIndex": 6,
+            "widgets": 0
+          },
+          {
+            "fields": 0,
+            "pageIndex": 7,
+            "widgets": 0
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 44,
+        "labelAssigned": 188,
+        "labelRequired": 235,
+        "labelVerification": {
+          "ambiguous": 44,
+          "none": 47,
+          "text-confirmed": 144
+        },
+        "paperFieldCount": 235,
+        "types": {
+          "checkbox": 16,
+          "multiline": 32,
+          "radio": 33,
+          "text": 154
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 21,
+          "widget-rect+vector-confirmed": 214
+        },
+        "widgetCount": 235
+      },
+      "family": "bafoeg",
+      "id": "bafoeg-formblatt-1",
+      "pageCount": 8,
+      "path": "development/bafoeg-formblatt-1.json",
+      "sha256": "db226f6a2357bb2095246a5291f9e91b67286775378bdfa0d4e0c008d3b8ffcf",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 14,
+            "pageIndex": 0,
+            "widgets": 14
+          },
+          {
+            "fields": 22,
+            "pageIndex": 1,
+            "widgets": 22
+          },
+          {
+            "fields": 8,
+            "pageIndex": 2,
+            "widgets": 8
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 10,
+        "labelAssigned": 44,
+        "labelRequired": 44,
+        "labelVerification": {
+          "ambiguous": 10,
+          "none": 0,
+          "text-confirmed": 34
+        },
+        "paperFieldCount": 44,
+        "types": {
+          "checkbox": 7,
+          "radio": 6,
+          "text": 31
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 13,
+          "widget-rect+vector-confirmed": 31
+        },
+        "widgetCount": 44
+      },
+      "family": "buergergeld",
+      "id": "buergergeld-anlage-uh1",
+      "pageCount": 3,
+      "path": "development/buergergeld-anlage-uh1.json",
+      "sha256": "3bc7d4141d154fc4d3b1b3966bb2e88387c68e9198be08d89007fe16c398feb0",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 36,
+            "pageIndex": 0,
+            "widgets": 36
+          },
+          {
+            "fields": 55,
+            "pageIndex": 1,
+            "widgets": 55
+          },
+          {
+            "fields": 46,
+            "pageIndex": 2,
+            "widgets": 46
+          },
+          {
+            "fields": 17,
+            "pageIndex": 3,
+            "widgets": 17
+          },
+          {
+            "fields": 0,
+            "pageIndex": 4,
+            "widgets": 0
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 56,
+        "labelAssigned": 152,
+        "labelRequired": 154,
+        "labelVerification": {
+          "ambiguous": 56,
+          "none": 2,
+          "text-confirmed": 96
+        },
+        "paperFieldCount": 154,
+        "types": {
+          "checkbox": 33,
+          "text": 121
+        },
+        "verification": {
+          "unverified": 2,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 118,
+          "widget-rect+vector-confirmed": 34
+        },
+        "widgetCount": 154
+      },
+      "family": "auslaender",
+      "id": "auslaender-aa-nationales-visum",
+      "pageCount": 5,
+      "path": "holdout/auslaender-aa-nationales-visum.json",
+      "sha256": "238db97a5dd507ed3ae454aac5ee58223b0aeec2fa31714ab4d1c9315031565c",
+      "split": "holdout"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 0,
+            "pageIndex": 0,
+            "widgets": 0
+          },
+          {
+            "fields": 42,
+            "pageIndex": 1,
+            "widgets": 42
+          },
+          {
+            "fields": 50,
+            "pageIndex": 2,
+            "widgets": 50
+          },
+          {
+            "fields": 0,
+            "pageIndex": 3,
+            "widgets": 0
+          },
+          {
+            "fields": 0,
+            "pageIndex": 4,
+            "widgets": 0
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 3,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 30,
+        "labelAssigned": 92,
+        "labelRequired": 92,
+        "labelVerification": {
+          "ambiguous": 30,
+          "none": 0,
+          "text-confirmed": 62
+        },
+        "paperFieldCount": 92,
+        "types": {
+          "checkbox": 9,
+          "multiline": 10,
+          "text": 73
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 0,
+          "widget-rect+vector-confirmed": 92
+        },
+        "widgetCount": 95
+      },
+      "family": "kindergeld",
+      "id": "kindergeld-kg1-antrag",
+      "pageCount": 5,
+      "path": "holdout/kindergeld-kg1-antrag.json",
+      "sha256": "53651bbe336039b6ca3852f1fa7288b4841349afd1978a4b91469fea15eaac43",
+      "split": "holdout"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 24,
+            "pageIndex": 0,
+            "widgets": 24
+          },
+          {
+            "fields": 32,
+            "pageIndex": 1,
+            "widgets": 32
+          },
+          {
+            "fields": 30,
+            "pageIndex": 2,
+            "widgets": 30
+          },
+          {
+            "fields": 26,
+            "pageIndex": 3,
+            "widgets": 26
+          },
+          {
+            "fields": 29,
+            "pageIndex": 4,
+            "widgets": 29
+          },
+          {
+            "fields": 15,
+            "pageIndex": 5,
+            "widgets": 15
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 76,
+        "labelAssigned": 152,
+        "labelRequired": 156,
+        "labelVerification": {
+          "ambiguous": 76,
+          "none": 4,
+          "text-confirmed": 76
+        },
+        "paperFieldCount": 156,
+        "types": {
+          "checkbox": 62,
+          "multiline": 31,
+          "text": 63
+        },
+        "verification": {
+          "unverified": 4,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 64,
+          "widget-rect+vector-confirmed": 88
+        },
+        "widgetCount": 156
+      },
+      "family": "rente",
+      "id": "rente-v0100-kontenklaerung",
+      "pageCount": 6,
+      "path": "validation/rente-v0100-kontenklaerung.json",
+      "sha256": "dc44df1b5c26ef63912c6d7e1798ef4842984a5420fcfe8d580d2715a03086af",
+      "split": "validation"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 50,
+            "pageIndex": 0,
+            "widgets": 50
+          },
+          {
+            "fields": 85,
+            "pageIndex": 1,
+            "widgets": 85
+          },
+          {
+            "fields": 51,
+            "pageIndex": 2,
+            "widgets": 51
+          },
+          {
+            "fields": 80,
+            "pageIndex": 3,
+            "widgets": 80
+          },
+          {
+            "fields": 55,
+            "pageIndex": 4,
+            "widgets": 55
+          },
+          {
+            "fields": 40,
+            "pageIndex": 5,
+            "widgets": 40
+          },
+          {
+            "fields": 21,
+            "pageIndex": 6,
+            "widgets": 21
+          },
+          {
+            "fields": 3,
+            "pageIndex": 7,
+            "widgets": 3
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 2,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 109,
+        "labelAssigned": 370,
+        "labelRequired": 385,
+        "labelVerification": {
+          "ambiguous": 109,
+          "none": 15,
+          "text-confirmed": 261
+        },
+        "paperFieldCount": 385,
+        "types": {
+          "checkbox": 188,
+          "multiline": 2,
+          "radio": 14,
+          "text": 181
+        },
+        "verification": {
+          "unverified": 14,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 156,
+          "widget-rect+vector-confirmed": 215
+        },
+        "widgetCount": 387
+      },
+      "family": "wohngeld",
+      "id": "wohngeld-bayern-mietzuschuss",
+      "pageCount": 8,
+      "path": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+      "sha256": "35a760c0c3b4a6ab5b97e6e1a93310b01e0400c21c23af45f243e24c6970cfb2",
+      "split": "validation"
+    }
+  ],
+  "kind": "fex-de-gt-artifact-manifest",
+  "schemaVersion": "1.1.0",
+  "splitPathPolicy": "each document must live under a directory equal to form.split; the only exception is the Wohngeld reference lane wohngeld/ for wohngeld-bayern-mietzuschuss",
+  "totals": {
+    "bySplit": {
+      "development": 2,
+      "holdout": 2,
+      "validation": 2
+    },
+    "fields": 1066,
+    "forms": 6,
+    "labelAssigned": 998,
+    "labelVerification": {
+      "ambiguous": 325,
+      "none": 68,
+      "text-confirmed": 673
+    },
+    "verification": {
+      "unverified": 20,
+      "vector-only": 0,
+      "widget-rect+text-confirmed": 372,
+      "widget-rect+vector-confirmed": 674
+    }
+  }
+}
