@@ -56,6 +56,7 @@ _REQUIRED_ENTRY_KEYS = (
 )
 _ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 _SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
+_DEVICE_DIR_COMPONENT = re.compile(r"^[A-Za-z0-9._-]+$")
 _DIGEST_CHUNK = 1024 * 1024
 
 
@@ -283,6 +284,30 @@ def verify_entries(
     return verified
 
 
+def normalize_device_dir(device_dir: str) -> str:
+    """Normalize one absolute device path, or fail closed.
+
+    The driver clears this directory with ``rm -rf`` as the shell user, so a
+    ``..``, ``.`` or empty component is rejected instead of normalized away.
+    """
+    if not isinstance(device_dir, str) or not device_dir:
+        raise SelectionError("device directory must be a non-empty string")
+    if not device_dir.startswith("/"):
+        raise SelectionError(
+            f"device directory must be an absolute path: {device_dir!r}"
+        )
+    trimmed = device_dir.rstrip("/")
+    if not trimmed:
+        raise SelectionError("device directory must not be the root directory")
+    for component in trimmed[1:].split("/"):
+        if not _DEVICE_DIR_COMPONENT.fullmatch(component) or component in (
+            ".",
+            "..",
+        ):
+            raise SelectionError(f"unsafe device directory: {device_dir!r}")
+    return trimmed
+
+
 def build_staged_manifest(
     forms: Sequence[dict[str, Any]],
     *,
@@ -293,9 +318,7 @@ def build_staged_manifest(
     ids: Sequence[str] = (),
 ) -> dict[str, Any]:
     """Build the manifest the device test reads from the staging directory."""
-    device_root = device_dir.rstrip("/")
-    if not device_root.startswith("/"):
-        raise SelectionError("device directory must be an absolute path")
+    device_root = normalize_device_dir(device_dir)
     return {
         "schemaVersion": STAGED_SCHEMA_VERSION,
         "kind": "fex-de-corpus-staged-manifest",

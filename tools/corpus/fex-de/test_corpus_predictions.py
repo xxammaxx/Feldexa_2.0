@@ -287,6 +287,14 @@ class MergeTests(unittest.TestCase):
             self.fixture.merge()
         self.assertIn("ocrControl", str(caught.exception))
 
+    def test_zero_line_ocr_control_is_recorded(self) -> None:
+        record = _record(self.fixture.forms[0])
+        record["ocrControl"]["lines"] = []
+        self.fixture.write_record(0, record)
+        summary = self.fixture.merge()
+        self.assertEqual(summary["forms"][0]["ocrControl"]["lineCount"], 0)
+        self.assertEqual(summary["totals"]["ocrControlLines"], 1)
+
     def test_wrong_evidence_class_fails(self) -> None:
         record = _record(self.fixture.forms[0])
         record["evidenceClass"] = "SIMULATED"

@@ -46,7 +46,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
 /// Host-owned input staging directory prepared by the driver.
-const String _staging = '/data/local/tmp/fex-corpus-fixtures';
+///
+/// The driver passes the directory it staged via
+/// `--dart-define=FEX_CORPUS_DEVICE_DIR=...`; the staged manifest must carry
+/// the same `deviceDirectory`, so a custom `--device-dir` cannot be silently
+/// paired with a stale default staging directory.
+const String _staging = String.fromEnvironment(
+  'FEX_CORPUS_DEVICE_DIR',
+  defaultValue: '/data/local/tmp/fex-corpus-fixtures',
+);
 
 /// App-private output directory the host driver pulls while the test runs.
 const String _outputDirName = 'fex-corpus-output';
@@ -136,6 +144,17 @@ _StagedCorpus _loadCorpus() {
   }
   if (decoded['schemaVersion'] != 1) {
     fail('staged corpus manifest has an unsupported schemaVersion');
+  }
+  final String deviceDirectory = _requireString(
+    decoded,
+    'deviceDirectory',
+    '<root>',
+  );
+  if (deviceDirectory != _staging) {
+    fail(
+      'staged corpus manifest deviceDirectory $deviceDirectory does not match '
+      'the test staging directory $_staging',
+    );
   }
   final String version = _requireString(decoded, 'corpusVersion', '<root>');
   final Object? rawForms = decoded['forms'];

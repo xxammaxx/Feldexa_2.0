@@ -202,6 +202,60 @@ class SelectionTests(unittest.TestCase):
                 with self.assertRaises(select.SelectionError):
                     select.resolve_local_path(self.fixture.root, entry)
 
+    def test_symlink_escape_fails(self) -> None:
+        outside = tempfile.TemporaryDirectory()
+        self.addCleanup(outside.cleanup)
+        target = Path(outside.name) / "outside.pdf"
+        shutil.copyfile(SYNTHETIC, target)
+        link = self.fixture.root / "val" / "escape.pdf"
+        link.symlink_to(target)
+        entry = copy.deepcopy(self.fixture.entries[1])
+        entry["localPath"] = "val/escape.pdf"
+        entry["sha256"] = _sha256(target)
+        entry["sizeBytes"] = target.stat().st_size
+        with self.assertRaises(select.SelectionError) as caught:
+            select.verify_entries(self.fixture.root, [entry])
+        self.assertIn("resolves outside the corpus root", str(caught.exception))
+
+    def test_duplicate_manifest_id_fails(self) -> None:
+        self.fixture.manifest["entries"][1]["id"] = "form-a"
+        self.fixture.write_manifest()
+        with self.assertRaises(select.SelectionError) as caught:
+            select.load_manifest(self.fixture.manifest_path)
+        self.assertIn("duplicate entry id", str(caught.exception))
+
+    def test_duplicate_local_path_in_selection_fails(self) -> None:
+        entries = copy.deepcopy(self.fixture.entries)
+        entries[1]["localPath"] = entries[0]["localPath"]
+        entries[1]["sha256"] = entries[0]["sha256"]
+        entries[1]["sizeBytes"] = entries[0]["sizeBytes"]
+        with self.assertRaises(select.SelectionError) as caught:
+            select.verify_entries(self.fixture.root, entries)
+        self.assertIn("localPath is used twice", str(caught.exception))
+
+    def test_unsafe_device_dir_is_rejected(self) -> None:
+        for device_dir in (
+            "data/local/tmp/stage",
+            "/data/local/tmp/../sdcard/stage",
+            "/data/local/tmp/./stage",
+            "/data//local/tmp/stage",
+            "/",
+            "",
+        ):
+            with self.subTest(device_dir=device_dir):
+                with self.assertRaises(select.SelectionError):
+                    select.normalize_device_dir(device_dir)
+        self.assertEqual(
+            select.normalize_device_dir("/data/local/tmp/stage///"),
+            "/data/local/tmp/stage",
+        )
+        with self.assertRaises(select.SelectionError):
+            select.prepare(
+                self.fixture.manifest_path,
+                self.fixture.root,
+                device_dir="/data/local/tmp/../sdcard/stage",
+            )
+
     def test_empty_selection_fails(self) -> None:
         self.fixture.manifest["entries"] = []
         self.fixture.write_manifest()

@@ -15,10 +15,12 @@ host helper is the only place those files become a run artifact:
 
 It then writes two files:
 
-* ``predictions.json`` — the versioned prediction seam for FEX-DE-METRICS. It
-  carries the per-form records verbatim (production ``content.toJson()`` plus
-  the OCR control lines) and explicit ``scoring: false`` / ``groundTruth:
-  null``; it is never scored against itself.
+* ``predictions.json`` — the versioned prediction bundle. It carries the
+  per-form records verbatim (production ``content.toJson()`` plus the OCR
+  control lines) and explicit ``scoring: false`` / ``groundTruth: null``; it is
+  never scored against itself. FEX-DE-METRICS consumes the retained per-form
+  records ``evidence/forms/<id>.json`` as ``field_metrics.dart --run``; the
+  bundle itself is a container, not a metrics run file.
 * ``summary.json`` — a small non-scoring inventory: fields per page, type
   counts, counts of labeled/OCR-backed suggestions, timing and memory.
 

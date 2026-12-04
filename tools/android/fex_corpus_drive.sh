@@ -12,10 +12,17 @@
 #     size and SHA-256 on the device, and refuses a missing or extra file;
 #   * runs one serialized integration test (no parallel form tests) and pulls
 #     each per-form prediction file through `run-as` while the app is installed;
-#   * validates the pulled records and writes `predictions.json` (the
-#     FEX-DE-METRICS seam) plus a non-scoring `summary.json`;
+#   * validates the pulled records and writes `predictions.json` (all per-form
+#     records) plus a non-scoring `summary.json`. FEX-DE-METRICS consumes the
+#     retained per-form records `evidence/forms/<id>.json`, which the metrics
+#     CLI accepts directly as `--run`;
 #   * records an evidence directory with the input manifest, hashes, exact
-#     commands, exit codes and per-form outputs.
+#     commands, exit codes and per-form outputs. A failed run still writes
+#     `evidence.json` with status FAIL and the failing exit code.
+#
+# Run serialization starts the shared ADB server before the drive lock is
+# opened, so a cold `adb start-server` daemon cannot inherit the lock fd; the
+# admitted permit child closes its inherited copy of that descriptor.
 #
 # Recognized document text never reaches host logs; it stays in the app-private
 # prediction files and in the evidence directory, which is not a log.
@@ -32,7 +39,10 @@
 #   --family FAMILY                              repeatable
 #   --manifest PATH                              corpus manifest
 #   --corpus-root PATH                           host-local corpus root
-#   --device-dir PATH                            device staging directory
+#   --device-dir PATH                            device staging directory; passed
+#                                                to the test as
+#                                                --dart-define=FEX_CORPUS_DEVICE_DIR
+#                                                and must match the staged manifest
 #   --run-dir PATH                               scratch directory
 #   --evidence-dir PATH                          evidence directory
 #   --plan                                       host-only selection/hash check
@@ -56,7 +66,8 @@ APP="$ROOT/apps/feldexa_app"
 TEST_FILE="integration_test/android_corpus_recognition_test.dart"
 MANIFEST="${FEX_CORPUS_MANIFEST:-$ROOT/tools/corpus/fex-de/manifest.json}"
 CORPUS_ROOT="${FEX_DE_CORPUS_DIR:-$ROOT/../../corpus/fex-de}"
-STAGING="${FEX_CORPUS_DEVICE_DIR:-/data/local/tmp/fex-corpus-fixtures}"
+DEFAULT_STAGING="/data/local/tmp/fex-corpus-fixtures"
+STAGING="${FEX_CORPUS_DEVICE_DIR:-$DEFAULT_STAGING}"
 APP_ID="de.feldexa.app"
 SELECTOR="$ROOT/tools/corpus/fex-de/select_corpus.py"
 PREDICTIONS_TOOL="$ROOT/tools/corpus/fex-de/corpus_predictions.py"
@@ -70,13 +81,16 @@ FAMILIES=()
 PLAN=0
 RUN_DIR_OPT=""
 EVIDENCE_DIR_OPT=""
+FAILURE_MESSAGE=""
+EVIDENCE_READY=0
 
 usage() {
-  sed -n '2,40p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  sed -n '2,52p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
 fail() {
   log "FEX-CORPUS DRIVER: $*"
+  FAILURE_MESSAGE="$*"
   exit 1
 }
 
@@ -91,6 +105,29 @@ record_exit() {
   local code="$1"
   shift
   record "exit=$code cmd=$*"
+}
+
+# Normalize the device staging directory and reject anything the later
+# `rm -rf` must never receive: relative paths, `..`/`.` components, `//`,
+# the root itself, or characters outside the safe set. Prints the normalized
+# path; a non-safe path exits non-zero.
+validate_device_dir() {
+  local value="$1"
+  local component
+  while [[ "$value" == */ ]]; do
+    value="${value%/}"
+  done
+  [[ -n "$value" && "$value" == /* ]] || return 1
+  [[ "$value" != *//* ]] || return 1
+  local components=()
+  local IFS='/'
+  read -ra components <<<"${value#/}"
+  for component in "${components[@]}"; do
+    [[ -n "$component" ]] || return 1
+    [[ "$component" == "." || "$component" == ".." ]] && return 1
+    [[ "$component" =~ ^[A-Za-z0-9._-]+$ ]] || return 1
+  done
+  printf '%s' "$value"
 }
 
 while [[ $# -gt 0 ]]; do
@@ -156,8 +193,9 @@ for split in "${SPLITS[@]}"; do
     *) fail "unknown split: $split" ;;
   esac
 done
-[[ "$STAGING" =~ ^/[A-Za-z0-9._/-]+$ ]] \
-  || fail "unsafe device staging directory: $STAGING"
+REQUESTED_STAGING="$STAGING"
+STAGING="$(validate_device_dir "$REQUESTED_STAGING")" \
+  || fail "unsafe device staging directory: $REQUESTED_STAGING"
 
 SELECT_ARGS=(--manifest "$MANIFEST" --corpus-root "$CORPUS_ROOT" --device-dir "$STAGING")
 SPLIT_ALL=0
@@ -201,21 +239,28 @@ fi
 # ---------------------------------------------------------------------------
 if [[ "${FEX_CORPUS_PERMIT_ADMITTED:-0}" != "1" ]]; then
   command -v flock >/dev/null 2>&1 || fail "flock is required to serialize corpus runs"
+  # Start the shared ADB server before opening the drive lock (P2-1). On a cold
+  # start `adb start-server` forks the daemon, which would otherwise inherit
+  # fd 9 and hold the lock for the daemon's entire lifetime, making every later
+  # run fail with "another corpus drive run holds ...".
+  "$ADB" start-server >/dev/null 2>&1 || true
   mkdir -p "$(dirname "$LOCK_FILE")"
   exec 9>"$LOCK_FILE"
   if ! flock --nonblock 9; then
     fail "another corpus drive run holds $LOCK_FILE"
   fi
 
-  # Start the shared ADB server before the permit so the daemon cannot inherit
-  # the permit lock descriptors.
-  "$ADB" start-server >/dev/null 2>&1 || true
-
   [[ -f "$COMPUTE_SLOT" ]] || fail "compute_slot.py not found at $COMPUTE_SLOT"
   export FEX_CORPUS_PERMIT_ADMITTED=1
   exec python3 "$COMPUTE_SLOT" --wait --resource build --resource emulator -- \
     "$ROOT/tools/android/fex_corpus_drive.sh" "${ORIGINAL_ARGS[@]}"
 fi
+
+# This branch is the admitted permit child. It inherited the permit parent's
+# still-held drive lock. Close the local copy so no adb/flutter process started
+# below can inherit it; the parent's descriptor keeps the lock held until this
+# child exits.
+exec 9>&-
 
 RUN_DIR="${RUN_DIR_OPT:-$(mktemp -d "${TMPDIR:-/tmp}/feldexa-fex-corpus-run.XXXXXX")}"
 EVIDENCE_DIR="${EVIDENCE_DIR_OPT:-${FEX_CORPUS_EVIDENCE_DIR:-$DEFAULT_EVIDENCE_BASE/run-$(date -u +%Y%m%dT%H%M%SZ)}}"
@@ -229,15 +274,36 @@ EVIDENCE_JSON="$EVIDENCE_DIR/evidence.json"
 PREDICTIONS_JSON="$EVIDENCE_DIR/predictions.json"
 SUMMARY_JSON="$EVIDENCE_DIR/summary.json"
 TEST_EXIT_FILE="$RUN_DIR/test-exit.txt"
+TEST_PID_FILE="$RUN_DIR/test.pid"
 PUB_LOG="$RUN_DIR/pub-get.log"
 
 mkdir -p "$RUN_DIR" "$EVIDENCE_DIR" "$FORM_DIR"
 : >"$COMMANDS"
+EVIDENCE_READY=1
 
 TEST_PID=""
 ACK_PID=""
 DEVICE_BOUND=0
+TEST_STARTED=0
 CLEANED=0
+
+# Terminate the test's whole process group, not just the wrapper subshell, so
+# an orphaned flutter/dart process cannot keep the compute permit or the
+# emulator busy after the driver's time bound (P3-4).
+kill_test_tree() {
+  local pid="${1:-}"
+  local attempt
+  [[ -n "$pid" ]] || return 0
+  if ! kill -TERM -- "-$pid" 2>/dev/null; then
+    kill -TERM "$pid" 2>/dev/null || true
+    return 0
+  fi
+  for attempt in $(seq 1 8); do
+    kill -0 -- "-$pid" 2>/dev/null || return 0
+    sleep 0.25
+  done
+  kill -KILL -- "-$pid" 2>/dev/null || true
+}
 
 cleanup() {
   [[ "$CLEANED" -eq 1 ]] && return
@@ -247,7 +313,7 @@ cleanup() {
     wait "$ACK_PID" 2>/dev/null || true
   fi
   if [[ -n "$TEST_PID" ]] && kill -0 "$TEST_PID" 2>/dev/null; then
-    kill -TERM "$TEST_PID" 2>/dev/null || true
+    kill_test_tree "$TEST_PID"
     wait "$TEST_PID" 2>/dev/null || true
   fi
   if [[ "$DEVICE_BOUND" -eq 1 ]]; then
@@ -256,9 +322,138 @@ cleanup() {
     "$ADB" -s "$SERIAL" shell am force-stop "$APP_ID" 2>/dev/null || true
   fi
 }
-trap cleanup EXIT
-trap 'cleanup; exit 130' INT
-trap 'cleanup; exit 143' TERM
+
+# A failed run must still leave a machine-readable failure record (P3-5), so
+# later diagnosis does not depend on reading three logs by hand.
+write_failure_evidence() {
+  local status="$1"
+  EVIDENCE_DIR="$EVIDENCE_DIR" \
+  EVIDENCE_JSON="$EVIDENCE_JSON" \
+  STAGED="$STAGED" \
+  COMMANDS="$COMMANDS" \
+  DEVICE_JSON="$DEVICE_JSON" \
+  LOG="$LOG" \
+  STATUS="$status" \
+  FAILURE_MESSAGE="$FAILURE_MESSAGE" \
+  DEVICE_BOUND="$DEVICE_BOUND" \
+  TEST_STARTED="$TEST_STARTED" \
+  STAGING="$STAGING" \
+  TEST_EXIT="${TEST_EXIT:-}" \
+  DRIVER="$ROOT/tools/android/fex_corpus_drive.sh" \
+  GIT_HEAD_FAIL="$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || true)" \
+  GIT_BRANCH_FAIL="$(git -C "$ROOT" rev-parse --abbrev-ref HEAD 2>/dev/null || true)" \
+  python3 - <<'PY'
+import hashlib
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+
+env = os.environ
+
+
+def artifact(path_value):
+    path = Path(path_value)
+    if not path.is_file():
+        return None
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return {
+        "path": path.name,
+        "sha256": digest.hexdigest(),
+        "bytes": path.stat().st_size,
+    }
+
+
+commands = []
+commands_path = Path(env["COMMANDS"])
+if commands_path.is_file():
+    commands = [
+        line
+        for line in commands_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+
+forms = []
+staged_path = Path(env["STAGED"])
+if staged_path.is_file():
+    try:
+        staged = json.loads(staged_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        staged = None
+    if isinstance(staged, dict):
+        forms = [
+            {
+                "id": form.get("id"),
+                "family": form.get("family"),
+                "split": form.get("split"),
+                "sha256": form.get("sha256"),
+                "sizeBytes": form.get("sizeBytes"),
+                "pageCount": form.get("pageCount"),
+                "sourcePath": form.get("sourcePath"),
+            }
+            for form in staged.get("forms", [])
+            if isinstance(form, dict)
+        ]
+
+device = None
+device_path = Path(env["DEVICE_JSON"])
+if device_path.is_file():
+    try:
+        device = json.loads(device_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        device = None
+
+test_exit = env.get("TEST_EXIT", "")
+status = env.get("STATUS", "")
+record = {
+    "task": "FEX-DE-CROSSFORM-HARNESS",
+    "status": "FAIL",
+    "verdict": "FAIL",
+    "evidenceClass": "EMULATOR"
+    if env.get("DEVICE_BOUND") == "1" and env.get("TEST_STARTED") == "1"
+    else "HOST",
+    "scoring": False,
+    "groundTruth": None,
+    "generatedAtUtc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    "branch": env.get("GIT_BRANCH_FAIL", ""),
+    "head": env.get("GIT_HEAD_FAIL", ""),
+    "deviceDirectory": env.get("STAGING", ""),
+    "failure": {
+        "exitCode": int(status) if status.isdigit() else None,
+        "message": env.get("FAILURE_MESSAGE", ""),
+        "testExitCode": int(test_exit) if test_exit.isdigit() else None,
+    },
+    "device": device,
+    "commands": commands,
+    "forms": forms,
+    "artifacts": {
+        "driver": artifact(env["DRIVER"]),
+        "stagedManifest": artifact(env["STAGED"]),
+        "commandsLog": artifact(env["COMMANDS"]),
+        "device": artifact(env["DEVICE_JSON"]),
+        "integrationLog": artifact(env["LOG"]),
+    },
+}
+Path(env["EVIDENCE_JSON"]).write_text(
+    json.dumps(record, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
+)
+PY
+}
+
+finalize() {
+  local status=$?
+  if [[ "$status" -ne 0 && "$EVIDENCE_READY" -eq 1 ]]; then
+    write_failure_evidence "$status" || true
+  fi
+  cleanup
+  return "$status"
+}
+trap finalize EXIT
+trap 'FAILURE_MESSAGE="interrupted by SIGINT"; exit 130' INT
+trap 'FAILURE_MESSAGE="interrupted by SIGTERM"; exit 143' TERM
 
 adb_shell() {
   [[ "$DEVICE_BOUND" -eq 1 ]] || return 1
@@ -272,6 +467,23 @@ python3 "$SELECTOR" "${SELECT_ARGS[@]}" --output "$STAGED"
 SELECT_EXIT=$?
 record_exit "$SELECT_EXIT" "python3 $SELECTOR ${SELECT_ARGS[*]} --output $STAGED"
 [[ "$SELECT_EXIT" -eq 0 ]] || fail "host corpus selection/verification failed (exit $SELECT_EXIT)"
+
+# The test resolves the staging directory from --dart-define; the staged
+# manifest must describe the same directory or the evidence chain would claim
+# staging the test never consumed (P2-2).
+mapfile -t STAGED_DEVICE_ROWS < <(python3 - "$STAGED" <<'PY'
+import json
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as handle:
+    manifest = json.load(handle)
+print(manifest.get("deviceDirectory", ""))
+PY
+)
+STAGED_DEVICE_DIR="${STAGED_DEVICE_ROWS[0]-}"
+[[ "$STAGED_DEVICE_DIR" == "$STAGING" ]] \
+  || fail "staged manifest deviceDirectory '$STAGED_DEVICE_DIR' != '$STAGING'"
+record "STAGED_DEVICE_DIR:$STAGED_DEVICE_DIR"
 
 mapfile -t FORM_ROWS < <(python3 - "$STAGED" <<'PY'
 import json
@@ -365,8 +577,16 @@ PY
 
 # ---------------------------------------------------------------------------
 # 3. Stage the selected PDFs and the staged manifest; verify both sides.
+#
+# Clear the chosen staging directory and the default one before pushing, so a
+# crashed earlier run can never leave fixtures the test might consume (P2-2).
 # ---------------------------------------------------------------------------
-"$ADB" -s "$SERIAL" shell rm -rf "$STAGING" >/dev/null 2>&1 || true
+STALE_DIRS=("$STAGING")
+[[ "$DEFAULT_STAGING" != "$STAGING" ]] && STALE_DIRS+=("$DEFAULT_STAGING")
+for stale_dir in "${STALE_DIRS[@]}"; do
+  "$ADB" -s "$SERIAL" shell rm -rf "$stale_dir" >/dev/null 2>&1 || true
+  record "STAGING_CLEARED:$stale_dir"
+done
 adb_shell mkdir -p "$STAGING" || fail "cannot create $STAGING"
 adb_shell chmod 777 "$STAGING" || fail "cannot open $STAGING"
 
@@ -422,14 +642,36 @@ PUB_EXIT=$?
 record_exit "$PUB_EXIT" "flutter pub get --offline --directory $APP"
 [[ "$PUB_EXIT" -eq 0 ]] || fail "flutter pub get --offline failed (see $PUB_LOG)"
 
-rm -f "$TEST_EXIT_FILE"
-(
-  cd "$APP" || exit 1
-  "$FLUTTER" test --no-pub "$TEST_FILE" -d "$SERIAL" >"$LOG" 2>&1
-  printf '%s\n' "$?" >"$TEST_EXIT_FILE"
-) &
+rm -f "$TEST_EXIT_FILE" "$TEST_PID_FILE"
+# Run the test in its own session (setsid) and pass the staging directory it
+# must read; the manifest carries the same value and the test cross-checks it.
+# The wrapper writes its own pid first: with job control a `setsid` parent can
+# fork, so `$!` is not reliably the session leader whose group we later kill.
+TEST_WRAPPER=(
+  bash -c '
+    pid_file=$1 app=$2 flutter=$3 test_file=$4 serial=$5 device_dir=$6 log=$7 exit_file=$8
+    printf "%s" "$$" >"$pid_file"
+    cd "$app" || exit 1
+    "$flutter" test --no-pub "$test_file" -d "$serial" \
+      "--dart-define=FEX_CORPUS_DEVICE_DIR=$device_dir" >"$log" 2>&1
+    printf "%s\n" "$?" >"$exit_file"
+  ' _ "$TEST_PID_FILE" "$APP" "$FLUTTER" "$TEST_FILE" "$SERIAL" "$STAGING" "$LOG" "$TEST_EXIT_FILE"
+)
+if command -v setsid >/dev/null 2>&1; then
+  setsid "${TEST_WRAPPER[@]}" &
+else
+  "${TEST_WRAPPER[@]}" &
+fi
 TEST_PID=$!
-record "TEST_STARTED:pid=$TEST_PID:test=$TEST_FILE"
+for _ in $(seq 1 50); do
+  [[ -s "$TEST_PID_FILE" ]] && break
+  sleep 0.1
+done
+if [[ -s "$TEST_PID_FILE" ]]; then
+  TEST_PID="$(cat "$TEST_PID_FILE")"
+fi
+TEST_STARTED=1
+record "TEST_STARTED:pid=$TEST_PID:test=$TEST_FILE:device_dir=$STAGING"
 
 OUTPUT_DEVICE=""
 declare -A PULLED=()
@@ -510,9 +752,7 @@ if [[ -n "$ACK_PID" ]] && kill -0 "$ACK_PID" 2>/dev/null; then
 fi
 ACK_PID=""
 if [[ ! -f "$TEST_EXIT_FILE" ]]; then
-  if [[ -n "$TEST_PID" ]] && kill -0 "$TEST_PID" 2>/dev/null; then
-    kill -TERM "$TEST_PID" 2>/dev/null || true
-  fi
+  kill_test_tree "$TEST_PID"
   wait "$TEST_PID" 2>/dev/null || true
   TEST_PID=""
   fail "the integration test exceeded the driver bound without an exit code"
@@ -521,7 +761,7 @@ wait "$TEST_PID" 2>/dev/null || true
 TEST_PID=""
 TEST_EXIT="255"
 [[ -f "$TEST_EXIT_FILE" ]] && TEST_EXIT="$(cat "$TEST_EXIT_FILE")"
-record_exit "$TEST_EXIT" "flutter test --no-pub $TEST_FILE -d $SERIAL"
+record_exit "$TEST_EXIT" "flutter test --no-pub $TEST_FILE -d $SERIAL --dart-define=FEX_CORPUS_DEVICE_DIR=$STAGING"
 
 # Pull any record whose marker raced the test exit; run-as works while the app
 # is installed, so a completed record is still recoverable.
