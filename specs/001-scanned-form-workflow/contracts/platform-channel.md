@@ -276,7 +276,14 @@ Asynchronous (§2.4): the immediate reply is the start reply `{ "operationId": "
       "rect": { "x": 70.0, "y": 300.0, "width": 40.0, "height": 12.0 },
       "confidence": 0.91,
       "lines": [
-        { "text": "Name", "rect": {…}, "confidence": 0.93 }
+        {
+          "text": "Name",
+          "rect": {…},
+          "confidence": 0.93,
+          "words": [
+            { "text": "Name", "rect": {…}, "confidence": 0.95 }
+          ]
+        }
       ]
     }
   ],

@@ -13,6 +13,23 @@
 
 import 'geometry_detector.dart' show DisplayRect;
 
+/// One OCR word/element inside a label observation.
+///
+/// [rect] is the engine's own element box in page display-space points. Words
+/// are additive evidence for the option-zone split; a line without words keeps
+/// the proportional character estimate. The text is document content and is
+/// never logged.
+final class LabelWord {
+  /// Creates a label word.
+  const LabelWord({required this.text, required this.rect});
+
+  /// Recognized word text, exactly as the engine delivered it.
+  final String text;
+
+  /// Element rectangle in page display-space points.
+  final DisplayRect rect;
+}
+
 /// One OCR label observation with its display rectangle and confidence.
 ///
 /// [rawText] is the OCR text as delivered by the recognizer. [text] is the
@@ -29,8 +46,10 @@ final class LabelObservation {
     required String text,
     required this.rect,
     required this.ocrConfidence,
+    Iterable<LabelWord> words = const <LabelWord>[],
   }) : rawText = text,
-       text = normalizeLabelText(text) {
+       text = normalizeLabelText(text),
+       words = List<LabelWord>.unmodifiable(words) {
     if (!ocrConfidence.isFinite || ocrConfidence < 0 || ocrConfidence > 1) {
       throw ArgumentError('label confidence must be finite and within 0 ... 1');
     }
@@ -52,6 +71,12 @@ final class LabelObservation {
 
   /// OCR confidence in `0.0 ... 1.0`.
   final double ocrConfidence;
+
+  /// Engine word/element boxes in reading order.
+  ///
+  /// Empty when the adapter provides no element geometry; the typing then
+  /// estimates word positions from [rect] and [text]. Never mutated.
+  final List<LabelWord> words;
 }
 
 /// The printed checkbox shapes ML Kit confuses with a leading character.
@@ -204,6 +229,17 @@ String normalizeOptionLabelText(String rawText) {
     return remainder;
   }
   return rawText;
+}
+
+/// Whether [text] is only one printed checkbox glyph ML Kit returned as a
+/// word/element.
+///
+/// Such a word is the square's ink, not an option label: the option-zone split
+/// drops it before joining the option words. The vocabulary is the same closed
+/// glyph set the line normalizer uses.
+bool isCheckboxGlyphWord(String text) {
+  final String trimmed = text.trim();
+  return trimmed.length == 1 && _checkboxGlyphs.contains(trimmed);
 }
 
 bool _isProtected(String text) {

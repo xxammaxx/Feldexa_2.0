@@ -38,7 +38,14 @@ class MlKitOcrServiceTest {
                     rect = OcrRasterRect(10, 20, 30, 60),
                     confidence = 0.9,
                     lines = listOf(
-                        OcrRawLine("Name", OcrRasterRect(12, 22, 28, 32), 0.8),
+                        OcrRawLine(
+                            "Name",
+                            OcrRasterRect(12, 22, 28, 32),
+                            0.8,
+                            words = listOf(
+                                OcrRawWord("Name", OcrRasterRect(12, 22, 28, 32), 0.7),
+                            ),
+                        ),
                     ),
                 ),
             ),
@@ -75,6 +82,14 @@ class MlKitOcrServiceTest {
         assertEquals(11.0, lineRect["y"] as Double, 1e-9)
         assertEquals(8.0, lineRect["width"] as Double, 1e-9)
         assertEquals(5.0, lineRect["height"] as Double, 1e-9)
+        val words = line["words"] as List<*>
+        assertEquals(1, words.size)
+        val word = words[0] as Map<*, *>
+        assertEquals("Name", word["text"])
+        assertEquals(0.7, word["confidence"] as Double, 0.0)
+        val wordRect = word["rect"] as Map<*, *>
+        assertEquals(6.0, wordRect["x"] as Double, 1e-9)
+        assertEquals(5.0, wordRect["height"] as Double, 1e-9)
 
         val raster = fake.lastRaster!!
         assertEquals(100, raster.width)

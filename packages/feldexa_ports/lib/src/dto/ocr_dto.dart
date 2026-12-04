@@ -81,10 +81,56 @@ final class OcrRequest {
   }
 }
 
+/// One recognized word/element inside a line (`contracts/ports.md` §2.10).
+///
+/// Word boxes are the engine's own element geometry: ML Kit `Text.Element`
+/// rectangles mapped into the same source-page display points as the line.
+/// They are additive evidence, not a second recognition pass. A page whose
+/// adapter cannot provide them returns an empty [OcrLine.words] list and every
+/// consumer keeps its line-only estimate.
+final class OcrWord {
+  /// Creates a recognized word.
+  ///
+  /// [confidence] must be finite and between 0 and 1. Invalid values throw a
+  /// safe [ArgumentError] that does not echo the word text.
+  factory OcrWord({
+    required Rect rect,
+    required String text,
+    required double confidence,
+  }) {
+    final double checkedConfidence = requireUnitInterval(
+      confidence,
+      'confidence',
+    );
+    return OcrWord._(rect: rect, text: text, confidence: checkedConfidence);
+  }
+
+  const OcrWord._({
+    required this.rect,
+    required this.text,
+    required this.confidence,
+  });
+
+  /// Bounding rectangle in source-page display points.
+  final Rect rect;
+
+  /// Recognized word text; document content, never logged.
+  final String text;
+
+  /// Best-effort confidence in the inclusive 0–1 interval.
+  final double confidence;
+
+  @override
+  String toString() {
+    return 'OcrWord(textLength: ${text.length}, confidence: $confidence)';
+  }
+}
+
 /// One recognized text line (`contracts/ports.md` §2.10).
 ///
 /// [rect] is in source-page display points and [confidence] is a best-effort
-/// value in the inclusive 0–1 interval.
+/// value in the inclusive 0–1 interval. [words] carries the engine's
+/// element geometry when it is available; it is empty otherwise.
 final class OcrLine {
   /// Creates a recognized line.
   ///
@@ -94,18 +140,25 @@ final class OcrLine {
     required Rect rect,
     required String text,
     required double confidence,
+    Iterable<OcrWord> words = const <OcrWord>[],
   }) {
     final double checkedConfidence = requireUnitInterval(
       confidence,
       'confidence',
     );
-    return OcrLine._(rect: rect, text: text, confidence: checkedConfidence);
+    return OcrLine._(
+      rect: rect,
+      text: text,
+      confidence: checkedConfidence,
+      words: freezeList<OcrWord>(words),
+    );
   }
 
   const OcrLine._({
     required this.rect,
     required this.text,
     required this.confidence,
+    required this.words,
   });
 
   /// Bounding rectangle in source-page display points.
@@ -117,9 +170,17 @@ final class OcrLine {
   /// Best-effort confidence in the inclusive 0–1 interval.
   final double confidence;
 
+  /// Recognized words inside the line, in reading order.
+  ///
+  /// Empty when the adapter provides no element geometry. An empty list is the
+  /// explicit fallback signal: consumers then estimate word positions from the
+  /// line box.
+  final List<OcrWord> words;
+
   @override
   String toString() {
-    return 'OcrLine(textLength: ${text.length}, confidence: $confidence)';
+    return 'OcrLine(textLength: ${text.length}, words: ${words.length}, '
+        'confidence: $confidence)';
   }
 }
 

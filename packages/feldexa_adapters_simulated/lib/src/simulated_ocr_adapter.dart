@@ -107,6 +107,13 @@ final class SimulatedOcrAdapter implements OcrPort {
               rect: line.rect,
               text: line.text,
               confidence: line.confidence,
+              words: line.words.map((SimulatedOcrWord word) {
+                return OcrWord(
+                  rect: word.rect,
+                  text: word.text,
+                  confidence: word.confidence,
+                );
+              }),
             );
           }),
         );

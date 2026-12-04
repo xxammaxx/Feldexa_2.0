@@ -109,6 +109,25 @@ final class SimulatedFixturePage {
   }
 }
 
+/// One validated expected-OCR word/element.
+final class SimulatedOcrWord {
+  /// Creates a fixture OCR word.
+  const SimulatedOcrWord({
+    required this.rect,
+    required this.text,
+    required this.confidence,
+  });
+
+  /// Display-space rectangle.
+  final Rect rect;
+
+  /// Pre-authored German word text.
+  final String text;
+
+  /// Confidence in the inclusive 0–1 interval.
+  final double confidence;
+}
+
 /// One validated expected-OCR line.
 final class SimulatedOcrLine {
   /// Creates a fixture OCR line.
@@ -116,6 +135,7 @@ final class SimulatedOcrLine {
     required this.rect,
     required this.text,
     required this.confidence,
+    this.words = const <SimulatedOcrWord>[],
   });
 
   /// Display-space rectangle.
@@ -126,6 +146,9 @@ final class SimulatedOcrLine {
 
   /// Confidence in the inclusive 0–1 interval.
   final double confidence;
+
+  /// Pre-authored word/element geometry, empty when the fixture has none.
+  final List<SimulatedOcrWord> words;
 }
 
 /// One validated expected-OCR block.
@@ -590,6 +613,12 @@ SimulatedOcrBlock _parseOcrBlock(
         ),
         text: _asString(line, 'text', '$path.lines[$index]'),
         confidence: _parseConfidence(line, '$path.lines[$index]'),
+        words: _parseOcrWords(
+          line['words'],
+          pageWidth: pageWidth,
+          pageHeight: pageHeight,
+          path: '$path.lines[$index].words',
+        ),
       ),
     );
   }
@@ -623,6 +652,36 @@ Rect _parseOcrRect(
     throw FormatException('$path must lie inside the page.');
   }
   return Rect.fromLTWH(x, y, width, height);
+}
+
+List<SimulatedOcrWord> _parseOcrWords(
+  Object? value, {
+  required double pageWidth,
+  required double pageHeight,
+  required String path,
+}) {
+  if (value == null) {
+    return const <SimulatedOcrWord>[];
+  }
+  final List<Object?> rawWords = _asList(value, path);
+  final List<SimulatedOcrWord> words = <SimulatedOcrWord>[];
+  for (int index = 0; index < rawWords.length; index++) {
+    final String wordPath = '$path[$index]';
+    final Map<String, Object?> word = _asMap(rawWords[index], wordPath);
+    words.add(
+      SimulatedOcrWord(
+        rect: _parseOcrRect(
+          word['rect'],
+          pageWidth: pageWidth,
+          pageHeight: pageHeight,
+          path: '$wordPath.rect',
+        ),
+        text: _asString(word, 'text', wordPath),
+        confidence: _parseConfidence(word, wordPath),
+      ),
+    );
+  }
+  return List<SimulatedOcrWord>.unmodifiable(words);
 }
 
 double _parseConfidence(Map<String, Object?> raw, String path) {

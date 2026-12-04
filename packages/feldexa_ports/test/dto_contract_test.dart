@@ -364,6 +364,34 @@ void main() {
       expect(() => block.lines.add(line), throwsUnsupportedError);
     });
 
+    test('carries additive word boxes and keeps empty words as fallback', () {
+      final OcrWord word = OcrWord(
+        rect: fixtureRect(),
+        text: 'Müller',
+        confidence: 0.93,
+      );
+      final OcrLine withWords = OcrLine(
+        rect: fixtureRect(),
+        text: 'Müller',
+        confidence: 0.97,
+        words: <OcrWord>[word],
+      );
+      final OcrLine withoutWords = OcrLine(
+        rect: fixtureRect(),
+        text: 'Müller',
+        confidence: 0.97,
+      );
+
+      expect(withWords.words.single, same(word));
+      expect(withoutWords.words, isEmpty);
+      expect(() => withWords.words.add(word), throwsUnsupportedError);
+      expect(
+        () => OcrWord(rect: fixtureRect(), text: 'x', confidence: 1.2),
+        throwsArgumentError,
+      );
+      expect(withWords.toString(), isNot(contains('Müller')));
+    });
+
     test('rejects confidence outside 0-1 without echoing text', () {
       for (final double invalid in <double>[
         -0.01,

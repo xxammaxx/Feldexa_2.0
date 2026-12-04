@@ -389,11 +389,26 @@ abstract interface class DiagnosticsPort implements PlatformCapability {
 These declarations complete §2. They are owned by T013 and live under `packages/feldexa_ports/lib/src/dto/`. Canonical types (`Page`, `SourceFileRef`, `ConfirmedField`, `RevisionContent`, `RevisionKind`, `StoredTemplate`, `ExportPlan`, `ExportValidation`, `ExportArtifact`, `ArtifactVerification`) come from §1.
 
 ```dart
-final class OcrLine {
+final class OcrWord {
   final Rect rect;
   final String text;
   final double confidence;
 }
+
+final class OcrLine {
+  final Rect rect;
+  final String text;
+  final double confidence;
+  final List<OcrWord> words;   // additive; empty when unavailable
+}
+```
+
+**Contract note (additive, FEX-DE-LABEL-WORDS)**: `OcrLine.words` is optional
+engine element geometry (`Text.Element`, not `Text.Symbol`) in the same
+source-page display points as the line. An adapter that cannot provide it
+returns an empty list; consumers then keep their line-only proportional
+estimate. The addition changes no existing field, constructor requirement or
+response schema version.
 
 final class LoadedTemplate {
   final StoredTemplate template;

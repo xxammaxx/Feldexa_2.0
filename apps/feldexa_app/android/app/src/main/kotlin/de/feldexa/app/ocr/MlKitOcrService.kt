@@ -127,11 +127,19 @@ internal data class OcrRasterRect(
     val bottom: Int,
 )
 
+/** One recognized word/element in raster pixels; confidence stays best effort. */
+internal data class OcrRawWord(
+    val text: String,
+    val rect: OcrRasterRect,
+    val confidence: Double,
+)
+
 /** One recognized line in raster pixels; confidence stays best effort. */
 internal data class OcrRawLine(
     val text: String,
     val rect: OcrRasterRect,
     val confidence: Double,
+    val words: List<OcrRawWord> = emptyList(),
 )
 
 /** One recognized block in raster pixels; block confidence may be absent. */
@@ -296,6 +304,13 @@ private fun ocrLineMap(line: OcrRawLine, input: OcrInput): Map<String, Any?> = l
     "text" to line.text,
     "rect" to ocrRectToPoints(line.rect, input),
     "confidence" to clampConfidence(line.confidence),
+    "words" to line.words.map { ocrWordMap(it, input) },
+)
+
+private fun ocrWordMap(word: OcrRawWord, input: OcrInput): Map<String, Any?> = linkedMapOf(
+    "text" to word.text,
+    "rect" to ocrRectToPoints(word.rect, input),
+    "confidence" to clampConfidence(word.confidence),
 )
 
 /**
@@ -428,6 +443,28 @@ internal class MlKitTextRecognizer : OcrRecognizer {
                 correction,
             ),
             confidence = line.confidence.toDouble(),
+            words = line.elements.mapNotNull { element ->
+                mapElement(element, rasterWidth, rasterHeight, correction)
+            },
+        )
+    }
+
+    private fun mapElement(
+        element: Text.Element,
+        rasterWidth: Int,
+        rasterHeight: Int,
+        correction: Double,
+    ): OcrRawWord? {
+        val box = element.boundingBox ?: return null
+        return OcrRawWord(
+            text = element.text,
+            rect = SkewCorrection.mapRectBack(
+                box.toRasterRect(),
+                rasterWidth,
+                rasterHeight,
+                correction,
+            ),
+            confidence = element.confidence.toDouble(),
         )
     }
 
