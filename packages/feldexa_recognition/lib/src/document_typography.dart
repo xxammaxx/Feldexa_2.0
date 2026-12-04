@@ -55,8 +55,23 @@ final class DocumentTypography {
   /// Median factor applied to the measured line height for row tolerance.
   static const double rowToleranceFactor = 0.3;
 
-  /// Median factor applied to the measured line height for same-row reach.
-  static const double sameRowReachFactor = 40.0;
+  /// Floor factor applied to the measured line height for a same-row left
+  /// caption.
+  ///
+  /// The page's own median left-caption gap supplies the actual reach; this
+  /// factor is the floor for a page whose captions are all close. The observed
+  /// Wohngeld left captions sit 12.62–62.46 pt away at a 7.44 pt body line,
+  /// i.e. at most ~8.4 line heights. The historical 40-factor (~298 pt) was an
+  /// effectively unbounded caption reach.
+  static const double sameRowLeftReachFactor = 10.0;
+
+  /// Factor applied to the measured line height for a checkbox option word.
+  ///
+  /// A printed option word sits 1.97–9.48 pt (median 3.48 pt) right of its
+  /// square at a 7.44 pt body line, i.e. at most ~1.3 line heights. Two and a
+  /// half line heights keeps the ordinary option and rejects text that has
+  /// crossed the option zone into another column.
+  static const double sameRowRightReachFactor = 2.5;
 
   /// Factor applied to the measured line height for the smallest label line.
   static const double minLabelHeightFactor = 0.45;
