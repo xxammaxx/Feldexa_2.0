@@ -117,6 +117,62 @@ Scene structuralScene(
   );
 }
 
+/// A 300 x 100 pt frame crossed by five solid printed bars that are
+/// 4-connected to the left stroke. The bars are printed content, not frame
+/// material, so the border-sliver rule must not discount them into an empty
+/// field.
+Scene printedBarsTouchingFrameScene(int dpi) {
+  final SyntheticFormPage page = SyntheticFormPage(
+    dpi: dpi,
+    background: _paper,
+  );
+  page.strokeRectPt(200, 200, 300, 100, 1.2, _ink);
+  for (final double y in <double>[210, 230, 250, 270, 290]) {
+    page.fillRectPt(201, y, 149, 6, _ink);
+  }
+  return Scene(
+    page: page,
+    fields: const <DisplayRect>[],
+    labels: const <DisplayRect>[],
+  );
+}
+
+/// Ten rows of solid glyph blocks touching the left stroke of a frame. The
+/// blocks are thick printed ink; they must keep the interior-ink gate closed.
+Scene printedTextTouchingFrameScene(int dpi) {
+  final SyntheticFormPage page = SyntheticFormPage(
+    dpi: dpi,
+    background: _paper,
+  );
+  page.strokeRectPt(200, 200, 300, 100, 1.2, _ink);
+  for (int row = 0; row < 10; row++) {
+    for (int i = 0; i < 6; i++) {
+      page.fillRectPt(201 + i * 10, 205 + row * 9, 8, 8, _ink);
+    }
+  }
+  return Scene(
+    page: page,
+    fields: const <DisplayRect>[],
+    labels: const <DisplayRect>[],
+  );
+}
+
+/// Overwrites a raster rectangle with paper colour (used to cut an exact
+/// pixel dropout into a printed rule).
+void _clearPaperPixels(
+  SyntheticFormPage page,
+  int leftPx,
+  int topPx,
+  int widthPx,
+  int heightPx,
+) {
+  for (int y = topPx; y < topPx + heightPx; y++) {
+    for (int x = leftPx; x < leftPx + widthPx; x++) {
+      page.setPixel(x, y, _paper);
+    }
+  }
+}
+
 FormFieldMask _mask(SyntheticFormPage page) => FormFieldMaskBuilder.build(
   rgba: page.rgba,
   widthPx: page.widthPx,
@@ -474,6 +530,101 @@ void main() {
       lessThanOrEqualTo(scene.fields.length),
       reason: 'no more candidates than declared fields',
     );
+  });
+
+  test('printed bars touching a frame are not a new field', () {
+    for (final int dpi in <int>[150, 200, 300]) {
+      final Scene scene = printedBarsTouchingFrameScene(dpi);
+      expect(
+        _detect(scene.page).fields,
+        isEmpty,
+        reason: '$dpi dpi: solid printed bars touching the frame',
+      );
+    }
+  });
+
+  test('printed text touching a frame is not a new field', () {
+    for (final int dpi in <int>[150, 200, 300]) {
+      final Scene scene = printedTextTouchingFrameScene(dpi);
+      expect(
+        _detect(scene.page).fields,
+        isEmpty,
+        reason: '$dpi dpi: printed glyph blocks touching the frame',
+      );
+    }
+  });
+
+  test('+1 degree framed field stays accepted under the sliver rule', () {
+    final SyntheticFormPage page = SyntheticFormPage(
+      dpi: 200,
+      background: _paper,
+    );
+    page.strokeRectPt(200, 240, 300, 40, 1.2, _ink);
+    final PageTransform transform = rotation(1);
+    final SyntheticFormPage warped = warpPage(page, transform, fill: _paper);
+    final DisplayRect groundTruth = transformedEnvelope(
+      DisplayRect(x: 201, y: 241, width: 298, height: 38),
+      transform,
+      pageWidthPt: page.pageWidthPt,
+      pageHeightPt: page.pageHeightPt,
+    );
+    final List<DisplayRect> detected = _detected(warped);
+    expect(detected, hasLength(1), reason: '+1 degree framed field');
+    final ScanQualityScore score = scoreScan(
+      groundTruth: <DisplayRect>[groundTruth],
+      detected: detected,
+    );
+    expect(score.falseNegatives, 0, reason: '+1 degree framed field lost');
+    expect(score.falsePositives, 0, reason: '+1 degree extra field');
+    expect(
+      score.minimumIou,
+      greaterThanOrEqualTo(0.9),
+      reason: '+1 degree framed field IoU',
+    );
+    expect(
+      score.maximumCenterOffsetPt,
+      lessThanOrEqualTo(2),
+      reason: '+1 degree framed field centre',
+    );
+  });
+
+  test('3-4 px centre dropout keeps the underline field', () {
+    for (final (int dpi, int gapPx) in <(int, int)>[(150, 3), (300, 4)]) {
+      final SyntheticFormPage page = SyntheticFormPage(
+        dpi: dpi,
+        background: _paper,
+      );
+      page.drawLinePt(200, 138, 500, 138, 1.2, _ink);
+      final int gapLeft = page.pixelX(350) - gapPx ~/ 2;
+      final int lineTop = page.pixelY(138) - 2;
+      _clearPaperPixels(page, gapLeft, lineTop, gapPx, 5);
+      final Scene scene = Scene(
+        page: page,
+        fields: <DisplayRect>[
+          DisplayRect(x: 200, y: 114, width: 300, height: 24),
+        ],
+        labels: const <DisplayRect>[],
+      );
+      final FormFieldDetection detection = _detect(page);
+      expect(
+        detection.fields,
+        hasLength(1),
+        reason: '$dpi dpi: $gapPx px centre gap',
+      );
+      final ScanQualityScore score = _score(scene, page);
+      expect(score.falseNegatives, 0, reason: '$dpi dpi: gap lost a field');
+      expect(score.falsePositives, 0, reason: '$dpi dpi: gap added a field');
+      expect(
+        score.minimumIou,
+        greaterThanOrEqualTo(0.95),
+        reason: '$dpi dpi: gap field IoU',
+      );
+      expect(
+        score.maximumCenterOffsetPt,
+        lessThanOrEqualTo(1),
+        reason: '$dpi dpi: gap field centre',
+      );
+    }
   });
 
   test('detection and mask output are deterministic under degradation', () {

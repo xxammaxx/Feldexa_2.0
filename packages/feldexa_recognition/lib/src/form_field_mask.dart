@@ -1311,9 +1311,33 @@ final class FormFieldMaskBuilder {
       if (rule.heightPx > maxLineThicknessPx + 1) {
         continue;
       }
-      final int centerX = (rule.minX + rule.maxX) ~/ 2;
-      final int centerY = (rule.minY + rule.maxY) ~/ 2;
-      final int inkLabel = inkComponents.labels[centerY * width + centerX];
+      int centerX = (rule.minX + rule.maxX) ~/ 2;
+      int centerY = (rule.minY + rule.maxY) ~/ 2;
+      int inkLabel = inkComponents.labels[centerY * width + centerX];
+      if (inkLabel < 0) {
+        // `_lineRuns` bridges a small dropout gap, so the exact centre of a
+        // bridged rule can be blank. Probe the nearest inked pixel of the run
+        // instead of dropping the whole underline.
+        final int referenceX = centerX;
+        final int referenceY = centerY;
+        int bestDistance = 1 << 30;
+        for (int y = rule.minY; y <= rule.maxY; y++) {
+          for (int x = rule.minX; x <= rule.maxX; x++) {
+            if (ink[y * width + x] == 0) {
+              continue;
+            }
+            final int dx = x - referenceX;
+            final int dy = y - referenceY;
+            final int distance = dx * dx + dy * dy;
+            if (distance < bestDistance) {
+              bestDistance = distance;
+              centerX = x;
+              centerY = y;
+              inkLabel = inkComponents.labels[y * width + x];
+            }
+          }
+        }
+      }
       if (inkLabel < 0) {
         continue;
       }

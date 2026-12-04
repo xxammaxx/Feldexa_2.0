@@ -23,7 +23,10 @@
 //     * an aspect ratio above `maxFieldAspect`,
 //     * a bounding-box fill ratio below `minFillRatio`,
 //     * interior ink above 12 % (the existing model/contract limit, T264
-//       parity; the same limit for text and checkbox candidates),
+//       parity; the same limit for text and checkbox candidates). Thin,
+//       border-adjacent slivers of an enclosing frame are not interior
+//       content and are excluded from this measurement; a filled printed bar
+//       touching the frame is thicker and keeps counting,
 //     * a large candidate (`largeFieldAreaPt2`) whose original-render ink is
 //       text-like: mean ink thickness across the candidate width above
 //       `largeFieldInkThicknessPt` and at least `largeFieldMinInkRunsPerRow`
@@ -118,6 +121,8 @@ final class FormFieldDetectorConfig {
     this.maxCheckboxAspect = 1.35,
     this.maxOpenFrameAspect = 1.15,
     this.maxCheckboxFrameThicknessPt = 3,
+    this.frameSliverMaxThicknessPt = 3,
+    this.frameSliverMaxDepthPt = 6,
     this.checkboxFrameCoverage = 0.8,
     this.minFillRatio = 0.45,
     this.maxFieldAspect = 80,
@@ -140,6 +145,8 @@ final class FormFieldDetectorConfig {
          maxOpenFrameAspect >= 1 && maxOpenFrameAspect <= maxCheckboxAspect,
        ),
        assert(maxCheckboxFrameThicknessPt > 0),
+       assert(frameSliverMaxThicknessPt > 0),
+       assert(frameSliverMaxDepthPt > 0),
        assert(checkboxFrameCoverage > 0 && checkboxFrameCoverage <= 1),
        assert(minFillRatio >= 0 && minFillRatio < 1),
        assert(maxFieldAspect >= 1),
@@ -191,6 +198,24 @@ final class FormFieldDetectorConfig {
   /// checkbox frame. A 3 pt glyph stroke measures about 3.6 pt and stays
   /// above this cap.
   final double maxCheckboxFrameThicknessPt;
+
+  /// Largest ink-run thickness treated as a border sliver of an enclosing
+  /// frame, in points.
+  ///
+  /// A component's axis-aligned bounding box can cover thin slivers of its own
+  /// enclosing frame when the page is slightly rotated. Only border-connected
+  /// ink that is line-shaped (its shorter raster run is no thicker than this)
+  /// is discounted as frame material; a filled printed bar or glyph block is
+  /// thicker and stays interior content.
+  final double frameSliverMaxThicknessPt;
+
+  /// Largest distance from the bounding-box border at which border-connected
+  /// ink is treated as a frame sliver, in points.
+  ///
+  /// The bound keeps a thin printed stroke that runs deep into the box from
+  /// being discounted as frame material; a real frame sliver hugs the box
+  /// border.
+  final double frameSliverMaxDepthPt;
 
   /// Share of each interior side that must be backed by adjacent ink for the
   /// component to be a closed drawn frame.
@@ -501,7 +526,16 @@ final class FormFieldDetector {
 
     final double pixelsPerPtX = width / mask.pageWidthPt;
     final double pixelsPerPtY = height / mask.pageHeightPt;
-    final double pixelSlackPt = 1 / math.min(pixelsPerPtX, pixelsPerPtY);
+    final double minPixelsPerPt = math.min(pixelsPerPtX, pixelsPerPtY);
+    final double pixelSlackPt = 1 / minPixelsPerPt;
+    final int frameSliverThicknessPx = math.max(
+      1,
+      (config.frameSliverMaxThicknessPt * minPixelsPerPt).round(),
+    );
+    final int frameSliverDepthPx = math.max(
+      1,
+      (config.frameSliverMaxDepthPt * minPixelsPerPt).round(),
+    );
     final double pageArea = mask.pageWidthPt * mask.pageHeightPt;
     final _RejectionTracker rejected = _RejectionTracker();
     final List<_Measurement> measurements = <_Measurement>[];
@@ -550,14 +584,20 @@ final class FormFieldDetector {
       );
       // A component's axis-aligned bounding box can cover slivers of its own
       // enclosing frame, in particular when the page is slightly rotated. That
-      // frame is not interior printed content. Ink 4-connected to the
-      // bounding-box border is therefore not counted as interior ink; printed
-      // content inside the area does not touch the border and still counts.
-      // Native PDF rectangles carry no mask evidence and keep the untouched
-      // behavior.
+      // frame is not interior printed content. Only border-connected ink that
+      // is line-shaped (a thin raster run) and hugs the box border is
+      // discounted; a filled printed bar or glyph block touching the border is
+      // thicker and stays interior content. Native PDF rectangles carry no
+      // mask evidence and keep the untouched behavior.
       final Uint8List borderInk = componentSurface == FieldSurface.native
           ? Uint8List(0)
-          : _borderConnectedInk(inkPixels, width, component);
+          : _borderConnectedInk(
+              inkPixels,
+              width,
+              component,
+              maxRunThicknessPx: frameSliverThicknessPx,
+              maxBorderDepthPx: frameSliverDepthPx,
+            );
       int inkCount = 0;
       int maxInkRunsPerRow = 0;
       int photometricPixels = 0;
@@ -952,20 +992,88 @@ final class FormFieldDetector {
     );
   }
 
-  /// Marks ink pixels inside [component]'s bounding box that are 4-connected to
-  /// the box border. Those pixels are frame material, not interior content:
-  /// a rotated enclosing frame contributes border-connected slivers to an
-  /// axis-aligned box while printed content in the blank area does not touch
-  /// the border.
+  /// Marks ink pixels inside [component]'s bounding box that are frame
+  /// material, not interior content.
+  ///
+  /// A rotated enclosing frame contributes slivers to an axis-aligned box.
+  /// Those slivers are line-shaped and hug the box border, whereas printed
+  /// content is either away from the border or thicker than a stroke. A pixel
+  /// is eligible only when both hold:
+  ///
+  /// * its shorter raster run (horizontal or vertical, measured inside the
+  ///   box) is at most [maxRunThicknessPx] - a stroke, not a filled bar or a
+  ///   glyph block, and
+  /// * it lies within [maxBorderDepthPx] of the nearest box side.
+  ///
+  /// Eligible pixels 4-connected to the box border are marked. Ink that is
+  /// connected to the frame but fails either test (a printed bar touching the
+  /// stroke) stays interior content and keeps the ink gate meaningful.
   static Uint8List _borderConnectedInk(
     Uint8List ink,
     int width,
-    _Component component,
-  ) {
+    _Component component, {
+    required int maxRunThicknessPx,
+    required int maxBorderDepthPx,
+  }) {
     final int boxWidth = component.widthPx;
     final int boxHeight = component.heightPx;
-    final Uint8List marked = Uint8List(boxWidth * boxHeight);
-    final Int32List stack = Int32List(boxWidth * boxHeight);
+    final int boxArea = boxWidth * boxHeight;
+    final Uint8List eligible = Uint8List(boxArea);
+    final Uint16List horizontalRun = Uint16List(boxArea);
+
+    int sourceAt(int x, int y) =>
+        (component.minY + y) * width + component.minX + x;
+
+    for (int y = 0; y < boxHeight; y++) {
+      int x = 0;
+      while (x < boxWidth) {
+        if (ink[sourceAt(x, y)] == 0) {
+          x++;
+          continue;
+        }
+        final int start = x;
+        while (x < boxWidth && ink[sourceAt(x, y)] != 0) {
+          x++;
+        }
+        final int run = x - start;
+        for (int i = start; i < x; i++) {
+          horizontalRun[y * boxWidth + i] = run;
+        }
+      }
+    }
+
+    for (int x = 0; x < boxWidth; x++) {
+      final int depthFromSides = math.min(x, boxWidth - 1 - x);
+      int y = 0;
+      while (y < boxHeight) {
+        if (ink[sourceAt(x, y)] == 0) {
+          y++;
+          continue;
+        }
+        final int start = y;
+        while (y < boxHeight && ink[sourceAt(x, y)] != 0) {
+          y++;
+        }
+        final int run = y - start;
+        for (int i = start; i < y; i++) {
+          final int local = i * boxWidth + x;
+          final int thickness = math.min(horizontalRun[local], run);
+          if (thickness > maxRunThicknessPx) {
+            continue;
+          }
+          final int depth = math.min(
+            depthFromSides,
+            math.min(i, boxHeight - 1 - i),
+          );
+          if (depth <= maxBorderDepthPx) {
+            eligible[local] = 1;
+          }
+        }
+      }
+    }
+
+    final Uint8List marked = Uint8List(boxArea);
+    final Int32List stack = Int32List(boxArea);
     int top = 0;
 
     void push(int x, int y) {
@@ -973,11 +1081,7 @@ final class FormFieldDetector {
         return;
       }
       final int local = y * boxWidth + x;
-      if (marked[local] != 0) {
-        return;
-      }
-      final int source = (component.minY + y) * width + component.minX + x;
-      if (ink[source] == 0) {
+      if (marked[local] != 0 || eligible[local] == 0) {
         return;
       }
       marked[local] = 1;
