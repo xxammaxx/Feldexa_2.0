@@ -2118,20 +2118,23 @@ final class FieldTyping {
         return first.compareTo(second);
       });
       // A header must sit in the first member row: the nearest cell may be at
-      // most one row pitch below it. Without this cap a lone section heading
-      // 65-300 pt above a table could still claim the column (P2-1). A long
-      // table (>= 3 aligned rows) or intervening help/unit/adjacent-row
-      // structure corroborates the header, so the legacy long-column cases
-      // keep their shared header.
+      // most [_tableHeaderMaxNearestGapPt] below it. A long table (>= 3
+      // aligned rows) may print its header one row pitch above the first row,
+      // no further: beyond that the line is a section title, not a column
+      // header (P2-1). A far header survives only when label/help/unit
+      // structure in its own column band corroborates it.
       final double nearestGap = candidates[members.first].rect.y - headerBottom;
-      if (nearestGap > _tableHeaderMaxNearestGapPt + 1e-9 &&
-          members.length < 3 &&
+      final double nearestRowCap = members.length >= 3
+          ? _tableHeaderMaxRowPitchPt
+          : _tableHeaderMaxNearestGapPt;
+      if (nearestGap > nearestRowCap + 1e-9 &&
           !_hasNearestRowSupport(
             block,
             candidates[members.first].rect,
             members,
             candidates,
             blocks,
+            config,
           )) {
         continue;
       }
@@ -2262,29 +2265,39 @@ final class FieldTyping {
     return nearestUnclaimed ?? nearestAny ?? block.anchorIndex;
   }
 
-  /// Whether structure between a far header and its first cell corroborates it.
+  /// Whether label structure between a far header and its first cell
+  /// corroborates it.
   ///
   /// A header more than [_tableHeaderMaxNearestGapPt] above a two-cell column
   /// is normally a section title. It stays a column header only when the page
-  /// prints help/instruction prose, a unit annotation or another field/row
-  /// between the header and the bottom of the first member cell. The reviewed
-  /// far-header probe has none of these; the pinned long-column cases do.
+  /// prints help/instruction prose, a unit annotation or another field in the
+  /// header's own column band between the header and the bottom of the first
+  /// member cell. The band test is the same column-overlap rule the header
+  /// membership uses, so unrelated page content in the vertical gap (another
+  /// column's field or caption) does not defeat the cap. The reviewed
+  /// far-header probe and its unrelated field have no such support; the pinned
+  /// help-chain and unit-annotation cases do.
   static bool _hasNearestRowSupport(
     _CaptionBlock header,
     DisplayRect firstMember,
     List<int> members,
     List<FormFieldCandidate> candidates,
     List<_CaptionBlock> blocks,
+    FieldTypingConfig config,
   ) {
     final double top = header.rect.y + header.rect.height;
     final double bottom = firstMember.y + firstMember.height;
     final Set<int> memberIndices = members.toSet();
+    bool inGap(DisplayRect rect) => rect.y > top + 0.5 && rect.y < bottom - 0.5;
+    bool inBand(DisplayRect rect) =>
+        _sharesHeaderBand(header.rect, rect, config) ||
+        _sharesHeaderBand(firstMember, rect, config);
     for (int index = 0; index < candidates.length; index++) {
       if (memberIndices.contains(index)) {
         continue;
       }
-      final double y = candidates[index].rect.y;
-      if (y > top + 0.5 && y < bottom - 0.5) {
+      final DisplayRect rect = candidates[index].rect;
+      if (inGap(rect) && inBand(rect)) {
         return true;
       }
     }
@@ -2292,12 +2305,27 @@ final class FieldTyping {
       if (identical(other, header)) {
         continue;
       }
-      final double y = other.rect.y;
-      if (y > top + 0.5 && y < bottom - 0.5) {
+      if (inGap(other.rect) && inBand(other.rect)) {
         return true;
       }
     }
     return false;
+  }
+
+  /// Whether [other] overlaps [band] by the column-overlap share.
+  static bool _sharesHeaderBand(
+    DisplayRect band,
+    DisplayRect other,
+    FieldTypingConfig config,
+  ) {
+    final double overlap = _overlap(
+      band.x,
+      band.x + band.width,
+      other.x,
+      other.x + other.width,
+    );
+    return overlap + 1e-9 >=
+        config.columnOverlapFraction * math.min(band.width, other.width);
   }
 
   /// Whether [block] is a label block between [header] and [field].

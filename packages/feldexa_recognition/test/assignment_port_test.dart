@@ -88,6 +88,18 @@ SyntheticFormPage _farHeaderPage() => _page()
   ..fillRectPt(99.875, 349.875, 84, 20.25, _white)
   ..fillRectPt(99.875, 399.875, 84, 20.125, _white);
 
+/// Three aligned cells far below a lone section heading.
+SyntheticFormPage _farThreeRowPage() => _page()
+  ..fillRectPt(99.875, 300, 84, 20, _white)
+  ..fillRectPt(99.875, 350, 84, 20, _white)
+  ..fillRectPt(99.875, 400, 84, 20, _white);
+
+/// The reviewed far-header column plus one unrelated field in the vertical gap.
+SyntheticFormPage _farTwoPlusFieldPage() => _page()
+  ..fillRectPt(99.875, 349.875, 84, 20.25, _white)
+  ..fillRectPt(99.875, 399.875, 84, 20.125, _white)
+  ..fillRectPt(420, 200, 80, 20, _white);
+
 /// Three income rows under a bullet legend block.
 SyntheticFormPage _incomeTablePage() => _page()
   ..fillRectPt(295.85, 170.0, 84.125, 28.0, _white)
@@ -217,6 +229,42 @@ void main() {
       expect(assignment.proposedType, 'date', reason: assignment.id);
     }
   });
+
+  test('regression: a far header cannot claim three aligned rows', () {
+    final List<FormFieldCandidate> far = _fields(_farThreeRowPage())
+      ..sort(
+        (FormFieldCandidate a, FormFieldCandidate b) =>
+            a.rect.y.compareTo(b.rect.y),
+      );
+    expect(far, hasLength(3));
+    final FieldTypingResult rejected = _assign(far, <LabelObservation>[
+      _label('Geburtsdatum', _rect(100, 100, 70, 8)),
+    ]);
+    // Nearest member gap 192 pt: a long table alone does not reach that far.
+    for (final FieldAssignment assignment in rejected.fields) {
+      expect(assignment.labelText, isNull, reason: assignment.id);
+    }
+  });
+
+  test(
+    'regression: an unrelated field in the gap does not rescue a far header',
+    () {
+      final List<FormFieldCandidate> far = _fields(_farTwoPlusFieldPage())
+        ..sort(
+          (FormFieldCandidate a, FormFieldCandidate b) =>
+              a.rect.y.compareTo(b.rect.y),
+        );
+      expect(far, hasLength(3));
+      final FieldTypingResult rejected = _assign(far, <LabelObservation>[
+        _label('Geburtsdatum', _rect(100, 100, 70, 8)),
+      ]);
+      // The field at (420, 200) is in the vertical gap but in another column
+      // band: it cannot corroborate the 241.875 pt header.
+      for (final FieldAssignment assignment in rejected.fields) {
+        expect(assignment.labelText, isNull, reason: assignment.id);
+      }
+    },
+  );
 
   test('page-4 income table: a bullet legend block is one label unit', () {
     final List<FormFieldCandidate> fields = _fields(_incomeTablePage())

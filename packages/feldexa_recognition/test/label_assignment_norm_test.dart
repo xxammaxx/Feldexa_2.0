@@ -393,9 +393,12 @@ void main() {
         .toList();
     expect(values, hasLength(2));
     final FieldTypingResult result = _assign(fields, <LabelObservation>[
+      // The header sits one row above its blocks. A header two or more rows
+      // up is a section title, not a column header (see the far-header
+      // regressions in assignment_port_test.dart).
       _label(
         'Derzeit ausgeübte',
-        DisplayRect(x: 472, y: 68, width: 65, height: 8),
+        DisplayRect(x: 472, y: 140, width: 65, height: 8),
       ),
       _label(
         'weiblich männlich',
