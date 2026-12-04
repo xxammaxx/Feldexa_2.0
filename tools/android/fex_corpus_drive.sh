@@ -55,7 +55,11 @@ EXPECTED_AVD="${FEX_CORPUS_AVD:-T025_Pixel7_API35_KVM_20261115}"
 EXPECTED_API="${FEX_CORPUS_API:-35}"
 ADB="${FEX_CORPUS_ADB:-$HOME/Android/Sdk/platform-tools/adb}"
 FLUTTER="${FEX_CORPUS_FLUTTER:-$HOME/flutter/bin/flutter}"
-COMPUTE_SLOT="${FEX_CORPUS_COMPUTE_SLOT:-$HOME/.agents/skills/pi-maintainer/scripts/compute_slot.py}"
+PY_MAINTAINER_COMPUTE_SLOT="$HOME/.local/share/prime-agent/skills/py-maintainer/scripts/compute_slot.py"
+LEGACY_COMPUTE_SLOT="$HOME/.agents/skills/pi-maintainer/scripts/compute_slot.py"
+DEFAULT_COMPUTE_SLOT="$PY_MAINTAINER_COMPUTE_SLOT"
+[[ -f "$DEFAULT_COMPUTE_SLOT" ]] || DEFAULT_COMPUTE_SLOT="$LEGACY_COMPUTE_SLOT"
+COMPUTE_SLOT="${FEX_CORPUS_COMPUTE_SLOT:-$DEFAULT_COMPUTE_SLOT}"
 # AGP/JDK image transforms fail with a JDK newer than the Android Studio
 # runtime; prefer the studio JBR when the caller did not pin JAVA_HOME.
 if [[ -z "${JAVA_HOME:-}" && -x "$HOME/.feldexa-toolchain/studio/android-studio/jbr/bin/java" ]]; then

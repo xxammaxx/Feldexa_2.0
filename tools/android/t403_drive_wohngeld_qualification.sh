@@ -21,7 +21,11 @@ EXPECTED_API="${T403_API:-35}"
 ADB="${T403_ADB:-$HOME/Android/Sdk/platform-tools/adb}"
 FLUTTER="${T403_FLUTTER:-$HOME/flutter/bin/flutter}"
 DART="${T403_DART:-$HOME/flutter/bin/dart}"
-COMPUTE_SLOT="${T403_COMPUTE_SLOT:-$HOME/.agents/skills/pi-maintainer/scripts/compute_slot.py}"
+PY_MAINTAINER_COMPUTE_SLOT="$HOME/.local/share/prime-agent/skills/py-maintainer/scripts/compute_slot.py"
+LEGACY_COMPUTE_SLOT="$HOME/.agents/skills/pi-maintainer/scripts/compute_slot.py"
+DEFAULT_COMPUTE_SLOT="$PY_MAINTAINER_COMPUTE_SLOT"
+[[ -f "$DEFAULT_COMPUTE_SLOT" ]] || DEFAULT_COMPUTE_SLOT="$LEGACY_COMPUTE_SLOT"
+COMPUTE_SLOT="${T403_COMPUTE_SLOT:-$DEFAULT_COMPUTE_SLOT}"
 # T403: AGP/JDK image transforms fail with a JDK newer than the Android Studio
 # runtime; prefer the studio JBR when the caller did not pin JAVA_HOME.
 if [[ -z "${JAVA_HOME:-}" && -x "$HOME/.feldexa-toolchain/studio/android-studio/jbr/bin/java" ]]; then
