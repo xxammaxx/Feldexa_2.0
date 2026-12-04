@@ -10,3 +10,4 @@ environment:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  image: 4.12.0
