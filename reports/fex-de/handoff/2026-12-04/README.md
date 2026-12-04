@@ -1,13 +1,14 @@
 # FEX-DE visuelle Abnahme — 2026-12-04 (korrigiert)
 
 Statisches, reproduzierbares Abnahmepaket für die FEX-DE-Formularerkennung.
-Es vergleicht den eingefrorenen Wohngeld-Lauf `04-refix2` mit der Checkbox-GT v2
+Es vergleicht den frischen Post-Fix-Wohngeld-Lauf `fix-433e009`
+(Produktstand `a37c671`, Benchmark `wohngeld-mz-2023`) mit der Checkbox-GT v2
 (202 Vektor-Quadrate) für das exakt selbe Fixture-PDF (`57f4f3f9…`) und prüft
 Label-Korrektheit mit dem PDF-Textlayer-Verfahren des offiziellen Scorers.
 Bafög ist als zweite Familie vorhanden, aber ohne Produktlauf und deshalb
 ehrlich als `BLOCKED_GT` markiert.
 
-## Korrektur gegenüber e0e59d4
+## Korrekturen (e0e59d4 → efd680d → aktuelle Fassung)
 
 Die frühere Fassung überlagerte eine 385-Feld-GT aus dem interaktiven PDF
 `35a760c0…` (387 AcroForm-Felder) auf das Fixture `57f4f3f9…`
@@ -19,6 +20,12 @@ waren falsch ausgerichtet. Diese Fassung verwendet ausschließlich:
 - `pdftotext -bbox-layout` auf demselben Fixture für die Labelzuordnung,
   mit denselben Fold-/Containment-Regeln wie
   `tools/metrics/wohngeld_qualification.dart`.
+- Aktualisierung: Die Messbasis ist jetzt der frische Post-Fix-Lauf
+  `run-20261204-fex-de-03-fix-433e009` (Produktstand `a37c671`),
+  nicht mehr der eingefrorene Pre-Fix-Lauf.
+
+Die Edition-Korrektur aus `efd680d` bleibt gültig. Die 385-Feld-GT aus
+`35a760c0…` wird weiterhin nicht verwendet.
 
 ## Inhalt
 
@@ -65,7 +72,8 @@ HTML oder Manifest. Das Manifest enthält SHA-256 für jede Datei.
   unabhängige Feld-GT. Sie bleiben blau und **unverifiziert**, auch wenn ihr
   Label zum Textlayer passt.
 - Ein Checkbox-Treffer ohne Label ist gelb und unverifiziert.
-- Es wurde kein Flutter-Test, kein Emulator- und kein Post-Fix-Lauf
-  ausgeführt. Die Bilder zeigen den eingefrorenen Lauf `04-refix2`.
+- Es wurde kein Flutter-Test und kein neuer Emulator-Lauf für dieses Paket
+  ausgeführt. Die Bilder zeigen den frischen Post-Fix-Lauf `fix-433e009`
+  (Produktstand `a37c671`), aber nur eine Messung ohne Wiederholung.
 - Das Quell-PDF und `summary.pdf` bleiben host-lokal; das Quell-PDF wird
   nicht eingecheckt.

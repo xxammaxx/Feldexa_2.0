@@ -2,7 +2,8 @@
 """Deterministic generator for the corrected FEX-DE visual handoff package.
 
 Evidence base (no product prediction is treated as ground truth):
-  * the frozen product run reports/t403/run-20261204-fex-de-04-refix2;
+  * the fresh post-fix product run reports/t403/run-20261204-fex-de-03-fix-433e009
+    (product commit a37c671);
   * the exact fixture PDF that run consumed, sha256 57f4f3f9...;
   * checkbox ground truth v2 (202 vector squares) committed for that fixture;
   * the official scorer's label association: pdftotext -bbox-layout on the
@@ -52,13 +53,16 @@ WORKSPACE = WORKTREE.parents[1]
 DATE = "2026-12-04"
 BRANCH = "fex-de-visual-handoff"
 BASE_COMMIT = "d92ab9872d00655537d2da83142077c58adf7a5a"
-GENERATION_HEAD = "e0e59d4705889e5ba07fef9d15a0c1f5440779ec"
+GENERATION_HEAD = "efd680d3740497cd9fe65b2bb27b7d20126dcef8"
+PRODUCT_COMMIT = "a37c671280e899abf020ad4d9ba15ba24ead1010"
+BENCHMARK_ID = "wohngeld-mz-2023"
+RUN_ID = "run-20261204-fex-de-03-fix-433e009"
 
-RUN_DIR = WORKSPACE / "reports/t403/run-20261204-fex-de-04-refix2"
+RUN_DIR = WORKSPACE / "reports/t403/run-20261204-fex-de-03-fix-433e009"
 RUN_JSON = RUN_DIR / "wohngeld-run.json"
 RUN_PDF = RUN_DIR / "Wohngeldantrag.pdf"
 RUN_QUALIFICATION = RUN_DIR / "wohngeld-qualification.json"
-COMPARISON_RUN_DIR = WORKSPACE / "reports/t403/run-20261204-fex-de-03-layout-final"
+COMPARISON_RUN_DIR = WORKSPACE / "reports/t403/run-20261204-fex-de-04-refix2"
 CHECKBOX_GT = (
     WORKTREE
     / "specs/001-scanned-form-workflow/reports/artifacts/2026-12-03-t403-gt-v2/checkbox-gt-v2-corrected.json"
@@ -640,16 +644,18 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:12px;color:v
 <style>{css}</style></head>
 <body><main>
 <h1>Feldexa 2.0 — FEX-DE visuelle Abnahme</h1>
-<p class="sub">{DATE} · Branch <code>{BRANCH}</code> · Korrektur auf <code>{GENERATION_HEAD[:12]}</code> · Provider deepseek-v4-flash</p>
+<p class="sub">{DATE} · Branch <code>{BRANCH}</code> · Paketbasis <code>{GENERATION_HEAD[:12]}</code> · Produktstand <code>{PRODUCT_COMMIT[:7]}</code> · Benchmark <code>{BENCHMARK_ID}</code> · Run <code>{RUN_ID}</code> · Provider deepseek-v4-flash</p>
 
-<div class="correction"><strong>Korrektur der Edition und der Ground Truth.</strong>
+<div class="correction"><strong>Korrektur der Edition und frische Messbasis.</strong>
 Die frühere Fassung überlagerte eine 385-Feld-GT aus dem interaktiven PDF
 <code>35a760c0…</code> (387 AcroForm-Felder) auf das Fixture
 <code>57f4f3f9…</code> (0 AcroForm-Felder). Das sind verschiedene Wohngeld-Editionen;
 die Overlays waren falsch ausgerichtet. Diese Fassung nutzt ausschließlich das exakte
 Fixture <code>57f4f3f9…</code> und <code>checkbox-gt-v2-corrected.json</code>
 (202 Vektor-Quadrate). Label-Korrektheit kommt aus dem offiziellen Scorer-Verfahren:
-<code>pdftotext -bbox-layout</code> auf demselben Fixture.</div>
+<code>pdftotext -bbox-layout</code> auf demselben Fixture. Neu: Die Messbasis ist der
+frische Post-Fix-Lauf <code>{RUN_ID}</code> (Produktstand <code>{PRODUCT_COMMIT[:7]}</code>),
+nicht mehr der eingefrorene Pre-Fix-Lauf.</div>
 
 <div class="verdict"><strong>Produkturreife: Labelzuordnung weiterhin nicht abnahmebereit.</strong>
 Der offizielle T403-Scorer bleibt bei {pct(official['labelAccuracy'], 1)} Label-Genauigkeit
@@ -691,8 +697,9 @@ auch wenn ihr Label zufällig zum Textlayer passt.</p>
 <tbody>{page_table}</tbody></table>
 
 <h2>Wohngeld — Seite für Seite</h2>
-<p class="muted">Basis: <code>{esc(run_rel)}</code>. Gerendert mit <code>pdftoppm</code> aus dem exakten
-Fixture-PDF. Die Bilder sind 150-dpi-Overlays der Originalseiten.</p>
+<p class="muted">Basis: <code>{esc(run_rel)}</code> (frischer Post-Fix-Lauf, Produktstand
+<code>{PRODUCT_COMMIT[:7]}</code>, Benchmark <code>{BENCHMARK_ID}</code>). Gerendert mit
+<code>pdftoppm</code> aus dem exakten Fixture-PDF. Die Bilder sind 150-dpi-Overlays der Originalseiten.</p>
 {''.join(sections)}
 
 <h2>Zweite Formularfamilie — Bafög</h2>
@@ -703,7 +710,7 @@ Produktaussagen erfunden.</div>
 <figure><img src="images/bafoeg-p1-gt-only.png" alt="Bafög GT-only Overlay"><figcaption>Bafög Formblatt 1, Seite 1: GT-only. Kein Produktlauf → keine Labelbewertung.</figcaption></figure>
 
 <h2>Offizielle Kennzahlen und Vergleichslauf</h2>
-<table><thead><tr><th>Kennzahl</th><th>Gerendert: 04-refix2</th><th>Vergleich: 03-layout-final (pre-fix)</th></tr></thead><tbody>
+<table><thead><tr><th>Kennzahl</th><th>Gerendert: fix-433e009</th><th>Vergleich: 04-refix2 (pre-fix)</th></tr></thead><tbody>
 <tr><td>Verdikt</td><td>{official['verdict']}</td><td>{comparison['verdict']}</td></tr>
 <tr><td>Vorschläge / mit Label</td><td>{official['suggestions']} / {official['labeled']}</td><td>{comparison['suggestions']} / {comparison['labeled']}</td></tr>
 <tr><td>Label-Genauigkeit</td><td>{official['labelAccuracy']:.4f}</td><td>{comparison['labelAccuracy']:.4f}</td></tr>
@@ -713,13 +720,13 @@ Produktaussagen erfunden.</div>
 <tr><td>Export verifiziert / Seiten</td><td>{str(official['exportVerified']).lower()} / {official['exportPages']}</td><td>{str(comparison['exportVerified']).lower()} / {comparison['exportPages']}</td></tr>
 </tbody></table>
 <p class="muted">Die Vergleichsspalte ist nur Kontext. Die Bilder und Farben stammen ausschließlich aus
-dem eingefrorenen Lauf <code>04-refix2</code>. Ein Post-Fix-E2E-Lauf existiert nicht.</p>
+dem frischen Post-Fix-Lauf <code>{RUN_ID}</code> (Produktstand <code>{PRODUCT_COMMIT[:7]}</code>).</p>
 
 <h2>Evidenz und Prüfungen</h2>
 <div class="cols">
 <div><h3>Ausgeführt</h3><ul>
 <li>Checkbox-GT v2 (202 Quadrate) gegen 202 Checkbox-Detektionen, IoU ≥ 0,5.</li>
-<li>Labelabgleich mit <code>pdftotext -bbox-layout</code> und den Regeln des offiziellen Scorers; Ergebnis deckt sich mit <code>wohngeld-qualification.json</code> (184 matched, 105 mismatched, 0 noSource).</li>
+<li>Labelabgleich mit <code>pdftotext -bbox-layout</code> und den Regeln des offiziellen Scorers; Ergebnis deckt sich mit <code>wohngeld-qualification.json</code> ({official['labelMatched']} matched, {official['labelMismatched']} mismatched, {official['labelNoSource']} noSource).</li>
 <li>Originalseiten mit <code>pdftoppm</code> 150 dpi gerendert; Overlays deterministisch mit Pillow.</li>
 <li><code>summary.pdf</code> mit reportlab erzeugt, <code>pdfinfo</code> prüft ≤ 2 Seiten.</li>
 <li>Zwei Generatorläufe byte-identisch; SHA-256 aller Artefakte im Manifest.</li>
@@ -728,7 +735,7 @@ dem eingefrorenen Lauf <code>04-refix2</code>. Ein Post-Fix-E2E-Lauf existiert n
 <div><h3>NICHT ausgeführt</h3><ul>
 <li>Keine Flutter-Unit-/Integrationstests in diesem Paket.</li>
 <li>Kein Emulator- oder Endgerätelauf.</li>
-<li>Kein Post-Fix-E2E-Lauf.</li>
+<li>Keine Wiederholungsmessung des frischen Post-Fix-Laufs.</li>
 <li>Kein Produktlauf für Bafög oder eine dritte Familie.</li>
 <li>Keine Neuberechnung von OCR oder Export.</li>
 <li>Keine unabhängige menschliche Sichtprüfung.</li>
@@ -740,7 +747,7 @@ dem eingefrorenen Lauf <code>04-refix2</code>. Ein Post-Fix-E2E-Lauf existiert n
 <li>Checkbox-GT v2 enthält nur Quadrate, keine Feldlabels. Label-Korrektheit wird deshalb gegen den PDF-Textlayer geprüft, nicht gegen gespeicherte Feldlabels.</li>
 <li>Nicht-Checkbox-Detektionen haben keine unabhängige Feld-GT. Sie bleiben blau und sind <strong>unverifiziert</strong>, auch wenn ihr Label zum Textlayer passt.</li>
 <li>Ein Checkbox-Treffer ohne Label ist gelb und unverifiziert; das betrifft {stats['checkboxNoLabel']} der 202 Checkbox-GT-Quadrate.</li>
-<li>Es gibt keinen Post-Fix-Lauf; die Bilder zeigen den eingefrorenen Lauf <code>04-refix2</code>.</li>
+<li>Die Bilder zeigen den frischen Post-Fix-Lauf <code>{RUN_ID}</code> (Produktstand <code>{PRODUCT_COMMIT[:7]}</code>); es gibt nur diesen einen Lauf.</li>
 </ul>
 
 <h2>Produktreife</h2>
@@ -819,7 +826,7 @@ def build_pdf(official, comparison, stats, rows, out_path: Path):
     y = pdf_text(c, "Feldexa 2.0 - FEX-DE visuelle Abnahme", margin, y, "Helvetica-Bold", 17, INK)
     y = pdf_text(
         c,
-        f"{DATE} · Branch {BRANCH} · Korrektur auf {GENERATION_HEAD[:12]} · Provider deepseek-v4-flash · statisches Paket",
+        f"{DATE} · {BRANCH} · Basis {GENERATION_HEAD[:7]} · Produkt {PRODUCT_COMMIT[:7]} · Benchmark {BENCHMARK_ID} · Run fix-433e009",
         margin,
         y - 2,
         "Helvetica",
@@ -832,12 +839,13 @@ def build_pdf(official, comparison, stats, rows, out_path: Path):
     y -= 14
 
     pdf_rect(c, margin, y - 56, page_w - 2 * margin, 56, fill=(255, 248, 229), stroke=YELLOW, width=1.2)
-    pdf_text(c, "KORREKTUR: frühere GT war eine andere Edition", margin + 12, y - 15, "Helvetica-Bold", 10, YELLOW)
+    pdf_text(c, "KORREKTUR: Edition + frische Messbasis", margin + 12, y - 15, "Helvetica-Bold", 10, YELLOW)
     pdf_text(
         c,
         "Die alte Fassung überlagerte eine 385-Feld-GT (35a760c0..., 387 AcroForm-Felder) auf das Fixture "
-        "57f4f3f9... (0 AcroForm-Felder). Das sind verschiedene Wohngeld-Editionen. Jetzt: exaktes Fixture, "
-        "checkbox-gt-v2-corrected.json (202 Quadrate) und pdftotext-Labelabgleich.",
+        "57f4f3f9... (0 AcroForm-Felder) - verschiedene Editionen. Jetzt: exaktes Fixture, "
+        "checkbox-gt-v2-corrected.json (202 Quadrate), pdftotext-Labelabgleich, und der frische "
+        "Post-Fix-Lauf run-20261204-fex-de-03-fix-433e009 (Produktstand a37c671).",
         margin + 12,
         y - 30,
         "Helvetica",
@@ -949,7 +957,7 @@ def build_pdf(official, comparison, stats, rows, out_path: Path):
     y -= 10
     pdf_text(
         c,
-        "Wohngeld 8 Seiten · Checkbox-GT v2 (202 Quadrate) · gerendert aus dem eingefrorenen Lauf 04-refix2.",
+        "Wohngeld 8 Seiten · Checkbox-GT v2 (202 Quadrate) · frischer Post-Fix-Lauf fix-433e009 · Produktstand a37c671 · Benchmark wohngeld-mz-2023.",
         margin,
         y,
         "Helvetica",
@@ -991,7 +999,7 @@ def build_pdf(official, comparison, stats, rows, out_path: Path):
         ("Export / Seiten", f"{str(official['exportVerified']).lower()} / {official['exportPages']}", f"{str(comparison['exportVerified']).lower()} / {comparison['exportPages']}"),
     ]
     xcols = [margin, margin + 145, margin + 315]
-    for x, head in zip(xcols, ["Kennzahl", "Gerendert 04-refix2", "Vergleich 03-layout (pre-fix)"]):
+    for x, head in zip(xcols, ["Kennzahl", "Gerendert fix-433e009", "Vergleich 04-refix2 (pre-fix)"]):
         pdf_text(c, head, x, y, "Helvetica-Bold", 6.5, GREY)
     y -= 9
     for label, cur, comp in delta_rows:
@@ -1029,7 +1037,7 @@ def build_pdf(official, comparison, stats, rows, out_path: Path):
     notrun = [
         "Keine Flutter-Unit-/Integrationstests",
         "Kein Emulator- oder Endgerätelauf",
-        "Kein Post-Fix-E2E-Lauf",
+        "Keine Wiederholungsmessung des Post-Fix-Laufs",
         "Kein Bafög-/Drittfamilien-Produktlauf",
         "Keine unabhängige menschliche Sichtprüfung",
     ]
@@ -1048,7 +1056,7 @@ def build_pdf(official, comparison, stats, rows, out_path: Path):
         "Die alte 385-Feld-GT (35a760c0..., 387 AcroForm-Felder) ist eine andere Edition als das Fixture "
         "(57f4f3f9..., 0 AcroForm-Felder) und wird nicht verwendet. Checkbox-GT v2 enthält nur Quadrate, "
         "keine Feldlabels; Label-Korrektheit kommt aus dem PDF-Textlayer. Nicht-Checkbox-Detektionen haben "
-        "keine unabhängige Feld-GT und bleiben blau/unverifiziert. Kein Post-Fix-Lauf.",
+        "keine unabhängige Feld-GT und bleiben blau/unverifiziert. Nur ein Post-Fix-Lauf.",
         margin + 10,
         y - 26,
         "Helvetica",
@@ -1139,10 +1147,21 @@ def build_manifest(official, comparison, stats, rows, artifacts, inputs, pdf_pag
         "commit": GENERATION_HEAD,
         "commitNote": "Generation head. The correction commit that contains this package is recorded in results/FEX-DE-VISUAL-HANDOFF.md and .json; this field is fixed so repeated generator runs stay byte-identical after the commit.",
         "baseCommit": BASE_COMMIT,
+        "productCommit": PRODUCT_COMMIT,
+        "benchmarkId": BENCHMARK_ID,
+        "runId": RUN_ID,
         "provider": "deepseek/deepseek-v4-flash",
         "correction": {
             "supersedes": GENERATION_HEAD,
-            "problem": "The previous package mapped the 385-field GT extracted from the interactive Wohngeld PDF 35a760c0... (387 AcroForm fields) onto the fixture PDF 57f4f3f9... (0 AcroForm fields). These are different editions; the overlays were misaligned.",
+            "editionCorrectionFrom": "e0e59d4705889e5ba07fef9d15a0c1f5440779ec",
+            "runSwitch": {
+                "previousRun": "reports/t403/run-20261204-fex-de-04-refix2",
+                "currentRun": str(RUN_JSON.relative_to(WORKSPACE)),
+                "currentRunId": RUN_ID,
+                "productCommit": PRODUCT_COMMIT,
+                "reason": "A fresh post-fix E2E run is available; the package now renders and scores that run instead of the frozen pre-fix baseline.",
+            },
+            "problem": "The package at e0e59d4 mapped the 385-field GT extracted from the interactive Wohngeld PDF 35a760c0... (387 AcroForm fields) onto the fixture PDF 57f4f3f9... (0 AcroForm fields). These are different editions; the overlays were misaligned. The edition fix landed in efd680d; this update switches the rendered run to the fresh post-fix run.",
             "previousGt": {
                 "sha256": WRONG_GT_SHA,
                 "path": "corpus/fex-de/wohngeld/wohngeld-bayern-mietzuschuss-antrag.pdf",
@@ -1163,7 +1182,9 @@ def build_manifest(official, comparison, stats, rows, artifacts, inputs, pdf_pag
             "sameEdition": True,
         },
         "benchmark": {
+            "benchmarkId": BENCHMARK_ID,
             "suiteId": "wohngeld-mz-2023",
+            "runId": RUN_ID,
             "scorer": "tools/metrics/wohngeld_qualification.dart",
             "checkboxGt": "specs/001-scanned-form-workflow/reports/artifacts/2026-12-03-t403-gt-v2/checkbox-gt-v2-corrected.json",
             "checkboxGtSquares": len(json.loads(CHECKBOX_GT.read_text())),
@@ -1172,6 +1193,8 @@ def build_manifest(official, comparison, stats, rows, artifacts, inputs, pdf_pag
             "threshold": 0.9,
         },
         "run": {
+            "runId": RUN_ID,
+            "productCommit": PRODUCT_COMMIT,
             "path": run_rel,
             "sha256": sha256_file(RUN_JSON),
             "fixture": {
@@ -1186,7 +1209,7 @@ def build_manifest(official, comparison, stats, rows, artifacts, inputs, pdf_pag
         "comparisonRun": {
             "path": str((COMPARISON_RUN_DIR / "wohngeld-run.json").relative_to(WORKSPACE)),
             "official": comparison,
-            "note": "Pre-fix layout candidate. Used only as context; the rendered overlays and all colours come from 04-refix2.",
+            "note": "Frozen pre-fix baseline. Used only as context; the rendered overlays and all colours come from the fresh post-fix run.",
         },
         "visual": stats,
         "pageMetrics": rows,
@@ -1198,14 +1221,15 @@ def build_manifest(official, comparison, stats, rows, artifacts, inputs, pdf_pag
             "noColourWithoutGroundTruth": True,
         },
         "status": {
-            "wohngeld": "RENDERED_CORRECTED_GT_COMPARISON",
+            "wohngeld": "RENDERED_POST_FIX_GT_COMPARISON",
             "bafoeg": "BLOCKED_GT",
             "bafoegReason": "Committed GT (235 fields, 8 pages) but no frozen product run; GT-only page, no product colours.",
         },
         "testsExecuted": [
+            "Rendered the fresh post-fix run " + RUN_ID + " (product commit " + PRODUCT_COMMIT[:7] + ")",
             "Checkbox GT v2 (202 squares) vs 202 checkbox detections at IoU >= 0.5",
             "Official scorer label association recomputed from pdftotext -bbox-layout on the exact fixture",
-            "Recomputed label counts equal wohngeld-qualification.json (184 matched / 105 mismatched / 0 noSource)",
+            f"Recomputed label counts equal wohngeld-qualification.json ({official['labelMatched']} matched / {official['labelMismatched']} mismatched / {official['labelNoSource']} noSource)",
             "pdftoppm 150 dpi rendering of the exact 8-page fixture PDF",
             "Pillow overlay generation and PNG hashing",
             "reportlab summary PDF with invariant=1; pdfinfo page count <= 2",
@@ -1214,8 +1238,7 @@ def build_manifest(official, comparison, stats, rows, artifacts, inputs, pdf_pag
         ],
         "testsNotRun": [
             "Flutter unit/integration test suites",
-            "Android emulator or device E2E run",
-            "Post-fix E2E Wohngeld run",
+            "Repeat post-fix E2E Wohngeld run",
             "Product run for bafoeg/buergergeld/rente",
             "OCR or export recalculation",
             "Independent human visual review",
@@ -1225,13 +1248,13 @@ def build_manifest(official, comparison, stats, rows, artifacts, inputs, pdf_pag
             f"{stats['redLabel']} of {stats['matchedGt']} matched checkbox squares have a label that disagrees with the PDF text layer",
             f"{stats['yellow']} matched checkbox squares are yellow because the detection has no label or no text-layer source",
             f"{stats['blue']} detections are non-checkbox fields with no independent field GT; they stay blue and unverified",
-            "No post-fix run: overlays show the frozen 04-refix2 run",
+            "Only one post-fix run; no repeat measurement",
             "Bafoeg family is BLOCKED_GT (no product run)",
         ],
         "blockers": [
             "No independent field GT for text/date/number/multiline/signature; these detections cannot be coloured green.",
             "Bafoeg has no product run; GT-only page.",
-            "No post-fix E2E run; no Flutter suite, emulator or device run in this package.",
+            "No repeat post-fix measurement; no Flutter suite or new device run was executed for this package.",
         ],
         "checks": checks,
         "productMaturity": (
@@ -1305,7 +1328,7 @@ def main(argv=None):
         raise SystemExit(f"summary.pdf has {pdf_pages} pages; the brief allows at most 2")
 
     inputs = [
-        input_record(RUN_JSON, "rendered run JSON (04-refix2)"),
+        input_record(RUN_JSON, "rendered run JSON (fresh post-fix run)"),
         input_record(RUN_QUALIFICATION, "official T403 qualification report"),
         input_record(RUN_PDF, "exact fixture PDF (host-local, not committed)"),
         input_record(CHECKBOX_GT, "T403 checkbox GT v2 corrected (202 squares)"),

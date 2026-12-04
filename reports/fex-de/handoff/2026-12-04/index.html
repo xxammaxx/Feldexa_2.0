@@ -35,21 +35,23 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:12px;color:v
 </style></head>
 <body><main>
 <h1>Feldexa 2.0 — FEX-DE visuelle Abnahme</h1>
-<p class="sub">2026-12-04 · Branch <code>fex-de-visual-handoff</code> · Korrektur auf <code>e0e59d470588</code> · Provider deepseek-v4-flash</p>
+<p class="sub">2026-12-04 · Branch <code>fex-de-visual-handoff</code> · Paketbasis <code>efd680d37404</code> · Produktstand <code>a37c671</code> · Benchmark <code>wohngeld-mz-2023</code> · Run <code>run-20261204-fex-de-03-fix-433e009</code> · Provider deepseek-v4-flash</p>
 
-<div class="correction"><strong>Korrektur der Edition und der Ground Truth.</strong>
+<div class="correction"><strong>Korrektur der Edition und frische Messbasis.</strong>
 Die frühere Fassung überlagerte eine 385-Feld-GT aus dem interaktiven PDF
 <code>35a760c0…</code> (387 AcroForm-Felder) auf das Fixture
 <code>57f4f3f9…</code> (0 AcroForm-Felder). Das sind verschiedene Wohngeld-Editionen;
 die Overlays waren falsch ausgerichtet. Diese Fassung nutzt ausschließlich das exakte
 Fixture <code>57f4f3f9…</code> und <code>checkbox-gt-v2-corrected.json</code>
 (202 Vektor-Quadrate). Label-Korrektheit kommt aus dem offiziellen Scorer-Verfahren:
-<code>pdftotext -bbox-layout</code> auf demselben Fixture.</div>
+<code>pdftotext -bbox-layout</code> auf demselben Fixture. Neu: Die Messbasis ist der
+frische Post-Fix-Lauf <code>run-20261204-fex-de-03-fix-433e009</code> (Produktstand <code>a37c671</code>),
+nicht mehr der eingefrorene Pre-Fix-Lauf.</div>
 
 <div class="verdict"><strong>Produkturreife: Labelzuordnung weiterhin nicht abnahmebereit.</strong>
-Der offizielle T403-Scorer bleibt bei 63.7% Label-Genauigkeit
+Der offizielle T403-Scorer bleibt bei 63.9% Label-Genauigkeit
 gegen die Schwelle 90 %. Die korrigierte visuelle Prüfung zeigt
-162 grüne, 7 gelbe und 33 rote von
+162 grüne, 8 gelbe und 32 rote von
 202 Checkbox-GT-Quadraten; 135 weitere Detektionen
 haben keine unabhängige Feld-GT und bleiben neutral blau.</div>
 
@@ -58,11 +60,11 @@ haben keine unabhängige Feld-GT und bleiben neutral blau.</div>
     <div class="big pass">202/202</div>
     <div>IoU ≥ 0,5 · Recall 1.000 · Precision 1.000 · FP 0</div></div>
   <div class="card"><h4>Visuelle Farben (nur GT-Quadrate)</h4>
-    <div class="big"><span class="pass">162</span> grün · <span style="color:var(--yellow)">7</span> gelb · <span class="fail">33</span> rot</div>
-    <div>rot davon 0 ohne Detektion und 33 mit falschem Label · blau 135</div></div>
+    <div class="big"><span class="pass">162</span> grün · <span style="color:var(--yellow)">8</span> gelb · <span class="fail">32</span> rot</div>
+    <div>rot davon 0 ohne Detektion und 32 mit falschem Label · blau 135</div></div>
   <div class="card"><h4>Offizieller Label-Score (T403)</h4>
-    <div class="big fail">63.7% <span class="muted">/ 90 %</span></div>
-    <div>184 gematcht · 105 abweichend · 0 ohne Quelle · Gate FAIL</div></div>
+    <div class="big fail">63.9% <span class="muted">/ 90 %</span></div>
+    <div>184 gematcht · 104 abweichend · 0 ohne Quelle · Gate FAIL</div></div>
   <div class="card"><h4>OCR und Export</h4>
     <div class="big pass">CER 1.39 %</div>
     <div>8 Seiten · Export verifiziert: true · Checkbox-Recall 1.000</div></div>
@@ -83,16 +85,17 @@ auch wenn ihr Label zufällig zum Textlayer passt.</p>
 
 <h2>Seitenübersicht</h2>
 <table><thead><tr><th>Seite</th><th>GT-Quadrate</th><th>Detektionen</th><th>grün</th><th>gelb</th><th>rot</th><th>fehlend</th><th>falsches Label</th><th>blau</th></tr></thead>
-<tbody><tr><td>1</td><td>34</td><td>37</td><td class='g'>22</td><td class='y'>0</td><td class='r'>12</td><td>0</td><td>12</td><td class='b'>3</td></tr><tr><td>2</td><td>32</td><td>70</td><td class='g'>20</td><td class='y'>3</td><td class='r'>9</td><td>0</td><td>9</td><td class='b'>38</td></tr><tr><td>3</td><td>37</td><td>52</td><td class='g'>30</td><td class='y'>0</td><td class='r'>7</td><td>0</td><td>7</td><td class='b'>15</td></tr><tr><td>4</td><td>42</td><td>76</td><td class='g'>41</td><td class='y'>0</td><td class='r'>1</td><td>0</td><td>1</td><td class='b'>34</td></tr><tr><td>5</td><td>25</td><td>53</td><td class='g'>23</td><td class='y'>1</td><td class='r'>1</td><td>0</td><td>1</td><td class='b'>28</td></tr><tr><td>6</td><td>22</td><td>29</td><td class='g'>16</td><td class='y'>3</td><td class='r'>3</td><td>0</td><td>3</td><td class='b'>7</td></tr><tr><td>7</td><td>10</td><td>14</td><td class='g'>10</td><td class='y'>0</td><td class='r'>0</td><td>0</td><td>0</td><td class='b'>4</td></tr><tr><td>8</td><td>0</td><td>6</td><td class='g'>0</td><td class='y'>0</td><td class='r'>0</td><td>0</td><td>0</td><td class='b'>6</td></tr></tbody></table>
+<tbody><tr><td>1</td><td>34</td><td>37</td><td class='g'>22</td><td class='y'>1</td><td class='r'>11</td><td>0</td><td>11</td><td class='b'>3</td></tr><tr><td>2</td><td>32</td><td>70</td><td class='g'>20</td><td class='y'>3</td><td class='r'>9</td><td>0</td><td>9</td><td class='b'>38</td></tr><tr><td>3</td><td>37</td><td>52</td><td class='g'>30</td><td class='y'>0</td><td class='r'>7</td><td>0</td><td>7</td><td class='b'>15</td></tr><tr><td>4</td><td>42</td><td>76</td><td class='g'>41</td><td class='y'>0</td><td class='r'>1</td><td>0</td><td>1</td><td class='b'>34</td></tr><tr><td>5</td><td>25</td><td>53</td><td class='g'>23</td><td class='y'>1</td><td class='r'>1</td><td>0</td><td>1</td><td class='b'>28</td></tr><tr><td>6</td><td>22</td><td>29</td><td class='g'>16</td><td class='y'>3</td><td class='r'>3</td><td>0</td><td>3</td><td class='b'>7</td></tr><tr><td>7</td><td>10</td><td>14</td><td class='g'>10</td><td class='y'>0</td><td class='r'>0</td><td>0</td><td>0</td><td class='b'>4</td></tr><tr><td>8</td><td>0</td><td>6</td><td class='g'>0</td><td class='y'>0</td><td class='r'>0</td><td>0</td><td>0</td><td class='b'>6</td></tr></tbody></table>
 
 <h2>Wohngeld — Seite für Seite</h2>
-<p class="muted">Basis: <code>reports/t403/run-20261204-fex-de-04-refix2/wohngeld-run.json</code>. Gerendert mit <code>pdftoppm</code> aus dem exakten
-Fixture-PDF. Die Bilder sind 150-dpi-Overlays der Originalseiten.</p>
+<p class="muted">Basis: <code>reports/t403/run-20261204-fex-de-03-fix-433e009/wohngeld-run.json</code> (frischer Post-Fix-Lauf, Produktstand
+<code>a37c671</code>, Benchmark <code>wohngeld-mz-2023</code>). Gerendert mit
+<code>pdftoppm</code> aus dem exakten Fixture-PDF. Die Bilder sind 150-dpi-Overlays der Originalseiten.</p>
 
 <section class="page">
-  <h3>Seite 1 <span class="muted">· GT 34 · Detektionen 37 · grün 22 · gelb 0 · rot 12 · blau 3</span></h3>
+  <h3>Seite 1 <span class="muted">· GT 34 · Detektionen 37 · grün 22 · gelb 1 · rot 11 · blau 3</span></h3>
   <figure><img src="images/wohngeld-p1.png" alt="Wohngeld Seite 1 Overlay"><figcaption>Dünn blau: Detektion ohne unabhängige Feld-GT. Grün/Gelb/Rot: Checkbox-GT-Quadrat mit Textlayer-Labelabgleich. Rot gestrichelt: GT-Quadrat ohne Detektion.</figcaption></figure>
-  <details><summary>Auffällige GT-Quadrate dieser Seite (12)</summary><table class='defects'><thead><tr><th>GT-ID</th><th>Detektion</th><th>Produktlabel</th><th>Textlayer-Treffer</th><th>Status</th><th>Befund</th></tr></thead><tbody><tr><td><code>c-p1-003</code></td><td><code>s_p0_0023</code></td><td>Rentnerlin oder Pensionär/in</td><td>Rentner/in oder Pensionär/in</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-008</code></td><td><code>s_p0_0017</code></td><td>eingetragene Lebenspartnerschaft</td><td>ledig</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-011</code></td><td><code>s_p0_0021</code></td><td>studentin</td><td>Beamter/Beamtin</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-015</code></td><td><code>s_p0_0022</code></td><td>oder Auszubildendelr Derzeit ausgeübte Tätigkeit</td><td>Student/in oder Auszubildende/r</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-017</code></td><td><code>s_p0_0018</code></td><td>nichteheliche Lebensgemeinschaft</td><td>getrennt lebend</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-019</code></td><td><code>s_p0_0015</code></td><td>geschieden</td><td>nichteheliche Lebensgemeinschaft</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-020</code></td><td><code>s_p0_0034</code></td><td>bewilligt oder beantragt?</td><td>ja</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-024</code></td><td><code>s_p0_0016</code></td><td>verwitwet</td><td>nichteheliche Lebensgemeinschaft</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-025</code></td><td><code>s_p0_0027</code></td><td>2 Haben Sie in den letzten zwölf Monaten bereits Wohngeld beantragt…</td><td>ja</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-028</code></td><td><code>s_p0_0011</code></td><td>kA.</td><td>k.A.</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-029</code></td><td><code>s_p0_0009</code></td><td>männlich</td><td>weiblich</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-031</code></td><td><code>s_p0_0028</code></td><td>2 Haben Sie in den letzten zwölf Monaten bereits Wohngeld beantragt…</td><td>nein</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr></tbody></table></details>
+  <details><summary>Auffällige GT-Quadrate dieser Seite (12)</summary><table class='defects'><thead><tr><th>GT-ID</th><th>Detektion</th><th>Produktlabel</th><th>Textlayer-Treffer</th><th>Status</th><th>Befund</th></tr></thead><tbody><tr><td><code>c-p1-003</code></td><td><code>s_p0_0023</code></td><td>Rentnerlin oder Pensionär/in</td><td>Rentner/in oder Pensionär/in</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-008</code></td><td><code>s_p0_0017</code></td><td>eingetragene Lebenspartnerschaft</td><td>ledig</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-015</code></td><td><code>s_p0_0022</code></td><td>oder Auszubildendelr Derzeit ausgeübte Tätigkeit</td><td>Student/in oder Auszubildende/r</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-017</code></td><td><code>s_p0_0018</code></td><td>nichteheliche Lebensgemeinschaft</td><td>getrennt lebend</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-019</code></td><td><code>s_p0_0015</code></td><td>geschieden</td><td>nichteheliche Lebensgemeinschaft</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-020</code></td><td><code>s_p0_0034</code></td><td>bewilligt oder beantragt?</td><td>ja</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-024</code></td><td><code>s_p0_0016</code></td><td>verwitwet</td><td>nichteheliche Lebensgemeinschaft</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-025</code></td><td><code>s_p0_0027</code></td><td>2 Haben Sie in den letzten zwölf Monaten bereits Wohngeld beantragt…</td><td>ja</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-028</code></td><td><code>s_p0_0011</code></td><td>kA.</td><td>k.A.</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-029</code></td><td><code>s_p0_0009</code></td><td>männlich</td><td>weiblich</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-031</code></td><td><code>s_p0_0028</code></td><td>2 Haben Sie in den letzten zwölf Monaten bereits Wohngeld beantragt…</td><td>nein</td><td><span class='badge red'>rot</span></td><td>Checkbox-Treffer; Label widerspricht Textlayer</td></tr><tr><td><code>c-p1-011</code></td><td><code>s_p0_0021</code></td><td>—</td><td>—</td><td><span class='badge yellow'>gelb</span></td><td>Checkbox-Treffer; kein Label, daher unverifiziert</td></tr></tbody></table></details>
 </section>
 <section class="page">
   <h3>Seite 2 <span class="muted">· GT 32 · Detektionen 70 · grün 20 · gelb 3 · rot 9 · blau 38</span></h3>
@@ -138,23 +141,23 @@ Produktaussagen erfunden.</div>
 <figure><img src="images/bafoeg-p1-gt-only.png" alt="Bafög GT-only Overlay"><figcaption>Bafög Formblatt 1, Seite 1: GT-only. Kein Produktlauf → keine Labelbewertung.</figcaption></figure>
 
 <h2>Offizielle Kennzahlen und Vergleichslauf</h2>
-<table><thead><tr><th>Kennzahl</th><th>Gerendert: 04-refix2</th><th>Vergleich: 03-layout-final (pre-fix)</th></tr></thead><tbody>
+<table><thead><tr><th>Kennzahl</th><th>Gerendert: fix-433e009</th><th>Vergleich: 04-refix2 (pre-fix)</th></tr></thead><tbody>
 <tr><td>Verdikt</td><td>FAIL</td><td>FAIL</td></tr>
-<tr><td>Vorschläge / mit Label</td><td>337 / 289</td><td>337 / 288</td></tr>
-<tr><td>Label-Genauigkeit</td><td>0.6367</td><td>0.6389</td></tr>
-<tr><td>Label-Coverage</td><td>0.8576</td><td>0.8546</td></tr>
+<tr><td>Vorschläge / mit Label</td><td>337 / 288</td><td>337 / 289</td></tr>
+<tr><td>Label-Genauigkeit</td><td>0.6389</td><td>0.6367</td></tr>
+<tr><td>Label-Coverage</td><td>0.8546</td><td>0.8576</td></tr>
 <tr><td>Checkbox Recall / Precision</td><td>1.000 / 1.000</td><td>1.000 / 1.000</td></tr>
 <tr><td>OCR CER</td><td>1.39 %</td><td>1.39 %</td></tr>
 <tr><td>Export verifiziert / Seiten</td><td>true / 8</td><td>true / 8</td></tr>
 </tbody></table>
 <p class="muted">Die Vergleichsspalte ist nur Kontext. Die Bilder und Farben stammen ausschließlich aus
-dem eingefrorenen Lauf <code>04-refix2</code>. Ein Post-Fix-E2E-Lauf existiert nicht.</p>
+dem frischen Post-Fix-Lauf <code>run-20261204-fex-de-03-fix-433e009</code> (Produktstand <code>a37c671</code>).</p>
 
 <h2>Evidenz und Prüfungen</h2>
 <div class="cols">
 <div><h3>Ausgeführt</h3><ul>
 <li>Checkbox-GT v2 (202 Quadrate) gegen 202 Checkbox-Detektionen, IoU ≥ 0,5.</li>
-<li>Labelabgleich mit <code>pdftotext -bbox-layout</code> und den Regeln des offiziellen Scorers; Ergebnis deckt sich mit <code>wohngeld-qualification.json</code> (184 matched, 105 mismatched, 0 noSource).</li>
+<li>Labelabgleich mit <code>pdftotext -bbox-layout</code> und den Regeln des offiziellen Scorers; Ergebnis deckt sich mit <code>wohngeld-qualification.json</code> (184 matched, 104 mismatched, 0 noSource).</li>
 <li>Originalseiten mit <code>pdftoppm</code> 150 dpi gerendert; Overlays deterministisch mit Pillow.</li>
 <li><code>summary.pdf</code> mit reportlab erzeugt, <code>pdfinfo</code> prüft ≤ 2 Seiten.</li>
 <li>Zwei Generatorläufe byte-identisch; SHA-256 aller Artefakte im Manifest.</li>
@@ -163,7 +166,7 @@ dem eingefrorenen Lauf <code>04-refix2</code>. Ein Post-Fix-E2E-Lauf existiert n
 <div><h3>NICHT ausgeführt</h3><ul>
 <li>Keine Flutter-Unit-/Integrationstests in diesem Paket.</li>
 <li>Kein Emulator- oder Endgerätelauf.</li>
-<li>Kein Post-Fix-E2E-Lauf.</li>
+<li>Keine Wiederholungsmessung des frischen Post-Fix-Laufs.</li>
 <li>Kein Produktlauf für Bafög oder eine dritte Familie.</li>
 <li>Keine Neuberechnung von OCR oder Export.</li>
 <li>Keine unabhängige menschliche Sichtprüfung.</li>
@@ -174,15 +177,15 @@ dem eingefrorenen Lauf <code>04-refix2</code>. Ein Post-Fix-E2E-Lauf existiert n
 <li>Die frühere 385-Feld-GT (<code>35a760c0…</code>, 387 AcroForm-Felder) ist eine andere Edition als das Fixture (<code>57f4f3f9…</code>, 0 AcroForm-Felder). Sie wird in dieser Fassung nicht verwendet.</li>
 <li>Checkbox-GT v2 enthält nur Quadrate, keine Feldlabels. Label-Korrektheit wird deshalb gegen den PDF-Textlayer geprüft, nicht gegen gespeicherte Feldlabels.</li>
 <li>Nicht-Checkbox-Detektionen haben keine unabhängige Feld-GT. Sie bleiben blau und sind <strong>unverifiziert</strong>, auch wenn ihr Label zum Textlayer passt.</li>
-<li>Ein Checkbox-Treffer ohne Label ist gelb und unverifiziert; das betrifft 7 der 202 Checkbox-GT-Quadrate.</li>
-<li>Es gibt keinen Post-Fix-Lauf; die Bilder zeigen den eingefrorenen Lauf <code>04-refix2</code>.</li>
+<li>Ein Checkbox-Treffer ohne Label ist gelb und unverifiziert; das betrifft 8 der 202 Checkbox-GT-Quadrate.</li>
+<li>Die Bilder zeigen den frischen Post-Fix-Lauf <code>run-20261204-fex-de-03-fix-433e009</code> (Produktstand <code>a37c671</code>); es gibt nur diesen einen Lauf.</li>
 </ul>
 
 <h2>Produktreife</h2>
 <p><strong>Checkbox-Erkennung und Export sind belastbar:</strong> 202/202 Checkbox-GT-Quadrate bei
 IoU ≥ 0,5, Precision 1.000, CER 1.39 %, 8 Seiten Export verifiziert.
 <strong>Die automatische Labelzuordnung ist nicht produktionsreif:</strong> offiziell
-63.7% statt 90 %, und 33 von 202
+63.9% statt 90 %, und 32 von 202
 gematchten Checkbox-Feldern tragen ein Label, das dem Textlayer widerspricht.
 Der Owner kann die Checkbox-Overlays direkt mit dem Formular abgleichen. Textfelder bleiben ohne
 unabhängige GT unverifiziert und dürfen nicht als grün gelesen werden.</p>
