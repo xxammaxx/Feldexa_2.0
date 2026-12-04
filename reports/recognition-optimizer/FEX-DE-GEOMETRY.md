@@ -246,10 +246,16 @@ The current `gridCellInkMinFraction` drop remains the gate; the band replaces th
 not the ink test. This one function covers `table_cell_caption_band` (63) and most
 `table_cell_writing_line` (13) fields.
 
-### P2 - enable and split open frames (`form_field_mask.dart`)
+### P2 - open frames remain default-off (`form_field_mask.dart`)
 
-- Set `openFrameReconstruction: true` in the production builder.
-- In the accepted-frame path, run `_captionBand` on the interior. If a valid band exists,
+**Do not enable `openFrameReconstruction`.** The FEX-DE-02 §8.3 precision gate on FEX-DE-06 is not
+met; the flag stays false in production. The prototype's U-frame handling is research evidence only
+and invents a 22.3 pt open-frame band on a U-frame containing dense printed text; it must not be
+ported as-is.
+
+- Keep the flag false. If a guarded structural path is added later, it must carry a negative test for
+  dense printed content inside a U-frame and must pass the §8.3 gate first.
+- In an experimental accepted-frame path (tests only), run `_captionBand` on the interior. If a valid band exists,
   emit the band and skip the frame's `openFrameMaxInteriorInkFraction` rejection (raise the
   gate only for the band's residual ink, not the caption's ink).
 - The existing `openFrameMinSideCoverage = 0.8` and gap tolerance already match the
@@ -309,6 +315,13 @@ counter rejection, determinism, degenerate image, strict/envelope matching, kind
 isolation, diagnostics direction split, nested prediction schema.
 
 Full lab suite: **256 tests, OK** with the shared venv.
+
+## 8.1 Word-source caveat (review P2)
+
+The prototype's headline precision depends on PDF text-layer words: with `words=[]` precision drops
+from 0.9077 to 0.599 and 201 glyph-counter checkboxes appear. The Dart port must not rely on PDF word
+boxes; it must use mask/stroke/glyph-shape guards only. Committed tests for text-only, dense-table,
+U-frame-with-printed-content, small-checkbox and no-text-layer cases are still required.
 
 ## 9. Limits and blockers
 
