@@ -162,6 +162,50 @@ String normalizeLabelText(String rawText) {
   return rawText;
 }
 
+/// Removes one printed checkbox glyph fused to the front of an option word.
+///
+/// This is the option-zone variant of [normalizeLabelText]. The caller only
+/// applies it to a word that is decoded from an OCR line crossing the
+/// candidate's own printed square, so the leading glyph is field ink even
+/// when the remainder is an uppercase option noun (`OImmobilien`, `Danderen`)
+/// or a lowercase continuation (`Jausschließlich`). A whole protected word
+/// (`Ort`, `Der`, `Die`, `In`, `Im`, `Ja`, `Nein`) keeps its first character.
+///
+/// The function is pure and deterministic. It never guesses beyond the first
+/// glyph and never changes internal characters.
+String normalizeOptionLabelText(String rawText) {
+  final RegExpMatch? match = RegExp(
+    r'^\s*([ODUIJNn|\\])(.*)$',
+    dotAll: true,
+  ).firstMatch(rawText);
+  if (match == null || !_checkboxGlyphs.contains(match.group(1)!)) {
+    return rawText;
+  }
+  final String remainder = match.group(2)!;
+  if (remainder.trim().isEmpty) {
+    return rawText;
+  }
+  if (_isProtected(rawText.trim())) {
+    return rawText;
+  }
+  final String value = remainder.trimLeft();
+  final int firstRune = value.runes.first;
+  final String first = String.fromCharCode(firstRune);
+  final bool startsUppercase =
+      first.toUpperCase() == first && first.toLowerCase() != first;
+  final bool hasLowercase = RegExp(r'[a-zäöüß]').hasMatch(value);
+  // A mixed-case noun is a fused option (`OImmobilien`). A lowercase word of
+  // at least three letters is a fused lower-case option (`Jausschließlich`);
+  // short remainders (`as`, `er`, `ie`) and the protected words above keep
+  // their first character.
+  if (_isKnownOptionPrefix(remainder) ||
+      (startsUppercase && hasLowercase) ||
+      (value.runes.length >= 3 && hasLowercase)) {
+    return remainder;
+  }
+  return rawText;
+}
+
 bool _isProtected(String text) {
   final String lower = text.toLowerCase();
   for (final String word in _protectedLabels) {
