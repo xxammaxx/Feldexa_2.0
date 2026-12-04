@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FEX-DE visuelle Vorher/Nachher-Abnahme · 2026-12-04</title>
+<style>
+:root{--ink:#1f2328;--muted:#6e7781;--line:#d0d7de;--bg:#ffffff;--soft:#f6f8fa;
+--green:#1a7f37;--red:#cf222e;--yellow:#9a6700;--blue:#0969da;}
+*{box-sizing:border-box}body{margin:0;background:#eef1f4;color:var(--ink);
+font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:1080px;margin:0 auto;background:var(--bg);padding:40px 48px 64px;min-height:100vh}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}h2{font-size:21px;margin:36px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 10px}.muted{color:var(--muted);font-weight:400}
+.sub{color:var(--muted);margin:0 0 22px}
+.verdict{border:2px solid var(--red);background:#fff5f5;border-radius:8px;padding:14px 18px;margin:20px 0}
+.verdict strong{color:var(--red)}
+.context{border:2px solid var(--blue);background:#f0f7ff;border-radius:8px;padding:14px 18px;margin:18px 0}
+.context strong{color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--soft)}
+.card h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.big{font-size:24px;font-weight:700}.fail{color:var(--red)}.pass{color:var(--green)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:8px}
+.legend span{display:flex;align-items:center;gap:8px}.sw{width:18px;height:18px;border-radius:4px;display:inline-block}
+table{border-collapse:collapse;width:100%;margin:8px 0 18px;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}td.g{color:var(--green);font-weight:600}td.y{color:var(--yellow);font-weight:600}
+td.r{color:var(--red);font-weight:600}td.b{color:var(--blue);font-weight:600}
+.badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;color:#fff;font-weight:600}
+.badge.green{background:var(--green)}.badge.red{background:var(--red)}.badge.yellow{background:var(--yellow)}.badge.blue{background:var(--blue)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+figure{margin:0}img{width:100%;border:1px solid var(--line);border-radius:4px;display:block}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+details{margin-top:10px}summary{cursor:pointer;color:var(--blue)}
+.ok{color:var(--green)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+ul{margin:6px 0 14px;padding-left:22px}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:13px}
+@media (max-width:820px){main{padding:24px 18px}.grid,.cols,.pair{grid-template-columns:1fr}}
+@media print{body{background:#fff}main{max-width:none;padding:0}.page{break-inside:avoid}details{display:none}}
+</style></head>
+<body><main>
+<h1>Feldexa 2.0 — FEX-DE visuelle Vorher/Nachher-Abnahme</h1>
+<p class="sub">2026-12-04 · Branch <code>fex-de-visual-refresh</code> · Basis-Commit <code>f596813</code> · Benchmark <code>wohngeld-mz-2023</code> · Bearbeitung deepseek/deepseek-v4-flash</p>
+
+<div class="context"><strong>Vergleichsbasis: exakt dasselbe Fixture, zwei Produktläufe.</strong>
+Beide Läufe konsumierten das Fixture-PDF <code>57f4f3f9…</code> (8 Seiten, 0 AcroForm-Felder,
+byte-identisch). Vorher: <code>run-20261204-label-words-r2</code> (337 Vorschläge).
+Nachher: <code>run-20261204-combined-typefix2</code> (361 Vorschläge). Checkbox-GT v2
+(202 Vektor-Quadrate) und <code>pdftotext -bbox-layout</code> sind für beide Läufe identisch.
+Es wurden keine Editionen gemischt.</div>
+
+<div class="verdict"><strong>Weiterhin nicht abnahmebereit — Label-Gate FAIL.</strong>
+Die offizielle Label-Genauigkeit steigt von 64.01 % auf
+65.69 % (+1.67 Punkte), bleibt aber deutlich
+unter der Schwelle 90 %. Die Coverage fällt von 85.76 % auf
+84.76 % (-0.99 Punkte), weil die Zahl der
+Vorschläge stärker wächst (+24) als die Zahl der Labels (+17).
+Checkbox-Erkennung und Export bleiben stabil.</div>
+
+<div class="grid">
+  <div class="card"><h4>Label-Genauigkeit (offiziell)</h4>
+    <div class="big fail">64.01 % → 65.69 %</div>
+    <div>185 → 201 gematcht · 104 → 105 abweichend · Gate 90 %: FAIL</div></div>
+  <div class="card"><h4>Label-Coverage</h4>
+    <div class="big">85.76 % → 84.76 %</div>
+    <div>289/337 → 306/361 Vorschläge mit Label</div></div>
+  <div class="card"><h4>Checkbox-GT v2 (202 Quadrate)</h4>
+    <div class="big pass">202/202 → 202/202</div>
+    <div>IoU ≥ 0,5 · Recall 1.000 → 1.000 · Precision 1.000 → 1.000 · FP 0 → 0</div></div>
+  <div class="card"><h4>OCR und Export</h4>
+    <div class="big pass">CER 1.39 % → 1.39 %</div>
+    <div>Export verifiziert true → true · 8 → 8 Seiten</div></div>
+</div>
+
+<h2>Kennzahlen im Vergleich</h2>
+<table><thead><tr><th>Kennzahl</th><th>Vorher · run-20261204-label-words-r2</th><th>Nachher · run-20261204-combined-typefix2</th><th>Delta</th></tr></thead><tbody>
+<tr><td>Verdikt</td><td>FAIL</td><td>FAIL</td><td>unverändert FAIL</td></tr>
+<tr><td>Vorschläge / mit Label</td><td>337 / 289</td><td>361 / 306</td><td>+24 / +17</td></tr>
+<tr><td>Label-Genauigkeit</td><td>0.640138</td><td>0.656863</td><td>+1.67 Punkte</td></tr>
+<tr><td>Label-Coverage</td><td>0.857567</td><td>0.847645</td><td>-0.99 Punkte</td></tr>
+<tr><td>Label matched / mismatched / noSource</td><td>185 / 104 / 0</td><td>201 / 105 / 0</td><td>+16 / +1 / 0</td></tr>
+<tr><td>Checkbox GT / TP / FN / FP</td><td>202 / 202 / 0 / 0</td><td>202 / 202 / 0 / 0</td><td>stabil</td></tr>
+<tr><td>Checkbox Recall / Precision</td><td>1.000 / 1.000</td><td>1.000 / 1.000</td><td>stabil</td></tr>
+<tr><td>Typ-Erwartungen stark / Abweichungen</td><td>142 / 1</td><td>139 / 1</td><td>0.0070 → 0.0072</td></tr>
+<tr><td>OCR CER</td><td>1.3867 %</td><td>1.3867 %</td><td>unverändert</td></tr>
+<tr><td>Export verifiziert / Seiten</td><td>true / 8</td><td>true / 8</td><td>stabil</td></tr>
+</tbody></table>
+
+<h2>Klassenvergleich</h2>
+<table><thead><tr><th>Klasse</th><th>Vorher n</th><th>Vorher Label</th><th>Vorher Coverage</th><th>Vorher Acc.</th><th>Nachher n</th><th>Nachher Label</th><th>Nachher Coverage</th><th>Nachher Acc.</th></tr></thead>
+<tbody><tr><td><code>text</code></td><td>76</td><td>35</td><td>46.1%</td><td>22.9%</td><td>79</td><td>32</td><td>40.5%</td><td>31.2%</td></tr><tr><td><code>checkbox</code></td><td>202</td><td>195</td><td>96.5%</td><td>83.6%</td><td>202</td><td>194</td><td>96.0%</td><td>83.0%</td></tr><tr><td><code>multiline</code></td><td>38</td><td>38</td><td>100.0%</td><td>28.9%</td><td>61</td><td>61</td><td>100.0%</td><td>37.7%</td></tr><tr><td><code>date</code></td><td>10</td><td>10</td><td>100.0%</td><td>0.0%</td><td>11</td><td>11</td><td>100.0%</td><td>9.1%</td></tr><tr><td><code>number</code></td><td>8</td><td>8</td><td>100.0%</td><td>0.0%</td><td>5</td><td>5</td><td>100.0%</td><td>60.0%</td></tr><tr><td><code>signature</code></td><td>3</td><td>3</td><td>100.0%</td><td>100.0%</td><td>3</td><td>3</td><td>100.0%</td><td>100.0%</td></tr></tbody></table>
+
+<h2>Farbregeln</h2>
+<div class="legend">
+<span><i class="sw" style="background:var(--green)"></i>grün: Checkbox-Treffer + Label stimmt mit Textlayer</span>
+<span><i class="sw" style="background:var(--red)"></i>rot: GT-Checkbox fehlt oder Label widerspricht Textlayer</span>
+<span><i class="sw" style="background:var(--yellow)"></i>gelb: Checkbox-Treffer, Label ohne Quelle oder ohne Label</span>
+<span><i class="sw" style="background:var(--blue)"></i>blau: Detektion ohne unabhängige Feld-GT (neutral)</span>
+</div>
+<p class="muted">Keine Farbe stammt aus einer Produktvorhersage. Checkbox-Zuordnung: bester Checkbox-Vorschlag
+bei IoU ≥ 0,5 auf derselben Seite. Label-Zuordnung: offizielles Scorer-Verfahren
+<code>_matchLabel</code> mit <code>pdftotext -bbox-layout</code>. Text-, Datums-, Zahlen-,
+Mehrzeilen- und Signaturfelder haben in dieser GT keine unabhängige Feldwahrheit und bleiben blau,
+auch wenn ihr Label zufällig zum Textlayer passt. Die Bilder sind PDF-Overlays, keine Gerätefotos.</p>
+
+<h2>Seitenübersicht</h2>
+<table><thead><tr><th rowspan="2">Seite</th><th rowspan="2">GT</th><th colspan="5">Vorher</th><th colspan="5">Nachher</th></tr>
+<tr><th>Det.</th><th>grün</th><th>gelb</th><th>rot</th><th>blau</th><th>Det.</th><th>grün</th><th>gelb</th><th>rot</th><th>blau</th></tr></thead>
+<tbody><tr><td>1</td><td>34</td><td>37</td><td class='g'>22</td><td class='y'>1</td><td class='r'>11</td><td class='b'>3</td><td>41</td><td class='g'>21</td><td class='y'>1</td><td class='r'>12</td><td class='b'>7</td></tr><tr><td>2</td><td>32</td><td>70</td><td class='g'>20</td><td class='y'>3</td><td class='r'>9</td><td class='b'>38</td><td>77</td><td class='g'>19</td><td class='y'>3</td><td class='r'>10</td><td class='b'>45</td></tr><tr><td>3</td><td>37</td><td>52</td><td class='g'>30</td><td class='y'>0</td><td class='r'>7</td><td class='b'>15</td><td>52</td><td class='g'>30</td><td class='y'>0</td><td class='r'>7</td><td class='b'>15</td></tr><tr><td>4</td><td>42</td><td>76</td><td class='g'>41</td><td class='y'>0</td><td class='r'>1</td><td class='b'>34</td><td>82</td><td class='g'>41</td><td class='y'>1</td><td class='r'>0</td><td class='b'>40</td></tr><tr><td>5</td><td>25</td><td>53</td><td class='g'>24</td><td class='y'>1</td><td class='r'>0</td><td class='b'>28</td><td>55</td><td class='g'>24</td><td class='y'>1</td><td class='r'>0</td><td class='b'>30</td></tr><tr><td>6</td><td>22</td><td>29</td><td class='g'>16</td><td class='y'>2</td><td class='r'>4</td><td class='b'>7</td><td>29</td><td class='g'>16</td><td class='y'>2</td><td class='r'>4</td><td class='b'>7</td></tr><tr><td>7</td><td>10</td><td>14</td><td class='g'>10</td><td class='y'>0</td><td class='r'>0</td><td class='b'>4</td><td>19</td><td class='g'>10</td><td class='y'>0</td><td class='r'>0</td><td class='b'>9</td></tr><tr><td>8</td><td>0</td><td>6</td><td class='g'>0</td><td class='y'>0</td><td class='r'>0</td><td class='b'>6</td><td>6</td><td class='g'>0</td><td class='y'>0</td><td class='r'>0</td><td class='b'>6</td></tr></tbody></table>
+
+<h2>Checkbox-Änderungen (Status oder Label)</h2>
+<table><thead><tr><th>GT-ID</th><th>Seite</th><th>Textlayer</th><th>Vorher-Label</th><th>Vorher</th><th>Nachher-Label</th><th>Nachher</th><th>Änderung</th></tr></thead>
+<tbody><tr><td><code>c-p1-015</code></td><td>1</td><td>Student/in oder Auszubildende/r</td><td>studentin oder Auszubildendelr De…</td><td><span class='badge red'>rot</span></td><td>studentin oder Auszubildendelr</td><td><span class='badge red'>rot</span></td><td>red → red</td></tr><tr><td><code>c-p1-020</code></td><td>1</td><td>ja</td><td>bewilligt oder beantragt?</td><td><span class='badge red'>rot</span></td><td>Wurde hierfür Wohngeld bewilligt …</td><td><span class='badge red'>rot</span></td><td>red → red</td></tr><tr><td><code>c-p1-026</code></td><td>1</td><td>ja</td><td>ja</td><td><span class='badge green'>grün</span></td><td>ia</td><td><span class='badge red'>rot</span></td><td>green → red</td></tr><tr><td><code>c-p2-040</code></td><td>2</td><td>weiblich</td><td>weiblich divers OkA.</td><td><span class='badge green'>grün</span></td><td>weiblich</td><td><span class='badge green'>grün</span></td><td>green → green</td></tr><tr><td><code>c-p2-054</code></td><td>2</td><td>ja </td><td>bewilligt oder beantragt?</td><td><span class='badge red'>rot</span></td><td>ja</td><td><span class='badge red'>rot</span></td><td>red → red</td></tr><tr><td><code>c-p2-056</code></td><td>2</td><td>ja</td><td>ja</td><td><span class='badge green'>grün</span></td><td>ija</td><td><span class='badge red'>rot</span></td><td>green → red</td></tr><tr><td><code>c-p4-128</code></td><td>4</td><td>ja</td><td>nein</td><td><span class='badge red'>rot</span></td><td>—</td><td><span class='badge yellow'>gelb</span></td><td>red → yellow</td></tr><tr><td><code>c-p5-153</code></td><td>5</td><td>in teilstationärer Pflege</td><td>in teilstationärer Pflege</td><td><span class='badge green'>grün</span></td><td>Din teilstationärer Pflege</td><td><span class='badge green'>grün</span></td><td>green → green</td></tr><tr><td><code>c-p5-162</code></td><td>5</td><td>entschädigungsgesetzes</td><td>entschädigungsgesetzes</td><td><span class='badge green'>grün</span></td><td>Verfolgung oder ihnen GIleichgest…</td><td><span class='badge green'>grün</span></td><td>green → green</td></tr></tbody></table>
+<p class="muted">Nur Checkbox-GT-Quadraten, deren Status oder Label sich zwischen den Läufen ändert.
+Zwei Quadrate werden rot, weil das OCR-Label <code>ja</code> als <code>ia</code> bzw. <code>ija</code>
+gelesen wird; ein Quadrat verliert sein Label und wird gelb.</p>
+
+<h2>Wohngeld — Seite für Seite</h2>
+<p class="muted">Vorher: <code>run-20261204-label-words-r2</code> (Produktstand vor dem Type-Fix).
+Nachher: <code>run-20261204-combined-typefix2</code> (Produktstand <code>f596813</code> Basis).
+Beide mit <code>pdftoppm</code> aus dem jeweiligen Lauf-PDF gerendert; die PDFs sind byte-identisch.</p>
+
+<section class="page">
+  <h3>Seite 1 <span class="muted">· GT 34 · Vorher 37 Detektionen (grün 22 · gelb 1 · rot 11 · blau 3) · Nachher 41 Detektionen (grün 21 · gelb 1 · rot 12 · blau 7)</span></h3>
+  <div class="pair">
+    <figure><img src="images/wohngeld-before-p1.png" alt="Wohngeld Seite 1 Vorher-Overlay"><figcaption><strong>Vorher</strong> · run-20261204-label-words-r2 · dünn blau = Detektion ohne Feld-GT; grün/gelb/rot = Checkbox-GT mit Textlayer-Abgleich.</figcaption></figure>
+    <figure><img src="images/wohngeld-after-p1.png" alt="Wohngeld Seite 1 Nachher-Overlay"><figcaption><strong>Nachher</strong> · run-20261204-combined-typefix2 · gleiche GT und gleicher Textlayer, andere Produktdetektionen.</figcaption></figure>
+  </div>
+  <details><summary>Auffällige GT-Quadrate dieser Seite (13)</summary><table class='defects'><thead><tr><th>GT-ID</th><th>Textlayer</th><th>Vorher-Label</th><th>Vorher</th><th>Nachher-Label</th><th>Nachher</th><th>Änderung</th></tr></thead><tbody><tr><td><code>c-p1-003</code></td><td>Rentner/in oder Pensionär/in</td><td>Rentnerlin oder Pensionär/in</td><td><span class='badge red'>rot</span></td><td>Rentnerlin oder Pensionär/in</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p1-008</code></td><td>ledig</td><td>eingetragene Lebenspartnerschaft</td><td><span class='badge red'>rot</span></td><td>eingetragene Lebenspartnerschaft</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p1-015</code></td><td>Student/in oder Auszubildende/r</td><td>studentin oder Auszubildendelr Derzei…</td><td><span class='badge red'>rot</span></td><td>studentin oder Auszubildendelr</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p1-017</code></td><td>getrennt lebend</td><td>nichteheliche Lebensgemeinschaft</td><td><span class='badge red'>rot</span></td><td>nichteheliche Lebensgemeinschaft</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p1-019</code></td><td>nichteheliche Lebensgemeinschaft</td><td>geschieden</td><td><span class='badge red'>rot</span></td><td>geschieden</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p1-020</code></td><td>ja</td><td>bewilligt oder beantragt?</td><td><span class='badge red'>rot</span></td><td>Wurde hierfür Wohngeld bewilligt oder…</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p1-024</code></td><td>nichteheliche Lebensgemeinschaft</td><td>verwitwet</td><td><span class='badge red'>rot</span></td><td>verwitwet</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p1-025</code></td><td>ja</td><td>2 Haben Sie in den letzten zwölf Mona…</td><td><span class='badge red'>rot</span></td><td>2 Haben Sie in den letzten zwölf Mona…</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p1-026</code></td><td>ja</td><td>ja</td><td><span class='badge green'>grün</span></td><td>ia</td><td><span class='badge red'>rot</span></td><td>green → red</td></tr><tr><td><code>c-p1-028</code></td><td>k.A.</td><td>kA.</td><td><span class='badge red'>rot</span></td><td>kA.</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p1-029</code></td><td>weiblich</td><td>männlich</td><td><span class='badge red'>rot</span></td><td>männlich</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p1-031</code></td><td>nein</td><td>2 Haben Sie in den letzten zwölf Mona…</td><td><span class='badge red'>rot</span></td><td>2 Haben Sie in den letzten zwölf Mona…</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p1-006</code></td><td>—</td><td>—</td><td><span class='badge yellow'>gelb</span></td><td>—</td><td><span class='badge yellow'>gelb</span></td><td>—</td></tr></tbody></table></details>
+</section>
+<section class="page">
+  <h3>Seite 2 <span class="muted">· GT 32 · Vorher 70 Detektionen (grün 20 · gelb 3 · rot 9 · blau 38) · Nachher 77 Detektionen (grün 19 · gelb 3 · rot 10 · blau 45)</span></h3>
+  <div class="pair">
+    <figure><img src="images/wohngeld-before-p2.png" alt="Wohngeld Seite 2 Vorher-Overlay"><figcaption><strong>Vorher</strong> · run-20261204-label-words-r2 · dünn blau = Detektion ohne Feld-GT; grün/gelb/rot = Checkbox-GT mit Textlayer-Abgleich.</figcaption></figure>
+    <figure><img src="images/wohngeld-after-p2.png" alt="Wohngeld Seite 2 Nachher-Overlay"><figcaption><strong>Nachher</strong> · run-20261204-combined-typefix2 · gleiche GT und gleicher Textlayer, andere Produktdetektionen.</figcaption></figure>
+  </div>
+  <details><summary>Auffällige GT-Quadrate dieser Seite (13)</summary><table class='defects'><thead><tr><th>GT-ID</th><th>Textlayer</th><th>Vorher-Label</th><th>Vorher</th><th>Nachher-Label</th><th>Nachher</th><th>Änderung</th></tr></thead><tbody><tr><td><code>c-p2-044</code></td><td>weiblich</td><td>männlich</td><td><span class='badge red'>rot</span></td><td>männlich</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p2-045</code></td><td>weiblich</td><td>|I männlich</td><td><span class='badge red'>rot</span></td><td>|I männlich</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p2-046</code></td><td>weiblich</td><td>männlich</td><td><span class='badge red'>rot</span></td><td>männlich</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p2-048</code></td><td>k.A.</td><td>kA.</td><td><span class='badge red'>rot</span></td><td>kA.</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p2-049</code></td><td>k.A.</td><td>kA.</td><td><span class='badge red'>rot</span></td><td>kA.</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p2-050</code></td><td>k.A.</td><td>kA.</td><td><span class='badge red'>rot</span></td><td>kA.</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p2-052</code></td><td>weiblich</td><td>|| männlich</td><td><span class='badge red'>rot</span></td><td>|| männlich</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p2-054</code></td><td>ja </td><td>bewilligt oder beantragt?</td><td><span class='badge red'>rot</span></td><td>ja</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p2-056</code></td><td>ja</td><td>ja</td><td><span class='badge green'>grün</span></td><td>ija</td><td><span class='badge red'>rot</span></td><td>green → red</td></tr><tr><td><code>c-p2-059</code></td><td>ja</td><td>Bei nicht nur vorübergehend getrennt …</td><td><span class='badge red'>rot</span></td><td>Bei nicht nur vorübergehend getrennt …</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p2-047</code></td><td>—</td><td>—</td><td><span class='badge yellow'>gelb</span></td><td>—</td><td><span class='badge yellow'>gelb</span></td><td>—</td></tr><tr><td><code>c-p2-057</code></td><td>—</td><td>—</td><td><span class='badge yellow'>gelb</span></td><td>—</td><td><span class='badge yellow'>gelb</span></td><td>—</td></tr><tr><td><code>c-p2-058</code></td><td>—</td><td>—</td><td><span class='badge yellow'>gelb</span></td><td>—</td><td><span class='badge yellow'>gelb</span></td><td>—</td></tr></tbody></table></details>
+</section>
+<section class="page">
+  <h3>Seite 3 <span class="muted">· GT 37 · Vorher 52 Detektionen (grün 30 · gelb 0 · rot 7 · blau 15) · Nachher 52 Detektionen (grün 30 · gelb 0 · rot 7 · blau 15)</span></h3>
+  <div class="pair">
+    <figure><img src="images/wohngeld-before-p3.png" alt="Wohngeld Seite 3 Vorher-Overlay"><figcaption><strong>Vorher</strong> · run-20261204-label-words-r2 · dünn blau = Detektion ohne Feld-GT; grün/gelb/rot = Checkbox-GT mit Textlayer-Abgleich.</figcaption></figure>
+    <figure><img src="images/wohngeld-after-p3.png" alt="Wohngeld Seite 3 Nachher-Overlay"><figcaption><strong>Nachher</strong> · run-20261204-combined-typefix2 · gleiche GT und gleicher Textlayer, andere Produktdetektionen.</figcaption></figure>
+  </div>
+  <details><summary>Auffällige GT-Quadrate dieser Seite (7)</summary><table class='defects'><thead><tr><th>GT-ID</th><th>Textlayer</th><th>Vorher-Label</th><th>Vorher</th><th>Nachher-Label</th><th>Nachher</th><th>Änderung</th></tr></thead><tbody><tr><td><code>c-p3-075</code></td><td>Ausbildungsgeld (SGB III)</td><td>Ausbildungsgeld (SGB II)</td><td><span class='badge red'>rot</span></td><td>Ausbildungsgeld (SGB II)</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p3-083</code></td><td>oder ist eine solche beantragt? (bitte an…</td><td>Übergangsgeld nach SGB VI&quot;</td><td><span class='badge red'>rot</span></td><td>Übergangsgeld nach SGB VI&quot;</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p3-084</code></td><td>Verletztengeld nach dem SGB VII*</td><td>Leistungen der Kinder- und Jugend- hi…</td><td><span class='badge red'>rot</span></td><td>Leistungen der Kinder- und Jugend- hi…</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p3-086</code></td><td>SGB VIII</td><td>Asylbewerberleistung</td><td><span class='badge red'>rot</span></td><td>Asylbewerberleistung</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p3-087</code></td><td>ja </td><td>ja</td><td><span class='badge red'>rot</span></td><td>ja</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p3-091</code></td><td>ja</td><td>Hat die verstorbene Person eine Trans…</td><td><span class='badge red'>rot</span></td><td>Hat die verstorbene Person eine Trans…</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p3-093</code></td><td>ja </td><td>Jja</td><td><span class='badge red'>rot</span></td><td>Jja</td><td><span class='badge red'>rot</span></td><td>—</td></tr></tbody></table></details>
+</section>
+<section class="page">
+  <h3>Seite 4 <span class="muted">· GT 42 · Vorher 76 Detektionen (grün 41 · gelb 0 · rot 1 · blau 34) · Nachher 82 Detektionen (grün 41 · gelb 1 · rot 0 · blau 40)</span></h3>
+  <div class="pair">
+    <figure><img src="images/wohngeld-before-p4.png" alt="Wohngeld Seite 4 Vorher-Overlay"><figcaption><strong>Vorher</strong> · run-20261204-label-words-r2 · dünn blau = Detektion ohne Feld-GT; grün/gelb/rot = Checkbox-GT mit Textlayer-Abgleich.</figcaption></figure>
+    <figure><img src="images/wohngeld-after-p4.png" alt="Wohngeld Seite 4 Nachher-Overlay"><figcaption><strong>Nachher</strong> · run-20261204-combined-typefix2 · gleiche GT und gleicher Textlayer, andere Produktdetektionen.</figcaption></figure>
+  </div>
+  <details><summary>Auffällige GT-Quadrate dieser Seite (1)</summary><table class='defects'><thead><tr><th>GT-ID</th><th>Textlayer</th><th>Vorher-Label</th><th>Vorher</th><th>Nachher-Label</th><th>Nachher</th><th>Änderung</th></tr></thead><tbody><tr><td><code>c-p4-128</code></td><td>ja</td><td>nein</td><td><span class='badge red'>rot</span></td><td>—</td><td><span class='badge yellow'>gelb</span></td><td>red → yellow</td></tr></tbody></table></details>
+</section>
+<section class="page">
+  <h3>Seite 5 <span class="muted">· GT 25 · Vorher 53 Detektionen (grün 24 · gelb 1 · rot 0 · blau 28) · Nachher 55 Detektionen (grün 24 · gelb 1 · rot 0 · blau 30)</span></h3>
+  <div class="pair">
+    <figure><img src="images/wohngeld-before-p5.png" alt="Wohngeld Seite 5 Vorher-Overlay"><figcaption><strong>Vorher</strong> · run-20261204-label-words-r2 · dünn blau = Detektion ohne Feld-GT; grün/gelb/rot = Checkbox-GT mit Textlayer-Abgleich.</figcaption></figure>
+    <figure><img src="images/wohngeld-after-p5.png" alt="Wohngeld Seite 5 Nachher-Overlay"><figcaption><strong>Nachher</strong> · run-20261204-combined-typefix2 · gleiche GT und gleicher Textlayer, andere Produktdetektionen.</figcaption></figure>
+  </div>
+  <details><summary>Auffällige GT-Quadrate dieser Seite (1)</summary><table class='defects'><thead><tr><th>GT-ID</th><th>Textlayer</th><th>Vorher-Label</th><th>Vorher</th><th>Nachher-Label</th><th>Nachher</th><th>Änderung</th></tr></thead><tbody><tr><td><code>c-p5-163</code></td><td>—</td><td>—</td><td><span class='badge yellow'>gelb</span></td><td>—</td><td><span class='badge yellow'>gelb</span></td><td>—</td></tr></tbody></table></details>
+</section>
+<section class="page">
+  <h3>Seite 6 <span class="muted">· GT 22 · Vorher 29 Detektionen (grün 16 · gelb 2 · rot 4 · blau 7) · Nachher 29 Detektionen (grün 16 · gelb 2 · rot 4 · blau 7)</span></h3>
+  <div class="pair">
+    <figure><img src="images/wohngeld-before-p6.png" alt="Wohngeld Seite 6 Vorher-Overlay"><figcaption><strong>Vorher</strong> · run-20261204-label-words-r2 · dünn blau = Detektion ohne Feld-GT; grün/gelb/rot = Checkbox-GT mit Textlayer-Abgleich.</figcaption></figure>
+    <figure><img src="images/wohngeld-after-p6.png" alt="Wohngeld Seite 6 Nachher-Overlay"><figcaption><strong>Nachher</strong> · run-20261204-combined-typefix2 · gleiche GT und gleicher Textlayer, andere Produktdetektionen.</figcaption></figure>
+  </div>
+  <details><summary>Auffällige GT-Quadrate dieser Seite (6)</summary><table class='defects'><thead><tr><th>GT-ID</th><th>Textlayer</th><th>Vorher-Label</th><th>Vorher</th><th>Nachher-Label</th><th>Nachher</th><th>Änderung</th></tr></thead><tbody><tr><td><code>c-p6-179</code></td><td>sonstige(r) Nutzungsberechtigte(r) (z. B.…</td><td>D sonstige(r) Nutzungsberechtigte(r) …</td><td><span class='badge red'>rot</span></td><td>D sonstige(r) Nutzungsberechtigte(r) …</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p6-180</code></td><td>Kosten für Heizung und Warmwasser</td><td>Kosten für Heizurng und Warmwasser</td><td><span class='badge red'>rot</span></td><td>Kosten für Heizurng und Warmwasser</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p6-182</code></td><td>Kosten der Haushaltsenergie (Strom-/Gasve…</td><td>Kostern der Haushaltsenergie (Strom-/…</td><td><span class='badge red'>rot</span></td><td>Kostern der Haushaltsenergie (Strom-/…</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p6-188</code></td><td>ja</td><td>vereinbart?ja</td><td><span class='badge red'>rot</span></td><td>vereinbart?ja</td><td><span class='badge red'>rot</span></td><td>—</td></tr><tr><td><code>c-p6-186</code></td><td>—</td><td>—</td><td><span class='badge yellow'>gelb</span></td><td>—</td><td><span class='badge yellow'>gelb</span></td><td>—</td></tr><tr><td><code>c-p6-189</code></td><td>—</td><td>—</td><td><span class='badge yellow'>gelb</span></td><td>—</td><td><span class='badge yellow'>gelb</span></td><td>—</td></tr></tbody></table></details>
+</section>
+<section class="page">
+  <h3>Seite 7 <span class="muted">· GT 10 · Vorher 14 Detektionen (grün 10 · gelb 0 · rot 0 · blau 4) · Nachher 19 Detektionen (grün 10 · gelb 0 · rot 0 · blau 9)</span></h3>
+  <div class="pair">
+    <figure><img src="images/wohngeld-before-p7.png" alt="Wohngeld Seite 7 Vorher-Overlay"><figcaption><strong>Vorher</strong> · run-20261204-label-words-r2 · dünn blau = Detektion ohne Feld-GT; grün/gelb/rot = Checkbox-GT mit Textlayer-Abgleich.</figcaption></figure>
+    <figure><img src="images/wohngeld-after-p7.png" alt="Wohngeld Seite 7 Nachher-Overlay"><figcaption><strong>Nachher</strong> · run-20261204-combined-typefix2 · gleiche GT und gleicher Textlayer, andere Produktdetektionen.</figcaption></figure>
+  </div>
+  <p class='ok'>Alle GT-Quadrate dieser Seite sind in beiden Läufen grün.</p>
+</section>
+<section class="page">
+  <h3>Seite 8 <span class="muted">· GT 0 · Vorher 6 Detektionen (grün 0 · gelb 0 · rot 0 · blau 6) · Nachher 6 Detektionen (grün 0 · gelb 0 · rot 0 · blau 6)</span></h3>
+  <div class="pair">
+    <figure><img src="images/wohngeld-before-p8.png" alt="Wohngeld Seite 8 Vorher-Overlay"><figcaption><strong>Vorher</strong> · run-20261204-label-words-r2 · dünn blau = Detektion ohne Feld-GT; grün/gelb/rot = Checkbox-GT mit Textlayer-Abgleich.</figcaption></figure>
+    <figure><img src="images/wohngeld-after-p8.png" alt="Wohngeld Seite 8 Nachher-Overlay"><figcaption><strong>Nachher</strong> · run-20261204-combined-typefix2 · gleiche GT und gleicher Textlayer, andere Produktdetektionen.</figcaption></figure>
+  </div>
+  <p class='ok'>Alle GT-Quadrate dieser Seite sind in beiden Läufen grün.</p>
+</section>
+
+<h2>Lauf-Provenienz</h2>
+<table><thead><tr><th>Feld</th><th>Vorher</th><th>Nachher</th></tr></thead><tbody>
+<tr><td>Run-Verzeichnis</td><td><code>reports/t403/run-20261204-label-words-r2</code></td><td><code>reports/t403/run-20261204-combined-typefix2</code></td></tr>
+<tr><td>Run-JSON SHA-256</td><td><code>fa340244c6b783cd2ff4e640278b99f5ef0fffc71949e376f086178d24bef5a2</code></td><td><code>b113ff82417ffaf7588f611874c9fcde70772de411d1dd08012ad7e729f26e0d</code></td></tr>
+<tr><td>Fixture-PDF SHA-256</td><td><code>57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463</code></td><td><code>57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463</code></td></tr>
+<tr><td>Generiert (UTC)</td><td>2026-12-04T12:55:14.081110Z</td><td>2026-12-04T20:19:16.588578Z</td></tr>
+<tr><td>Gerät</td><td>emulator-5554 · AVD T025_Pixel7_API35_KVM_20261115 · API 35</td><td>emulator-5554 · AVD T025_Pixel7_API35_KVM_20261115 · API 35</td></tr>
+<tr><td>TEST_EXIT / MARKERS_COMPLETE</td><td>0 / ja</td><td>0 / ja</td></tr>
+<tr><td>Scoring</td><td>SCORING_EXIT 1 · verdict FAIL</td><td>SCORING_EXIT 1 · verdict FAIL</td></tr>
+<tr><td>Evidenzklasse</td><td>EMULATOR</td><td>EMULATOR</td></tr>
+</tbody></table>
+<p class="muted"><strong>Kein Live-Emulator-Screenshot aufgenommen.</strong> Dieses Paket enthält keine
+Gerätefotos und keine Bildschirmaufnahmen. Alle Bilder sind deterministische PDF-Overlays der
+Originalseiten. In diesem Paket wurde kein Flutter-, Emulator- oder Gerätelauf gestartet.</p>
+
+<h2>Evidenz und Prüfungen</h2>
+<div class="cols">
+<div><h3>Ausgeführt</h3><ul>
+<li>Checkbox-GT v2 (202 Quadrate) gegen beide Läufe, IoU ≥ 0,5; 202/202 Treffer in beiden Läufen.</li>
+<li>Labelabgleich mit <code>pdftotext -bbox-layout</code> und den Regeln des offiziellen Scorers; Zähler decken sich für beide Läufe mit <code>wohngeld-qualification.json</code>.</li>
+<li>Originalseiten beider Läufe mit <code>pdftoppm</code> 150 dpi gerendert; Overlays deterministisch mit Pillow.</li>
+<li><code>summary.pdf</code> mit reportlab erzeugt, <code>pdfinfo</code> prüft ≤ 2 Seiten.</li>
+<li>Zwei Generatorläufe byte-identisch; SHA-256 aller Artefakte im Manifest.</li>
+<li>HTML ohne <code>&lt;script&gt;</code>, ohne Server, alle Bildpfade relativ und vorhanden.</li>
+</ul></div>
+<div><h3>NICHT ausgeführt (NOT_RUN)</h3><ul>
+<li>Keine Flutter-Unit-/Integrationstests in diesem Paket.</li>
+<li>Kein Emulator- oder Endgerätelauf; kein Live-Screenshot.</li>
+<li>Keine Wiederholungsmessung der beiden Läufe.</li>
+<li>Kein Produktlauf für Bafög oder eine dritte Familie.</li>
+<li>Keine Neuberechnung von OCR oder Export.</li>
+<li>Keine unabhängige menschliche Sichtprüfung.</li>
+</ul></div>
+</div>
+
+<h3>Grenzen dieser Evidenz</h3>
+<ul>
+<li>Checkbox-GT v2 enthält nur Quadrate, keine Feldlabels. Label-Korrektheit wird gegen den PDF-Textlayer geprüft, nicht gegen gespeicherte Feldlabels.</li>
+<li>Nicht-Checkbox-Detektionen haben keine unabhängige Feld-GT. Sie bleiben blau und sind <strong>unverifiziert</strong>, auch wenn ihr Label zum Textlayer passt.</li>
+<li>Ein Checkbox-Treffer ohne Label ist gelb und unverifiziert; das betrifft 7 (vorher) bzw. 8 (nachher) der 202 Checkbox-GT-Quadrate.</li>
+<li>Die Label-Genauigkeit ist ein Textlayer-Abgleich, keine menschliche Feldprüfung. Ein grünes Quadrat heißt nur: Checkbox erkannt und Labeltext stimmt mit dem Textlayer überein.</li>
+<li>Die beiden Läufe sind unterschiedliche Produktstände auf demselben Fixture. Ein Kausalzusammenhang mit einzelnen Commits wird hier nicht behauptet.</li>
+</ul>
+
+<h2>Produktreife</h2>
+<p><strong>Checkbox-Erkennung und Export sind belastbar und stabil:</strong> 202/202 Checkbox-GT-Quadrate
+bei IoU ≥ 0,5 in beiden Läufen, Precision 1.000, CER 1.39 %, 8 Seiten Export
+verifiziert in beiden Läufen. <strong>Die automatische Labelzuordnung bleibt nicht produktionsreif:</strong>
+65.69 % statt 90 %, und 33 von 202
+gematchten Checkbox-Feldern tragen ein Label, das dem Textlayer widerspricht (vorher 32).
+Der Gesamttrend ist leicht positiv (+1.67 Punkte), aber zwei Checkbox-Labels
+verschlechtern sich durch OCR-Fehler. Textfelder bleiben ohne unabhängige GT unverifiziert und dürfen
+nicht als grün gelesen werden. Freigabe nur mit manueller Prüfung.</p>
+
+<footer>FEX-DE-VISUAL-REFRESH · 2026-12-04 · Manifest mit SHA-256: <code>manifest.json</code> ·
+generiert von <code>generate.py</code> · keine Produktcode-Änderung · Fixture-PDF bleibt host-lokal
+und ist nicht eingecheckt · Branch <code>fex-de-visual-refresh</code> · Basis <code>f596813</code></footer>
+</main></body></html>

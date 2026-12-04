@@ -1,0 +1,1096 @@
+{
+  "schemaVersion": 2,
+  "task": "FEX-DE-VISUAL-REFRESH",
+  "package": "reports/fex-de/handoff/2026-12-04-combined",
+  "date": "2026-12-04",
+  "branch": "fex-de-visual-refresh",
+  "commit": "f596813f337f6b958d31e61f9cedd6697aec9b4e",
+  "commitNote": "Base commit of the worktree (main f596813, merge of fex-de-combined-typefix). The package commit that adds these files comes after generation and is recorded in reports/recognition-optimizer/FEX-DE-VISUAL-REFRESH.json.",
+  "benchmark": {
+    "benchmarkId": "wohngeld-mz-2023",
+    "suiteId": "wohngeld-mz-2023",
+    "scorer": "tools/metrics/wohngeld_qualification.dart",
+    "checkboxGt": "repo/specs/001-scanned-form-workflow/reports/artifacts/2026-12-03-t403-gt-v2/checkbox-gt-v2-corrected.json",
+    "checkboxGtSquares": 202,
+    "labelAssociation": "pdftotext -bbox-layout, nearest line <= 140 pt, fold(ä/ö/ü/ß), equality/containment, adjacent-line join",
+    "thresholds": {
+      "minLabelAccuracy": 0.9,
+      "minLabelCoverage": 0.8,
+      "minCheckboxRecall": 0.95,
+      "minCheckboxPrecision": 0.95,
+      "maxTypeMismatchRate": 0.05,
+      "maxCer": 0.12
+    },
+    "pdftotextVersion": "26.10.0"
+  },
+  "fixture": {
+    "sha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463",
+    "path": "reports/t403/run-20261204-combined-typefix2/Wohngeldantrag.pdf",
+    "acroFormFields": 0,
+    "pageCount": 8,
+    "bytes": 525339,
+    "sameFileInBothRuns": true
+  },
+  "runs": {
+    "before": {
+      "runId": "run-20261204-label-words-r2",
+      "dir": "reports/t403/run-20261204-label-words-r2",
+      "evidenceClass": "EMULATOR",
+      "engine": "mlkit-latin-bundled-v1",
+      "device": "sdk_gphone64_x86_64-userdebug 15 AE3A.240806.043 12960925 dev-keys",
+      "generatedAtUtc": "2026-12-04T12:55:14.081110Z",
+      "testExit": 0,
+      "markersComplete": true,
+      "scoringExit": 1,
+      "runJson": {
+        "path": "reports/t403/run-20261204-label-words-r2/wohngeld-run.json",
+        "sha256": "fa340244c6b783cd2ff4e640278b99f5ef0fffc71949e376f086178d24bef5a2",
+        "bytes": 233907
+      },
+      "qualification": {
+        "path": "reports/t403/run-20261204-label-words-r2/wohngeld-qualification.json",
+        "sha256": "ce0adf9d46e013434027aef33afee3d42e8f0b56b953cebe7e208fe93c689880",
+        "bytes": 11774
+      },
+      "fixture": {
+        "path": "reports/t403/run-20261204-label-words-r2/Wohngeldantrag.pdf",
+        "sha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463",
+        "bytes": 525339,
+        "pageCount": 8
+      },
+      "markerSequence": {
+        "path": "reports/t403/run-20261204-label-words-r2/marker-sequence.txt",
+        "sha256": "c0fe65ac974c366ca44670790b20a78244bccdcaf0fa345e94cfe61a18820f4c"
+      },
+      "official": {
+        "verdict": "FAIL",
+        "evidenceClass": "EMULATOR",
+        "suggestions": 337,
+        "labeled": 289,
+        "labelAccuracy": 0.6401384083044983,
+        "labelCoverage": 0.857566765578635,
+        "labelMatched": 185,
+        "labelMismatched": 104,
+        "labelNoSource": 0,
+        "checkboxGroundTruth": 202,
+        "checkboxTp": 202,
+        "checkboxFn": 0,
+        "checkboxFp": 0,
+        "checkboxRecall": 1.0,
+        "checkboxPrecision": 1.0,
+        "typeStrong": 142,
+        "typeMismatches": 1,
+        "typeMismatchRate": 0.007042253521126761,
+        "typeCounts": {
+          "text": 76,
+          "checkbox": 202,
+          "multiline": 38,
+          "date": 10,
+          "number": 8,
+          "signature": 3
+        },
+        "cer": 0.01386748844375963,
+        "exportVerified": true,
+        "exportPages": 8,
+        "exportSha256": "5384a2edd12ecb87175316c28c6ee291fb08deb5a7f6a25e4000bd8476b6f16c",
+        "failures": [
+          "label accuracy 0.640 below 0.9"
+        ],
+        "violations": [],
+        "classes": {
+          "text": {
+            "suggestions": 76,
+            "labeled": 35,
+            "coverage": 0.4605263157894737,
+            "accuracy": 0.22857142857142856,
+            "matched": 8,
+            "mismatched": 27
+          },
+          "number": {
+            "suggestions": 8,
+            "labeled": 8,
+            "coverage": 1.0,
+            "accuracy": 0.0,
+            "matched": 0,
+            "mismatched": 8
+          },
+          "date": {
+            "suggestions": 10,
+            "labeled": 10,
+            "coverage": 1.0,
+            "accuracy": 0.0,
+            "matched": 0,
+            "mismatched": 10
+          },
+          "checkbox": {
+            "suggestions": 202,
+            "labeled": 195,
+            "coverage": 0.9653465346534653,
+            "accuracy": 0.8358974358974359,
+            "matched": 163,
+            "mismatched": 32
+          },
+          "multiline": {
+            "suggestions": 38,
+            "labeled": 38,
+            "coverage": 1.0,
+            "accuracy": 0.2894736842105263,
+            "matched": 11,
+            "mismatched": 27
+          },
+          "signature": {
+            "suggestions": 3,
+            "labeled": 3,
+            "coverage": 1.0,
+            "accuracy": 1.0,
+            "matched": 3,
+            "mismatched": 0
+          }
+        }
+      }
+    },
+    "after": {
+      "runId": "run-20261204-combined-typefix2",
+      "dir": "reports/t403/run-20261204-combined-typefix2",
+      "evidenceClass": "EMULATOR",
+      "engine": "mlkit-latin-bundled-v1",
+      "device": "sdk_gphone64_x86_64-userdebug 15 AE3A.240806.043 12960925 dev-keys",
+      "generatedAtUtc": "2026-12-04T20:19:16.588578Z",
+      "testExit": 0,
+      "markersComplete": true,
+      "scoringExit": 1,
+      "runJson": {
+        "path": "reports/t403/run-20261204-combined-typefix2/wohngeld-run.json",
+        "sha256": "b113ff82417ffaf7588f611874c9fcde70772de411d1dd08012ad7e729f26e0d",
+        "bytes": 250674
+      },
+      "qualification": {
+        "path": "reports/t403/run-20261204-combined-typefix2/wohngeld-qualification.json",
+        "sha256": "29f252e84d75b68eff7b548b50b40dcaf711a69f4041b22e4d56e11e8a10f18d",
+        "bytes": 11759
+      },
+      "fixture": {
+        "path": "reports/t403/run-20261204-combined-typefix2/Wohngeldantrag.pdf",
+        "sha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463",
+        "bytes": 525339,
+        "pageCount": 8
+      },
+      "markerSequence": {
+        "path": "reports/t403/run-20261204-combined-typefix2/marker-sequence.txt",
+        "sha256": "081dda8c40259b5ee60f04b305a4400a87ab38e3ec3d3e15258a0aa0f286ca91"
+      },
+      "official": {
+        "verdict": "FAIL",
+        "evidenceClass": "EMULATOR",
+        "suggestions": 361,
+        "labeled": 306,
+        "labelAccuracy": 0.6568627450980392,
+        "labelCoverage": 0.8476454293628809,
+        "labelMatched": 201,
+        "labelMismatched": 105,
+        "labelNoSource": 0,
+        "checkboxGroundTruth": 202,
+        "checkboxTp": 202,
+        "checkboxFn": 0,
+        "checkboxFp": 0,
+        "checkboxRecall": 1.0,
+        "checkboxPrecision": 1.0,
+        "typeStrong": 139,
+        "typeMismatches": 1,
+        "typeMismatchRate": 0.007194244604316547,
+        "typeCounts": {
+          "text": 79,
+          "checkbox": 202,
+          "multiline": 61,
+          "date": 11,
+          "number": 5,
+          "signature": 3
+        },
+        "cer": 0.01386748844375963,
+        "exportVerified": true,
+        "exportPages": 8,
+        "exportSha256": "7a6073ab0384d53e8482f2fc3139a76d9844f105b8a0c315f12c9f1052c7d263",
+        "failures": [
+          "label accuracy 0.657 below 0.9"
+        ],
+        "violations": [],
+        "classes": {
+          "text": {
+            "suggestions": 79,
+            "labeled": 32,
+            "coverage": 0.4050632911392405,
+            "accuracy": 0.3125,
+            "matched": 10,
+            "mismatched": 22
+          },
+          "number": {
+            "suggestions": 5,
+            "labeled": 5,
+            "coverage": 1.0,
+            "accuracy": 0.6,
+            "matched": 3,
+            "mismatched": 2
+          },
+          "date": {
+            "suggestions": 11,
+            "labeled": 11,
+            "coverage": 1.0,
+            "accuracy": 0.09090909090909091,
+            "matched": 1,
+            "mismatched": 10
+          },
+          "checkbox": {
+            "suggestions": 202,
+            "labeled": 194,
+            "coverage": 0.9603960396039604,
+            "accuracy": 0.8298969072164949,
+            "matched": 161,
+            "mismatched": 33
+          },
+          "multiline": {
+            "suggestions": 61,
+            "labeled": 61,
+            "coverage": 1.0,
+            "accuracy": 0.3770491803278688,
+            "matched": 23,
+            "mismatched": 38
+          },
+          "signature": {
+            "suggestions": 3,
+            "labeled": 3,
+            "coverage": 1.0,
+            "accuracy": 1.0,
+            "matched": 3,
+            "mismatched": 0
+          }
+        }
+      }
+    }
+  },
+  "comparison": {
+    "before": {
+      "verdict": "FAIL",
+      "evidenceClass": "EMULATOR",
+      "suggestions": 337,
+      "labeled": 289,
+      "labelAccuracy": 0.6401384083044983,
+      "labelCoverage": 0.857566765578635,
+      "labelMatched": 185,
+      "labelMismatched": 104,
+      "labelNoSource": 0,
+      "checkboxGroundTruth": 202,
+      "checkboxTp": 202,
+      "checkboxFn": 0,
+      "checkboxFp": 0,
+      "checkboxRecall": 1.0,
+      "checkboxPrecision": 1.0,
+      "typeStrong": 142,
+      "typeMismatches": 1,
+      "typeMismatchRate": 0.007042253521126761,
+      "typeCounts": {
+        "text": 76,
+        "checkbox": 202,
+        "multiline": 38,
+        "date": 10,
+        "number": 8,
+        "signature": 3
+      },
+      "cer": 0.01386748844375963,
+      "exportVerified": true,
+      "exportPages": 8,
+      "exportSha256": "5384a2edd12ecb87175316c28c6ee291fb08deb5a7f6a25e4000bd8476b6f16c",
+      "failures": [
+        "label accuracy 0.640 below 0.9"
+      ],
+      "violations": [],
+      "classes": {
+        "text": {
+          "suggestions": 76,
+          "labeled": 35,
+          "coverage": 0.4605263157894737,
+          "accuracy": 0.22857142857142856,
+          "matched": 8,
+          "mismatched": 27
+        },
+        "number": {
+          "suggestions": 8,
+          "labeled": 8,
+          "coverage": 1.0,
+          "accuracy": 0.0,
+          "matched": 0,
+          "mismatched": 8
+        },
+        "date": {
+          "suggestions": 10,
+          "labeled": 10,
+          "coverage": 1.0,
+          "accuracy": 0.0,
+          "matched": 0,
+          "mismatched": 10
+        },
+        "checkbox": {
+          "suggestions": 202,
+          "labeled": 195,
+          "coverage": 0.9653465346534653,
+          "accuracy": 0.8358974358974359,
+          "matched": 163,
+          "mismatched": 32
+        },
+        "multiline": {
+          "suggestions": 38,
+          "labeled": 38,
+          "coverage": 1.0,
+          "accuracy": 0.2894736842105263,
+          "matched": 11,
+          "mismatched": 27
+        },
+        "signature": {
+          "suggestions": 3,
+          "labeled": 3,
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "matched": 3,
+          "mismatched": 0
+        }
+      }
+    },
+    "after": {
+      "verdict": "FAIL",
+      "evidenceClass": "EMULATOR",
+      "suggestions": 361,
+      "labeled": 306,
+      "labelAccuracy": 0.6568627450980392,
+      "labelCoverage": 0.8476454293628809,
+      "labelMatched": 201,
+      "labelMismatched": 105,
+      "labelNoSource": 0,
+      "checkboxGroundTruth": 202,
+      "checkboxTp": 202,
+      "checkboxFn": 0,
+      "checkboxFp": 0,
+      "checkboxRecall": 1.0,
+      "checkboxPrecision": 1.0,
+      "typeStrong": 139,
+      "typeMismatches": 1,
+      "typeMismatchRate": 0.007194244604316547,
+      "typeCounts": {
+        "text": 79,
+        "checkbox": 202,
+        "multiline": 61,
+        "date": 11,
+        "number": 5,
+        "signature": 3
+      },
+      "cer": 0.01386748844375963,
+      "exportVerified": true,
+      "exportPages": 8,
+      "exportSha256": "7a6073ab0384d53e8482f2fc3139a76d9844f105b8a0c315f12c9f1052c7d263",
+      "failures": [
+        "label accuracy 0.657 below 0.9"
+      ],
+      "violations": [],
+      "classes": {
+        "text": {
+          "suggestions": 79,
+          "labeled": 32,
+          "coverage": 0.4050632911392405,
+          "accuracy": 0.3125,
+          "matched": 10,
+          "mismatched": 22
+        },
+        "number": {
+          "suggestions": 5,
+          "labeled": 5,
+          "coverage": 1.0,
+          "accuracy": 0.6,
+          "matched": 3,
+          "mismatched": 2
+        },
+        "date": {
+          "suggestions": 11,
+          "labeled": 11,
+          "coverage": 1.0,
+          "accuracy": 0.09090909090909091,
+          "matched": 1,
+          "mismatched": 10
+        },
+        "checkbox": {
+          "suggestions": 202,
+          "labeled": 194,
+          "coverage": 0.9603960396039604,
+          "accuracy": 0.8298969072164949,
+          "matched": 161,
+          "mismatched": 33
+        },
+        "multiline": {
+          "suggestions": 61,
+          "labeled": 61,
+          "coverage": 1.0,
+          "accuracy": 0.3770491803278688,
+          "matched": 23,
+          "mismatched": 38
+        },
+        "signature": {
+          "suggestions": 3,
+          "labeled": 3,
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "matched": 3,
+          "mismatched": 0
+        }
+      }
+    },
+    "delta": {
+      "accuracyPp": 1.6724336793540906,
+      "coveragePp": -0.9921336215754084,
+      "matched": 16,
+      "mismatched": 1,
+      "suggestions": 24,
+      "labeled": 17,
+      "checkboxTp": 0,
+      "checkboxFn": 0,
+      "checkboxFp": 0
+    },
+    "note": "Both runs consumed the same fixture and were scored with the same thresholds. Only context; no causal claim per commit."
+  },
+  "visual": {
+    "before": {
+      "gtCheckboxes": 202,
+      "detections": 337,
+      "checkboxDetections": 202,
+      "nonCheckboxDetections": 135,
+      "matchedGt": 202,
+      "green": 163,
+      "yellow": 7,
+      "red": 32,
+      "redMissing": 0,
+      "redLabel": 32,
+      "blue": 135,
+      "labelMatched": 185,
+      "labelMismatched": 104,
+      "labelNoSource": 0,
+      "labelNotLabeled": 48,
+      "checkboxNoLabel": 7,
+      "labeled": 289
+    },
+    "after": {
+      "gtCheckboxes": 202,
+      "detections": 361,
+      "checkboxDetections": 202,
+      "nonCheckboxDetections": 159,
+      "matchedGt": 202,
+      "green": 161,
+      "yellow": 8,
+      "red": 33,
+      "redMissing": 0,
+      "redLabel": 33,
+      "blue": 159,
+      "labelMatched": 201,
+      "labelMismatched": 105,
+      "labelNoSource": 0,
+      "labelNotLabeled": 55,
+      "checkboxNoLabel": 8,
+      "labeled": 306
+    },
+    "checkboxStatusChanges": [
+      {
+        "gtId": "c-p1-015",
+        "page": 1,
+        "textLayer": "Student/in oder Auszubildende/r",
+        "beforeStatus": "red",
+        "afterStatus": "red",
+        "beforeLabel": "studentin oder Auszubildendelr Derzeit ausgeübte Tätigkeit",
+        "afterLabel": "studentin oder Auszubildendelr",
+        "change": "red → red"
+      },
+      {
+        "gtId": "c-p1-020",
+        "page": 1,
+        "textLayer": "ja",
+        "beforeStatus": "red",
+        "afterStatus": "red",
+        "beforeLabel": "bewilligt oder beantragt?",
+        "afterLabel": "Wurde hierfür Wohngeld bewilligt oder beantragt?",
+        "change": "red → red"
+      },
+      {
+        "gtId": "c-p1-026",
+        "page": 1,
+        "textLayer": "ja",
+        "beforeStatus": "green",
+        "afterStatus": "red",
+        "beforeLabel": "ja",
+        "afterLabel": "ia",
+        "change": "green → red"
+      },
+      {
+        "gtId": "c-p2-040",
+        "page": 2,
+        "textLayer": "weiblich",
+        "beforeStatus": "green",
+        "afterStatus": "green",
+        "beforeLabel": "weiblich divers OkA.",
+        "afterLabel": "weiblich",
+        "change": "green → green"
+      },
+      {
+        "gtId": "c-p2-054",
+        "page": 2,
+        "textLayer": "ja ",
+        "beforeStatus": "red",
+        "afterStatus": "red",
+        "beforeLabel": "bewilligt oder beantragt?",
+        "afterLabel": "ja",
+        "change": "red → red"
+      },
+      {
+        "gtId": "c-p2-056",
+        "page": 2,
+        "textLayer": "ja",
+        "beforeStatus": "green",
+        "afterStatus": "red",
+        "beforeLabel": "ja",
+        "afterLabel": "ija",
+        "change": "green → red"
+      },
+      {
+        "gtId": "c-p4-128",
+        "page": 4,
+        "textLayer": "ja",
+        "beforeStatus": "red",
+        "afterStatus": "yellow",
+        "beforeLabel": "nein",
+        "afterLabel": null,
+        "change": "red → yellow"
+      },
+      {
+        "gtId": "c-p5-153",
+        "page": 5,
+        "textLayer": "in teilstationärer Pflege",
+        "beforeStatus": "green",
+        "afterStatus": "green",
+        "beforeLabel": "in teilstationärer Pflege",
+        "afterLabel": "Din teilstationärer Pflege",
+        "change": "green → green"
+      },
+      {
+        "gtId": "c-p5-162",
+        "page": 5,
+        "textLayer": "entschädigungsgesetzes",
+        "beforeStatus": "green",
+        "afterStatus": "green",
+        "beforeLabel": "entschädigungsgesetzes",
+        "afterLabel": "Verfolgung oder ihnen GIleichgestellte im Sinne des Bundesentschädigungsgesetzes",
+        "change": "green → green"
+      }
+    ],
+    "checkboxStatusChangeCounts": {
+      "red → red": 3,
+      "green → red": 2,
+      "green → green": 3,
+      "red → yellow": 1
+    }
+  },
+  "pageMetrics": {
+    "before": [
+      {
+        "page": 1,
+        "gt": 34,
+        "detections": 37,
+        "green": 22,
+        "yellow": 1,
+        "red": 11,
+        "missing": 0,
+        "redLabel": 11,
+        "blue": 3
+      },
+      {
+        "page": 2,
+        "gt": 32,
+        "detections": 70,
+        "green": 20,
+        "yellow": 3,
+        "red": 9,
+        "missing": 0,
+        "redLabel": 9,
+        "blue": 38
+      },
+      {
+        "page": 3,
+        "gt": 37,
+        "detections": 52,
+        "green": 30,
+        "yellow": 0,
+        "red": 7,
+        "missing": 0,
+        "redLabel": 7,
+        "blue": 15
+      },
+      {
+        "page": 4,
+        "gt": 42,
+        "detections": 76,
+        "green": 41,
+        "yellow": 0,
+        "red": 1,
+        "missing": 0,
+        "redLabel": 1,
+        "blue": 34
+      },
+      {
+        "page": 5,
+        "gt": 25,
+        "detections": 53,
+        "green": 24,
+        "yellow": 1,
+        "red": 0,
+        "missing": 0,
+        "redLabel": 0,
+        "blue": 28
+      },
+      {
+        "page": 6,
+        "gt": 22,
+        "detections": 29,
+        "green": 16,
+        "yellow": 2,
+        "red": 4,
+        "missing": 0,
+        "redLabel": 4,
+        "blue": 7
+      },
+      {
+        "page": 7,
+        "gt": 10,
+        "detections": 14,
+        "green": 10,
+        "yellow": 0,
+        "red": 0,
+        "missing": 0,
+        "redLabel": 0,
+        "blue": 4
+      },
+      {
+        "page": 8,
+        "gt": 0,
+        "detections": 6,
+        "green": 0,
+        "yellow": 0,
+        "red": 0,
+        "missing": 0,
+        "redLabel": 0,
+        "blue": 6
+      }
+    ],
+    "after": [
+      {
+        "page": 1,
+        "gt": 34,
+        "detections": 41,
+        "green": 21,
+        "yellow": 1,
+        "red": 12,
+        "missing": 0,
+        "redLabel": 12,
+        "blue": 7
+      },
+      {
+        "page": 2,
+        "gt": 32,
+        "detections": 77,
+        "green": 19,
+        "yellow": 3,
+        "red": 10,
+        "missing": 0,
+        "redLabel": 10,
+        "blue": 45
+      },
+      {
+        "page": 3,
+        "gt": 37,
+        "detections": 52,
+        "green": 30,
+        "yellow": 0,
+        "red": 7,
+        "missing": 0,
+        "redLabel": 7,
+        "blue": 15
+      },
+      {
+        "page": 4,
+        "gt": 42,
+        "detections": 82,
+        "green": 41,
+        "yellow": 1,
+        "red": 0,
+        "missing": 0,
+        "redLabel": 0,
+        "blue": 40
+      },
+      {
+        "page": 5,
+        "gt": 25,
+        "detections": 55,
+        "green": 24,
+        "yellow": 1,
+        "red": 0,
+        "missing": 0,
+        "redLabel": 0,
+        "blue": 30
+      },
+      {
+        "page": 6,
+        "gt": 22,
+        "detections": 29,
+        "green": 16,
+        "yellow": 2,
+        "red": 4,
+        "missing": 0,
+        "redLabel": 4,
+        "blue": 7
+      },
+      {
+        "page": 7,
+        "gt": 10,
+        "detections": 19,
+        "green": 10,
+        "yellow": 0,
+        "red": 0,
+        "missing": 0,
+        "redLabel": 0,
+        "blue": 9
+      },
+      {
+        "page": 8,
+        "gt": 0,
+        "detections": 6,
+        "green": 0,
+        "yellow": 0,
+        "red": 0,
+        "missing": 0,
+        "redLabel": 0,
+        "blue": 6
+      }
+    ]
+  },
+  "colorRules": {
+    "green": "checkbox matched at IoU >= 0.5 and label agrees with the PDF text layer",
+    "red": "GT checkbox missing, or matched detection label disagrees with the PDF text layer",
+    "yellow": "checkbox matched, but label has no text-layer source or no label at all; label unverified",
+    "blue": "detected boundary without independent field GT; neutral, never a success claim",
+    "noColourWithoutGroundTruth": true,
+    "nonCheckboxFields": "No independent field GT in this benchmark; always blue and unverified, even when the label matches the text layer."
+  },
+  "status": {
+    "wohngeld": "RENDERED_BEFORE_AFTER_GT_COMPARISON",
+    "labelGate": "FAIL",
+    "productMaturity": "NOT_RELEASE_READY_LABELS",
+    "bafoeg": "NOT_IN_SCOPE"
+  },
+  "provenance": {
+    "evidenceClass": "EMULATOR",
+    "deviceSerial": "emulator-5554",
+    "avd": "T025_Pixel7_API35_KVM_20261115",
+    "api": 35,
+    "beforeRunDir": "reports/t403/run-20261204-label-words-r2",
+    "afterRunDir": "reports/t403/run-20261204-combined-typefix2",
+    "beforeTestExit": 0,
+    "afterTestExit": 0,
+    "beforeMarkersComplete": true,
+    "afterMarkersComplete": true,
+    "beforeScoringExit": 1,
+    "afterScoringExit": 1,
+    "noLiveEmulatorScreenshot": true,
+    "screenshotNote": "No live emulator screenshot or device photo was captured. All images are deterministic PDF overlays rendered with pdftoppm from the run PDFs, not screen captures.",
+    "noFlutterOrEmulatorRunInThisPackage": true
+  },
+  "testsExecuted": [
+    "Loaded both run JSONs: run-20261204-label-words-r2 (337 suggestions) and run-20261204-combined-typefix2 (361 suggestions)",
+    "Checkbox GT v2 (202 squares) vs checkbox detections at IoU >= 0.5 for both runs",
+    "Official scorer label association recomputed from pdftotext -bbox-layout on the exact fixture for both runs",
+    "Recomputed label counts match qualification JSON: before 185/104/0, after 201/105/0",
+    "pdftoppm 150 dpi rendering of both run PDFs; the two PDFs are byte-identical",
+    "Pillow overlay generation and PNG hashing for 16 images",
+    "reportlab summary PDF with invariant=1; pdfinfo page count <= 2",
+    "Static HTML check: no script tag, no server, all 16 image links resolve",
+    "SHA-256 for every artifact and input; two consecutive generator runs compared byte-for-byte"
+  ],
+  "testsNotRun": [
+    "Flutter unit/integration test suites",
+    "Emulator or device run; no live screenshot",
+    "Repeat E2E measurement of either run",
+    "Product run for bafoeg/buergergeld/rente",
+    "OCR or export recalculation",
+    "Independent human visual review"
+  ],
+  "openDefects": [
+    "Official label gate FAIL: after 0.656863 < 0.90",
+    "Label accuracy improved only 1.67 points (0.6401 -> 0.6569)",
+    "Coverage fell -0.99 points (0.8576 -> 0.8476) while suggestions grew by 24",
+    "33 of 202 matched checkbox squares carry a label that disagrees with the PDF text layer (before 32)",
+    "Two checkbox GT squares regress green -> red because OCR reads 'ja' as 'ia' respectively 'ija'",
+    "8 matched checkbox squares are yellow because the detection has no label or no text-layer source (before 7)",
+    "159 detections are non-checkbox fields with no independent field GT; they stay blue and unverified",
+    "Only one run per product state; no repeat measurement"
+  ],
+  "blockers": [
+    "No independent field GT for text/date/number/multiline/signature; these detections cannot be coloured green.",
+    "Bafoeg and other families are out of scope for this package.",
+    "No repeat measurement; no Flutter suite or emulator run was executed for this package.",
+    "No live emulator screenshot was captured; provenance rests on run markers and hashed artefacts."
+  ],
+  "checks": {
+    "htmlNoScript": true,
+    "htmlOpensWithoutServer": true,
+    "pdfMagicHeader": true,
+    "pdfPageCount": 2,
+    "pdfPageCountWithinTwo": true,
+    "imageCount": 16,
+    "allImageLinksResolve": true,
+    "allArtifactsHashed": true,
+    "officialRecomputedMatchesQualification": true,
+    "exactFixtureHash": true,
+    "sameFixtureBothRuns": true,
+    "checkboxTpBothRuns": true,
+    "labelCountsBothRunsMatch": true,
+    "noLiveEmulatorScreenshot": true,
+    "formPdfNotCommitted": true
+  },
+  "productMaturity": "Checkbox detection and export are credible and stable across both runs (202/202 GT squares at IoU >= 0.5, precision 1.000, CER 1.39%, 8-page export verified in both). Automatic label assignment is not production-ready: official label accuracy 65.69% against 90%, and 33 matched checkbox fields carry a label that contradicts the PDF text layer. The overall trend is slightly positive (+1.67 points), but two checkbox labels regress through OCR errors. Text fields remain unverified because this GT has no independent field labels.",
+  "pdfPolicy": {
+    "formPdfCommitted": false,
+    "note": "The fixture and export PDFs stay host-local and are not committed. summary.pdf is a generated report artifact, not a form PDF."
+  },
+  "determinism": {
+    "method": "Two consecutive generator runs, file-by-file SHA-256 comparison over index.html, manifest.json, summary.pdf and all images.",
+    "verified": true
+  },
+  "inputs": [
+    {
+      "role": "before run JSON",
+      "path": "reports/t403/run-20261204-label-words-r2/wohngeld-run.json",
+      "sha256": "fa340244c6b783cd2ff4e640278b99f5ef0fffc71949e376f086178d24bef5a2",
+      "bytes": 233907
+    },
+    {
+      "role": "before official T403 qualification",
+      "path": "reports/t403/run-20261204-label-words-r2/wohngeld-qualification.json",
+      "sha256": "ce0adf9d46e013434027aef33afee3d42e8f0b56b953cebe7e208fe93c689880",
+      "bytes": 11774
+    },
+    {
+      "role": "fixture PDF consumed by the before run (host-local, not committed)",
+      "path": "reports/t403/run-20261204-label-words-r2/Wohngeldantrag.pdf",
+      "sha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463",
+      "bytes": 525339
+    },
+    {
+      "role": "before run marker sequence",
+      "path": "reports/t403/run-20261204-label-words-r2/marker-sequence.txt",
+      "sha256": "c0fe65ac974c366ca44670790b20a78244bccdcaf0fa345e94cfe61a18820f4c",
+      "bytes": 415
+    },
+    {
+      "role": "after run JSON",
+      "path": "reports/t403/run-20261204-combined-typefix2/wohngeld-run.json",
+      "sha256": "b113ff82417ffaf7588f611874c9fcde70772de411d1dd08012ad7e729f26e0d",
+      "bytes": 250674
+    },
+    {
+      "role": "after official T403 qualification",
+      "path": "reports/t403/run-20261204-combined-typefix2/wohngeld-qualification.json",
+      "sha256": "29f252e84d75b68eff7b548b50b40dcaf711a69f4041b22e4d56e11e8a10f18d",
+      "bytes": 11759
+    },
+    {
+      "role": "fixture PDF consumed by the after run (host-local, not committed)",
+      "path": "reports/t403/run-20261204-combined-typefix2/Wohngeldantrag.pdf",
+      "sha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463",
+      "bytes": 525339
+    },
+    {
+      "role": "after run marker sequence",
+      "path": "reports/t403/run-20261204-combined-typefix2/marker-sequence.txt",
+      "sha256": "081dda8c40259b5ee60f04b305a4400a87ab38e3ec3d3e15258a0aa0f286ca91",
+      "bytes": 415
+    },
+    {
+      "role": "T403 checkbox GT v2 corrected (202 squares)",
+      "path": "repo/specs/001-scanned-form-workflow/reports/artifacts/2026-12-03-t403-gt-v2/checkbox-gt-v2-corrected.json",
+      "sha256": "01cd134d0628cee159b2e6ec1ea8e15536c5f1a5bdd628343f5d30f4c5642b86",
+      "bytes": 15779
+    },
+    {
+      "role": "official T403 scorer source",
+      "path": "worktrees/fex-de-visual-refresh/tools/metrics/wohngeld_qualification.dart",
+      "sha256": "fb0cb4b610a940beb68d6be1324f16ad9be2a63fb90a85fe908f066ca1648ad1",
+      "bytes": 60088
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "index.html",
+      "role": "static HTML before/after report",
+      "sha256": "43d96e6e56b2c57ed14157f279ab0d53fa5fb5f15ec727dbcb4f7060f71a8dfd",
+      "bytes": 34762
+    },
+    {
+      "path": "summary.pdf",
+      "role": "printable summary PDF",
+      "sha256": "aa425ca21fd079dddc526d4fb05e085bf3909f542e063e14980c591b49950604",
+      "bytes": 1281414
+    },
+    {
+      "path": "images/wohngeld-before-p1.png",
+      "role": "Wohngeld before overlay",
+      "sha256": "2d5756e35120b9f9dc070453bbd5874b07bf021b69c16adc549673a65b3f9d7d",
+      "bytes": 314458,
+      "width": 1241,
+      "height": 1802
+    },
+    {
+      "path": "images/wohngeld-before-p2.png",
+      "role": "Wohngeld before overlay",
+      "sha256": "ba4165e8494b90f217c274495ac16a8aa66ab36fc70c3abf8acc7458acff1232",
+      "bytes": 227119,
+      "width": 1241,
+      "height": 1802
+    },
+    {
+      "path": "images/wohngeld-before-p3.png",
+      "role": "Wohngeld before overlay",
+      "sha256": "328f4a33b2a95a85432ef1d3c1e86460d52dfb3c4753848383312d7fbaf1ce76",
+      "bytes": 331229,
+      "width": 1241,
+      "height": 1802
+    },
+    {
+      "path": "images/wohngeld-before-p4.png",
+      "role": "Wohngeld before overlay",
+      "sha256": "e3195b98e1fd98e78a2f88478c6eb8e48b500114d239a476fcf97a5c44732105",
+      "bytes": 280441,
+      "width": 1241,
+      "height": 1802
+    },
+    {
+      "path": "images/wohngeld-before-p5.png",
+      "role": "Wohngeld before overlay",
+      "sha256": "4541bf95cb02187234d3821d10ed8745da4f8c1b82b286aa04a95a7e697f640b",
+      "bytes": 260088,
+      "width": 1241,
+      "height": 1802
+    },
+    {
+      "path": "images/wohngeld-before-p6.png",
+      "role": "Wohngeld before overlay",
+      "sha256": "0b0bbca0a016deb8b8aef3fa237fdfc0a148db24f9f8db2b22db7148d397d801",
+      "bytes": 319623,
+      "width": 1241,
+      "height": 1802
+    },
+    {
+      "path": "images/wohngeld-before-p7.png",
+      "role": "Wohngeld before overlay",
+      "sha256": "be13511e4daf18c7e76ca4a08583a269897894d9aeab18e41d97c7c492a112c5",
+      "bytes": 404358,
+      "width": 1241,
+      "height": 1802
+    },
+    {
+      "path": "images/wohngeld-before-p8.png",
+      "role": "Wohngeld before overlay",
+      "sha256": "85359d25c76dd65f7e42a20b51997bf313235db5c909e0025385b57852823f90",
+      "bytes": 392005,
+      "width": 1241,
+      "height": 1802
+    },
+    {
+      "path": "images/wohngeld-after-p1.png",
+      "role": "Wohngeld after overlay",
+      "sha256": "ada805ed6c79704b469f9d98a09b39e19e5cd5a7b72c767aecc31e7eba9c95d1",
+      "bytes": 315432,
+      "width": 1241,
+      "height": 1802
+    },
+    {
+      "path": "images/wohngeld-after-p2.png",
+      "role": "Wohngeld after overlay",
+      "sha256": "30ed1bc12fffe394a3ef8dab53ac2e242eb3d98594bce158de8bfdd514ec7600",
+      "bytes": 228387,
+      "width": 1241,
+      "height": 1802
+    },
+    {
+      "path": "images/wohngeld-after-p3.png",
+      "role": "Wohngeld after overlay",
+      "sha256": "bcca91ea5a3534022a46b879cd6f94f760bfdf254722515ddb252906a103da4a",
+      "bytes": 331327,
+      "width": 1241,
+      "height": 1802
+    },
+    {
+      "path": "images/wohngeld-after-p4.png",
+      "role": "Wohngeld after overlay",
+      "sha256": "dea8d9b854196e3449ef5632ba211ca34fd2f0b49f6613df8ec6e61e936ea274",
+      "bytes": 280283,
+      "width": 1241,
+      "height": 1802
+    },
+    {
+      "path": "images/wohngeld-after-p5.png",
+      "role": "Wohngeld after overlay",
+      "sha256": "36c7059a04f49b80c39eccecbd03518e783129663ce836f802531f69d1ca9e31",
+      "bytes": 260623,
+      "width": 1241,
+      "height": 1802
+    },
+    {
+      "path": "images/wohngeld-after-p6.png",
+      "role": "Wohngeld after overlay",
+      "sha256": "fbd6732a5ad3d2965c7aaffa2996d261828114611efc1f41bf3015ce3005c2d8",
+      "bytes": 319733,
+      "width": 1241,
+      "height": 1802
+    },
+    {
+      "path": "images/wohngeld-after-p7.png",
+      "role": "Wohngeld after overlay",
+      "sha256": "7dd328e8c38a7e29105ab2c3497d138b6ce6c08d55cf83de36ded902ae493953",
+      "bytes": 405066,
+      "width": 1241,
+      "height": 1802
+    },
+    {
+      "path": "images/wohngeld-after-p8.png",
+      "role": "Wohngeld after overlay",
+      "sha256": "39858b7761389c77772294b23551b850567d5cbb963440e9245cac316d51fe93",
+      "bytes": 392116,
+      "width": 1241,
+      "height": 1802
+    }
+  ],
+  "pdf": {
+    "path": "summary.pdf",
+    "role": "printable summary PDF",
+    "sha256": "aa425ca21fd079dddc526d4fb05e085bf3909f542e063e14980c591b49950604",
+    "bytes": 1281414
+  },
+  "generator": {
+    "path": "generate.py",
+    "sha256": "b883265ddb7f717e701a6b2c0d8519952cb0a4432382ea93e94c15fcb4b40c15",
+    "note": "Deterministic rebuild; two consecutive runs are byte-identical."
+  },
+  "requirements": {
+    "path": "requirements.txt",
+    "sha256": "4a01e5449cf09b0cede12354527b8d19454f77dcbe4d6f2bf19744cb3f6933d6",
+    "dependencies": [
+      "Pillow",
+      "reportlab",
+      "poppler-utils: pdftoppm, pdfinfo, pdftotext"
+    ]
+  },
+  "documentation": {
+    "path": "README.md",
+    "sha256": "060cb95cdf272c4eabfe972dafb6f90566ab3ce664a7a214c3a4694871a5fd4a"
+  }
+}
