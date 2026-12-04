@@ -5,6 +5,7 @@
 // here claims EMULATOR or DEVICE evidence.
 library;
 
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -176,6 +177,63 @@ final class SimulatedTestWorld {
 
 /// Loads and parses the committed SIMULATED fixture catalogue.
 Future<SimulatedFixtureCatalog> loadCatalog() async {
+  final _FixtureInputs inputs = await _loadInputs();
+  return SimulatedFixtureCatalog.parse(
+    catalogJson: inputs.catalogJson,
+    pdfBytesById: inputs.pdfBytes,
+    expectedOcrById: inputs.expectedOcr,
+  );
+}
+
+/// Loads the committed catalogue with one word box injected into the first
+/// OCR line of `sf-001`.
+///
+/// Proves the additive word geometry reaches the OCR adapter through the
+/// fixture path; the committed fixture files stay untouched.
+Future<SimulatedFixtureCatalog> loadCatalogWithInjectedWord() async {
+  final _FixtureInputs inputs = await _loadInputs();
+  // The loader hands out unmodifiable maps; copy before injecting the word.
+  final Map<String, Map<String, Object?>> expectedOcr =
+      <String, Map<String, Object?>>{};
+  for (final MapEntry<String, Map<String, Object?>> entry
+      in inputs.expectedOcr.entries) {
+    expectedOcr[entry.key] =
+        jsonDecode(jsonEncode(entry.value)) as Map<String, Object?>;
+  }
+  final Map<String, Object?> document = expectedOcr['sf-001']!;
+  final Map<String, Object?> page =
+      (document['pages']! as List<Object?>)[0]! as Map<String, Object?>;
+  final Map<String, Object?> block =
+      (page['blocks']! as List<Object?>)[0]! as Map<String, Object?>;
+  final Map<String, Object?> line =
+      (block['lines']! as List<Object?>)[0]! as Map<String, Object?>;
+  line['words'] = <Object?>[
+    <String, Object?>{
+      'rect': line['rect'],
+      'text': 'MUSTERSTADT',
+      'confidence': 0.9,
+    },
+  ];
+  return SimulatedFixtureCatalog.parse(
+    catalogJson: inputs.catalogJson,
+    pdfBytesById: inputs.pdfBytes,
+    expectedOcrById: expectedOcr,
+  );
+}
+
+final class _FixtureInputs {
+  const _FixtureInputs({
+    required this.catalogJson,
+    required this.pdfBytes,
+    required this.expectedOcr,
+  });
+
+  final String catalogJson;
+  final Map<String, Uint8List> pdfBytes;
+  final Map<String, Map<String, Object?>> expectedOcr;
+}
+
+Future<_FixtureInputs> _loadInputs() async {
   final FixtureCheckout checkout = FixtureCheckout.locate();
   final loader = await checkout.openLoader();
   final Map<String, Uint8List> pdfBytes = <String, Uint8List>{};
@@ -190,10 +248,10 @@ Future<SimulatedFixtureCatalog> loadCatalog() async {
   final String catalogJson = await File(
     '${checkout.canonicalDevDirectory}/catalog.json',
   ).readAsString();
-  return SimulatedFixtureCatalog.parse(
+  return _FixtureInputs(
     catalogJson: catalogJson,
-    pdfBytesById: pdfBytes,
-    expectedOcrById: expectedOcr,
+    pdfBytes: pdfBytes,
+    expectedOcr: expectedOcr,
   );
 }
 

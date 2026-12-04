@@ -34,7 +34,12 @@
 // fall in that zone (proportional character position inside the line rect)
 // form the label, and the label rectangle is clipped to the zone. A word at
 // or beyond the next square is that next option's label, never this
-// checkbox's. This separates the field ink (the square) from the printed
+// checkbox's. When the adapter supplies real element boxes
+// (`LabelObservation.words`), the split uses those boxes instead: each word
+// whose centre lies in the zone belongs to the option, and a word box that
+// starts inside the square loses the square glyph fused to its front. An
+// empty word list is the only fallback signal and keeps the proportional
+// estimate. This separates the field ink (the square) from the printed
 // label text without a second OCR pass or a form-specific vocabulary. Text
 // below an option square is the next field's writable area, so a checkbox
 // never takes a `below` label; it keeps its geometry type and stays
@@ -611,6 +616,9 @@ final class FieldTyping {
         );
       }
       _validateInsidePage(observation.rect, pageWidthPt, pageHeightPt);
+      for (final LabelWord word in observation.words) {
+        _validateInsidePage(word.rect, pageWidthPt, pageHeightPt);
+      }
     }
   }
 
@@ -1194,6 +1202,19 @@ final class FieldTyping {
     if (zoneEnd - zoneStart <= 1e-9) {
       return null;
     }
+    // Real engine word boxes are the exact split: each word belongs to the
+    // option whose writable zone holds its centre. Absent words keep the
+    // proportional character estimate below (the historical line-only path).
+    if (observation.words.isNotEmpty) {
+      return _optionLabelFromWords(
+        observation.words,
+        observation: observation,
+        candidate: candidate,
+        zoneStart: zoneStart,
+        zoneEnd: zoneEnd,
+        config: config,
+      );
+    }
     // `normalizeLabelText` removed a fused leading checkbox glyph from the
     // raw line. Those characters were the square's ink, so the clean text
     // starts after them; map it over the remainder of the line rect. Without
@@ -1269,6 +1290,92 @@ final class FieldTyping {
         y: label.y,
         width: right - x,
         height: label.height,
+      ),
+    );
+  }
+
+  /// Builds a checkbox option label from the engine's word boxes.
+  ///
+  /// Only words whose centre lies in the checkbox's writable zone (between its
+  /// own square and the next printed square) belong to this option; the words
+  /// are joined in reading order. A word that starts inside the printed square
+  /// carries the square glyph fused to its front (`Oja`); the glyph is ink and
+  /// is removed with the same option-word normalizer the line path uses. A
+  /// standalone square glyph word (`O`, `D`, `|`, ...) is never an option
+  /// word. Returns `null` when no word lies in the zone.
+  static _OptionLabel? _optionLabelFromWords(
+    List<LabelWord> words, {
+    required LabelObservation observation,
+    required FormFieldCandidate candidate,
+    required double zoneStart,
+    required double zoneEnd,
+    required FieldTypingConfig config,
+  }) {
+    final DisplayRect field = candidate.rect;
+    final double fieldRight = field.x + field.width;
+    final double squareCenter = field.x + field.width / 2;
+    final double centreTolerance = config.rowTolerancePt;
+    final List<String> parts = <String>[];
+    double left = double.infinity;
+    double right = -double.infinity;
+    for (final LabelWord word in words) {
+      final String trimmed = word.text.trim();
+      if (trimmed.isEmpty || word.rect.width <= 0 || word.rect.height <= 0) {
+        continue;
+      }
+      final double wordLeft = word.rect.x;
+      final double wordRight = wordLeft + word.rect.width;
+      final double wordCenter = wordLeft + word.rect.width / 2;
+      // A word on another visual row of a vertically fused line (the next
+      // label/help text below the option) is never this option's word.
+      final double rowOverlap = _overlap(
+        word.rect.y,
+        word.rect.y + word.rect.height,
+        field.y,
+        field.y + field.height,
+      );
+      if (rowOverlap + 1e-9 <
+          config.rowOverlapFraction *
+              math.min(word.rect.height, field.height)) {
+        continue;
+      }
+      // Words ending at or inside the square are the square's own ink.
+      if (wordRight <= fieldRight + centreTolerance) {
+        continue;
+      }
+      // A word before the zone (previous option or the square itself).
+      if (wordRight <= zoneStart + 1e-9) {
+        continue;
+      }
+      if (wordCenter > zoneEnd + 1e-9) {
+        continue;
+      }
+      if (isCheckboxGlyphWord(trimmed)) {
+        continue;
+      }
+      String text = trimmed;
+      if (wordLeft < squareCenter) {
+        // The element box starts inside the printed square: the leading glyph
+        // is the square's ink, not option text.
+        text = normalizeOptionLabelText(text).trim();
+      }
+      if (text.isEmpty) {
+        continue;
+      }
+      parts.add(text);
+      left = math.min(left, math.max(wordLeft, zoneStart));
+      right = math.max(right, math.min(wordRight, zoneEnd));
+    }
+    if (parts.isEmpty || right - left <= 1e-9) {
+      return null;
+    }
+    return _OptionLabel(
+      text: parts.join(' '),
+      rect: DisplayRect(
+        x: left,
+        y: observation.rect.y,
+        width: right - left,
+        height: observation.rect.height,
       ),
     );
   }

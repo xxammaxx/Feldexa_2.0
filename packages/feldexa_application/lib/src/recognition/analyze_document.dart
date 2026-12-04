@@ -755,6 +755,7 @@ abstract final class AnalyzeDocument {
               rect: line.rect,
               confidence: line.confidence,
               pageSizePt: pageSizePt,
+              words: line.words,
             ),
           );
         }
@@ -781,6 +782,7 @@ abstract final class AnalyzeDocument {
     required Rect rect,
     required double confidence,
     required PageDisplaySize pageSizePt,
+    Iterable<OcrWord> words = const <OcrWord>[],
   }) {
     final double right = rect.left + rect.width;
     final double bottom = rect.top + rect.height;
@@ -801,7 +803,51 @@ abstract final class AnalyzeDocument {
         height: rect.height,
       ),
       ocrConfidence: confidence,
+      words: _labelWords(words, pageSizePt),
     );
+  }
+
+  /// Maps adapter word boxes into label words, dropping a box the page cannot
+  /// hold instead of failing the whole OCR stage.
+  ///
+  /// Word geometry is auxiliary evidence: one malformed element must not cost
+  /// the page its labels. The line box already passed the page bounds check.
+  static List<LabelWord> _labelWords(
+    Iterable<OcrWord> words,
+    PageDisplaySize pageSizePt,
+  ) {
+    final List<LabelWord> result = <LabelWord>[];
+    for (final OcrWord word in words) {
+      final Rect rect = word.rect;
+      final double right = rect.left + rect.width;
+      final double bottom = rect.top + rect.height;
+      if (!rect.left.isFinite ||
+          !rect.top.isFinite ||
+          !rect.width.isFinite ||
+          !rect.height.isFinite ||
+          rect.width <= 0 ||
+          rect.height <= 0) {
+        continue;
+      }
+      if (rect.left < -_pageEpsilon ||
+          rect.top < -_pageEpsilon ||
+          right > pageSizePt.width + _pageEpsilon ||
+          bottom > pageSizePt.height + _pageEpsilon) {
+        continue;
+      }
+      result.add(
+        LabelWord(
+          text: word.text,
+          rect: DisplayRect(
+            x: rect.left,
+            y: rect.top,
+            width: rect.width,
+            height: rect.height,
+          ),
+        ),
+      );
+    }
+    return List<LabelWord>.unmodifiable(result);
   }
 
   static int _compareLabels(LabelObservation a, LabelObservation b) {

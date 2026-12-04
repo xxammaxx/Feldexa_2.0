@@ -164,6 +164,18 @@ void main() {
                   'height': 4.0,
                 },
                 'confidence': 0.91,
+                'words': <Object?>[
+                  <String, Object?>{
+                    'text': 'Name',
+                    'rect': <String, Object?>{
+                      'x': 1.0,
+                      'y': 2.0,
+                      'width': 3.0,
+                      'height': 4.0,
+                    },
+                    'confidence': 0.92,
+                  },
+                ],
               },
             ],
           },
@@ -175,6 +187,10 @@ void main() {
     final List<OcrBlock> blocks = await future;
     expect(blocks.single.text, 'Name');
     expect(blocks.single.lines.single.confidence, 0.91);
+    final OcrWord word = blocks.single.lines.single.words.single;
+    expect(word.text, 'Name');
+    expect(word.confidence, 0.92);
+    expect(word.rect.width, 3.0);
     await operations.dispose();
     await results.close();
   });

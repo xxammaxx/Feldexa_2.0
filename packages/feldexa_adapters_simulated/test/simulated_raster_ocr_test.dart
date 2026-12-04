@@ -7,6 +7,7 @@ import 'dart:typed_data';
 
 import 'package:feldexa_adapters_simulated/feldexa_adapters_simulated.dart';
 import 'package:feldexa_ports/feldexa_ports.dart';
+import 'package:feldexa_testkit/feldexa_testkit.dart' show sha256Hex;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/simulated_world.dart';
@@ -266,6 +267,58 @@ void main() {
         EvidenceClass.simulated,
       );
       expect(world.ocrAdapter.descriptor.adapterId, simulatedOcrAdapterId);
+    },
+  );
+
+  test(
+    'OCR carries fixture word boxes when the fixture provides them',
+    () async {
+      final SimulatedFixtureCatalog wordCatalog =
+          await loadCatalogWithInjectedWord();
+      final SimulatedBackend backend = SimulatedBackend();
+      final RasterImage image = RasterImage(
+        bytes: Uint8List(100 * 100),
+        width: 100,
+        height: 100,
+        bytesPerRow: 100,
+        format: RasterFormat.gray8,
+        evidence: CapabilityEvidence.simulated(
+          adapterId: simulatedRasterAdapterId,
+        ),
+      );
+      backend.registerRasterOrigin(
+        sha256Hex(image.bytes),
+        const SimulatedRasterOrigin(
+          sourceId: 'source-word',
+          fixtureId: 'sf-001',
+          pageIndex: 0,
+          width: 100,
+          height: 100,
+          pageWidthPt: _pageWidthPt,
+          pageHeightPt: _pageHeightPt,
+          format: RasterFormat.gray8,
+        ),
+      );
+      final SimulatedOcrAdapter adapter = SimulatedOcrAdapter(
+        backend: backend,
+        catalog: wordCatalog,
+      );
+      final List<OcrBlock> blocks = await adapter.recognize(
+        OcrRequest(
+          image: image,
+          pageIndex: 0,
+          languageHint: 'de',
+          pageWidthPt: _pageWidthPt,
+          pageHeightPt: _pageHeightPt,
+        ),
+      );
+      final OcrWord word = blocks.first.lines.first.words.single;
+      expect(word.text, 'MUSTERSTADT');
+      expect(word.confidence, 0.9);
+      expect(
+        word.rect.width,
+        closeTo(blocks.first.lines.first.rect.width, 1e-9),
+      );
     },
   );
 

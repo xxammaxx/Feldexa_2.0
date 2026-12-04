@@ -115,17 +115,46 @@ final class AndroidOcrClient implements OcrPort {
     final Object? text = data['text'];
     final Object? confidence = data['confidence'];
     final Object? rect = data['rect'];
-    if (text is! String || confidence is! num || rect is! Map) {
+    final Object? words = data['words'];
+    if (text is! String ||
+        confidence is! num ||
+        rect is! Map ||
+        (words != null && words is! List)) {
       throw const FormatException('Invalid OCR line');
     }
+    final List<Object?> wordData = words == null
+        ? const <Object?>[]
+        : words as List<Object?>;
     try {
       return OcrLine(
         rect: Rect.fromJson(androidMap(rect, 'OCR rect')),
         text: text,
         confidence: confidence.toDouble(),
+        words: <OcrWord>[
+          for (final Object? word in wordData)
+            _word(androidMap(word, 'OCR word')),
+        ],
       );
     } on ArgumentError {
       throw const FormatException('Invalid OCR line');
+    }
+  }
+
+  OcrWord _word(Map<String, Object?> data) {
+    final Object? text = data['text'];
+    final Object? confidence = data['confidence'];
+    final Object? rect = data['rect'];
+    if (text is! String || confidence is! num || rect is! Map) {
+      throw const FormatException('Invalid OCR word');
+    }
+    try {
+      return OcrWord(
+        rect: Rect.fromJson(androidMap(rect, 'OCR rect')),
+        text: text,
+        confidence: confidence.toDouble(),
+      );
+    } on ArgumentError {
+      throw const FormatException('Invalid OCR word');
     }
   }
 
