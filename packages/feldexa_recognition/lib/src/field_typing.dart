@@ -1781,8 +1781,7 @@ final class FieldTyping {
         continue;
       }
       for (final int index in members) {
-        final _RankedLabel? existing = owned[index];
-        if (existing != null && !_isContinuationFragment(existing.text)) {
+        if (owned[index] != null) {
           continue;
         }
         final DisplayRect field = candidates[index].rect;
@@ -1875,23 +1874,6 @@ final class FieldTyping {
       }
     }
     return owned;
-  }
-
-  /// Whether [text] starts a wrapped continuation rather than a caption.
-  ///
-  /// A lowercase-starting OCR line is the tail of a wrapped instruction
-  /// (`dertem Blatt)`), not a field name. It may still be an ambiguity
-  /// witness, but it must not block a shared column header.
-  static bool _isContinuationFragment(String text) {
-    final String trimmed = text.trim();
-    if (trimmed.isEmpty) {
-      return false;
-    }
-    final int first = trimmed.runes.first;
-    return (first >= 0x61 && first <= 0x7a) ||
-        first == 0xe4 ||
-        first == 0xf6 ||
-        first == 0xfc;
   }
 
   /// The highest-ranked caption that may own the field.

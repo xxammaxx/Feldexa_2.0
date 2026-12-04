@@ -473,30 +473,6 @@ void main() {
     }
   });
 
-  test('a wrapped fragment does not block the shared header', () {
-    final SyntheticFormPage page = _page()
-      ..fillRectPt(100, 220, 84, 28, _white)
-      ..fillRectPt(100, 280, 84, 28, _white);
-    final List<FormFieldCandidate> fields = _fields(page);
-    fields.sort(
-      (FormFieldCandidate a, FormFieldCandidate b) =>
-          a.rect.y.compareTo(b.rect.y),
-    );
-    final FieldTypingResult result = _assign(fields, <LabelObservation>[
-      _label(
-        'Höhe der (Brutto-)',
-        DisplayRect(x: 100, y: 120, width: 84, height: 8),
-      ),
-      _label(
-        'dertem Blatt)',
-        DisplayRect(x: 110, y: 200, width: 60, height: 8),
-      ),
-    ]);
-    for (final FieldAssignment assignment in result.fields) {
-      expect(assignment.labelText, 'Höhe der (Brutto-)', reason: assignment.id);
-    }
-  });
-
   test('the norm assignment is observation-order independent', () {
     final List<FormFieldCandidate> fields = _fields(_checkboxPairPage());
     expect(fields, hasLength(2));
