@@ -222,7 +222,7 @@ final class FormFieldMaskConfig {
     this.whitespaceLabelMaxRunWidthPt = 100,
     this.whitespaceLabelGapPt = 2,
     this.whitespaceExistingMaskMaxOverlapFraction = 0.5,
-    this.lineGapBridgePx = 2,
+    this.lineGapBridgePx = 4,
     this.bottomCaptionMinBlankHeightPt = 24,
     this.bottomCaptionMinBlankHeightFraction = 0.35,
     this.bottomCaptionMaxCaptionHeightPt = 14,
@@ -441,6 +441,10 @@ final class FormFieldMaskConfig {
   final double whitespaceExistingMaskMaxOverlapFraction;
 
   /// Maximum collinear gap bridged inside one scan row/column, in pixels.
+  ///
+  /// 4 px bridges about 1.9 pt at 150 dpi and 1.0 pt at 300 dpi, the raster
+  /// dropout that otherwise splits one printed rule into several short rules
+  /// and turns each fragment into a separate field band.
   final int lineGapBridgePx;
 
   /// Smallest blank band above a printed bottom caption, in points.

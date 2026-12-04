@@ -540,6 +540,24 @@ final class FormFieldDetector {
         continue;
       }
 
+      final FieldSurface componentSurface = mask.surfaceAt(
+        PixelRect.fromLTRB(
+          component.minX,
+          component.minY,
+          component.maxX + 1,
+          component.maxY + 1,
+        ),
+      );
+      // A component's axis-aligned bounding box can cover slivers of its own
+      // enclosing frame, in particular when the page is slightly rotated. That
+      // frame is not interior printed content. Ink 4-connected to the
+      // bounding-box border is therefore not counted as interior ink; printed
+      // content inside the area does not touch the border and still counts.
+      // Native PDF rectangles carry no mask evidence and keep the untouched
+      // behavior.
+      final Uint8List borderInk = componentSurface == FieldSurface.native
+          ? Uint8List(0)
+          : _borderConnectedInk(inkPixels, width, component);
       int inkCount = 0;
       int maxInkRunsPerRow = 0;
       int photometricPixels = 0;
@@ -552,7 +570,12 @@ final class FormFieldDetector {
           final int index = row + x;
           // Ink is measured over the whole bounding box, including pixels that
           // are not part of the white component (printed text inside a cell).
-          final bool isInk = inkPixels[index] != 0;
+          final bool borderConnected =
+              borderInk.isNotEmpty &&
+              borderInk[(y - component.minY) * component.widthPx +
+                      (x - component.minX)] !=
+                  0;
+          final bool isInk = inkPixels[index] != 0 && !borderConnected;
           if (isInk) {
             inkCount++;
             if (!previousInk) {
@@ -927,6 +950,58 @@ final class FormFieldDetector {
       uncertain: false,
       surface: FieldSurface.native,
     );
+  }
+
+  /// Marks ink pixels inside [component]'s bounding box that are 4-connected to
+  /// the box border. Those pixels are frame material, not interior content:
+  /// a rotated enclosing frame contributes border-connected slivers to an
+  /// axis-aligned box while printed content in the blank area does not touch
+  /// the border.
+  static Uint8List _borderConnectedInk(
+    Uint8List ink,
+    int width,
+    _Component component,
+  ) {
+    final int boxWidth = component.widthPx;
+    final int boxHeight = component.heightPx;
+    final Uint8List marked = Uint8List(boxWidth * boxHeight);
+    final Int32List stack = Int32List(boxWidth * boxHeight);
+    int top = 0;
+
+    void push(int x, int y) {
+      if (x < 0 || y < 0 || x >= boxWidth || y >= boxHeight) {
+        return;
+      }
+      final int local = y * boxWidth + x;
+      if (marked[local] != 0) {
+        return;
+      }
+      final int source = (component.minY + y) * width + component.minX + x;
+      if (ink[source] == 0) {
+        return;
+      }
+      marked[local] = 1;
+      stack[top++] = local;
+    }
+
+    for (int x = 0; x < boxWidth; x++) {
+      push(x, 0);
+      push(x, boxHeight - 1);
+    }
+    for (int y = 0; y < boxHeight; y++) {
+      push(0, y);
+      push(boxWidth - 1, y);
+    }
+    while (top > 0) {
+      final int local = stack[--top];
+      final int x = local % boxWidth;
+      final int y = local ~/ boxWidth;
+      push(x - 1, y);
+      push(x + 1, y);
+      push(x, y - 1);
+      push(x, y + 1);
+    }
+    return marked;
   }
 
   static bool _nativeOverlaps(_Measurement a, _Measurement b) {
