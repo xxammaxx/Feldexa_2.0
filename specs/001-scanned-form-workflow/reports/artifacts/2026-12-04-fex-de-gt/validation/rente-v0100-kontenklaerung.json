@@ -41,12 +41,12 @@
       "zero-size": 0
     },
     "labelAmbiguous": 76,
-    "labelAssigned": 152,
+    "labelAssigned": 156,
     "labelRequired": 156,
     "labelVerification": {
       "ambiguous": 76,
-      "none": 4,
-      "text-confirmed": 76
+      "none": 0,
+      "text-confirmed": 80
     },
     "paperFieldCount": 156,
     "types": {
@@ -55,9 +55,9 @@
       "text": 63
     },
     "verification": {
-      "unverified": 4,
+      "unverified": 0,
       "vector-only": 0,
-      "widget-rect+text-confirmed": 64,
+      "widget-rect+text-confirmed": 68,
       "widget-rect+vector-confirmed": 88
     },
     "widgetCount": 156
@@ -10975,36 +10975,36 @@
       "fieldName": "AW_POLENZEITEN_2",
       "group": "AW_POLENZEITEN_2",
       "id": "p04-check-005",
-      "label": null,
+      "label": "ja",
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "none",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
-          "distancePt": 11.31,
-          "lineIndex": 92,
+          "distancePt": 11.28,
+          "lineIndex": 95,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 9.38,
-            "widthPt": 466.99,
-            "xPt": 28.8,
-            "yPt": 358.72
+            "heightPt": 9.26,
+            "widthPt": 7.96,
+            "xPt": 453.6,
+            "yPt": 340.84
           },
-          "relation": "below",
-          "score": 0.19,
+          "relation": "right",
+          "score": 0.37,
           "spans": [
             {
               "rect": {
-                "heightPt": 9.38,
-                "widthPt": 466.99,
-                "xPt": 28.8,
-                "yPt": 358.72
+                "heightPt": 9.26,
+                "widthPt": 7.96,
+                "xPt": 453.6,
+                "yPt": 340.84
               },
-              "text": "4.5.2 Haben Sie sich am 31.12.1990 und seitdem ununterbrochen gewöhnlich in Deutschland aufgehalten?"
+              "text": "ja"
             }
           ],
-          "text": "4.5.2 Haben Sie sich am 31.12.1990 und seitdem ununterbrochen gewöhnlich in Deutschland aufgehalten?"
+          "text": "ja"
         }
       ],
       "notes": null,
@@ -11026,7 +11026,7 @@
       },
       "type": "checkbox",
       "vectorEvidence": null,
-      "verification": "unverified"
+      "verification": "widget-rect+text-confirmed"
     },
     {
       "fieldName": "AW_POLENZEITEN_2",
@@ -12984,36 +12984,36 @@
       "fieldName": "AW_KINDPFLEGE_010192_2",
       "group": "AW_KINDPFLEGE_010192_2",
       "id": "p04-check-019",
-      "label": null,
+      "label": "zum Haushalt gehörendes Stiefkind",
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "none",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
-          "distancePt": 55.49,
-          "lineIndex": 9,
-          "overlap": 0.76,
+          "distancePt": 9.14,
+          "lineIndex": 27,
+          "overlap": 1.0,
           "rect": {
-            "heightPt": 5.82,
-            "widthPt": 15.2,
-            "xPt": 240.78,
-            "yPt": 650.73
+            "heightPt": 9.38,
+            "widthPt": 155.78,
+            "xPt": 260.52,
+            "yPt": 718.66
           },
-          "relation": "group-header",
-          "score": 0.2,
+          "relation": "right",
+          "score": 0.42,
           "spans": [
             {
               "rect": {
-                "heightPt": 5.82,
-                "widthPt": 15.2,
-                "xPt": 240.78,
-                "yPt": 650.73
+                "heightPt": 9.38,
+                "widthPt": 155.78,
+                "xPt": 260.52,
+                "yPt": 718.66
               },
-              "text": "Jahr"
+              "text": "zum Haushalt gehörendes Stiefkind"
             }
           ],
-          "text": "Jahr"
+          "text": "zum Haushalt gehörendes Stiefkind"
         }
       ],
       "notes": null,
@@ -13035,7 +13035,7 @@
       },
       "type": "checkbox",
       "vectorEvidence": null,
-      "verification": "unverified"
+      "verification": "widget-rect+text-confirmed"
     },
     {
       "fieldName": "AW_NACHWEISE_1",
@@ -17110,12 +17110,38 @@
       "fieldName": "AW_BARRIERE_1",
       "group": "AW_BARRIERE_1",
       "id": "p06-check-004",
-      "label": null,
+      "label": "als CD (Schriftdatei / Textdatei im \".doc\"-Format)",
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "none",
-      "labels": [],
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 11.51,
+          "lineIndex": 31,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 212.41,
+            "xPt": 50.39,
+            "yPt": 244.66
+          },
+          "relation": "right",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 212.41,
+                "xPt": 50.39,
+                "yPt": 244.66
+              },
+              "text": "als CD (Schriftdatei / Textdatei im \".doc\"-Format)"
+            }
+          ],
+          "text": "als CD (Schriftdatei / Textdatei im \".doc\"-Format)"
+        }
+      ],
       "notes": null,
       "pageIndex": 5,
       "rect": {
@@ -17135,18 +17161,44 @@
       },
       "type": "checkbox",
       "vectorEvidence": null,
-      "verification": "unverified"
+      "verification": "widget-rect+text-confirmed"
     },
     {
       "fieldName": "AW_BARRIERE_1",
       "group": "AW_BARRIERE_1",
       "id": "p06-check-005",
-      "label": null,
+      "label": "als Hörmedium (CD-DAISY Format)",
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "none",
-      "labels": [],
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 11.49,
+          "lineIndex": 32,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 157.33,
+            "xPt": 50.39,
+            "yPt": 268.66
+          },
+          "relation": "right",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 157.33,
+                "xPt": 50.39,
+                "yPt": 268.66
+              },
+              "text": "als Hörmedium (CD-DAISY Format)"
+            }
+          ],
+          "text": "als Hörmedium (CD-DAISY Format)"
+        }
+      ],
       "notes": null,
       "pageIndex": 5,
       "rect": {
@@ -17166,7 +17218,7 @@
       },
       "type": "checkbox",
       "vectorEvidence": null,
-      "verification": "unverified"
+      "verification": "widget-rect+text-confirmed"
     },
     {
       "fieldName": "VERS_O_DAT_1",
@@ -18201,7 +18253,7 @@
       "pdfinfo-page-geometry"
     ],
     "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
-    "extractorVersion": "1.1.0",
+    "extractorVersion": "1.2.0",
     "generatedWithoutNetwork": true,
     "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
     "sourceBinding": {

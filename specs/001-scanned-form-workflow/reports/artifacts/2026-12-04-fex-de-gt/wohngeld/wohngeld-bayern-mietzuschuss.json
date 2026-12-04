@@ -50,13 +50,13 @@
       "screen-only": 0,
       "zero-size": 0
     },
-    "labelAmbiguous": 109,
-    "labelAssigned": 370,
+    "labelAmbiguous": 94,
+    "labelAssigned": 371,
     "labelRequired": 385,
     "labelVerification": {
-      "ambiguous": 109,
-      "none": 15,
-      "text-confirmed": 261
+      "ambiguous": 94,
+      "none": 14,
+      "text-confirmed": 277
     },
     "paperFieldCount": 385,
     "types": {
@@ -565,31 +565,6 @@
             }
           ],
           "text": "Verringerung des"
-        },
-        {
-          "distancePt": 18.78,
-          "lineIndex": 10,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 8.65,
-            "widthPt": 61.52,
-            "xPt": 273.53,
-            "yPt": 93.41
-          },
-          "relation": "left",
-          "score": 0.28,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 8.65,
-                "widthPt": 61.52,
-                "xPt": 273.53,
-                "yPt": 93.41
-              },
-              "text": "Erhöhung der"
-            }
-          ],
-          "text": "Erhöhung der"
         }
       ],
       "notes": null,
@@ -661,31 +636,6 @@
           "text": "Erhöhung der"
         },
         {
-          "distancePt": 17.26,
-          "lineIndex": 12,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 8.52,
-            "widthPt": 77.06,
-            "xPt": 365.71,
-            "yPt": 93.54
-          },
-          "relation": "left",
-          "score": 0.3,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 8.52,
-                "widthPt": 77.06,
-                "xPt": 365.71,
-                "yPt": 93.54
-              },
-              "text": "Verringerung des"
-            }
-          ],
-          "text": "Verringerung des"
-        },
-        {
           "distancePt": 40.61,
           "lineIndex": 6,
           "overlap": 1.0,
@@ -718,6 +668,31 @@
             }
           ],
           "text": "Wohngeldnummer\n(bitte eintragen soweit bekannt):"
+        },
+        {
+          "distancePt": 52.4,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.52,
+            "widthPt": 81.55,
+            "xPt": 415.03,
+            "yPt": 32.32
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.52,
+                "widthPt": 81.55,
+                "xPt": 415.03,
+                "yPt": 32.32
+              },
+              "text": "Wohngeldnummer"
+            }
+          ],
+          "text": "Wohngeldnummer"
         }
       ],
       "notes": null,
@@ -1318,37 +1293,12 @@
       "fieldName": "Geschlecht1",
       "group": "Geschlecht1",
       "id": "p01-check-008",
-      "label": "weiblich",
+      "label": "männlich",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
       "labelVerification": "ambiguous",
       "labels": [
-        {
-          "distancePt": 1.02,
-          "lineIndex": 37,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 5.23,
-            "widthPt": 26.79,
-            "xPt": 469.06,
-            "yPt": 355.58
-          },
-          "relation": "left",
-          "score": 0.84,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 5.23,
-                "widthPt": 26.79,
-                "xPt": 469.06,
-                "yPt": 355.58
-              },
-              "text": "weiblich"
-            }
-          ],
-          "text": "weiblich"
-        },
         {
           "distancePt": 2.55,
           "lineIndex": 38,
@@ -1398,6 +1348,31 @@
             }
           ],
           "text": "Geschlecht"
+        },
+        {
+          "distancePt": 27.34,
+          "lineIndex": 32,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.61,
+            "widthPt": 480.77,
+            "xPt": 62.04,
+            "yPt": 319.75
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 480.77,
+                "xPt": 62.04,
+                "yPt": 319.75
+              },
+              "text": "Wohngeldberechtigt ist, wer den Mietvertrag bzw. die Nutzungsvereinbarung abgeschlossen hat. Dies gilt auch, wenn die Person durch"
+            }
+          ],
+          "text": "Wohngeldberechtigt ist, wer den Mietvertrag bzw. die Nutzungsvereinbarung abgeschlossen hat. Dies gilt auch, wenn die Person durch"
         }
       ],
       "notes": null,
@@ -1597,31 +1572,6 @@
           "text": "k.A."
         },
         {
-          "distancePt": 9.87,
-          "lineIndex": 39,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 5.06,
-            "widthPt": 18.56,
-            "xPt": 469.06,
-            "yPt": 368.51
-          },
-          "relation": "left",
-          "score": 0.43,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 5.06,
-                "widthPt": 18.56,
-                "xPt": 469.06,
-                "yPt": 368.51
-              },
-              "text": "divers"
-            }
-          ],
-          "text": "divers"
-        },
-        {
           "distancePt": 20.26,
           "lineIndex": 36,
           "overlap": 1.0,
@@ -1645,6 +1595,31 @@
             }
           ],
           "text": "Geschlecht"
+        },
+        {
+          "distancePt": 40.53,
+          "lineIndex": 32,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.61,
+            "widthPt": 480.77,
+            "xPt": 62.04,
+            "yPt": 319.75
+          },
+          "relation": "group-header",
+          "score": 0.31,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 480.77,
+                "xPt": 62.04,
+                "yPt": 319.75
+              },
+              "text": "Wohngeldberechtigt ist, wer den Mietvertrag bzw. die Nutzungsvereinbarung abgeschlossen hat. Dies gilt auch, wenn die Person durch"
+            }
+          ],
+          "text": "Wohngeldberechtigt ist, wer den Mietvertrag bzw. die Nutzungsvereinbarung abgeschlossen hat. Dies gilt auch, wenn die Person durch"
         }
       ],
       "notes": null,
@@ -2478,31 +2453,6 @@
           "text": "verwitwet"
         },
         {
-          "distancePt": 10.73,
-          "lineIndex": 86,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.55,
-            "widthPt": 41.1,
-            "xPt": 393.16,
-            "yPt": 478.63
-          },
-          "relation": "left",
-          "score": 0.41,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.55,
-                "widthPt": 41.1,
-                "xPt": 393.16,
-                "yPt": 478.63
-              },
-              "text": "geschieden"
-            }
-          ],
-          "text": "geschieden"
-        },
-        {
           "distancePt": 22.33,
           "lineIndex": 46,
           "overlap": 1.0,
@@ -2526,6 +2476,31 @@
             }
           ],
           "text": "ggf. E-Mail-Adresse (freiwillige Angabe)"
+        },
+        {
+          "distancePt": 50.88,
+          "lineIndex": 45,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.38,
+            "widthPt": 123.63,
+            "xPt": 338.59,
+            "yPt": 417.33
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.38,
+                "widthPt": 123.63,
+                "xPt": 338.59,
+                "yPt": 417.33
+              },
+              "text": "Telefonnummer (freiwillige Angabe)"
+            }
+          ],
+          "text": "Telefonnummer (freiwillige Angabe)"
         }
       ],
       "notes": null,
@@ -2596,31 +2571,6 @@
           "text": "getrennt lebend"
         },
         {
-          "distancePt": 11.98,
-          "lineIndex": 50,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 6.05,
-            "widthPt": 37.98,
-            "xPt": 246.14,
-            "yPt": 479.11
-          },
-          "relation": "left",
-          "score": 0.38,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 6.05,
-                "widthPt": 37.98,
-                "xPt": 246.14,
-                "yPt": 479.11
-              },
-              "text": "verheiratet"
-            }
-          ],
-          "text": "verheiratet"
-        },
-        {
           "distancePt": 7.84,
           "lineIndex": 89,
           "overlap": 1.0,
@@ -2683,10 +2633,10 @@
       "group": "Familienstand",
       "id": "p01-radio-003",
       "label": "geschieden",
-      "labelAmbiguous": true,
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 5.78,
@@ -2714,31 +2664,6 @@
           "text": "geschieden"
         },
         {
-          "distancePt": 8.07,
-          "lineIndex": 85,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.45,
-            "widthPt": 58.11,
-            "xPt": 311.56,
-            "yPt": 477.94
-          },
-          "relation": "left",
-          "score": 0.47,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.45,
-                "widthPt": 58.11,
-                "xPt": 311.56,
-                "yPt": 477.94
-              },
-              "text": "getrennt lebend"
-            }
-          ],
-          "text": "getrennt lebend"
-        },
-        {
           "distancePt": 22.5,
           "lineIndex": 46,
           "overlap": 1.0,
@@ -2762,6 +2687,31 @@
             }
           ],
           "text": "ggf. E-Mail-Adresse (freiwillige Angabe)"
+        },
+        {
+          "distancePt": 51.05,
+          "lineIndex": 45,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.38,
+            "widthPt": 123.63,
+            "xPt": 338.59,
+            "yPt": 417.33
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.38,
+                "widthPt": 123.63,
+                "xPt": 338.59,
+                "yPt": 417.33
+              },
+              "text": "Telefonnummer (freiwillige Angabe)"
+            }
+          ],
+          "text": "Telefonnummer (freiwillige Angabe)"
         }
       ],
       "notes": null,
@@ -2950,31 +2900,6 @@
           "text": "verheiratet"
         },
         {
-          "distancePt": 12.07,
-          "lineIndex": 49,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.61,
-            "widthPt": 16.98,
-            "xPt": 202.25,
-            "yPt": 479.33
-          },
-          "relation": "left",
-          "score": 0.38,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.61,
-                "widthPt": 16.98,
-                "xPt": 202.25,
-                "yPt": 479.33
-              },
-              "text": "ledig"
-            }
-          ],
-          "text": "ledig"
-        },
-        {
           "distancePt": 51.64,
           "lineIndex": 44,
           "overlap": 1.0,
@@ -2998,6 +2923,31 @@
             }
           ],
           "text": "Anschrift (Straße, Hausnr., ggf. Wohnungsnr., Postleitzahl, Ort)"
+        },
+        {
+          "distancePt": 7.02,
+          "lineIndex": 89,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.55,
+            "widthPt": 122.46,
+            "xPt": 202.58,
+            "yPt": 493.24
+          },
+          "relation": "below",
+          "score": 0.24,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.55,
+                "widthPt": 122.46,
+                "xPt": 202.58,
+                "yPt": 493.24
+              },
+              "text": "eingetragene Lebenspartnerschaft"
+            }
+          ],
+          "text": "eingetragene Lebenspartnerschaft"
         }
       ],
       "notes": null,
@@ -3104,37 +3054,12 @@
       "fieldName": "Familienstand",
       "group": "Familienstand",
       "id": "p01-radio-007",
-      "label": "getrennt lebend",
+      "label": "nichteheliche Lebensgemeinschaft",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
       "labelVerification": "ambiguous",
       "labels": [
-        {
-          "distancePt": 6.92,
-          "lineIndex": 85,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.45,
-            "widthPt": 58.11,
-            "xPt": 311.56,
-            "yPt": 477.94
-          },
-          "relation": "group-header",
-          "score": 0.58,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.45,
-                "widthPt": 58.11,
-                "xPt": 311.56,
-                "yPt": 477.94
-              },
-              "text": "getrennt lebend"
-            }
-          ],
-          "text": "getrennt lebend"
-        },
         {
           "distancePt": 4.61,
           "lineIndex": 87,
@@ -3159,6 +3084,31 @@
             }
           ],
           "text": "nichteheliche Lebensgemeinschaft"
+        },
+        {
+          "distancePt": 6.92,
+          "lineIndex": 85,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 58.11,
+            "xPt": 311.56,
+            "yPt": 477.94
+          },
+          "relation": "group-header",
+          "score": 0.58,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 58.11,
+                "xPt": 311.56,
+                "yPt": 477.94
+              },
+              "text": "getrennt lebend"
+            }
+          ],
+          "text": "getrennt lebend"
         },
         {
           "distancePt": 39.05,
@@ -3288,29 +3238,29 @@
           "text": "ledig\neingetragene Lebenspartnerschaft"
         },
         {
-          "distancePt": 9.04,
-          "lineIndex": 54,
+          "distancePt": 9.21,
+          "lineIndex": 58,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 6.05,
-            "widthPt": 64.15,
-            "xPt": 226.25,
-            "yPt": 514.17
+            "heightPt": 7.71,
+            "widthPt": 149.96,
+            "xPt": 263.33,
+            "yPt": 530.27
           },
-          "relation": "left",
-          "score": 0.45,
+          "relation": "below",
+          "score": 0.21,
           "spans": [
             {
               "rect": {
-                "heightPt": 6.05,
-                "widthPt": 64.15,
-                "xPt": 226.25,
-                "yPt": 514.17
+                "heightPt": 7.71,
+                "widthPt": 149.96,
+                "xPt": 263.33,
+                "yPt": 530.27
               },
-              "text": "Beamter/Beamtin"
+              "text": "aus sonstigen Gründen nicht erwerbstätig"
             }
           ],
-          "text": "Beamter/Beamtin"
+          "text": "aus sonstigen Gründen nicht erwerbstätig"
         }
       ],
       "notes": null,
@@ -3443,10 +3393,10 @@
       "group": "Tätigkeit",
       "id": "p01-radio-010",
       "label": "Selbständige/r",
-      "labelAmbiguous": true,
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 3.57,
@@ -3474,31 +3424,6 @@
           "text": "Selbständige/r"
         },
         {
-          "distancePt": 5.1,
-          "lineIndex": 52,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 6.05,
-            "widthPt": 58.72,
-            "xPt": 75.86,
-            "yPt": 514.17
-          },
-          "relation": "left",
-          "score": 0.58,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 6.05,
-                "widthPt": 58.72,
-                "xPt": 75.86,
-                "yPt": 514.17
-              },
-              "text": "Arbeitnehmer/in"
-            }
-          ],
-          "text": "Arbeitnehmer/in"
-        },
-        {
           "distancePt": 27.71,
           "lineIndex": 47,
           "overlap": 1.0,
@@ -3522,6 +3447,31 @@
             }
           ],
           "text": "Persönliche Verhältnisse:"
+        },
+        {
+          "distancePt": 8.74,
+          "lineIndex": 56,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.05,
+            "widthPt": 104.17,
+            "xPt": 76.34,
+            "yPt": 530.37
+          },
+          "relation": "below",
+          "score": 0.22,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.05,
+                "widthPt": 104.17,
+                "xPt": 76.34,
+                "yPt": 530.37
+              },
+              "text": "Rentner/in oder Pensionär/in"
+            }
+          ],
+          "text": "Rentner/in oder Pensionär/in"
         }
       ],
       "notes": null,
@@ -3592,31 +3542,6 @@
           "text": "Beamter/Beamtin"
         },
         {
-          "distancePt": 6.07,
-          "lineIndex": 53,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.71,
-            "widthPt": 53.47,
-            "xPt": 152.9,
-            "yPt": 514.07
-          },
-          "relation": "left",
-          "score": 0.54,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.71,
-                "widthPt": 53.47,
-                "xPt": 152.9,
-                "yPt": 514.07
-              },
-              "text": "Selbständige/r"
-            }
-          ],
-          "text": "Selbständige/r"
-        },
-        {
           "distancePt": 11.21,
           "lineIndex": 89,
           "overlap": 1.0,
@@ -3649,6 +3574,31 @@
             }
           ],
           "text": "ledig\neingetragene Lebenspartnerschaft"
+        },
+        {
+          "distancePt": 25.04,
+          "lineIndex": 49,
+          "overlap": 0.7,
+          "rect": {
+            "heightPt": 7.61,
+            "widthPt": 16.98,
+            "xPt": 202.25,
+            "yPt": 479.33
+          },
+          "relation": "group-header",
+          "score": 0.28,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 16.98,
+                "xPt": 202.25,
+                "yPt": 479.33
+              },
+              "text": "ledig"
+            }
+          ],
+          "text": "ledig"
         }
       ],
       "notes": null,
@@ -3849,31 +3799,6 @@
             }
           ],
           "text": "Selbständige/r"
-        },
-        {
-          "distancePt": 9.98,
-          "lineIndex": 56,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 6.05,
-            "widthPt": 104.17,
-            "xPt": 76.34,
-            "yPt": 530.37
-          },
-          "relation": "left",
-          "score": 0.42,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 6.05,
-                "widthPt": 104.17,
-                "xPt": 76.34,
-                "yPt": 530.37
-              },
-              "text": "Rentner/in oder Pensionär/in"
-            }
-          ],
-          "text": "Rentner/in oder Pensionär/in"
         }
       ],
       "notes": null,
@@ -3969,29 +3894,38 @@
           "text": "Beamter/Beamtin"
         },
         {
-          "distancePt": 9.93,
-          "lineIndex": 57,
+          "distancePt": 26.77,
+          "lineIndex": 89,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 6.05,
-            "widthPt": 36.49,
-            "xPt": 203.33,
-            "yPt": 530.37
+            "heightPt": 21.46,
+            "widthPt": 122.79,
+            "xPt": 202.25,
+            "yPt": 479.33
           },
-          "relation": "left",
-          "score": 0.42,
+          "relation": "group-header",
+          "score": 0.38,
           "spans": [
             {
               "rect": {
-                "heightPt": 6.05,
-                "widthPt": 36.49,
-                "xPt": 203.33,
-                "yPt": 530.37
+                "heightPt": 7.61,
+                "widthPt": 16.98,
+                "xPt": 202.25,
+                "yPt": 479.33
               },
-              "text": "arbeitslos"
+              "text": "ledig"
+            },
+            {
+              "rect": {
+                "heightPt": 7.55,
+                "widthPt": 122.46,
+                "xPt": 202.58,
+                "yPt": 493.24
+              },
+              "text": "eingetragene Lebenspartnerschaft"
             }
           ],
-          "text": "arbeitslos"
+          "text": "ledig\neingetragene Lebenspartnerschaft"
         }
       ],
       "notes": null,
@@ -4274,31 +4208,6 @@
           "text": "nein"
         },
         {
-          "distancePt": 13.97,
-          "lineIndex": 61,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.61,
-            "widthPt": 8.52,
-            "xPt": 487.06,
-            "yPt": 557.04
-          },
-          "relation": "left",
-          "score": 0.35,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.61,
-                "widthPt": 8.52,
-                "xPt": 487.06,
-                "yPt": 557.04
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
-        },
-        {
           "distancePt": 36.57,
           "lineIndex": 59,
           "overlap": 1.0,
@@ -4322,6 +4231,40 @@
             }
           ],
           "text": "Derzeit ausgeübte Tätigkeit"
+        },
+        {
+          "distancePt": 180.78,
+          "lineIndex": 88,
+          "overlap": 0.91,
+          "rect": {
+            "heightPt": 17.91,
+            "widthPt": 29.91,
+            "xPt": 505.9,
+            "yPt": 355.58
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.23,
+                "widthPt": 29.91,
+                "xPt": 505.9,
+                "yPt": 355.58
+              },
+              "text": "männlich"
+            },
+            {
+              "rect": {
+                "heightPt": 4.98,
+                "widthPt": 11.99,
+                "xPt": 506.59,
+                "yPt": 368.51
+              },
+              "text": "k.A."
+            }
+          ],
+          "text": "männlich\nk.A."
         }
       ],
       "notes": null,
@@ -4521,31 +4464,6 @@
           "text": "nein"
         },
         {
-          "distancePt": 13.97,
-          "lineIndex": 65,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.61,
-            "widthPt": 8.52,
-            "xPt": 487.06,
-            "yPt": 597.12
-          },
-          "relation": "left",
-          "score": 0.35,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.61,
-                "widthPt": 8.52,
-                "xPt": 487.06,
-                "yPt": 597.12
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
-        },
-        {
           "distancePt": 220.84,
           "lineIndex": 88,
           "overlap": 0.91,
@@ -4578,6 +4496,31 @@
             }
           ],
           "text": "männlich\nk.A."
+        },
+        {
+          "distancePt": 7.47,
+          "lineIndex": 68,
+          "overlap": 0.42,
+          "rect": {
+            "heightPt": 6.17,
+            "widthPt": 40.48,
+            "xPt": 473.26,
+            "yPt": 611.76
+          },
+          "relation": "below",
+          "score": 0.1,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.17,
+                "widthPt": 40.48,
+                "xPt": 473.26,
+                "yPt": 611.76
+              },
+              "text": "Ab wann?"
+            }
+          ],
+          "text": "Ab wann?"
         }
       ],
       "notes": null,
@@ -4959,31 +4902,6 @@
           "text": "nein"
         },
         {
-          "distancePt": 13.97,
-          "lineIndex": 70,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.61,
-            "widthPt": 8.52,
-            "xPt": 487.06,
-            "yPt": 651.96
-          },
-          "relation": "left",
-          "score": 0.35,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.61,
-                "widthPt": 8.52,
-                "xPt": 487.06,
-                "yPt": 651.96
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
-        },
-        {
           "distancePt": 7.06,
           "lineIndex": 74,
           "overlap": 1.0,
@@ -5007,6 +4925,40 @@
             }
           ],
           "text": "Wurde hierfür Wohngeld"
+        },
+        {
+          "distancePt": 31.67,
+          "lineIndex": 68,
+          "overlap": 0.41,
+          "rect": {
+            "heightPt": 20.81,
+            "widthPt": 40.48,
+            "xPt": 473.26,
+            "yPt": 597.12
+          },
+          "relation": "group-header",
+          "score": 0.14,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 8.52,
+                "xPt": 487.06,
+                "yPt": 597.12
+              },
+              "text": "ja"
+            },
+            {
+              "rect": {
+                "heightPt": 6.17,
+                "widthPt": 40.48,
+                "xPt": 473.26,
+                "yPt": 611.76
+              },
+              "text": "Ab wann?"
+            }
+          ],
+          "text": "ja\nAb wann?"
         }
       ],
       "notes": null,
@@ -5515,7 +5467,7 @@
           "lineIndex": 79,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.61,
+            "heightPt": 16.73,
             "widthPt": 472.45,
             "xPt": 62.04,
             "yPt": 720.98
@@ -5531,9 +5483,18 @@
                 "yPt": 720.98
               },
               "text": "Auch bei mehreren Wohnsitzen kann jede Person nur einen Mittelpunkt der Lebensbeziehungen haben, mit welchem sie ihre überwie­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 243.92,
+                "xPt": 62.04,
+                "yPt": 730.1
+              },
+              "text": "genden Lebensinteressen und persönlichen Beziehungen verbindet."
             }
           ],
-          "text": "Auch bei mehreren Wohnsitzen kann jede Person nur einen Mittelpunkt der Lebensbeziehungen haben, mit welchem sie ihre überwie­"
+          "text": "Auch bei mehreren Wohnsitzen kann jede Person nur einen Mittelpunkt der Lebensbeziehungen haben, mit welchem sie ihre überwie­\ngenden Lebensinteressen und persönlichen Beziehungen verbindet."
         }
       ],
       "notes": null,
@@ -5759,7 +5720,7 @@
           "lineIndex": 79,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.61,
+            "heightPt": 16.73,
             "widthPt": 472.45,
             "xPt": 62.04,
             "yPt": 720.98
@@ -5775,9 +5736,18 @@
                 "yPt": 720.98
               },
               "text": "Auch bei mehreren Wohnsitzen kann jede Person nur einen Mittelpunkt der Lebensbeziehungen haben, mit welchem sie ihre überwie­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 243.92,
+                "xPt": 62.04,
+                "yPt": 730.1
+              },
+              "text": "genden Lebensinteressen und persönlichen Beziehungen verbindet."
             }
           ],
-          "text": "Auch bei mehreren Wohnsitzen kann jede Person nur einen Mittelpunkt der Lebensbeziehungen haben, mit welchem sie ihre überwie­"
+          "text": "Auch bei mehreren Wohnsitzen kann jede Person nur einen Mittelpunkt der Lebensbeziehungen haben, mit welchem sie ihre überwie­\ngenden Lebensinteressen und persönlichen Beziehungen verbindet."
         }
       ],
       "notes": null,
@@ -6068,10 +6038,10 @@
       "group": "StaatsangehörigkeitRow1",
       "id": "p02-text-003",
       "label": "Staatsange­\nhörigkeit",
-      "labelAmbiguous": true,
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 20.79,
@@ -6112,7 +6082,7 @@
           "lineIndex": 19,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.71,
+            "heightPt": 16.83,
             "widthPt": 40.56,
             "xPt": 346.39,
             "yPt": 67.48
@@ -6128,9 +6098,18 @@
                 "yPt": 67.48
               },
               "text": "Staatsange­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 32.52,
+                "xPt": 352.87,
+                "yPt": 76.7
+              },
+              "text": "hörigkeit"
             }
           ],
-          "text": "Staatsange­"
+          "text": "Staatsange­\nhörigkeit"
         },
         {
           "distancePt": 43.59,
@@ -6193,10 +6172,10 @@
       "group": "Verhältnis zur antragstellenden PersonRow1",
       "id": "p02-text-004",
       "label": "Verhältnis zur\nantragstellen­\nden Person",
-      "labelAmbiguous": true,
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 13.1,
@@ -6246,7 +6225,7 @@
           "lineIndex": 22,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 16.73,
+            "heightPt": 24.43,
             "widthPt": 51.19,
             "xPt": 404.59,
             "yPt": 67.58
@@ -6271,9 +6250,18 @@
                 "yPt": 76.7
               },
               "text": "antragstellen­"
+            },
+            {
+              "rect": {
+                "heightPt": 6.05,
+                "widthPt": 43.27,
+                "xPt": 408.55,
+                "yPt": 85.96
+              },
+              "text": "den Person"
             }
           ],
-          "text": "Verhältnis zur\nantragstellen­"
+          "text": "Verhältnis zur\nantragstellen­\nden Person"
         },
         {
           "distancePt": 31.48,
@@ -6442,36 +6430,36 @@
       "fieldName": "FamilienstandRow1",
       "group": "FamilienstandRow1",
       "id": "p02-text-006",
-      "label": "Geschlecht",
-      "labelAmbiguous": false,
+      "label": "Familienstand",
+      "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "text-confirmed",
+      "labelVerification": "ambiguous",
       "labels": [
         {
-          "distancePt": 8.21,
-          "lineIndex": 26,
+          "distancePt": 31.63,
+          "lineIndex": 17,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 6.14,
-            "widthPt": 42.35,
+            "heightPt": 6.05,
+            "widthPt": 52.15,
             "xPt": 260.33,
-            "yPt": 90.9
+            "yPt": 67.58
           },
           "relation": "group-header",
-          "score": 0.56,
+          "score": 0.35,
           "spans": [
             {
               "rect": {
-                "heightPt": 6.14,
-                "widthPt": 42.35,
+                "heightPt": 6.05,
+                "widthPt": 52.15,
                 "xPt": 260.33,
-                "yPt": 90.9
+                "yPt": 67.58
               },
-              "text": "Geschlecht"
+              "text": "Familienstand"
             }
           ],
-          "text": "Geschlecht"
+          "text": "Familienstand"
         },
         {
           "distancePt": 23.18,
@@ -6497,31 +6485,6 @@
             }
           ],
           "text": "(z. B. ledig, verheiratet)"
-        },
-        {
-          "distancePt": 31.63,
-          "lineIndex": 17,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 6.05,
-            "widthPt": 52.15,
-            "xPt": 260.33,
-            "yPt": 67.58
-          },
-          "relation": "group-header",
-          "score": 0.35,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 6.05,
-                "widthPt": 52.15,
-                "xPt": 260.33,
-                "yPt": 67.58
-              },
-              "text": "Familienstand"
-            }
-          ],
-          "text": "Familienstand"
         }
       ],
       "notes": null,
@@ -6674,37 +6637,12 @@
       "fieldName": "Geschlecht4-1",
       "group": "Geschlecht4-1",
       "id": "p02-check-001",
-      "label": "weiblich",
-      "labelAmbiguous": true,
+      "label": "männlich",
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
-        {
-          "distancePt": 0.45,
-          "lineIndex": 27,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 4.51,
-            "widthPt": 23.1,
-            "xPt": 268.85,
-            "yPt": 122.85
-          },
-          "relation": "left",
-          "score": 0.9,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 4.51,
-                "widthPt": 23.1,
-                "xPt": 268.85,
-                "yPt": 122.85
-              },
-              "text": "weiblich"
-            }
-          ],
-          "text": "weiblich"
-        },
         {
           "distancePt": 1.53,
           "lineIndex": 28,
@@ -6754,6 +6692,31 @@
             }
           ],
           "text": "Geschlecht"
+        },
+        {
+          "distancePt": 39.35,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.68,
+            "widthPt": 63.71,
+            "xPt": 260.33,
+            "yPt": 76.39
+          },
+          "relation": "group-header",
+          "score": 0.31,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.68,
+                "widthPt": 63.71,
+                "xPt": 260.33,
+                "yPt": 76.39
+              },
+              "text": "(z. B. ledig, verheiratet)"
+            }
+          ],
+          "text": "(z. B. ledig, verheiratet)"
         }
       ],
       "notes": null,
@@ -6944,31 +6907,6 @@
           "text": "k.A."
         },
         {
-          "distancePt": 8.04,
-          "lineIndex": 29,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 4.37,
-            "widthPt": 16.0,
-            "xPt": 268.85,
-            "yPt": 134.57
-          },
-          "relation": "left",
-          "score": 0.47,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 4.37,
-                "widthPt": 16.0,
-                "xPt": 268.85,
-                "yPt": 134.57
-              },
-              "text": "divers"
-            }
-          ],
-          "text": "divers"
-        },
-        {
           "distancePt": 35.92,
           "lineIndex": 26,
           "overlap": 1.0,
@@ -6992,6 +6930,31 @@
             }
           ],
           "text": "Geschlecht"
+        },
+        {
+          "distancePt": 50.89,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.68,
+            "widthPt": 63.71,
+            "xPt": 260.33,
+            "yPt": 76.39
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.68,
+                "widthPt": 63.71,
+                "xPt": 260.33,
+                "yPt": 76.39
+              },
+              "text": "(z. B. ledig, verheiratet)"
+            }
+          ],
+          "text": "(z. B. ledig, verheiratet)"
         }
       ],
       "notes": null,
@@ -7332,7 +7295,7 @@
       "fieldName": "StaatsangehörigkeitRow2",
       "group": "StaatsangehörigkeitRow2",
       "id": "p02-text-010",
-      "label": "Staatsange­",
+      "label": "Staatsange­\nhörigkeit",
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
@@ -7343,7 +7306,7 @@
           "lineIndex": 19,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.71,
+            "heightPt": 16.83,
             "widthPt": 40.56,
             "xPt": 346.39,
             "yPt": 67.48
@@ -7359,9 +7322,18 @@
                 "yPt": 67.48
               },
               "text": "Staatsange­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 32.52,
+                "xPt": 352.87,
+                "yPt": 76.7
+              },
+              "text": "hörigkeit"
             }
           ],
-          "text": "Staatsange­"
+          "text": "Staatsange­\nhörigkeit"
         },
         {
           "distancePt": 59.19,
@@ -7502,7 +7474,7 @@
           "lineIndex": 22,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 16.73,
+            "heightPt": 24.43,
             "widthPt": 51.19,
             "xPt": 404.59,
             "yPt": 67.58
@@ -7527,9 +7499,18 @@
                 "yPt": 76.7
               },
               "text": "antragstellen­"
+            },
+            {
+              "rect": {
+                "heightPt": 6.05,
+                "widthPt": 43.27,
+                "xPt": 408.55,
+                "yPt": 85.96
+              },
+              "text": "den Person"
             }
           ],
-          "text": "Verhältnis zur\nantragstellen­"
+          "text": "Verhältnis zur\nantragstellen­\nden Person"
         }
       ],
       "notes": null,
@@ -7648,37 +7629,12 @@
       "fieldName": "FamilienstandRow2",
       "group": "FamilienstandRow2",
       "id": "p02-text-013",
-      "label": "(z. B. ledig, verheiratet)",
+      "label": "Familienstand",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
       "labelVerification": "ambiguous",
       "labels": [
-        {
-          "distancePt": 61.58,
-          "lineIndex": 18,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 5.68,
-            "widthPt": 63.71,
-            "xPt": 260.33,
-            "yPt": 76.39
-          },
-          "relation": "group-header",
-          "score": 0.42,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 5.68,
-                "widthPt": 63.71,
-                "xPt": 260.33,
-                "yPt": 76.39
-              },
-              "text": "(z. B. ledig, verheiratet)"
-            }
-          ],
-          "text": "(z. B. ledig, verheiratet)"
-        },
         {
           "distancePt": 70.03,
           "lineIndex": 17,
@@ -7705,29 +7661,29 @@
           "text": "Familienstand"
         },
         {
-          "distancePt": 46.61,
-          "lineIndex": 26,
+          "distancePt": 61.58,
+          "lineIndex": 18,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 6.14,
-            "widthPt": 42.35,
+            "heightPt": 5.68,
+            "widthPt": 63.71,
             "xPt": 260.33,
-            "yPt": 90.9
+            "yPt": 76.39
           },
           "relation": "group-header",
-          "score": 0.28,
+          "score": 0.42,
           "spans": [
             {
               "rect": {
-                "heightPt": 6.14,
-                "widthPt": 42.35,
+                "heightPt": 5.68,
+                "widthPt": 63.71,
                 "xPt": 260.33,
-                "yPt": 90.9
+                "yPt": 76.39
               },
-              "text": "Geschlecht"
+              "text": "(z. B. ledig, verheiratet)"
             }
           ],
-          "text": "Geschlecht"
+          "text": "(z. B. ledig, verheiratet)"
         }
       ],
       "notes": null,
@@ -7915,37 +7871,12 @@
       "fieldName": "Geschlecht4-2",
       "group": "Geschlecht4-2",
       "id": "p02-check-006",
-      "label": "weiblich",
-      "labelAmbiguous": true,
+      "label": "männlich",
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
-        {
-          "distancePt": 0.45,
-          "lineIndex": 30,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 4.51,
-            "widthPt": 23.1,
-            "xPt": 268.85,
-            "yPt": 161.13
-          },
-          "relation": "left",
-          "score": 0.9,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 4.51,
-                "widthPt": 23.1,
-                "xPt": 268.85,
-                "yPt": 161.13
-              },
-              "text": "weiblich"
-            }
-          ],
-          "text": "weiblich"
-        },
         {
           "distancePt": 1.53,
           "lineIndex": 31,
@@ -8108,31 +8039,6 @@
             }
           ],
           "text": "k.A."
-        },
-        {
-          "distancePt": 8.17,
-          "lineIndex": 32,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 4.37,
-            "widthPt": 16.0,
-            "xPt": 268.85,
-            "yPt": 172.85
-          },
-          "relation": "left",
-          "score": 0.47,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 4.37,
-                "widthPt": 16.0,
-                "xPt": 268.85,
-                "yPt": 172.85
-              },
-              "text": "divers"
-            }
-          ],
-          "text": "divers"
         }
       ],
       "notes": null,
@@ -8264,10 +8170,10 @@
       "group": "StaatsangehörigkeitRow3",
       "id": "p02-text-016",
       "label": "Staatsange­\nhörigkeit",
-      "labelAmbiguous": true,
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 97.47,
@@ -8308,7 +8214,7 @@
           "lineIndex": 19,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.71,
+            "heightPt": 16.83,
             "widthPt": 40.56,
             "xPt": 346.39,
             "yPt": 67.48
@@ -8324,9 +8230,18 @@
                 "yPt": 67.48
               },
               "text": "Staatsange­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 32.52,
+                "xPt": 352.87,
+                "yPt": 76.7
+              },
+              "text": "hörigkeit"
             }
           ],
-          "text": "Staatsange­"
+          "text": "Staatsange­\nhörigkeit"
         }
       ],
       "notes": null,
@@ -8408,7 +8323,7 @@
           "lineIndex": 22,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 16.73,
+            "heightPt": 24.43,
             "widthPt": 51.19,
             "xPt": 404.59,
             "yPt": 67.58
@@ -8433,9 +8348,18 @@
                 "yPt": 76.7
               },
               "text": "antragstellen­"
+            },
+            {
+              "rect": {
+                "heightPt": 6.05,
+                "widthPt": 43.27,
+                "xPt": 408.55,
+                "yPt": 85.96
+              },
+              "text": "den Person"
             }
           ],
-          "text": "Verhältnis zur\nantragstellen­"
+          "text": "Verhältnis zur\nantragstellen­\nden Person"
         },
         {
           "distancePt": 108.16,
@@ -8579,36 +8503,36 @@
       "fieldName": "FamilienstandRow3",
       "group": "FamilienstandRow3",
       "id": "p02-text-019",
-      "label": "Geschlecht",
+      "label": "Familienstand",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
       "labelVerification": "ambiguous",
       "labels": [
         {
-          "distancePt": 84.89,
-          "lineIndex": 26,
+          "distancePt": 108.31,
+          "lineIndex": 17,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 6.14,
-            "widthPt": 42.35,
+            "heightPt": 6.05,
+            "widthPt": 52.15,
             "xPt": 260.33,
-            "yPt": 90.9
+            "yPt": 67.58
           },
           "relation": "group-header",
-          "score": 0.39,
+          "score": 0.36,
           "spans": [
             {
               "rect": {
-                "heightPt": 6.14,
-                "widthPt": 42.35,
+                "heightPt": 6.05,
+                "widthPt": 52.15,
                 "xPt": 260.33,
-                "yPt": 90.9
+                "yPt": 67.58
               },
-              "text": "Geschlecht"
+              "text": "Familienstand"
             }
           ],
-          "text": "Geschlecht"
+          "text": "Familienstand"
         },
         {
           "distancePt": 99.86,
@@ -8634,31 +8558,6 @@
             }
           ],
           "text": "(z. B. ledig, verheiratet)"
-        },
-        {
-          "distancePt": 108.31,
-          "lineIndex": 17,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 6.05,
-            "widthPt": 52.15,
-            "xPt": 260.33,
-            "yPt": 67.58
-          },
-          "relation": "group-header",
-          "score": 0.36,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 6.05,
-                "widthPt": 52.15,
-                "xPt": 260.33,
-                "yPt": 67.58
-              },
-              "text": "Familienstand"
-            }
-          ],
-          "text": "Familienstand"
         }
       ],
       "notes": null,
@@ -8937,37 +8836,12 @@
       "fieldName": "Geschlecht4-3",
       "group": "Geschlecht4-3",
       "id": "p02-check-010",
-      "label": "weiblich",
-      "labelAmbiguous": true,
+      "label": "männlich",
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
-        {
-          "distancePt": 0.29,
-          "lineIndex": 33,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 4.51,
-            "widthPt": 23.1,
-            "xPt": 268.85,
-            "yPt": 199.41
-          },
-          "relation": "left",
-          "score": 0.92,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 4.51,
-                "widthPt": 23.1,
-                "xPt": 268.85,
-                "yPt": 199.41
-              },
-              "text": "weiblich"
-            }
-          ],
-          "text": "weiblich"
-        },
         {
           "distancePt": 1.69,
           "lineIndex": 34,
@@ -9130,31 +9004,6 @@
             }
           ],
           "text": "k.A."
-        },
-        {
-          "distancePt": 7.03,
-          "lineIndex": 35,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 4.37,
-            "widthPt": 16.0,
-            "xPt": 268.85,
-            "yPt": 211.13
-          },
-          "relation": "left",
-          "score": 0.51,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 4.37,
-                "widthPt": 16.0,
-                "xPt": 268.85,
-                "yPt": 211.13
-              },
-              "text": "divers"
-            }
-          ],
-          "text": "divers"
         }
       ],
       "notes": null,
@@ -9194,36 +9043,36 @@
       "fieldName": "FamilienstandRow4",
       "group": "FamilienstandRow4",
       "id": "p02-text-022",
-      "label": "Geschlecht",
+      "label": "Familienstand",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
       "labelVerification": "ambiguous",
       "labels": [
         {
-          "distancePt": 121.83,
-          "lineIndex": 26,
+          "distancePt": 145.25,
+          "lineIndex": 17,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 6.14,
-            "widthPt": 42.35,
+            "heightPt": 6.05,
+            "widthPt": 52.15,
             "xPt": 260.33,
-            "yPt": 90.9
+            "yPt": 67.58
           },
           "relation": "group-header",
-          "score": 0.34,
+          "score": 0.32,
           "spans": [
             {
               "rect": {
-                "heightPt": 6.14,
-                "widthPt": 42.35,
+                "heightPt": 6.05,
+                "widthPt": 52.15,
                 "xPt": 260.33,
-                "yPt": 90.9
+                "yPt": 67.58
               },
-              "text": "Geschlecht"
+              "text": "Familienstand"
             }
           ],
-          "text": "Geschlecht"
+          "text": "Familienstand"
         },
         {
           "distancePt": 136.8,
@@ -9249,31 +9098,6 @@
             }
           ],
           "text": "(z. B. ledig, verheiratet)"
-        },
-        {
-          "distancePt": 145.25,
-          "lineIndex": 17,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 6.05,
-            "widthPt": 52.15,
-            "xPt": 260.33,
-            "yPt": 67.58
-          },
-          "relation": "group-header",
-          "score": 0.32,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 6.05,
-                "widthPt": 52.15,
-                "xPt": 260.33,
-                "yPt": 67.58
-              },
-              "text": "Familienstand"
-            }
-          ],
-          "text": "Familienstand"
         }
       ],
       "notes": null,
@@ -9484,10 +9308,10 @@
       "group": "StaatsangehörigkeitRow4",
       "id": "p02-text-025",
       "label": "Staatsange­\nhörigkeit",
-      "labelAmbiguous": true,
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 135.75,
@@ -9528,7 +9352,7 @@
           "lineIndex": 19,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.71,
+            "heightPt": 16.83,
             "widthPt": 40.56,
             "xPt": 346.39,
             "yPt": 67.48
@@ -9544,9 +9368,18 @@
                 "yPt": 67.48
               },
               "text": "Staatsange­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 32.52,
+                "xPt": 352.87,
+                "yPt": 76.7
+              },
+              "text": "hörigkeit"
             }
           ],
-          "text": "Staatsange­"
+          "text": "Staatsange­\nhörigkeit"
         }
       ],
       "notes": null,
@@ -9628,7 +9461,7 @@
           "lineIndex": 22,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 16.73,
+            "heightPt": 24.43,
             "widthPt": 51.19,
             "xPt": 404.59,
             "yPt": 67.58
@@ -9653,9 +9486,18 @@
                 "yPt": 76.7
               },
               "text": "antragstellen­"
+            },
+            {
+              "rect": {
+                "heightPt": 6.05,
+                "widthPt": 43.27,
+                "xPt": 408.55,
+                "yPt": 85.96
+              },
+              "text": "den Person"
             }
           ],
-          "text": "Verhältnis zur\nantragstellen­"
+          "text": "Verhältnis zur\nantragstellen­\nden Person"
         },
         {
           "distancePt": 146.44,
@@ -9959,37 +9801,12 @@
       "fieldName": "Geschlecht4-4",
       "group": "Geschlecht4-4",
       "id": "p02-check-014",
-      "label": "weiblich",
-      "labelAmbiguous": true,
+      "label": "männlich",
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
-        {
-          "distancePt": 0.45,
-          "lineIndex": 36,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 4.51,
-            "widthPt": 23.1,
-            "xPt": 268.85,
-            "yPt": 237.69
-          },
-          "relation": "left",
-          "score": 0.9,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 4.51,
-                "widthPt": 23.1,
-                "xPt": 268.85,
-                "yPt": 237.69
-              },
-              "text": "weiblich"
-            }
-          ],
-          "text": "weiblich"
-        },
         {
           "distancePt": 1.53,
           "lineIndex": 37,
@@ -10083,31 +9900,6 @@
             }
           ],
           "text": "k.A."
-        },
-        {
-          "distancePt": 7.68,
-          "lineIndex": 38,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 4.37,
-            "widthPt": 16.0,
-            "xPt": 268.85,
-            "yPt": 249.44
-          },
-          "relation": "left",
-          "score": 0.48,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 4.37,
-                "widthPt": 16.0,
-                "xPt": 268.85,
-                "yPt": 249.44
-              },
-              "text": "divers"
-            }
-          ],
-          "text": "divers"
         }
       ],
       "notes": null,
@@ -10295,7 +10087,7 @@
           "lineIndex": 22,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 16.73,
+            "heightPt": 24.43,
             "widthPt": 51.19,
             "xPt": 404.59,
             "yPt": 67.58
@@ -10320,9 +10112,18 @@
                 "yPt": 76.7
               },
               "text": "antragstellen­"
+            },
+            {
+              "rect": {
+                "heightPt": 6.05,
+                "widthPt": 43.27,
+                "xPt": 408.55,
+                "yPt": 85.96
+              },
+              "text": "den Person"
             }
           ],
-          "text": "Verhältnis zur\nantragstellen­"
+          "text": "Verhältnis zur\nantragstellen­\nden Person"
         }
       ],
       "notes": null,
@@ -10532,18 +10333,18 @@
       "fieldName": "StaatsangehörigkeitRow5",
       "group": "StaatsangehörigkeitRow5",
       "id": "p02-text-032",
-      "label": "Staatsange­",
-      "labelAmbiguous": true,
+      "label": "Staatsange­\nhörigkeit",
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 182.49,
           "lineIndex": 19,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.71,
+            "heightPt": 16.83,
             "widthPt": 40.56,
             "xPt": 346.39,
             "yPt": 67.48
@@ -10559,9 +10360,18 @@
                 "yPt": 67.48
               },
               "text": "Staatsange­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 32.52,
+                "xPt": 352.87,
+                "yPt": 76.7
+              },
+              "text": "hörigkeit"
             }
           ],
-          "text": "Staatsange­"
+          "text": "Staatsange­\nhörigkeit"
         },
         {
           "distancePt": 173.37,
@@ -10764,36 +10574,36 @@
       "fieldName": "FamilienstandRow5",
       "group": "FamilienstandRow5",
       "id": "p02-text-034",
-      "label": "Geschlecht",
+      "label": "Familienstand",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
       "labelVerification": "ambiguous",
       "labels": [
         {
-          "distancePt": 161.45,
-          "lineIndex": 26,
+          "distancePt": 184.87,
+          "lineIndex": 17,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 6.14,
-            "widthPt": 42.35,
+            "heightPt": 6.05,
+            "widthPt": 52.15,
             "xPt": 260.33,
-            "yPt": 90.9
+            "yPt": 67.58
           },
           "relation": "group-header",
-          "score": 0.3,
+          "score": 0.29,
           "spans": [
             {
               "rect": {
-                "heightPt": 6.14,
-                "widthPt": 42.35,
+                "heightPt": 6.05,
+                "widthPt": 52.15,
                 "xPt": 260.33,
-                "yPt": 90.9
+                "yPt": 67.58
               },
-              "text": "Geschlecht"
+              "text": "Familienstand"
             }
           ],
-          "text": "Geschlecht"
+          "text": "Familienstand"
         },
         {
           "distancePt": 176.42,
@@ -10819,31 +10629,6 @@
             }
           ],
           "text": "(z. B. ledig, verheiratet)"
-        },
-        {
-          "distancePt": 184.87,
-          "lineIndex": 17,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 6.05,
-            "widthPt": 52.15,
-            "xPt": 260.33,
-            "yPt": 67.58
-          },
-          "relation": "group-header",
-          "score": 0.29,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 6.05,
-                "widthPt": 52.15,
-                "xPt": 260.33,
-                "yPt": 67.58
-              },
-              "text": "Familienstand"
-            }
-          ],
-          "text": "Familienstand"
         }
       ],
       "notes": null,
@@ -11031,37 +10816,12 @@
       "fieldName": "Geschlecht4-5",
       "group": "Geschlecht4-5",
       "id": "p02-check-018",
-      "label": "weiblich",
+      "label": "männlich",
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
       "labelVerification": "text-confirmed",
       "labels": [
-        {
-          "distancePt": 0.13,
-          "lineIndex": 39,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 4.51,
-            "widthPt": 23.1,
-            "xPt": 268.85,
-            "yPt": 276.0
-          },
-          "relation": "left",
-          "score": 0.93,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 4.51,
-                "widthPt": 23.1,
-                "xPt": 268.85,
-                "yPt": 276.0
-              },
-              "text": "weiblich"
-            }
-          ],
-          "text": "weiblich"
-        },
         {
           "distancePt": 1.85,
           "lineIndex": 40,
@@ -11155,31 +10915,6 @@
             }
           ],
           "text": "k.A."
-        },
-        {
-          "distancePt": 7.19,
-          "lineIndex": 41,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 4.37,
-            "widthPt": 16.0,
-            "xPt": 268.85,
-            "yPt": 287.72
-          },
-          "relation": "left",
-          "score": 0.5,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 4.37,
-                "widthPt": 16.0,
-                "xPt": 268.85,
-                "yPt": 287.72
-              },
-              "text": "divers"
-            }
-          ],
-          "text": "divers"
         }
       ],
       "notes": null,
@@ -12794,7 +12529,7 @@
           "lineIndex": 63,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 9.43,
+            "heightPt": 21.07,
             "widthPt": 387.31,
             "xPt": 62.04,
             "yPt": 530.29
@@ -12810,9 +12545,18 @@
                 "yPt": 530.29
               },
               "text": "Wohnen in Ihrem Wohnraum neben den unter Nummer 4 genannten Haushaltsmit­"
+            },
+            {
+              "rect": {
+                "heightPt": 9.58,
+                "widthPt": 159.81,
+                "xPt": 62.04,
+                "yPt": 541.78
+              },
+              "text": "gliedern noch weitere Personen?"
             }
           ],
-          "text": "Wohnen in Ihrem Wohnraum neben den unter Nummer 4 genannten Haushaltsmit­"
+          "text": "Wohnen in Ihrem Wohnraum neben den unter Nummer 4 genannten Haushaltsmit­\ngliedern noch weitere Personen?"
         },
         {
           "distancePt": 26.48,
@@ -13084,7 +12828,7 @@
           "lineIndex": 63,
           "overlap": 0.98,
           "rect": {
-            "heightPt": 9.43,
+            "heightPt": 21.07,
             "widthPt": 387.31,
             "xPt": 62.04,
             "yPt": 530.29
@@ -13100,9 +12844,18 @@
                 "yPt": 530.29
               },
               "text": "Wohnen in Ihrem Wohnraum neben den unter Nummer 4 genannten Haushaltsmit­"
+            },
+            {
+              "rect": {
+                "heightPt": 9.58,
+                "widthPt": 159.81,
+                "xPt": 62.04,
+                "yPt": 541.78
+              },
+              "text": "gliedern noch weitere Personen?"
             }
           ],
-          "text": "Wohnen in Ihrem Wohnraum neben den unter Nummer 4 genannten Haushaltsmit­"
+          "text": "Wohnen in Ihrem Wohnraum neben den unter Nummer 4 genannten Haushaltsmit­\ngliedern noch weitere Personen?"
         }
       ],
       "notes": null,
@@ -16373,31 +16126,6 @@
           "text": "Grundsicherung im Alter oder"
         },
         {
-          "distancePt": 18.13,
-          "lineIndex": 53,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.61,
-            "widthPt": 83.54,
-            "xPt": 211.2,
-            "yPt": 227.4
-          },
-          "relation": "left",
-          "score": 0.29,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.61,
-                "widthPt": 83.54,
-                "xPt": 211.2,
-                "yPt": 227.4
-              },
-              "text": "Verletztengeld in Höhe"
-            }
-          ],
-          "text": "Verletztengeld in Höhe"
-        },
-        {
           "distancePt": 5.73,
           "lineIndex": 33,
           "overlap": 1.0,
@@ -16430,6 +16158,40 @@
             }
           ],
           "text": "Erhalten Sie oder ein anderes Haushaltsmitglied eine der folgenden Leistungen oder ist\neine solche beantragt? (bitte ankreuzen und ggf. den entsprechenden Bescheid beifügen)"
+        },
+        {
+          "distancePt": 16.17,
+          "lineIndex": 32,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 21.58,
+            "widthPt": 376.8,
+            "xPt": 62.04,
+            "yPt": 188.72
+          },
+          "relation": "group-header",
+          "score": 0.47,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.43,
+                "widthPt": 92.58,
+                "xPt": 62.04,
+                "yPt": 188.72
+              },
+              "text": "Transferleistungen"
+            },
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 376.8,
+                "xPt": 62.04,
+                "yPt": 201.67
+              },
+              "text": "Erhalten Sie oder ein anderes Haushaltsmitglied eine der folgenden Leistungen oder ist"
+            }
+          ],
+          "text": "Transferleistungen\nErhalten Sie oder ein anderes Haushaltsmitglied eine der folgenden Leistungen oder ist"
         }
       ],
       "notes": null,
@@ -16469,12 +16231,46 @@
       "fieldName": "Leistungen der Kinder- und Jugendhilfe nach SGB VIII",
       "group": "Leistungen der Kinder- und Jugendhilfe nach SGB VIII",
       "id": "p03-check-014",
-      "label": "Grundsicherung im Alter oder",
-      "labelAmbiguous": false,
+      "label": "Leistungen der Kinder-\nund Jugendhilfe nach",
+      "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "text-confirmed",
+      "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 9.19,
+          "lineIndex": 38,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 16.73,
+            "widthPt": 81.07,
+            "xPt": 461.11,
+            "yPt": 227.32
+          },
+          "relation": "right",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 81.07,
+                "xPt": 461.11,
+                "yPt": 227.32
+              },
+              "text": "Leistungen der Kinder-"
+            },
+            {
+              "rect": {
+                "heightPt": 7.64,
+                "widthPt": 78.4,
+                "xPt": 461.11,
+                "yPt": 236.41
+              },
+              "text": "und Jugendhilfe nach"
+            }
+          ],
+          "text": "Leistungen der Kinder-\nund Jugendhilfe nach"
+        },
         {
           "distancePt": 13.41,
           "lineIndex": 36,
@@ -16803,12 +16599,38 @@
       "fieldName": "Asylbewerberleistung",
       "group": "Asylbewerberleistung",
       "id": "p03-check-017",
-      "label": null,
+      "label": "Asylbewerberleistung",
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "none",
-      "labels": [],
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 9.02,
+          "lineIndex": 43,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.61,
+            "widthPt": 78.29,
+            "xPt": 461.11,
+            "yPt": 259.75
+          },
+          "relation": "right",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 78.29,
+                "xPt": 461.11,
+                "yPt": 259.75
+              },
+              "text": "Asylbewerberleistung"
+            }
+          ],
+          "text": "Asylbewerberleistung"
+        }
+      ],
       "notes": null,
       "pageIndex": 2,
       "rect": {
@@ -16983,7 +16805,7 @@
       "fieldName": "Ergänzende Hilfe zum Lebensunterhalt",
       "group": "Ergänzende Hilfe zum Lebensunterhalt",
       "id": "p03-check-019",
-      "label": "Ergänzende Hilfe zum Le-",
+      "label": "Ergänzende Hilfe zum Le-\nbensunterhalt nach dem BVG",
       "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
@@ -16994,8 +16816,8 @@
           "lineIndex": 45,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.64,
-            "widthPt": 92.58,
+            "heightPt": 15.31,
+            "widthPt": 107.28,
             "xPt": 324.65,
             "yPt": 282.88
           },
@@ -17010,9 +16832,18 @@
                 "yPt": 282.88
               },
               "text": "Ergänzende Hilfe zum Le-"
+            },
+            {
+              "rect": {
+                "heightPt": 6.14,
+                "widthPt": 107.28,
+                "xPt": 324.65,
+                "yPt": 292.05
+              },
+              "text": "bensunterhalt nach dem BVG"
             }
           ],
-          "text": "Ergänzende Hilfe zum Le-"
+          "text": "Ergänzende Hilfe zum Le-\nbensunterhalt nach dem BVG"
         }
       ],
       "notes": null,
@@ -17747,31 +17578,6 @@
             }
           ],
           "text": "nein"
-        },
-        {
-          "distancePt": 12.08,
-          "lineIndex": 64,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 9.12,
-            "widthPt": 17.28,
-            "xPt": 480.1,
-            "yPt": 427.03
-          },
-          "relation": "left",
-          "score": 0.38,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 9.12,
-                "widthPt": 17.28,
-                "xPt": 480.1,
-                "yPt": 427.03
-              },
-              "text": "ja •"
-            }
-          ],
-          "text": "ja •"
         }
       ],
       "notes": null,
@@ -18098,31 +17904,6 @@
             }
           ],
           "text": "nein"
-        },
-        {
-          "distancePt": 12.73,
-          "lineIndex": 81,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 10.11,
-            "widthPt": 18.25,
-            "xPt": 479.86,
-            "yPt": 573.01
-          },
-          "relation": "left",
-          "score": 0.37,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 10.11,
-                "widthPt": 18.25,
-                "xPt": 479.86,
-                "yPt": 573.01
-              },
-              "text": "ja •"
-            }
-          ],
-          "text": "ja •"
         }
       ],
       "notes": null,
@@ -20137,7 +19918,7 @@
           "lineIndex": 54,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 24.4,
+            "heightPt": 33.65,
             "widthPt": 111.05,
             "xPt": 160.94,
             "yPt": 204.76
@@ -20171,9 +19952,18 @@
                 "yPt": 223.09
               },
               "text": "- ausländische Einkünfte / Ein­"
+            },
+            {
+              "rect": {
+                "heightPt": 6.05,
+                "widthPt": 29.06,
+                "xPt": 168.02,
+                "yPt": 232.36
+              },
+              "text": "nahmen"
             }
           ],
-          "text": "- Vermietung und Verpachtung\n- Elterngeld\n- ausländische Einkünfte / Ein­"
+          "text": "- Vermietung und Verpachtung\n- Elterngeld\n- ausländische Einkünfte / Ein­\nnahmen"
         }
       ],
       "notes": null,
@@ -20280,7 +20070,7 @@
           "lineIndex": 62,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 26.68,
+            "heightPt": 37.48,
             "widthPt": 68.66,
             "xPt": 295.85,
             "yPt": 149.33
@@ -20314,9 +20104,18 @@
                 "yPt": 169.96
               },
               "text": "kosten und Kinder­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 65.92,
+                "xPt": 295.85,
+                "yPt": 179.2
+              },
+              "text": "betreuungskosten"
             }
           ],
-          "text": "künfte\n(erhöhte Werbungs­\nkosten und Kinder­"
+          "text": "künfte\n(erhöhte Werbungs­\nkosten und Kinder­\nbetreuungskosten"
         }
       ],
       "notes": null,
@@ -20925,7 +20724,7 @@
           "lineIndex": 64,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 25.97,
+            "heightPt": 35.17,
             "widthPt": 68.21,
             "xPt": 295.85,
             "yPt": 169.96
@@ -20959,9 +20758,18 @@
                 "yPt": 188.29
               },
               "text": "ggf. bitte auf geson­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.57,
+                "widthPt": 48.09,
+                "xPt": 295.85,
+                "yPt": 197.56
+              },
+              "text": "dertem Blatt)"
             }
           ],
-          "text": "kosten und Kinder­\nbetreuungskosten\nggf. bitte auf geson­"
+          "text": "kosten und Kinder­\nbetreuungskosten\nggf. bitte auf geson­\ndertem Blatt)"
         },
         {
           "distancePt": 92.19,
@@ -21293,7 +21101,7 @@
           "lineIndex": 54,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 24.4,
+            "heightPt": 33.65,
             "widthPt": 111.05,
             "xPt": 160.94,
             "yPt": 204.76
@@ -21327,9 +21135,18 @@
                 "yPt": 223.09
               },
               "text": "- ausländische Einkünfte / Ein­"
+            },
+            {
+              "rect": {
+                "heightPt": 6.05,
+                "widthPt": 29.06,
+                "xPt": 168.02,
+                "yPt": 232.36
+              },
+              "text": "nahmen"
             }
           ],
-          "text": "- Vermietung und Verpachtung\n- Elterngeld\n- ausländische Einkünfte / Ein­"
+          "text": "- Vermietung und Verpachtung\n- Elterngeld\n- ausländische Einkünfte / Ein­\nnahmen"
         },
         {
           "distancePt": 85.56,
@@ -21479,7 +21296,7 @@
           "lineIndex": 64,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 25.97,
+            "heightPt": 35.17,
             "widthPt": 68.21,
             "xPt": 295.85,
             "yPt": 169.96
@@ -21513,9 +21330,18 @@
                 "yPt": 188.29
               },
               "text": "ggf. bitte auf geson­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.57,
+                "widthPt": 48.09,
+                "xPt": 295.85,
+                "yPt": 197.56
+              },
+              "text": "dertem Blatt)"
             }
           ],
-          "text": "kosten und Kinder­\nbetreuungskosten\nggf. bitte auf geson­"
+          "text": "kosten und Kinder­\nbetreuungskosten\nggf. bitte auf geson­\ndertem Blatt)"
         }
       ],
       "notes": null,
@@ -21972,7 +21798,7 @@
           "lineIndex": 54,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 24.4,
+            "heightPt": 33.65,
             "widthPt": 111.05,
             "xPt": 160.94,
             "yPt": 204.76
@@ -22006,9 +21832,18 @@
                 "yPt": 223.09
               },
               "text": "- ausländische Einkünfte / Ein­"
+            },
+            {
+              "rect": {
+                "heightPt": 6.05,
+                "widthPt": 29.06,
+                "xPt": 168.02,
+                "yPt": 232.36
+              },
+              "text": "nahmen"
             }
           ],
-          "text": "- Vermietung und Verpachtung\n- Elterngeld\n- ausländische Einkünfte / Ein­"
+          "text": "- Vermietung und Verpachtung\n- Elterngeld\n- ausländische Einkünfte / Ein­\nnahmen"
         }
       ],
       "notes": null,
@@ -22115,7 +21950,7 @@
           "lineIndex": 64,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 25.97,
+            "heightPt": 35.17,
             "widthPt": 68.21,
             "xPt": 295.85,
             "yPt": 169.96
@@ -22149,9 +21984,18 @@
                 "yPt": 188.29
               },
               "text": "ggf. bitte auf geson­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.57,
+                "widthPt": 48.09,
+                "xPt": 295.85,
+                "yPt": 197.56
+              },
+              "text": "dertem Blatt)"
             }
           ],
-          "text": "kosten und Kinder­\nbetreuungskosten\nggf. bitte auf geson­"
+          "text": "kosten und Kinder­\nbetreuungskosten\nggf. bitte auf geson­\ndertem Blatt)"
         }
       ],
       "notes": null,
@@ -22483,7 +22327,7 @@
           "lineIndex": 54,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 24.4,
+            "heightPt": 33.65,
             "widthPt": 111.05,
             "xPt": 160.94,
             "yPt": 204.76
@@ -22517,9 +22361,18 @@
                 "yPt": 223.09
               },
               "text": "- ausländische Einkünfte / Ein­"
+            },
+            {
+              "rect": {
+                "heightPt": 6.05,
+                "widthPt": 29.06,
+                "xPt": 168.02,
+                "yPt": 232.36
+              },
+              "text": "nahmen"
             }
           ],
-          "text": "- Vermietung und Verpachtung\n- Elterngeld\n- ausländische Einkünfte / Ein­"
+          "text": "- Vermietung und Verpachtung\n- Elterngeld\n- ausländische Einkünfte / Ein­\nnahmen"
         }
       ],
       "notes": null,
@@ -22626,7 +22479,7 @@
           "lineIndex": 64,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 25.97,
+            "heightPt": 35.17,
             "widthPt": 68.21,
             "xPt": 295.85,
             "yPt": 169.96
@@ -22660,9 +22513,18 @@
                 "yPt": 188.29
               },
               "text": "ggf. bitte auf geson­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.57,
+                "widthPt": 48.09,
+                "xPt": 295.85,
+                "yPt": 197.56
+              },
+              "text": "dertem Blatt)"
             }
           ],
-          "text": "kosten und Kinder­\nbetreuungskosten\nggf. bitte auf geson­"
+          "text": "kosten und Kinder­\nbetreuungskosten\nggf. bitte auf geson­\ndertem Blatt)"
         }
       ],
       "notes": null,
@@ -23317,7 +23179,7 @@
           "lineIndex": 54,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 24.4,
+            "heightPt": 33.65,
             "widthPt": 111.05,
             "xPt": 160.94,
             "yPt": 204.76
@@ -23351,9 +23213,18 @@
                 "yPt": 223.09
               },
               "text": "- ausländische Einkünfte / Ein­"
+            },
+            {
+              "rect": {
+                "heightPt": 6.05,
+                "widthPt": 29.06,
+                "xPt": 168.02,
+                "yPt": 232.36
+              },
+              "text": "nahmen"
             }
           ],
-          "text": "- Vermietung und Verpachtung\n- Elterngeld\n- ausländische Einkünfte / Ein­"
+          "text": "- Vermietung und Verpachtung\n- Elterngeld\n- ausländische Einkünfte / Ein­\nnahmen"
         }
       ],
       "notes": null,
@@ -23460,7 +23331,7 @@
           "lineIndex": 64,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 25.97,
+            "heightPt": 35.17,
             "widthPt": 68.21,
             "xPt": 295.85,
             "yPt": 169.96
@@ -23494,9 +23365,18 @@
                 "yPt": 188.29
               },
               "text": "ggf. bitte auf geson­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.57,
+                "widthPt": 48.09,
+                "xPt": 295.85,
+                "yPt": 197.56
+              },
+              "text": "dertem Blatt)"
             }
           ],
-          "text": "kosten und Kinder­\nbetreuungskosten\nggf. bitte auf geson­"
+          "text": "kosten und Kinder­\nbetreuungskosten\nggf. bitte auf geson­\ndertem Blatt)"
         }
       ],
       "notes": null,
@@ -23621,7 +23501,7 @@
           "lineIndex": 54,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 24.4,
+            "heightPt": 33.65,
             "widthPt": 111.05,
             "xPt": 160.94,
             "yPt": 204.76
@@ -23655,9 +23535,18 @@
                 "yPt": 223.09
               },
               "text": "- ausländische Einkünfte / Ein­"
+            },
+            {
+              "rect": {
+                "heightPt": 6.05,
+                "widthPt": 29.06,
+                "xPt": 168.02,
+                "yPt": 232.36
+              },
+              "text": "nahmen"
             }
           ],
-          "text": "- Vermietung und Verpachtung\n- Elterngeld\n- ausländische Einkünfte / Ein­"
+          "text": "- Vermietung und Verpachtung\n- Elterngeld\n- ausländische Einkünfte / Ein­\nnahmen"
         }
       ],
       "notes": null,
@@ -23764,7 +23653,7 @@
           "lineIndex": 64,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 25.97,
+            "heightPt": 35.17,
             "widthPt": 68.21,
             "xPt": 295.85,
             "yPt": 169.96
@@ -23798,9 +23687,18 @@
                 "yPt": 188.29
               },
               "text": "ggf. bitte auf geson­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.57,
+                "widthPt": 48.09,
+                "xPt": 295.85,
+                "yPt": 197.56
+              },
+              "text": "dertem Blatt)"
             }
           ],
-          "text": "kosten und Kinder­\nbetreuungskosten\nggf. bitte auf geson­"
+          "text": "kosten und Kinder­\nbetreuungskosten\nggf. bitte auf geson­\ndertem Blatt)"
         }
       ],
       "notes": null,
@@ -24455,7 +24353,7 @@
           "lineIndex": 54,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 24.4,
+            "heightPt": 33.65,
             "widthPt": 111.05,
             "xPt": 160.94,
             "yPt": 204.76
@@ -24489,9 +24387,18 @@
                 "yPt": 223.09
               },
               "text": "- ausländische Einkünfte / Ein­"
+            },
+            {
+              "rect": {
+                "heightPt": 6.05,
+                "widthPt": 29.06,
+                "xPt": 168.02,
+                "yPt": 232.36
+              },
+              "text": "nahmen"
             }
           ],
-          "text": "- Vermietung und Verpachtung\n- Elterngeld\n- ausländische Einkünfte / Ein­"
+          "text": "- Vermietung und Verpachtung\n- Elterngeld\n- ausländische Einkünfte / Ein­\nnahmen"
         }
       ],
       "notes": null,
@@ -24598,7 +24505,7 @@
           "lineIndex": 64,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 25.97,
+            "heightPt": 35.17,
             "widthPt": 68.21,
             "xPt": 295.85,
             "yPt": 169.96
@@ -24632,9 +24539,18 @@
                 "yPt": 188.29
               },
               "text": "ggf. bitte auf geson­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.57,
+                "widthPt": 48.09,
+                "xPt": 295.85,
+                "yPt": 197.56
+              },
+              "text": "dertem Blatt)"
             }
           ],
-          "text": "kosten und Kinder­\nbetreuungskosten\nggf. bitte auf geson­"
+          "text": "kosten und Kinder­\nbetreuungskosten\nggf. bitte auf geson­\ndertem Blatt)"
         }
       ],
       "notes": null,
@@ -24759,7 +24675,7 @@
           "lineIndex": 54,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 24.4,
+            "heightPt": 33.65,
             "widthPt": 111.05,
             "xPt": 160.94,
             "yPt": 204.76
@@ -24793,9 +24709,18 @@
                 "yPt": 223.09
               },
               "text": "- ausländische Einkünfte / Ein­"
+            },
+            {
+              "rect": {
+                "heightPt": 6.05,
+                "widthPt": 29.06,
+                "xPt": 168.02,
+                "yPt": 232.36
+              },
+              "text": "nahmen"
             }
           ],
-          "text": "- Vermietung und Verpachtung\n- Elterngeld\n- ausländische Einkünfte / Ein­"
+          "text": "- Vermietung und Verpachtung\n- Elterngeld\n- ausländische Einkünfte / Ein­\nnahmen"
         }
       ],
       "notes": null,
@@ -26736,7 +26661,7 @@
           "lineIndex": 139,
           "overlap": 0.88,
           "rect": {
-            "heightPt": 8.65,
+            "heightPt": 17.21,
             "widthPt": 379.75,
             "xPt": 61.92,
             "yPt": 679.45
@@ -26752,9 +26677,18 @@
                 "yPt": 679.45
               },
               "text": "Erwarten Sie oder ein anderes Haushaltsmitglied in den nächsten zwölf Monaten entspre­"
+            },
+            {
+              "rect": {
+                "heightPt": 6.9,
+                "widthPt": 90.66,
+                "xPt": 61.92,
+                "yPt": 689.76
+              },
+              "text": "chende Einnahmen?"
             }
           ],
-          "text": "Erwarten Sie oder ein anderes Haushaltsmitglied in den nächsten zwölf Monaten entspre­"
+          "text": "Erwarten Sie oder ein anderes Haushaltsmitglied in den nächsten zwölf Monaten entspre­\nchende Einnahmen?"
         }
       ],
       "notes": null,
@@ -27003,7 +26937,7 @@
           "lineIndex": 139,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 8.65,
+            "heightPt": 17.21,
             "widthPt": 379.75,
             "xPt": 61.92,
             "yPt": 679.45
@@ -27019,9 +26953,18 @@
                 "yPt": 679.45
               },
               "text": "Erwarten Sie oder ein anderes Haushaltsmitglied in den nächsten zwölf Monaten entspre­"
+            },
+            {
+              "rect": {
+                "heightPt": 6.9,
+                "widthPt": 90.66,
+                "xPt": 61.92,
+                "yPt": 689.76
+              },
+              "text": "chende Einnahmen?"
             }
           ],
-          "text": "Erwarten Sie oder ein anderes Haushaltsmitglied in den nächsten zwölf Monaten entspre­"
+          "text": "Erwarten Sie oder ein anderes Haushaltsmitglied in den nächsten zwölf Monaten entspre­\nchende Einnahmen?"
         },
         {
           "distancePt": 108.49,
@@ -27521,7 +27464,7 @@
           "lineIndex": 143,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 39.37,
+            "heightPt": 49.69,
             "widthPt": 379.75,
             "xPt": 61.92,
             "yPt": 679.45
@@ -27555,9 +27498,18 @@
                 "yPt": 710.19
               },
               "text": "Erhalten Sie oder ein anderes Haushaltsmitglied Sonderzuwendungen wie Weihnachts­"
+            },
+            {
+              "rect": {
+                "heightPt": 8.66,
+                "widthPt": 267.0,
+                "xPt": 61.92,
+                "yPt": 720.48
+              },
+              "text": "oder Urlaubsgeld, Gratifikationen oder gleichwertige Bezüge?"
             }
           ],
-          "text": "Erwarten Sie oder ein anderes Haushaltsmitglied in den nächsten zwölf Monaten entspre­\nchende Einnahmen?\nErhalten Sie oder ein anderes Haushaltsmitglied Sonderzuwendungen wie Weihnachts­"
+          "text": "Erwarten Sie oder ein anderes Haushaltsmitglied in den nächsten zwölf Monaten entspre­\nchende Einnahmen?\nErhalten Sie oder ein anderes Haushaltsmitglied Sonderzuwendungen wie Weihnachts­\noder Urlaubsgeld, Gratifikationen oder gleichwertige Bezüge?"
         },
         {
           "distancePt": 108.65,
@@ -27671,7 +27623,7 @@
           "lineIndex": 143,
           "overlap": 0.77,
           "rect": {
-            "heightPt": 39.37,
+            "heightPt": 49.69,
             "widthPt": 379.75,
             "xPt": 61.92,
             "yPt": 679.45
@@ -27705,9 +27657,18 @@
                 "yPt": 710.19
               },
               "text": "Erhalten Sie oder ein anderes Haushaltsmitglied Sonderzuwendungen wie Weihnachts­"
+            },
+            {
+              "rect": {
+                "heightPt": 8.66,
+                "widthPt": 267.0,
+                "xPt": 61.92,
+                "yPt": 720.48
+              },
+              "text": "oder Urlaubsgeld, Gratifikationen oder gleichwertige Bezüge?"
             }
           ],
-          "text": "Erwarten Sie oder ein anderes Haushaltsmitglied in den nächsten zwölf Monaten entspre­\nchende Einnahmen?\nErhalten Sie oder ein anderes Haushaltsmitglied Sonderzuwendungen wie Weihnachts­"
+          "text": "Erwarten Sie oder ein anderes Haushaltsmitglied in den nächsten zwölf Monaten entspre­\nchende Einnahmen?\nErhalten Sie oder ein anderes Haushaltsmitglied Sonderzuwendungen wie Weihnachts­\noder Urlaubsgeld, Gratifikationen oder gleichwertige Bezüge?"
         }
       ],
       "notes": null,
@@ -27847,31 +27808,6 @@
             }
           ],
           "text": "ja, erhöhen"
-        },
-        {
-          "distancePt": 19.28,
-          "lineIndex": 10,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.61,
-            "widthPt": 53.01,
-            "xPt": 366.31,
-            "yPt": 46.34
-          },
-          "relation": "left",
-          "score": 0.28,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.61,
-                "widthPt": 53.01,
-                "xPt": 366.31,
-                "yPt": 46.34
-              },
-              "text": "ja, verringern"
-            }
-          ],
-          "text": "ja, verringern"
         }
       ],
       "notes": null,
@@ -28035,31 +27971,6 @@
             }
           ],
           "text": "nein"
-        },
-        {
-          "distancePt": 12.94,
-          "lineIndex": 11,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.73,
-            "widthPt": 45.0,
-            "xPt": 451.39,
-            "yPt": 46.23
-          },
-          "relation": "left",
-          "score": 0.36,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.73,
-                "widthPt": 45.0,
-                "xPt": 451.39,
-                "yPt": 46.23
-              },
-              "text": "ja, erhöhen"
-            }
-          ],
-          "text": "ja, erhöhen"
         }
       ],
       "notes": null,
@@ -28251,7 +28162,7 @@
           "lineIndex": 16,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.73,
+            "heightPt": 16.96,
             "widthPt": 469.81,
             "xPt": 61.92,
             "yPt": 99.53
@@ -28267,9 +28178,18 @@
                 "yPt": 99.53
               },
               "text": "Grund der Veränderung der Einnahmen (z. B. Arbeitsaufnahme, Antrag auf Rente, Arbeitslosengeld, Sozialhilfe, Ausbildungsförde­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 104.1,
+                "xPt": 61.92,
+                "yPt": 108.88
+              },
+              "text": "rung, Versicherungsleistung)"
             }
           ],
-          "text": "Grund der Veränderung der Einnahmen (z. B. Arbeitsaufnahme, Antrag auf Rente, Arbeitslosengeld, Sozialhilfe, Ausbildungsförde­"
+          "text": "Grund der Veränderung der Einnahmen (z. B. Arbeitsaufnahme, Antrag auf Rente, Arbeitslosengeld, Sozialhilfe, Ausbildungsförde­\nrung, Versicherungsleistung)"
         },
         {
           "distancePt": 23.92,
@@ -28367,7 +28287,7 @@
           "lineIndex": 16,
           "overlap": 0.91,
           "rect": {
-            "heightPt": 7.73,
+            "heightPt": 16.96,
             "widthPt": 469.81,
             "xPt": 61.92,
             "yPt": 99.53
@@ -28383,9 +28303,18 @@
                 "yPt": 99.53
               },
               "text": "Grund der Veränderung der Einnahmen (z. B. Arbeitsaufnahme, Antrag auf Rente, Arbeitslosengeld, Sozialhilfe, Ausbildungsförde­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 104.1,
+                "xPt": 61.92,
+                "yPt": 108.88
+              },
+              "text": "rung, Versicherungsleistung)"
             }
           ],
-          "text": "Grund der Veränderung der Einnahmen (z. B. Arbeitsaufnahme, Antrag auf Rente, Arbeitslosengeld, Sozialhilfe, Ausbildungsförde­"
+          "text": "Grund der Veränderung der Einnahmen (z. B. Arbeitsaufnahme, Antrag auf Rente, Arbeitslosengeld, Sozialhilfe, Ausbildungsförde­\nrung, Versicherungsleistung)"
         }
       ],
       "notes": null,
@@ -28460,7 +28389,7 @@
           "lineIndex": 16,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.73,
+            "heightPt": 16.96,
             "widthPt": 469.81,
             "xPt": 61.92,
             "yPt": 99.53
@@ -28476,9 +28405,18 @@
                 "yPt": 99.53
               },
               "text": "Grund der Veränderung der Einnahmen (z. B. Arbeitsaufnahme, Antrag auf Rente, Arbeitslosengeld, Sozialhilfe, Ausbildungsförde­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 104.1,
+                "xPt": 61.92,
+                "yPt": 108.88
+              },
+              "text": "rung, Versicherungsleistung)"
             }
           ],
-          "text": "Grund der Veränderung der Einnahmen (z. B. Arbeitsaufnahme, Antrag auf Rente, Arbeitslosengeld, Sozialhilfe, Ausbildungsförde­"
+          "text": "Grund der Veränderung der Einnahmen (z. B. Arbeitsaufnahme, Antrag auf Rente, Arbeitslosengeld, Sozialhilfe, Ausbildungsförde­\nrung, Versicherungsleistung)"
         },
         {
           "distancePt": 61.72,
@@ -28583,36 +28521,11 @@
           "text": "nein"
         },
         {
-          "distancePt": 13.69,
-          "lineIndex": 27,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.61,
-            "widthPt": 8.52,
-            "xPt": 487.06,
-            "yPt": 152.08
-          },
-          "relation": "left",
-          "score": 0.35,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.61,
-                "widthPt": 8.52,
-                "xPt": 487.06,
-                "yPt": 152.08
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
-        },
-        {
           "distancePt": 41.88,
           "lineIndex": 16,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.73,
+            "heightPt": 16.96,
             "widthPt": 469.81,
             "xPt": 61.92,
             "yPt": 99.53
@@ -28628,9 +28541,18 @@
                 "yPt": 99.53
               },
               "text": "Grund der Veränderung der Einnahmen (z. B. Arbeitsaufnahme, Antrag auf Rente, Arbeitslosengeld, Sozialhilfe, Ausbildungsförde­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 104.1,
+                "xPt": 61.92,
+                "yPt": 108.88
+              },
+              "text": "rung, Versicherungsleistung)"
             }
           ],
-          "text": "Grund der Veränderung der Einnahmen (z. B. Arbeitsaufnahme, Antrag auf Rente, Arbeitslosengeld, Sozialhilfe, Ausbildungsförde­"
+          "text": "Grund der Veränderung der Einnahmen (z. B. Arbeitsaufnahme, Antrag auf Rente, Arbeitslosengeld, Sozialhilfe, Ausbildungsförde­\nrung, Versicherungsleistung)"
         }
       ],
       "notes": null,
@@ -28706,7 +28628,7 @@
           "lineIndex": 16,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.73,
+            "heightPt": 16.96,
             "widthPt": 469.81,
             "xPt": 61.92,
             "yPt": 99.53
@@ -28722,9 +28644,18 @@
                 "yPt": 99.53
               },
               "text": "Grund der Veränderung der Einnahmen (z. B. Arbeitsaufnahme, Antrag auf Rente, Arbeitslosengeld, Sozialhilfe, Ausbildungsförde­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 104.1,
+                "xPt": 61.92,
+                "yPt": 108.88
+              },
+              "text": "rung, Versicherungsleistung)"
             }
           ],
-          "text": "Grund der Veränderung der Einnahmen (z. B. Arbeitsaufnahme, Antrag auf Rente, Arbeitslosengeld, Sozialhilfe, Ausbildungsförde­"
+          "text": "Grund der Veränderung der Einnahmen (z. B. Arbeitsaufnahme, Antrag auf Rente, Arbeitslosengeld, Sozialhilfe, Ausbildungsförde­\nrung, Versicherungsleistung)"
         }
       ],
       "notes": null,
@@ -29517,31 +29448,6 @@
             }
           ],
           "text": "nein"
-        },
-        {
-          "distancePt": 13.71,
-          "lineIndex": 40,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.61,
-            "widthPt": 8.52,
-            "xPt": 488.5,
-            "yPt": 278.11
-          },
-          "relation": "left",
-          "score": 0.35,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.61,
-                "widthPt": 8.52,
-                "xPt": 488.5,
-                "yPt": 278.11
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
         }
       ],
       "notes": null,
@@ -29980,10 +29886,10 @@
       "group": "Pflegestufe19-1",
       "id": "p05-text-013",
       "label": "Pflege­\ngrad",
-      "labelAmbiguous": true,
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 24.75,
@@ -30024,8 +29930,8 @@
           "lineIndex": 59,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.61,
-            "widthPt": 24.13,
+            "heightPt": 16.85,
+            "widthPt": 24.31,
             "xPt": 380.83,
             "yPt": 363.43
           },
@@ -30040,9 +29946,18 @@
                 "yPt": 363.43
               },
               "text": "Pflege­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 19.63,
+                "xPt": 385.51,
+                "yPt": 372.67
+              },
+              "text": "grad"
             }
           ],
-          "text": "Pflege­"
+          "text": "Pflege­\ngrad"
         }
       ],
       "notes": null,
@@ -30218,7 +30133,7 @@
           "lineIndex": 63,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 26.07,
+            "heightPt": 35.34,
             "widthPt": 115.74,
             "xPt": 421.15,
             "yPt": 363.33
@@ -30252,17 +30167,26 @@
                 "yPt": 381.69
               },
               "text": "gestellte im Sinne des Bundes­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.73,
+                "widthPt": 97.51,
+                "xPt": 421.15,
+                "yPt": 390.94
+              },
+              "text": "entschädigungsgesetzes"
             }
           ],
-          "text": "Opfer nationalsozialistischer\nVerfolgung oder ihnen Gleich­\ngestellte im Sinne des Bundes­"
+          "text": "Opfer nationalsozialistischer\nVerfolgung oder ihnen Gleich­\ngestellte im Sinne des Bundes­\nentschädigungsgesetzes"
         },
         {
           "distancePt": 37.52,
           "lineIndex": 62,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 16.95,
-            "widthPt": 112.11,
+            "heightPt": 35.34,
+            "widthPt": 115.74,
             "xPt": 421.15,
             "yPt": 363.33
           },
@@ -30286,9 +30210,27 @@
                 "yPt": 372.57
               },
               "text": "Verfolgung oder ihnen Gleich­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.71,
+                "widthPt": 115.74,
+                "xPt": 421.15,
+                "yPt": 381.69
+              },
+              "text": "gestellte im Sinne des Bundes­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.73,
+                "widthPt": 97.51,
+                "xPt": 421.15,
+                "yPt": 390.94
+              },
+              "text": "entschädigungsgesetzes"
             }
           ],
-          "text": "Opfer nationalsozialistischer\nVerfolgung oder ihnen Gleich­"
+          "text": "Opfer nationalsozialistischer\nVerfolgung oder ihnen Gleich­\ngestellte im Sinne des Bundes­\nentschädigungsgesetzes"
         }
       ],
       "notes": null,
@@ -30467,10 +30409,10 @@
       "group": "Schwerbehinderung Grad der Behinderung_Row19_2",
       "id": "p05-text-014",
       "label": "Schwer­\nbehinderung",
-      "labelAmbiguous": true,
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 62.13,
@@ -30511,9 +30453,9 @@
           "lineIndex": 53,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 6.14,
-            "widthPt": 28.56,
-            "xPt": 228.29,
+            "heightPt": 16.95,
+            "widthPt": 50.8,
+            "xPt": 219.65,
             "yPt": 363.33
           },
           "relation": "group-header",
@@ -30527,9 +30469,18 @@
                 "yPt": 363.33
               },
               "text": "Schwer­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 50.8,
+                "xPt": 219.65,
+                "yPt": 372.67
+              },
+              "text": "behinderung"
             }
           ],
-          "text": "Schwer­"
+          "text": "Schwer­\nbehinderung"
         },
         {
           "distancePt": 43.63,
@@ -30601,10 +30552,10 @@
       "group": "Pflegestufe_19-2",
       "id": "p05-text-015",
       "label": "Pflege­\ngrad",
-      "labelAmbiguous": true,
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 62.13,
@@ -30645,8 +30596,8 @@
           "lineIndex": 59,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 7.61,
-            "widthPt": 24.13,
+            "heightPt": 16.85,
+            "widthPt": 24.31,
             "xPt": 380.83,
             "yPt": 363.43
           },
@@ -30661,9 +30612,18 @@
                 "yPt": 363.43
               },
               "text": "Pflege­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 19.63,
+                "xPt": 385.51,
+                "yPt": 372.67
+              },
+              "text": "grad"
             }
           ],
-          "text": "Pflege­"
+          "text": "Pflege­\ngrad"
         }
       ],
       "notes": null,
@@ -31191,31 +31151,6 @@
             }
           ],
           "text": "nein"
-        },
-        {
-          "distancePt": 13.91,
-          "lineIndex": 72,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.61,
-            "widthPt": 8.52,
-            "xPt": 488.5,
-            "yPt": 493.65
-          },
-          "relation": "left",
-          "score": 0.35,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.61,
-                "widthPt": 8.52,
-                "xPt": 488.5,
-                "yPt": 493.65
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
         }
       ],
       "notes": null,
@@ -31441,7 +31376,7 @@
           "lineIndex": 63,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 26.07,
+            "heightPt": 35.34,
             "widthPt": 115.74,
             "xPt": 421.15,
             "yPt": 363.33
@@ -31475,9 +31410,18 @@
                 "yPt": 381.69
               },
               "text": "gestellte im Sinne des Bundes­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.73,
+                "widthPt": 97.51,
+                "xPt": 421.15,
+                "yPt": 390.94
+              },
+              "text": "entschädigungsgesetzes"
             }
           ],
-          "text": "Opfer nationalsozialistischer\nVerfolgung oder ihnen Gleich­\ngestellte im Sinne des Bundes­"
+          "text": "Opfer nationalsozialistischer\nVerfolgung oder ihnen Gleich­\ngestellte im Sinne des Bundes­\nentschädigungsgesetzes"
         }
       ],
       "notes": null,
@@ -31566,9 +31510,9 @@
           "lineIndex": 53,
           "overlap": 0.92,
           "rect": {
-            "heightPt": 6.14,
-            "widthPt": 28.56,
-            "xPt": 228.29,
+            "heightPt": 16.95,
+            "widthPt": 50.8,
+            "xPt": 219.65,
             "yPt": 363.33
           },
           "relation": "group-header",
@@ -31582,9 +31526,18 @@
                 "yPt": 363.33
               },
               "text": "Schwer­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 50.8,
+                "xPt": 219.65,
+                "yPt": 372.67
+              },
+              "text": "behinderung"
             }
           ],
-          "text": "Schwer­"
+          "text": "Schwer­\nbehinderung"
         }
       ],
       "notes": null,
@@ -31691,7 +31644,7 @@
           "lineIndex": 63,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 26.07,
+            "heightPt": 35.34,
             "widthPt": 115.74,
             "xPt": 421.15,
             "yPt": 363.33
@@ -31725,9 +31678,18 @@
                 "yPt": 381.69
               },
               "text": "gestellte im Sinne des Bundes­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.73,
+                "widthPt": 97.51,
+                "xPt": 421.15,
+                "yPt": 390.94
+              },
+              "text": "entschädigungsgesetzes"
             }
           ],
-          "text": "Opfer nationalsozialistischer\nVerfolgung oder ihnen Gleich­\ngestellte im Sinne des Bundes­"
+          "text": "Opfer nationalsozialistischer\nVerfolgung oder ihnen Gleich­\ngestellte im Sinne des Bundes­\nentschädigungsgesetzes"
         }
       ],
       "notes": null,
@@ -31816,9 +31778,9 @@
           "lineIndex": 53,
           "overlap": 0.92,
           "rect": {
-            "heightPt": 6.14,
-            "widthPt": 28.56,
-            "xPt": 228.29,
+            "heightPt": 16.95,
+            "widthPt": 50.8,
+            "xPt": 219.65,
             "yPt": 363.33
           },
           "relation": "group-header",
@@ -31832,9 +31794,18 @@
                 "yPt": 363.33
               },
               "text": "Schwer­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 50.8,
+                "xPt": 219.65,
+                "yPt": 372.67
+              },
+              "text": "behinderung"
             }
           ],
-          "text": "Schwer­"
+          "text": "Schwer­\nbehinderung"
         }
       ],
       "notes": null,
@@ -31898,7 +31869,7 @@
           "lineIndex": 63,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 26.07,
+            "heightPt": 35.34,
             "widthPt": 115.74,
             "xPt": 421.15,
             "yPt": 363.33
@@ -31932,9 +31903,18 @@
                 "yPt": 381.69
               },
               "text": "gestellte im Sinne des Bundes­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.73,
+                "widthPt": 97.51,
+                "xPt": 421.15,
+                "yPt": 390.94
+              },
+              "text": "entschädigungsgesetzes"
             }
           ],
-          "text": "Opfer nationalsozialistischer\nVerfolgung oder ihnen Gleich­\ngestellte im Sinne des Bundes­"
+          "text": "Opfer nationalsozialistischer\nVerfolgung oder ihnen Gleich­\ngestellte im Sinne des Bundes­\nentschädigungsgesetzes"
         },
         {
           "distancePt": 187.13,
@@ -32041,7 +32021,7 @@
           "lineIndex": 90,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 6.05,
+            "heightPt": 16.73,
             "widthPt": 57.51,
             "xPt": 473.26,
             "yPt": 645.96
@@ -32057,9 +32037,18 @@
                 "yPt": 645.96
               },
               "text": "Monatlicher Be­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 50.37,
+                "xPt": 473.26,
+                "yPt": 655.08
+              },
+              "text": "trag (in Euro)"
             }
           ],
-          "text": "Monatlicher Be­"
+          "text": "Monatlicher Be­\ntrag (in Euro)"
         }
       ],
       "notes": null,
@@ -32131,36 +32120,11 @@
           "text": "nein"
         },
         {
-          "distancePt": 15.3,
-          "lineIndex": 83,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.61,
-            "widthPt": 8.52,
-            "xPt": 487.06,
-            "yPt": 630.12
-          },
-          "relation": "left",
-          "score": 0.33,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.61,
-                "widthPt": 8.52,
-                "xPt": 487.06,
-                "yPt": 630.12
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
-        },
-        {
           "distancePt": 8.91,
           "lineIndex": 90,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 6.05,
+            "heightPt": 16.73,
             "widthPt": 57.51,
             "xPt": 473.26,
             "yPt": 645.96
@@ -32176,9 +32140,18 @@
                 "yPt": 645.96
               },
               "text": "Monatlicher Be­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 50.37,
+                "xPt": 473.26,
+                "yPt": 655.08
+              },
+              "text": "trag (in Euro)"
             }
           ],
-          "text": "Monatlicher Be­"
+          "text": "Monatlicher Be­\ntrag (in Euro)"
         }
       ],
       "notes": null,
@@ -32417,10 +32390,10 @@
       "group": "VerwandtschaftsverhältnisRow21_1",
       "id": "p05-text-025",
       "label": "Verwandt­\nschaftsverhältnis",
-      "labelAmbiguous": true,
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 10.29,
@@ -32461,8 +32434,8 @@
           "lineIndex": 88,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 6.05,
-            "widthPt": 36.16,
+            "heightPt": 15.17,
+            "widthPt": 68.12,
             "xPt": 395.11,
             "yPt": 645.96
           },
@@ -32477,9 +32450,18 @@
                 "yPt": 645.96
               },
               "text": "Verwandt­"
+            },
+            {
+              "rect": {
+                "heightPt": 6.16,
+                "widthPt": 68.12,
+                "xPt": 395.11,
+                "yPt": 654.97
+              },
+              "text": "schaftsverhältnis"
             }
           ],
-          "text": "Verwandt­"
+          "text": "Verwandt­\nschaftsverhältnis"
         }
       ],
       "notes": null,
@@ -32552,7 +32534,7 @@
           "lineIndex": 90,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 6.05,
+            "heightPt": 16.73,
             "widthPt": 57.51,
             "xPt": 473.26,
             "yPt": 645.96
@@ -32568,9 +32550,18 @@
                 "yPt": 645.96
               },
               "text": "Monatlicher Be­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 50.37,
+                "xPt": 473.26,
+                "yPt": 655.08
+              },
+              "text": "trag (in Euro)"
             }
           ],
-          "text": "Monatlicher Be­"
+          "text": "Monatlicher Be­\ntrag (in Euro)"
         }
       ],
       "notes": null,
@@ -32797,10 +32788,10 @@
       "group": "VerwandtschaftsverhältnisRow21_2",
       "id": "p05-text-029",
       "label": "Verwandt­\nschaftsverhältnis",
-      "labelAmbiguous": true,
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 46.05,
@@ -32841,8 +32832,8 @@
           "lineIndex": 88,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 6.05,
-            "widthPt": 36.16,
+            "heightPt": 15.17,
+            "widthPt": 68.12,
             "xPt": 395.11,
             "yPt": 645.96
           },
@@ -32857,9 +32848,18 @@
                 "yPt": 645.96
               },
               "text": "Verwandt­"
+            },
+            {
+              "rect": {
+                "heightPt": 6.16,
+                "widthPt": 68.12,
+                "xPt": 395.11,
+                "yPt": 654.97
+              },
+              "text": "schaftsverhältnis"
             }
           ],
-          "text": "Verwandt­"
+          "text": "Verwandt­\nschaftsverhältnis"
         },
         {
           "distancePt": 8.21,
@@ -32913,10 +32913,10 @@
       "group": "Monatlicher Betrag in EuroRow21_2",
       "id": "p05-text-030",
       "label": "Monatlicher Be­\ntrag (in Euro)",
-      "labelAmbiguous": true,
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 44.48,
@@ -32957,7 +32957,7 @@
           "lineIndex": 90,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 6.05,
+            "heightPt": 16.73,
             "widthPt": 57.51,
             "xPt": 473.26,
             "yPt": 645.96
@@ -32973,9 +32973,18 @@
                 "yPt": 645.96
               },
               "text": "Monatlicher Be­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 50.37,
+                "xPt": 473.26,
+                "yPt": 655.08
+              },
+              "text": "trag (in Euro)"
             }
           ],
-          "text": "Monatlicher Be­"
+          "text": "Monatlicher Be­\ntrag (in Euro)"
         }
       ],
       "notes": null,
@@ -33102,31 +33111,6 @@
             }
           ],
           "text": "nein"
-        },
-        {
-          "distancePt": 13.85,
-          "lineIndex": 94,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.61,
-            "widthPt": 8.52,
-            "xPt": 487.06,
-            "yPt": 752.3
-          },
-          "relation": "left",
-          "score": 0.35,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.61,
-                "widthPt": 8.52,
-                "xPt": 487.06,
-                "yPt": 752.3
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
         }
       ],
       "notes": null,
@@ -33317,31 +33301,6 @@
           "text": "Untermieter(in)"
         },
         {
-          "distancePt": 10.18,
-          "lineIndex": 14,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.61,
-            "widthPt": 57.36,
-            "xPt": 73.46,
-            "yPt": 72.98
-          },
-          "relation": "left",
-          "score": 0.42,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.61,
-                "widthPt": 57.36,
-                "xPt": 73.46,
-                "yPt": 72.98
-              },
-              "text": "Hauptmieter(in)"
-            }
-          ],
-          "text": "Hauptmieter(in)"
-        },
-        {
           "distancePt": 8.63,
           "lineIndex": 13,
           "overlap": 1.0,
@@ -33365,6 +33324,31 @@
             }
           ],
           "text": "Der Antrag bezieht sich auf die Nutzung des Wohnraums als"
+        },
+        {
+          "distancePt": 27.47,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 10.61,
+            "widthPt": 448.1,
+            "xPt": 61.92,
+            "yPt": 34.04
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.61,
+                "widthPt": 448.1,
+                "xPt": 61.92,
+                "yPt": 34.04
+              },
+              "text": "Angaben zum Wohnraum, für den Wohngeld beantragt wird (Fragen Sie ggf. bitte Ihren Vermieter)"
+            }
+          ],
+          "text": "Angaben zum Wohnraum, für den Wohngeld beantragt wird (Fragen Sie ggf. bitte Ihren Vermieter)"
         }
       ],
       "notes": null,
@@ -33436,31 +33420,6 @@
           "text": "Heimbewohner(in)"
         },
         {
-          "distancePt": 9.85,
-          "lineIndex": 15,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.57,
-            "widthPt": 55.65,
-            "xPt": 151.82,
-            "yPt": 72.98
-          },
-          "relation": "left",
-          "score": 0.43,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.57,
-                "widthPt": 55.65,
-                "xPt": 151.82,
-                "yPt": 72.98
-              },
-              "text": "Untermieter(in)"
-            }
-          ],
-          "text": "Untermieter(in)"
-        },
-        {
           "distancePt": 8.63,
           "lineIndex": 13,
           "overlap": 1.0,
@@ -33484,6 +33443,31 @@
             }
           ],
           "text": "Der Antrag bezieht sich auf die Nutzung des Wohnraums als"
+        },
+        {
+          "distancePt": 27.47,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 10.61,
+            "widthPt": 448.1,
+            "xPt": 61.92,
+            "yPt": 34.04
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.61,
+                "widthPt": 448.1,
+                "xPt": 61.92,
+                "yPt": 34.04
+              },
+              "text": "Angaben zum Wohnraum, für den Wohngeld beantragt wird (Fragen Sie ggf. bitte Ihren Vermieter)"
+            }
+          ],
+          "text": "Angaben zum Wohnraum, für den Wohngeld beantragt wird (Fragen Sie ggf. bitte Ihren Vermieter)"
         }
       ],
       "notes": null,
@@ -33967,31 +33951,6 @@
             }
           ],
           "text": "nein"
-        },
-        {
-          "distancePt": 14.1,
-          "lineIndex": 23,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.61,
-            "widthPt": 8.52,
-            "xPt": 487.06,
-            "yPt": 186.28
-          },
-          "relation": "left",
-          "score": 0.34,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.61,
-                "widthPt": 8.52,
-                "xPt": 487.06,
-                "yPt": 186.28
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
         }
       ],
       "notes": null,
@@ -35155,31 +35114,6 @@
             }
           ],
           "text": "nein"
-        },
-        {
-          "distancePt": 13.94,
-          "lineIndex": 58,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.61,
-            "widthPt": 8.52,
-            "xPt": 488.74,
-            "yPt": 463.78
-          },
-          "relation": "left",
-          "score": 0.35,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.61,
-                "widthPt": 8.52,
-                "xPt": 488.74,
-                "yPt": 463.78
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
         }
       ],
       "notes": null,
@@ -36545,31 +36479,6 @@
             }
           ],
           "text": "nein"
-        },
-        {
-          "distancePt": 13.85,
-          "lineIndex": 2,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.61,
-            "widthPt": 8.52,
-            "xPt": 487.06,
-            "yPt": 745.69
-          },
-          "relation": "left",
-          "score": 0.35,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.61,
-                "widthPt": 8.52,
-                "xPt": 487.06,
-                "yPt": 745.69
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
         }
       ],
       "notes": null,
@@ -36802,31 +36711,6 @@
             }
           ],
           "text": "nein"
-        },
-        {
-          "distancePt": 15.62,
-          "lineIndex": 22,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.61,
-            "widthPt": 8.52,
-            "xPt": 487.06,
-            "yPt": 39.98
-          },
-          "relation": "left",
-          "score": 0.32,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.61,
-                "widthPt": 8.52,
-                "xPt": 487.06,
-                "yPt": 39.98
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
         }
       ],
       "notes": null,
@@ -37404,31 +37288,6 @@
             }
           ],
           "text": "nein"
-        },
-        {
-          "distancePt": 15.67,
-          "lineIndex": 32,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 7.61,
-            "widthPt": 8.52,
-            "xPt": 487.06,
-            "yPt": 134.56
-          },
-          "relation": "left",
-          "score": 0.32,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 7.61,
-                "widthPt": 8.52,
-                "xPt": 487.06,
-                "yPt": 134.56
-              },
-              "text": "ja"
-            }
-          ],
-          "text": "ja"
         },
         {
           "distancePt": 52.88,
@@ -38361,7 +38220,7 @@
           "lineIndex": 47,
           "overlap": 1.0,
           "rect": {
-            "heightPt": 15.29,
+            "heightPt": 24.52,
             "widthPt": 92.61,
             "xPt": 446.59,
             "yPt": 260.47
@@ -38386,9 +38245,18 @@
                 "yPt": 269.71
               },
               "text": "die übernommenen Kos­"
+            },
+            {
+              "rect": {
+                "heightPt": 6.14,
+                "widthPt": 86.33,
+                "xPt": 446.59,
+                "yPt": 278.85
+              },
+              "text": "ten für den Wohnraum?"
             }
           ],
-          "text": "Wie hoch sind monatlich\ndie übernommenen Kos­"
+          "text": "Wie hoch sind monatlich\ndie übernommenen Kos­\nten für den Wohnraum?"
         }
       ],
       "notes": null,
@@ -39184,7 +39052,7 @@
           "lineIndex": 43,
           "overlap": 0.99,
           "rect": {
-            "heightPt": 16.96,
+            "heightPt": 26.07,
             "widthPt": 477.71,
             "xPt": 62.16,
             "yPt": 441.83
@@ -39209,9 +39077,18 @@
                 "yPt": 451.06
               },
               "text": "nicht erstattet werden. Weiterhin nehme ich zur Kenntnis, dass die für die Berechnung und Zahlung des Wohngeldes erforder­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.61,
+                "widthPt": 472.68,
+                "xPt": 62.16,
+                "yPt": 460.29
+              },
+              "text": "lichen personenbezogenen Daten im Wege der automatisierten Datenverarbeitung abgeglichen, verarbeitet und gespeichert"
             }
           ],
-          "text": "Ich nehme zur Kenntnis, dass Kosten, die mir selbst im Zusammenhang mit der Stellung des Wohngeldantrags entstehen,\nnicht erstattet werden. Weiterhin nehme ich zur Kenntnis, dass die für die Berechnung und Zahlung des Wohngeldes erforder­"
+          "text": "Ich nehme zur Kenntnis, dass Kosten, die mir selbst im Zusammenhang mit der Stellung des Wohngeldantrags entstehen,\nnicht erstattet werden. Weiterhin nehme ich zur Kenntnis, dass die für die Berechnung und Zahlung des Wohngeldes erforder­\nlichen personenbezogenen Daten im Wege der automatisierten Datenverarbeitung abgeglichen, verarbeitet und gespeichert"
         }
       ],
       "notes": null,
@@ -39714,7 +39591,7 @@
       "pdfinfo-page-geometry"
     ],
     "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
-    "extractorVersion": "1.1.0",
+    "extractorVersion": "1.2.0",
     "generatedWithoutNetwork": true,
     "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
     "sourceBinding": {
