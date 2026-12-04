@@ -4,7 +4,7 @@
   "package": "reports/fex-de/handoff/2026-12-04",
   "date": "2026-12-04",
   "branch": "fex-de-visual-handoff",
-  "commit": "d92ab9872d00655537d2da83142077c58adf7a5a",
+  "commit": "63b71bf0c5f711f54d6dbc1975deb8a6bb5d3c4b",
   "commitNote": "Package branch base at generation time. Metrics come from the frozen runs listed under runs, not from this checkout. The final branch head after the metadata commit is recorded in results/FEX-DE-VISUAL-HANDOFF.md.",
   "baseCommit": "d92ab9872d00655537d2da83142077c58adf7a5a",
   "runs": {
