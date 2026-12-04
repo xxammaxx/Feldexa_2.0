@@ -516,8 +516,13 @@ final class FormFieldMaskConfig {
   /// Smallest reconstructed interior height in points.
   final double openFrameMinHeightPt;
 
-  /// Largest share of an interior already covered by the mask before the
-  /// reconstruction is suppressed as a duplicate.
+  /// Largest share of an interior already covered by the final mask union
+  /// (structural plus photometric) before the reconstruction is rejected.
+  ///
+  /// The share gate is followed by a 4-connectivity gate: any orthogonal
+  /// contact between a pixel the fill would write and an existing union pixel
+  /// merges components and is rejected even when the share is below this
+  /// bound.
   final double openFrameExistingMaskMaxOverlapFraction;
 
   /// The production configuration.
@@ -926,6 +931,7 @@ final class FormFieldMaskBuilder {
       ink: ink,
       luminance: stats.luminance,
       inkCeiling: inkCeiling,
+      unionEvidence: photometricKept,
       width: widthPx,
       height: heightPx,
       pageWidthPt: pageWidthPt,
@@ -1127,10 +1133,17 @@ final class FormFieldMaskBuilder {
     );
   }
 
+  /// Builds the structural evidence for one page.
+  ///
+  /// [unionEvidence] is the photometric mask that the detector receives in
+  /// the final union. The open-frame guard evaluates structural writes and
+  /// this evidence together, so a reconstructed fill can never bridge two
+  /// components that only meet in the final mask.
   static _StructuralResult _buildStructural({
     required Uint8List ink,
     required Uint8List luminance,
     required int inkCeiling,
+    required Uint8List unionEvidence,
     required int width,
     required int height,
     required double pageWidthPt,
@@ -1284,23 +1297,6 @@ final class FormFieldMaskBuilder {
       minLengthPx: minLineLengthPx,
       gapBridgePx: config.lineGapBridgePx,
     );
-    // Three-sided and dropout frames are optional structural evidence. The
-    // reconstruction writes only strict-blank interiors and is disabled by
-    // default until the §8.3 precision gate passes.
-    if (config.openFrameReconstruction) {
-      _openFrameBands(
-        ink: ink,
-        output: output,
-        regions: regions,
-        horizontalRuns: horizontal,
-        width: width,
-        height: height,
-        pixelsPerPtX: pixelsPerPtX,
-        pixelsPerPtY: pixelsPerPtY,
-        minLineLengthPx: minLineLengthPx,
-        config: config,
-      );
-    }
     final _LabeledMask rules = _connectedComponents(horizontal, width, height);
     int underlineCount = 0;
     for (final _Component rule in rules.components) {
@@ -1359,6 +1355,27 @@ final class FormFieldMaskBuilder {
       minPixelsPerPt: minPixelsPerPt,
       config: config,
     );
+
+    // Three-sided and dropout frames are optional structural evidence. The
+    // pass runs after every other structural write, so its guard sees the
+    // complete structural mask united with the photometric evidence the
+    // detector receives. It writes only strict-blank interiors and is
+    // disabled by default until the §8.3 precision gate passes.
+    if (config.openFrameReconstruction) {
+      _openFrameBands(
+        ink: ink,
+        output: output,
+        unionEvidence: unionEvidence,
+        regions: regions,
+        horizontalRuns: horizontal,
+        width: width,
+        height: height,
+        pixelsPerPtX: pixelsPerPtX,
+        pixelsPerPtY: pixelsPerPtY,
+        minLineLengthPx: minLineLengthPx,
+        config: config,
+      );
+    }
 
     for (int i = 0; i < pixelCount; i++) {
       if (ink[i] != 0) {
@@ -1627,7 +1644,17 @@ final class FormFieldMaskBuilder {
   ///     gap tolerance scaled by the **measured** document stroke median;
   ///  4. require a strict-blank interior (`openFrameMaxInteriorInkFraction`),
   ///     no more than `openFrameExistingMaskMaxOverlapFraction` existing mask
-  ///     pixels, and no 4-connectivity to an existing mask component.
+  ///     pixels, and no 4-connectivity between a filled pixel and an existing
+  ///     mask component.
+  ///
+  /// The overlap and connectivity gates run against the **final mask union**,
+  /// not the structural buffer alone: the structural writes that already exist
+  /// are united with [unionEvidence], the photometric mask the detector also
+  /// receives. A filled interior that would touch (and therefore merge with)
+  /// a photometric component is rejected, even though that component was
+  /// never written by this pass. Only 4-connectivity is a connection; a
+  /// diagonal touch leaves the components separate and is allowed. A
+  /// one-pixel orthogonal bridge is still a connection and is rejected.
   ///
   /// Only `ink == 0` interior pixels are written, so the pass cannot enlarge
   /// or move an existing candidate, and a printed placeholder inside a frame
@@ -1641,6 +1668,7 @@ final class FormFieldMaskBuilder {
   static int _openFrameBands({
     required Uint8List ink,
     required Uint8List output,
+    required Uint8List unionEvidence,
     required List<MaskRegion> regions,
     required Uint8List horizontalRuns,
     required int width,
@@ -1933,7 +1961,7 @@ final class FormFieldMaskBuilder {
             if (ink[index] != 0) {
               interiorInk++;
             }
-            if (output[index] != 0) {
+            if (_unionOccupied(output, unionEvidence, index)) {
               interiorMasked++;
             }
           }
@@ -1946,32 +1974,27 @@ final class FormFieldMaskBuilder {
             config.openFrameExistingMaskMaxOverlapFraction) {
           continue;
         }
-        // Filling must not merge with an existing mask component: check the
-        // four neighbours of the interior boundary for mask pixels.
+        // Filling must not merge with an existing mask component. Every pixel
+        // the fill would write is tested against its four orthogonal
+        // neighbours in the final union (structural + photometric); a single
+        // contact, including a one-pixel bridge, would join the fill to that
+        // component and is rejected. Diagonal neighbours are not connectivity
+        // and are not inspected.
         bool connected = false;
         for (int y = interiorTop; y <= interiorBottom && !connected; y++) {
           final int row = y * width;
           for (int x = interiorLeft; x <= interiorRight; x++) {
-            if (output[row + x] != 0) {
+            final int index = row + x;
+            if (_unionOccupied(output, unionEvidence, index)) {
               continue;
             }
-            if (x == interiorLeft && x > 0 && output[row + x - 1] != 0) {
-              connected = true;
-              break;
-            }
-            if (x == interiorRight &&
-                x + 1 < width &&
-                output[row + x + 1] != 0) {
-              connected = true;
-              break;
-            }
-            if (y == interiorTop && y > 0 && output[row - width + x] != 0) {
-              connected = true;
-              break;
-            }
-            if (y == interiorBottom &&
-                y + 1 < height &&
-                output[row + width + x] != 0) {
+            if ((x > 0 && _unionOccupied(output, unionEvidence, index - 1)) ||
+                (x + 1 < width &&
+                    _unionOccupied(output, unionEvidence, index + 1)) ||
+                (y > 0 &&
+                    _unionOccupied(output, unionEvidence, index - width)) ||
+                (y + 1 < height &&
+                    _unionOccupied(output, unionEvidence, index + width))) {
               connected = true;
               break;
             }
@@ -2044,6 +2067,20 @@ final class FormFieldMaskBuilder {
       count++;
     }
     return count;
+  }
+
+  /// Whether [index] is mask evidence in the final union.
+  ///
+  /// [structural] is the structural buffer as written so far and
+  /// [photometric] the photometric mask the detector receives with it; both
+  /// contribute to the one mask union, so either set bit is a pre-existing
+  /// component the reconstruction must not touch.
+  static bool _unionOccupied(
+    Uint8List structural,
+    Uint8List photometric,
+    int index,
+  ) {
+    return structural[index] != 0 || photometric[index] != 0;
   }
 
   /// Backed share and largest gap of one interior side.
