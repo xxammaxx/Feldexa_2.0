@@ -10379,7 +10379,7 @@
       "pdfinfo-page-geometry"
     ],
     "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
-    "extractorVersion": "1.1.0",
+    "extractorVersion": "1.2.0",
     "generatedWithoutNetwork": true,
     "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
     "sourceBinding": {

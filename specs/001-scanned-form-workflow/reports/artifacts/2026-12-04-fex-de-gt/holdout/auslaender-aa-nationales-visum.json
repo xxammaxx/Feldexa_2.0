@@ -35,13 +35,13 @@
       "screen-only": 0,
       "zero-size": 0
     },
-    "labelAmbiguous": 56,
+    "labelAmbiguous": 50,
     "labelAssigned": 152,
     "labelRequired": 154,
     "labelVerification": {
-      "ambiguous": 56,
+      "ambiguous": 50,
       "none": 2,
-      "text-confirmed": 96
+      "text-confirmed": 102
     },
     "paperFieldCount": 154,
     "types": {
@@ -5324,8 +5324,8 @@
           "lineIndex": 25,
           "overlap": 0.96,
           "rect": {
-            "heightPt": 6.43,
-            "widthPt": 25.82,
+            "heightPt": 18.55,
+            "widthPt": 50.07,
             "xPt": 383.14,
             "yPt": 310.29
           },
@@ -5340,9 +5340,18 @@
                 "yPt": 310.29
               },
               "text": "Staats-"
+            },
+            {
+              "rect": {
+                "heightPt": 8.35,
+                "widthPt": 50.07,
+                "xPt": 383.14,
+                "yPt": 320.49
+              },
+              "text": "angehörigkeit"
             }
           ],
-          "text": "Staats-"
+          "text": "Staats-\nangehörigkeit"
         }
       ],
       "notes": null,
@@ -5972,8 +5981,8 @@
           "lineIndex": 25,
           "overlap": 0.96,
           "rect": {
-            "heightPt": 6.43,
-            "widthPt": 25.82,
+            "heightPt": 18.55,
+            "widthPt": 50.07,
             "xPt": 383.14,
             "yPt": 310.29
           },
@@ -5988,9 +5997,18 @@
                 "yPt": 310.29
               },
               "text": "Staats-"
+            },
+            {
+              "rect": {
+                "heightPt": 8.35,
+                "widthPt": 50.07,
+                "xPt": 383.14,
+                "yPt": 320.49
+              },
+              "text": "angehörigkeit"
             }
           ],
-          "text": "Staats-"
+          "text": "Staats-\nangehörigkeit"
         }
       ],
       "notes": null,
@@ -6620,8 +6638,8 @@
           "lineIndex": 25,
           "overlap": 0.96,
           "rect": {
-            "heightPt": 6.43,
-            "widthPt": 25.82,
+            "heightPt": 18.55,
+            "widthPt": 50.07,
             "xPt": 383.14,
             "yPt": 310.29
           },
@@ -6636,9 +6654,18 @@
                 "yPt": 310.29
               },
               "text": "Staats-"
+            },
+            {
+              "rect": {
+                "heightPt": 8.35,
+                "widthPt": 50.07,
+                "xPt": 383.14,
+                "yPt": 320.49
+              },
+              "text": "angehörigkeit"
             }
           ],
-          "text": "Staats-"
+          "text": "Staats-\nangehörigkeit"
         }
       ],
       "notes": null,
@@ -7268,8 +7295,8 @@
           "lineIndex": 25,
           "overlap": 0.96,
           "rect": {
-            "heightPt": 6.43,
-            "widthPt": 25.82,
+            "heightPt": 18.55,
+            "widthPt": 50.07,
             "xPt": 383.14,
             "yPt": 310.29
           },
@@ -7284,9 +7311,18 @@
                 "yPt": 310.29
               },
               "text": "Staats-"
+            },
+            {
+              "rect": {
+                "heightPt": 8.35,
+                "widthPt": 50.07,
+                "xPt": 383.14,
+                "yPt": 320.49
+              },
+              "text": "angehörigkeit"
             }
           ],
-          "text": "Staats-"
+          "text": "Staats-\nangehörigkeit"
         }
       ],
       "notes": null,
@@ -7882,8 +7918,8 @@
           "lineIndex": 25,
           "overlap": 0.96,
           "rect": {
-            "heightPt": 6.43,
-            "widthPt": 25.82,
+            "heightPt": 18.55,
+            "widthPt": 50.07,
             "xPt": 383.14,
             "yPt": 310.29
           },
@@ -7898,9 +7934,18 @@
                 "yPt": 310.29
               },
               "text": "Staats-"
+            },
+            {
+              "rect": {
+                "heightPt": 8.35,
+                "widthPt": 50.07,
+                "xPt": 383.14,
+                "yPt": 320.49
+              },
+              "text": "angehörigkeit"
             }
           ],
-          "text": "Staats-"
+          "text": "Staats-\nangehörigkeit"
         }
       ],
       "notes": null,
@@ -8471,8 +8516,8 @@
           "lineIndex": 25,
           "overlap": 0.96,
           "rect": {
-            "heightPt": 6.43,
-            "widthPt": 25.82,
+            "heightPt": 18.55,
+            "widthPt": 50.07,
             "xPt": 383.14,
             "yPt": 310.29
           },
@@ -8487,9 +8532,18 @@
                 "yPt": 310.29
               },
               "text": "Staats-"
+            },
+            {
+              "rect": {
+                "heightPt": 8.35,
+                "widthPt": 50.07,
+                "xPt": 383.14,
+                "yPt": 320.49
+              },
+              "text": "angehörigkeit"
             }
           ],
-          "text": "Staats-"
+          "text": "Staats-\nangehörigkeit"
         }
       ],
       "notes": null,
@@ -9044,8 +9098,8 @@
           "lineIndex": 38,
           "overlap": 0.96,
           "rect": {
-            "heightPt": 6.43,
-            "widthPt": 25.82,
+            "heightPt": 18.55,
+            "widthPt": 50.06,
             "xPt": 383.02,
             "yPt": 567.83
           },
@@ -9060,9 +9114,18 @@
                 "yPt": 567.83
               },
               "text": "Staats-"
+            },
+            {
+              "rect": {
+                "heightPt": 8.35,
+                "widthPt": 50.06,
+                "xPt": 383.02,
+                "yPt": 578.03
+              },
+              "text": "angehörigkeit"
             }
           ],
-          "text": "Staats-"
+          "text": "Staats-\nangehörigkeit"
         }
       ],
       "notes": null,
@@ -9480,10 +9543,10 @@
       "group": "Mutter MotherRow1_4",
       "id": "p02-text-054",
       "label": "Staats-\nangehörigkeit",
-      "labelAmbiguous": true,
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 65.82,
@@ -9524,8 +9587,8 @@
           "lineIndex": 38,
           "overlap": 0.96,
           "rect": {
-            "heightPt": 6.43,
-            "widthPt": 25.82,
+            "heightPt": 18.55,
+            "widthPt": 50.06,
             "xPt": 383.02,
             "yPt": 567.83
           },
@@ -9540,9 +9603,18 @@
                 "yPt": 567.83
               },
               "text": "Staats-"
+            },
+            {
+              "rect": {
+                "heightPt": 8.35,
+                "widthPt": 50.06,
+                "xPt": 383.02,
+                "yPt": 578.03
+              },
+              "text": "angehörigkeit"
             }
           ],
-          "text": "Staats-"
+          "text": "Staats-\nangehörigkeit"
         },
         {
           "distancePt": 55.36,
@@ -9799,10 +9871,10 @@
       "group": "nein no",
       "id": "p03-check-002",
       "label": "nein no",
-      "labelAmbiguous": true,
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.88,
@@ -9828,31 +9900,6 @@
             }
           ],
           "text": "nein no"
-        },
-        {
-          "distancePt": 4.83,
-          "lineIndex": 2,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 8.33,
-            "widthPt": 21.45,
-            "xPt": 480.0,
-            "yPt": 74.84
-          },
-          "relation": "left",
-          "score": 0.59,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 8.33,
-                "widthPt": 21.45,
-                "xPt": 480.0,
-                "yPt": 74.84
-              },
-              "text": "ja yes"
-            }
-          ],
-          "text": "ja yes"
         }
       ],
       "notes": null,
@@ -12762,10 +12809,10 @@
       "group": "nein no_2",
       "id": "p03-check-008",
       "label": "nein  no",
-      "labelAmbiguous": true,
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.88,
@@ -12791,31 +12838,6 @@
             }
           ],
           "text": "nein  no"
-        },
-        {
-          "distancePt": 4.83,
-          "lineIndex": 35,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 8.33,
-            "widthPt": 21.45,
-            "xPt": 480.0,
-            "yPt": 407.17
-          },
-          "relation": "left",
-          "score": 0.59,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 8.33,
-                "widthPt": 21.45,
-                "xPt": 480.0,
-                "yPt": 407.17
-              },
-              "text": "ja  yes"
-            }
-          ],
-          "text": "ja  yes"
         }
       ],
       "notes": null,
@@ -13041,10 +13063,10 @@
       "group": "nein no_3",
       "id": "p03-check-010",
       "label": "nein  no",
-      "labelAmbiguous": true,
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.88,
@@ -13070,31 +13092,6 @@
             }
           ],
           "text": "nein  no"
-        },
-        {
-          "distancePt": 4.83,
-          "lineIndex": 40,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 8.33,
-            "widthPt": 21.45,
-            "xPt": 480.0,
-            "yPt": 474.75
-          },
-          "relation": "left",
-          "score": 0.59,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 8.33,
-                "widthPt": 21.45,
-                "xPt": 480.0,
-                "yPt": 474.75
-              },
-              "text": "ja  yes"
-            }
-          ],
-          "text": "ja  yes"
         }
       ],
       "notes": null,
@@ -15198,10 +15195,10 @@
       "group": "nein no_4",
       "id": "p04-check-002",
       "label": "nein  no",
-      "labelAmbiguous": true,
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.88,
@@ -15227,31 +15224,6 @@
             }
           ],
           "text": "nein  no"
-        },
-        {
-          "distancePt": 4.83,
-          "lineIndex": 11,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 8.33,
-            "widthPt": 21.45,
-            "xPt": 480.0,
-            "yPt": 231.34
-          },
-          "relation": "left",
-          "score": 0.59,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 8.33,
-                "widthPt": 21.45,
-                "xPt": 480.0,
-                "yPt": 231.34
-              },
-              "text": "ja  yes"
-            }
-          ],
-          "text": "ja  yes"
         }
       ],
       "notes": null,
@@ -15361,10 +15333,10 @@
       "group": "nein no_5",
       "id": "p04-check-004",
       "label": "nein  no",
-      "labelAmbiguous": true,
+      "labelAmbiguous": false,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
-      "labelVerification": "ambiguous",
+      "labelVerification": "text-confirmed",
       "labels": [
         {
           "distancePt": 2.88,
@@ -15390,31 +15362,6 @@
             }
           ],
           "text": "nein  no"
-        },
-        {
-          "distancePt": 4.83,
-          "lineIndex": 15,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 10.6,
-            "widthPt": 21.45,
-            "xPt": 480.0,
-            "yPt": 264.11
-          },
-          "relation": "left",
-          "score": 0.59,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 10.6,
-                "widthPt": 21.45,
-                "xPt": 480.0,
-                "yPt": 264.11
-              },
-              "text": "ja  yes"
-            }
-          ],
-          "text": "ja  yes"
         }
       ],
       "notes": null,
@@ -16671,7 +16618,7 @@
       "pdfinfo-page-geometry"
     ],
     "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
-    "extractorVersion": "1.1.0",
+    "extractorVersion": "1.2.0",
     "generatedWithoutNetwork": true,
     "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
     "sourceBinding": {

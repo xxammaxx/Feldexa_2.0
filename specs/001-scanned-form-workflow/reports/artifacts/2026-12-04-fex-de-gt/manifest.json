@@ -1,7 +1,7 @@
 {
   "containsPersonalData": false,
   "coordinateSpace": "page-display-points-top-left",
-  "extractorVersion": "1.1.0",
+  "extractorVersion": "1.2.0",
   "forms": [
     {
       "counts": {
@@ -55,13 +55,13 @@
           "screen-only": 0,
           "zero-size": 0
         },
-        "labelAmbiguous": 44,
+        "labelAmbiguous": 43,
         "labelAssigned": 188,
         "labelRequired": 235,
         "labelVerification": {
-          "ambiguous": 44,
+          "ambiguous": 43,
           "none": 47,
-          "text-confirmed": 144
+          "text-confirmed": 145
         },
         "paperFieldCount": 235,
         "types": {
@@ -178,13 +178,13 @@
           "screen-only": 0,
           "zero-size": 0
         },
-        "labelAmbiguous": 56,
+        "labelAmbiguous": 50,
         "labelAssigned": 152,
         "labelRequired": 154,
         "labelVerification": {
-          "ambiguous": 56,
+          "ambiguous": 50,
           "none": 2,
-          "text-confirmed": 96
+          "text-confirmed": 102
         },
         "paperFieldCount": 154,
         "types": {
@@ -315,12 +315,12 @@
           "zero-size": 0
         },
         "labelAmbiguous": 76,
-        "labelAssigned": 152,
+        "labelAssigned": 156,
         "labelRequired": 156,
         "labelVerification": {
           "ambiguous": 76,
-          "none": 4,
-          "text-confirmed": 76
+          "none": 0,
+          "text-confirmed": 80
         },
         "paperFieldCount": 156,
         "types": {
@@ -329,9 +329,9 @@
           "text": 63
         },
         "verification": {
-          "unverified": 4,
+          "unverified": 0,
           "vector-only": 0,
-          "widget-rect+text-confirmed": 64,
+          "widget-rect+text-confirmed": 68,
           "widget-rect+vector-confirmed": 88
         },
         "widgetCount": 156
@@ -395,13 +395,13 @@
           "screen-only": 0,
           "zero-size": 0
         },
-        "labelAmbiguous": 109,
-        "labelAssigned": 370,
+        "labelAmbiguous": 94,
+        "labelAssigned": 371,
         "labelRequired": 385,
         "labelVerification": {
-          "ambiguous": 109,
-          "none": 15,
-          "text-confirmed": 261
+          "ambiguous": 94,
+          "none": 14,
+          "text-confirmed": 277
         },
         "paperFieldCount": 385,
         "types": {
@@ -427,7 +427,7 @@
     }
   ],
   "kind": "fex-de-gt-artifact-manifest",
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "splitPathPolicy": "each document must live under a directory equal to form.split; the only exception is the Wohngeld reference lane wohngeld/ for wohngeld-bayern-mietzuschuss",
   "totals": {
     "bySplit": {
@@ -437,16 +437,16 @@
     },
     "fields": 1066,
     "forms": 6,
-    "labelAssigned": 998,
+    "labelAssigned": 1003,
     "labelVerification": {
-      "ambiguous": 325,
-      "none": 68,
-      "text-confirmed": 673
+      "ambiguous": 303,
+      "none": 63,
+      "text-confirmed": 700
     },
     "verification": {
-      "unverified": 20,
+      "unverified": 16,
       "vector-only": 0,
-      "widget-rect+text-confirmed": 372,
+      "widget-rect+text-confirmed": 376,
       "widget-rect+vector-confirmed": 674
     }
   }

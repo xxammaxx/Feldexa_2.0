@@ -370,6 +370,133 @@ class LabelGeometryTests(unittest.TestCase):
         chosen, _, _ = gt.choose_label(candidates, runs)
         self.assertIsNone(chosen)
 
+    def test_option_caption_belongs_to_its_own_square(self) -> None:
+        runs = [
+            self._run("weiblich", (469, 355, 496, 360), line=0),
+            self._run("männlich", (506, 355, 536, 360), line=1),
+        ]
+        left = (460, 355, 467, 362)
+        right = (497, 355, 503, 362)
+        per_field = [
+            gt.label_candidates(left, runs),
+            gt.label_candidates(right, runs),
+        ]
+        # Without ownership the right square sees "weiblich" as a left
+        # candidate and can capture its neighbour's caption.
+        gt.claim_option_captions(["checkbox", "checkbox"], per_field)
+        left_label, _, _ = gt.choose_label(
+            per_field[0], runs, prefer_same_row=True
+        )
+        right_label, _, _ = gt.choose_label(
+            per_field[1], runs, prefer_same_row=True
+        )
+        self.assertEqual(left_label["text"], "weiblich")
+        self.assertEqual(right_label["text"], "männlich")
+        self.assertEqual(right_label["relation"], "right")
+
+    def test_radio_same_row_option_beats_question_header(self) -> None:
+        question = {
+            "text": "Familienstand",
+            "rect": (300, 470, 380, 480),
+            "lineIndex": 0,
+            "fontSize": 10.0,
+        }
+        option = {
+            "text": "nichteheliche Lebensgemeinschaft",
+            "rect": (357, 494, 480, 502),
+            "lineIndex": 1,
+            "fontSize": 10.0,
+        }
+        widget = (343, 492, 353, 502)
+        candidates = gt.label_candidates(widget, [question, option])
+        chosen, _, ambiguous = gt.choose_label(
+            candidates,
+            [question, option],
+            prefer_same_row=True,
+        )
+        self.assertEqual(chosen["text"], option["text"])
+        self.assertEqual(chosen["relation"], "right")
+        self.assertTrue(ambiguous)
+
+    def test_text_column_header_prefers_top_of_block(self) -> None:
+        runs = [
+            self._run("Familienstand", (260, 68, 312, 74), line=0),
+            self._run("(z. B. ledig, verheiratet)", (260, 76, 324, 82), line=1),
+            self._run("Geschlecht", (260, 91, 302, 97), line=2),
+        ]
+        field = (256, 105, 340, 120)
+        checkbox = (292, 121, 299, 128)
+        text_candidates = gt.label_candidates(field, runs)
+        option_candidates = gt.label_candidates(checkbox, runs)
+        subheaders = gt.option_subheader_keys(
+            ["text", "checkbox"],
+            [text_candidates, option_candidates],
+            [
+                {"xPt": 256, "yPt": 105, "widthPt": 84, "heightPt": 15},
+                {"xPt": 292, "yPt": 121, "widthPt": 7, "heightPt": 7},
+            ],
+        )
+        self.assertIn(gt._run_key(runs[2]), subheaders)
+        headers = [
+            candidate
+            for candidate in text_candidates
+            if candidate[0] in ("above", "group-header")
+        ]
+        anchor = min(headers, key=lambda candidate: candidate[2])
+        block = gt.contiguous_header_block(headers, anchor)
+        self.assertEqual(
+            [candidate[1]["text"] for candidate in block],
+            ["Familienstand", "(z. B. ledig, verheiratet)", "Geschlecht"],
+        )
+        stacked = [
+            candidate
+            for candidate in block
+            if gt._run_key(candidate[1]) not in subheaders
+        ]
+        chosen, _, _ = gt.choose_label(
+            stacked, runs, topmost_header=True
+        )
+        self.assertTrue(chosen["text"].startswith("Familienstand"))
+        self.assertNotIn("Geschlecht", chosen["text"])
+
+    def test_hyphenated_header_joins_continuation(self) -> None:
+        runs = [
+            self._run("Staatsange\u00ad", (346, 68, 387, 75), line=0),
+            self._run("hörigkeit", (353, 77, 390, 84), line=1),
+        ]
+        field = (342, 143, 395, 180)
+        candidates = gt.label_candidates(field, runs)
+        chosen, _, _ = gt.choose_label(candidates, runs)
+        self.assertEqual(chosen["text"], "Staatsange\u00ad\nhörigkeit")
+        self.assertEqual(len(chosen["spans"]), 2)
+
+    def test_spaced_dash_is_not_a_hyphenation_cue(self) -> None:
+        runs = [
+            self._run("Antrag auf Wohngeld -", (60, 68, 300, 75), line=0),
+            self._run("Mietzuschuss", (60, 90, 200, 97), line=1),
+        ]
+        field = (60, 80, 400, 88)
+        candidates = gt.label_candidates(field, runs)
+        chosen, _, _ = gt.choose_label(candidates, runs)
+        self.assertEqual(chosen["text"], "Antrag auf Wohngeld -")
+
+    def test_right_row_caption_accepted_when_field_has_none(self) -> None:
+        widget = (444.41, 258.75, 452.09, 266.43)
+        runs = [self._run("Asylbewerberleistung", (461.1, 259.8, 540, 266), line=0)]
+        strict = gt.label_candidates(widget, runs)
+        self.assertFalse(
+            any(candidate[0] == "right" for candidate in strict),
+            "the default same-row radius must not accept a 9 pt gap",
+        )
+        relaxed = gt.label_candidates(widget, runs, row_caption_radius=24.0)
+        chosen, _, _ = gt.choose_label(
+            [candidate for candidate in relaxed if candidate[0] == "right"],
+            runs,
+            prefer_same_row=True,
+        )
+        self.assertEqual(chosen["text"], "Asylbewerberleistung")
+        self.assertEqual(chosen["relation"], "right")
+
     def test_ambiguous_symmetric_labels(self) -> None:
         runs = [
             self._run("links", (22, 101, 66, 109), line=0),
@@ -634,10 +761,10 @@ class CommittedContractTests(unittest.TestCase):
                 else:
                     expected = "ambiguous" if field["labelAmbiguous"] else "text-confirmed"
                     self.assertEqual(field["labelVerification"], expected, field["id"])
-        self.assertEqual(totals["none"], 68)
-        self.assertEqual(null_geometry["unverified"], 20)
-        self.assertEqual(null_geometry["widget-rect+vector-confirmed"], 48)
-        self.assertEqual(totals["text-confirmed"] + totals["ambiguous"], 998)
+        self.assertEqual(totals["none"], 63)
+        self.assertEqual(null_geometry["unverified"], 16)
+        self.assertEqual(null_geometry["widget-rect+vector-confirmed"], 47)
+        self.assertEqual(totals["text-confirmed"] + totals["ambiguous"], 1003)
 
     def test_checkbox_same_row_option_over_group_header(self) -> None:
         offenders = []
@@ -684,7 +811,7 @@ class CommittedContractTests(unittest.TestCase):
     def test_artifact_manifest_totals_include_label_verification(self) -> None:
         manifest = json.loads((GT_ROOT / "manifest.json").read_text(encoding="utf-8"))
         totals = manifest["totals"]
-        self.assertEqual(totals["labelVerification"]["none"], 68)
+        self.assertEqual(totals["labelVerification"]["none"], 63)
         self.assertEqual(
             sum(totals["labelVerification"].values()), totals["fields"]
         )

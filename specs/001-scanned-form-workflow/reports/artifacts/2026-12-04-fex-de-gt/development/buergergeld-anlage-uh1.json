@@ -2879,37 +2879,12 @@
       "fieldName": "rbtnUH",
       "group": "rbtnUH",
       "id": "p02-radio-001",
-      "label": "20 Wird Unterhalt gezahlt oder durch Sachleistungen bereitgestellt, zum Beispiel durch kostenloses Wohnen?",
+      "label": "Ja (bitte fügen Sie Nachweise bei, zum Beispiel Kontoauszüge, Quittungen oder Bestätigung für kostenloses Wohnen)",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
       "labelVerification": "ambiguous",
       "labels": [
-        {
-          "distancePt": 3.72,
-          "lineIndex": 22,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 8.63,
-            "widthPt": 436.55,
-            "xPt": 57.0,
-            "yPt": 422.25
-          },
-          "relation": "group-header",
-          "score": 0.63,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 8.63,
-                "widthPt": 436.55,
-                "xPt": 57.0,
-                "yPt": 422.25
-              },
-              "text": "20 Wird Unterhalt gezahlt oder durch Sachleistungen bereitgestellt, zum Beispiel durch kostenloses Wohnen?"
-            }
-          ],
-          "text": "20 Wird Unterhalt gezahlt oder durch Sachleistungen bereitgestellt, zum Beispiel durch kostenloses Wohnen?"
-        },
         {
           "distancePt": 6.0,
           "lineIndex": 24,
@@ -2934,6 +2909,31 @@
             }
           ],
           "text": "Ja (bitte fügen Sie Nachweise bei, zum Beispiel Kontoauszüge, Quittungen oder Bestätigung für kostenloses Wohnen)"
+        },
+        {
+          "distancePt": 3.72,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 436.55,
+            "xPt": 57.0,
+            "yPt": 422.25
+          },
+          "relation": "group-header",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 436.55,
+                "xPt": 57.0,
+                "yPt": 422.25
+              },
+              "text": "20 Wird Unterhalt gezahlt oder durch Sachleistungen bereitgestellt, zum Beispiel durch kostenloses Wohnen?"
+            }
+          ],
+          "text": "20 Wird Unterhalt gezahlt oder durch Sachleistungen bereitgestellt, zum Beispiel durch kostenloses Wohnen?"
         },
         {
           "distancePt": 20.45,
@@ -3212,12 +3212,37 @@
       "fieldName": "rbtnUHVereinbarung",
       "group": "rbtnUHVereinbarung",
       "id": "p02-radio-003",
-      "label": "22 Besteht eine schriftliche Vereinbarung über den Unterhalt, ein Unterhaltstitel oder ein Unterhaltsbeschluss?\n(Hinweis Nachweise für Unterhaltsansprüche)",
+      "label": "Ja (bitte fügen Sie Nachweise bei)",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
       "labelVerification": "ambiguous",
       "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 31,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 136.45,
+            "xPt": 75.0,
+            "yPt": 535.78
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 136.45,
+                "xPt": 75.0,
+                "yPt": 535.78
+              },
+              "text": "Ja (bitte fügen Sie Nachweise bei)"
+            }
+          ],
+          "text": "Ja (bitte fügen Sie Nachweise bei)"
+        },
         {
           "distancePt": 3.54,
           "lineIndex": 29,
@@ -3251,31 +3276,6 @@
             }
           ],
           "text": "22 Besteht eine schriftliche Vereinbarung über den Unterhalt, ein Unterhaltstitel oder ein Unterhaltsbeschluss?\n(Hinweis Nachweise für Unterhaltsansprüche)"
-        },
-        {
-          "distancePt": 6.0,
-          "lineIndex": 31,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 9.29,
-            "widthPt": 136.45,
-            "xPt": 75.0,
-            "yPt": 535.78
-          },
-          "relation": "right",
-          "score": 0.51,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 9.29,
-                "widthPt": 136.45,
-                "xPt": 75.0,
-                "yPt": 535.78
-              },
-              "text": "Ja (bitte fügen Sie Nachweise bei)"
-            }
-          ],
-          "text": "Ja (bitte fügen Sie Nachweise bei)"
         },
         {
           "distancePt": 15.72,
@@ -3572,37 +3572,12 @@
       "fieldName": "rbtnVertretung",
       "group": "rbtnVertretung",
       "id": "p02-radio-005",
-      "label": "24 Besteht aktuell eine Vertretung in einem laufenden Unterhaltsverfahren? (Hinweis Vertreter/in)",
+      "label": "Ja",
       "labelAmbiguous": true,
       "labelRequired": true,
       "labelRequiredBasis": "paper-field-rule",
       "labelVerification": "ambiguous",
       "labels": [
-        {
-          "distancePt": 3.53,
-          "lineIndex": 36,
-          "overlap": 1.0,
-          "rect": {
-            "heightPt": 9.29,
-            "widthPt": 390.1,
-            "xPt": 57.0,
-            "yPt": 634.78
-          },
-          "relation": "group-header",
-          "score": 0.63,
-          "spans": [
-            {
-              "rect": {
-                "heightPt": 9.29,
-                "widthPt": 390.1,
-                "xPt": 57.0,
-                "yPt": 634.78
-              },
-              "text": "24 Besteht aktuell eine Vertretung in einem laufenden Unterhaltsverfahren? (Hinweis Vertreter/in)"
-            }
-          ],
-          "text": "24 Besteht aktuell eine Vertretung in einem laufenden Unterhaltsverfahren? (Hinweis Vertreter/in)"
-        },
         {
           "distancePt": 6.0,
           "lineIndex": 38,
@@ -3627,6 +3602,31 @@
             }
           ],
           "text": "Ja"
+        },
+        {
+          "distancePt": 3.53,
+          "lineIndex": 36,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 390.1,
+            "xPt": 57.0,
+            "yPt": 634.78
+          },
+          "relation": "group-header",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 390.1,
+                "xPt": 57.0,
+                "yPt": 634.78
+              },
+              "text": "24 Besteht aktuell eine Vertretung in einem laufenden Unterhaltsverfahren? (Hinweis Vertreter/in)"
+            }
+          ],
+          "text": "24 Besteht aktuell eine Vertretung in einem laufenden Unterhaltsverfahren? (Hinweis Vertreter/in)"
         },
         {
           "distancePt": 17.48,
@@ -5017,7 +5017,7 @@
       "pdfinfo-page-geometry"
     ],
     "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
-    "extractorVersion": "1.1.0",
+    "extractorVersion": "1.2.0",
     "generatedWithoutNetwork": true,
     "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
     "sourceBinding": {
