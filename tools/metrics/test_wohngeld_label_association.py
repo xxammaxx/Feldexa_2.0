@@ -12,6 +12,9 @@ that selects the field's row/column caption block. These tests cover:
   closer;
 * a product label that is a wide group heading and a plain wrong label, both of
   which must stay mismatched;
+* a checkbox whose same-row-right candidate is an 82-char wide heading or the
+  numeric value token ``21``; both must stay mismatched because the right branch
+  applies the wide-heading and non-option value filters;
 * the ``--legacy-label-match`` flag, which must reproduce the old count.
 
 The tests run the real scorer against synthetic one-page PDFs, using the same
@@ -175,6 +178,53 @@ class WohngeldLabelAssociationTest(unittest.TestCase):
             pdf_line(60, 305, heading),
             pdf_line(520, 305, "divers"),
         ]
+        self.assertEqual(self.label_counts(self.score(suggestions, lines)), (0, 1, 0))
+        self.assertEqual(
+            self.label_counts(self.score(suggestions, lines, legacy=True)),
+            (0, 1, 0),
+        )
+
+    def test_checkbox_right_wide_heading_is_not_a_caption(self):
+        heading = (
+            "Wurde der Wohnraum mit oeffentlichen Mitteln gefoerdert und "
+            "unterliegt deshalb der"
+        )
+        self.assertEqual(len(heading), 82)
+        suggestions = [
+            helpers.suggestion(
+                "s0",
+                heading,
+                "checkbox",
+                helpers.box(100, 300, 9, 9),
+            )
+        ]
+        lines = [
+            pdf_line(60, 300, "falsch"),
+            pdf_line(130, 300, heading),
+        ]
+        # Without the wide-heading filter the fallback picks the 82-char
+        # heading and false-accepts. With the filter it stays mismatched.
+        self.assertEqual(self.label_counts(self.score(suggestions, lines)), (0, 1, 0))
+        self.assertEqual(
+            self.label_counts(self.score(suggestions, lines, legacy=True)),
+            (0, 1, 0),
+        )
+
+    def test_checkbox_right_numeric_token_is_not_a_caption(self):
+        suggestions = [
+            helpers.suggestion(
+                "s0",
+                "21",
+                "checkbox",
+                helpers.box(100, 400, 9, 9),
+            )
+        ]
+        lines = [
+            pdf_line(60, 400, "falsch"),
+            pdf_line(130, 400, "21"),
+        ]
+        # Without the numeric-value filter the fallback picks "21" and
+        # false-accepts. With the filter it stays mismatched.
         self.assertEqual(self.label_counts(self.score(suggestions, lines)), (0, 1, 0))
         self.assertEqual(
             self.label_counts(self.score(suggestions, lines, legacy=True)),

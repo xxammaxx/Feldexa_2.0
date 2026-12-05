@@ -17,7 +17,7 @@ product label with the single Euclidean-nearest PDF text line. On this form that
 line is often a value, a unit, a same-row option of another field, a diagonal
 token, or a private-use glyph. The fix keeps every legacy match and adds a
 row/column caption-block fallback. It does not recover any of the 56 product
-label/OCR errors or the 1 detector false positive.
+label/OCR errors or the 2 detector false positives.
 
 The fix also recovers 10 of the 18 records the inventory attributes to GT defects,
 because the official scorer is GT-independent and those product labels exactly
@@ -29,7 +29,7 @@ remain mismatched (section 5).
 Both runs use the same run JSON, PDF, checkbox GT and thresholds. The old metric is
 byte-identical to the committed official `wohngeld-qualification.json`.
 
-| Metric | Old (nearest line only) | New (caption-block fallback) |
+| Metric | Old (nearest line only) | New (caption-block fallback, scorer v2) |
 |---|---:|---:|
 | suggestions | 361 | 361 |
 | labeled | 306 | 306 |
@@ -69,6 +69,13 @@ By type (matched):
 
 Old report: `reports/fex-de/2026-12-05-t403-scorer-label-reconcile-old.json`.
 New report: `reports/fex-de/2026-12-05-t403-scorer-label-reconcile-new.json`.
+
+The official v2 numerator includes 2 known detector false positives
+(`s_p4_0016`, `s_p7_0004`) that the scorer counts as matched. Removing them from
+the numerator only gives the strict v2 metric: **238 / 306 = 0.777778**
+(77.7778%); coverage stays 306 / 361 = 0.847645. The legacy series
+**201 / 306 = 0.656863** remains historical and is reproducible only with
+`--legacy-label-match`. Do not mix the two series without naming the version.
 
 ## 3. The 30 records
 
@@ -116,7 +123,8 @@ an, die Sie gemietet haben.)`. The field's printed primary label is
 `label_gt_corrected` copied the product label, which the task forbids; the printed
 form has two stacked caption lines and the product emitted only the second one.
 The new scorer selects `gesamtflaeche des wohnraums` and therefore keeps the field
-**mismatched**. This is a product label defect, not a scorer artifact.
+**mismatched**. The inventory records it as product, cause
+`multiline_caption_join`. This is a product label defect, not a scorer artifact.
 
 ## 4. Additional recoveries attributed to GT defects
 
@@ -151,16 +159,21 @@ After the fix, 66 mismatches remain:
 | Inventory owner / cause | Remaining |
 |---|---:|
 | product / OCR corruption | 21 |
-| product / multiline caption join | 11 |
+| product / multiline caption join | 12 |
 | product / cross-field label | 8 |
 | product / checkbox option ownership | 6 |
 | product / table column header | 6 |
-| product / group heading | 4 |
+| product / group heading | 3 |
 | reference GT / GT defect | 8 |
-| detector / spurious candidate | 1 |
-| scorer / nearest line (`s_p5_0010`) | 1 |
+| detector / spurious candidate | 2 |
+| scorer / nearest line | 0 |
+| total | 66 |
 
-No product error and no detector false positive was recovered.
+`s_p5_0010` is one of the 56 product records (cause `multiline_caption_join`);
+the 2 detector records are `s_p2_0033` and `s_p5_0027`; no residual mismatch is
+attributable to the scorer.
+
+No product error and no detector false positive were recovered.
 
 Eight GT-defect records stay mismatched for a concrete reason:
 
@@ -193,6 +206,18 @@ Other uncertainty:
 - The reference JSON is a secondary cross-check, not an official GT replacement.
   29 of the 30 labels agree with it; `s_p5_0010` differs as described.
 
+Cross-form rerun with this code (label metrics only, empty checkbox GT; the
+reviewer-side smoke suggestions, not a gate):
+
+| Form | Pages | Labeled | Legacy matched / mismatched | Scorer v2 matched / mismatched | Accuracy old -> new |
+|---|---:|---:|---|---|---|
+| Wohngeld Bayern Mietzuschuss | 8 | 281 | 173 / 108 | 190 / 91 | 0.615658 -> 0.676157 |
+| Justiz Beratungshilfe | 10 | 89 | 20 / 65 (+4 noSource) | 31 / 54 (+4 noSource) | 0.224719 -> 0.348315 |
+
+The Justiz form has 10 pages while the scorer hardcodes 8, so the run also
+fails the page-count checks; its label metrics still compute. Neither
+cross-form is an acceptance gate.
+
 ## 6. Scorer change and tests
 
 `_matchLabel` now calls `_nearestLineMatch` first. If it returned `matched`, the
@@ -204,18 +229,30 @@ the field's caption block:
 3. nearest horizontally aligned caption above, then its stacked header block;
 4. nearest vertically aligned row caption to the left.
 
+The checkbox same-row-right branch applies the same wide-heading
+(`> 0.4 * pageWidth`) and non-option numeric/unit value filters as the text
+branches, so an 82-char heading or `21` cannot become a checkbox caption. In
+the text branches `_buildInlineStack` and `_buildLeftStack` re-check both
+filters for every stacked line, matching `_buildStackUp`.
+
 The block is compared exactly with the product label after normalization. The
 legacy flag skips steps 1-4 and returns the old result.
+
+The 7 label-association tests cover: text caption above vs. value on the right;
+checkbox same-row option vs. closer neighbour; wrong label; text wide heading;
+checkbox-right 82-char wide heading; checkbox-right `21`; and the legacy flag.
 
 Tests (all pass):
 
 ```sh
 DART="$HOME/flutter/bin/dart" python3 -m unittest \
-  tools.metrics.test_wohngeld_label_association -v          # 5 tests
+  tools.metrics.test_wohngeld_label_association -v          # 7 tests
 DART="$HOME/flutter/bin/dart" python3 -m unittest \
   tools.metrics.test_wohngeld_extended_metrics \
   tools.metrics.test_wohngeld_expected_type                 # 7 tests
 ~/flutter/bin/dart analyze tools/metrics/wohngeld_qualification.dart
+~/flutter/bin/dart format --output=none --set-exit-if-changed \
+  tools/metrics/wohngeld_qualification.dart
 ```
 
 Reproduce the two reports:
@@ -229,4 +266,6 @@ Reproduce the two reports:
   --checkbox-gt <run>/checkbox-gt.json --output old.json --legacy-label-match
 ```
 
-The legacy output is byte-identical to the committed official qualification JSON.
+The rerun legacy and v2 outputs are each byte-identical to the committed
+old/new JSON, and the legacy output is byte-identical to the committed official
+qualification JSON.

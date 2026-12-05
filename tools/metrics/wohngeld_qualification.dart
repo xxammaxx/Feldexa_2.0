@@ -596,7 +596,12 @@ List<_SourceLine>? _captionBlock(_Suggestion suggestion, _TextLayer textLayer) {
         .where((_SourceLine line) => _sameRow(field, line))
         .toList();
     final List<_SourceLine> right = row
-        .where((_SourceLine line) => line.x0 >= field.x1 - 2)
+        .where(
+          (_SourceLine line) =>
+              line.x0 >= field.x1 - 2 &&
+              !_isGroupHeading(line, pageWidth) &&
+              !_isNonOptionValueLine(line),
+        )
         .toList();
     if (right.isNotEmpty) {
       right.sort(
@@ -608,7 +613,9 @@ List<_SourceLine>? _captionBlock(_Suggestion suggestion, _TextLayer textLayer) {
     final List<_SourceLine> left = row
         .where(
           (_SourceLine line) =>
-              line.x1 <= field.x0 + 2 && !_isGroupHeading(line, pageWidth),
+              line.x1 <= field.x0 + 2 &&
+              !_isGroupHeading(line, pageWidth) &&
+              !_isNonOptionValueLine(line),
         )
         .toList();
     if (left.isNotEmpty) {
@@ -631,7 +638,7 @@ List<_SourceLine>? _captionBlock(_Suggestion suggestion, _TextLayer textLayer) {
       (_SourceLine a, _SourceLine b) =>
           _overlapArea(field, b).compareTo(_overlapArea(field, a)),
     );
-    return _buildInlineStack(inline.first, inline);
+    return _buildInlineStack(inline.first, inline, pageWidth);
   }
 
   final List<_SourceLine> above = lines
@@ -662,7 +669,7 @@ List<_SourceLine>? _captionBlock(_Suggestion suggestion, _TextLayer textLayer) {
       .toList();
   if (left.isNotEmpty) {
     left.sort((_SourceLine a, _SourceLine b) => b.x1.compareTo(a.x1));
-    return _buildLeftStack(left.first, left);
+    return _buildLeftStack(left.first, left, pageWidth);
   }
   return null;
 }
@@ -670,6 +677,7 @@ List<_SourceLine>? _captionBlock(_Suggestion suggestion, _TextLayer textLayer) {
 List<_SourceLine> _buildInlineStack(
   _SourceLine anchor,
   List<_SourceLine> inline,
+  double pageWidth,
 ) {
   final List<_SourceLine> stack = <_SourceLine>[anchor];
   _SourceLine current = anchor;
@@ -680,7 +688,9 @@ List<_SourceLine> _buildInlineStack(
               !stack.contains(line) &&
               (line.y0 - current.y1).abs() <= 6 &&
               line.x1 >= current.x0 - 4 &&
-              line.x0 <= current.x1 + 4,
+              line.x0 <= current.x1 + 4 &&
+              !_isGroupHeading(line, pageWidth) &&
+              !_isValueLine(line),
         )
         .toList();
     if (next.isEmpty) {
@@ -730,7 +740,11 @@ List<_SourceLine> _buildStackUp(
   return stack;
 }
 
-List<_SourceLine> _buildLeftStack(_SourceLine anchor, List<_SourceLine> left) {
+List<_SourceLine> _buildLeftStack(
+  _SourceLine anchor,
+  List<_SourceLine> left,
+  double pageWidth,
+) {
   final List<_SourceLine> stack = <_SourceLine>[anchor];
   _SourceLine current = anchor;
   while (true) {
@@ -742,7 +756,9 @@ List<_SourceLine> _buildLeftStack(_SourceLine anchor, List<_SourceLine> left) {
               current.y0 - line.y1 >= 0 &&
               current.y0 - line.y1 <= 8 &&
               line.x1 >= current.x0 - 4 &&
-              line.x0 <= current.x1 + 4,
+              line.x0 <= current.x1 + 4 &&
+              !_isGroupHeading(line, pageWidth) &&
+              !_isValueLine(line),
         )
         .toList();
     if (next.isEmpty) {
@@ -793,6 +809,21 @@ String _normalizeCaption(String value) {
   return buffer.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
 }
 
+// A numeric or unit token is never a checkbox option word. Option words such
+// as ja/nein/k.A. stay valid same-row checkbox labels.
+const Set<String> _nonOptionValueTokens = <String>{'m 2', 'm2', 'euro', 'cent'};
+
+bool _isNonOptionValueLine(_SourceLine line) {
+  final String text = _normalizeCaption(line.text);
+  if (text.isEmpty) {
+    return true;
+  }
+  if (_nonOptionValueTokens.contains(text)) {
+    return true;
+  }
+  return RegExp(r'^[0-9 .,;:()\-]+$').hasMatch(text);
+}
+
 const Set<String> _valueTokens = <String>{
   'ja',
   'nein',
@@ -808,13 +839,10 @@ const Set<String> _valueTokens = <String>{
 
 bool _isValueLine(_SourceLine line) {
   final String text = _normalizeCaption(line.text);
-  if (text.isEmpty) {
+  if (text.isEmpty || _valueTokens.contains(text)) {
     return true;
   }
-  if (_valueTokens.contains(text)) {
-    return true;
-  }
-  return RegExp(r'^[0-9 .,;:()\-]+$').hasMatch(text);
+  return _isNonOptionValueLine(line);
 }
 
 bool _isGroupHeading(_SourceLine line, double pageWidth) {
