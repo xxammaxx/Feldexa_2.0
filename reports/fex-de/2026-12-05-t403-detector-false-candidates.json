@@ -113,5 +113,21 @@
   "dart_filter": "printed_graphic_filter_test.dart 4/4",
   "detector": "form_field_detector/mask/geometry 45/45",
   "recognitionFull": "637/637"
+ },
+ "graphIsolation": {
+  "source": "recognition_optimizer.assignment.global_solver on PDF text layer; v3 primary labels for the 117 covered true fields; same fields/observations in both arms",
+  "A_current_geometry": {
+   "fields": 361,
+   "true_assigned": 111,
+   "true_correct": 64,
+   "false_claims": 8
+  },
+  "B_cleaned_geometry": {
+   "fields": 323,
+   "true_assigned": 111,
+   "true_correct": 64,
+   "false_claims": 0
+  },
+  "conclusion": "The 38 false candidates took 8 labels but did not reduce true-field assignment or primary correctness. Cleaning removes 8 false claims with no true-label change. The graph solver shows no quality gain over production FieldTyping on this form (64/111 v3 primary, no default activation)."
  }
 }

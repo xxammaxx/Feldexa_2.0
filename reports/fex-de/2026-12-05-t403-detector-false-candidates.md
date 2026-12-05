@@ -70,3 +70,20 @@ A genuinely rotated preprinted field with aspect < 0.9, interior ink and no
 framed surface would be filtered. Native fields and framed table cells are
 exempt; this is the boundary to watch on holdout families. No review or scorer
 change is claimed here; independent review is still required.
+
+
+## Graph-assignment isolation (lab)
+
+The Python global solver was run twice on the PDF text layer: current geometry
+(361 fields) and cleaned geometry (323 fields), evaluated against the v3 primary
+labels of the 117 covered true fields.
+
+| Arm | Fields | True assigned | True primary correct | False-candidate claims |
+|---|---:|---:|---:|---:|
+| Current geometry | 361 | 111 | 64 | 8 |
+| Cleaned geometry | 323 | 111 | 64 | 0 |
+
+The 38 false candidates took 8 labels but did not reduce true-field assignment or
+primary correctness. Cleaning removes those 8 false claims with no true-label
+change. The graph solver shows no primary-label gain on this form (64/111), so it
+stays off by default; the detector filter is the effective fix.
