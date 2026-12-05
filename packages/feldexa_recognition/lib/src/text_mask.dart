@@ -523,7 +523,7 @@ final class TextMaskResult {
       'height': heightPx,
       'bytesPerRow': widthPx,
       'format': 'gray8',
-      'byteLength': _grayBytes.length,
+      'byteLength': _ocrBytes.length,
     },
   };
 }

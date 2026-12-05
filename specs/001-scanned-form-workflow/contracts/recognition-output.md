@@ -120,7 +120,7 @@ Keyword lexicon v1 (case-insensitive, German, umlaut-normalized for matching, or
 
 1. Explicit closed cue: `small_square` → `checkbox`; `signature_area` → `signature`.
 2. Label keyword: date keywords → `date`; numeric keywords (`betrag`, `summe`, `hoehe`, `miete`, `iban`, `steuernummer`, `plz`, `telefon`) → `number` except `plz`/`telefon`, which remain `text` (leading zeros, formatting); signature keywords → `signature`.
-2a. Measurement value: a non-checkbox field whose selected label names a measurement (`Quadratmeter`/`Quadratmetern`, `qm`, `Fläche` or a compound ending in `Fläche`, or a unit `m²`/`m2`/`m 2`) → `number`, including long instruction sentences. A prose question (question mark or a leading question word such as `Wie`) remains `text`; a candidate that step 3 classifies as `multiline` stays `multiline`; a checkbox option stays `checkbox` through step 1. The unit need not be OCR-observable inside the field: field interiors are painted white before OCR, so the selected label is the observable evidence. The cue is `numeric_context`; no keyword-lexicon entry is added.
+2a. Measurement value: a non-checkbox field whose selected label names a measurement (`Quadratmeter`/`Quadratmetern`, `qm`, `Fläche` or a compound ending in `Fläche`, or a unit `m²`/`m2`/`m 2`) → `number`, including long instruction sentences. A prose question (question mark or a leading question word such as `Wie`) remains `text`; a candidate that step 3 classifies as `multiline` stays `multiline`; a checkbox option stays `checkbox` through step 1. The unit need not be OCR-observable inside the field: the selected label is the observable evidence. The cue is `numeric_context`; no keyword-lexicon entry is added.
 3. Geometry: height ≥ max(2.2 × single-line reference, 24 pt), width ≥ 80 pt and width < 8 × height → `multiline`, where the reference is the larger of the page's single-line median and the owning label's line height; aspect ratio 0.75–1.33 and height ≤ 20 pt → `checkbox`; single-line otherwise.
 4. OCR content of a printed sample in the field's own label block (e.g., `TT.MM.JJJJ`) → `date`: only when the sample lies inside the candidate's selected (nearest credible) label, shares the candidate's row band, or shares the selected label's line and covers the candidate's column. A sample on another row types nothing (#335; report T389H §6).
 5. Default → `text`.
@@ -216,11 +216,13 @@ Rules:
 The former T389E cross-pass composition (heuristic pass plus colour pass, with colour replacing a covered heuristic suggestion) is removed. Production has exactly one geometry-first path:
 
 - one original render, one adaptive binary field mask (`FormFieldMaskBuilder`), one colour-agnostic detector (`FormFieldDetector`) and one frozen inventory;
-- the text mask built from that same render and inventory is the OCR input; OCR never creates, moves or renumbers a field id;
+- the OCR input is the rendered-page Rec. 601 luminance of that same render; the text mask built from that render and inventory is detection-only and never reaches OCR by default; OCR never creates, moves or renumbers a field id;
 - native PDF form field rectangles are reliable **direct structure**. The detector appends a non-overlapping native rectangle to the frozen inventory; a native rectangle never removes a detected field, and no other source suppresses a suggestion;
 - there is no cross-pass merge, no union of two suggestion lists, no suitability switch and no fallback list. A page whose mask carries no evidence is `pageUncertain` with `low_contrast`/`structure` and an empty or uncertain suggestion list, never a silent return to an older generator.
 
 A mask/detector/typing fault is an ordinary `internal`/REC-002 page failure (`§4`). The §6 conflict rule and the envelope contract are unchanged.
+
+> **Superseding note — FEX-DE-10H (2026-12-05).** Before product commit `b6bb79a`, this section named the text mask as the OCR input. From `b6bb79a`, the production OCR input is the rendered-page Rec. 601 luminance selected by the default `TextMaskConfig.ocrInputSource = originalPage`; the text mask remains detection-only. `OcrInputSource.textMask` restores the legacy mask hand-off only as an A/B/rollback flag. Field masking, the detector, the frozen inventory and the field ids are unchanged.
 
 
 ---

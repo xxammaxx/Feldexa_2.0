@@ -731,8 +731,9 @@ abstract final class AnalyzeDocument {
           image: image,
           pageIndex: page.pageIndex,
           languageHint: _ocrLanguageHint,
-          // The image is the derived text mask, so the page display size is
-          // carried explicitly. An identity-keyed resolver cannot know it.
+          // The image is the rendered-page Rec. 601 luminance (or the legacy
+          // mask under the A/B flag), so the page display size is carried
+          // explicitly. An identity-keyed resolver cannot know it.
           pageWidthPt: page.pageSizePt.width,
           pageHeightPt: page.pageSizePt.height,
         ),
