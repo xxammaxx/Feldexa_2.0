@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "task": "FEX-DE-VISUAL-V2",
+  "status": "COMPLETED",
+  "date": "2026-12-05",
+  "branch": "fex-de-visual-v2",
+  "baseCommit": "48a1c434face53b17bab4a96d9a8c2ed770ea60c",
+  "packageCommitNote": "The commit that adds this report is the package commit; a commit cannot contain its own hash.",
+  "benchmark": "wohngeld-mz-2023",
+  "package": "reports/fex-de/handoff/2026-12-05-combined-v2",
+  "fixture": {
+    "sha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463",
+    "path": "reports/t403/run-20261205-mask-textnorm/Wohngeldantrag.pdf",
+    "pageCount": 8,
+    "bytes": 525339,
+    "acroFormFields": 0
+  },
+  "runs": {
+    "before": {
+      "runId": "run-20261205-textnorm3",
+      "dir": "reports/t403/run-20261205-textnorm3",
+      "productState": "textnorm3"
+    },
+    "after": {
+      "runId": "run-20261205-mask-textnorm",
+      "dir": "reports/t403/run-20261205-mask-textnorm",
+      "productState": "mask-textnorm"
+    }
+  },
+  "metrics": {
+    "scorerV2": {
+      "before": {
+        "matched": 243,
+        "labeled": 306,
+        "accuracy": 0.7941176470588235,
+        "coverage": 0.8476454293628809
+      },
+      "after": {
+        "matched": 256,
+        "labeled": 310,
+        "accuracy": 0.8258064516129032,
+        "coverage": 0.8587257617728532
+      },
+      "deltaPp": 3.1689
+    },
+    "legacy": {
+      "before": {
+        "matched": 203,
+        "labeled": 306,
+        "accuracy": 0.6633986928104575,
+        "coverage": 0.8476454293628809
+      },
+      "after": {
+        "matched": 207,
+        "labeled": 310,
+        "accuracy": 0.667741935483871,
+        "coverage": 0.8587257617728532
+      },
+      "deltaPp": 0.4343
+    },
+    "checkbox": {
+      "groundTruth": 202,
+      "tp": 202,
+      "fn": 0,
+      "fp": 0,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "type": {
+      "strong": 145,
+      "mismatches": 6,
+      "rate": 0.041379310344827586,
+      "crossKindOwnership": 5
+    },
+    "cer": 0.01386748844375963,
+    "export": {
+      "verified": true,
+      "pages": 8,
+      "bytes": 830878,
+      "sha256": "06b76de44016afdb23c7a2b93a054225b70df623705799d6371e5263887d88ad"
+    }
+  },
+  "scorerNote": "82.58 % is scorer-v2 (256/310), not legacy (66.77 %, 207/310). The same-scorer v2 delta is +3.17 pp.",
+  "outputs": {
+    "index": {
+      "path": "reports/fex-de/handoff/2026-12-05-combined-v2/index.html",
+      "sha256": "bfb60752f86a936b74785ba6250577f3b1129c86c2a84688d338358b29b72fc4"
+    },
+    "summaryPdf": {
+      "path": "reports/fex-de/handoff/2026-12-05-combined-v2/summary.pdf",
+      "sha256": "7ddd2ca6d5bcc25ba2abeb0e21d433fce88e4d18ad3ee4cb8772223a7810479b",
+      "bytes": 1329955,
+      "pages": 2
+    },
+    "manifest": {
+      "path": "reports/fex-de/handoff/2026-12-05-combined-v2/manifest.json",
+      "sha256": "ac4515c328ea0346e741b1efb8fbaef56332c66dfe6f69ae7a2b1903ce3f1882"
+    },
+    "generator": {
+      "path": "reports/fex-de/handoff/2026-12-05-combined-v2/generate.py",
+      "sha256": "f495ab3ec584f7cd28e1d2a1f05a274cff7c0ed417dd648741a379c0e6132097"
+    },
+    "readme": {
+      "path": "reports/fex-de/handoff/2026-12-05-combined-v2/README.md",
+      "sha256": "e16486e57c2136fd6c44222024c5283c28de194f307a64fc128f052d3ec9c5fa"
+    },
+    "images": {
+      "path": "reports/fex-de/handoff/2026-12-05-combined-v2/images",
+      "pageOverlays": 16,
+      "emulatorScreenshots": 2
+    }
+  },
+  "emulatorEvidence": {
+    "deviceSerial": "emulator-5554",
+    "screenshots": [
+      {
+        "path": "images/emulator-splash.png",
+        "role": "app launch UI (splash); not field review"
+      },
+      {
+        "path": "images/emulator-import.png",
+        "role": "app 'Meine Dokumente' / PDF import UI; not field review"
+      }
+    ],
+    "fieldReviewScreenshot": false,
+    "fieldScreenshotFabricated": false
+  },
+  "openDefects": [
+    "Scorer-v2 label gate FAIL: 0.825806 < 0.90",
+    "Legacy label gate FAIL: 0.667742 < 0.90",
+    "90 % threshold still 7.42 pp away under scorer v2",
+    "5 cross-kind ownership type mismatches (expected checkbox, detected text/multiline)",
+    "No independent field GT for non-checkbox fields"
+  ],
+  "blockers": [
+    "The 82.58 % is scorer-v2; legacy is 66.77 %. Series must not be mixed.",
+    "No field-review screenshot; the two emulator screenshots show launch/import UI only.",
+    "No repeat measurement."
+  ]
+}
