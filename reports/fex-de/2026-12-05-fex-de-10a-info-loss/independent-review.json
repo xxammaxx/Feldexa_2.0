@@ -1,0 +1,72 @@
+{
+ "task": "FEX-DE-10A",
+ "kind": "independent-review",
+ "branch": "fex-de-info-loss",
+ "head": "d8d7d24d9da6db63f825f72fc98d961a7966d67f",
+ "supersededHead": "80d438c",
+ "verdict": "PASS",
+ "checks": {
+  "commitScope": "22 files, Python lab + lab-only Dart bridge + report; no product Dart/Kotlin",
+  "ocrFiles": "48/48 non-empty",
+  "ocrRowCountsMatchReport": true,
+  "metricReproduction": "200-DPI summary reproduced exactly",
+  "metrics200": {
+   "orig": {
+    "exact": 0.8622,
+    "fuzzy": 0.9446,
+    "cer": 0.1606,
+    "labelCoverage": 0.8949,
+    "labelRecovery": 0.8113,
+    "destroyed": 0
+   },
+   "mask": {
+    "exact": 0.8609,
+    "fuzzy": 0.9403,
+    "cer": 0.1639,
+    "labelCoverage": 0.9218,
+    "labelRecovery": 0.8356,
+    "destroyed": 19
+   },
+   "clean": {
+    "exact": 0.8606,
+    "fuzzy": 0.9433,
+    "cer": 0.1931,
+    "labelCoverage": 0.9084,
+    "labelRecovery": 0.841,
+    "destroyed": 0
+   }
+  },
+  "destroyedTokens": {
+   "200": 19,
+   "300": 17,
+   "clean": 0
+  },
+  "labelsInsideFields": {
+   "200": 7,
+   "300": 6
+  },
+  "pdfPrimitives": {
+   "widgets": 387,
+   "withRect": 387,
+   "withTooltip": 387,
+   "parentLinks": 156,
+   "strokes": 207,
+   "fills": 2476,
+   "rectangles": 6657,
+   "structureElements": 909,
+   "mcids": 368,
+   "fonts": 67,
+   "objects": 3174,
+   "tagged": true,
+   "xfa": false
+  },
+  "tests": "22/22 pass"
+ },
+ "remainingDiscrepancies": [],
+ "residualLimits": [
+  "Tesseract eng only",
+  "CER is sequence-sensitive; line-clean changes layout",
+  "detector misses Euro at 300 DPI"
+ ],
+ "productImplication": "Current mask erases labels inside detected fields; mask values only / protect text, prefer ruling-line removal, use PDF primitives on digital PDFs; do not ship mask unchanged."
+}
