@@ -111,3 +111,27 @@ the scorer/GT were untouched. Findings:
 
 Verified again after the fixes: 25/25 targeted Dart tests (5 filter, 3 stacked,
 17 detector), Python 8/8, `dart analyze` clean on the changed product files.
+
+
+## v3 official-metric confirmation (independent reference)
+
+Official `field_metrics` parity on the v3 reference, before/after the same run
+series:
+
+| Metric | Before | After |
+|---|---:|---:|
+| Predictions | 361 | 323 |
+| False field candidates | 44 | **6** |
+| Field precision (type-agnostic) | 87.81 % | **98.14 %** |
+| Field recall (type-agnostic) | 81.70 % | 81.70 % |
+| Label accuracy (full form) | 69.09 % (219/317) | **69.72 % (221/317)** |
+| Label coverage (full form) | 95.58 % | **96.21 %** |
+| E2E recall (full form) | 56.44 % | **56.96 %** |
+| Fully correct logical fields | 184/388 | **186/388** |
+| Type accuracy | 77.60 % | 77.60 % |
+| Non-checkbox label accuracy | 48.70 % (56/115) | **50.43 % (58/115)** |
+| Non-checkbox label coverage | 95.65 % | **97.39 %** |
+
+The honest non-checkbox reference gains the same +2 writing-stack labels and
+loses nothing from the 38 removed candidates; field precision rises by 10.3 pp
+with unchanged recall.
