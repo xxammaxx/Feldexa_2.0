@@ -266,12 +266,13 @@ void main() {
       mask: mask,
       fields: detection.fields,
     );
-    final TextMaskOcrInput input = textMask.toOcrInput();
     final int unitX = page.pixelX(534.0);
     final int unitY = page.pixelY(218.2);
     final int rawOffset = (unitY * page.widthPx + unitX) * 4;
     expect(page.rgba[rawOffset], lessThan(64));
-    expect(input.bytes[unitY * input.bytesPerRow + unitX], 255);
+    // The field mask (detection input) still erases the in-field unit. The OCR
+    // hand-off is a separate image (FEX-DE-10H).
+    expect(textMask.luminanceAt(unitX, unitY), 255);
 
     final DisplayRect field = detection.fields.single.rect;
     const String labelText =
