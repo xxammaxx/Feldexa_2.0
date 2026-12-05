@@ -125,6 +125,14 @@
    }
   },
   "codeHead": "c2fe241",
+  "contractChecks": {
+   "contractPreserved": "FieldAssignment/FieldTypingResult/suggestion export shape unchanged; named optional parameter is source-compatible; calibrated() propagates the flag",
+   "crypto": "3.0.8 already in workspace lock as transitive at the same version; lockfile unchanged; 614-test suite green",
+   "defaultOff": "production config and raster_page_stage call site keep the flag off; graphCellsByPage is optional and inert when off",
+   "mlKitPoppler": "goldens are Poppler pdftotext text-layer (Poppler 26.10.0, MuPDF 1.28.5 match host); no ML Kit line-box claim",
+   "noLeakage": "production lib has no fixture/run/form-id/GT/vocabulary reference; only generic German function words and value regexes",
+   "noSecondOcr": "module imports only dart:convert, dart:math, package:crypto; no OCR/subprocess/network/file access"
+  },
   "date": "2026-12-05",
   "gates": {
    "analyze": "clean, exit 0 (fresh analysis-server HOME)",
@@ -175,6 +183,10 @@
     "corpus PDF 35a760...",
     "checkbox GT 01cd134d..."
    ]
+  },
+  "redCredibility": {
+   "caveat": "recorded cost-precision RED is plausible but has no committed log; the bridge has no RED/GREEN test (F4)",
+   "genuine": "committed parity test cannot compile at base 1baae77; a stub/empty engine fails length and per-field assertions"
   },
   "regeneration": {
    "corpusB": {

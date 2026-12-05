@@ -257,3 +257,34 @@ Remaining gates: bridge fix (F1/F2) and flag-on test (F4); targeted parity +
 614-test rerun; emulator A/B on the validated bridge; ML Kit OCR parity
 (goldens are Poppler text-layer, not ML Kit); native PDF/MuPDF vector-cell
 adapter; flag-on page-budget measurement.
+
+### 7.7 Contract, leakage and dependency checks
+
+- **No second OCR path / no leakage.** `graph_assignment.dart` imports only
+  `dart:convert`, `dart:math` and `package:crypto`; it performs no OCR, no
+  subprocess, no network, no file or fixture access. Production `lib/` has no
+  reference to the parity fixtures, run paths, form ids, GT labels or form
+  vocabulary. The only lexical constants are generic German function words and
+  value/date regexes used by the structural rules, not a form-label table.
+- **No default-on path.** `FieldTypingConfig.production` and the app call site
+  in `raster_page_stage.dart` keep the flag off; `graphCellsByPage` is optional
+  and has no effect when the flag is false.
+- **Contract.** `FieldAssignment`, `FieldTypingResult` and the suggestion/export
+  shape are unchanged. The new `graphCellsByPage` parameter is a source-
+  compatible named optional; `FieldTypingConfig.calibrated` propagates the flag.
+- **Crypto.** `crypto: 3.0.8` was already resolved in the workspace
+  `pubspec.lock` (transitive, same version); adding the direct dependency left
+  the lockfile unchanged and the 614-test suite green.
+- **ML Kit / Poppler.** The module is OCR-agnostic and uses caller-supplied
+  lines. The goldens are Poppler `pdftotext -bbox-layout` text-layer semantics
+  (Poppler 26.10.0, MuPDF 1.28.5 match the host); they are not an ML Kit line-box
+  claim, so ML Kit parity remains a separate gate.
+
+### 7.8 RED credibility
+
+The committed parity test cannot compile at base `1baae77` because the module is
+absent, which is a genuine RED; a stub or empty engine fails
+`actual.length == 337/333` and the per-field assertions. The recorded
+"cost precision only" RED (goldens rounded to six decimals, now full float) is
+plausible and matches the fixture data, but no RED log is committed. The bridge
+itself has no RED/GREEN test, which is F4.
