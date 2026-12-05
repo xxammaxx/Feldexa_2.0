@@ -1,0 +1,263 @@
+{
+ "schemaVersion": 1,
+ "kind": "fex-de-10h-independent-review",
+ "task": "FEX-DE-10H",
+ "date": "2026-12-05",
+ "worktree": "worktrees/fex-de-mask-ocr-port",
+ "branch": "fex-de-mask-ocr-port",
+ "head": "b6bb79a56b66d4438f88072c2da67cc19b860ec4",
+ "base": "1baae77ac6a1a8221efcc5dbf2708b0dcef70dba",
+ "baseIsOriginMain": true,
+ "model": "deepseek/deepseek-v4-flash",
+ "zaiUsed": false,
+ "verdict": "PARTIAL",
+ "verdictSummary": "Code correct and all gates pass; attestation counts do not reproduce and the contract is stale. FEX-DE-10G supports originalPage as the default (5/7, 5/6 labels vs 0 for mask; no destroyed tokens; best CER); protected is 7/7/6/6 but costs one token and CER and is a follow-up, not a merge gate.",
+ "callPath": {
+  "render": "AnalyzeDocument._renderPage once per page (RGBA rgba8888)",
+  "detect": "raster_page_stage._detect: FormFieldMaskBuilder.build -> FormFieldDetector.detect -> TextMaskBuilder.build",
+  "ocrImage": "AnalyzeDocument._ocrImage -> TextMaskResult.toOcrInput().copyBytes() -> RasterImage(gray8, tight stride, render evidence)",
+  "ocr": "_runOcr: exactly one OcrRequest per page with pageIndex/languageHint/pageWidthPt/pageHeightPt",
+  "status": "PASS"
+ },
+ "flag": {
+  "type": "TextMaskConfig.ocrInputSource",
+  "default": "originalPage",
+  "legacy": "textMask",
+  "production": "TextMaskConfig.production == TextMaskConfig() -> originalPage",
+  "runtimeToggle": false,
+  "detectionUnchanged": true,
+  "grayBytesByteIdenticalAcrossFlags": true,
+  "thresholdGtVocabDetectorChanges": 0,
+  "status": "PASS"
+ },
+ "redGreen": {
+  "test": "text_mask_ocr_input_test.dart: OCR input keeps inside-field label ink (Name, ja/nein)",
+  "legacyDarkPixels": {
+   "f_p0_0009": 0,
+   "f_p0_0032": 0
+  },
+  "originalDarkPixels": {
+   "f_p0_0009": 1087,
+   "f_p0_0032": 935
+  },
+  "rawRgbaDarkPixels": {
+   "f_p0_0009": 1087,
+   "f_p0_0032": 935
+  },
+  "threshold": 64,
+  "luminance": "Rec.601 rounded (+500)/1000",
+  "geometry": {
+   "f_p0_0009": {
+    "xPt": 56.875,
+    "yPt": 338.0,
+    "widthPt": 262.0,
+    "heightPt": 41.75,
+    "spanPx": [
+     158,
+     939,
+     886,
+     1056
+    ]
+   },
+   "f_p0_0032": {
+    "xPt": 468.25,
+    "yPt": 550.75,
+    "widthPt": 79.25,
+    "heightPt": 17.25,
+    "spanPx": [
+     1300,
+     1530,
+     1522,
+     1579
+    ]
+   }
+  },
+  "claimedInCommit": {
+   "f_p0_0009": 359,
+   "f_p0_0032": 617
+  },
+  "claimMismatch": true,
+  "claimExplanation": "359 equals the dark-pixel count of the GT 'Name' label span (x=62.04,y=341.59,w=24.1,h=6.05 pt), not detector field f_p0_0009. GT 'ja'+'nein' spans give 79+142=221; detector field f_p0_0032 gives 935. 617 is not reproducible from the committed fixture with either geometry.",
+  "behaviorStatus": "PASS (RED real: legacy 0/0; GREEN real: original preserves page ink)",
+  "attestationStatus": "FAIL (numbers wrong)"
+ },
+ "gates": {
+  "recognition": {
+   "passed": 611,
+   "total": 611,
+   "durationSeconds": 185,
+   "ok": true,
+   "note": "base 608 + 3 new text_mask_ocr_input tests"
+  },
+  "application": {
+   "passed": 225,
+   "total": 225,
+   "durationSeconds": 94,
+   "ok": true,
+   "note": "includes new t10h_ocr_input test"
+  },
+  "guards": {
+   "passed": 19,
+   "total": 19,
+   "durationSeconds": 37.7,
+   "ok": true
+  },
+  "dartAnalyze": {
+   "issues": 0,
+   "exitCode": 0,
+   "freshHome": true,
+   "scope": [
+    "packages/feldexa_recognition",
+    "packages/feldexa_application"
+   ],
+   "ok": true
+  },
+  "format": {
+   "filesChecked": 6,
+   "changed": 0,
+   "ok": true
+  }
+ },
+ "fixtureProvenance": {
+  "pdf": "run-tscn02hu/corpus/fex-de/wohngeld/wohngeld-bayern-mietzuschuss-antrag.pdf",
+  "pdfSha256": "35a760c0c3b4a6ab5b97e6e1a93310b01e0400c21c23af45f243e24c6970cfb2",
+  "pdfShaMatches": true,
+  "renderCommand": "pdftoppm -r 200 -png -f 1 -l 1 <pdf> <out>",
+  "pdftoppmVersion": "26.10.0",
+  "image": "packages/feldexa_recognition/test/fixtures/t10h/wohngeld-p1.png",
+  "imageSha256": "135fb72ecf5d07e50583c0832b152a779146b72c9d81535c6a3621b39eefea83",
+  "imageSize": [
+   1654,
+   2339
+  ],
+  "imageMode": "RGB",
+  "rerenderByteIdentical": true,
+  "displaySizePt": [
+   595.32,
+   841.92
+  ],
+  "publicFormNoPersonalData": true,
+  "danglingReference": "reports/fex-de/2026-12-05-fex-de-10a-info-loss exists only on branch fex-de-info-loss, not on the review branch",
+  "status": "PASS"
+ },
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "required-correction",
+   "title": "Commit RED/GREEN ink counts do not reproduce",
+   "detail": "Field counts are 1087/935 (legacy 0/0), not 359/617. 359 matches the GT Name label span; 617 is not reproducible. Correct the attestation; code/tests need no change."
+  },
+  {
+   "id": "F2",
+   "severity": "required-correction",
+   "title": "Normative contract still names the text mask as OCR input",
+   "detail": "specs/001-scanned-form-workflow/contracts/recognition-output.md §6.1 and contracts/ports.md OCR section must be updated or explicitly superseded for FEX-DE-10H."
+  },
+  {
+   "id": "F3",
+   "severity": "release-risk",
+   "title": "Default without ML Kit/E2E parity",
+   "detail": "Original vs mask label retention is confirmed, but only 5/7 and 5/6 inside-field labels are OCR-recovered; the protected mask is 7/7 and 6/6 with one destroyed token (m) and a small CER increase, and is not part of this port. No ML Kit/German parity run exists. 10G recommends originalPage default and protected as optional follow-up."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "title": "Stale comment and JSON source",
+   "detail": "_runOcr still says 'The image is the derived text mask'; TextMaskResult.toJson reports ocrInput.byteLength from _grayBytes.length."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "title": "Extra per-page cost",
+   "detail": "One extra full-page luminance pass and buffer per page, including when ocrPort is null."
+  }
+ ],
+ "risks": {
+  "rawPageNormalizationLoss": "dark-band inversion and contrast stretch no longer applied to OCR input",
+  "flagRollback": "compile-time default only; no runtime switch",
+  "mlKitParity": "not measured",
+  "darkColouredForms": "not measured",
+  "contractDrift": "recognition-output.md §6.1 and ports.md"
+ },
+ "defaultDecision": {
+  "originalPageDefault": "KEEP for merge",
+  "releaseComplete": false,
+  "evidence": "FEX-DE-10G: original 5/7+5/6 labels, 0 destroyed tokens, CER 0.1606/0.1464; mask 0/0, 19/17 tokens, CER 0.1639/0.1510; protected 7/7+6/6, 1 token (m), CER 0.1645/0.1510.",
+  "rationale": "10G explicitly recommends originalPage as the product default and protected as an optional follow-up. Original is the safest label-recovering option with the best aggregate CER and no token loss; protected is an unported algorithm and not a merge gate.",
+  "fullLabelRecovery": false,
+  "limitation": "Original recovers 5/7 (200 DPI) and 5/6 (300 DPI); ja still fails and nein is read as Onein at 200 DPI.",
+  "fallbackIfOwnerRequiresAllLabels": "Implement and review the protected mask as a separate feature, gated on ML Kit; do not change this port's default."
+ },
+ "mergePlan": [
+  "Merge b6bb79a on base 1baae77 (= origin/main); no rebase, no threshold/GT/vocab/detector change, no metric rebaseline.",
+  "Publish an erratum with the actual counts (1087/935, legacy 0/0) and update contracts recognition-output.md §6.1 and ports.md.",
+  "Keep ocrInputSource documented as compile-time A/B/rollback; no runtime toggle.",
+  "Do not block merge on the protected mask; open a separate follow-up for FEX-DE-10G protected.",
+  "E2E is a release gate, not a merge blocker."
+ ],
+ "e2ePlan": [
+  "Emulator-5554 (T025_Pixel7_API35_KVM_20261115), ML Kit: Wohngeld p1 initial vs legacy; assert OCR contains Name, ja, nein inside f_p0_0009/f_p0_0032 for originalPage and that legacy loses them. Expect the 5/7 (200 DPI) ceiling, not 7/7.",
+  "Protected follow-up on ML Kit: test whether the 10G protected mask reaches 7/7/6/6 label recovery without losing the m superscript or regressing CER; this decides whether it replaces originalPage.",
+  "Wohngeld corpus: compare label coverage, per-label recall, CER/B among original, mask and protected; accept only with no label/recall regression and CER within tolerance.",
+  "At least one dark/coloured form page: compare word recall/CER/label readability; require no regression.",
+  "Final release acceptance on SM-S911B only, explicit serial, read-only observation."
+ ],
+ "artifacts": {
+  "reviewMd": "reports/recognition-optimizer/FEX-DE-10H-REVIEW.md",
+  "reviewJson": "reports/recognition-optimizer/FEX-DE-10H-REVIEW.json",
+  "logs": [
+   "/tmp/review_recog.log",
+   "/tmp/review_app.log"
+  ],
+  "fexDe10G": "rec-opt-mask-ocr@57f0447: reports/recognition-optimizer/FEX-DE-10G/report.md/.json",
+  "infoLoss": "fex-de-info-loss: reports/fex-de/2026-12-05-fex-de-10a-info-loss/report.md/.json"
+ },
+ "fexDe10G": {
+  "source": "rec-opt-mask-ocr@57f0447 reports/recognition-optimizer/FEX-DE-10G",
+  "measuredOn": "Wohngeld corpus, Tesseract 5.5.4 eng, 200/300 DPI",
+  "insideFieldLabels200": {
+   "original": "5/7",
+   "mask": "0/7",
+   "protected": "7/7"
+  },
+  "insideFieldLabels300": {
+   "original": "5/6",
+   "mask": "0/6",
+   "protected": "6/6"
+  },
+  "destroyedTokens200": {
+   "original": 0,
+   "mask": 19,
+   "protected": 1
+  },
+  "destroyedTokens300": {
+   "original": 0,
+   "mask": 17,
+   "protected": 1
+  },
+  "destroyedToken": "m (superscript in m2)",
+  "cer200": {
+   "original": 0.1606,
+   "mask": 0.1639,
+   "protected": 0.1645
+  },
+  "cer300": {
+   "original": 0.1464,
+   "mask": 0.151,
+   "protected": 0.151
+  },
+  "exactRecall200": {
+   "original": 0.8622,
+   "mask": 0.8609,
+   "protected": 0.8642
+  },
+  "exactRecall300": {
+   "original": 0.8566,
+   "mask": 0.8542,
+   "protected": 0.8589
+  },
+  "labRecommendation": "Use original rendered page for OCR; keep protected-text mask as optional follow-up, not the default; never use the production mask.",
+  "fullLabelAssignment": "NOT_RUN (Tesseract eng is not a German/ML Kit oracle)",
+  "reviewImpact": "Supports the port's originalPage default. Protected is not implemented here and is not a merge gate; it is the follow-up candidate for 7/7 label recovery under ML Kit."
+ }
+}
