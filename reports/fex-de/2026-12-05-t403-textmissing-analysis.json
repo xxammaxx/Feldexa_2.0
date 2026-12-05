@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "task": "FEX-DE-TEXTMISSING",
+ "date": "2026-12-05",
+ "branch": "fex-de-textmissing",
+ "baseCommit": "c68b613",
+ "run": {
+  "dir": "run-tscn02hu/reports/t403/run-20261205-mask-textnorm",
+  "scorer": "tools/metrics/wohngeld_qualification.dart (v2 association)",
+  "suggestions": 361,
+  "labeled": 310,
+  "matched": 256,
+  "accuracy": 0.8258064516129032,
+  "coverage": 0.8587257617728532,
+  "typeText": {
+   "total": 79,
+   "labeled": 37,
+   "unlabeled": 42,
+   "correct": 26,
+   "wrong": 11
+  }
+ },
+ "causeBreakdown": {
+  "invalidCandidate": {
+   "count": 37,
+   "privateUseGlyphBoxes": 36,
+   "rotatedStamp": 1,
+   "detail": "36 narrow 8.25x23.0 pt boxes at x~42.1 overlap the printed private-use clipboard glyph U+F034 (the 'please attach documents' margin icon) on pages 1-7; 1 25.9x80.4 pt box surrounds the rotated 'Stand: Januar 2023' margin stamp on page 1. None is a fillable area; emitting a label would be a false field.",
+   "action": "not labelled; detector-level suppression is a separate change (FieldTyping must not remove inventory ids)"
+  },
+  "sharedColumnHeader": {
+   "count": 3,
+   "ids": [
+    "s_p3_0053",
+    "s_p3_0058",
+    "s_p3_0064"
+   ],
+   "detail": "page-4 income table, empty Euro-amount cells in the 'Hoehe der (Brutto-) Einnahmen ... - in Euro -' column. The full 10-line column header is 280-338 pt above; the product already labels the two rows above with a partial OCR header fragment. The v2 scorer cannot associate a far column header with these cells: its caption-block fallback is bounded to 140 pt, and its nearest line is a neighbouring 'ja'/'nein' or the next question.",
+   "v2ImpactIfLabelled": "313 labelled, 256 matched, accuracy 0.817891 (-0.79 pp); even the complete header is scored mismatched",
+   "action": "not emitted; classification GT/scorer-association issue, not a product label to force"
+  },
+  "fragmentedWritingStack": {
+   "count": 2,
+   "ids": [
+    "s_p4_0038",
+    "s_p4_0040"
+   ],
+   "detail": "page-5 'An wen? (Name, Vorname der kindergeldberechtigten Person)' is printed once above a three-row writing stack. Row 1 (s_p4_0036) owns the caption; rows 2-3 are contiguous, identical x-band and width (257.0, 290.5) with 0.75 pt gaps and are unlabelled after one-label-per-field ownership.",
+   "action": "implemented general stacked-writing caption sharing"
+  }
+ },
+ "implemented": {
+  "file": "packages/feldexa_recognition/lib/src/field_typing.dart",
+  "function": "_shareStackedWritingCaptions",
+  "gates": [
+   "head candidate is non-checkbox and owns a caption in the above position",
+   "caption block is exactly one printed line and has caption letters; not value/mask/unit",
+   "caption bottom to first row top <= 40 pt",
+   "contiguous rows: |row gap| <= 1.5 pt, x and width within 2 pt, height ratio <= 1.5",
+   "no other caption line printed in the row band between the shared caption and the row"
+  ],
+  "tests": "packages/feldexa_recognition/test/stacked_writing_caption_test.dart (3 tests: shared stack, far caption not shared, different-sized row not shared)",
+  "redGreen": "RED with the call removed (2 failing tests: rows 2-3 null); GREEN with the call (3/3 pass)"
+ },
+ "simulatedT403": {
+  "before": {
+   "labeled": 310,
+   "matched": 256,
+   "accuracy": 0.8258064516129032,
+   "coverage": 0.8587257617728532
+  },
+  "after": {
+   "labeled": 312,
+   "matched": 258,
+   "accuracy": 0.8269230769230769,
+   "coverage": 0.8642659279778393
+  },
+  "deltaCorrectLabels": 2,
+  "deltaAccuracyPp": 0.1117,
+  "deltaCoveragePp": 0.554
+ },
+ "falseLabelRisk": {
+  "referenceSolverForcedExamples": [
+   "s_p3_0004 (private-use glyph box) -> 'Antragsteller(in)' via a same-row group header",
+   "s_p3_0058 (Euro cell) -> '- in Euro -' unit annotation",
+   "s_p3_0064 (Euro cell) -> the next row's question sentence"
+  ],
+  "note": "The Python reference assignment labels decoy glyph boxes by forcing same-row text. Those labels would raise the v2 count but are false fields; they were rejected."
+ },
+ "targetAssessment": {
+  "targetCorrectLabels": 10,
+  "achievableHonestLabels": 5,
+  "reason": "37 of the 42 candidates are invalid (confirmed non-fields by v3) and 3 are correct-but-v2-unassociable column cells; 5 are genuine fields, but only the 2 page-5 rows can be confirmed by the v2 association. Labelling the invalid boxes would be coverage gaming; emitting the 3 correct far-header labels would lower the v2 gate by 0.79 pp.",
+  "v2ScoreableCorrectLabels": 2
+ },
+ "gtIssues": [
+  "v2 caption-block association is bounded to 140 pt and cannot confirm a far table-column header (the three page-4 Euro cells).",
+  "The production OCR already misses top/bottom lines of the 10-line page-4 income header, so the two rows above carry a partial header fragment; this is missing-OCR, not a geometry bug."
+ ],
+ "portPlan": [
+  "1. Independent review of the FieldTyping rule and the three regression tests on this branch.",
+  "2. Emulator E2E on emulator-5554 with the T403 driver; expect suggestions 361, labeled 312, matched 258 (accuracy 0.8269, coverage 0.8643).",
+  "Benchmark-B is a Python-lab export path (graph assignment), not the production FieldTyping path, so this change cannot alter B; no B rerun is needed for this rule. A product-pipeline B run would be a separate harness.",
+  "4. Separate, out-of-scope proposal: detector-level rejection of private-use-glyph boxes (36 T403 suggestions); not implemented here because FieldTyping must preserve the candidate inventory."
+ ],
+ "relatedObservations": {
+  "page4HeaderFragment": "The two labelled rows above the Euro cells (s_p3_0042, s_p3_0047) carry a partial header fragment because production OCR did not observe the top lines ('Hoehe der (Brutto-)', 'Einnahmen bzw.') and the bottom lines ('ggf. bitte ...', '- in Euro -') of the 10-line column header. This is a missing-OCR cause for wrong labels, not a missing label.",
+  "wrongTextLabels": "All 11 wrong text-type labels are plausible semantic captions (Geburtsort, Geschlecht, Staatsangehoerigkeit, ...); the v2 nearest-line/caption association picks a sibling stacked header or value instead. They are GT/association issues, not missing labels."
+ },
+ "v3CrossValidation": {
+  "source": "branch fex-de-t403-gt-full, commit 9863269, artifact 2026-12-05-t403-gt-full-v3 (read-only)",
+  "invalidCandidates": "nonfields.json classifies 37 margin-page-furniture regions; every one of the 37 invalid candidates in this analysis is in that set (36 narrow glyph boxes + the rotated stamp).",
+  "euroCells": "detection-classification.json maps s_p3_0053/0058/0064 to true reference fields p04-numb-010/011/012 (type number) whose primary label is exactly the full column header. The v2 scorer cannot reach that header, so a correct label is scored mismatched.",
+  "p5Rows": "s_p4_0038 and s_p4_0040 map to true reference fields p05-text-007 and p05-text-009 with primary label 'An wen? (Name, Vorname der kindergeldberechtigten Person)'. This independently confirms the shared-caption rule."
+ }
+}

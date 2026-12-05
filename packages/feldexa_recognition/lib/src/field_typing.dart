@@ -648,6 +648,13 @@ final class FieldTyping {
       effectiveConfig,
       captionBlocks,
     );
+    _shareStackedWritingCaptions(
+      candidates,
+      observations,
+      owned,
+      effectiveConfig,
+      blockByLine,
+    );
     for (int index = 0; index < owned.length; index++) {
       owned[index] = _joinTypographicContinuation(
         owned[index],
@@ -2362,6 +2369,158 @@ final class FieldTyping {
       }
     }
   }
+
+  /// Shares a caption owned by the top row of a vertically contiguous
+  /// writing stack with the stack's other rows.
+  ///
+  /// A writing area printed once above several blank rows (one question, not
+  /// one caption per row) leaves every row below the first unlabelled: the
+  /// shared caption is owned by exactly one candidate. The stack itself is the
+  /// evidence: identical x-band and width, a near-zero row gap, similar row
+  /// height, the caption owned by the top row in the `above` position, and no
+  /// other caption printed in the band between the caption and a row. Only a
+  /// single printed caption line is shared; a multi-line column header stays
+  /// with the table-column rule.
+  static void _shareStackedWritingCaptions(
+    List<FormFieldCandidate> candidates,
+    List<LabelObservation> observations,
+    List<_RankedLabel?> owned,
+    FieldTypingConfig config,
+    Map<int, _CaptionBlock> blockByLine,
+  ) {
+    for (int head = 0; head < candidates.length; head++) {
+      final _RankedLabel? caption = owned[head];
+      if (caption == null ||
+          caption.position != FieldLabelPosition.above ||
+          candidates[head].kind == FormFieldKind.checkbox) {
+        continue;
+      }
+      final _CaptionBlock? block = blockByLine[caption.observationIndex];
+      final String text = caption.text.trim();
+      if (block == null ||
+          block.lineIndices.length != 1 ||
+          !_hasCaptionLetter(text) ||
+          _isValueLikeText(text) ||
+          _isUnitAnnotation(text) ||
+          _isBareDateMask(text)) {
+        continue;
+      }
+      final DisplayRect captionRect = caption.rect;
+      final double captionBottom = captionRect.y + captionRect.height;
+      if (candidates[head].rect.y - captionBottom >
+          _stackCaptionMaxGapPt + 1e-9) {
+        continue;
+      }
+      final List<int> members = <int>[head];
+      int current = head;
+      while (true) {
+        int? next;
+        double? nextGap;
+        for (int index = 0; index < candidates.length; index++) {
+          if (members.contains(index) ||
+              owned[index] != null ||
+              candidates[index].kind == FormFieldKind.checkbox) {
+            continue;
+          }
+          final DisplayRect previous = candidates[current].rect;
+          final DisplayRect candidate = candidates[index].rect;
+          final double gap = candidate.y - (previous.y + previous.height);
+          if (gap.abs() > _stackRowGapTolerancePt + 1e-9) {
+            continue;
+          }
+          if ((candidate.x - previous.x).abs() > config.rowTolerancePt + 1e-9 ||
+              (candidate.width - previous.width).abs() >
+                  config.rowTolerancePt + 1e-9) {
+            continue;
+          }
+          final double taller = math.max(candidate.height, previous.height);
+          final double shorter = math.min(candidate.height, previous.height);
+          if (shorter <= 0 || taller / shorter > _stackMaxHeightRatio + 1e-9) {
+            continue;
+          }
+          if (nextGap == null || gap < nextGap) {
+            next = index;
+            nextGap = gap;
+          }
+        }
+        if (next == null) {
+          break;
+        }
+        // A printed caption between the shared caption and this row starts a
+        // new label region; the stack ends before it.
+        if (_hasCaptionInColumnBand(
+          observations,
+          captionBottom,
+          candidates[next].rect.y,
+          candidates[next].rect,
+          config,
+        )) {
+          break;
+        }
+        members.add(next);
+        current = next;
+      }
+      if (members.length < 2) {
+        continue;
+      }
+      for (final int index in members.skip(1)) {
+        final DisplayRect field = candidates[index].rect;
+        owned[index] = _RankedLabel(
+          observationIndex: caption.observationIndex,
+          text: caption.text,
+          anchorText: caption.anchorText,
+          rect: captionRect,
+          confidence: caption.confidence,
+          position: FieldLabelPosition.above,
+          gapPt: field.y - captionBottom,
+          score: caption.score,
+        );
+      }
+    }
+  }
+
+  /// Whether a printed caption sits in [band] between [top] and [bottom].
+  static bool _hasCaptionInColumnBand(
+    List<LabelObservation> observations,
+    double top,
+    double bottom,
+    DisplayRect band,
+    FieldTypingConfig config,
+  ) {
+    for (final LabelObservation observation in observations) {
+      final DisplayRect rect = observation.rect;
+      if (rect.y < top - 0.5 || rect.y + rect.height > bottom + 0.5) {
+        continue;
+      }
+      final String text = observation.text.trim();
+      if (!_hasCaptionLetter(text) ||
+          _isValueLikeText(text) ||
+          _isUnitAnnotation(text) ||
+          _isBareDateMask(text)) {
+        continue;
+      }
+      final double overlap = _overlap(
+        rect.x,
+        rect.x + rect.width,
+        band.x,
+        band.x + band.width,
+      );
+      if (overlap + 1e-9 >=
+          config.columnOverlapFraction * math.min(rect.width, band.width)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /// Maximum caption-to-first-row gap of a shared writing stack.
+  static const double _stackCaptionMaxGapPt = 40;
+
+  /// Maximum vertical gap (or overlap) between two rows of one stack.
+  static const double _stackRowGapTolerancePt = 1.5;
+
+  /// Maximum row-height ratio inside one writing stack.
+  static const double _stackMaxHeightRatio = 1.5;
 
   /// The block line nearest above [field] that no closer cell has claimed.
   ///
