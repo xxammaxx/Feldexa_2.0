@@ -5,17 +5,20 @@
   "model": "deepseek/deepseek-v4-flash",
   "date": "2026-12-05",
   "worktree": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-scorer-reconcile",
-  "head": "5ad8c4a28844e602c207297943aa7c84cd18288a",
+  "head": "e88c3bcda49ba510f2b99d545b7264c48756af95",
+  "code_fix": "c1af98bbd30d8b6a3854a45384de0cc3166299dc",
+  "initial_review_commit": "346d428",
   "base": "1baae77",
-  "scope": "read-only; no product, GT, threshold or report edit",
+  "scope": "read-only review; no product, GT or threshold edit; review files updated and committed after the fixes",
   "verdict": {
-    "decision": "ACCEPT AS SCORER v2 (conditional)",
+    "decision": "ACCEPT AS SCORER v2",
     "classification": "a: legitimate scorer label-association bug fix; not b (new reference source); not c (invalid per se)",
     "gate": "FAIL",
-    "conditions": [
-      "Apply the wide-heading and non-option value-token exclusions to the checkbox same-row-right branch, with tests; until then v2 is approved for the pinned T403 fixture only and diagnostic on other forms.",
-      "Correct the residual 66 split to 56 product / 8 reference_gt / 2 detector / 0 scorer and correct the ownership table.",
-      "Report the v2 identity and the strict 238/306 bound; keep the legacy 201/306 series reproducible with --legacy-label-match."
+    "conditions": [],
+    "conditions_satisfied": [
+      "c1af98b applies the wide-heading and non-option value-token filters to checkbox-right, checkbox-left and the inline/left stacks; the two new tests are RED on 5ad8c4a and GREEN on c1af98b.",
+      "e88c3bc corrects the residual 66 split to 56 product / 8 reference_gt / 2 detector / 0 scorer.",
+      "e88c3bc documents the strict 238/306 bound and keeps the legacy 201/306 series reproducible with --legacy-label-match."
     ]
   },
   "reproduction": {
@@ -63,6 +66,36 @@
       "maxTypeMismatchRate": 0.05,
       "maxCer": 0.12
     }
+  },
+  "post_fix_verification": {
+    "code_fix": "c1af98bbd30d8b6a3854a45384de0cc3166299dc",
+    "docs_fix": "e88c3bcda49ba510f2b99d545b7264c48756af95",
+    "official_v2": {"matched": 240, "labeled": 306, "accuracy": 0.7843137254901961, "coverage": 0.8476454293628809, "verdict": "FAIL"},
+    "strict_v2": {"matched": 238, "labeled": 306, "accuracy": 0.7777777777777778, "verdict": "FAIL"},
+    "legacy": {"matched": 201, "labeled": 306, "accuracy": 0.6568627450980392, "verdict": "FAIL"},
+    "residual_split": {"product": 56, "reference_gt": 8, "detector": 2, "scorer": 0, "total": 66},
+    "residual_ids": {
+      "product_includes": ["s_p5_0010"],
+      "detector": ["s_p2_0033", "s_p5_0027"],
+      "reference_gt": ["s_p1_0020", "s_p1_0040", "s_p1_0042", "s_p1_0046", "s_p1_0048", "s_p1_0051", "s_p1_0073", "s_p6_0019"]
+    },
+    "match_set_unchanged_by_filters": true,
+    "byte_identical": {"legacy_vs_committed": true, "legacy_vs_official": true, "new_vs_committed": true},
+    "red_on_5ad8c4a": {
+      "tests": ["test_checkbox_right_wide_heading_is_not_a_caption", "test_checkbox_right_numeric_token_is_not_a_caption"],
+      "result": "both failed with (1, 0, 0) != (0, 1, 0)",
+      "ran": 2
+    },
+    "green_on_c1af98b": {"test_wohngeld_label_association": "7/7 OK"},
+    "filters": {
+      "checkbox_right_heading": true,
+      "checkbox_right_non_option_value": true,
+      "checkbox_left_heading": true,
+      "checkbox_left_non_option_value": true,
+      "inline_stack": true,
+      "left_stack": true
+    },
+    "option_words_preserved": ["ja", "nein", "k.A."]
   },
   "composition": {
     "plus_39": {
@@ -148,34 +181,44 @@
       "text_above": true,
       "text_left": true,
       "checkbox_left_heading": true,
-      "checkbox_left_value": false,
-      "checkbox_right_heading": false,
-      "checkbox_right_value": false,
-      "inline_stack_rechecks": false,
-      "left_stack_rechecks": false,
+      "checkbox_left_value": true,
+      "checkbox_right_heading": true,
+      "checkbox_right_value": true,
+      "inline_stack_rechecks": true,
+      "left_stack_rechecks": true,
       "above_stack_rechecks": true
     },
     "synthetic_counterexamples": [
       {
         "case": "checkbox (100,300,9,9), left 'weiblich' at x=60, right 82-char wide heading at x=120, product label = heading",
         "legacy": "mismatched",
-        "new": "matched"
+        "scorer_5ad8c4a": "matched (false accept)",
+        "scorer_c1af98b": "mismatched (fixed)"
       },
       {
         "case": "checkbox (100,300,9,9), left 'weiblich' at x=60, right '21' at x=120, product label = '21'",
         "legacy": "mismatched",
-        "new": "matched"
+        "scorer_5ad8c4a": "matched (false accept)",
+        "scorer_c1af98b": "mismatched (fixed)"
       }
     ]
   },
   "residual_split": {
-    "reported": {
+    "initial_reported": {
       "product": 56,
       "reference_gt": 8,
       "detector": 1,
       "scorer": 1,
       "total": 66
     },
+    "corrected_report": {
+      "product": 56,
+      "reference_gt": 8,
+      "detector": 2,
+      "scorer": 0,
+      "total": 66
+    },
+    "correction_commit": "e88c3bcda49ba510f2b99d545b7264c48756af95",
     "actual_inventory": {
       "product": 56,
       "reference_gt": 8,
@@ -344,37 +387,44 @@
     {
       "id": "F1",
       "severity": "high",
-      "finding": "Residual 66 split is wrong: actual 56 product / 8 GT / 2 detector / 0 scorer; reported 56 / 8 / 1 / 1. s_p5_0010 is product, s_p2_0033 is detector."
+      "finding": "Residual 66 split was wrong: actual 56 product / 8 GT / 2 detector / 0 scorer; the report had 56 / 8 / 1 / 1. s_p5_0010 is product, s_p2_0033 is detector.",
+      "status": "resolved in e88c3bc"
     },
     {
       "id": "F2",
       "severity": "high",
-      "finding": "Checkbox same-row-right branch applies neither _isGroupHeading nor _isValueLine. Synthetic wide-heading and '21' cases pass only with the fallback. The added test covers a text field, not a checkbox-right heading."
+      "finding": "Checkbox same-row-right branch applied neither _isGroupHeading nor a non-option value filter. Synthetic wide-heading and '21' cases passed only with the fallback.",
+      "status": "resolved in c1af98b; RED on 5ad8c4a, GREEN on c1af98b"
     },
     {
       "id": "F3",
       "severity": "medium",
-      "finding": "The official 240/306 includes 2 known detector false positives (s_p4_0016, s_p7_0004); strict label accuracy is 238/306 = 0.777778. The report does not disclose this."
+      "finding": "The official 240/306 includes 2 known detector false positives (s_p4_0016, s_p7_0004); strict label accuracy is 238/306 = 0.777778.",
+      "status": "documented in e88c3bc; disclose both numbers"
     },
     {
       "id": "F4",
       "severity": "medium",
-      "finding": "The '10 GT-defect records' label is inventory-GT terminology. Against the 388 reference v2, several reference labels equal the product after normalization (s_p0_0009, s_p1_0015, s_p1_0031, s_p2_0018, s_p2_0027); s_p1_0053 was fixed by reference v2. The recovered count is still 10."
+      "finding": "The '10 GT-defect records' label is inventory-GT terminology. Against the 388 reference v2, several reference labels equal the product after normalization (s_p0_0009, s_p1_0015, s_p1_0031, s_p2_0018, s_p2_0027); s_p1_0053 was fixed by reference v2. The recovered count is still 10.",
+      "status": "qualified in the updated report"
     },
     {
       "id": "F5",
       "severity": "medium",
-      "finding": "Generalization constants are form-derived; cross-form results are positive but limited; the scorer hardcodes 8 pages; checkbox-right gap is a latent false accept."
+      "finding": "Generalization constants are form-derived; cross-form results are positive but limited; the scorer hardcodes 8 pages.",
+      "status": "residual note; not blocking for the pinned fixture"
     },
     {
       "id": "F6",
       "severity": "low",
-      "finding": "_buildInlineStack and _buildLeftStack do not re-check value/heading filters on stacked additions; _buildStackUp does."
+      "finding": "_buildInlineStack and _buildLeftStack did not re-check value/heading filters on stacked additions.",
+      "status": "resolved in c1af98b"
     },
     {
       "id": "F7",
       "severity": "info",
-      "finding": "Per-page/type tables, +39 composition, byte-identical legacy claim and s_p5_0010 refutation are correct. s_p4_0027's 388 reference label is truncated; the product matches the full printed caption."
+      "finding": "Per-page/type tables, +39 composition, byte-identical legacy claim and s_p5_0010 refutation are correct. s_p4_0027's 388 reference label is truncated; the product matches the full printed caption.",
+      "status": "no action"
     }
   ],
   "owner_facing_metric": {
@@ -416,9 +466,12 @@
       "detector": 2,
       "scorer": 0
     },
-    "guidance": "Use v2 official 240/306 as the scorer v2 metric, labeled as a metric correction; disclose strict 238/306. Do not credit the product with +12.75 pp. Keep legacy 201/306 as the historical series."
+    "status": "final",
+    "guidance": "Use v2 official 240/306 as the scorer v2 metric, labeled as a metric correction; disclose strict 238/306. The checkbox-right fix is verified, so no diagnostic downgrade is needed. Do not credit the product with +12.75 pp. Keep legacy 201/306 as the historical series."
   },
-  "required_corrections": [
+  "required_corrections": [],
+  "required_corrections_status": "satisfied in c1af98b and e88c3bc",
+  "required_corrections_history": [
     "Fix checkbox-right exclusion of wide group headings and non-option value tokens; add tests for checkbox-right heading and value token.",
     "Correct residual split and ownership table to 56/8/2/0; remove s_p5_0010 from scorer and s_p2_0033 from product.",
     "Disclose the 2 matched detector false positives and the strict 238/306 bound.",
@@ -426,10 +479,11 @@
     "Optionally parameterize the 8-page expectation for cross-form diagnostic runs."
   ],
   "tests": {
-    "test_wohngeld_label_association": "5 tests OK",
+    "test_wohngeld_label_association": "7 tests OK on c1af98b",
+    "red_on_5ad8c4a": "2 new tests fail with (1, 0, 0) != (0, 1, 0)",
     "test_wohngeld_extended_metrics + test_wohngeld_expected_type": "7 tests OK",
     "dart_analyze": "no issues",
-    "test_gap": "no checkbox-right wide-heading/value-token test; no cross-field negative test"
+    "test_gap": "no cross-field negative test; the two reported checkbox-right gaps now have tests"
   },
   "evidence": {
     "committed_old": "reports/fex-de/2026-12-05-t403-scorer-label-reconcile-old.json",

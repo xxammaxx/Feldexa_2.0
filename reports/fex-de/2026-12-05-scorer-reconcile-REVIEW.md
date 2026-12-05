@@ -4,32 +4,30 @@
 |---|---|
 | Task | independent review of FEX-DE-09D scorer reconciliation |
 | Worktree | `worktrees/fex-de-scorer-reconcile` |
-| Head | `5ad8c4a28844e602c207297943aa7c84cd18288a` (`fix(metrics): associate T403 labels by caption block`) |
+| Head | `e88c3bcda49ba510f2b99d545b7264c48756af95` (docs) on code `c1af98bbd30d8b6a3854a45384de0cc3166299dc` |
 | Base | `1baae77` |
-| Scope | read-only; no product, GT, threshold or report edit |
+| Initial review | `346d428` (review of `5ad8c4a`) |
+| Scope | read-only review; no product, GT or threshold edit; review files updated and committed after the fixes |
 | Model | `deepseek/deepseek-v4-flash` only; ZAI not used |
 | Date | 2026-12-05 |
 
 ## 1. Verdict
 
-**ACCEPT AS SCORER v2 (conditional).** The caption-block fallback is a legitimate
-scorer label-association bug fix (case **a**), not a new reference source (case **b**)
-and not invalid for acceptance (case **c**). It reads no GT, selects the caption block
+**ACCEPT AS SCORER v2.** The caption-block fallback is a legitimate scorer
+label-association bug fix (case **a**), not a new reference source (case **b**) and
+not invalid for acceptance (case **c**). It reads no GT, selects the caption block
 from geometry and the PDF text layer only, and compares exactly after normalization.
 The +39 is a metric correction, not a product improvement.
 
-Two conditions are required before the v2 number is used as the sole owner-facing
-acceptance metric on forms other than the pinned T403 fixture:
+The two conditions from the initial review are now satisfied:
 
-1. The checkbox branch must apply the same wide-heading and non-option value-token
-   exclusions as the text branches. Today the same-row-right branch does not, and a
-   synthetic case shows it can accept a wide group heading or `21` as a checkbox
-   label after a legacy mismatch. This path is not exercised by the 39 recovered
-   records, but it is a latent false-accept path.
-2. The residual 66 split in the report must be corrected. The inventory gives
-   **56 product / 8 reference_gt / 2 detector / 0 scorer**, not 56 / 8 / 1 / 1.
-   `s_p5_0010` is a product record and `s_p2_0033` is a detector record; the report
-   swaps both to keep the pre-fix "scorer 1" bucket.
+1. `c1af98b` applies `_isGroupHeading` and `_isNonOptionValueLine` to the checkbox
+   same-row-right and left branches and re-checks both filters in the inline and
+   left stacks. The two new tests are RED on `5ad8c4a` (both failed with a false
+   accept) and GREEN on `c1af98b` (7/7 association tests pass).
+2. `e88c3bc` corrects the residual 66 split to **56 product / 8 reference_gt /
+   2 detector / 0 scorer**. `s_p5_0010` is product; `s_p2_0033` and `s_p5_0027`
+   are detector.
 
 The gate verdict is unchanged: **FAIL**. The owner-facing metric is specified in
 section 9.
@@ -75,6 +73,28 @@ Byte checks:
 Per-page new matched / mismatched: 29/8, 40/27, 40/6, 53/15, 44/0, 16/6, 14/2,
 4/2. This matches the report table exactly.
 
+## 2a. Post-fix verification (`c1af98b`, `e88c3bc`)
+
+The fixes were verified independently on the current head:
+
+| Check | Result |
+|---|---|
+| Official v2 | **240 / 306 = 0.784314**, coverage 306/361 = 0.847645, verdict FAIL |
+| Strict v2 | **238 / 306 = 0.777778** (2 matched detector false positives removed from the numerator only) |
+| Legacy | **201 / 306 = 0.656863**, byte-identical to the committed old report and the official run JSON |
+| New report | byte-identical to the committed new report; the 39-match set is unchanged by the filters |
+| Residual 66 | **56 product / 8 reference_gt / 2 detector / 0 scorer** |
+| `s_p5_0010` | product (partial caption; stays mismatched) |
+| `s_p2_0033`, `s_p5_0027` | detector (spurious candidates; stay mismatched) |
+| RED on `5ad8c4a` | 2 new tests failed (wide heading and `21` false-accepted: matched 1, mismatched 0) |
+| GREEN on `c1af98b` | 7/7 `test_wohngeld_label_association` tests pass |
+| Analysis | `dart analyze tools/metrics/wohngeld_qualification.dart` -> no issues |
+
+The code diff applies the same filters to checkbox-right, checkbox-left, and the
+inline/left stacks. `_isNonOptionValueLine` excludes numeric-only lines and
+`m 2`/`m2`/`euro`/`cent`, while keeping `ja`, `nein` and `k.A.` as valid option
+words. The report's split and strict metric are corrected in `e88c3bc`.
+
 ## 3. The +39
 
 The new scorer adds exactly 39 matches. The 39 are exactly the two report lists:
@@ -111,32 +131,26 @@ fallback is stricter.
 `evidence.ocrUsed = true`, including all 39 recovered records. The PDF text layer is
 an independent extraction (`pdftotext -bbox-layout`) from the same pinned fixture.
 
-**Wide headings and value tokens are only partly excluded.** They are excluded in
-the text inline/above/left branches and in the checkbox-left branch. They are
-**not** excluded in the checkbox same-row-right branch:
-
-- `_isGroupHeading` (line wider than `0.4 * pageWidth`) and `_isValueLine` are
-  applied to inline, above and left candidates;
-- checkbox-left applies `_isGroupHeading` but not `_isValueLine`;
-- checkbox-right applies neither.
+**Wide headings and value tokens are excluded after `c1af98b`.** The text
+inline/above/left branches and both checkbox branches apply `_isGroupHeading`
+(a line wider than `0.4 * pageWidth`). The checkbox branches apply
+`_isNonOptionValueLine`, which excludes numeric-only lines and `m 2`/`m2`/`euro`/
+`cent`, while keeping `ja`, `nein` and `k.A.` as valid option words. The inline
+and left stacks re-check both filters; the above stack already did.
 
 Synthetic counterexamples (real scorer, one-page Helvetica PDF, helper
 `test_wohngeld_extended_metrics`):
 
-| Case | Legacy | New |
-|---|---|---|
-| checkbox at (100,300,9,9); left `weiblich` at x=60; right 82-char wide heading at x=120; product label = heading | mismatched | **matched** |
-| same, right line `21`; product label = `21` | mismatched | **matched** |
+| Case | Legacy | `5ad8c4a` | `c1af98b` |
+|---|---|---|---|
+| checkbox at (100,300,9,9); left `weiblich` at x=60; right 82-char wide heading at x=120; product label = heading | mismatched | **matched (false accept)** | mismatched |
+| same, right line `21`; product label = `21` | mismatched | **matched (false accept)** | mismatched |
 
-So the report's statement "wide group headings and value tokens are not captions"
-is true for the text branches but not for the checkbox-right branch. This does not
-affect the 39 recovered records (none is a checkbox whose label is a wide heading
-or a numeric/unit token), but it is a latent false-accept path on other layouts.
-
-`_buildInlineStack` and `_buildLeftStack` also do not re-check
-`_isValueLine`/`_isGroupHeading` for subsequent stacked lines, while
-`_buildStackUp` does. Exact full-block equality limits the impact, but the
-inconsistency should be removed.
+The two cases are now regression tests. They are RED on `5ad8c4a`
+(`(1, 0, 0) != (0, 1, 0)`) and GREEN on `c1af98b` (7/7 association tests pass).
+This does not change the 39 recovered records (none is a checkbox whose label is a
+wide heading or a numeric/unit token), but it closes the latent false-accept path
+on other layouts.
 
 **Answer to the (a)/(b)/(c) question:** **(a) legitimate scorer label-association
 bug fix.** The reference source is unchanged (same PDF, same text layer, same
@@ -164,9 +178,9 @@ emitted only the secondary instruction line. The inventory's corrected GT copied
 that product label, which is the defect. The refutation is correct: this is a
 product partial-label defect, not a scorer artifact.
 
-## 6. The 66 residual split — report error
+## 6. The 66 residual split — initial report error, corrected in `e88c3bc`
 
-The report's section 5 table says:
+The initial report's section 5 table said:
 
 | Reported owner | Count |
 |---|---:|
@@ -186,22 +200,23 @@ The inventory's adjusted records give:
 | scorer | **0** | — |
 | total | 66 | |
 
-The 66 total and the 8 GT IDs are correct. The ownership table is not: the report
-moves `s_p5_0010` (inventory owner product) into the scorer bucket and
-`s_p2_0033` (inventory owner detector) into the product bucket. The exact set
-difference confirms the swap:
+The 66 total and the 8 GT IDs are correct. The initial ownership table was not:
+it moved `s_p5_0010` (inventory owner product) into the scorer bucket and
+`s_p2_0033` (inventory owner detector) into the product bucket. `e88c3bc` corrects
+this to 56 / 8 / 2 / 0. The exact set difference confirms the original swap:
 
 - reported product set minus inventory product set = `{s_p2_0033}`;
 - inventory product set minus reported product set = `{s_p5_0010}`.
 
-This matters for the owner-facing diagnosis: the report points one product defect
-at the scorer and hides one detector false positive in the product bucket. The
-product count 56 is numerically unchanged, but the IDs are not.
+This mattered for the owner-facing diagnosis: the initial report pointed one
+product defect at the scorer and hid one detector false positive in the product
+bucket. The product count 56 was numerically unchanged, but the IDs were not.
 
-The report's product-cause breakdown (21 OCR / 11 multiline / 8 cross-field /
-6 checkbox / 6 table header / 4 group heading) likewise differs from the
+The initial product-cause breakdown (21 OCR / 11 multiline / 8 cross-field /
+6 checkbox / 6 table header / 4 group heading) likewise differed from the
 inventory's remaining product causes (21 / 12 / 8 / 6 / 6 / 3) because
 `s_p2_0033` is a detector false positive, not a product group-heading error.
+`e88c3bc` aligns the report with the inventory split.
 
 ## 7. Generalization
 
@@ -236,20 +251,20 @@ gap remains.
 
 ## 8. Findings
 
-| ID | Severity | Finding |
-|---|---|---|
-| F1 | high | Residual 66 split is wrong: actual 56 product / 8 GT / 2 detector / 0 scorer; reported 56 / 8 / 1 / 1. `s_p5_0010` is product, `s_p2_0033` is detector. |
-| F2 | high | Checkbox same-row-right branch applies neither `_isGroupHeading` nor `_isValueLine`. Synthetic wide-heading and `21` cases pass only with the fallback. The added test covers a text field, not a checkbox-right heading. |
-| F3 | medium | The official 240/306 includes 2 known detector false positives (`s_p4_0016`, `s_p7_0004`) that the scorer counts as matched. Strict label accuracy is 238/306 = 0.777778. The report does not disclose this. |
-| F4 | medium | "10 GT-defect records" is inventory-GT terminology. Against the 388 reference v2, several reference labels equal the product after normalization (`s_p0_0009`, `s_p1_0015`, `s_p1_0031`, `s_p2_0018`, `s_p2_0027`), and `s_p1_0053` was fixed by reference v2. The recovered count is still 10; the wording should be qualified. |
-| F5 | medium | Generalization constants are form-derived. Cross-form results are positive but limited; the scorer hardcodes 8 pages, and the checkbox-right gap is a latent false accept. |
-| F6 | low | `_buildInlineStack` and `_buildLeftStack` do not re-check value/heading filters on stacked additions; `_buildStackUp` does. |
-| F7 | info | The per-page/type tables, +39 composition, byte-identical legacy claim and `s_p5_0010` refutation are correct. `s_p4_0027`'s 388 reference label is truncated; the product matches the full printed caption. |
+| ID | Severity | Finding | Status |
+|---|---|---|---|
+| F1 | high | Residual 66 split was wrong: 56 product / 8 GT / 2 detector / 0 scorer; the report had 56 / 8 / 1 / 1. `s_p5_0010` is product, `s_p2_0033` is detector. | **Resolved** in `e88c3bc`. |
+| F2 | high | Checkbox same-row-right branch applied neither `_isGroupHeading` nor a non-option value filter. Synthetic wide-heading and `21` cases passed only with the fallback; the initial test covered only a text field. | **Resolved** in `c1af98b`; RED/GREEN tests added. |
+| F3 | medium | The official 240/306 includes 2 known detector false positives (`s_p4_0016`, `s_p7_0004`) that the scorer counts as matched. Strict label accuracy is 238/306 = 0.777778. The initial report did not disclose this. | **Documented** in `e88c3bc`; keep the strict number alongside the official one. |
+| F4 | medium | "10 GT-defect records" is inventory-GT terminology. Against the 388 reference v2, several reference labels equal the product after normalization (`s_p0_0009`, `s_p1_0015`, `s_p1_0031`, `s_p2_0018`, `s_p2_0027`); `s_p1_0053` was fixed by reference v2. The recovered count is still 10. | **Qualified** in the updated report; no metric change. |
+| F5 | medium | Generalization constants are form-derived. Cross-form results are positive but limited; the scorer hardcodes 8 pages. | **Residual note**, not blocking for the pinned fixture; cross-form gate still needs a page-count parameter and more external GT. |
+| F6 | low | `_buildInlineStack` and `_buildLeftStack` did not re-check value/heading filters on stacked additions. | **Resolved** in `c1af98b`. |
+| F7 | info | Per-page/type tables, +39 composition, byte-identical legacy claim and `s_p5_0010` refutation are correct. `s_p4_0027`'s 388 reference label is truncated; the product matches the full printed caption. | No action. |
 
 ## 9. Owner-facing metric
 
-The owner-facing metric must be the **scorer v2 label accuracy**, explicitly labeled
-as a metric correction, not as a product improvement:
+The final owner-facing metric is the **scorer v2 label accuracy**, explicitly
+labeled as a metric correction, not as a product improvement:
 
 - **v2 official:** 240 / 306 = **0.784314** (78.4314%), coverage 306 / 361 =
   0.847645 (84.7645%), verdict **FAIL** against the unchanged 90% threshold.
@@ -266,17 +281,22 @@ as a metric correction, not as a product improvement:
   product work should target the 56 product records; the 8 GT records need GT fixes;
   the 2 detector records are spurious candidates.
 
-If the owner requires one risk-free acceptance number before the checkbox-right fix,
-use **ACCEPT AS DIAGNOSTIC** and report 238/306 = 77.78% as the conservative
-bound; do not gate on 240/306.
+The checkbox-right fix is verified, so no diagnostic downgrade is needed. Report
+**240 / 306 = 0.784314** as the official v2 number and **238 / 306 = 0.777778** as
+the conservative strict bound; the gate remains **FAIL** against 0.90. Do not gate
+on 240/306 alone without the strict disclosure.
 
 ## 10. Test and analysis evidence
 
-- `DART=$HOME/flutter/bin/dart python3 -m unittest tools.metrics.test_wohngeld_label_association -v` -> 5 tests OK.
+- `DART=$HOME/flutter/bin/dart python3 -m unittest tools.metrics.test_wohngeld_label_association -v` -> 7 tests OK on `c1af98b`.
+- RED on `5ad8c4a`: the two new checkbox-right tests fail with
+  `(1, 0, 0) != (0, 1, 0)` (the pre-fix branch false-accepts the 82-char heading
+  and `21`). Command: `WOHNGELD_SCORER=/tmp/scorer_5ad8c4a.dart ... -k checkbox_right`.
 - `DART=$HOME/flutter/bin/dart python3 -m unittest tools.metrics.test_wohngeld_extended_metrics tools.metrics.test_wohngeld_expected_type -v` -> 7 tests OK.
 - `~/flutter/bin/dart analyze tools/metrics/wohngeld_qualification.dart` -> no issues.
-- The added test file covers a text caption above, a checkbox same-row option,
-  a wrong label, a wide heading to the left of a text field, and the legacy flag.
-  It does not cover a checkbox with a wide heading or a value token to its right.
+- The test file now covers a text caption above, a checkbox same-row option, a
+  wrong label, a wide heading to the left of a text field, a checkbox with a
+  same-row-right wide heading, a checkbox with a same-row-right numeric token, and
+  the legacy flag.
 
 Review artifacts: this file and `2026-12-05-scorer-reconcile-REVIEW.json`.
