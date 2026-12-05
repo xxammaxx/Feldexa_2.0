@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "task": "FEX-DE-09D scorer reconciliation independent review",
+  "reviewer": "Prime Agent child (independent review)",
+  "model": "deepseek/deepseek-v4-flash",
+  "date": "2026-12-05",
+  "worktree": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-scorer-reconcile",
+  "head": "5ad8c4a28844e602c207297943aa7c84cd18288a",
+  "base": "1baae77",
+  "scope": "read-only; no product, GT, threshold or report edit",
+  "verdict": {
+    "decision": "ACCEPT AS SCORER v2 (conditional)",
+    "classification": "a: legitimate scorer label-association bug fix; not b (new reference source); not c (invalid per se)",
+    "gate": "FAIL",
+    "conditions": [
+      "Apply the wide-heading and non-option value-token exclusions to the checkbox same-row-right branch, with tests; until then v2 is approved for the pinned T403 fixture only and diagnostic on other forms.",
+      "Correct the residual 66 split to 56 product / 8 reference_gt / 2 detector / 0 scorer and correct the ownership table.",
+      "Report the v2 identity and the strict 238/306 bound; keep the legacy 201/306 series reproducible with --legacy-label-match."
+    ]
+  },
+  "reproduction": {
+    "run": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/run-20261204-combined-typefix2/wohngeld-run.json",
+    "pdf": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/run-20261204-combined-typefix2/Wohngeldantrag.pdf",
+    "checkbox_gt": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/run-20261204-combined-typefix2/checkbox-gt.json",
+    "legacy": {
+      "suggestions": 361,
+      "labeled": 306,
+      "coverage": 0.8476454293628809,
+      "matched": 201,
+      "mismatched": 105,
+      "noSource": 0,
+      "accuracy": 0.6568627450980392,
+      "verdict": "FAIL"
+    },
+    "new": {
+      "suggestions": 361,
+      "labeled": 306,
+      "coverage": 0.8476454293628809,
+      "matched": 240,
+      "mismatched": 66,
+      "noSource": 0,
+      "accuracy": 0.7843137254901961,
+      "verdict": "FAIL"
+    },
+    "delta": {
+      "matched": 39,
+      "mismatched": -39,
+      "accuracy": 0.12745098039215685
+    },
+    "byte_identical": {
+      "legacy_vs_committed_old": true,
+      "legacy_vs_official_run": true,
+      "new_vs_committed_new": true
+    },
+    "only_labels_change": true,
+    "thresholds_unchanged": {
+      "pages": 8,
+      "minSuggestions": 60,
+      "minLabelCoverage": 0.8,
+      "minLabelAccuracy": 0.9,
+      "minCheckboxRecall": 0.95,
+      "minCheckboxPrecision": 0.95,
+      "maxTypeMismatchRate": 0.05,
+      "maxCer": 0.12
+    }
+  },
+  "composition": {
+    "plus_39": {
+      "scorer_nearest_line": 29,
+      "reference_gt_recovered": 10,
+      "total": 39
+    },
+    "scorer_ids": [
+      "s_p0_0016",
+      "s_p0_0017",
+      "s_p0_0018",
+      "s_p0_0019",
+      "s_p1_0004",
+      "s_p1_0007",
+      "s_p1_0013",
+      "s_p1_0018",
+      "s_p1_0023",
+      "s_p1_0024",
+      "s_p1_0026",
+      "s_p1_0029",
+      "s_p1_0035",
+      "s_p1_0037",
+      "s_p1_0068",
+      "s_p2_0034",
+      "s_p4_0018",
+      "s_p4_0020",
+      "s_p4_0026",
+      "s_p4_0027",
+      "s_p4_0028",
+      "s_p4_0037",
+      "s_p4_0039",
+      "s_p4_0044",
+      "s_p4_0045",
+      "s_p4_0049",
+      "s_p4_0050",
+      "s_p4_0051",
+      "s_p4_0052"
+    ],
+    "reference_gt_recovered_ids": [
+      "s_p0_0009",
+      "s_p1_0012",
+      "s_p1_0015",
+      "s_p1_0031",
+      "s_p1_0053",
+      "s_p2_0018",
+      "s_p2_0026",
+      "s_p2_0027",
+      "s_p2_0051",
+      "s_p2_0052"
+    ],
+    "sets_equal_instrumented_caption_matches": true,
+    "s_p5_0010": {
+      "matched": false,
+      "product_label": "(Falls Sie in Untermiete wohnen, geben Sie bitte nur die Quadratmeter der Räume an, die Sie gemietet haben.)",
+      "old_nearest_line": "m 2",
+      "caption_block": "Gesamtfläche des Wohnraums",
+      "reference_id": "p06-numb-001",
+      "reference_label": "Gesamtfläche des Wohnraums",
+      "reference_iou": 0.6092172847413256,
+      "inventory_owner": "product",
+      "inventory_cause": "multiline_caption_join",
+      "refutation_correct": true
+    },
+    "no_product_or_ocr_recovered": true,
+    "no_detector_recovered": true
+  },
+  "independence": {
+    "reads_gt": false,
+    "reads_388_reference": false,
+    "uses_product_label_to_select_block": false,
+    "selection_inputs": [
+      "suggestion.box",
+      "suggestion.pageIndex",
+      "suggestion.proposedType",
+      "pdf text layer lines",
+      "pdf page widths"
+    ],
+    "comparison": "exact after _normalizeCaption (case/umlaut folding, soft-hyphen removal, private-use/bullet removal, whitespace collapse)",
+    "fallback_additive_only": true,
+    "all_306_labeled_ocr_used": true,
+    "wide_heading_value_token_exclusions": {
+      "text_inline": true,
+      "text_above": true,
+      "text_left": true,
+      "checkbox_left_heading": true,
+      "checkbox_left_value": false,
+      "checkbox_right_heading": false,
+      "checkbox_right_value": false,
+      "inline_stack_rechecks": false,
+      "left_stack_rechecks": false,
+      "above_stack_rechecks": true
+    },
+    "synthetic_counterexamples": [
+      {
+        "case": "checkbox (100,300,9,9), left 'weiblich' at x=60, right 82-char wide heading at x=120, product label = heading",
+        "legacy": "mismatched",
+        "new": "matched"
+      },
+      {
+        "case": "checkbox (100,300,9,9), left 'weiblich' at x=60, right '21' at x=120, product label = '21'",
+        "legacy": "mismatched",
+        "new": "matched"
+      }
+    ]
+  },
+  "residual_split": {
+    "reported": {
+      "product": 56,
+      "reference_gt": 8,
+      "detector": 1,
+      "scorer": 1,
+      "total": 66
+    },
+    "actual_inventory": {
+      "product": 56,
+      "reference_gt": 8,
+      "detector": 2,
+      "scorer": 0,
+      "total": 66
+    },
+    "product_ids": [
+      "s_p0_0011",
+      "s_p0_0023",
+      "s_p0_0024",
+      "s_p0_0025",
+      "s_p0_0029",
+      "s_p0_0030",
+      "s_p0_0031",
+      "s_p0_0038",
+      "s_p1_0002",
+      "s_p1_0003",
+      "s_p1_0006",
+      "s_p1_0011",
+      "s_p1_0016",
+      "s_p1_0017",
+      "s_p1_0027",
+      "s_p1_0028",
+      "s_p1_0033",
+      "s_p1_0034",
+      "s_p1_0038",
+      "s_p1_0039",
+      "s_p1_0043",
+      "s_p1_0045",
+      "s_p1_0049",
+      "s_p1_0050",
+      "s_p1_0058",
+      "s_p1_0066",
+      "s_p1_0071",
+      "s_p1_0075",
+      "s_p2_0008",
+      "s_p2_0029",
+      "s_p2_0038",
+      "s_p2_0043",
+      "s_p2_0045",
+      "s_p3_0002",
+      "s_p3_0003",
+      "s_p3_0008",
+      "s_p3_0009",
+      "s_p3_0014",
+      "s_p3_0019",
+      "s_p3_0020",
+      "s_p3_0025",
+      "s_p3_0030",
+      "s_p3_0031",
+      "s_p3_0036",
+      "s_p3_0041",
+      "s_p3_0042",
+      "s_p3_0047",
+      "s_p3_0052",
+      "s_p5_0006",
+      "s_p5_0010",
+      "s_p5_0012",
+      "s_p5_0014",
+      "s_p5_0017",
+      "s_p6_0004",
+      "s_p7_0002",
+      "s_p7_0005"
+    ],
+    "reference_gt_ids": [
+      "s_p1_0020",
+      "s_p1_0040",
+      "s_p1_0042",
+      "s_p1_0046",
+      "s_p1_0048",
+      "s_p1_0051",
+      "s_p1_0073",
+      "s_p6_0019"
+    ],
+    "detector_ids": [
+      "s_p2_0033",
+      "s_p5_0027"
+    ],
+    "scorer_ids": [],
+    "swap": {
+      "reported_product_not_inventory": [
+        "s_p2_0033"
+      ],
+      "inventory_product_not_reported": [
+        "s_p5_0010"
+      ]
+    },
+    "gt_list_correct": true,
+    "total_correct": true
+  },
+  "generalization": {
+    "form_derived_constants": {
+      "group_heading_fraction": 0.4,
+      "above_caption_max_pt": 140,
+      "above_stack_gap_pt": 12,
+      "left_stack_gap_pt": 8,
+      "inline_stack_gap_pt": 6,
+      "alignment_pt": 4,
+      "value_tokens": [
+        "ja",
+        "nein",
+        "m 2",
+        "m2",
+        "euro",
+        "cent",
+        "k a",
+        "k.a.",
+        "k.a",
+        "21"
+      ]
+    },
+    "cross_form": [
+      {
+        "form": "Wohngeld Bayern Mietzuschuss",
+        "family": "wohngeld",
+        "pages": 8,
+        "suggestions": 333,
+        "labeled": 281,
+        "legacy": {
+          "matched": 173,
+          "mismatched": 108,
+          "noSource": 0,
+          "accuracy": 0.6156583629893239
+        },
+        "new": {
+          "matched": 190,
+          "mismatched": 91,
+          "noSource": 0,
+          "accuracy": 0.6761565836298933
+        },
+        "delta_matched": 17,
+        "delta_accuracy": 0.06049822064056942,
+        "matches_plausible": true,
+        "independent_gt": false,
+        "notes": "same family, different edition; run JSON lacks export, reviewer supplied a synthetic export object and empty checkbox GT; label metrics do not use either"
+      },
+      {
+        "form": "Justiz Beratungshilfe",
+        "family": "justiz",
+        "pages": 10,
+        "suggestions": 103,
+        "labeled": 89,
+        "legacy": {
+          "matched": 20,
+          "mismatched": 65,
+          "noSource": 4,
+          "accuracy": 0.2247191011235955
+        },
+        "new": {
+          "matched": 31,
+          "mismatched": 54,
+          "noSource": 4,
+          "accuracy": 0.34831460674157305
+        },
+        "delta_matched": 11,
+        "delta_accuracy": 0.12359550561797755,
+        "matches_plausible": true,
+        "independent_gt": false,
+        "notes": "different family; scorer hardcodes 8 pages, so the run JSON was patched to pageCount 10 and a synthetic export object; label metrics still compute, page-count failure remains"
+      }
+    ],
+    "risk": "positive cross-form signal, not proof; checkbox-right gap and form-derived constants remain"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "finding": "Residual 66 split is wrong: actual 56 product / 8 GT / 2 detector / 0 scorer; reported 56 / 8 / 1 / 1. s_p5_0010 is product, s_p2_0033 is detector."
+    },
+    {
+      "id": "F2",
+      "severity": "high",
+      "finding": "Checkbox same-row-right branch applies neither _isGroupHeading nor _isValueLine. Synthetic wide-heading and '21' cases pass only with the fallback. The added test covers a text field, not a checkbox-right heading."
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "finding": "The official 240/306 includes 2 known detector false positives (s_p4_0016, s_p7_0004); strict label accuracy is 238/306 = 0.777778. The report does not disclose this."
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "finding": "The '10 GT-defect records' label is inventory-GT terminology. Against the 388 reference v2, several reference labels equal the product after normalization (s_p0_0009, s_p1_0015, s_p1_0031, s_p2_0018, s_p2_0027); s_p1_0053 was fixed by reference v2. The recovered count is still 10."
+    },
+    {
+      "id": "F5",
+      "severity": "medium",
+      "finding": "Generalization constants are form-derived; cross-form results are positive but limited; the scorer hardcodes 8 pages; checkbox-right gap is a latent false accept."
+    },
+    {
+      "id": "F6",
+      "severity": "low",
+      "finding": "_buildInlineStack and _buildLeftStack do not re-check value/heading filters on stacked additions; _buildStackUp does."
+    },
+    {
+      "id": "F7",
+      "severity": "info",
+      "finding": "Per-page/type tables, +39 composition, byte-identical legacy claim and s_p5_0010 refutation are correct. s_p4_0027's 388 reference label is truncated; the product matches the full printed caption."
+    }
+  ],
+  "owner_facing_metric": {
+    "official_v2": {
+      "matched": 240,
+      "labeled": 306,
+      "accuracy": 0.7843137254901961,
+      "coverage": 0.8476454293628809,
+      "verdict": "FAIL",
+      "threshold": 0.9
+    },
+    "strict_v2": {
+      "matched": 238,
+      "labeled": 306,
+      "accuracy": 0.7777777777777778,
+      "excluded": [
+        "s_p4_0016",
+        "s_p7_0004"
+      ],
+      "verdict": "FAIL",
+      "gap_to_threshold_pp": 12.222222222222229,
+      "denominator_convention": "numerator only; denominator stays 306 per the inventory review convention",
+      "accuracy_if_denominator_also_reduced": 0.7828947368421053
+    },
+    "legacy": {
+      "matched": 201,
+      "labeled": 306,
+      "accuracy": 0.6568627450980392,
+      "verdict": "FAIL"
+    },
+    "correction_size": {
+      "matched": 39,
+      "accuracy": 0.12745098039215685,
+      "is_product_improvement": false
+    },
+    "residual_work": {
+      "product": 56,
+      "reference_gt": 8,
+      "detector": 2,
+      "scorer": 0
+    },
+    "guidance": "Use v2 official 240/306 as the scorer v2 metric, labeled as a metric correction; disclose strict 238/306. Do not credit the product with +12.75 pp. Keep legacy 201/306 as the historical series."
+  },
+  "required_corrections": [
+    "Fix checkbox-right exclusion of wide group headings and non-option value tokens; add tests for checkbox-right heading and value token.",
+    "Correct residual split and ownership table to 56/8/2/0; remove s_p5_0010 from scorer and s_p2_0033 from product.",
+    "Disclose the 2 matched detector false positives and the strict 238/306 bound.",
+    "Label the metric scorer v2; keep --legacy-label-match and the old report as the historical series.",
+    "Optionally parameterize the 8-page expectation for cross-form diagnostic runs."
+  ],
+  "tests": {
+    "test_wohngeld_label_association": "5 tests OK",
+    "test_wohngeld_extended_metrics + test_wohngeld_expected_type": "7 tests OK",
+    "dart_analyze": "no issues",
+    "test_gap": "no checkbox-right wide-heading/value-token test; no cross-field negative test"
+  },
+  "evidence": {
+    "committed_old": "reports/fex-de/2026-12-05-t403-scorer-label-reconcile-old.json",
+    "committed_new": "reports/fex-de/2026-12-05-t403-scorer-label-reconcile-new.json",
+    "report_under_review": "reports/fex-de/2026-12-05-t403-scorer-label-reconcile.md",
+    "inventory": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-error-inventory/reports/recognition-optimizer/error-inventory-2026-12-05/inventory.json",
+    "reference_v2": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-t403-gt-full/specs/001-scanned-form-workflow/reports/artifacts/2026-12-05-t403-gt-full-v2/reference.json",
+    "reference_v1": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-t403-gt-full/specs/001-scanned-form-workflow/reports/artifacts/2026-12-05-t403-gt-full/reference.json",
+    "official_run": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/run-20261204-combined-typefix2/wohngeld-qualification.json"
+  }
+}
