@@ -1,0 +1,4 @@
+Pillow>=10
+reportlab>=4
+
+# poppler-utils: pdftoppm, pdfinfo, pdftotext
