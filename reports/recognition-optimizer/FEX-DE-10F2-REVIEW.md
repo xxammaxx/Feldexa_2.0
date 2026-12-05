@@ -129,3 +129,131 @@ flutter test --no-pub test/graph_assignment_parity_test.dart   # 6/6
 flutter test --no-pub                                         # 614/614
 dart analyze ...; dart format --set-exit-if-changed ...        # clean
 ```
+
+## 7. Independent verification (second reviewer, 2026-12-05)
+
+A second reviewer re-ran the candidate read-only. The review started on the
+briefed head `c2fe241` with a clean tree; the report commit `8c1780f` landed
+during the long gates and adds only this review file. `git diff c2fe241..8c1780f`
+touches no product, fixture or test file, so the gate results below apply to the
+same code content.
+
+### 7.1 Gates re-run
+
+| Gate | Independent result |
+| --- | --- |
+| Targeted parity/geometry test | 6/6 pass |
+| Full recognition suite (`flutter test --no-pub`) | 614/614 pass, exit 0 |
+| `dart format --set-exit-if-changed` (module, bridge, test) | 0 changed, exit 0 |
+| `dart analyze` (module, bridge, test) | clean, exit 0 (fresh analysis-server HOME) |
+
+The first analyze attempt crashed and the second hung on a shared analysis
+server under parallel-agent load; a fresh `HOME`/`XDG_CONFIG_HOME` completed
+with exit 0 and no diagnostics. This is an environment issue, not a source
+diagnostic.
+
+### 7.2 Independent golden regeneration
+
+Goldens were regenerated from `rec-opt-graph@9131357` with Python 3.11.17,
+NumPy 2.4.6 and SciPy 1.17.1:
+
+- T403: 337 fields, 727 lines, 265/38/34, 337/337 semantic fields, max cost
+  delta `1.11e-16`;
+- Corpus B: 333 fields, 730 lines, 258/39/36, 333/333 semantic fields, max cost
+  delta `1.11e-16`;
+- page observation/candidate/shared-label counts identical; all semantic
+  fields (status, label, observation, block, header, window) identical.
+
+The committed goldens therefore do come from `9131357`, not from a rounded or
+re-labelled run. Cost differences are floating-environment noise, 7 orders of
+magnitude inside the `1e-9` assertion.
+
+### 7.3 Bridge probes (F1/F2)
+
+A Dart probe solved each frozen corpus twice: once with the fixture field types
+and once with the bridge's exact mapping (every non-checkbox candidate to
+`text`). Results:
+
+| Corpus | Affected fields | status diffs | label diffs | cost diffs | status-or-label |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| T403 | 59 | 12 | 5 | 53 | 14/337 |
+| Corpus B | 61 | 12 | 4 | 54 | 13/333 |
+
+This independently confirms **F1**: the bridge does not feed the validated
+`multiline`/`date`/`number`/`signature` types, so its decision differs from the
+parity-tested module on a material minority of boxes. The committed parity test
+cannot see this because it passes raw fixture types.
+
+A second Dart probe fed `GraphGeometryHeaderFill` the corpus B cells with
+assigned-only labels and then with all engine labels (what the bridge currently
+passes):
+
+```text
+assigned-only      applied=true accepted=12 s_p1_0007,s_p1_0018,s_p1_0029,s_p1_0040,s_p1_0051,s_p4_0014,s_p4_0015,s_p4_0023,s_p4_0046,s_p7_0003,s_p7_0005,s_p7_0006
+all-engine-labels  applied=true accepted=9  s_p1_0007,s_p1_0018,s_p1_0029,s_p1_0040,s_p1_0051,s_p4_0014,s_p4_0015,s_p4_0023,s_p4_0046
+```
+
+This independently confirms **F2**: ambiguous labels suppress three valid
+header fills (`s_p7_0003`, `s_p7_0005`, `s_p7_0006`); the reference label map is
+assigned-only.
+
+### 7.4 Provenance audit — correction to F5
+
+Verified by SHA-256 in the run tree:
+
+- T403 run `fa340244...` and PDF `57f4f3...` match;
+- corpus PDF `35a760...` matches;
+- checkbox GT `01cd134d...` matches.
+
+Two provenance defects remain, one of which the primary review did not list:
+
+- **F8 (medium) — module hash/commit mismatch.** The fixtures record
+  `graph_assignment.py` = `f5b465ae...`, which is the file at
+  `rec-opt-combined2@879db69`; at the stated `rec-opt-graph@9131357` the same
+  file is `56cb1777...`. Regeneration from `9131357` reproduces the goldens, so
+  the recorded hash is from the wrong repository/commit. Both versions happen
+  to produce the same semantic decisions on these two corpora, so this is a
+  provenance-integrity defect, not a parity failure.
+- **F5 is confirmed and slightly broader.** The generator scripts exist only in
+  `/tmp`; they are not committed. `generationCommand` names
+  `rec-opt-graph@9131357/.venv/bin/python` and
+  `rec-opt-combined2@879db69/.venv/bin/python`, but neither `.venv` exists.
+- **F11 (low).** `correctedGtSha256` (`24967b46...`) and
+  `t403ReferenceSha256` (`64e85745...`) are recorded without an artifact path;
+  neither hash was resolvable to a file in the run tree by this reviewer.
+
+The Dart module is 3,819 lines total (3,523 non-comment); the brief's "3529
+lines" matches the effective-code figure, not the file length.
+
+### 7.5 Additional low findings
+
+- **F9 (low) — dead flag.** `graphAssignmentEnabled` and
+  `FELDEXA_GRAPH_ASSIGNMENT` are read nowhere except the test that asserts the
+  default. Setting the dart-define does not enable the feature; the only switch
+  is `FieldTypingConfig.graphAssignment`.
+- **F10 (low) — cell term is stubbed.** The graph `cell` hierarchy term is
+  hardcoded to `0.0` (`graph_assignment.dart:2377-2385`) because the reference
+  solve is called with `structures=None`. The code comment points at a "TODO in
+  the report", but the report has no such item and §2 broadly claims hierarchy
+  terms. Document it with the native vector-cell adapter gap.
+- **F3/F4 stand as written.** The bridge keeps legacy `proposedType`/cues while
+  replacing the label, hardcodes `assignmentConfidence` and stores a
+  lower-is-better graph cost in `labelScore`; no test exercises
+  `FieldTyping.assign(graphAssignment: true)`.
+
+### 7.6 Second-reviewer verdict and merge recommendation
+
+**PARTIAL**, agreeing with the primary review. F1 and F2 are independently
+reproduced and are the blocking defects for any flag-on use.
+
+**Merge recommendation: CONDITIONAL GO.** The default-off module is safe to
+merge: it is pure Dart, deterministic, form-independent, has exact 670/670
+module parity, and changes no default-off behavior. Do **not** enable
+`graphAssignment`, run the emulator A/B as a test of the validated model, or
+expose the flag until F1, F2 and F4 are fixed. Fixing them is local to
+`field_typing.dart` plus one bridge test.
+
+Remaining gates: bridge fix (F1/F2) and flag-on test (F4); targeted parity +
+614-test rerun; emulator A/B on the validated bridge; ML Kit OCR parity
+(goldens are Poppler text-layer, not ML Kit); native PDF/MuPDF vector-cell
+adapter; flag-on page-budget measurement.
