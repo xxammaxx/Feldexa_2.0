@@ -1,0 +1,246 @@
+{
+ "candidate": {
+  "base": "1baae77",
+  "branch": "fex-de-graph-port",
+  "head": "c2fe241"
+ },
+ "caveat": "goldens are PDF text layer semantics; no ML Kit/Poppler transfer claim",
+ "date": "2026-12-05",
+ "findings": [
+  {
+   "evidence": "Python simulation on the frozen inputs: 13/333 and 13/337 status/label differences vs the validated mapping; committed parity fixtures pass raw types, so they do not cover the bridge",
+   "file": "packages/feldexa_recognition/lib/src/field_typing.dart",
+   "fix": "GraphField.fieldType = original.proposedType ?? (checkbox ? 'checkbox' : 'text')",
+   "id": "F1",
+   "lines": "683-690",
+   "severity": "high",
+   "summary": "bridge maps every non-checkbox candidate to graph type text; the reference keeps multiline and feeds date/number/signature (normalised internally)"
+  },
+  {
+   "evidence": "independent Dart run: 9/12 accepted corpus B and 8/12 T403 instead of 12/12; s_p7_0005 gets 'Ort, Datum' instead of 'Bei nachtr\u00e4glichen \u00c4nderungen: \u00c4nderungen oder Erg\u00e4nzungen unter Nummer(n)'",
+   "file": "packages/feldexa_recognition/lib/src/field_typing.dart",
+   "fix": "pass assigned-only labels to the fill and merge only its changes back onto the original assignments",
+   "id": "F2",
+   "lines": "723",
+   "severity": "high",
+   "summary": "bridge passes ambiguous labels to GraphGeometryHeaderFill; the reference uses assigned-only labels"
+  },
+  {
+   "evidence": "label/type/cue can disagree; FieldAssembly consumes addedCues and exports proposedType",
+   "file": "packages/feldexa_recognition/lib/src/field_typing.dart",
+   "fix": "re-type from the graph-owned label or explicitly document and test the hybrid policy; restore score/confidence semantics",
+   "id": "F3",
+   "lines": "777-790",
+   "severity": "medium",
+   "summary": "legacy proposedType/addedCues kept while labelText is replaced; assignmentConfidence hardcoded; labelScore set to graph cost (inverted meaning)"
+  },
+  {
+   "evidence": "only the flag value and the standalone engine/fill are tested",
+   "file": "packages/feldexa_recognition/test/graph_assignment_parity_test.dart",
+   "fix": "add one bridge test with flag on, including a measured-cell geometry case",
+   "id": "F4",
+   "severity": "medium",
+   "summary": "no test exercises FieldTyping.assign with graphAssignment: true or the geometry bridge"
+  },
+  {
+   "evidence": "provenance records the command but not the script",
+   "file": "packages/feldexa_recognition/test/fixtures/graph_parity",
+   "fix": "commit the generator or record an in-repo reproducible command",
+   "id": "F5",
+   "severity": "low",
+   "summary": "generation scripts live in /tmp and are not committed; fixtures cannot be regenerated from the repo"
+  },
+  {
+   "evidence": "no timing in the task report",
+   "file": "packages/feldexa_recognition/lib/src/field_typing.dart",
+   "fix": "measure the flag-on page budget before enabling",
+   "id": "F6",
+   "severity": "low",
+   "summary": "no Dart performance measurement; flag-on runs legacy typing and the graph solve"
+  },
+  {
+   "evidence": "disclosed in the task report",
+   "file": "packages/feldexa_recognition/lib/src/graph_assignment.dart",
+   "fix": "separate slice",
+   "id": "F7",
+   "severity": "info",
+   "summary": "native vector-cell adapter absent; geometry fill dormant unless the caller supplies cells"
+  }
+ ],
+ "gates": {
+  "analyzeChanged": "clean, exit 0",
+  "applicationExportAnalyze": "clean, exit 0 (packages/feldexa_application/lib, packages/feldexa_export/lib)",
+  "defaultOff": "608 pre-existing recognition tests unchanged",
+  "formatChanged": "clean, 0 changed",
+  "recognitionSuite": "614/614 pass, exit 0",
+  "targeted": "6/6 pass"
+ },
+ "independentParity": {
+  "corpusB": {
+   "ambiguous": 39,
+   "assigned": 258,
+   "boxes": 333,
+   "cost": 333,
+   "semantic": 333,
+   "unresolved": 36
+  },
+  "geometry": {
+   "accepted": 12,
+   "cells": 424,
+   "minCellSides": 3,
+   "note": "exact when the fill receives assigned-only labels and the original source type",
+   "rejected": 9
+  },
+  "reference": "rec-opt-graph@9131357",
+  "t403": {
+   "ambiguous": 38,
+   "assigned": 265,
+   "boxes": 337,
+   "cost": 337,
+   "semantic": 337,
+   "unresolved": 34
+  },
+  "total": {
+   "boxes": 670,
+   "semanticMatched": 670
+  }
+ },
+ "independentVerification": {
+  "bridgeProbe": {
+   "confirms": "F1",
+   "corpusB": {
+    "affected": 61,
+    "costDiffs": 54,
+    "labelDiffs": 4,
+    "statusDiffs": 12,
+    "statusOrLabelDiffs": 13
+   },
+   "method": "Dart solve with the bridge non-checkbox->text mapping vs raw fixture types",
+   "t403": {
+    "affected": 59,
+    "costDiffs": 53,
+    "labelDiffs": 5,
+    "statusDiffs": 12,
+    "statusOrLabelDiffs": 14
+   }
+  },
+  "codeHead": "c2fe241",
+  "contractChecks": {
+   "contractPreserved": "FieldAssignment/FieldTypingResult/suggestion export shape unchanged; named optional parameter is source-compatible; calibrated() propagates the flag",
+   "crypto": "3.0.8 already in workspace lock as transitive at the same version; lockfile unchanged; 614-test suite green",
+   "defaultOff": "production config and raster_page_stage call site keep the flag off; graphCellsByPage is optional and inert when off",
+   "mlKitPoppler": "goldens are Poppler pdftotext text-layer (Poppler 26.10.0, MuPDF 1.28.5 match host); no ML Kit line-box claim",
+   "noLeakage": "production lib has no fixture/run/form-id/GT/vocabulary reference; only generic German function words and value regexes",
+   "noSecondOcr": "module imports only dart:convert, dart:math, package:crypto; no OCR/subprocess/network/file access"
+  },
+  "date": "2026-12-05",
+  "gates": {
+   "analyze": "clean, exit 0 (fresh analysis-server HOME)",
+   "format": "0 changed, exit 0",
+   "recognition": "614/614 pass, exit 0",
+   "targeted": "6/6 pass"
+  },
+  "geometryBridgeProbe": {
+   "allEngineLabels": "9 accepted; missing s_p7_0003, s_p7_0005, s_p7_0006",
+   "assignedOnly": "12 accepted, matches golden",
+   "confirms": "F2",
+   "method": "Dart GraphGeometryHeaderFill on corpus B with assigned-only vs all-engine labels"
+  },
+  "newFindings": [
+   {
+    "id": "F8",
+    "severity": "medium",
+    "summary": "fixture graph_assignment.py hash belongs to rec-opt-combined2@879db69, not the stated rec-opt-graph@9131357; parity is unaffected on these corpora but provenance is inconsistent"
+   },
+   {
+    "id": "F9",
+    "severity": "low",
+    "summary": "graphAssignmentEnabled / FELDEXA_GRAPH_ASSIGNMENT is dead; only FieldTypingConfig.graphAssignment switches the path"
+   },
+   {
+    "id": "F10",
+    "severity": "low",
+    "summary": "graph cell hierarchy term is hardcoded 0.0 and the report TODO it references is absent; document with the vector-cell adapter gap"
+   },
+   {
+    "id": "F11",
+    "severity": "low",
+    "summary": "correctedGtSha256 and t403ReferenceSha256 are recorded without an artifact path and were not resolvable in the run tree"
+   }
+  ],
+  "note": "8c1780f adds only this review; code content is identical to c2fe241",
+  "provenanceAudit": {
+   "moduleHashMismatch": "fixtures record graph_assignment.py f5b465ae... (rec-opt-combined2@879db69); rec-opt-graph@9131357 is 56cb1777...; regeneration from 9131357 reproduces the goldens",
+   "moduleLines": "3819 total, 3523 non-comment",
+   "scripts": "generator scripts only in /tmp; generationCommand .venv paths do not exist",
+   "unresolvedHashes": [
+    "correctedGtSha256 24967b46... (no path recorded)",
+    "t403ReferenceSha256 64e85745... (no path recorded)"
+   ],
+   "verified": [
+    "t403 run fa340244...",
+    "t403 PDF 57f4f3...",
+    "corpus PDF 35a760...",
+    "checkbox GT 01cd134d..."
+   ]
+  },
+  "redCredibility": {
+   "caveat": "recorded cost-precision RED is plausible but has no committed log; the bridge has no RED/GREEN test (F4)",
+   "genuine": "committed parity test cannot compile at base 1baae77; a stub/empty engine fails length and per-field assertions"
+  },
+  "regeneration": {
+   "corpusB": {
+    "boxes": 333,
+    "counts": "258/39/36",
+    "maxCostDelta": 1.11e-16,
+    "semantic": "333/333"
+   },
+   "numpy": "2.4.6",
+   "pages": "identical",
+   "python": "3.11.17",
+   "reference": "rec-opt-graph@9131357",
+   "scipy": "1.17.1",
+   "t403": {
+    "boxes": 337,
+    "counts": "265/38/34",
+    "maxCostDelta": 1.11e-16,
+    "semantic": "337/337"
+   }
+  },
+  "reportHead": "8c1780f",
+  "reviewer": "second independent reviewer",
+  "verdict": "PARTIAL (agrees with primary review; F1/F2 independently reproduced)"
+ },
+ "kind": "fex-de-graph-port-review",
+ "mergeRecommendation": "CONDITIONAL GO: merge the default-off module; do not enable graphAssignment, run the emulator A/B as a validated-model test, or expose the flag until F1, F2 and the flag-on bridge test (F4) are fixed.",
+ "model": "deepseek/deepseek-v4-flash",
+ "readOnly": true,
+ "redEvidence": {
+  "credible": "partial",
+  "reason": "the test file cannot pass at base 1baae77 because the module is absent, but the recorded RED was a fixture cost-precision mismatch after the module existed; no RED log and no bridge test are committed."
+ },
+ "remainingGates": [
+  "fix F1 (feed original proposedType/multiline/date/number/signature into GraphField)",
+  "fix F2 (pass assigned-only labels to GraphGeometryHeaderFill)",
+  "add flag-on bridge test including a measured-cell geometry case",
+  "re-run targeted parity and the recognition suite after the fix",
+  "emulator A/B on the validated bridge",
+  "ML Kit OCR parity (goldens are Poppler text-layer, no ML Kit claim)",
+  "native PDF/MuPDF vector-cell adapter",
+  "flag-on page performance budget"
+ ],
+ "requiredBeforeAbr": [
+  "fix F1 and F2",
+  "add the flag-on bridge test",
+  "rerun targeted parity and recognition suite",
+  "measure the flag-on page budget"
+ ],
+ "safeToday": [
+  "module deterministic, pure Dart, form-independent, no second OCR pipeline",
+  "FieldTypingConfig.graphAssignment defaults false; default-off behavior unchanged",
+  "public FieldAssignment/FieldTypingResult/suggestion export shape preserved",
+  "exact 670/670 module parity and 12/9 geometry logic parity"
+ ],
+ "task": "FEX-DE-10F2",
+ "verdict": "PARTIAL"
+}
