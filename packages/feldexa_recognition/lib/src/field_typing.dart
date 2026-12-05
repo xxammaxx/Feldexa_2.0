@@ -225,10 +225,10 @@ library;
 
 import 'dart:math' as math;
 
+import 'controlled_option_normalization.dart';
 import 'document_typography.dart';
 import 'form_field_detector.dart';
 import 'geometry_detector.dart';
-import 'graph_assignment.dart';
 import 'keyword_lexicon.dart';
 import 'label_observation.dart';
 import 'suggestion_schema.dart';
@@ -268,7 +268,6 @@ final class FieldTypingConfig {
     this.maxSameRowRightLabelGapPt = double.infinity,
     this.minLabelHeightPt = 0,
     this.maxLabelHeightPt = double.infinity,
-    this.graphAssignment = false,
   }) : assert(minLabelConfidence >= 0 && minLabelConfidence <= 1),
        assert(maxGapHeightFactor > 0),
        assert(rowOverlapFraction > 0 && rowOverlapFraction <= 1),
@@ -342,12 +341,6 @@ final class FieldTypingConfig {
   /// a field caption.
   final double maxLabelHeightPt;
 
-  /// Routes label ownership through the graph assignment engine.
-  ///
-  /// Default `false`: the existing single label-ownership path is unchanged.
-  /// Explicit opt-in only; this is the product feature flag.
-  final bool graphAssignment;
-
   /// The production configuration.
   static const FieldTypingConfig production = FieldTypingConfig();
 
@@ -379,7 +372,6 @@ final class FieldTypingConfig {
           lineHeight * DocumentTypography.sameRowRightReachFactor,
       minLabelHeightPt: lineHeight * DocumentTypography.minLabelHeightFactor,
       maxLabelHeightPt: lineHeight * DocumentTypography.maxLabelHeightFactor,
-      graphAssignment: graphAssignment,
     );
   }
 }
@@ -401,6 +393,7 @@ final class FieldAssignment {
     required this.rect,
     required this.proposedType,
     required this.labelText,
+    required this.rawLabelText,
     required this.labelRect,
     required this.labelPosition,
     required this.labelConfidence,
@@ -427,7 +420,17 @@ final class FieldAssignment {
   final String? proposedType;
 
   /// The owned label's trimmed text, or `null` when no label is owned.
+  ///
+  /// For a controlled option normalization this is the normalized label
+  /// (`ja`); [rawLabelText] keeps the pre-normalization observation.
   final String? labelText;
+
+  /// The owned label's text before controlled option normalization, or `null`
+  /// when no label is owned.
+  ///
+  /// Equal to [labelText] when no controlled rule applied. The raw OCR line
+  /// itself is always retained by `LabelObservation.rawText`.
+  final String? rawLabelText;
 
   /// The owned label's rectangle, or `null`.
   final DisplayRect? labelRect;
@@ -463,6 +466,7 @@ final class FieldAssignment {
     'kind': kind.name,
     'proposedType': proposedType,
     'labelText': labelText,
+    'rawLabelText': rawLabelText,
     'labelPosition': labelPosition?.name,
     'labelRect': labelRect == null
         ? null
@@ -479,6 +483,30 @@ final class FieldAssignment {
     'ambiguousLabel': ambiguousLabel,
     'addedCues': addedCues,
   };
+
+  /// Returns this assignment with a controlled option label applied.
+  ///
+  /// [rawLabelText] keeps the pre-normalization text so the raw observation is
+  /// not lost.
+  FieldAssignment _withControlledLabel(String normalizedText) {
+    return FieldAssignment._(
+      id: id,
+      pageIndex: pageIndex,
+      kind: kind,
+      rect: rect,
+      proposedType: proposedType,
+      labelText: normalizedText,
+      rawLabelText: rawLabelText ?? labelText,
+      labelRect: labelRect,
+      labelPosition: labelPosition,
+      labelConfidence: labelConfidence,
+      assignmentConfidence: assignmentConfidence,
+      labelScore: labelScore,
+      labelGapPt: labelGapPt,
+      ambiguousLabel: ambiguousLabel,
+      addedCues: addedCues,
+    );
+  }
 }
 
 /// The deterministic typing result for one page.
@@ -554,7 +582,6 @@ final class FieldTyping {
     required double pageWidthPt,
     required double pageHeightPt,
     required List<LabelObservation> observations,
-    Map<int, List<GraphCell>> graphCellsByPage = const <int, List<GraphCell>>{},
     FieldTypingConfig config = FieldTypingConfig.production,
   }) {
     _validateObservations(
@@ -644,151 +671,53 @@ final class FieldTyping {
           config: effectiveConfig,
         ),
     ];
-    final List<FieldAssignment> effectiveFields =
-        effectiveConfig.graphAssignment
-        ? _graphAssign(
-            candidates: candidates,
-            observations: observations,
-            fields: fields,
-            pageIndex: pageIndex,
-            cellsByPage: graphCellsByPage,
-          )
-        : fields;
 
     return FieldTypingResult._(
       pageIndex: pageIndex,
       pageWidthPt: pageWidthPt,
       pageHeightPt: pageHeightPt,
-      fields: effectiveFields,
+      fields: _applyControlledOptionNormalization(fields),
     );
   }
 
-  /// Optional graph-owned labels behind [FieldTypingConfig.graphAssignment].
+  /// Applies the controlled option normalization to checkbox assignments.
   ///
-  /// Default off. When enabled, the same frozen candidates and OCR lines are
-  /// solved once by [GraphAssignmentEngine]; when [cellsByPage] carries
-  /// reconstructed PDF vector cells (>=3 measured sides) the gated geometry
-  /// header-fill runs before the result is mapped back into the unchanged
-  /// [FieldAssignment] contract. Typing (`proposedType`, cues) remains the
-  /// existing single path.
-  static List<FieldAssignment> _graphAssign({
-    required List<FormFieldCandidate> candidates,
-    required List<LabelObservation> observations,
-    required List<FieldAssignment> fields,
-    required int pageIndex,
-    required Map<int, List<GraphCell>> cellsByPage,
-  }) {
-    final List<GraphField> graphFields = <GraphField>[
-      for (final FormFieldCandidate candidate in candidates)
-        GraphField(
-          id: candidate.id,
-          pageIndex: candidate.pageIndex,
-          fieldType: candidate.kind == FormFieldKind.checkbox
-              ? 'checkbox'
-              : 'text',
-          box: GraphBox(
-            candidate.rect.x,
-            candidate.rect.y,
-            candidate.rect.width,
-            candidate.rect.height,
-          ),
-        ),
-    ];
-    final List<GraphLine> graphLines = <GraphLine>[
-      for (int index = 0; index < observations.length; index++)
-        GraphLine(
-          id: 'obs-$index',
-          pageIndex: pageIndex,
-          text: observations[index].text,
-          box: GraphBox(
-            observations[index].rect.x,
-            observations[index].rect.y,
-            observations[index].rect.width,
-            observations[index].rect.height,
-          ),
-          confidence: observations[index].ocrConfidence,
-          source: 'ocr',
-        ),
-    ];
-    final GraphAssignmentResult result = GraphAssignmentEngine.solveDocument(
-      documentId: 'page-$pageIndex',
-      fields: graphFields,
-      observations: graphLines,
-      textSource: 'ocr',
-    );
-    List<GraphAssignment> graphAssignments = <GraphAssignment>[
-      for (final GraphPageResult page in result.pages) ...page.assignments,
-    ];
-    if (cellsByPage.isNotEmpty) {
-      graphAssignments = GraphGeometryHeaderFill.fill(
-        assignments: graphAssignments,
-        observations: graphLines,
-        cellsByPage: cellsByPage,
-      ).assignments;
-    }
-    final Map<String, GraphAssignment> byId = <String, GraphAssignment>{
-      for (final GraphAssignment assignment in graphAssignments)
-        assignment.fieldId: assignment,
-    };
-    final Map<String, LabelObservation> lineById = <String, LabelObservation>{
-      for (int index = 0; index < observations.length; index++)
-        'obs-$index': observations[index],
-    };
-    return <FieldAssignment>[
-      for (final FieldAssignment original in fields)
-        _graphFieldAssignment(original, byId[original.id], lineById),
-    ];
-  }
-
-  static FieldAssignment _graphFieldAssignment(
-    FieldAssignment original,
-    GraphAssignment? graph,
-    Map<String, LabelObservation> lineById,
+  /// Neighbours come from the original assignment list, never from the
+  /// progressively normalized copy, so the result is independent of input
+  /// order. Only a checkbox assignment whose label passes the narrow
+  /// small-square, same-row option and lexical gates changes.
+  static List<FieldAssignment> _applyControlledOptionNormalization(
+    List<FieldAssignment> fields,
   ) {
-    if (graph == null) {
-      return original;
-    }
-    final bool unresolved = graph.status == 'unresolved';
-    final String? label = unresolved ? null : graph.label;
-    final LabelObservation? anchor = graph.observationId == null
-        ? null
-        : lineById[graph.observationId];
-    final Object? pair = graph.evidence['pair'];
-    FieldLabelPosition? position;
-    double? gap;
-    if (pair is Map<String, Object?>) {
-      final Object? relation = pair['relation'];
-      if (relation == 'right') {
-        position = FieldLabelPosition.right;
-      } else if (relation == 'left' || relation == 'inside') {
-        position = FieldLabelPosition.left;
-      } else if (relation == 'above' || relation == 'group-header') {
-        position = FieldLabelPosition.above;
-      } else if (relation == 'below') {
-        position = FieldLabelPosition.below;
+    final List<FieldAssignment> normalized = List<FieldAssignment>.of(fields);
+    for (int index = 0; index < fields.length; index++) {
+      final FieldAssignment field = fields[index];
+      final String? labelText = field.labelText;
+      if (field.kind != FormFieldKind.checkbox || labelText == null) {
+        continue;
       }
-      gap = (pair['gapPt'] as num?)?.toDouble();
+      final List<ControlledOptionNeighbour> neighbours =
+          <ControlledOptionNeighbour>[
+            for (int other = 0; other < fields.length; other++)
+              if (other != index &&
+                  fields[other].kind == FormFieldKind.checkbox &&
+                  fields[other].labelText != null)
+                ControlledOptionNeighbour(
+                  label: fields[other].labelText!,
+                  rect: fields[other].rect,
+                ),
+          ];
+      final ControlledOptionResult result = normalizeControlledOption(
+        text: labelText,
+        fieldKind: field.kind,
+        fieldRect: field.rect,
+        sameRowOptions: neighbours,
+      );
+      if (result.changed) {
+        normalized[index] = field._withControlledLabel(result.normalizedText);
+      }
     }
-    return FieldAssignment._(
-      id: original.id,
-      pageIndex: original.pageIndex,
-      kind: original.kind,
-      rect: original.rect,
-      proposedType: original.proposedType,
-      labelText: label,
-      labelRect: label == null ? null : anchor?.rect,
-      labelPosition: label == null ? null : position,
-      labelConfidence: label == null ? null : anchor?.ocrConfidence,
-      assignmentConfidence: graph.status == 'assigned'
-          ? 0.5
-          : graph.status == 'ambiguous'
-          ? 0.25
-          : 0,
-      labelScore: graph.cost,
-      labelGapPt: gap,
-      ambiguousLabel: graph.status == 'ambiguous',
-      addedCues: original.addedCues,
-    );
+    return List<FieldAssignment>.unmodifiable(normalized);
   }
 
   static void _validateObservations(
@@ -3167,6 +3096,7 @@ final class FieldTyping {
       rect: candidate.rect,
       proposedType: null,
       labelText: null,
+      rawLabelText: null,
       labelRect: null,
       labelPosition: null,
       labelConfidence: null,
@@ -3204,6 +3134,7 @@ final class FieldTyping {
             ? 'checkbox'
             : 'date',
         labelText: null,
+        rawLabelText: null,
         labelRect: null,
         labelPosition: null,
         labelConfidence: null,
@@ -3302,6 +3233,7 @@ final class FieldTyping {
       rect: candidate.rect,
       proposedType: proposedType,
       labelText: _displayText(label.text),
+      rawLabelText: _displayText(label.text),
       labelRect: label.rect,
       labelPosition: label.position,
       labelConfidence: label.confidence,
