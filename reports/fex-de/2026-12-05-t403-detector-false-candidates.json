@@ -107,7 +107,18 @@
   "A genuinely rotated, preprinted field with aspect < 0.9, interior ink and no gridCell/bottomCaption surface would be filtered. Native PDF fields are exempt; a framed table cell is exempt. Monitor corpus holdout families.",
   "The 0.90 aspect / 0.99 fill / 0.02 ink bounds are calibrated norms; any tightening could reject printed date masks in narrow fields."
  ],
- "review": "pending independent review",
+ "review": {
+  "status": "PASS",
+  "reviewer": "child agent fex-det-review (DeepSeek V4 Flash)",
+  "evidence": "independently reproduced 24/24 Dart target tests and 8/8 Python tests; RED on base c68b613; 38 removed IDs all in v3 nonfields; scorer/GT untouched; E2E numbers match",
+  "findings": [
+   "Medium: residual risk for a genuine narrow rotated/preprinted field on a non-framed surface (documented; not observed; holdout unproven)",
+   "Medium: cross-form lab evidence not reproducible from the commit (fixed: tools/research/recognition_optimizer/tools/false_candidate_lab.py drives the production bridge and evaluator)",
+   "Low: native/gridCell/bottomCaption exemptions not covered in Dart tests (native test added)",
+   "Low: stacked rule could chain to an unowned row above head (fixed: forward-only row gap)",
+   "Low: no intervening-caption band test (code-only path; accepted)"
+  ]
+ },
  "tests": {
   "python": "tests/test_false_candidates.py 8/8",
   "dart_filter": "printed_graphic_filter_test.dart 4/4",
@@ -129,5 +140,6 @@
    "false_claims": 0
   },
   "conclusion": "The 38 false candidates took 8 labels but did not reduce true-field assignment or primary correctness. Cleaning removes 8 false claims with no true-label change. The graph solver shows no quality gain over production FieldTyping on this form (64/111 v3 primary, no default activation)."
- }
+ },
+ "reproducibleLab": "tools/research/recognition_optimizer/tools/false_candidate_lab.py (rasterize -> production mask/detector via info-loss bridge -> rule -> optional GT match); the bridge keeps raw candidates when MASK_BRIDGE_KEEP_PRINTED_GRAPHICS=1"
 }

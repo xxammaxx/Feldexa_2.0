@@ -2425,7 +2425,9 @@ final class FieldTyping {
           final DisplayRect previous = candidates[current].rect;
           final DisplayRect candidate = candidates[index].rect;
           final double gap = candidate.y - (previous.y + previous.height);
-          if (gap.abs() > _stackRowGapTolerancePt + 1e-9) {
+          if (candidate.y <= previous.y ||
+              gap < -_stackRowGapTolerancePt - 1e-9 ||
+              gap > _stackRowGapTolerancePt + 1e-9) {
             continue;
           }
           if ((candidate.x - previous.x).abs() > config.rowTolerancePt + 1e-9 ||

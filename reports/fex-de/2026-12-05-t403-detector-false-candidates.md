@@ -87,3 +87,27 @@ The 38 false candidates took 8 labels but did not reduce true-field assignment o
 primary correctness. Cleaning removes those 8 false claims with no true-label
 change. The graph solver shows no primary-label gain on this form (64/111), so it
 stays off by default; the detector filter is the effective fix.
+
+
+## Independent review and post-review hardening
+
+Reviewer `fex-det-review` (DeepSeek V4 Flash) returned **PASS**: it reproduced
+24/24 targeted Dart tests and 8/8 Python tests, re-proved the RED/GREEN cycle on
+base `c68b613`, mapped all 38 removed candidates to v3 non-fields, and confirmed
+the scorer/GT were untouched. Findings:
+
+- Medium: the documented residual risk (narrow rotated/preprinted field on a
+  non-framed surface) remains a holdout question, not a code change.
+- Medium: cross-form lab evidence was not reproducible from the commit. Fixed
+  with `tools/research/recognition_optimizer/tools/false_candidate_lab.py`,
+  which drives the production bridge and evaluator; the bridge keeps raw
+  candidates when `MASK_BRIDGE_KEEP_PRINTED_GRAPHICS=1`.
+- Low: native/gridCell/bottomCaption exemptions lacked a Dart case; a native
+  field test was added.
+- Low: the stacked rule could in principle chain to a row immediately above the
+  head; the row gap is now forward-only.
+- Low: no intervening-caption band test; the code path stays covered
+  indirectly and is accepted.
+
+Verified again after the fixes: 25/25 targeted Dart tests (5 filter, 3 stacked,
+17 detector), Python 8/8, `dart analyze` clean on the changed product files.

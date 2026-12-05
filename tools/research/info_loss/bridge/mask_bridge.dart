@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -13,8 +12,10 @@ import 'package:feldexa_recognition/src/text_mask.dart';
 /// code.
 Future<void> main(List<String> args) async {
   if (args.length != 9) {
-    stderr.writeln('usage: mask_bridge rgba width height pageWidthPt '
-        'pageHeightPt pageIndex outTextMask.pgm outFieldMask.pgm outFields.json');
+    stderr.writeln(
+      'usage: mask_bridge rgba width height pageWidthPt '
+      'pageHeightPt pageIndex outTextMask.pgm outFieldMask.pgm outFields.json',
+    );
     exit(2);
   }
   final path = args[0];
@@ -41,35 +42,58 @@ Future<void> main(List<String> args) async {
     pageHeightPt: pageHeightPt,
     pageIndex: pageIndex,
   );
-  final detection = FormFieldDetector.detect(mask);
-  final text = TextMaskBuilder.build(rgba: rgba, mask: mask, fields: detection.fields);
+  // Lab control: keep raw candidates when the caller measures the
+  // printed-graphic rule itself. Production uses the default configuration.
+  final bool keepPrintedGraphics =
+      Platform.environment['MASK_BRIDGE_KEEP_PRINTED_GRAPHICS'] == '1';
+  final detection = FormFieldDetector.detect(
+    mask,
+    config: keepPrintedGraphics
+        ? const FormFieldDetectorConfig(rejectPrintedGraphicCandidates: false)
+        : FormFieldDetectorConfig.production,
+  );
+  final text = TextMaskBuilder.build(
+    rgba: rgba,
+    mask: mask,
+    fields: detection.fields,
+  );
 
   await _writePgm(textOut, text.widthPx, text.heightPx, text.grayBytes);
   await _writePgm(fieldOut, mask.widthPx, mask.heightPx, mask.pixels);
-  await File(fieldsJson).writeAsString(const JsonEncoder.withIndent(' ').convert({
-    'pageIndex': detection.pageIndex,
-    'pageSizePt': {'width': detection.pageWidthPt, 'height': detection.pageHeightPt},
-    'reason': detection.reason.name,
-    'pageUncertain': detection.pageUncertain,
-    'mask': {
-      'evidence': mask.assessment.evidence.name,
-      'reason': mask.assessment.reason.name,
-      'maskPixels': mask.fieldPixelCount,
-      'backgroundSource': mask.assessment.backgroundSource.name,
-    },
-    'maskedFieldCount': text.maskedFieldCount,
-    'maskedPixelCount': text.maskedPixelCount,
-    'inventoryFingerprint': text.inventoryFingerprint,
-    'contrastLow': text.contrastLowBound,
-    'contrastHigh': text.contrastHighBound,
-    'contrastStretched': text.contrastStretched,
-    'invertedAreaCount': text.invertedAreaCount,
-    'darkTileCount': text.darkTileCount,
-    'fields': [for (final f in detection.fields) f.toJson()],
-  }));
+  await File(fieldsJson).writeAsString(
+    const JsonEncoder.withIndent(' ').convert({
+      'pageIndex': detection.pageIndex,
+      'pageSizePt': {
+        'width': detection.pageWidthPt,
+        'height': detection.pageHeightPt,
+      },
+      'reason': detection.reason.name,
+      'pageUncertain': detection.pageUncertain,
+      'mask': {
+        'evidence': mask.assessment.evidence.name,
+        'reason': mask.assessment.reason.name,
+        'maskPixels': mask.fieldPixelCount,
+        'backgroundSource': mask.assessment.backgroundSource.name,
+      },
+      'maskedFieldCount': text.maskedFieldCount,
+      'maskedPixelCount': text.maskedPixelCount,
+      'inventoryFingerprint': text.inventoryFingerprint,
+      'contrastLow': text.contrastLowBound,
+      'contrastHigh': text.contrastHighBound,
+      'contrastStretched': text.contrastStretched,
+      'invertedAreaCount': text.invertedAreaCount,
+      'darkTileCount': text.darkTileCount,
+      'fields': [for (final f in detection.fields) f.toJson()],
+    }),
+  );
 }
 
-Future<void> _writePgm(String path, int width, int height, Uint8List pixels) async {
+Future<void> _writePgm(
+  String path,
+  int width,
+  int height,
+  Uint8List pixels,
+) async {
   final header = ascii.encode('P5\n$width $height\n255\n');
   final sink = File(path).openWrite();
   sink.add(header);

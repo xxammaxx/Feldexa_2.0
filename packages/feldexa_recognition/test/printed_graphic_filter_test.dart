@@ -11,6 +11,8 @@ library;
 
 import 'package:feldexa_recognition/src/form_field_detector.dart';
 import 'package:feldexa_recognition/src/form_field_mask.dart';
+import 'package:feldexa_recognition/src/geometry_detector.dart'
+    show DisplayRect;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/synthetic_form_page.dart';
@@ -58,6 +60,27 @@ void main() {
     final FormFieldDetection detection = _detect(page);
     expect(detection.fields, hasLength(1));
     expect(detection.fields.single.kind, FormFieldKind.checkbox);
+  });
+
+  test('a native PDF field survives even when narrow and tall', () {
+    final SyntheticFormPage page = _page();
+    final FormFieldMask mask = FormFieldMaskBuilder.build(
+      rgba: page.rgba,
+      widthPx: page.widthPx,
+      heightPx: page.heightPx,
+      pageWidthPt: page.pageWidthPt,
+      pageHeightPt: page.pageHeightPt,
+      pageIndex: 0,
+    );
+    final FormFieldDetection detection = FormFieldDetector.detect(
+      mask,
+      nativePdfFields: <DisplayRect>[
+        DisplayRect(x: 100, y: 100, width: 10, height: 40),
+      ],
+    );
+    expect(detection.fields, hasLength(1));
+    expect(detection.fields.single.kind, FormFieldKind.text);
+    expect(detection.fields.single.evidence, FormFieldCandidateEvidence.native);
   });
 
   test('a printed symbol counter is dropped', () {
