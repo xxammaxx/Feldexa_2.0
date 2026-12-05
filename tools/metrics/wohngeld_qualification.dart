@@ -11,7 +11,9 @@
 //   * coverage: every page analyzed, no analysis failure, suggestion count;
 //   * labels: how many suggestions carry a label and how many of those match a
 //     real text-layer line near the field (independent of the production
-//     lexicon);
+//     lexicon). The default association accepts the legacy nearest-line match
+//     and otherwise the field's row/column caption block; the legacy
+//     nearest-line-only metric stays reproducible with --legacy-label-match;
 //   * types: strong label-type expectations (date/number/signature/checkbox)
 //     versus the proposed type;
 //   * checkboxes: vector-square recall and precision at IoU >= 0.5;
@@ -96,11 +98,16 @@ Future<void> main(List<String> arguments) async {
 
   try {
     final Map<String, Object?> run = _readJsonObject(options.run);
-    final List<_SourceLine> sourceLines = _readTextLayer(options.pdf);
+    final _TextLayer textLayer = _readTextLayer(options.pdf);
     final List<_Box> checkboxGroundTruth = _readCheckboxGroundTruth(
       options.checkboxGroundTruth,
     );
-    final _Report report = _score(run, sourceLines, checkboxGroundTruth);
+    final _Report report = _score(
+      run,
+      textLayer,
+      checkboxGroundTruth,
+      legacyLabelMatch: options.legacyLabelMatch,
+    );
     File(options.output).writeAsStringSync(
       '${const JsonEncoder.withIndent('  ').convert(report.toJson())}\n',
     );
@@ -127,9 +134,11 @@ Future<void> main(List<String> arguments) async {
 
 _Report _score(
   Map<String, Object?> run,
-  List<_SourceLine> sourceLines,
-  List<_Box> checkboxGroundTruth,
-) {
+  _TextLayer textLayer,
+  List<_Box> checkboxGroundTruth, {
+  bool legacyLabelMatch = false,
+}) {
+  final List<_SourceLine> sourceLines = textLayer.lines;
   final List<String> failures = <String>[];
   final List<String> violations = <String>[];
 
@@ -210,7 +219,12 @@ _Report _score(
     final String? label = suggestion.labelText;
     final _LabelMatch match = label == null
         ? _LabelMatch.notLabeled
-        : _matchLabel(suggestion, label, sourceLines);
+        : _matchLabel(
+            suggestion,
+            label,
+            textLayer,
+            legacyLabelMatch: legacyLabelMatch,
+          );
     labelMatches.add(match);
     switch (match) {
       case _LabelMatch.matched:
@@ -454,6 +468,32 @@ enum _LabelMatch { matched, mismatched, noSource, notLabeled }
 _LabelMatch _matchLabel(
   _Suggestion suggestion,
   String label,
+  _TextLayer textLayer, {
+  bool legacyLabelMatch = false,
+}) {
+  final _LabelMatch nearest = _nearestLineMatch(
+    suggestion,
+    label,
+    textLayer.lines,
+  );
+  if (nearest == _LabelMatch.matched || legacyLabelMatch) {
+    return nearest;
+  }
+  final List<_SourceLine>? block = _captionBlock(suggestion, textLayer);
+  if (block == null || block.isEmpty) {
+    return nearest;
+  }
+  final String caption = _normalizeCaption(_captionBlockText(block));
+  final String folded = _normalizeCaption(label);
+  if (caption.isNotEmpty && folded.isNotEmpty && caption == folded) {
+    return _LabelMatch.matched;
+  }
+  return nearest;
+}
+
+_LabelMatch _nearestLineMatch(
+  _Suggestion suggestion,
+  String label,
   List<_SourceLine> lines,
 ) {
   final String folded = _fold(label).trim();
@@ -533,6 +573,315 @@ double _labelDistance(_Box field, _SourceLine line) {
     math.max(field.y0 - line.y1, line.y0 - field.y1),
   );
   return math.sqrt(dx * dx + dy * dy);
+}
+
+// Caption-block association. The legacy rule compares the product label with
+// the single Euclidean-nearest text line. On forms with stacked column
+// headers, same-row option words and inline captions, that nearest line is
+// often a value, a unit or another field's option. The fallback below selects
+// the field's own caption block by row/column geometry and compares it with the
+// product label. It only ever upgrades a legacy mismatch; every legacy match
+// stays a match, so the correction cannot widen acceptance beyond a real
+// caption block.
+List<_SourceLine>? _captionBlock(_Suggestion suggestion, _TextLayer textLayer) {
+  final _Box field = suggestion.box;
+  final int page = suggestion.pageIndex;
+  final List<_SourceLine> lines = textLayer.lines
+      .where((_SourceLine line) => line.page == page)
+      .toList(growable: false);
+  final double pageWidth = textLayer.pageWidths[page] ?? 0;
+
+  if (suggestion.proposedType == 'checkbox') {
+    final List<_SourceLine> row = lines
+        .where((_SourceLine line) => _sameRow(field, line))
+        .toList();
+    final List<_SourceLine> right = row
+        .where(
+          (_SourceLine line) =>
+              line.x0 >= field.x1 - 2 &&
+              !_isGroupHeading(line, pageWidth) &&
+              !_isNonOptionValueLine(line),
+        )
+        .toList();
+    if (right.isNotEmpty) {
+      right.sort(
+        (_SourceLine a, _SourceLine b) =>
+            (a.x0 - field.x1).compareTo(b.x0 - field.x1),
+      );
+      return <_SourceLine>[right.first];
+    }
+    final List<_SourceLine> left = row
+        .where(
+          (_SourceLine line) =>
+              line.x1 <= field.x0 + 2 &&
+              !_isGroupHeading(line, pageWidth) &&
+              !_isNonOptionValueLine(line),
+        )
+        .toList();
+    if (left.isNotEmpty) {
+      left.sort((_SourceLine a, _SourceLine b) => b.x1.compareTo(a.x1));
+      return <_SourceLine>[left.first];
+    }
+    return null;
+  }
+
+  final List<_SourceLine> inline = lines
+      .where(
+        (_SourceLine line) =>
+            _inside(field, line) &&
+            !_isValueLine(line) &&
+            !_isGroupHeading(line, pageWidth),
+      )
+      .toList();
+  if (inline.isNotEmpty) {
+    inline.sort(
+      (_SourceLine a, _SourceLine b) =>
+          _overlapArea(field, b).compareTo(_overlapArea(field, a)),
+    );
+    return _buildInlineStack(inline.first, inline, pageWidth);
+  }
+
+  final List<_SourceLine> above = lines
+      .where(
+        (_SourceLine line) =>
+            _aboveAligned(field, line) &&
+            !_isGroupHeading(line, pageWidth) &&
+            !_isValueLine(line),
+      )
+      .toList();
+  if (above.isNotEmpty) {
+    above.sort(
+      (_SourceLine a, _SourceLine b) =>
+          _verticalGap(field, a).compareTo(_verticalGap(field, b)),
+    );
+    if (_verticalGap(field, above.first) <= 140) {
+      return _buildStackUp(above.first, lines, pageWidth);
+    }
+  }
+
+  final List<_SourceLine> left = lines
+      .where(
+        (_SourceLine line) =>
+            _leftAligned(field, line) &&
+            !_isValueLine(line) &&
+            !_isGroupHeading(line, pageWidth),
+      )
+      .toList();
+  if (left.isNotEmpty) {
+    left.sort((_SourceLine a, _SourceLine b) => b.x1.compareTo(a.x1));
+    return _buildLeftStack(left.first, left, pageWidth);
+  }
+  return null;
+}
+
+List<_SourceLine> _buildInlineStack(
+  _SourceLine anchor,
+  List<_SourceLine> inline,
+  double pageWidth,
+) {
+  final List<_SourceLine> stack = <_SourceLine>[anchor];
+  _SourceLine current = anchor;
+  while (true) {
+    final List<_SourceLine> next = inline
+        .where(
+          (_SourceLine line) =>
+              !stack.contains(line) &&
+              (line.y0 - current.y1).abs() <= 6 &&
+              line.x1 >= current.x0 - 4 &&
+              line.x0 <= current.x1 + 4 &&
+              !_isGroupHeading(line, pageWidth) &&
+              !_isValueLine(line),
+        )
+        .toList();
+    if (next.isEmpty) {
+      break;
+    }
+    next.sort(
+      (_SourceLine a, _SourceLine b) =>
+          (a.y0 - current.y1).abs().compareTo((b.y0 - current.y1).abs()),
+    );
+    current = next.first;
+    stack.add(current);
+  }
+  return stack;
+}
+
+List<_SourceLine> _buildStackUp(
+  _SourceLine anchor,
+  List<_SourceLine> lines,
+  double pageWidth,
+) {
+  final List<_SourceLine> stack = <_SourceLine>[anchor];
+  _SourceLine current = anchor;
+  while (true) {
+    final List<_SourceLine> next = lines
+        .where(
+          (_SourceLine line) =>
+              !stack.contains(line) &&
+              line.y1 <= current.y0 + 4 &&
+              current.y0 - line.y1 >= 0 &&
+              current.y0 - line.y1 <= 12 &&
+              line.x1 >= current.x0 - 4 &&
+              line.x0 <= current.x1 + 4 &&
+              !_isGroupHeading(line, pageWidth) &&
+              !_isValueLine(line),
+        )
+        .toList();
+    if (next.isEmpty) {
+      break;
+    }
+    next.sort(
+      (_SourceLine a, _SourceLine b) =>
+          (current.y0 - a.y1).compareTo(current.y0 - b.y1),
+    );
+    current = next.first;
+    stack.add(current);
+  }
+  return stack;
+}
+
+List<_SourceLine> _buildLeftStack(
+  _SourceLine anchor,
+  List<_SourceLine> left,
+  double pageWidth,
+) {
+  final List<_SourceLine> stack = <_SourceLine>[anchor];
+  _SourceLine current = anchor;
+  while (true) {
+    final List<_SourceLine> next = left
+        .where(
+          (_SourceLine line) =>
+              !stack.contains(line) &&
+              line.y1 <= current.y0 + 4 &&
+              current.y0 - line.y1 >= 0 &&
+              current.y0 - line.y1 <= 8 &&
+              line.x1 >= current.x0 - 4 &&
+              line.x0 <= current.x1 + 4 &&
+              !_isGroupHeading(line, pageWidth) &&
+              !_isValueLine(line),
+        )
+        .toList();
+    if (next.isEmpty) {
+      break;
+    }
+    next.sort(
+      (_SourceLine a, _SourceLine b) =>
+          (current.y0 - a.y1).compareTo(current.y0 - b.y1),
+    );
+    current = next.first;
+    stack.add(current);
+  }
+  return stack;
+}
+
+String _captionBlockText(List<_SourceLine> block) {
+  final List<_SourceLine> sorted = <_SourceLine>[...block]
+    ..sort((_SourceLine a, _SourceLine b) {
+      final int byY = a.y0.compareTo(b.y0);
+      return byY != 0 ? byY : a.x0.compareTo(b.x0);
+    });
+  final List<String> parts = <String>[];
+  for (final _SourceLine line in sorted) {
+    final String text = line.text.trim();
+    if (parts.isNotEmpty && parts.last.endsWith('-')) {
+      parts[parts.length - 1] =
+          parts.last.substring(0, parts.last.length - 1) + text;
+    } else {
+      parts.add(text);
+    }
+  }
+  return parts.join(' ');
+}
+
+String _normalizeCaption(String value) {
+  final String folded = _fold(value);
+  final StringBuffer buffer = StringBuffer();
+  for (final int rune in folded.runes) {
+    if (rune == 0x00AD) {
+      continue; // soft hyphen
+    }
+    if ((rune >= 0xE000 && rune <= 0xF8FF) || rune == 0x2022) {
+      buffer.write(' '); // private-use glyph or bullet
+      continue;
+    }
+    buffer.writeCharCode(rune);
+  }
+  return buffer.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
+}
+
+// A numeric or unit token is never a checkbox option word. Option words such
+// as ja/nein/k.A. stay valid same-row checkbox labels.
+const Set<String> _nonOptionValueTokens = <String>{'m 2', 'm2', 'euro', 'cent'};
+
+bool _isNonOptionValueLine(_SourceLine line) {
+  final String text = _normalizeCaption(line.text);
+  if (text.isEmpty) {
+    return true;
+  }
+  if (_nonOptionValueTokens.contains(text)) {
+    return true;
+  }
+  return RegExp(r'^[0-9 .,;:()\-]+$').hasMatch(text);
+}
+
+const Set<String> _valueTokens = <String>{
+  'ja',
+  'nein',
+  'm 2',
+  'm2',
+  'euro',
+  'cent',
+  'k a',
+  'k.a.',
+  'k.a',
+  '21',
+};
+
+bool _isValueLine(_SourceLine line) {
+  final String text = _normalizeCaption(line.text);
+  if (text.isEmpty || _valueTokens.contains(text)) {
+    return true;
+  }
+  return _isNonOptionValueLine(line);
+}
+
+bool _isGroupHeading(_SourceLine line, double pageWidth) {
+  return pageWidth > 0 && (line.x1 - line.x0) > 0.4 * pageWidth;
+}
+
+bool _inside(_Box field, _SourceLine line) {
+  return line.x1 > field.x0 + 2 &&
+      line.x0 < field.x1 - 2 &&
+      line.y1 > field.y0 + 2 &&
+      line.y0 < field.y1 - 2;
+}
+
+bool _sameRow(_Box field, _SourceLine line) {
+  return line.y1 >= field.y0 - 2 && line.y0 <= field.y1 + 2;
+}
+
+bool _aboveAligned(_Box field, _SourceLine line) {
+  return line.y1 <= field.y0 + 4 &&
+      line.x1 >= field.x0 - 4 &&
+      line.x0 <= field.x1 + 4;
+}
+
+bool _leftAligned(_Box field, _SourceLine line) {
+  return line.x1 <= field.x0 + 4 &&
+      line.y1 >= field.y0 - 4 &&
+      line.y0 <= field.y1 + 4;
+}
+
+double _verticalGap(_Box field, _SourceLine line) {
+  return math.max(0, field.y0 - line.y1);
+}
+
+double _overlapArea(_Box field, _SourceLine line) {
+  final double width =
+      math.min(field.x1, line.x1) - math.max(field.x0, line.x0);
+  final double height =
+      math.min(field.y1, line.y1) - math.max(field.y0, line.y0);
+  return math.max(0, width) * math.max(0, height);
 }
 
 String? _expectedType(_Suggestion suggestion) {
@@ -1387,7 +1736,7 @@ Map<String, Object?> _buildCorrectionEffort(Map<String, Object?> run) {
 // Input readers.
 // ---------------------------------------------------------------------------
 
-List<_SourceLine> _readTextLayer(String pdfPath) {
+_TextLayer _readTextLayer(String pdfPath) {
   final ProcessResult result;
   try {
     result = Process.runSync('pdftotext', <String>[
@@ -1405,12 +1754,14 @@ List<_SourceLine> _readTextLayer(String pdfPath) {
   }
   final String xml = result.stdout as String;
   final List<_SourceLine> lines = <_SourceLine>[];
+  final Map<int, double> pageWidths = <int, double>{};
   final RegExp pagePattern = RegExp(
     r'<page width="([0-9.]+)" height="([0-9.]+)">(.*?)</page>',
     dotAll: true,
   );
   int pageIndex = 0;
   for (final RegExpMatch page in pagePattern.allMatches(xml)) {
+    pageWidths[pageIndex] = double.parse(page.group(1)!);
     final String body = page.group(3)!;
     final RegExp linePattern = RegExp(
       r'<line xMin="([0-9.]+)" yMin="([0-9.]+)" xMax="([0-9.]+)" yMax="([0-9.]+)">(.*?)</line>',
@@ -1441,7 +1792,7 @@ List<_SourceLine> _readTextLayer(String pdfPath) {
   if (lines.isEmpty) {
     throw const _InputError('the PDF text layer is empty');
   }
-  return lines;
+  return _TextLayer(lines, pageWidths);
 }
 
 List<_Box> _readCheckboxGroundTruth(String path) {
@@ -1549,6 +1900,7 @@ final class _Options {
     required this.output,
     required this.markdown,
     required this.help,
+    this.legacyLabelMatch = false,
   });
 
   final String run;
@@ -1557,6 +1909,7 @@ final class _Options {
   final String output;
   final String? markdown;
   final bool help;
+  final bool legacyLabelMatch;
 
   static _Options parse(List<String> arguments) {
     String? run;
@@ -1565,6 +1918,7 @@ final class _Options {
     String? output;
     String? markdown;
     bool help = false;
+    bool legacyLabelMatch = false;
     for (int index = 0; index < arguments.length; index++) {
       final String argument = arguments[index];
       String next() {
@@ -1585,6 +1939,8 @@ final class _Options {
           output = next();
         case '--markdown':
           markdown = next();
+        case '--legacy-label-match':
+          legacyLabelMatch = true;
         case '-h':
         case '--help':
           help = true;
@@ -1614,6 +1970,7 @@ final class _Options {
       output: output,
       markdown: markdown,
       help: false,
+      legacyLabelMatch: legacyLabelMatch,
     );
   }
 }
@@ -1694,6 +2051,13 @@ final class _SourceLine {
   final double x1;
   final double y1;
   final String text;
+}
+
+final class _TextLayer {
+  const _TextLayer(this.lines, this.pageWidths);
+
+  final List<_SourceLine> lines;
+  final Map<int, double> pageWidths;
 }
 
 final class _CheckboxBreakdown {
@@ -1987,7 +2351,9 @@ const String _usage = '''
 Usage: dart run tools/metrics/wohngeld_qualification.dart \\
   --run <wohngeld-run.json> --pdf <Wohngeldantrag.pdf> \\
   --checkbox-gt <checkbox-gt.json> --output <report.json> \\
-  [--markdown <report.md>]
+  [--markdown <report.md>] [--legacy-label-match]
+
+  --legacy-label-match  Reproduce the pre-fix nearest-line-only label metric.
 
 Exit codes: 0 PASS, 1 FAIL, 2 usage or unreadable input.
 ''';

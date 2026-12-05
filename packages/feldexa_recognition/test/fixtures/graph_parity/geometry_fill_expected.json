@@ -1,0 +1,141 @@
+{
+ "labels": {
+  "s1": "Betrag",
+  "s2": "Monatlicher Betrag",
+  "s3": null,
+  "s4": "Andere Bezeichnung",
+  "s5": null,
+  "s6": null
+ },
+ "filled": {
+  "s1": "Monatlicher Betrag in Euro",
+  "s2": "Monatlicher Betrag in Euro",
+  "s3": null,
+  "s4": "Andere Bezeichnung",
+  "s5": "Monatlicher Betrag in Euro",
+  "s6": null
+ },
+ "stats": {
+  "mode": "fill",
+  "changed": 3,
+  "changes": [
+   {
+    "fieldId": "s1",
+    "previous": "Betrag",
+    "label": "Monatlicher Betrag in Euro",
+    "lines": 2,
+    "cellWidthPt": 120
+   },
+   {
+    "fieldId": "s2",
+    "previous": "Monatlicher Betrag",
+    "label": "Monatlicher Betrag in Euro",
+    "lines": 2,
+    "cellWidthPt": 120
+   },
+   {
+    "fieldId": "s5",
+    "previous": null,
+    "label": "Monatlicher Betrag in Euro",
+    "lines": 2,
+    "cellWidthPt": 120
+   }
+  ]
+ },
+ "cells": [
+  {
+   "x": 100,
+   "y": 200,
+   "width": 120,
+   "height": 30,
+   "measuredSides": 4
+  },
+  {
+   "x": 260,
+   "y": 200,
+   "width": 80,
+   "height": 30,
+   "measuredSides": 2
+  }
+ ],
+ "observations": [
+  {
+   "id": "p01-line-001",
+   "pageIndex": 0,
+   "text": "Monatlicher",
+   "box": {
+    "x": 112,
+    "y": 150,
+    "width": 80,
+    "height": 10
+   },
+   "confidence": 1.0,
+   "source": "pdf-text-layer"
+  },
+  {
+   "id": "p01-line-002",
+   "pageIndex": 0,
+   "text": "Betrag in Euro",
+   "box": {
+    "x": 110,
+    "y": 163,
+    "width": 110,
+    "height": 10
+   },
+   "confidence": 1.0,
+   "source": "pdf-text-layer"
+  },
+  {
+   "id": "p01-line-003",
+   "pageIndex": 0,
+   "text": "(in Euro)",
+   "box": {
+    "x": 120,
+    "y": 176,
+    "width": 60,
+    "height": 8
+   },
+   "confidence": 1.0,
+   "source": "pdf-text-layer"
+  },
+  {
+   "id": "p01-line-004",
+   "pageIndex": 0,
+   "text": "Eine sehr breite Abschnittsueberschrift ueber alles",
+   "box": {
+    "x": 40,
+    "y": 120,
+    "width": 300,
+    "height": 12
+   },
+   "confidence": 1.0,
+   "source": "pdf-text-layer"
+  },
+  {
+   "id": "p01-line-005",
+   "pageIndex": 0,
+   "text": "ja",
+   "box": {
+    "x": 110,
+    "y": 188,
+    "width": 20,
+    "height": 8
+   },
+   "confidence": 1.0,
+   "source": "pdf-text-layer"
+  },
+  {
+   "id": "p01-line-006",
+   "pageIndex": 0,
+   "text": "Pflegegrad",
+   "box": {
+    "x": 268,
+    "y": 150,
+    "width": 70,
+    "height": 10
+   },
+   "confidence": 1.0,
+   "source": "pdf-text-layer"
+  }
+ ]
+}

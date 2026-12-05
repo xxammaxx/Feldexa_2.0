@@ -1,0 +1,62 @@
+{
+ "task": "FEX-DE-10F2",
+ "date": "2026-12-05",
+ "worktree": "worktrees/fex-de-graph-port",
+ "branch": "fex-de-graph-port",
+ "base": "1baae77",
+ "model": "deepseek/deepseek-v4-flash",
+ "reference": {
+  "graph": "rec-opt-graph@9131357",
+  "combined": "rec-opt-combined2@879db69"
+ },
+ "deliverables": {
+  "module": "packages/feldexa_recognition/lib/src/graph_assignment.dart",
+  "flag": "FieldTypingConfig.graphAssignment default false",
+  "geometry": "GraphGeometryHeaderFill gated on measuredSides>=3",
+  "tests": "packages/feldexa_recognition/test/graph_assignment_parity_test.dart",
+  "fixtures": "packages/feldexa_recognition/test/fixtures/graph_parity"
+ },
+ "parity": {
+  "t403": {
+   "boxes": 337,
+   "assigned": 265,
+   "ambiguous": 38,
+   "unresolved": 34,
+   "semantic": "337/337",
+   "cost": "337/337"
+  },
+  "corpusB": {
+   "boxes": 333,
+   "assigned": 258,
+   "ambiguous": 39,
+   "unresolved": 36,
+   "semantic": "333/333",
+   "cost": "333/333"
+  }
+ },
+ "geometry": {
+  "cells": 424,
+  "accepted": 12,
+  "rejected": 9,
+  "minCellSides": 3
+ },
+ "gates": {
+  "targeted": "6/6",
+  "recognition": "614/614",
+  "format": "clean",
+  "analyze": "clean (module, field_typing, test)"
+ },
+ "red": [
+  "t403: Python graph parity on 337 boxes",
+  "corpus_b: Python graph parity on 333 boxes",
+  "real corpus geometry: 424 vector cells, 12 accepted / 9 rejected"
+ ],
+ "green": 6,
+ "gaps": [
+  "product cutover opt-in only",
+  "native vector-cell adapter",
+  "textnorm E separate",
+  "Hungarian not scipy LAPJV",
+  "typing unchanged"
+ ]
+}

@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "task": "FEX-DE-10F1",
+  "kind": "independent-review",
+  "date": "2026-12-05",
+  "reviewer": {
+    "role": "independent read-only reviewer",
+    "modelPolicy": "deepseek/deepseek-v4-flash only; ZAI not used"
+  },
+  "candidate": {
+    "commit": "bbd454f85d87ac25a36ba5d51cd51ae21bc25128",
+    "branch": "fex-de-textnorm-port",
+    "worktree": "worktrees/fex-de-textnorm-port"
+  },
+  "base": {
+    "commit": "1baae77ac6a1a8221efcc5dbf2708b0dcef70dba",
+    "mergeBase": "1baae77ac6a1a8221efcc5dbf2708b0dcef70dba"
+  },
+  "verdict": "PASS",
+  "mergeRecommendation": "MERGE",
+  "severityCounts": {
+    "P1": 0,
+    "P2": 0,
+    "P3": 5
+  },
+  "diff": {
+    "files": 3,
+    "insertions": 785,
+    "deletions": 1,
+    "filesList": [
+      {
+        "path": "packages/feldexa_recognition/lib/src/controlled_option_normalization.dart",
+        "insertions": 395,
+        "deletions": 0,
+        "sha256": "c4602f77bd2448d2ffb00a0fd8fe3df88080507382732f14c165ce8f29cc9b94"
+      },
+      {
+        "path": "packages/feldexa_recognition/lib/src/field_typing.dart",
+        "insertions": 81,
+        "deletions": 1,
+        "sha256": "1bc3f7cd39dc6a3256ed3a0fc49dfe8b10a62b2d1e9fc7c3c8e8d7ac8cf6b378"
+      },
+      {
+        "path": "packages/feldexa_recognition/test/controlled_option_normalization_test.dart",
+        "insertions": 309,
+        "deletions": 0,
+        "sha256": "2b7f2333e94e3421b9eebe081169e3baeab883a901baa16058e137de754201ff"
+      }
+    ],
+    "diffCheck": "clean"
+  },
+  "requirements": {
+    "newControlledOptionModule": true,
+    "fieldAssignmentRawLabelText": true,
+    "labelObservationRawText": "pre-existing at base, retained; not introduced by this commit",
+    "postPassOrderIndependent": true,
+    "rawRetained": "yes at ControlledOptionResult.rawText and LabelObservation.rawText; FieldAssignment.rawLabelText is pre-controlled but post-glyph normalization",
+    "noSecondOcrPath": true,
+    "noEvidenceKeyChange": true,
+    "noFormVocabulary": true,
+    "checkboxOnly": true,
+    "smallSquare3To24PtAspectAtMost2": true,
+    "sameRowNeighbour4Pt160Pt": true,
+    "bothGeometryAndNeighbourRequired": true,
+    "lexicalNoDigitAtMost2TokensAtMost8Chars": true,
+    "targetClosedToJa": true,
+    "typeCueConfidenceUnchangedBeyondLabel": true,
+    "suggestionSchemaUnchanged": true
+  },
+  "tests": {
+    "focused": {
+      "passed": 14,
+      "total": 14
+    },
+    "positiveRuleCases": 5,
+    "negativeGateCases": 5,
+    "typingIntegrationCases": 4,
+    "rawLabelTextAssertions": [
+      "ia",
+      "ija",
+      "standalone ia"
+    ]
+  },
+  "redEvidence": {
+    "committedTestsAtBase": "compile-RED only (module and field absent)",
+    "independentBehavioralProbe": {
+      "method": "detached worktree at 1baae77, host-VM Flutter test, same synthetic pair and real fixture geometry, pre-change typing API only",
+      "results": [
+        {
+          "case": "Wohngeld s_p0_0028 ia",
+          "baseLabelText": "ia",
+          "desired": "ja",
+          "red": true
+        },
+        {
+          "case": "T403 ija",
+          "baseLabelText": "ija",
+          "desired": "ja",
+          "red": true
+        },
+        {
+          "case": "T403 Jja",
+          "baseLabelText": "ja",
+          "desired": "ja",
+          "red": false,
+          "note": "already normalized by normalizeLabelText at base; label_observation_test.dart:25"
+        }
+      ]
+    }
+  },
+  "gates": {
+    "focusedTests": {
+      "passed": 14,
+      "total": 14,
+      "exit": 0
+    },
+    "recognition": {
+      "passed": 622,
+      "total": 622,
+      "exit": 0
+    },
+    "application": {
+      "passed": 224,
+      "total": 224,
+      "exit": 0
+    },
+    "guards": {
+      "passed": 19,
+      "total": 19,
+      "exit": 0
+    },
+    "analyzerChangedFiles": {
+      "command": "dart analyze --format=machine <3 changed files>",
+      "exit": 0,
+      "diagnostics": 0
+    },
+    "analyzerWholeRepo": {
+      "command": "flutter analyze --no-pub",
+      "status": "NOT_COMPLETED_ENVIRONMENT",
+      "detail": "flutter analyze did not complete under host load average 22-32 on 4 CPUs; dart analyze over all packages and over the three changed files exited 0 with no diagnostics"
+    },
+    "format": {
+      "command": "dart format --output=none --set-exit-if-changed .",
+      "files": 428,
+      "changed": 0,
+      "exit": 0
+    },
+    "diffCheck": {
+      "command": "git diff --check 1baae77 HEAD",
+      "exit": 0
+    },
+    "analyzerAllPackages": {
+      "command": "dart analyze --format=machine packages",
+      "exit": 0,
+      "diagnostics": 0
+    }
+  },
+  "schemaConsumers": {
+    "suggestionMapUnchanged": true,
+    "rawLabelTextInSuggestionMap": false,
+    "rawLabelTextInFieldAssignmentToJson": true,
+    "rawLabelTextConsumersFound": 0,
+    "suggestionSchemaFilesChanged": false
+  },
+  "findings": [
+    {
+      "id": "P3-1",
+      "title": "rawLabelText is post-glyph normalization, not the raw OCR line",
+      "detail": "For ia/ija rawLabelText equals the OCR spelling; for Jja it is ja because label.text was already cleaned. True raw OCR remains only in LabelObservation.rawText. The Jja integration test does not assert FieldAssignment.rawLabelText == 'Jja'.",
+      "files": [
+        "packages/feldexa_recognition/lib/src/field_typing.dart:3236",
+        "packages/feldexa_recognition/lib/src/label_observation.dart:50"
+      ]
+    },
+    {
+      "id": "P3-2",
+      "title": "Jja/glyph branch mostly redundant in production",
+      "detail": "normalizeLabelText already strips the reviewed glyph prefixes when the remainder is a known option, so Jja -> ja at base. The new glyph branch adds production behavior mainly for the lowercase j fallback and direct API callers. The Jja integration test is not a behavioral RED.",
+      "files": [
+        "packages/feldexa_recognition/lib/src/controlled_option_normalization.dart:58",
+        "packages/feldexa_recognition/lib/src/label_observation.dart:166"
+      ]
+    },
+    {
+      "id": "P3-3",
+      "title": "Over-normalization surface slightly wider than literal forms",
+      "detail": "Fold-based confusion matching maps punctuation/space/case variants such as i.a., i-a, i a, IA to ja. Private-use removal is position-independent. The neighbour itself is not required to be a small square. All paths still require checkbox + small square + same-row checkbox neighbour and always target ja.",
+      "files": [
+        "packages/feldexa_recognition/lib/src/controlled_option_normalization.dart:270",
+        "packages/feldexa_recognition/lib/src/controlled_option_normalization.dart:209"
+      ]
+    },
+    {
+      "id": "P3-4",
+      "title": "Glyph vocabulary duplicated",
+      "detail": "_glyphPrefixes restates the private _checkboxGlyphs set and adds j; j/J entries are redundant with the lowercase j fallback. Drift risk if the label normalizer changes.",
+      "files": [
+        "packages/feldexa_recognition/lib/src/controlled_option_normalization.dart:58",
+        "packages/feldexa_recognition/lib/src/label_observation.dart:132"
+      ]
+    },
+    {
+      "id": "P3-5",
+      "title": "Coverage gaps around new pass",
+      "detail": "No test for aspect >2 inside the size window, the 4 pt/160 pt boundary, reversed candidate order through the new pass, or explicit type/cue/confidence invariance.",
+      "files": [
+        "packages/feldexa_recognition/test/controlled_option_normalization_test.dart"
+      ]
+    }
+  ],
+  "risks": {
+    "overNormalization": "low; narrow geometric and lexical gates, fold is the widest part (P3-3)",
+    "mlKitParity": "NOT_RUN; host-VM injected-text tests only, no Android/ML Kit run in this review",
+    "corpusEffect": "NOT_RUN; targets the ia/ija regressions seen in the visual refresh, post-fix metric delta not measured here"
+  },
+  "notRun": [
+    "Android emulator or physical-device ML Kit run",
+    "Real-corpus label-accuracy scoring after the change",
+    "Exact whole-repository `flutter analyze` command (environmental; `dart analyze packages` and changed files were clean)"
+  ],
+  "readOnly": {
+    "productTreeModified": false,
+    "addedFiles": [
+      "reports/recognition-optimizer/FEX-DE-10F1-REVIEW.md",
+      "reports/recognition-optimizer/FEX-DE-10F1-REVIEW.json"
+    ],
+    "baseProbeLocation": "/tmp/fex10f1-base (detached worktree, not committed)"
+  }
+}

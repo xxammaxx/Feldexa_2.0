@@ -225,6 +225,7 @@ library;
 
 import 'dart:math' as math;
 
+import 'controlled_option_normalization.dart';
 import 'document_typography.dart';
 import 'form_field_detector.dart';
 import 'geometry_detector.dart';
@@ -392,6 +393,7 @@ final class FieldAssignment {
     required this.rect,
     required this.proposedType,
     required this.labelText,
+    required this.rawLabelText,
     required this.labelRect,
     required this.labelPosition,
     required this.labelConfidence,
@@ -418,7 +420,17 @@ final class FieldAssignment {
   final String? proposedType;
 
   /// The owned label's trimmed text, or `null` when no label is owned.
+  ///
+  /// For a controlled option normalization this is the normalized label
+  /// (`ja`); [rawLabelText] keeps the pre-normalization observation.
   final String? labelText;
+
+  /// The owned label's text before controlled option normalization, or `null`
+  /// when no label is owned.
+  ///
+  /// Equal to [labelText] when no controlled rule applied. The raw OCR line
+  /// itself is always retained by `LabelObservation.rawText`.
+  final String? rawLabelText;
 
   /// The owned label's rectangle, or `null`.
   final DisplayRect? labelRect;
@@ -454,6 +466,7 @@ final class FieldAssignment {
     'kind': kind.name,
     'proposedType': proposedType,
     'labelText': labelText,
+    'rawLabelText': rawLabelText,
     'labelPosition': labelPosition?.name,
     'labelRect': labelRect == null
         ? null
@@ -470,6 +483,30 @@ final class FieldAssignment {
     'ambiguousLabel': ambiguousLabel,
     'addedCues': addedCues,
   };
+
+  /// Returns this assignment with a controlled option label applied.
+  ///
+  /// [rawLabelText] keeps the pre-normalization text so the raw observation is
+  /// not lost.
+  FieldAssignment _withControlledLabel(String normalizedText) {
+    return FieldAssignment._(
+      id: id,
+      pageIndex: pageIndex,
+      kind: kind,
+      rect: rect,
+      proposedType: proposedType,
+      labelText: normalizedText,
+      rawLabelText: rawLabelText ?? labelText,
+      labelRect: labelRect,
+      labelPosition: labelPosition,
+      labelConfidence: labelConfidence,
+      assignmentConfidence: assignmentConfidence,
+      labelScore: labelScore,
+      labelGapPt: labelGapPt,
+      ambiguousLabel: ambiguousLabel,
+      addedCues: addedCues,
+    );
+  }
 }
 
 /// The deterministic typing result for one page.
@@ -639,8 +676,48 @@ final class FieldTyping {
       pageIndex: pageIndex,
       pageWidthPt: pageWidthPt,
       pageHeightPt: pageHeightPt,
-      fields: fields,
+      fields: _applyControlledOptionNormalization(fields),
     );
+  }
+
+  /// Applies the controlled option normalization to checkbox assignments.
+  ///
+  /// Neighbours come from the original assignment list, never from the
+  /// progressively normalized copy, so the result is independent of input
+  /// order. Only a checkbox assignment whose label passes the narrow
+  /// small-square, same-row option and lexical gates changes.
+  static List<FieldAssignment> _applyControlledOptionNormalization(
+    List<FieldAssignment> fields,
+  ) {
+    final List<FieldAssignment> normalized = List<FieldAssignment>.of(fields);
+    for (int index = 0; index < fields.length; index++) {
+      final FieldAssignment field = fields[index];
+      final String? labelText = field.labelText;
+      if (field.kind != FormFieldKind.checkbox || labelText == null) {
+        continue;
+      }
+      final List<ControlledOptionNeighbour> neighbours =
+          <ControlledOptionNeighbour>[
+            for (int other = 0; other < fields.length; other++)
+              if (other != index &&
+                  fields[other].kind == FormFieldKind.checkbox &&
+                  fields[other].labelText != null)
+                ControlledOptionNeighbour(
+                  label: fields[other].labelText!,
+                  rect: fields[other].rect,
+                ),
+          ];
+      final ControlledOptionResult result = normalizeControlledOption(
+        text: labelText,
+        fieldKind: field.kind,
+        fieldRect: field.rect,
+        sameRowOptions: neighbours,
+      );
+      if (result.changed) {
+        normalized[index] = field._withControlledLabel(result.normalizedText);
+      }
+    }
+    return List<FieldAssignment>.unmodifiable(normalized);
   }
 
   static void _validateObservations(
@@ -3019,6 +3096,7 @@ final class FieldTyping {
       rect: candidate.rect,
       proposedType: null,
       labelText: null,
+      rawLabelText: null,
       labelRect: null,
       labelPosition: null,
       labelConfidence: null,
@@ -3056,6 +3134,7 @@ final class FieldTyping {
             ? 'checkbox'
             : 'date',
         labelText: null,
+        rawLabelText: null,
         labelRect: null,
         labelPosition: null,
         labelConfidence: null,
@@ -3154,6 +3233,7 @@ final class FieldTyping {
       rect: candidate.rect,
       proposedType: proposedType,
       labelText: _displayText(label.text),
+      rawLabelText: _displayText(label.text),
       labelRect: label.rect,
       labelPosition: label.position,
       labelConfidence: label.confidence,
