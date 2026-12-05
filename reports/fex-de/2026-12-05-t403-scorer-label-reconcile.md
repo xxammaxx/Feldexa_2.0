@@ -1,51 +1,69 @@
-# T403 scorer label association — reconcile the 30 nearest-line artifacts
+# T403 scorer label association — reconcile the 30 nearest-line artifacts (v2)
 
 | Field | Value |
 |---|---|
-| Task | reconcile the 30 alleged scorer nearest-line artifacts (FEX-DE-09A follow-up) |
+| Task | reconcile the 30 alleged scorer nearest-line artifacts (FEX-DE-09A/09D follow-up) |
 | Worktree | `worktrees/fex-de-scorer-reconcile`, branch `fex-de-scorer-reconcile`, base `1baae77` |
 | Run | `reports/t403/run-20261204-combined-typefix2` (361 candidates; 201 matched / 105 mismatched / 55 unlabeled) |
-| Scorer | `tools/metrics/wohngeld_qualification.dart` |
+| Scorer | `tools/metrics/wohngeld_qualification.dart` (scorer v2 label association) |
 | Model | `deepseek/deepseek-v4-flash` only; ZAI not used |
 | Change scope | scorer only; no GT, threshold, product prediction or Android change |
+| Review | `reports/fex-de/2026-12-05-scorer-reconcile-REVIEW.md`; conditions applied in this revision |
 
 ## 1. Verdict
 
 The inventory's 30-record `scorer_nearest_line` claim is **confirmed for 29 records and
-refuted for 1** (`s_p5_0010`). The general bug is real: the scorer compares the
+refuted for 1** (`s_p5_0010`). The general bug is real: the scorer compared the
 product label with the single Euclidean-nearest PDF text line. On this form that
 line is often a value, a unit, a same-row option of another field, a diagonal
-token, or a private-use glyph. The fix keeps every legacy match and adds a
-row/column caption-block fallback. It does not recover any of the 56 product
-label/OCR errors or the 2 detector false positives.
+token, or a private-use glyph.
 
-The fix also recovers 10 of the 18 records the inventory attributes to GT defects,
-because the official scorer is GT-independent and those product labels exactly
-match the printed caption block. This is not a GT change. Eight GT-defect records
-remain mismatched (section 5).
+Scorer v2 keeps every legacy match and adds a row/column caption-block fallback.
+It does not recover any of the 56 residual product records, the 8 reference-GT
+records or the 2 detector false positives.
 
-## 2. Old / new metrics
+The review conditions are applied:
 
-Both runs use the same run JSON, PDF, checkbox GT and thresholds. The old metric is
+- the checkbox same-row-right branch now applies the wide-heading filter and a
+  non-option numeric/unit value-token filter (keeps `ja`/`nein`/`k.A.` as valid
+  option words);
+- `_buildInlineStack` and `_buildLeftStack` re-check the same filters on stacked
+  additions;
+- the residual 66 split is corrected to **56 product / 8 reference_gt / 2 detector /
+  0 scorer**;
+- this report states the official and strict owner-facing numbers separately.
+
+## 2. Old / new / strict metrics
+
+Both runs use the same run JSON, PDF, checkbox GT and thresholds. The legacy run is
 byte-identical to the committed official `wohngeld-qualification.json`.
 
-| Metric | Old (nearest line only) | New (caption-block fallback, scorer v2) |
-|---|---:|---:|
-| suggestions | 361 | 361 |
-| labeled | 306 | 306 |
-| label coverage | 0.847645 | 0.847645 |
-| matched | 201 | **240** |
-| mismatched | 105 | **66** |
-| noSource | 0 | 0 |
-| label accuracy | 0.656863 | **0.784314** |
-| verdict | FAIL | FAIL |
+| Metric | Legacy | Scorer v2 official | Scorer v2 strict |
+|---|---:|---:|---:|
+| suggestions | 361 | 361 | 361 |
+| labeled | 306 | 306 | 306 |
+| label coverage | 0.847645 | 0.847645 | 0.847645 |
+| matched | 201 | **240** | **238** |
+| mismatched | 105 | **66** | **68** |
+| noSource | 0 | 0 | 0 |
+| label accuracy | 0.656863 | **0.784314** | **0.777778** |
+| verdict | FAIL | FAIL | FAIL |
 
-The verdict stays FAIL because 0.784 < 0.90. Thresholds, coverage and acceptance
-semantics are unchanged.
+- **Official 240/306 = 0.784314** is the scorer v2 caption-block metric.
+- **Strict 238/306 = 0.777778** removes the 2 matched detector false positives
+  (`s_p4_0016`, `s_p7_0004`) from the numerator only, following the review's
+  owner-facing convention. If both are removed from the denominator too,
+  238/304 = 0.782895. The conservative 90% gap is 12.22 pp.
+- **Legacy 201/306 = 0.656863**, reproducible with `--legacy-label-match`.
+- Correction size: +39 matched, +0.127451 (12.7451 pp), all from the 29 scorer
+  records and 10 inventory-GT records. No product or OCR label changed.
+
+The verdict stays FAIL because both official and strict accuracy are below 0.90.
+Thresholds, coverage and acceptance semantics are unchanged.
 
 Per page (matched / mismatched):
 
-| Page | Old | New |
+| Page | Legacy | v2 official |
 |---|---:|---:|
 | 1 | 24 / 13 | 29 / 8 |
 | 2 | 25 / 42 | 40 / 27 |
@@ -58,7 +76,7 @@ Per page (matched / mismatched):
 
 By type (matched):
 
-| Type | Old | New |
+| Type | Legacy | v2 official |
 |---|---:|---:|
 | text | 10 | 20 |
 | number | 3 | 4 |
@@ -67,21 +85,16 @@ By type (matched):
 | multiline | 23 | 33 |
 | signature | 3 | 3 |
 
-Old report: `reports/fex-de/2026-12-05-t403-scorer-label-reconcile-old.json`.
-New report: `reports/fex-de/2026-12-05-t403-scorer-label-reconcile-new.json`.
-
-The official v2 numerator includes 2 known detector false positives
-(`s_p4_0016`, `s_p7_0004`) that the scorer counts as matched. Removing them from
-the numerator only gives the strict v2 metric: **238 / 306 = 0.777778**
-(77.7778%); coverage stays 306 / 361 = 0.847645. The legacy series
-**201 / 306 = 0.656863** remains historical and is reproducible only with
-`--legacy-label-match`. Do not mix the two series without naming the version.
+Old report: `reports/fex-de/2026-12-05-t403-scorer-label-reconcile-old.json`
+(SHA-256 `29f252e84d75b68eff7b548b50b40dcaf711a69f4041b22e4d56e11e8a10f18d`).
+New report: `reports/fex-de/2026-12-05-t403-scorer-label-reconcile-new.json`
+(SHA-256 `428d1f65eebd95ef1d5cf044af32319445ea1280624476097665348ec4f95434`).
 
 ## 3. The 30 records
 
 All 30 have a product label that matches a printed text line elsewhere; the old
-rule chose another line. The new caption block matches the product label for 29.
-`reference` is the independent 388-field reference (secondary cross-check only).
+rule chose another line. The new caption block matches 29. `reference` is the
+independent 388-field reference (secondary cross-check only).
 
 | Field | Page | Type | Product label | Reference label | Old nearest line | New caption block |
 |---|---|---:|---|---|---|---|
@@ -116,17 +129,17 @@ rule chose another line. The new caption block matches the product label for 29.
 | `s_p4_0052` | p5 | number | 'Monatlicher Betrag (in Euro)' | 'Monatlicher Be / trag (in Euro)' | 'ja' | 'monatlicher betrag (in euro)' |
 | `s_p5_0010` | p6 | number | '(Falls Sie in Untermiete wohnen, geben Sie bitte nur die Quadratmeter der Räume an, die Sie gemietet haben.)' | 'Gesamtfläche des Wohnraums' | 'm 2' | 'gesamtflaeche des wohnraums' |
 
-**Refuted: `s_p5_0010`.** The product label is only the parenthetical instruction
+**Refuted: `s_p5_0010`.** Product label is only the parenthetical instruction
 `(Falls Sie in Untermiete wohnen, geben Sie bitte nur die Quadratmeter der Räume
 an, die Sie gemietet haben.)`. The field's printed primary label is
-`Gesamtfläche des Wohnraums` (reference `p06-numb-001`, IoU 0.609). The inventory's
-`label_gt_corrected` copied the product label, which the task forbids; the printed
-form has two stacked caption lines and the product emitted only the second one.
-The new scorer selects `gesamtflaeche des wohnraums` and therefore keeps the field
-**mismatched**. The inventory records it as product, cause
-`multiline_caption_join`. This is a product label defect, not a scorer artifact.
+`Gesamtfläche des Wohnraums` (reference `p06-numb-001`, IoU 0.609). The inventory
+owner is **product**, cause `multiline_caption_join`; the product emitted only the
+secondary instruction line. The inventory's `label_gt_corrected` copied the product
+label, which the task forbids. Scorer v2 selects `gesamtflaeche des wohnraums` and
+keeps the field **mismatched**. This is a product partial-label defect, not a
+scorer artifact.
 
-## 4. Additional recoveries attributed to GT defects
+## 4. Additional recoveries attributed to inventory GT defects
 
 These 10 records are classified `reference_gt`/`gt_label_defect` by the inventory,
 but their product labels exactly match the printed caption block. The official
@@ -146,36 +159,32 @@ they were mismatched. Recovering them is not a GT change.
 | `s_p2_0051` | p3 | text | 'Wenn ja, wer? (Name, Vorname)' | 'Wenn ja wer Name Vorname Row' | '\uf034' | 'wenn ja, wer? (name, vorname)' |
 | `s_p2_0052` | p3 | multiline | 'Genaue Bezeichnung der Leistungsart' | 'Genaue Bezeichnung der Leistungsart Row' | 'Seite 3 von 8 (MZ)' | 'genaue bezeichnung der leistungsart' |
 
-Reference labels for `s_p1_0012`, `s_p2_0026`, `s_p2_0051` and `s_p2_0052` are
-truncated or carry a row suffix; the PDF text layer has the full printed caption,
-which the product matches. `s_p1_0053` is a tiny checkbox; its own square is the
-`männlich` option, and the reference IoU mapping points at the neighbouring `k.A.`
-square.
+Wording qualified against reference v2: several reference labels equal the product
+after normalization (`s_p0_0009`, `s_p1_0015`, `s_p1_0031`, `s_p2_0018`,
+`s_p2_0027`), and `s_p1_0053` was fixed by reference v2. The recovered count is
+still 10 inventory-GT records; the label is the printed caption, not a copied
+product prediction.
 
-## 5. Remaining mismatches and residual uncertainty
+## 5. Corrected residual split
 
-After the fix, 66 mismatches remain:
+After scorer v2, 66 mismatches remain:
 
-| Inventory owner / cause | Remaining |
-|---|---:|
-| product / OCR corruption | 21 |
-| product / multiline caption join | 12 |
-| product / cross-field label | 8 |
-| product / checkbox option ownership | 6 |
-| product / table column header | 6 |
-| product / group heading | 3 |
-| reference GT / GT defect | 8 |
-| detector / spurious candidate | 2 |
-| scorer / nearest line | 0 |
-| total | 66 |
+| Actual owner | Count | IDs / breakdown |
+|---|---:|---|
+| product | **56** | 21 OCR, 12 multiline join, 8 cross-field, 6 checkbox ownership, 6 table header, 3 group heading |
+| reference_gt | **8** | `s_p1_0020`, `s_p1_0040`, `s_p1_0042`, `s_p1_0046`, `s_p1_0048`, `s_p1_0051`, `s_p1_0073`, `s_p6_0019` |
+| detector | **2** | `s_p2_0033`, `s_p5_0027` |
+| scorer | **0** | — |
+| total | **66** | |
 
-`s_p5_0010` is one of the 56 product records (cause `multiline_caption_join`);
-the 2 detector records are `s_p2_0033` and `s_p5_0027`; no residual mismatch is
-attributable to the scorer.
+`s_p5_0010` is in the product bucket (partial caption). `s_p2_0033` is a detector
+false positive. `s_p5_0027` is also a detector false positive: its box covers the
+`ja`/`nein` checkbox cell to the right of a row question, not a text field.
 
-No product error and no detector false positive were recovered.
+No product error and no detector false positive was recovered by the caption
+fallback.
 
-Eight GT-defect records stay mismatched for a concrete reason:
+The 8 reference_gt records stay mismatched for concrete reasons:
 
 - `s_p1_0040`, `s_p1_0046`: the product label matches the full header, but the
   header is more than 140 pt above the field; the caption block is not found.
@@ -189,83 +198,71 @@ Eight GT-defect records stay mismatched for a concrete reason:
 - `s_p1_0073`, `s_p6_0019`: the inventory itself marks these unresolved; the
   caption block is a wider question/declaration, not the product's phrase.
 
-Other uncertainty:
+## 6. Checkbox-right filters and RED/GREEN tests
 
-- The caption fallback is heuristic. Constants introduced (and documented in the
-  scorer): page width from `pdftotext -bbox-layout`; a line wider than
-  `0.4 * pageWidth` is a group heading; a small value-token set
-  (`ja`, `nein`, `m 2`, `euro`, `cent`, `k.A.`, numeric-only lines) is not a
-  caption; stacked caption lines are joined when the gap is at most 12 pt above
-  (8 pt for a left row caption); comparison is exact after folding, removing soft
-  hyphens/private-use glyphs and collapsing whitespace.
-- Because the fallback is additive, every old match stays matched. This is why
-  the new count cannot regress. `--legacy-label-match` reproduces the old
-  nearest-line-only metric exactly.
-- The official run exports no production OCR word boxes; the PDF text layer is the
-  independent word oracle. No OCR rerun was performed.
-- The reference JSON is a secondary cross-check, not an official GT replacement.
-  29 of the 30 labels agree with it; `s_p5_0010` differs as described.
+The pre-fix branch accepted any same-row line to the right of a checkbox. Two
+synthetic cases demonstrated the false-accept path: an 82-character row heading and
+a bare numeric token `21`, each after a legacy mismatch.
 
-Cross-form rerun with this code (label metrics only, empty checkbox GT; the
-reviewer-side smoke suggestions, not a gate):
+| Test | Pre-filter scorer (`5ad8c4a`) | Fixed scorer |
+|---|---|---|
+| `test_checkbox_right_wide_heading_is_not_a_caption` | **FAIL** (`matched` 1, `mismatched` 0) | **OK** (`matched` 0, `mismatched` 1) |
+| `test_checkbox_right_numeric_token_is_not_a_caption` | **FAIL** (`matched` 1, `mismatched` 0) | **OK** (`matched` 0, `mismatched` 1) |
 
-| Form | Pages | Labeled | Legacy matched / mismatched | Scorer v2 matched / mismatched | Accuracy old -> new |
-|---|---:|---:|---|---|---|
-| Wohngeld Bayern Mietzuschuss | 8 | 281 | 173 / 108 | 190 / 91 | 0.615658 -> 0.676157 |
-| Justiz Beratungshilfe | 10 | 89 | 20 / 65 (+4 noSource) | 31 / 54 (+4 noSource) | 0.224719 -> 0.348315 |
+The fixed branch applies `_isGroupHeading` and `_isNonOptionValueLine`.
+`_isNonOptionValueLine` excludes numeric-only lines and `m 2`/`m2`/`euro`/`cent`,
+but keeps `ja`, `nein` and `k.A.` as valid checkbox option words. The same filters
+are re-checked when `_buildInlineStack` and `_buildLeftStack` add stacked lines;
+`_buildStackUp` already did this.
 
-The Justiz form has 10 pages while the scorer hardcodes 8, so the run also
-fails the page-count checks; its label metrics still compute. Neither
-cross-form is an acceptance gate.
+The 39/240 set is unchanged by the filters: the official run still reports
+240 matched / 66 mismatched. The legacy run is byte-identical to the official
+qualification JSON.
 
-## 6. Scorer change and tests
+Cross-form evidence: the new synthetic tests use a different page size
+(612x792) from the pinned Wohngeld fixture (595x842, 8 pages). The independent
+review's external checks (same-family Wohngeld Bayern 190/91, different-family
+Justiz 31/54) remain the only external cross-form evidence. The scorer still
+hardcodes `_expectedPageCount = 8`, so it is not yet a general cross-form gate.
 
-`_matchLabel` now calls `_nearestLineMatch` first. If it returned `matched`, the
-result is unchanged. Otherwise, unless `--legacy-label-match` is set, it selects
-the field's caption block:
-
-1. checkbox/radio: same-row option line, right before left;
-2. inline caption inside the field, if any;
-3. nearest horizontally aligned caption above, then its stacked header block;
-4. nearest vertically aligned row caption to the left.
-
-The checkbox same-row-right branch applies the same wide-heading
-(`> 0.4 * pageWidth`) and non-option numeric/unit value filters as the text
-branches, so an 82-char heading or `21` cannot become a checkbox caption. In
-the text branches `_buildInlineStack` and `_buildLeftStack` re-check both
-filters for every stacked line, matching `_buildStackUp`.
-
-The block is compared exactly with the product label after normalization. The
-legacy flag skips steps 1-4 and returns the old result.
-
-The 7 label-association tests cover: text caption above vs. value on the right;
-checkbox same-row option vs. closer neighbour; wrong label; text wide heading;
-checkbox-right 82-char wide heading; checkbox-right `21`; and the legacy flag.
-
-Tests (all pass):
+## 7. Tests and analysis evidence
 
 ```sh
 DART="$HOME/flutter/bin/dart" python3 -m unittest \
-  tools.metrics.test_wohngeld_label_association -v          # 7 tests
+  tools.metrics.test_wohngeld_label_association -v          # 7 tests OK
 DART="$HOME/flutter/bin/dart" python3 -m unittest \
   tools.metrics.test_wohngeld_extended_metrics \
-  tools.metrics.test_wohngeld_expected_type                 # 7 tests
-~/flutter/bin/dart analyze tools/metrics/wohngeld_qualification.dart
-~/flutter/bin/dart format --output=none --set-exit-if-changed \
-  tools/metrics/wohngeld_qualification.dart
+  tools.metrics.test_wohngeld_expected_type                 # 7 tests OK
+~/flutter/bin/dart analyze tools/metrics/wohngeld_qualification.dart  # no issues
 ```
 
-Reproduce the two reports:
+RED evidence for the two new tests used
+`WOHNGELD_SCORER=/tmp/wohngeld_pre_filter.dart` (the `5ad8c4a` scorer); both failed
+with `(1, 0, 0)` as shown above. GREEN uses the fixed scorer.
+
+Reproduce the three series:
 
 ```sh
-~ flutter/bin/dart run tools/metrics/wohngeld_qualification.dart \
-  --run <run>/wohngeld-run.json --pdf <run>/Wohngeldantrag.pdf \
-  --checkbox-gt <run>/checkbox-gt.json --output new.json
-~ flutter/bin/dart run tools/metrics/wohngeld_qualification.dart \
-  --run <run>/wohngeld-run.json --pdf <run>/Wohngeldantrag.pdf \
-  --checkbox-gt <run>/checkbox-gt.json --output old.json --legacy-label-match
+RUN=/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/run-20261204-combined-typefix2
+~/flutter/bin/dart run tools/metrics/wohngeld_qualification.dart \
+  --run $RUN/wohngeld-run.json --pdf $RUN/Wohngeldantrag.pdf \
+  --checkbox-gt $RUN/checkbox-gt.json --output new.json
+~/flutter/bin/dart run tools/metrics/wohngeld_qualification.dart \
+  --run $RUN/wohngeld-run.json --pdf $RUN/Wohngeldantrag.pdf \
+  --checkbox-gt $RUN/checkbox-gt.json --output old.json --legacy-label-match
+# strict owner-facing number: 240 - 2 detector FPs (s_p4_0016, s_p7_0004) = 238/306
 ```
 
-The rerun legacy and v2 outputs are each byte-identical to the committed
-old/new JSON, and the legacy output is byte-identical to the committed official
-qualification JSON.
+## 8. Residual uncertainty
+
+- Caption geometry constants are form-derived: `0.4 * pageWidth` for a group
+  heading; 140 pt above-caption search; 12 pt above-stack gap; 8 pt left-stack gap;
+  6 pt inline-stack gap; 4/2 pt alignment tolerances. Exact full-block equality is
+  the main guard.
+- The 8 reference_gt records above remain mismatched; some need GT fixes, some are
+  unresolved or have fused glyphs.
+- The official 240 includes 2 matched detector false positives (`s_p4_0016`,
+  `s_p7_0004`); the strict 238 removes them from the numerator only.
+- No production OCR word boxes are available; the PDF text layer is the independent
+  word oracle. No OCR rerun was performed.
+- The reference JSON is a secondary cross-check, not an official GT replacement.
