@@ -74,7 +74,11 @@
 // OCR hand-off. This package deliberately has no `feldexa_ports` dependency
 // (enforced by `page_analysis_test.dart`), so the helper returns the immutable
 // gray8 input shape [TextMaskOcrInput] instead of constructing the port
-// DTO. Its fields line up one-to-one with the existing `RasterImage`
+// DTO. By default (`OcrInputSource.originalPage`) that image is the raw
+// Rec. 601 luminance of the rendered page, not the field-whitened mask, so a
+// printed label the detector folded into a field still reaches OCR. The
+// `OcrInputSource.textMask` flag restores the pre-FEX-DE-10H hand-off for A/B.
+// Its fields line up one-to-one with the existing `RasterImage`
 // constructor in `feldexa_ports/lib/src/dto/raster_dto.dart`:
 //
 // ```dart
@@ -129,6 +133,23 @@ import 'form_field_mask.dart';
 import 'geometry_detector.dart';
 import 'raster.dart';
 
+/// Which image [TextMaskResult.toOcrInput] hands to the OCR port.
+///
+/// Field detection always uses the [FormFieldMask]; this switch selects only
+/// the image the existing OCR reads. It is the A/B flag of FEX-DE-10H.
+enum OcrInputSource {
+  /// Raw Rec. 601 luminance of the rendered page. Printed text inside a
+  /// detected field survives because the field mask is not consulted. This is
+  /// the production hand-off: the mask erased inside-field labels (`Name`,
+  /// `ja`/`nein`) before OCR.
+  originalPage,
+
+  /// The normalized text mask: field interiors white, contrast stretch and
+  /// local dark-band inversion applied. This is the pre-FEX-DE-10H production
+  /// hand-off, kept behind the flag for A/B measurement.
+  textMask,
+}
+
 /// Thresholds and raster constants for [TextMaskBuilder].
 ///
 /// The percentile values describe a robust luminance distribution, the dark
@@ -146,6 +167,7 @@ final class TextMaskConfig {
     this.darkTileShare = 0.5,
     this.minimumTileCoverage = 0.5,
     this.minimumDarkBandAreaFraction = 0.01,
+    this.ocrInputSource = OcrInputSource.originalPage,
   }) : assert(percentileLow >= 0 && percentileLow < percentileHigh),
        assert(percentileHigh <= 1),
        assert(minimumContrastSpan >= 0 && minimumContrastSpan <= 255),
@@ -204,6 +226,14 @@ final class TextMaskConfig {
   /// footprint is below the share but whose tile footprint (up to one tile
   /// beyond each edge) crosses it. That boundary is pinned by a test.
   final double minimumDarkBandAreaFraction;
+
+  /// Which image [TextMaskResult.toOcrInput] returns.
+  ///
+  /// [OcrInputSource.originalPage] is the production default: OCR reads the
+  /// rendered page, so printed labels the detector folded into a field are not
+  /// erased. [OcrInputSource.textMask] restores the pre-FEX-DE-10H hand-off
+  /// for A/B. The element mask itself is identical for both values.
+  final OcrInputSource ocrInputSource;
 
   /// The production configuration.
   static const TextMaskConfig production = TextMaskConfig();
@@ -323,9 +353,12 @@ final class TextMaskOcrInput {
 
 /// The result of one PASS B text-mask build.
 ///
-/// The value is immutable: the gray bytes are a defensive copy exposed only as
-/// an unmodifiable view, and the inventory identity is a frozen list of ids
-/// plus a deterministic geometry fingerprint. It contains no document text.
+/// The value is immutable: the mask bytes and the OCR image are defensive
+/// copies exposed only as unmodifiable views, and the inventory identity is a
+/// frozen list of ids plus a deterministic geometry fingerprint. It contains
+/// no document text. [grayBytes] is always the field-whitened mask used for
+/// detection; [toOcrInput] returns the image selected by
+/// [TextMaskConfig.ocrInputSource].
 final class TextMaskResult {
   TextMaskResult._({
     required this.pageIndex,
@@ -334,6 +367,8 @@ final class TextMaskResult {
     required this.widthPx,
     required this.heightPx,
     required Uint8List grayBytes,
+    required Uint8List ocrBytes,
+    required this.ocrInputSource,
     required List<String> inventoryFieldIds,
     required this.inventoryFingerprint,
     required this.maskedFieldCount,
@@ -344,11 +379,13 @@ final class TextMaskResult {
     required this.contrastHighBound,
     required this.contrastStretched,
     required this.nonFieldPixelCount,
-  }) : // The bytes are held in a private field so the public getter can expose
-       // an unmodifiable view; a public initializing formal would leak a
-       // mutable buffer.
+  }) : // The bytes are held in private fields so the public getters can expose
+       // unmodifiable views; public initializing formals would leak mutable
+       // buffers.
        // ignore: prefer_initializing_formals
        _grayBytes = grayBytes,
+       // ignore: prefer_initializing_formals
+       _ocrBytes = ocrBytes,
        inventoryFieldIds = List<String>.unmodifiable(inventoryFieldIds);
 
   /// Zero-based page index of the page this mask was built for.
@@ -367,6 +404,10 @@ final class TextMaskResult {
   final int heightPx;
 
   final Uint8List _grayBytes;
+  final Uint8List _ocrBytes;
+
+  /// Which source [toOcrInput] returns.
+  final OcrInputSource ocrInputSource;
 
   /// The ids of the inventory fields this mask was built from, in inventory
   /// order.
@@ -427,9 +468,13 @@ final class TextMaskResult {
     return _grayBytes[y * widthPx + x];
   }
 
-  /// Copies the mask into the immutable gray8 input shape the existing OCR port
-  /// consumes. The returned bytes are a fresh copy, not a view of the mask;
-  /// OCR is not called here.
+  /// Copies the configured OCR image into the immutable gray8 input shape the
+  /// existing OCR port consumes.
+  ///
+  /// With [OcrInputSource.originalPage] this is the raw Rec. 601 luminance of
+  /// the rendered page, so printed text inside a detected field is not erased.
+  /// With [OcrInputSource.textMask] it is the normalized [grayBytes] mask.
+  /// The returned bytes are a fresh copy, not a view; OCR is not called here.
   ///
   /// The composing layer builds the port DTO itself (including `evidence` and
   /// `RasterFormat.gray8`) and passes the page display size on the OCR request
@@ -438,7 +483,7 @@ final class TextMaskResult {
   /// this image was never rendered by the raster adapter.
   TextMaskOcrInput toOcrInput() {
     return TextMaskOcrInput.gray8(
-      bytes: _grayBytes,
+      bytes: _ocrBytes,
       width: widthPx,
       height: heightPx,
     );
@@ -472,12 +517,13 @@ final class TextMaskResult {
     'contrastHighBound': contrastHighBound,
     'contrastStretched': contrastStretched,
     'nonFieldPixelCount': nonFieldPixelCount,
+    'ocrInputSource': ocrInputSource.name,
     'ocrInput': <String, Object?>{
       'width': widthPx,
       'height': heightPx,
       'bytesPerRow': widthPx,
       'format': 'gray8',
-      'byteLength': _grayBytes.length,
+      'byteLength': _ocrBytes.length,
     },
   };
 }
@@ -768,6 +814,11 @@ final class TextMaskBuilder {
       }
     }
 
+    final Uint8List ocrBytes = switch (config.ocrInputSource) {
+      OcrInputSource.originalPage => _originalPageLuminance(rgba, pixelCount),
+      OcrInputSource.textMask => output,
+    };
+
     return TextMaskResult._(
       pageIndex: pageIndex,
       pageWidthPt: pageWidthPt,
@@ -775,6 +826,8 @@ final class TextMaskBuilder {
       widthPx: widthPx,
       heightPx: heightPx,
       grayBytes: output,
+      ocrBytes: ocrBytes,
+      ocrInputSource: config.ocrInputSource,
       inventoryFieldIds: <String>[
         for (final FormFieldCandidate candidate in fields) candidate.id,
       ],
@@ -996,6 +1049,22 @@ final class TextMaskBuilder {
 
   static int _luminance601(int red, int green, int blue) {
     return (299 * red + 587 * green + 114 * blue + 500) ~/ 1000;
+  }
+
+  /// Raw Rec. 601 luminance of every rendered pixel, including field
+  /// interiors. This is the OCR input when the field mask must not hide
+  /// printed label ink.
+  static Uint8List _originalPageLuminance(Uint8List rgba, int pixelCount) {
+    final Uint8List luminance = Uint8List(pixelCount);
+    for (int i = 0; i < pixelCount; i++) {
+      final int offset = i * 4;
+      luminance[i] = _luminance601(
+        rgba[offset],
+        rgba[offset + 1],
+        rgba[offset + 2],
+      );
+    }
+    return luminance;
   }
 
   static String _fingerprint(

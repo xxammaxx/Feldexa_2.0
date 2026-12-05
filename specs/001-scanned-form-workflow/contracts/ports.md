@@ -175,7 +175,7 @@ abstract interface class OcrPort implements PlatformCapability {
 
 **Contract**
 - Fully on-device; the adapter must not open sockets (verified by instrumentation with radios off).
-- Input is the analysis raster; output rectangles are converted by the adapter using `pageWidthPt`/`pageHeightPt` from the request, which carry the same page geometry as `PageRasterPort`. The request always carries the geometry because the analysis raster may be a derived image (the text mask) that no raster adapter rendered, so the adapter must never infer the page size from the image object or from an adapter-side identity map.
+- Input is the analysis raster: the rendered-page Rec. 601 luminance built from the same render that feeds detection. The field text mask is detection-only and is not sent to OCR by default (FEX-DE-10H); `OcrInputSource.textMask` exists only as an A/B/rollback flag, not as the production path. Output rectangles are converted by the adapter using `pageWidthPt`/`pageHeightPt` from the request, which carry the same page geometry as `PageRasterPort`. The request always carries the geometry because the analysis raster is a derived gray8 image that no raster adapter rendered, so the adapter must never infer the page size from the image object or from an adapter-side identity map.
 - OCR failure is recoverable: the pipeline continues with geometry-only detection and lowers confidence; the page is not marked failed unless the raster itself failed (FR-017).
 
 ### 2.4 `SecureStorePort`

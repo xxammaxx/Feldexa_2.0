@@ -603,7 +603,7 @@ void main() {
   );
 
   test(
-    'OCR reads the text mask of the same render, never a second render',
+    'OCR reads a derived gray image of the same render, never a second render',
     () async {
       final _FixtureRaster raster = _FixtureRaster(sf006);
       final _FixtureOcr ocr = _FixtureOcr(sf006Ocr);
@@ -617,8 +617,8 @@ void main() {
       expect(request.image.height, _rasterHeightPx);
       expect(request.image.bytes.length, _rasterWidthPx * _rasterHeightPx);
       expect(request.image.bytesPerRow, _rasterWidthPx);
-      // The OCR image is the derived text mask, not the rendered object, and
-      // it keeps the render's evidence label.
+      // The OCR image is derived from the same render, not the rendered
+      // object, and it keeps the render's evidence label.
       expect(identical(request.image, raster.renderedImages.single), isFalse);
       expect(
         identical(

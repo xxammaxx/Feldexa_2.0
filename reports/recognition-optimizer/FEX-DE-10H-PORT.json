@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "kind": "fex-de-10h-port-correction",
+  "task": "FEX-DE-10H",
+  "date": "2026-12-05",
+  "worktree": "worktrees/fex-de-mask-ocr-port",
+  "branch": "fex-de-mask-ocr-port",
+  "base": "1baae77",
+  "productCommit": "b6bb79a",
+  "model": "deepseek/deepseek-v4-flash",
+  "zaiUsed": false,
+  "verdict": "PASS",
+  "corrections": {
+    "F1": {
+      "status": "applied",
+      "geometry": "detector-field rectangles, not GT label spans",
+      "measurement": "Rec.601 rounded, dark threshold < 64",
+      "fields": {
+        "f_p0_0009": {
+          "label": "Name",
+          "rectPt": [56.875, 338.0, 262.0, 41.75],
+          "legacyTextMaskDarkPx": 0,
+          "originalPageDarkPx": 1087,
+          "rawRgbaDarkPx": 1087
+        },
+        "f_p0_0032": {
+          "label": "ja/nein",
+          "rectPt": [468.25, 550.75, 79.25, 17.25],
+          "legacyTextMaskDarkPx": 0,
+          "originalPageDarkPx": 935,
+          "rawRgbaDarkPx": 935
+        }
+      },
+      "gtLabelSpanInkSeparate": {
+        "Name": 359,
+        "ja": 79,
+        "nein": 142,
+        "jaPlusNein": 221,
+        "note": "different geometry; do not compare with detector-field counts"
+      },
+      "supersededCommitClaim": {
+        "f_p0_0009": 359,
+        "f_p0_0032": 617,
+        "status": "wrong geometry / not reproducible; superseded by this report"
+      }
+    },
+    "F2": {
+      "status": "applied",
+      "files": [
+        "specs/001-scanned-form-workflow/contracts/recognition-output.md",
+        "specs/001-scanned-form-workflow/contracts/ports.md"
+      ],
+      "result": "OCR input is the rendered-page Rec.601 luminance; text mask is detection-only; FEX-DE-10H superseding note added"
+    },
+    "F4": {
+      "status": "applied",
+      "files": [
+        "packages/feldexa_application/lib/src/recognition/analyze_document.dart",
+        "packages/feldexa_recognition/lib/src/text_mask.dart"
+      ],
+      "result": "_runOcr comment describes the rendered-page OCR image; toJson ocrInput.byteLength reads _ocrBytes.length"
+    }
+  },
+  "default": "originalPage",
+  "legacyFlag": "textMask",
+  "protectedMask": "optional follow-up; not full label recovery",
+  "limits": {
+    "labelsRecovered": {"dpi200": "5/7", "dpi300": "5/6"},
+    "jaFails": true,
+    "neinMisreadAs": "Onein (200 DPI)",
+    "mlKitParity": "not run; E2E is the release gate"
+  },
+  "gates": {
+    "recognition": {"passed": 611, "total": 611},
+    "application": {"passed": 225, "total": 225},
+    "guards": {"passed": 19, "total": 19},
+    "dartAnalyze": "No issues found! (exit 0)",
+    "format": "0 changed (2 files)"
+  },
+  "productGtThresholdChange": false
+}

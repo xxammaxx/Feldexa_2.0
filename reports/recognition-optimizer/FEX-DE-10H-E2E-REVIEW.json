@@ -1,0 +1,333 @@
+{
+ "schemaVersion": 1,
+ "kind": "fex-de-10h-e2e-independent-review",
+ "task": "FEX-DE-10H combined mask+textnorm T403 E2E",
+ "date": "2026-12-05",
+ "worktree": "worktrees/fex-de-mask-ocr-port",
+ "branch": "fex-de-mask-ocr-port",
+ "head": "e6b0c297c15a41019b2526ad0fce23fc5283d2c8",
+ "productCommit": "b6bb79a56b66d4438f88072c2da67cc19b860ec4",
+ "pr": 494,
+ "base": "2cbbd4a365116a3857218d96bf3ade2297e3405e",
+ "runDir": "reports/t403/run-20261205-mask-textnorm",
+ "model": "deepseek/deepseek-v4-flash",
+ "zaiUsed": false,
+ "verdict": "PARTIAL",
+ "verdictSummary": "Run is real and its qualification reproduces byte-for-byte. The headline mask delta is invalid because the textnorm-only baseline was scored with the legacy metric while the combined run used scorer v2. Same-scorer mask delta is +13 matches / +3.17 pp (v2) or +4 / +0.43 pp (legacy), not +53 / +16.24 pp. Five new type mismatches are duplicate option labels on 84.6-pt table cells, not a typing defect. Export, checkbox and CER are unchanged. Merge the PR code after correcting the comparison and recording the five-case residual with a label-ownership follow-up.",
+ "run": {
+  "fixtureSha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463",
+  "fixtureSizeBytes": 525339,
+  "pages": 8,
+  "device": "emulator-5554",
+  "api": 35,
+  "avd": "T025_Pixel7_API35_KVM_20261115",
+  "testExit": 0,
+  "markersComplete": true,
+  "scoringExit": 1,
+  "generatedAtUtc": "2026-12-05T08:57:22.516119Z",
+  "runJsonSha256": "58bacc933d2173d40f0fe9eab68bca47c0201b6407c602b16235e2c59bd4711f",
+  "qualificationSha256": "df3b93d7797af9f353fbefb58fbf75684008d255e23fe008ab34d094ee190c4f",
+  "analysisSha256": "44104a20a010666a309fad328191ca97a425bab3bb918ba68f5a1706ea21174c",
+  "checkboxGtSha256": "01cd134d0628cee159b2e6ec1ea8e15536c5f1a5bdd628343f5d30f4c5642b86",
+  "exportSha256": "06b76de44016afdb23c7a2b93a054225b70df623705799d6371e5263887d88ad",
+  "exportBytes": 830878,
+  "exportPages": 8
+ },
+ "reproduction": {
+  "command": "dart run tools/metrics/wohngeld_qualification.dart --run <run>/wohngeld-run.json --pdf <run>/Wohngeldantrag.pdf --checkbox-gt <run>/checkbox-gt.json --output /tmp/t403-A.json",
+  "outputByteIdenticalToQualification": true,
+  "reproducedOutputSha256": "df3b93d7797af9f353fbefb58fbf75684008d255e23fe008ab34d094ee190c4f",
+  "scorerStdout": "T403 verdict=FAIL suggestions=361 labels=0.826 checkboxes=1.000 cer=0.014",
+  "countsFromRunJson": {
+   "suggestions": 361,
+   "labeled": 310,
+   "ocrUsed": 361,
+   "types": {
+    "text": 79,
+    "checkbox": 202,
+    "multiline": 61,
+    "date": 11,
+    "number": 5,
+    "signature": 3
+   }
+  },
+  "checkboxGtSquares": 202
+ },
+ "officialMetrics": {
+  "suggestions": 361,
+  "labeled": 310,
+  "coverage": 0.8587257617728532,
+  "matched": 256,
+  "mismatched": 54,
+  "labelAccuracy": 0.8258064516129032,
+  "checkbox": {
+   "groundTruth": 202,
+   "tp": 202,
+   "fn": 0,
+   "fp": 0,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "cer": {
+   "lines": 70,
+   "substitutions": 1,
+   "deletions": 16,
+   "insertions": 19,
+   "value": 0.01386748844375963
+  },
+  "types": {
+   "strong": 145,
+   "mismatches": 6,
+   "mismatchRate": 0.041379310344827586
+  },
+  "verdict": "FAIL",
+  "failures": [
+   "label accuracy 0.826 below 0.9"
+  ]
+ },
+ "comparability": {
+  "problem": "The textnorm-only run and the frozen T403 baseline were scored with --legacy-label-match; the combined run uses the default scorer v2 (caption-block fallback). Scorer v2 reached the branch only in merge e6b0c29, between the two runs.",
+  "headlineComparison": {
+   "textnormMatched": 203,
+   "textnormLabeled": 306,
+   "combinedMatched": 256,
+   "combinedLabeled": 310,
+   "deltaMatched": 53,
+   "deltaAccuracy": 0.162408
+  },
+  "trueMaskDeltaV2": {
+   "baselineMatched": 243,
+   "baselineLabeled": 306,
+   "baselineAccuracy": 0.7941176470588235,
+   "deltaMatched": 13,
+   "deltaMismatched": -9,
+   "deltaLabeled": 4,
+   "deltaAccuracy": 0.03168880455407974,
+   "commonLabeled": 301,
+   "commonMatchedBefore": 239,
+   "commonMatchedAfter": 250,
+   "commonMismatchedBefore": 62,
+   "commonMismatchedAfter": 51
+  },
+  "trueMaskDeltaLegacy": {
+   "baselineMatched": 203,
+   "baselineLabeled": 306,
+   "baselineAccuracy": 0.6633986928104575,
+   "deltaMatched": 4,
+   "deltaMismatched": 0,
+   "deltaLabeled": 4,
+   "deltaAccuracy": 0.004343242673413461,
+   "commonLabeled": 301,
+   "commonMatchedBefore": 199,
+   "commonMatchedAfter": 201
+  },
+  "scorerV2Contribution": {
+   "onTextnormOnly": 40,
+   "onCombined": 49
+  },
+  "runs": [
+   {
+    "id": "run-20261204-label-words-r2",
+    "role": "frozen T403 baseline",
+    "scorer": "legacy",
+    "suggestions": 337,
+    "labeled": 289,
+    "matched": 185,
+    "mismatched": 104,
+    "accuracy": 0.6401384083044983,
+    "strong": 142,
+    "typeMismatches": 1
+   },
+   {
+    "id": "run-20261204-label-words-r2",
+    "role": "frozen T403 baseline, re-scored",
+    "scorer": "v2",
+    "suggestions": 337,
+    "labeled": 289,
+    "matched": 202,
+    "mismatched": 87,
+    "accuracy": 0.698961937716263,
+    "strong": 142,
+    "typeMismatches": 1
+   },
+   {
+    "id": "run-20261205-textnorm3",
+    "role": "textnorm-only, official",
+    "scorer": "legacy",
+    "suggestions": 361,
+    "labeled": 306,
+    "matched": 203,
+    "mismatched": 103,
+    "accuracy": 0.6633986928104575,
+    "strong": 142,
+    "typeMismatches": 1
+   },
+   {
+    "id": "run-20261205-textnorm3",
+    "role": "textnorm-only, re-scored",
+    "scorer": "v2",
+    "suggestions": 361,
+    "labeled": 306,
+    "matched": 243,
+    "mismatched": 63,
+    "accuracy": 0.7941176470588235,
+    "strong": 142,
+    "typeMismatches": 1
+   },
+   {
+    "id": "run-20261205-mask-textnorm",
+    "role": "combined mask+textnorm, official",
+    "scorer": "v2",
+    "suggestions": 361,
+    "labeled": 310,
+    "matched": 256,
+    "mismatched": 54,
+    "accuracy": 0.8258064516129032,
+    "strong": 145,
+    "typeMismatches": 6
+   }
+  ]
+ },
+ "typeRegression": {
+  "preExistingMismatch": {
+   "id": "s_p0_0033",
+   "expected": "date",
+   "actual": "text",
+   "label": "Ab wann?",
+   "documented": true
+  },
+  "newMismatches": [
+   {
+    "id": "s_p1_0025",
+    "page": 2,
+    "rect": {
+     "x": 255.5,
+     "y": 180.75,
+     "width": 84.625,
+     "height": 14.75
+    },
+    "productType": "text",
+    "label": "divers",
+    "labelOwner": "s_p1_0021 (checkbox 4.75x4.375 at 261.25,172.75)",
+    "sourceLineY": 171.1
+   },
+   {
+    "id": "s_p1_0036",
+    "page": 2,
+    "rect": {
+     "x": 255.5,
+     "y": 218.875,
+     "width": 84.625,
+     "height": 15.125
+    },
+    "productType": "text",
+    "label": "divers",
+    "labelOwner": "s_p1_0032 (checkbox 4.75x4.75 at 261.25,210.875)",
+    "sourceLineY": 209.38
+   },
+   {
+    "id": "s_p1_0047",
+    "page": 2,
+    "rect": {
+     "x": 255.5,
+     "y": 257.375,
+     "width": 84.625,
+     "height": 14.75
+    },
+    "productType": "text",
+    "label": "divers",
+    "labelOwner": "s_p1_0044 (checkbox 4.75x4.25 at 261.25,249.5)",
+    "sourceLineY": 247.31
+   },
+   {
+    "id": "s_p1_0039",
+    "page": 2,
+    "rect": {
+     "x": 462.875,
+     "y": 218.875,
+     "width": 84.625,
+     "height": 37.75
+    },
+    "productType": "multiline",
+    "label": "nein",
+    "labelOwner": "s_p1_0057 (checkbox 8.625x8.25 at 511.875,313.5)",
+    "sourceLineY": 315.52
+   },
+   {
+    "id": "s_p1_0050",
+    "page": 2,
+    "rect": {
+     "x": 462.875,
+     "y": 257.375,
+     "width": 84.625,
+     "height": 37.375
+    },
+    "productType": "multiline",
+    "label": "nein",
+    "labelOwner": "s_p1_0057 (checkbox 8.625x8.25 at 511.875,313.5)",
+    "sourceLineY": 315.52
+   }
+  ],
+  "productTypeChangesBetweenRuns": 0,
+  "productRectChangesBetweenRuns": 0,
+  "labelChangesBetweenRuns": 51,
+  "confidenceChangesBetweenRuns": 9,
+  "diagnosis": "The five boxes are 84.625-pt wide table cells, not option cells. Their labels are OCR option lines already owned by a small checkbox square in an adjacent row. FieldTyping correctly types the wide cell text/multiline; the scorer then expects checkbox because its strong expectation is derived from the label. This is a cross-kind duplicate-label-ownership bug in FieldTyping, exposed by improved OCR, not a general typing bug and not a GT file change.",
+  "recommendedFix": [
+   "FieldTyping label ownership: a label already selected by a checkbox-kind field must not be selected by a non-checkbox field (keep the same-axis checkbox-group exception only among checkboxes).",
+   "Non-inline below labels must stay in the field's row band or within a small gap; reject later question rows.",
+   "Add regression tests for the five ids on the pinned fixture.",
+   "Optional scorer follow-up as a new metric version: require checkbox-like geometry or a same-row label source for a strong checkbox expectation."
+  ],
+  "acceptableResidual": true,
+  "residualNote": "4.14% is below the 5% gate, but it is a regression from 0.70%. Accept only as a documented residual with a follow-up; do not claim no type regression."
+ },
+ "exportCheckboxCer": {
+  "exportVerified": true,
+  "exportPages": 8,
+  "exportSha256": "06b76de44016afdb23c7a2b93a054225b70df623705799d6371e5263887d88ad",
+  "exportBytes": 830878,
+  "noAcroForm": true,
+  "renderedPage1CheckedJa": true,
+  "filledValuesPresent": [
+   "Müller",
+   "24.12.2025",
+   "1234,56"
+  ],
+  "checkbox": {
+   "groundTruth": 202,
+   "tp": 202,
+   "fn": 0,
+   "fp": 0,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "checkboxUnchangedVsBaseline": true,
+  "cer": 0.01386748844375963,
+  "cerUnchangedVsBaselineAndTextnorm": true,
+  "thresholdsUnchanged": true,
+  "metricManipulationFound": false,
+  "note": "No manual edit of the run or qualification. The only defect is the comparison of legacy baselines against a v2 result."
+ },
+ "mergeRecommendation": {
+  "pr": 494,
+  "code": "PASS",
+  "e2eExecution": "PASS",
+  "benchmarkGate": "FAIL (label accuracy 0.826 < 0.90; pre-existing, outside the PR claim)",
+  "typeGate": "PASS (0.041379 < 0.05) but regression from 0.007042",
+  "typeRegressionBlocksMerge": false,
+  "merge": "MERGE AFTER CORRECTION",
+  "requiredBeforeMerge": [
+   "Correct the PR body/report to same-scorer deltas: +13 matches / +3.17 pp (v2) or +4 / +0.43 pp (legacy); remove the +53 / +16.24 pp headline.",
+   "Record the five label-ownership cases and open the cross-kind ownership follow-up.",
+   "Replace the PR body's E2E NOT_RUN line with the actual run outcome and gate status."
+  ],
+  "ifZeroTypeRegressionRequired": "Hold merge until the FieldTyping cross-kind ownership guard is implemented and the E2E is re-run."
+ },
+ "assumptions": [
+  "Read-only review; no product, GT, threshold or scorer change.",
+  "A temporary instrumented scorer copy in /tmp was used only to print per-id match/type rows.",
+  "Emulator-only evidence as required; no physical device.",
+  "The type metric is label-derived, not independent field GT."
+ ]
+}

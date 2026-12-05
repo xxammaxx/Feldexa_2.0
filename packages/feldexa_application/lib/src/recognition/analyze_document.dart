@@ -58,12 +58,15 @@
 ///    order and ordinal ids. The `height → width → cues` phrase in the task
 ///    package cannot be the primary sort: assigning ordinals in that order
 ///    would violate the T050 `order` rule whenever the type ordinal differs.
-///  * OCR receives a `RasterImage` built from the text mask of the same render
-///    (gray8, tight stride, the render's evidence). Because that image is
-///    derived and never rendered by the raster adapter, the page display size
-///    travels with the request (`OcrRequest.pageWidthPt`/`pageHeightPt`) from
-///    the analyzed page; the OCR adapter must never infer it from the image
-///    object or from an adapter-side identity map.
+///  * OCR receives a `RasterImage` built from the same render (gray8, tight
+///    stride, the render's evidence). It is the original page's Rec. 601
+///    luminance, not the field-whitened text mask: the mask still drives field
+///    detection, but it must not erase printed labels inside a detected field
+///    (FEX-DE-10H). Because that image is derived and never rendered by the
+///    raster adapter, the page display size travels with the request
+///    (`OcrRequest.pageWidthPt`/`pageHeightPt`) from the analyzed page; the OCR
+///    adapter must never infer it from the image object or from an
+///    adapter-side identity map.
 ///  * Failure mapping is stage-correct: a `renderPage` exception or a
 ///    dimension/format mismatch is `rasterization` (`PAGE-001`); a failure
 ///    while stripping row padding or constructing `RasterAnalysis` after a
@@ -608,7 +611,11 @@ abstract final class AnalyzeDocument {
     );
   }
 
-  /// Builds the gray OCR image from the text mask of the same render.
+  /// Builds the gray OCR image from the same render.
+  ///
+  /// `toOcrInput()` returns the original page luminance by default; the text
+  /// mask is kept for detection only. The gray8 layout and the render's
+  /// evidence are unchanged.
   static RasterImage _ocrImage(
     TextMaskResult textMask,
     CapabilityEvidence evidence,
@@ -669,8 +676,8 @@ abstract final class AnalyzeDocument {
 
   /// Strips row padding from the one RGBA render.
   ///
-  /// The tight bytes feed the mask builder and the text-mask builder; OCR
-  /// reads the text mask built from the same render, never a second render.
+  /// The tight bytes feed the mask builder, the text-mask builder and the OCR
+  /// conversion; OCR reads the same render, never a second render.
   ///
   /// The scanline loop consults [isCancelled] once per
   /// [_cancellationScanlineStride] rows and throws [_PageCancelled] between
@@ -724,8 +731,9 @@ abstract final class AnalyzeDocument {
           image: image,
           pageIndex: page.pageIndex,
           languageHint: _ocrLanguageHint,
-          // The image is the derived text mask, so the page display size is
-          // carried explicitly. An identity-keyed resolver cannot know it.
+          // The image is the rendered-page Rec. 601 luminance (or the legacy
+          // mask under the A/B flag), so the page display size is carried
+          // explicitly. An identity-keyed resolver cannot know it.
           pageWidthPt: page.pageSizePt.width,
           pageHeightPt: page.pageSizePt.height,
         ),
