@@ -1,0 +1,72 @@
+# T403 detector-level false candidates and product E2E (2026-12-05)
+
+Branch `fex-de-textmissing`, base `c68b613`. Lab uses the production mask/detector
+through `tools/research/info_loss/bridge/mask_bridge.dart`; PDF/vector/text-layer
+evidence supplies reference context; the v3 reference supplies evaluation only.
+
+## Rule (generic, evidence-only)
+
+A non-checkbox structural candidate is printed matter, not a fillable area, when:
+
+- width / height < 0.90,
+- white fill ratio < 0.99,
+- interior ink fraction > 0.02,
+- area < 3000 pt2,
+- and its surface is not `gridCell`, `bottomCaption` or `native`.
+
+Checkbox-shaped components and native PDF fields are never filtered. Framed table
+cells and caption bands are preserved because a printed date/number mask may sit
+inside them. No Unicode code point, page position, form id or fixture constant is
+used, and a margin position alone never rejects a field.
+
+## Lab evidence
+
+| Form | Candidates | Rejected | Matched genuine fields | Genuine rejected |
+|---|---:|---:|---:|---:|
+| T403 Wohngeld | 365 | 37 | 117 text + 202 checkbox | 0 |
+| Bafoeg Formblatt 1 | 88 | 2 | 43 | 0 |
+| Buergergeld Hauptantrag | 97 | 0 | 85 | 0 |
+
+The two Bafoeg rejects are unmatched printed logo text and an arrow glyph.
+Genuine non-checkbox fields are wider than tall in all three forms
+(min aspect 1.05 / 1.83 / 4.17; min width 39.25 / 25.8 / 75 pt). The filtered
+T403 candidates are 0.32-0.40 aspect, 89.5-93.8 % white and carry 3.1-7.7 %
+printed ink; every one is a v3 non-field.
+
+## Product E2E (emulator-5554, T025 Pixel7 API 35)
+
+Run: `reports/t403/run-20261205-textmissing-product`.
+
+| Metric | Before | After | Delta |
+|---|---:|---:|---:|
+| Suggestions | 361 | **323** | -38 |
+| Labeled | 310 | 311 | +1 |
+| Correct labels | 256 | **258** | +2 |
+| Mismatched | 54 | 53 | -1 |
+| Label accuracy | 82.58 % | **82.96 %** | +0.38 pp |
+| Label coverage | 85.87 % | **96.28 %** | +10.41 pp |
+| Checkboxes TP/FN/FP | 202/0/0 | 202/0/0 | unchanged |
+| OCR CER | 1.387 % | 1.387 % | unchanged |
+
+All 38 removed candidates are in the v3 `nonfields.json`. The 38th is
+`s_p2_0033` (v3 glyph-or-icon), which carried a wrong label; removing it raises
+accuracy beyond the writing-stack gain. The page-5 writing stack now labels all
+three rows `An wen? (Name, Vorname der kindergeldberechtigten Person)`.
+
+The user hypothesis was 324 / 312 / 258 / 96.30 % / 82.69 %. Actual is
+323 / 311 / 258 / 96.28 % / 82.96 % because the filter also removed that small
+instruction glyph.
+
+## Verification
+
+- Python lab tests 8/8; Dart filter tests 4/4 (narrow empty field, empty
+  tall/rotated field, checkbox, printed counter; filter-disabled control).
+- Detector/mask/geometry tests 45/45; full recognition suite 637/637.
+- The 90 % accuracy gate is unchanged; the run still FAILs at 82.96 %.
+
+## Residual risk
+
+A genuinely rotated preprinted field with aspect < 0.9, interior ink and no
+framed surface would be filtered. Native fields and framed table cells are
+exempt; this is the boundary to watch on holdout families. No review or scorer
+change is claimed here; independent review is still required.
