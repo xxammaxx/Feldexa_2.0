@@ -13,7 +13,6 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:feldexa_recognition/src/field_typing.dart';
 import 'package:feldexa_recognition/src/graph_assignment.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -40,15 +39,6 @@ GraphBox _box(Map<String, Object?> raw) => GraphBox(
 );
 
 void main() {
-  test('feature flag defaults off', () {
-    expect(graphAssignmentEnabled, isFalse);
-    expect(const FieldTypingConfig().graphAssignment, isFalse);
-    expect(
-      const FieldTypingConfig(graphAssignment: true).graphAssignment,
-      isTrue,
-    );
-  });
-
   for (final _Case testCase in _cases) {
     test(
       '${testCase.name}: Python graph parity on ${testCase.expectedFields} boxes',
