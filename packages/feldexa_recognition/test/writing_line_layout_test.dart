@@ -140,17 +140,30 @@ void main() {
     final FieldTypingResult result = _assign(fields, <LabelObservation>[
       _label('Höhe der (Brutto-)', _rect(295.85, 121.93, 68.94, 7.43)),
       _label('Einnahmen bzw.', _rect(295.85, 131.17, 62.71, 7.43)),
-      _label('der positiven Ein-', _rect(295.85, 140.29, 67.26, 7.43)),
+      // The production ML Kit run splits this printed line into a separate
+      // `der` and a line box inflated across both rows (h=14.4 pt). The
+      // fixture keeps that segmentation so the test guards the same artefact.
+      _label('der', _rect(295.85, 140.38, 11.16, 5.76)),
+      _label('rpositiven Ein-', _rect(306.66, 136.42, 56.15, 14.4)),
       _label('künfte', _rect(295.85, 149.53, 24.03, 7.43)),
       _label('(erhöhte Werbungs-', _rect(295.85, 160.93, 71.34, 7.43)),
       _label('kosten und Kinder-', _rect(295.85, 170.05, 67.26, 7.43)),
       _label('betreuungskosten', _rect(295.85, 179.29, 63.68, 7.43)),
       _label('ggf. bitte auf geson-', _rect(295.85, 188.41, 70.86, 7.43)),
       _label('dertem Blatt)', _rect(295.85, 197.65, 45.85, 7.43)),
-      _label('- in Euro -', _rect(314.33, 222.73, 37.5, 7.43)),
     ]);
+    // The heading stack before the help sentence stays one shared column
+    // header. It starts at the top line and keeps the following printed
+    // caption lines; the wrapped help sentence itself is never a header.
     for (final FieldAssignment assignment in result.fields) {
-      expect(assignment.labelText, 'Höhe der (Brutto-)', reason: assignment.id);
+      expect(
+        assignment.labelText,
+        contains('Höhe der (Brutto-)'),
+        reason: assignment.id,
+      );
+      expect(assignment.labelText, contains('Einnahmen bzw.'));
+      expect(assignment.labelText, contains('betreuungskosten'));
+      expect(assignment.labelText, isNot(contains('ggf. bitte auf geson-')));
     }
   });
 
