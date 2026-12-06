@@ -1,0 +1,1687 @@
+{
+ "schemaVersion": 1,
+ "task": "FEX-DE-RECALL-OCR-WORDS",
+ "labOnly": true,
+ "wordSource": "ocr",
+ "inputs": {
+  "pdf": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/run-20261206-main-e2e/Wohngeldantrag.pdf",
+  "pdfSha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463",
+  "run": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/run-20261206-main-e2e/wohngeld-run.json",
+  "runSha256": "796f53c98e5b45e76fde4c2e392ca0a8219b2b993f93e6a250de582f076e1d4c",
+  "gt": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/lab-fex-de-textmissing/field-gt-v3.json",
+  "gtSha256": "2411a3b775320a17eb5ef289fccef95cc6f37ad9a05ceb6edd7f93fa8fce0994",
+  "fields": 388,
+  "ocrDiagnostics": {
+   "dpi": 200,
+   "source": "production-raster-port+production-mlkit-control",
+   "pages": 8,
+   "linesPerPage": [
+    70,
+    86,
+    87,
+    134,
+    70,
+    64,
+    69,
+    53
+   ],
+   "lines": 633
+  }
+ },
+ "production": {
+  "predictions": 323,
+  "tp": 317,
+  "fp": 6,
+  "fn": 71,
+  "recall": 0.81701,
+  "precision": 0.981424,
+  "f1": 0.891702
+ },
+ "reconstruction": {
+  "additions": 40,
+  "matched": 36,
+  "false": 4,
+  "recovered": 36,
+  "recoveredIds": [
+   "p01-date-001",
+   "p01-mult-001",
+   "p01-mult-004",
+   "p01-mult-005",
+   "p01-text-001",
+   "p01-text-002",
+   "p01-text-005",
+   "p01-text-006",
+   "p01-text-008",
+   "p02-date-006",
+   "p02-mult-001",
+   "p02-mult-003",
+   "p02-text-033",
+   "p02-text-035",
+   "p02-text-039",
+   "p02-text-040",
+   "p03-date-001",
+   "p03-date-002",
+   "p03-text-001",
+   "p03-text-002",
+   "p03-text-004",
+   "p04-date-001",
+   "p04-date-002",
+   "p04-text-002",
+   "p04-text-005",
+   "p04-text-008",
+   "p04-text-011",
+   "p04-text-014",
+   "p04-text-017",
+   "p05-date-001",
+   "p05-mult-001",
+   "p05-numb-001",
+   "p06-numb-002",
+   "p06-text-002",
+   "p06-text-003",
+   "p07-numb-001"
+  ],
+  "surfaces": {
+   "multiline": 8,
+   "table_cell": 32
+  },
+  "falseAdditions": [
+   {
+    "page": 0,
+    "surface": "multiline",
+    "rect": {
+     "x": 362.52,
+     "y": 141.84,
+     "width": 182.52,
+     "height": 84.24
+    },
+    "blankRatio": 0.863,
+    "matched": false,
+    "gtId": null,
+    "nearestGt": null,
+    "nearestIou": 0.0,
+    "role": "header",
+    "blockText": "Eingangsstempel",
+    "blockLines": 1,
+    "blockLineHeight": 9.36,
+    "bandLineRatio": 9.0,
+    "gate": {
+     "conservative": {
+      "keep": false,
+      "reason": "single-word-header-over-tall-band"
+     },
+     "strictUnit": {
+      "keep": false,
+      "reason": "single-word-header-over-tall-band"
+     }
+    }
+   },
+   {
+    "page": 3,
+    "surface": "table_cell",
+    "rect": {
+     "x": 59.76,
+     "y": 130.68,
+     "width": 93.24,
+     "height": 116.28
+    },
+    "blankRatio": 0.748,
+    "matched": false,
+    "gtId": null,
+    "nearestGt": null,
+    "nearestIou": 0.0,
+    "role": "header",
+    "blockText": "Haushaltsmitglieder",
+    "blockLines": 1,
+    "blockLineHeight": 7.56,
+    "bandLineRatio": 15.38,
+    "gate": {
+     "conservative": {
+      "keep": false,
+      "reason": "single-word-header-over-tall-band"
+     },
+     "strictUnit": {
+      "keep": false,
+      "reason": "single-word-header-over-tall-band"
+     }
+    }
+   },
+   {
+    "page": 5,
+    "surface": "table_cell",
+    "rect": {
+     "x": 469.44,
+     "y": 666.72,
+     "width": 74.16,
+     "height": 11.52
+    },
+    "blankRatio": 0.552,
+    "matched": false,
+    "gtId": null,
+    "nearestGt": "p06-numb-012",
+    "nearestIou": 0.456,
+    "role": "unit",
+    "blockText": "Euro",
+    "blockLines": 1,
+    "blockLineHeight": 5.76,
+    "bandLineRatio": 2.0,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "unit-evidence"
+     },
+     "strictUnit": {
+      "keep": false,
+      "reason": "unit-only"
+     }
+    }
+   },
+   {
+    "page": 5,
+    "surface": "table_cell",
+    "rect": {
+     "x": 469.44,
+     "y": 709.2,
+     "width": 74.16,
+     "height": 11.52
+    },
+    "blankRatio": 0.561,
+    "matched": false,
+    "gtId": null,
+    "nearestGt": "p06-numb-014",
+    "nearestIou": 0.457,
+    "role": "unit",
+    "blockText": "Euro",
+    "blockLines": 1,
+    "blockLineHeight": 5.76,
+    "bandLineRatio": 2.0,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "unit-evidence"
+     },
+     "strictUnit": {
+      "keep": false,
+      "reason": "unit-only"
+     }
+    }
+   }
+  ]
+ },
+ "fused": {
+  "predictions": 363,
+  "tp": 353,
+  "fp": 10,
+  "fn": 35,
+  "recall": 0.909794,
+  "precision": 0.972452,
+  "f1": 0.94008
+ },
+ "textRoleGate": {
+  "source": "ocrDiagnostics.pages[*].lines",
+  "description": "Caption blocks are the deterministic OCR line groups from the assignment lab. A single-word header over a band at least 8 caption line heights tall is treated as a box/column label, not a field caption. Unit annotations remain trustworthy value evidence. Strict-unit is measured separately for its true-reconstruction cost.",
+  "constants": {
+   "headerMaxWords": 4,
+   "instructionMinWords": 8,
+   "instructionMinChars": 90,
+   "tallBandLineRatios": 8.0
+  },
+  "roles": {
+   "caption": 8,
+   "header": 26,
+   "instruction": 2,
+   "unit": 4
+  },
+  "additions": [
+   {
+    "page": 0,
+    "surface": "multiline",
+    "rect": {
+     "x": 364.68,
+     "y": 51.48,
+     "width": 180.72,
+     "height": 30.96
+    },
+    "blankRatio": 0.562,
+    "matched": true,
+    "gtId": "p01-text-001",
+    "nearestGt": "p01-text-001",
+    "nearestIou": 0.764,
+    "role": "caption",
+    "blockText": "Wohngeldnummer\n(bitte eintragen soweit bekannt):",
+    "blockLines": 2,
+    "blockLineHeight": 8.1,
+    "bandLineRatio": 3.82,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "caption"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "caption"
+     }
+    }
+   },
+   {
+    "page": 0,
+    "surface": "multiline",
+    "rect": {
+     "x": 59.76,
+     "y": 129.6,
+     "width": 242.64,
+     "height": 96.48
+    },
+    "blankRatio": 0.896,
+    "matched": true,
+    "gtId": "p01-mult-001",
+    "nearestGt": "p01-mult-001",
+    "nearestIou": 0.927,
+    "role": "header",
+    "blockText": "Anschrift der Wohngeldbehörde",
+    "blockLines": 1,
+    "blockLineHeight": 7.56,
+    "bandLineRatio": 12.76,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 0,
+    "surface": "multiline",
+    "rect": {
+     "x": 362.52,
+     "y": 141.84,
+     "width": 182.52,
+     "height": 84.24
+    },
+    "blankRatio": 0.863,
+    "matched": false,
+    "gtId": null,
+    "nearestGt": null,
+    "nearestIou": 0.0,
+    "role": "header",
+    "blockText": "Eingangsstempel",
+    "blockLines": 1,
+    "blockLineHeight": 9.36,
+    "bandLineRatio": 9.0,
+    "gate": {
+     "conservative": {
+      "keep": false,
+      "reason": "single-word-header-over-tall-band"
+     },
+     "strictUnit": {
+      "keep": false,
+      "reason": "single-word-header-over-tall-band"
+     }
+    }
+   },
+   {
+    "page": 0,
+    "surface": "multiline",
+    "rect": {
+     "x": 59.76,
+     "y": 340.56,
+     "width": 257.04,
+     "height": 37.08
+    },
+    "blankRatio": 0.896,
+    "matched": true,
+    "gtId": "p01-text-002",
+    "nearestGt": "p01-text-002",
+    "nearestIou": 0.68,
+    "role": "header",
+    "blockText": "Name",
+    "blockLines": 1,
+    "blockLineHeight": 5.76,
+    "bandLineRatio": 6.44,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 0,
+    "surface": "table_cell",
+    "rect": {
+     "x": 59.76,
+     "y": 390.24,
+     "width": 200.16,
+     "height": 21.24
+    },
+    "blankRatio": 0.648,
+    "matched": true,
+    "gtId": "p01-text-006",
+    "nearestGt": "p01-text-006",
+    "nearestIou": 0.854,
+    "role": "header",
+    "blockText": "ggf. Geburtsname",
+    "blockLines": 1,
+    "blockLineHeight": 9.0,
+    "bandLineRatio": 2.36,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 0,
+    "surface": "table_cell",
+    "rect": {
+     "x": 265.32,
+     "y": 390.24,
+     "width": 65.52,
+     "height": 21.24
+    },
+    "blankRatio": 0.648,
+    "matched": true,
+    "gtId": "p01-date-001",
+    "nearestGt": "p01-date-001",
+    "nearestIou": 0.83,
+    "role": "header",
+    "blockText": "Geburtsdatum",
+    "blockLines": 1,
+    "blockLineHeight": 6.12,
+    "bandLineRatio": 3.47,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 0,
+    "surface": "table_cell",
+    "rect": {
+     "x": 336.24,
+     "y": 390.24,
+     "width": 115.2,
+     "height": 21.24
+    },
+    "blankRatio": 0.648,
+    "matched": true,
+    "gtId": "p01-text-005",
+    "nearestGt": "p01-text-005",
+    "nearestIou": 0.851,
+    "role": "header",
+    "blockText": "Geburtsort",
+    "blockLines": 1,
+    "blockLineHeight": 6.12,
+    "bandLineRatio": 3.47,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 0,
+    "surface": "table_cell",
+    "rect": {
+     "x": 336.24,
+     "y": 452.16,
+     "width": 209.16,
+     "height": 18.0
+    },
+    "blankRatio": 0.617,
+    "matched": true,
+    "gtId": "p01-text-008",
+    "nearestGt": "p01-text-008",
+    "nearestIou": 0.809,
+    "role": "header",
+    "blockText": "ggf. E-Mail-Adresse (freiwillige Angabe)",
+    "blockLines": 1,
+    "blockLineHeight": 7.2,
+    "bandLineRatio": 2.5,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 0,
+    "surface": "multiline",
+    "rect": {
+     "x": 59.76,
+     "y": 673.2,
+     "width": 370.44,
+     "height": 25.2
+    },
+    "blankRatio": 0.598,
+    "matched": true,
+    "gtId": "p01-mult-004",
+    "nearestGt": "p01-mult-004",
+    "nearestIou": 0.724,
+    "role": "instruction",
+    "blockText": "Wenn ja, Anschrift (Straße, Hausnr., ggf. Wohnungsnr., Postleitzahl, Ort)",
+    "blockLines": 1,
+    "blockLineHeight": 7.92,
+    "bandLineRatio": 3.18,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "instruction"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "instruction"
+     }
+    }
+   },
+   {
+    "page": 0,
+    "surface": "multiline",
+    "rect": {
+     "x": 293.76,
+     "y": 749.52,
+     "width": 251.64,
+     "height": 37.44
+    },
+    "blankRatio": 0.765,
+    "matched": true,
+    "gtId": "p01-mult-005",
+    "nearestGt": "p01-mult-005",
+    "nearestIou": 0.877,
+    "role": "header",
+    "blockText": "Anschrift",
+    "blockLines": 1,
+    "blockLineHeight": 6.48,
+    "bandLineRatio": 5.78,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 1,
+    "surface": "table_cell",
+    "rect": {
+     "x": 201.6,
+     "y": 340.2,
+     "width": 343.8,
+     "height": 16.2
+    },
+    "blankRatio": 0.592,
+    "matched": true,
+    "gtId": "p02-mult-001",
+    "nearestGt": "p02-mult-001",
+    "nearestIou": 0.766,
+    "role": "header",
+    "blockText": "Grund für die Änderung",
+    "blockLines": 1,
+    "blockLineHeight": 9.36,
+    "bandLineRatio": 1.73,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 1,
+    "surface": "table_cell",
+    "rect": {
+     "x": 59.76,
+     "y": 340.56,
+     "width": 136.44,
+     "height": 15.84
+    },
+    "blankRatio": 0.579,
+    "matched": true,
+    "gtId": "p02-date-006",
+    "nearestGt": "p02-date-006",
+    "nearestIou": 0.763,
+    "role": "header",
+    "blockText": "Wenn ja, wann? (voraussichtlich)",
+    "blockLines": 1,
+    "blockLineHeight": 7.2,
+    "bandLineRatio": 2.2,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 1,
+    "surface": "multiline",
+    "rect": {
+     "x": 201.6,
+     "y": 478.08,
+     "width": 235.8,
+     "height": 37.08
+    },
+    "blankRatio": 0.769,
+    "matched": true,
+    "gtId": "p02-mult-003",
+    "nearestGt": "p02-mult-003",
+    "nearestIou": 0.916,
+    "role": "header",
+    "blockText": "Wo? (Anschrift)",
+    "blockLines": 1,
+    "blockLineHeight": 7.92,
+    "bandLineRatio": 4.68,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 1,
+    "surface": "table_cell",
+    "rect": {
+     "x": 59.76,
+     "y": 562.68,
+     "width": 271.08,
+     "height": 15.84
+    },
+    "blankRatio": 0.579,
+    "matched": true,
+    "gtId": "p02-text-033",
+    "nearestGt": "p02-text-033",
+    "nearestIou": 0.825,
+    "role": "caption",
+    "blockText": "Wenn ja, wer? (Name, Vorname)",
+    "blockLines": 1,
+    "blockLineHeight": 7.2,
+    "bandLineRatio": 2.2,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "caption"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "caption"
+     }
+    }
+   },
+   {
+    "page": 1,
+    "surface": "table_cell",
+    "rect": {
+     "x": 59.76,
+     "y": 591.12,
+     "width": 271.08,
+     "height": 15.84
+    },
+    "blankRatio": 0.587,
+    "matched": true,
+    "gtId": "p02-text-035",
+    "nearestGt": "p02-text-035",
+    "nearestIou": 0.835,
+    "role": "caption",
+    "blockText": "Wenn ja, wer? (Name, Vorname)",
+    "blockLines": 1,
+    "blockLineHeight": 7.2,
+    "bandLineRatio": 2.2,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "caption"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "caption"
+     }
+    }
+   },
+   {
+    "page": 1,
+    "surface": "table_cell",
+    "rect": {
+     "x": 237.24,
+     "y": 754.2,
+     "width": 114.84,
+     "height": 18.72
+    },
+    "blankRatio": 0.658,
+    "matched": true,
+    "gtId": "p02-text-039",
+    "nearestGt": "p02-text-039",
+    "nearestIou": 0.56,
+    "role": "header",
+    "blockText": "Anderer Eltern-/Pflegeelternteil",
+    "blockLines": 1,
+    "blockLineHeight": 10.08,
+    "bandLineRatio": 1.86,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 1,
+    "surface": "table_cell",
+    "rect": {
+     "x": 428.76,
+     "y": 754.2,
+     "width": 116.64,
+     "height": 18.72
+    },
+    "blankRatio": 0.658,
+    "matched": true,
+    "gtId": "p02-text-040",
+    "nearestGt": "p02-text-040",
+    "nearestIou": 0.553,
+    "role": "header",
+    "blockText": "Anderer Eltern-/Pflegeelternteil",
+    "blockLines": 1,
+    "blockLineHeight": 9.36,
+    "bandLineRatio": 2.0,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 2,
+    "surface": "table_cell",
+    "rect": {
+     "x": 59.76,
+     "y": 54.72,
+     "width": 384.48,
+     "height": 15.84
+    },
+    "blankRatio": 0.579,
+    "matched": true,
+    "gtId": "p03-text-001",
+    "nearestGt": "p03-text-001",
+    "nearestIou": 0.837,
+    "role": "caption",
+    "blockText": "Wenn ja, wer? (Name, Vorname, Geburtsdatum)",
+    "blockLines": 1,
+    "blockLineHeight": 7.56,
+    "bandLineRatio": 2.1,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "caption"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "caption"
+     }
+    }
+   },
+   {
+    "page": 2,
+    "surface": "table_cell",
+    "rect": {
+     "x": 450.0,
+     "y": 54.72,
+     "width": 95.4,
+     "height": 15.84
+    },
+    "blankRatio": 0.579,
+    "matched": true,
+    "gtId": "p03-date-001",
+    "nearestGt": "p03-date-001",
+    "nearestIou": 0.795,
+    "role": "header",
+    "blockText": "Wann? (Sterbedatum)",
+    "blockLines": 1,
+    "blockLineHeight": 9.36,
+    "bandLineRatio": 1.69,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 2,
+    "surface": "table_cell",
+    "rect": {
+     "x": 59.76,
+     "y": 114.84,
+     "width": 384.48,
+     "height": 16.2
+    },
+    "blankRatio": 0.6,
+    "matched": true,
+    "gtId": "p03-text-002",
+    "nearestGt": "p03-text-002",
+    "nearestIou": 0.843,
+    "role": "caption",
+    "blockText": "Wenn ja, durch wen? (Name, Vorname)",
+    "blockLines": 1,
+    "blockLineHeight": 6.48,
+    "bandLineRatio": 2.5,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "caption"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "caption"
+     }
+    }
+   },
+   {
+    "page": 2,
+    "surface": "table_cell",
+    "rect": {
+     "x": 450.0,
+     "y": 115.2,
+     "width": 95.4,
+     "height": 15.84
+    },
+    "blankRatio": 0.587,
+    "matched": true,
+    "gtId": "p03-date-002",
+    "nearestGt": "p03-date-002",
+    "nearestIou": 0.819,
+    "role": "header",
+    "blockText": "Wann? (Einzugsdatum)",
+    "blockLines": 1,
+    "blockLineHeight": 9.0,
+    "bandLineRatio": 1.76,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 2,
+    "surface": "table_cell",
+    "rect": {
+     "x": 59.76,
+     "y": 159.84,
+     "width": 249.48,
+     "height": 15.84
+    },
+    "blankRatio": 0.579,
+    "matched": true,
+    "gtId": "p03-text-004",
+    "nearestGt": "p03-text-004",
+    "nearestIou": 0.741,
+    "role": "header",
+    "blockText": "Wenn ja, welche Transferleistung?",
+    "blockLines": 1,
+    "blockLineHeight": 7.2,
+    "bandLineRatio": 2.2,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 3,
+    "surface": "table_cell",
+    "rect": {
+     "x": 59.76,
+     "y": 130.68,
+     "width": 93.24,
+     "height": 116.28
+    },
+    "blankRatio": 0.748,
+    "matched": false,
+    "gtId": null,
+    "nearestGt": null,
+    "nearestIou": 0.0,
+    "role": "header",
+    "blockText": "Haushaltsmitglieder",
+    "blockLines": 1,
+    "blockLineHeight": 7.56,
+    "bandLineRatio": 15.38,
+    "gate": {
+     "conservative": {
+      "keep": false,
+      "reason": "single-word-header-over-tall-band"
+     },
+     "strictUnit": {
+      "keep": false,
+      "reason": "single-word-header-over-tall-band"
+     }
+    }
+   },
+   {
+    "page": 3,
+    "surface": "table_cell",
+    "rect": {
+     "x": 59.76,
+     "y": 268.92,
+     "width": 93.24,
+     "height": 36.0
+    },
+    "blankRatio": 0.633,
+    "matched": true,
+    "gtId": "p04-text-002",
+    "nearestGt": "p04-text-002",
+    "nearestIou": 0.805,
+    "role": "header",
+    "blockText": "Antragsteller(in)\n(Name, Vorname)",
+    "blockLines": 2,
+    "blockLineHeight": 7.74,
+    "bandLineRatio": 4.65,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 3,
+    "surface": "table_cell",
+    "rect": {
+     "x": 59.76,
+     "y": 326.52,
+     "width": 93.24,
+     "height": 36.72
+    },
+    "blankRatio": 0.642,
+    "matched": true,
+    "gtId": "p04-text-005",
+    "nearestGt": "p04-text-005",
+    "nearestIou": 0.798,
+    "role": "header",
+    "blockText": "Haushaltsmitglied\n(Name, Vorname)",
+    "blockLines": 2,
+    "blockLineHeight": 8.1,
+    "bandLineRatio": 4.53,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 3,
+    "surface": "table_cell",
+    "rect": {
+     "x": 59.76,
+     "y": 384.84,
+     "width": 93.24,
+     "height": 36.0
+    },
+    "blankRatio": 0.637,
+    "matched": true,
+    "gtId": "p04-text-008",
+    "nearestGt": "p04-text-008",
+    "nearestIou": 0.82,
+    "role": "header",
+    "blockText": "Haushaltsmitglied\n(Name, Vorname)",
+    "blockLines": 2,
+    "blockLineHeight": 7.56,
+    "bandLineRatio": 4.76,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 3,
+    "surface": "table_cell",
+    "rect": {
+     "x": 59.76,
+     "y": 442.44,
+     "width": 93.24,
+     "height": 36.36
+    },
+    "blankRatio": 0.643,
+    "matched": true,
+    "gtId": "p04-text-011",
+    "nearestGt": "p04-text-011",
+    "nearestIou": 0.839,
+    "role": "header",
+    "blockText": "Haushaltsmitglied\n(Name, Vorname)",
+    "blockLines": 2,
+    "blockLineHeight": 7.74,
+    "bandLineRatio": 4.7,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 3,
+    "surface": "table_cell",
+    "rect": {
+     "x": 59.76,
+     "y": 500.4,
+     "width": 93.24,
+     "height": 36.0
+    },
+    "blankRatio": 0.637,
+    "matched": true,
+    "gtId": "p04-text-014",
+    "nearestGt": "p04-text-014",
+    "nearestIou": 0.811,
+    "role": "header",
+    "blockText": "Haushaltsmitglied\n(Name, Vorname)",
+    "blockLines": 2,
+    "blockLineHeight": 8.82,
+    "bandLineRatio": 4.08,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 3,
+    "surface": "table_cell",
+    "rect": {
+     "x": 59.76,
+     "y": 558.0,
+     "width": 93.24,
+     "height": 36.72
+    },
+    "blankRatio": 0.642,
+    "matched": true,
+    "gtId": "p04-text-017",
+    "nearestGt": "p04-text-017",
+    "nearestIou": 0.832,
+    "role": "header",
+    "blockText": "Haushaltsmitglied\n(Name, Vorname)",
+    "blockLines": 2,
+    "blockLineHeight": 8.46,
+    "bandLineRatio": 4.34,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 3,
+    "surface": "table_cell",
+    "rect": {
+     "x": 363.96,
+     "y": 637.2,
+     "width": 86.76,
+     "height": 37.08
+    },
+    "blankRatio": 0.774,
+    "matched": true,
+    "gtId": "p04-date-001",
+    "nearestGt": "p04-date-001",
+    "nearestIou": 0.741,
+    "role": "header",
+    "blockText": "Wann?",
+    "blockLines": 1,
+    "blockLineHeight": 5.76,
+    "bandLineRatio": 6.44,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 3,
+    "surface": "table_cell",
+    "rect": {
+     "x": 363.96,
+     "y": 742.68,
+     "width": 86.76,
+     "height": 37.08
+    },
+    "blankRatio": 0.769,
+    "matched": true,
+    "gtId": "p04-date-002",
+    "nearestGt": "p04-date-002",
+    "nearestIou": 0.783,
+    "role": "header",
+    "blockText": "Wann?",
+    "blockLines": 1,
+    "blockLineHeight": 5.76,
+    "bandLineRatio": 6.44,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 4,
+    "surface": "table_cell",
+    "rect": {
+     "x": 274.32,
+     "y": 77.4,
+     "width": 86.04,
+     "height": 16.2
+    },
+    "blankRatio": 0.592,
+    "matched": true,
+    "gtId": "p05-date-001",
+    "nearestGt": "p05-date-001",
+    "nearestIou": 0.803,
+    "role": "header",
+    "blockText": "Ab wann?",
+    "blockLines": 1,
+    "blockLineHeight": 5.76,
+    "bandLineRatio": 2.81,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "header"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "header"
+     }
+    }
+   },
+   {
+    "page": 4,
+    "surface": "table_cell",
+    "rect": {
+     "x": 366.12,
+     "y": 77.76,
+     "width": 179.28,
+     "height": 15.84
+    },
+    "blankRatio": 0.579,
+    "matched": true,
+    "gtId": "p05-numb-001",
+    "nearestGt": "p05-numb-001",
+    "nearestIou": 0.823,
+    "role": "caption",
+    "blockText": "Zukünftiges monatliches Einkommen in Euro",
+    "blockLines": 1,
+    "blockLineHeight": 7.2,
+    "bandLineRatio": 2.2,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "caption"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "caption"
+     }
+    }
+   },
+   {
+    "page": 4,
+    "surface": "multiline",
+    "rect": {
+     "x": 59.76,
+     "y": 114.84,
+     "width": 485.64,
+     "height": 20.88
+    },
+    "blankRatio": 0.509,
+    "matched": true,
+    "gtId": "p05-mult-001",
+    "nearestGt": "p05-mult-001",
+    "nearestIou": 0.878,
+    "role": "instruction",
+    "blockText": "Grund der Veränderung der Einnahmen (z. B. Arbeitsaufnahme, Antrag auf Rente, Arbeitslosengeld, Sozialhilfe, Ausbildungsförderung, Versicherungsleistung)",
+    "blockLines": 2,
+    "blockLineHeight": 8.1,
+    "bandLineRatio": 2.58,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "instruction"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "instruction"
+     }
+    }
+   },
+   {
+    "page": 5,
+    "surface": "table_cell",
+    "rect": {
+     "x": 471.24,
+     "y": 259.56,
+     "width": 74.16,
+     "height": 46.8
+    },
+    "blankRatio": 0.807,
+    "matched": true,
+    "gtId": "p06-numb-002",
+    "nearestGt": "p06-numb-002",
+    "nearestIou": 0.521,
+    "role": "unit",
+    "blockText": "Euro",
+    "blockLines": 1,
+    "blockLineHeight": 5.76,
+    "bandLineRatio": 8.13,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "unit-evidence"
+     },
+     "strictUnit": {
+      "keep": false,
+      "reason": "unit-only"
+     }
+    }
+   },
+   {
+    "page": 5,
+    "surface": "table_cell",
+    "rect": {
+     "x": 58.32,
+     "y": 484.56,
+     "width": 241.56,
+     "height": 15.12
+    },
+    "blankRatio": 0.575,
+    "matched": true,
+    "gtId": "p06-text-002",
+    "nearestGt": "p06-text-002",
+    "nearestIou": 0.806,
+    "role": "caption",
+    "blockText": "Wenn ja, für welchen Zeitraum?",
+    "blockLines": 1,
+    "blockLineHeight": 6.48,
+    "bandLineRatio": 2.33,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "caption"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "caption"
+     }
+    }
+   },
+   {
+    "page": 5,
+    "surface": "table_cell",
+    "rect": {
+     "x": 469.44,
+     "y": 617.76,
+     "width": 74.16,
+     "height": 16.56
+    },
+    "blankRatio": 0.639,
+    "matched": true,
+    "gtId": "p06-text-003",
+    "nearestGt": "p06-text-003",
+    "nearestIou": 0.521,
+    "role": "unit",
+    "blockText": "Euro",
+    "blockLines": 1,
+    "blockLineHeight": 5.76,
+    "bandLineRatio": 2.88,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "unit-evidence"
+     },
+     "strictUnit": {
+      "keep": false,
+      "reason": "unit-only"
+     }
+    }
+   },
+   {
+    "page": 5,
+    "surface": "table_cell",
+    "rect": {
+     "x": 469.44,
+     "y": 666.72,
+     "width": 74.16,
+     "height": 11.52
+    },
+    "blankRatio": 0.552,
+    "matched": false,
+    "gtId": null,
+    "nearestGt": "p06-numb-012",
+    "nearestIou": 0.456,
+    "role": "unit",
+    "blockText": "Euro",
+    "blockLines": 1,
+    "blockLineHeight": 5.76,
+    "bandLineRatio": 2.0,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "unit-evidence"
+     },
+     "strictUnit": {
+      "keep": false,
+      "reason": "unit-only"
+     }
+    }
+   },
+   {
+    "page": 5,
+    "surface": "table_cell",
+    "rect": {
+     "x": 469.44,
+     "y": 709.2,
+     "width": 74.16,
+     "height": 11.52
+    },
+    "blankRatio": 0.561,
+    "matched": false,
+    "gtId": null,
+    "nearestGt": "p06-numb-014",
+    "nearestIou": 0.457,
+    "role": "unit",
+    "blockText": "Euro",
+    "blockLines": 1,
+    "blockLineHeight": 5.76,
+    "bandLineRatio": 2.0,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "unit-evidence"
+     },
+     "strictUnit": {
+      "keep": false,
+      "reason": "unit-only"
+     }
+    }
+   },
+   {
+    "page": 6,
+    "surface": "table_cell",
+    "rect": {
+     "x": 471.24,
+     "y": 78.48,
+     "width": 74.16,
+     "height": 34.92
+    },
+    "blankRatio": 0.595,
+    "matched": true,
+    "gtId": "p07-numb-001",
+    "nearestGt": "p07-numb-001",
+    "nearestIou": 0.664,
+    "role": "caption",
+    "blockText": "In welcher Höhe?\n(Angabe in Euro)",
+    "blockLines": 2,
+    "blockLineHeight": 7.56,
+    "bandLineRatio": 4.62,
+    "gate": {
+     "conservative": {
+      "keep": true,
+      "reason": "caption"
+     },
+     "strictUnit": {
+      "keep": true,
+      "reason": "caption"
+     }
+    }
+   }
+  ],
+  "variants": {
+   "off": {
+    "kept": 40,
+    "removedAdditions": 0,
+    "removedFalse": 0,
+    "removedTrue": [],
+    "fused": {
+     "predictions": 363,
+     "tp": 353,
+     "fp": 10,
+     "fn": 35,
+     "recall": 0.909794,
+     "precision": 0.972452,
+     "f1": 0.94008
+    }
+   },
+   "conservative": {
+    "kept": 38,
+    "removedAdditions": 2,
+    "removedFalse": 2,
+    "removedTrue": [],
+    "removedFalseDetails": [
+     {
+      "page": 0,
+      "surface": "multiline",
+      "rect": {
+       "x": 362.52,
+       "y": 141.84,
+       "width": 182.52,
+       "height": 84.24
+      },
+      "role": "header",
+      "reason": "single-word-header-over-tall-band",
+      "nearestGt": null,
+      "nearestIou": 0.0
+     },
+     {
+      "page": 3,
+      "surface": "table_cell",
+      "rect": {
+       "x": 59.76,
+       "y": 130.68,
+       "width": 93.24,
+       "height": 116.28
+      },
+      "role": "header",
+      "reason": "single-word-header-over-tall-band",
+      "nearestGt": null,
+      "nearestIou": 0.0
+     }
+    ],
+    "fused": {
+     "predictions": 361,
+     "tp": 353,
+     "fp": 8,
+     "fn": 35,
+     "recall": 0.909794,
+     "precision": 0.977839,
+     "f1": 0.94259
+    }
+   },
+   "strict-unit": {
+    "kept": 34,
+    "removedAdditions": 6,
+    "removedFalse": 4,
+    "removedTrue": [
+     "p06-numb-002",
+     "p06-text-003"
+    ],
+    "fused": {
+     "predictions": 357,
+     "tp": 351,
+     "fp": 6,
+     "fn": 37,
+     "recall": 0.904639,
+     "precision": 0.983193,
+     "f1": 0.942282
+    }
+   }
+  }
+ },
+ "wordSourceComparison": {
+  "pdfTextLayer": {
+   "candidates": 395,
+   "additions": 40,
+   "matched": 36,
+   "false": 4,
+   "recovered": 36,
+   "fused": {
+    "predictions": 363,
+    "tp": 353,
+    "fp": 10,
+    "fn": 35,
+    "recall": 0.909794,
+    "precision": 0.972452,
+    "f1": 0.94008
+   }
+  },
+  "ocrDiagnostics": {
+   "candidates": 319,
+   "additions": 40,
+   "matched": 36,
+   "false": 4,
+   "recovered": 36,
+   "fused": {
+    "predictions": 363,
+    "tp": 353,
+    "fp": 10,
+    "fn": 35,
+    "recall": 0.909794,
+    "precision": 0.972452,
+    "f1": 0.94008
+   }
+  },
+  "delta": {
+   "additions": 0,
+   "matched": 0,
+   "false": 0,
+   "recallPp": 0.0,
+   "precisionPp": 0.0,
+   "f1Pp": 0.0
+  }
+ },
+ "priorLabOnly": {
+  "source": "reports/fex-de/2026-12-06-t403-recall-reconstruction.json",
+  "words": "PDF text layer",
+  "additions": 40,
+  "matched": 36,
+  "false": 4,
+  "recovered": 36,
+  "fused": {
+   "predictions": 363,
+   "tp": 353,
+   "fp": 10,
+   "fn": 35,
+   "recall": 0.909794,
+   "precision": 0.972452,
+   "f1": 0.94008
+  }
+ },
+ "deltaOcrVsTextLayer": {
+  "additions": 0,
+  "matched": 0,
+  "false": 0,
+  "recallPp": 0.0,
+  "precisionPp": 0.0,
+  "f1Pp": 0.0
+ },
+ "priorDelta": {
+  "additions": 0,
+  "matched": 0,
+  "false": 0,
+  "recovered": 0,
+  "recallPp": 0.0,
+  "precisionPp": 0.0,
+  "f1Pp": 0.0
+ },
+ "summary": {
+  "productionBaseline": {
+   "predictions": 323,
+   "tp": 317,
+   "fp": 6,
+   "fn": 71,
+   "recall": 0.81701,
+   "precision": 0.981424,
+   "f1": 0.891702
+  },
+  "ocrFusion": {
+   "predictions": 363,
+   "tp": 353,
+   "fp": 10,
+   "fn": 35,
+   "recall": 0.909794,
+   "precision": 0.972452,
+   "f1": 0.94008
+  },
+  "conservativeRoleGate": {
+   "description": "single-word header over a band >= 8 caption line heights is a box/column label, not a field caption; unit evidence kept",
+   "kept": 38,
+   "removedAdditions": 2,
+   "removedFalse": 2,
+   "removedTrue": [],
+   "fused": {
+    "predictions": 361,
+    "tp": 353,
+    "fp": 8,
+    "fn": 35,
+    "recall": 0.909794,
+    "precision": 0.977839,
+    "f1": 0.94259
+   },
+   "deltaVsOcrFusionPp": {
+    "recall": 0.0,
+    "precision": 0.5387,
+    "f1": 0.251
+   },
+   "remainingFalseAdditions": [
+    {
+     "page": 5,
+     "surface": "table_cell",
+     "rect": {
+      "x": 469.44,
+      "y": 666.72,
+      "width": 74.16,
+      "height": 11.52
+     },
+     "role": "unit",
+     "nearestGt": "p06-numb-012",
+     "nearestIou": 0.456
+    },
+    {
+     "page": 5,
+     "surface": "table_cell",
+     "rect": {
+      "x": 469.44,
+      "y": 709.2,
+      "width": 74.16,
+      "height": 11.52
+     },
+     "role": "unit",
+     "nearestGt": "p06-numb-014",
+     "nearestIou": 0.457
+    }
+   ]
+  },
+  "strictUnitRoleGate": {
+   "description": "additionally rejects every unit-only candidate; measured cost, not recommended",
+   "kept": 34,
+   "removedAdditions": 6,
+   "removedFalse": 4,
+   "removedTrue": [
+    "p06-numb-002",
+    "p06-text-003"
+   ],
+   "fused": {
+    "predictions": 357,
+    "tp": 351,
+    "fp": 6,
+    "fn": 37,
+    "recall": 0.904639,
+    "precision": 0.983193,
+    "f1": 0.942282
+   },
+   "deltaVsOcrFusionPp": {
+    "recall": -0.5155,
+    "precision": 1.0741,
+    "f1": 0.2202
+   }
+  },
+  "conclusion": "OCR-control words reproduce the prior text-layer fusion exactly (40 candidates, 36 TP, 4 FP). The conservative text-role gate removes 2 of the 4 false additions (page-1 Eingangsstempel box, page-4 Haushaltsmitglieder column) without losing any of the 36 true reconstructions. The remaining 2 are unit-annotated Euro bands whose nearest GT numbers overlap at IoU 0.456/0.457; role evidence says keep, so they are a row-band geometry follow-up, not a role-gate failure."
+ }
+}
