@@ -1,0 +1,536 @@
+{
+  "suiteId": "wohngeld-mz-2023",
+  "verdict": "FAIL",
+  "evidenceClass": "EMULATOR",
+  "thresholds": {
+    "pages": 8,
+    "minSuggestions": 60,
+    "minLabelCoverage": 0.8,
+    "minLabelAccuracy": 0.9,
+    "minCheckboxRecall": 0.95,
+    "minCheckboxPrecision": 0.95,
+    "maxTypeMismatchRate": 0.05,
+    "maxCer": 0.12
+  },
+  "pages": 8,
+  "pageAnalysis": {
+    "complete": 8
+  },
+  "suggestions": 323,
+  "labeled": 311,
+  "ocrUsed": 323,
+  "labels": {
+    "coverage": 0.9628482972136223,
+    "accuracy": 0.8617363344051447,
+    "matched": 268,
+    "mismatched": 43,
+    "noSource": 0
+  },
+  "types": {
+    "counts": {
+      "checkbox": 202,
+      "multiline": 61,
+      "text": 41,
+      "date": 11,
+      "number": 5,
+      "signature": 3
+    },
+    "strong": 145,
+    "mismatches": [
+      {
+        "id": "s_p0_0032",
+        "page": 1,
+        "expected": "date",
+        "actual": "text"
+      },
+      {
+        "id": "s_p1_0025",
+        "page": 2,
+        "expected": "checkbox",
+        "actual": "text"
+      },
+      {
+        "id": "s_p1_0036",
+        "page": 2,
+        "expected": "checkbox",
+        "actual": "text"
+      },
+      {
+        "id": "s_p1_0047",
+        "page": 2,
+        "expected": "checkbox",
+        "actual": "text"
+      },
+      {
+        "id": "s_p1_0050",
+        "page": 2,
+        "expected": "checkbox",
+        "actual": "multiline"
+      },
+      {
+        "id": "s_p1_0071",
+        "page": 2,
+        "expected": "date",
+        "actual": "multiline"
+      }
+    ],
+    "mismatchRate": 0.041379310344827586
+  },
+  "checkboxes": {
+    "groundTruth": 202,
+    "tp": 202,
+    "fn": 0,
+    "fp": 0,
+    "recall": 1.0,
+    "precision": 1.0
+  },
+  "ocrControl": {
+    "lines": 70,
+    "cer": 0.01386748844375963,
+    "substitutions": 1,
+    "deletions": 16,
+    "insertions": 19
+  },
+  "export": {
+    "verified": true,
+    "pages": 8,
+    "artifactSha256": "3e3d2391c4c2cb4ac57dc2943007c428856426cddee8eec6c46d155d05d47f9d",
+    "filledTypes": [
+      "text",
+      "date",
+      "number",
+      "checkbox"
+    ]
+  },
+  "violations": [],
+  "failures": [
+    "label accuracy 0.862 below 0.9"
+  ],
+  "extendedMetrics": {
+    "schemaVersion": 1,
+    "breakdown": {
+      "pages": [
+        {
+          "page": 1,
+          "suggestions": 39,
+          "labeled": 38,
+          "labels": {
+            "coverage": 0.9743589743589743,
+            "accuracy": 0.868421052631579,
+            "matched": 33,
+            "mismatched": 5,
+            "noSource": 0
+          },
+          "types": {
+            "strong": 20,
+            "mismatches": 1,
+            "mismatchRate": 0.05
+          },
+          "checkboxes": {
+            "groundTruth": 34,
+            "tp": 34,
+            "fn": 0,
+            "fp": 0,
+            "recall": 1.0,
+            "precision": 1.0
+          }
+        },
+        {
+          "page": 2,
+          "suggestions": 74,
+          "labeled": 68,
+          "labels": {
+            "coverage": 0.918918918918919,
+            "accuracy": 0.7794117647058824,
+            "matched": 53,
+            "mismatched": 15,
+            "noSource": 0
+          },
+          "types": {
+            "strong": 37,
+            "mismatches": 5,
+            "mismatchRate": 0.13513513513513514
+          },
+          "checkboxes": {
+            "groundTruth": 32,
+            "tp": 32,
+            "fn": 0,
+            "fp": 0,
+            "recall": 1.0,
+            "precision": 1.0
+          }
+        },
+        {
+          "page": 3,
+          "suggestions": 45,
+          "labeled": 44,
+          "labels": {
+            "coverage": 0.9777777777777777,
+            "accuracy": 0.9318181818181818,
+            "matched": 41,
+            "mismatched": 3,
+            "noSource": 0
+          },
+          "types": {
+            "strong": 14,
+            "mismatches": 0,
+            "mismatchRate": 0.0
+          },
+          "checkboxes": {
+            "groundTruth": 37,
+            "tp": 37,
+            "fn": 0,
+            "fp": 0,
+            "recall": 1.0,
+            "precision": 1.0
+          }
+        },
+        {
+          "page": 4,
+          "suggestions": 72,
+          "labeled": 69,
+          "labels": {
+            "coverage": 0.9583333333333334,
+            "accuracy": 0.8405797101449275,
+            "matched": 58,
+            "mismatched": 11,
+            "noSource": 0
+          },
+          "types": {
+            "strong": 44,
+            "mismatches": 0,
+            "mismatchRate": 0.0
+          },
+          "checkboxes": {
+            "groundTruth": 42,
+            "tp": 42,
+            "fn": 0,
+            "fp": 0,
+            "recall": 1.0,
+            "precision": 1.0
+          }
+        },
+        {
+          "page": 5,
+          "suggestions": 47,
+          "labeled": 46,
+          "labels": {
+            "coverage": 0.9787234042553191,
+            "accuracy": 1.0,
+            "matched": 46,
+            "mismatched": 0,
+            "noSource": 0
+          },
+          "types": {
+            "strong": 15,
+            "mismatches": 0,
+            "mismatchRate": 0.0
+          },
+          "checkboxes": {
+            "groundTruth": 25,
+            "tp": 25,
+            "fn": 0,
+            "fp": 0,
+            "recall": 1.0,
+            "precision": 1.0
+          }
+        },
+        {
+          "page": 6,
+          "suggestions": 24,
+          "labeled": 24,
+          "labels": {
+            "coverage": 1.0,
+            "accuracy": 0.7916666666666666,
+            "matched": 19,
+            "mismatched": 5,
+            "noSource": 0
+          },
+          "types": {
+            "strong": 6,
+            "mismatches": 0,
+            "mismatchRate": 0.0
+          },
+          "checkboxes": {
+            "groundTruth": 22,
+            "tp": 22,
+            "fn": 0,
+            "fp": 0,
+            "recall": 1.0,
+            "precision": 1.0
+          }
+        },
+        {
+          "page": 7,
+          "suggestions": 16,
+          "labeled": 16,
+          "labels": {
+            "coverage": 1.0,
+            "accuracy": 0.875,
+            "matched": 14,
+            "mismatched": 2,
+            "noSource": 0
+          },
+          "types": {
+            "strong": 6,
+            "mismatches": 0,
+            "mismatchRate": 0.0
+          },
+          "checkboxes": {
+            "groundTruth": 10,
+            "tp": 10,
+            "fn": 0,
+            "fp": 0,
+            "recall": 1.0,
+            "precision": 1.0
+          }
+        },
+        {
+          "page": 8,
+          "suggestions": 6,
+          "labeled": 6,
+          "labels": {
+            "coverage": 1.0,
+            "accuracy": 0.6666666666666666,
+            "matched": 4,
+            "mismatched": 2,
+            "noSource": 0
+          },
+          "types": {
+            "strong": 3,
+            "mismatches": 0,
+            "mismatchRate": 0.0
+          },
+          "checkboxes": {
+            "groundTruth": 0,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        }
+      ],
+      "classes": [
+        {
+          "class": "text",
+          "suggestions": 41,
+          "labeled": 38,
+          "labels": {
+            "coverage": 0.926829268292683,
+            "accuracy": 0.7368421052631579,
+            "matched": 28,
+            "mismatched": 10,
+            "noSource": 0
+          },
+          "types": {
+            "strong": 4,
+            "mismatches": 4,
+            "mismatchRate": 1.0
+          }
+        },
+        {
+          "class": "number",
+          "suggestions": 5,
+          "labeled": 5,
+          "labels": {
+            "coverage": 1.0,
+            "accuracy": 0.8,
+            "matched": 4,
+            "mismatched": 1,
+            "noSource": 0
+          },
+          "types": {
+            "strong": 5,
+            "mismatches": 0,
+            "mismatchRate": 0.0
+          }
+        },
+        {
+          "class": "date",
+          "suggestions": 11,
+          "labeled": 11,
+          "labels": {
+            "coverage": 1.0,
+            "accuracy": 0.8181818181818182,
+            "matched": 9,
+            "mismatched": 2,
+            "noSource": 0
+          },
+          "types": {
+            "strong": 11,
+            "mismatches": 0,
+            "mismatchRate": 0.0
+          }
+        },
+        {
+          "class": "checkbox",
+          "suggestions": 202,
+          "labeled": 193,
+          "labels": {
+            "coverage": 0.9554455445544554,
+            "accuracy": 0.917098445595855,
+            "matched": 177,
+            "mismatched": 16,
+            "noSource": 0
+          },
+          "types": {
+            "strong": 120,
+            "mismatches": 0,
+            "mismatchRate": 0.0
+          }
+        },
+        {
+          "class": "multiline",
+          "suggestions": 61,
+          "labeled": 61,
+          "labels": {
+            "coverage": 1.0,
+            "accuracy": 0.7704918032786885,
+            "matched": 47,
+            "mismatched": 14,
+            "noSource": 0
+          },
+          "types": {
+            "strong": 2,
+            "mismatches": 2,
+            "mismatchRate": 1.0
+          }
+        },
+        {
+          "class": "signature",
+          "suggestions": 3,
+          "labeled": 3,
+          "labels": {
+            "coverage": 1.0,
+            "accuracy": 1.0,
+            "matched": 3,
+            "mismatched": 0,
+            "noSource": 0
+          },
+          "types": {
+            "strong": 3,
+            "mismatches": 0,
+            "mismatchRate": 0.0
+          }
+        }
+      ]
+    },
+    "positions": {
+      "iouThreshold": 0.5,
+      "legs": [
+        {
+          "leg": "textLeg",
+          "type": "text",
+          "page": 1,
+          "rect": [
+            468.25,
+            551.125,
+            547.5,
+            568.0
+          ],
+          "reference": "run-suggestion",
+          "referenceId": "s_p0_0027",
+          "referenceType": "text",
+          "referenceIndex": null,
+          "iou": 1.0,
+          "matched": true
+        },
+        {
+          "leg": "dateLeg",
+          "type": "date",
+          "page": 2,
+          "rect": [
+            170.625,
+            119.5,
+            254.875,
+            141.875
+          ],
+          "reference": "run-suggestion",
+          "referenceId": "s_p1_0007",
+          "referenceType": "date",
+          "referenceIndex": null,
+          "iou": 1.0,
+          "matched": true
+        },
+        {
+          "leg": "numberLeg",
+          "type": "number",
+          "page": 4,
+          "rect": [
+            453.5,
+            638.875,
+            547.5,
+            676.375
+          ],
+          "reference": "run-suggestion",
+          "referenceId": "s_p3_0065",
+          "referenceType": "number",
+          "referenceIndex": null,
+          "iou": 1.0,
+          "matched": true
+        },
+        {
+          "leg": "checkboxLeg",
+          "type": "checkbox",
+          "page": 1,
+          "rect": [
+            474.75,
+            595.0,
+            483.375,
+            603.625
+          ],
+          "reference": "checkbox-gt-v2",
+          "referenceId": null,
+          "referenceType": null,
+          "referenceIndex": 26,
+          "iou": 0.8713131430258036,
+          "matched": true
+        }
+      ],
+      "summary": {
+        "legs": 4,
+        "matched": 4,
+        "meanIou": 0.9678282857564509
+      }
+    },
+    "timing": {
+      "analysisMs": {
+        "status": "NOT_RUN",
+        "samples": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "missingInput": "content.pages[].timing.analysisMs"
+      },
+      "exportMs": {
+        "status": "NOT_RUN",
+        "samples": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "missingInput": "export.timing.pageMs[] or export.timing.totalMs"
+      }
+    },
+    "memory": {
+      "status": "NOT_RUN",
+      "peakBytes": null,
+      "missingInput": "run.memory.peakBytes"
+    },
+    "correctionEffort": {
+      "status": "NOT_RUN",
+      "fieldsTouched": null,
+      "charactersEdited": null,
+      "seconds": null,
+      "missingInput": "run.correctionEffort {fieldsTouched, charactersEdited, seconds}"
+    },
+    "ocrPairing": {
+      "gtLines": 88,
+      "ocrLines": 70,
+      "matched": 62,
+      "split": 0,
+      "merged": 8,
+      "mixed": 0,
+      "gapGtLines": 7,
+      "extraOcrLines": 0
+    }
+  }
+}
