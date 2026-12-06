@@ -233,6 +233,8 @@ import 'keyword_lexicon.dart';
 import 'label_observation.dart';
 import 'suggestion_schema.dart';
 
+part 'caption_blocks.dart';
+
 /// The documented position of an assigned label relative to its field.
 enum FieldLabelPosition {
   /// Printed on the field's own row, to its left (reading direction).
@@ -674,6 +676,59 @@ final class FieldTyping {
     required double pageHeightPt,
     required List<LabelObservation> observations,
     FieldTypingConfig config = FieldTypingConfig.production,
+    int? frozenPrefix,
+  }) {
+    if (frozenPrefix != null &&
+        frozenPrefix > 0 &&
+        frozenPrefix < candidates.length) {
+      // The recall reconstruction stage appends candidates after the frozen
+      // detector inventory. Typing the original prefix alone first keeps every
+      // pre-existing assignment byte-identical; the appended candidates are
+      // typed in a second pass that may compete with each other but never
+      // rewrites an original field's label or type.
+      final FieldTypingResult frozen = _assignCore(
+        candidates: candidates.sublist(0, frozenPrefix),
+        pageIndex: pageIndex,
+        pageWidthPt: pageWidthPt,
+        pageHeightPt: pageHeightPt,
+        observations: observations,
+        config: config,
+      );
+      final FieldTypingResult whole = _assignCore(
+        candidates: candidates,
+        pageIndex: pageIndex,
+        pageWidthPt: pageWidthPt,
+        pageHeightPt: pageHeightPt,
+        observations: observations,
+        config: config,
+      );
+      return FieldTypingResult._(
+        pageIndex: pageIndex,
+        pageWidthPt: pageWidthPt,
+        pageHeightPt: pageHeightPt,
+        fields: <FieldAssignment>[
+          ...frozen.fields,
+          ...whole.fields.sublist(frozenPrefix),
+        ],
+      );
+    }
+    return _assignCore(
+      candidates: candidates,
+      pageIndex: pageIndex,
+      pageWidthPt: pageWidthPt,
+      pageHeightPt: pageHeightPt,
+      observations: observations,
+      config: config,
+    );
+  }
+
+  static FieldTypingResult _assignCore({
+    required List<FormFieldCandidate> candidates,
+    required int pageIndex,
+    required double pageWidthPt,
+    required double pageHeightPt,
+    required List<LabelObservation> observations,
+    FieldTypingConfig config = FieldTypingConfig.production,
   }) {
     _validateObservations(
       observations,
@@ -693,7 +748,7 @@ final class FieldTyping {
     // Group the page's OCR lines into deterministic caption blocks once. The
     // block is the label unit: a wrapped caption is not split between fields
     // and a stacked column header is not reduced to its bottom line.
-    final List<_CaptionBlock> captionBlocks = _buildCaptionBlocks(
+    final List<_CaptionBlock> captionBlocks = _buildCaptionBlocksInternal(
       observations,
       effectiveConfig,
       singleLineHeightPt: typography.isMeasured
@@ -777,17 +832,20 @@ final class FieldTyping {
 
     final List<FieldAssignment> fields = <FieldAssignment>[
       for (int index = 0; index < candidates.length; index++)
-        _applyLabelRepair(
-          _buildAssignment(
-            candidate: candidates[index],
-            label: owned[index],
-            ambiguous: owned[index] != null && ambiguous[index],
-            conflict: owned[index] != null && conflicting[index],
-            observations: observations,
-            singleLineMedianHeightPt: singleLineMedianHeightPt,
-            config: effectiveConfig,
+        _buildTypedAssignment(
+          candidate: candidates[index],
+          base: _applyLabelRepair(
+            _buildAssignment(
+              candidate: candidates[index],
+              label: owned[index],
+              ambiguous: owned[index] != null && ambiguous[index],
+              conflict: owned[index] != null && conflicting[index],
+              observations: observations,
+              singleLineMedianHeightPt: singleLineMedianHeightPt,
+              config: effectiveConfig,
+            ),
+            index < repairs.length ? repairs[index] : null,
           ),
-          index < repairs.length ? repairs[index] : null,
         ),
     ];
 
@@ -812,7 +870,7 @@ final class FieldTyping {
       observations,
     );
     final FieldTypingConfig effective = config.calibrated(typography);
-    final List<_CaptionBlock> blocks = _buildCaptionBlocks(
+    final List<_CaptionBlock> blocks = _buildCaptionBlocksInternal(
       observations,
       effective,
       singleLineHeightPt: typography.isMeasured
@@ -3000,89 +3058,6 @@ final class FieldTyping {
   /// lowercase continuation with at least two words on both lines). A block
   /// is the label unit for an above/group header; a side label keeps the
   /// anchor line that names the control.
-  static List<_CaptionBlock> _buildCaptionBlocks(
-    List<LabelObservation> observations,
-    FieldTypingConfig config, {
-    double? singleLineHeightPt,
-  }) {
-    final List<_BlockLine> lines = <_BlockLine>[];
-    for (int index = 0; index < observations.length; index++) {
-      final LabelObservation observation = observations[index];
-      final String text = observation.text.trim();
-      if (text.isEmpty ||
-          observation.ocrConfidence + 1e-9 < config.minLabelConfidence) {
-        continue;
-      }
-      lines.add(
-        _BlockLine(
-          index: index,
-          text: text,
-          rect: observation.rect,
-          flowRect: _flowRect(observation, singleLineHeightPt),
-          confidence: observation.ocrConfidence,
-          inflated:
-              singleLineHeightPt != null &&
-              singleLineHeightPt.isFinite &&
-              singleLineHeightPt > 0 &&
-              observation.rect.width >= observation.rect.height &&
-              observation.rect.height >
-                  singleLineHeightPt * _captionBodyHeightMaxFactor,
-        ),
-      );
-    }
-    lines.sort(_compareBlockLines);
-    final List<List<_BlockLine>> chains = <List<_BlockLine>>[];
-    for (final _BlockLine line in lines) {
-      int? bestChain;
-      _ChainChoice? bestChoice;
-      for (int index = 0; index < chains.length; index++) {
-        final _BlockLine last = chains[index].last;
-        if (!_canContinueCaption(last, line, config, singleLineHeightPt)) {
-          continue;
-        }
-        final _ChainChoice choice = _ChainChoice(
-          gap: line.flowRect.y - (last.flowRect.y + last.flowRect.height),
-          overlap: -_blockOverlapRatio(last.flowRect, line.flowRect),
-          bottom: last.flowRect.y + last.flowRect.height,
-          text: last.text,
-          x: last.flowRect.x,
-        );
-        if (bestChoice == null || choice.compareTo(bestChoice) < 0) {
-          bestChoice = choice;
-          bestChain = index;
-        }
-      }
-      if (bestChain == null) {
-        chains.add(<_BlockLine>[line]);
-      } else {
-        chains[bestChain].add(line);
-      }
-    }
-    final List<List<_BlockLine>> captionChains = <List<_BlockLine>>[];
-    for (final List<_BlockLine> chain in chains) {
-      captionChains.addAll(
-        _splitLeadingHeadingFromHelpChain(chain, observations, config),
-      );
-    }
-    chains
-      ..clear()
-      ..addAll(captionChains);
-    chains.sort((List<_BlockLine> first, List<_BlockLine> second) {
-      final int byY = first.first.rect.y.compareTo(second.first.rect.y);
-      if (byY != 0) {
-        return byY;
-      }
-      final int byX = first.first.rect.x.compareTo(second.first.rect.x);
-      if (byX != 0) {
-        return byX;
-      }
-      return first.last.text.compareTo(second.last.text);
-    });
-    return <_CaptionBlock>[
-      for (final List<_BlockLine> chain in chains) _makeCaptionBlock(chain),
-    ];
-  }
-
   /// The flow rectangle of one OCR line.
   ///
   /// A normal line keeps its own rectangle. Two recognition artefacts are
@@ -3234,6 +3209,7 @@ final class FieldTyping {
       rect: DisplayRect(x: x0, y: y0, width: x1 - x0, height: y1 - y0),
       anchorIndex: chain.last.index,
       wrapped: _isWrappedCaptionChain(chain),
+      lineRects: <DisplayRect>[for (final _BlockLine line in chain) line.rect],
       inflated: chain.any((_BlockLine line) => line.inflated),
     );
   }
@@ -3699,6 +3675,240 @@ final class FieldTyping {
       ambiguousLabel: false,
       addedCues: const <String>[],
     );
+  }
+
+  /// Builds one assignment, preferring the reconstruction's local caption.
+  ///
+  /// A post-OCR reconstructed candidate carries the text-role gate's nearest
+  /// local caption block as evidence. The global ownership pass can prefer a
+  /// distant instruction paragraph or another row's option text because the
+  /// reconstructed band has no original detector semantics. For an appended
+  /// candidate the local caption selected by the reconstruction stage is the
+  /// stronger evidence, and the original inventory is already typed and frozen
+  /// by its own pass.
+  static FieldAssignment _buildTypedAssignment({
+    required FormFieldCandidate candidate,
+    required FieldAssignment base,
+  }) {
+    final ReconstructionCandidateEvidence? evidence = candidate.reconstruction;
+    if (evidence != null) {
+      final FieldAssignment? local = _reconstructedAssignment(
+        candidate,
+        evidence,
+      );
+      if (local != null) {
+        return local;
+      }
+      // The reconstruction's caption is the only admissible label evidence for
+      // an appended band. When the role gate did not produce a trustworthy
+      // caption, the global ownership pass must not lend this band an
+      // unrelated distant caption. Return the null-label assignment; assembly
+      // suppresses a reconstructed candidate without a label (the no-caption
+      // rule). Original detector candidates never take this path.
+      return _untypedAssignment(candidate);
+    }
+    return base;
+  }
+
+  /// Assigns an appended candidate the caption block the reconstruction stage
+  /// selected, or returns null when that block is not a trustworthy caption.
+  ///
+  /// Only the reconstruction's own evidence is consumed. No original
+  /// candidate, observation or threshold is changed.
+  static FieldAssignment? _reconstructedAssignment(
+    FormFieldCandidate candidate,
+    ReconstructionCandidateEvidence evidence,
+  ) {
+    final String? caption = evidence.captionText?.trim();
+    if (caption == null || caption.isEmpty) {
+      return null;
+    }
+    if (!_isTrustworthyReconstructionCaption(
+      role: evidence.captionRole,
+      text: caption,
+    )) {
+      return null;
+    }
+    // The reconstruction's own surface is the measured writing geometry: a
+    // `multiline` cell is a multi-line writing area, a `table_cell` is a
+    // single-line cell. The page-wide >=2.2-line geometry test is a detector
+    // heuristic; on an appended band it would turn a tall single-line table
+    // cell (name, IBAN, household row) into a multiline field. Use only the
+    // reconstructed surface here.
+    final bool multilineGeometry = evidence.surface == 'multiline';
+    final bool measurementValue = _isMeasurementValue(
+      labelText: caption,
+      multilineGeometry: multilineGeometry,
+    );
+    final _Semantics semantics = _semantics(
+      caption,
+      false,
+      multilineGeometry: multilineGeometry,
+      measurementValue: measurementValue,
+    );
+    // The caption names the value; use its own words over the keyword class.
+    // A `wer` enumeration that happens to list a date noun remains a text line
+    // (`wer? (Name, ..., Geburtsdatum)`), a `wann` question or a date noun is a
+    // date even with a trailing qualifier, and an amount noun or currency unit
+    // is numeric.
+    String proposedType = semantics.type;
+    if (_isTextDateCaption(caption)) {
+      proposedType = 'text';
+    } else if (_isDateCaption(caption)) {
+      proposedType = 'date';
+    } else if (_isAmountCaption(caption)) {
+      proposedType = 'number';
+    }
+    final List<String> cues = <String>[
+      ..._alignmentCues(FieldLabelPosition.above),
+      ...semantics.keywordCues,
+      if (semantics.hasNumericFamily) 'numeric_context',
+    ]..sort();
+    final String labelText = _displayText(caption);
+    return FieldAssignment._(
+      id: candidate.id,
+      pageIndex: candidate.pageIndex,
+      kind: candidate.kind,
+      rect: candidate.rect,
+      proposedType: proposedType,
+      labelText: labelText,
+      rawLabelText: labelText,
+      labelRect: null,
+      labelPosition: FieldLabelPosition.above,
+      labelConfidence: 0.5,
+      assignmentConfidence: 0.5,
+      labelScore: null,
+      labelGapPt: 0,
+      ambiguousLabel: false,
+      addedCues: cues.toSet().toList()..sort(),
+    );
+  }
+
+  /// Caption roles that describe the field itself and are safe to use as its
+  /// label. A `unit` block (`Euro`, `m 2`) annotates a value and never becomes
+  /// its label; an unknown role or a symbol-only block is not a caption.
+  static bool _isTrustworthyReconstructionCaption({
+    required String role,
+    required String text,
+  }) {
+    if (role != 'caption' && role != 'header' && role != 'instruction') {
+      return false;
+    }
+    int letters = 0;
+    for (final int rune in text.runes) {
+      if ((rune >= 0x41 && rune <= 0x5A) ||
+          (rune >= 0x61 && rune <= 0x7A) ||
+          (rune >= 0xC0 && rune <= 0x24F)) {
+        letters++;
+      }
+    }
+    return letters >= 2;
+  }
+
+  /// Question words that ask for a date.
+  static const Set<String> _dateQuestionWords = <String>{'wann'};
+
+  /// Question words that ask for a person, place or thing before any later
+  /// date noun. A caption led by one of these is a text line even when it
+  /// lists a date (`wer? (Name, ..., Geburtsdatum)`).
+  static const Set<String> _nonDateQuestionWords = <String>{
+    'wer',
+    'wen',
+    'wem',
+    'wo',
+    'was',
+    'wie',
+    'welche',
+    'welcher',
+    'welches',
+    'wohin',
+    'woher',
+    'warum',
+    'wieso',
+    'weshalb',
+  };
+
+  /// Tokens that name an amount or quantity value.
+  static const Set<String> _amountCues = <String>{
+    'betrag',
+    'summe',
+    'hoehe',
+    'hoch',
+    'miete',
+    'zahl',
+    'anzahl',
+    'brutto',
+    'netto',
+    'insgesamt',
+    'monatlich',
+    'jaehrlich',
+    'euro',
+    'eur',
+    'cent',
+  };
+
+  /// A caption that names a date word but asks for a person
+  /// (`wer? (Name, Vorname, Geburtsdatum)`). The date noun is an enumeration
+  /// of what identifies the named person, not the value of this field.
+  static bool _isTextDateCaption(String text) {
+    final List<String> tokens = _captionTokens(text);
+    final String normalized = tokens.join(' ');
+    final bool namesDate =
+        normalized.contains('datum') || normalized.contains('geburtstag');
+    if (!namesDate) {
+      return false;
+    }
+    final Set<String> set = tokens.toSet();
+    return set.contains('wer') || set.contains('wen') || set.contains('wem');
+  }
+
+  /// A date caption (`Sterbedatum`, `Einzugsdatum`, or a date question).
+  ///
+  /// The caption's own question word decides: a `wann` question is a date even
+  /// with a qualifier, and a caption led by a person/place question is not.
+  static bool _isDateCaption(String text) {
+    if (_isTextDateCaption(text)) {
+      return false;
+    }
+    final List<String> tokens = _captionTokens(text);
+    for (final String token in tokens) {
+      if (_dateQuestionWords.contains(token)) {
+        return true;
+      }
+      if (_nonDateQuestionWords.contains(token)) {
+        break;
+      }
+    }
+    final String normalized = tokens.join(' ');
+    return normalized.contains('datum') || normalized.contains('geburtstag');
+  }
+
+  /// An amount caption (`Betrag`, `Höhe`, `monatlich`, `Euro`, `Brutto`,
+  /// `Summe`, `insgesamt`), including the value-noun compounds.
+  static bool _isAmountCaption(String text) {
+    for (final String token in _captionTokens(text)) {
+      if (_amountCues.contains(token)) {
+        return true;
+      }
+      if (token.endsWith('betrag') ||
+          token.endsWith('summe') ||
+          token.endsWith('miete') ||
+          token.endsWith('einkommen') ||
+          token.endsWith('entgelt') ||
+          token.endsWith('zahlung')) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /// Lowercase word tokens of a caption with punctuation and umlauts folded.
+  static List<String> _captionTokens(String text) {
+    return _normalizeForMatching(text)
+        .replaceAll(RegExp(r'[^a-z0-9€ ]+'), ' ')
+        .split(RegExp(r'\s+'))
+        .where((String token) => token.isNotEmpty)
+        .toList(growable: false);
   }
 
   // -- multiline label repair (FEX-DE label repair port) ------------------
@@ -5079,6 +5289,7 @@ final class _CaptionBlock {
     required this.rect,
     required this.anchorIndex,
     required this.wrapped,
+    required this.lineRects,
     required this.inflated,
   });
 
@@ -5101,6 +5312,9 @@ final class _CaptionBlock {
   /// A stack of independent captions (`Geburtsdatum,` / `Geburtsort`) is only
   /// one display unit: each cell still types from its own anchor line.
   final bool wrapped;
+
+  /// The original OCR line rectangles, top to bottom.
+  final List<DisplayRect> lineRects;
 
   /// Whether the chain contains an OCR line box inflated across two rows.
   ///

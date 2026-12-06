@@ -380,6 +380,7 @@ abstract final class AnalyzeDocument {
     Future<void>? cancellation,
     RecognitionExecution execution = RecognitionExecution.offIsolate,
     Duration pageDeadline = defaultPageAnalysisDeadline,
+    bool recallReconstruction = false,
   }) async {
     final _CancellationWatch watch = _CancellationWatch(cancellation);
     if (watch.signal != null) {
@@ -412,6 +413,7 @@ abstract final class AnalyzeDocument {
               execution,
               pageDeadline,
               clock,
+              recallReconstruction,
             );
         pages.add(analyzed.envelope);
         if (analyzed.timedOut) {
@@ -439,6 +441,7 @@ abstract final class AnalyzeDocument {
     RecognitionExecution execution,
     Duration pageDeadline,
     Stopwatch clock,
+    bool recallReconstruction,
   ) async {
     int rasterMs = 0;
     int ocrMs = 0;
@@ -519,13 +522,49 @@ abstract final class AnalyzeDocument {
         throw const _PageCancelled();
       }
 
+      List<FormFieldCandidate> inventory = detection.fields;
+      if (recallReconstruction) {
+        final int reconstructStart = clock.elapsedMilliseconds;
+        final RasterPageStageOutcome reconstructed = await _runStage(
+          RasterPageStageTask.reconstruct(
+            pageIndex: page.pageIndex,
+            pageWidthPt: page.pageSizePt.width,
+            pageHeightPt: page.pageSizePt.height,
+            rgba: tight,
+            width: rendered.width,
+            height: rendered.height,
+            candidates: detection.fields,
+            labels: ocr.labels,
+            ocrUsed: ocr.ocrUsed,
+            pageContrastLow:
+                detection.maskAssessment.contrast < _lowContrastThreshold,
+          ),
+          execution,
+          pageDeadline,
+          watch,
+        );
+        if (reconstructed.isCancelled) {
+          throw const _PageCancelled();
+        }
+        timedOut = timedOut || reconstructed.timedOut;
+        detectMs += _elapsed(clock, reconstructStart);
+        if (reconstructed.isFailed) {
+          throw reconstructed.failure!;
+        }
+        inventory = reconstructed.reconstruction!.candidates;
+        if (watch.requested ||
+            (isCancelled != null && isCancelled(page.pageIndex))) {
+          throw const _PageCancelled();
+        }
+      }
+
       final int assembleStart = clock.elapsedMilliseconds;
       final RasterPageStageOutcome assembled = await _runStage(
         RasterPageStageTask.assemble(
           pageIndex: page.pageIndex,
           pageWidthPt: page.pageSizePt.width,
           pageHeightPt: page.pageSizePt.height,
-          candidates: detection.fields,
+          candidates: inventory,
           labels: ocr.labels,
           ocrUsed: ocr.ocrUsed,
           // The mask contrast is the page signal; it is not gated on the

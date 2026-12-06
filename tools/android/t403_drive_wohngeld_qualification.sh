@@ -51,6 +51,13 @@ if [[ "${T403_LABEL_REPAIR:-0}" == "1" ]]; then
   log "T403 LABEL REPAIR: enabled for this build"
 fi
 
+# Recall-reconstruction build flag (default off). The integration test reads
+# the compile-time define from the editor screen; the driver forwards it.
+DART_DEFINES=()
+if [[ "${FEX_DE_RECALL_RECONSTRUCTION:-0}" == "1" ]]; then
+  DART_DEFINES+=(--dart-define=FEX_DE_RECALL_RECONSTRUCTION=1)
+fi
+
 TEST_PID=""
 ACK_PID=""
 TEST_EXIT=255
@@ -185,12 +192,13 @@ cd "$APP"
 if [[ -n "${T403_USE_APPLICATION_BINARY:-}" ]]; then
   "$FLUTTER" drive --driver=test_driver/integration_test.dart --target="$TEST_FILE" \
     -d "$SERIAL" --use-application-binary="$T403_USE_APPLICATION_BINARY" --no-pub \
-    ${LABEL_REPAIR_DEFINE[@]+"${LABEL_REPAIR_DEFINE[@]}"} >"$LOG" 2>&1 &
+    "${DART_DEFINES[@]}" ${LABEL_REPAIR_DEFINE[@]+"${LABEL_REPAIR_DEFINE[@]}"} >"$LOG" 2>&1 &
 else
   "$FLUTTER" test --no-pub "$TEST_FILE" -d "$SERIAL" \
-    ${LABEL_REPAIR_DEFINE[@]+"${LABEL_REPAIR_DEFINE[@]}"} >"$LOG" 2>&1 &
+    "${DART_DEFINES[@]}" ${LABEL_REPAIR_DEFINE[@]+"${LABEL_REPAIR_DEFINE[@]}"} >"$LOG" 2>&1 &
 fi
 TEST_PID=$!
+record "RECALL_RECONSTRUCTION:${FEX_DE_RECALL_RECONSTRUCTION:-0}"
 record "TEST_STARTED:pid=$TEST_PID"
 
 OUTPUT_DEVICE=""

@@ -145,6 +145,15 @@ enum FieldSurface {
   openFrame,
   native,
   unknown,
+
+  /// Evidence-only surface of a post-OCR reconstructed table-cell writing band.
+  ///
+  /// Never produced by [FormFieldMaskBuilder]; the recall reconstruction stage
+  /// appends it to an evidence-only candidate.
+  reconstructedTableCell,
+
+  /// Evidence-only surface of a post-OCR reconstructed multiline writing band.
+  reconstructedMultiline,
 }
 
 /// One structural mask region, recorded by the builder (compact; not per

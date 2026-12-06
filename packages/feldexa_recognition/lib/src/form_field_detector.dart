@@ -99,7 +99,16 @@ enum FormFieldKind { text, checkbox }
 /// metadata; it is not a mask component, and it never replaces a detected
 /// field (an overlapping mask candidate wins and the native duplicate is
 /// dropped from the inventory).
-enum FormFieldCandidateEvidence { photometric, structural, mixed, native }
+enum FormFieldCandidateEvidence {
+  photometric,
+  structural,
+  mixed,
+  native,
+
+  /// Appended by the post-OCR recall reconstruction stage; never emitted by
+  /// the mask detector.
+  reconstructed,
+}
 
 /// Content-free page outcome token.
 enum FormFieldDetectionReason {
@@ -336,6 +345,92 @@ final class FormFieldDetectorConfig {
 }
 
 /// One detected field rectangle and its measured evidence.
+/// Measured evidence of one post-OCR reconstructed writing band.
+///
+/// The reconstruction stage appends a [FormFieldCandidate] whose only claim is
+/// the measured band geometry and the text-role gate result. Confidence stays
+/// neutral (0.5) and the candidate is [FormFieldCandidate.uncertain]; a
+/// confidence model is a separate scorer-adjacent decision.
+final class ReconstructionCandidateEvidence {
+  /// Creates a reconstruction evidence record.
+  const ReconstructionCandidateEvidence({
+    required this.source,
+    required this.surface,
+    required this.cellRect,
+    required this.cellHeightPt,
+    required this.bandHeightPt,
+    required this.blankRatio,
+    required this.bandInkFraction,
+    required this.captionBlockId,
+    required this.captionText,
+    required this.captionRole,
+    required this.bandLineRatio,
+    required this.accepted,
+    required this.gateReason,
+  });
+
+  /// Evidence source token; always `post-ocr-reconstruction`.
+  final String source;
+
+  /// `table_cell` or `multiline`.
+  final String surface;
+
+  /// Enclosing background hole in page display points.
+  final DisplayRect cellRect;
+
+  /// Enclosing cell height in points.
+  final double cellHeightPt;
+
+  /// Blank writing band height in points.
+  final double bandHeightPt;
+
+  /// Blank-band height divided by cell height.
+  final double blankRatio;
+
+  /// Ink fraction measured inside the band (1 pt inset).
+  final double bandInkFraction;
+
+  /// Deterministic caption block id, or null when no block was selected.
+  final String? captionBlockId;
+
+  /// Selected caption block text, or null.
+  final String? captionText;
+
+  /// `unit`, `instruction`, `header`, `caption`, or `none`.
+  final String captionRole;
+
+  /// Band height divided by the block's median line height, or null.
+  final double? bandLineRatio;
+
+  /// Whether the text-role gate accepted this candidate.
+  final bool accepted;
+
+  /// Gate reason (`unit-evidence`, `header`, `caption`, `instruction`, ...).
+  final String gateReason;
+
+  /// A report-ready summary.
+  Map<String, Object?> toJson() => <String, Object?>{
+    'source': source,
+    'surface': surface,
+    'cellRect': <String, double>{
+      'x': cellRect.x,
+      'y': cellRect.y,
+      'width': cellRect.width,
+      'height': cellRect.height,
+    },
+    'cellHeightPt': cellHeightPt,
+    'bandHeightPt': bandHeightPt,
+    'blankRatio': blankRatio,
+    'bandInkFraction': bandInkFraction,
+    'captionBlockId': captionBlockId,
+    'captionText': captionText,
+    'captionRole': captionRole,
+    'bandLineRatio': bandLineRatio,
+    'accepted': accepted,
+    'gateReason': gateReason,
+  };
+}
+
 final class FormFieldCandidate {
   const FormFieldCandidate._({
     required this.id,
@@ -351,7 +446,39 @@ final class FormFieldCandidate {
     required this.componentAreaPx,
     required this.collapsedDuplicateCount,
     required this.surface,
+    this.reconstruction,
   });
+
+  /// Creates an evidence-only reconstructed candidate (post-OCR stage).
+  ///
+  /// The public constructor is private; this factory is the only way to build
+  /// a candidate that is not a mask component. Every measured field comes from
+  /// the reconstruction evidence; nothing is invented.
+  factory FormFieldCandidate.reconstructed({
+    required String id,
+    required int pageIndex,
+    required DisplayRect rect,
+    required DisplayRect normalizedRect,
+    required FieldSurface surface,
+    required ReconstructionCandidateEvidence reconstruction,
+  }) {
+    return FormFieldCandidate._(
+      id: id,
+      pageIndex: pageIndex,
+      rect: rect,
+      normalizedRect: normalizedRect,
+      kind: FormFieldKind.text,
+      evidence: FormFieldCandidateEvidence.reconstructed,
+      confidence: 0.5,
+      uncertain: true,
+      fillRatio: 0,
+      inkFraction: reconstruction.bandInkFraction,
+      componentAreaPx: 0,
+      collapsedDuplicateCount: 0,
+      surface: surface,
+      reconstruction: reconstruction,
+    );
+  }
 
   /// Diagnostic reconstruction of one candidate from a serialized report.
   ///
@@ -464,6 +591,10 @@ final class FormFieldCandidate {
   /// field).
   final FieldSurface surface;
 
+  /// Measured post-OCR reconstruction evidence, or null for a detector
+  /// candidate. Never used by label typing or assembly.
+  final ReconstructionCandidateEvidence? reconstruction;
+
   /// A report-ready summary.
   Map<String, Object?> toJson() => <String, Object?>{
     'id': id,
@@ -489,6 +620,7 @@ final class FormFieldCandidate {
     'inkFraction': inkFraction,
     'componentAreaPx': componentAreaPx,
     'collapsedDuplicateCount': collapsedDuplicateCount,
+    if (reconstruction != null) 'reconstruction': reconstruction!.toJson(),
   };
 }
 
@@ -1119,6 +1251,8 @@ final class FormFieldDetector {
       case FieldSurface.gridCell:
       case FieldSurface.bottomCaption:
       case FieldSurface.native:
+      case FieldSurface.reconstructedTableCell:
+      case FieldSurface.reconstructedMultiline:
         return false;
       case FieldSurface.photometric:
       case FieldSurface.hole:
