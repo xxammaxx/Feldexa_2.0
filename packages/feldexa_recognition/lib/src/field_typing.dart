@@ -67,7 +67,10 @@
 //     starts before the next printed square on the row (the option zone).
 //  4. `below`: the label's top edge is at or after the field's bottom edge,
 //     the boxes share the column overlap fraction, and the vertical gap is
-//     within the same relative threshold. This is the last choice.
+//     within the same relative threshold *and* within one and a half measured
+//     body lines of the field's bottom edge. A printed below caption is the
+//     next line, not a caption from a later question row; the line band stops
+//     a tall writing block from reaching across a row. This is the last choice.
 //
 // Checkbox orientation (T402). For a checkbox-kind candidate `right` is tried
 // before `left`: the printed label of a checkbox stands to its right, while a
@@ -130,7 +133,12 @@
 // instead of silently taking their second-best label. The documented exception
 // is an explicit checkbox row/column group: checkboxes that overlap each other
 // on one axis may share one label. A label is never duplicated onto unrelated
-// fields.
+// fields, and the exception is only between checkbox fields: a checkbox's
+// option word is never selected by a non-checkbox table cell, and the column
+// header share pass never copies a line that a checkbox already owns onto a
+// non-checkbox cell. When a fused option line is also claimed by a writing
+// block, only an aligned group of at least two checkbox fields keeps the
+// shared label; the block falls back to its own column header.
 //
 // Typing. Only the matched (owned) label text is classified, using the §3.1
 // lexicon v1 through `SuggestionSchema.keywordLexiconV1` and the keyword→type
@@ -141,8 +149,11 @@
 //     `numeric_context` cue (a word inside an option name is not the value's
 //     type);
 //  2. a forced keyword type: `date`, `number`, `text` (numeric-looking or
-//     date-guarded), `signature`. The keyword class wins over geometry and
-//     over a date mask in the same label block, exactly as §3.2 orders steps
+//     date-guarded), `signature`. A short temporal question (`Ab wann?`,
+//     `Seit wann?`, `Wann? (Einzugsdatum)`) is a `date` claim at this step:
+//     the interrogative `wann` asks for a date. It never overrides an explicit
+//     keyword class or a §3.2 date guard. The keyword class wins over geometry
+//     and over a date mask in the same label block, exactly as §3.2 orders steps
 //     2, 3 and 4: `Betrag` on a masked row stays `number`, `Unterschrift`
 //     stays `signature`, `PLZ` stays `text`; the mask then only contributes
 //     `date_context`;
@@ -629,7 +640,6 @@ final class FieldTyping {
       candidates,
       ranked,
       effectiveConfig,
-      singleLineMedianHeightPt,
     );
     final List<bool> ambiguous = <bool>[
       for (int index = 0; index < candidates.length; index++)
@@ -859,6 +869,7 @@ final class FieldTyping {
         optionZoneEnd: optionZoneEnd,
         ownable: ownable,
         isWritingBlock: isWritingBlock,
+        singleLineMedianHeightPt: singleLineMedianHeightPt,
       );
       if (ranked != null) {
         plausible.add(ranked);
@@ -879,6 +890,7 @@ final class FieldTyping {
     FormFieldCandidate candidate,
     List<FormFieldCandidate> allCandidates,
     FieldTypingConfig config, {
+    double? singleLineMedianHeightPt,
     DisplayRect? labelRect,
     double optionZoneEnd = double.infinity,
     bool ownable = true,
@@ -1002,7 +1014,16 @@ final class FieldTyping {
         horizontalOverlap + 1e-9 >=
             config.columnOverlapFraction * narrowerWidth) {
       final double gap = math.max(0, label.y - fieldBottom);
-      if (gap <= maxGap + 1e-9) {
+      // A below caption is the next printed line after its field. The generic
+      // gap bound is relative to the taller of the two boxes, so a tall
+      // writing block would otherwise reach across a later question row and
+      // adopt that row's option word. The row band is measured in body lines.
+      final double rowBand = math.max(
+        label.height,
+        singleLineMedianHeightPt ?? 0,
+      );
+      if (gap <= maxGap + 1e-9 &&
+          gap <= _belowRowBandLineFactor * rowBand + config.rowTolerancePt) {
         return ranked(FieldLabelPosition.below, gap);
       }
     }
@@ -2148,6 +2169,26 @@ final class FieldTyping {
   /// width ratio itself is already the reference 0.60.
   static const double _tableHeaderBoundaryBandOverlap = 0.50;
 
+  /// Whether [observationIndex] is already the owned label of a checkbox.
+  ///
+  /// A checkbox's option word is that square's label, never a free caption or
+  /// a column header for another cell.
+  static bool _isObservationOwnedByCheckbox(
+    List<_RankedLabel?> owned,
+    List<FormFieldCandidate> candidates,
+    int observationIndex,
+  ) {
+    for (int index = 0; index < owned.length; index++) {
+      final _RankedLabel? label = owned[index];
+      if (label != null &&
+          label.observationIndex == observationIndex &&
+          candidates[index].kind == FormFieldKind.checkbox) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   /// Shares a printed table-column header with the aligned cells below it.
   ///
   /// Contract §2's one-label-per-field rule is relaxed only for a header that
@@ -2346,6 +2387,14 @@ final class FieldTyping {
           claimedAnchors,
           block.wrapped ? null : block.lineIndices.first,
         );
+        // A printed option word already owned by a checkbox square is not a
+        // column header. Sharing it onto a non-checkbox table cell duplicates
+        // the label across kinds (the wide Geschlecht/Taetigkeit cells adopted
+        // `divers`/`nein` this way). Checkbox group members may still share it.
+        if (candidates[index].kind != FormFieldKind.checkbox &&
+            _isObservationOwnedByCheckbox(owned, candidates, anchorIndex)) {
+          continue;
+        }
         claimedAnchors.add(anchorIndex);
         owned[index] = _RankedLabel(
           observationIndex: anchorIndex,
@@ -2965,7 +3014,6 @@ final class FieldTyping {
     List<FormFieldCandidate> candidates,
     List<List<_RankedLabel>> ranked,
     FieldTypingConfig config,
-    double? singleLineMedianHeightPt,
   ) {
     final List<_RankedLabel?> owned = <_RankedLabel?>[
       for (final List<_RankedLabel> labels in ranked) _firstOwnable(labels),
@@ -3001,13 +3049,15 @@ final class FieldTyping {
           }
           return first.compareTo(second);
         });
-      if (_isAlignedCheckboxGroup(
-        candidates,
-        owners,
-        singleLineMedianHeightPt,
-      )) {
-        // Contract §2 exception: checkboxes that share one heading label (a
-        // single "Ja" above a checkbox row) keep it on every group member.
+      // Contract §2's shared-label exception is only between checkbox fields:
+      // one option word may name a row/column group of squares. A non-checkbox
+      // table cell is not part of such a group, even when it is multiline and
+      // its column overlaps an option square. Sharing across kinds here is what
+      // duplicated `divers`/`nein` onto the wide Geschlecht/Taetigkeit cells.
+      final bool allCheckboxes = owners.every(
+        (int index) => candidates[index].kind == FormFieldKind.checkbox,
+      );
+      if (allCheckboxes && _isAlignedCheckboxGroup(candidates, owners)) {
         continue;
       }
       // A fused option line can also be claimed as a below/left caption by a
@@ -3019,11 +3069,7 @@ final class FieldTyping {
           )
           .toList();
       if (checkboxOwners.length >= 2 &&
-          _isAlignedCheckboxGroup(
-            candidates,
-            checkboxOwners,
-            singleLineMedianHeightPt,
-          )) {
+          _isAlignedCheckboxGroup(candidates, checkboxOwners)) {
         for (final int loser in owners) {
           if (candidates[loser].kind != FormFieldKind.checkbox) {
             owned[loser] = null;
@@ -3051,19 +3097,18 @@ final class FieldTyping {
     return null;
   }
 
+  /// Whether [owners] form one same-axis group of checkbox fields.
+  ///
+  /// The contract's shared-label exception is only between checkbox fields:
+  /// one printed heading may name a row or column of option squares. A
+  /// non-checkbox table cell is never a group member; an option word stays
+  /// with the square it belongs to.
   static bool _isAlignedCheckboxGroup(
     List<FormFieldCandidate> candidates,
     List<int> owners,
-    double? singleLineMedianHeightPt,
   ) {
     for (final int index in owners) {
-      final FormFieldCandidate candidate = candidates[index];
-      if (candidate.kind == FormFieldKind.checkbox) {
-        continue;
-      }
-      // A multiline writing block immediately beside a checkbox option shares
-      // that option's caption (the option names the writing area).
-      if (!_isMultilineGeometry(candidate.rect, singleLineMedianHeightPt)) {
+      if (candidates[index].kind != FormFieldKind.checkbox) {
         return false;
       }
     }
@@ -3505,6 +3550,11 @@ final class FieldTyping {
       keywordType = 'text';
     } else if (forcedTypes.contains('signature')) {
       keywordType = 'signature';
+    } else if (_isTemporalQuestion(text)) {
+      // A temporal question asks for a date. This is a language rule and only
+      // applies when no explicit keyword class (including the §3.2 date
+      // guards) typed the label.
+      keywordType = 'date';
     } else {
       keywordType = null;
     }
@@ -3534,6 +3584,45 @@ final class FieldTyping {
       keywordCues: cues,
       hasNumericFamily: hasNumericFamily,
     );
+  }
+
+  /// Whether [text] is a temporal question asking for a date.
+  ///
+  /// German forms ask for a date with the interrogative `wann`, optionally
+  /// with a temporal particle (`ab`, `seit`, `bis`). This is a language rule,
+  /// not a form-specific word list: it applies to any short question such as
+  /// `Ab wann?`, `Seit wann?` or `Wann? (Einzugsdatum)`. It never overrides an
+  /// explicit keyword class, so the §3.2 date guard on `bis` keeps its
+  /// documented text type.
+  static bool _isTemporalQuestion(String text) {
+    final String normalized = _normalizeForMatching(text);
+    final List<String> tokens = <String>[
+      for (final RegExpMatch match in _wordTokenPattern.allMatches(normalized))
+        match.group(0)!,
+    ];
+    if (!tokens.contains('wann')) {
+      return false;
+    }
+    if (text.contains('?')) {
+      return true;
+    }
+    const Set<String> temporalParticles = <String>{
+      'ab',
+      'seit',
+      'bis',
+      'von',
+      'zu',
+      'zum',
+      'der',
+      'die',
+      'das',
+    };
+    for (final String token in tokens) {
+      if (token != 'wann' && !temporalParticles.contains(token)) {
+        return false;
+      }
+    }
+    return true;
   }
 
   /// The type claim of [text]'s keyword class, or null when it is neutral.
@@ -3868,6 +3957,14 @@ const double _multilineHeightFactor = 2.2;
 const double _multilineMinHeightPt = 24;
 const double _multilineMinWidthPt = 80;
 const double _multilineMaxAspectRatio = 8;
+
+/// A below caption is the next printed line after its field.
+///
+/// Its top may lie at most this many measured body lines below the field's
+/// bottom edge. Unlike [FieldTypingConfig.maxGapHeightFactor], which is
+/// relative to the taller of the two boxes, this keeps a tall writing block
+/// from reaching into a later question row and adopting that row's caption.
+const double _belowRowBandLineFactor = 1.5;
 
 /// §3.2 date-guard keys that suppress a date keyword in the same label.
 const Set<String> _dateGuardKeys = <String>{'monat', 'zeitraum', 'von', 'bis'};

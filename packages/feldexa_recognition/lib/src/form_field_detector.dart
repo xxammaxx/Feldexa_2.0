@@ -357,6 +357,36 @@ final class FormFieldCandidate {
   /// field).
   final FieldSurface surface;
 
+  /// Rebuilds one frozen candidate from a recorded fixture inventory.
+  ///
+  /// This is a fixture-replay seam for tests that pin the typing rules on the
+  /// committed real-page inventories (`test/fixtures/graph_parity/*_input`).
+  /// Production candidates are only ever created by [FormFieldDetector]; the
+  /// replay fills neutral evidence because the typing consumes only the id,
+  /// page, rectangle and kind.
+  factory FormFieldCandidate.forFixtureReplay({
+    required String id,
+    required int pageIndex,
+    required DisplayRect rect,
+    required FormFieldKind kind,
+  }) {
+    return FormFieldCandidate._(
+      id: id,
+      pageIndex: pageIndex,
+      rect: rect,
+      normalizedRect: rect,
+      kind: kind,
+      evidence: FormFieldCandidateEvidence.photometric,
+      confidence: 1,
+      uncertain: false,
+      fillRatio: 1,
+      inkFraction: 0,
+      componentAreaPx: 0,
+      collapsedDuplicateCount: 0,
+      surface: FieldSurface.photometric,
+    );
+  }
+
   /// A report-ready summary.
   Map<String, Object?> toJson() => <String, Object?>{
     'id': id,

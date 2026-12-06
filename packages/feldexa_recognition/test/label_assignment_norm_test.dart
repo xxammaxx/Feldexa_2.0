@@ -342,7 +342,11 @@ void main() {
     expect(result.fields[1].labelPosition, FieldLabelPosition.right);
   });
 
-  test('a multiline writing block shares its checkbox option caption', () {
+  test('a multiline writing block does not share a single checkbox option', () {
+    // The shared-label exception is only between checkbox fields. A caption
+    // owned by a single square stays with that square; a writing block beside
+    // it keeps its own (here absent) column header instead of duplicating the
+    // option word across kinds.
     final SyntheticFormPage page = _page()
       ..fillRectPt(100, 220, 10, 10, _white)
       ..fillRectPt(350, 210, 120, 40, _white);
@@ -357,7 +361,7 @@ void main() {
       _label(caption, DisplayRect(x: 112, y: 222, width: 230, height: 8)),
     ]);
     expect(result.fields[0].labelText, caption);
-    expect(result.fields[1].labelText, caption);
+    expect(result.fields[1].labelText, isNull);
   });
 
   test('a wide heading over a narrow isolated field is not a caption', () {
