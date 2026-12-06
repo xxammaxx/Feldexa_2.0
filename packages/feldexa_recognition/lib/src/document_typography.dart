@@ -78,6 +78,13 @@ final class DocumentTypography {
   /// Factor applied to the measured line height for the tallest label line.
   static const double maxLabelHeightFactor = 2.4;
 
+  /// Factor applied to the measured line height for a column-header reach.
+  ///
+  /// The multiline label repair's lab calibration is 140 pt at the form's
+  /// 7.44 pt body line; 19 line heights keeps that reach on the measured page
+  /// instead of a page-independent absolute constant.
+  static const double labelRepairHeaderReachFactor = 19.0;
+
   /// Measures the document typography from [observations].
   ///
   /// Lines outside the body-text height band (titles, rotated stamps,
