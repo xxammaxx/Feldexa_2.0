@@ -86,14 +86,20 @@ abstract final class CaptionBlocks {
     List<LabelObservation> observations, {
     FieldTypingConfig? config,
   }) {
+    final DocumentTypography typography = DocumentTypography.estimate(
+      observations,
+    );
     final FieldTypingConfig effective = config ?? FieldTypingConfig.production;
     final FieldTypingConfig calibrated = config == null
-        ? effective.calibrated(DocumentTypography.estimate(observations))
+        ? effective.calibrated(typography)
         : effective;
     return <CaptionBlock>[
       for (final _CaptionBlock block in _buildCaptionBlocksInternal(
         observations,
         calibrated,
+        singleLineHeightPt: typography.isMeasured
+            ? typography.lineHeightPt
+            : null,
       ))
         CaptionBlock(
           lineIndices: List<int>.unmodifiable(block.lineIndices),
@@ -109,8 +115,9 @@ abstract final class CaptionBlocks {
 
 List<_CaptionBlock> _buildCaptionBlocksInternal(
   List<LabelObservation> observations,
-  FieldTypingConfig config,
-) {
+  FieldTypingConfig config, {
+  double? singleLineHeightPt,
+}) {
   final List<_BlockLine> lines = <_BlockLine>[];
   for (int index = 0; index < observations.length; index++) {
     final LabelObservation observation = observations[index];
@@ -124,8 +131,15 @@ List<_CaptionBlock> _buildCaptionBlocksInternal(
         index: index,
         text: text,
         rect: observation.rect,
-        flowRect: FieldTyping._flowRect(observation),
+        flowRect: FieldTyping._flowRect(observation, singleLineHeightPt),
         confidence: observation.ocrConfidence,
+        inflated:
+            singleLineHeightPt != null &&
+            singleLineHeightPt.isFinite &&
+            singleLineHeightPt > 0 &&
+            observation.rect.width >= observation.rect.height &&
+            observation.rect.height >
+                singleLineHeightPt * _captionBodyHeightMaxFactor,
       ),
     );
   }
@@ -136,7 +150,12 @@ List<_CaptionBlock> _buildCaptionBlocksInternal(
     _ChainChoice? bestChoice;
     for (int index = 0; index < chains.length; index++) {
       final _BlockLine last = chains[index].last;
-      if (!FieldTyping._canContinueCaption(last, line, config)) {
+      if (!FieldTyping._canContinueCaption(
+        last,
+        line,
+        config,
+        singleLineHeightPt,
+      )) {
         continue;
       }
       final _ChainChoice choice = _ChainChoice(

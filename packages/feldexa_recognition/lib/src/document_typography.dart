@@ -108,9 +108,12 @@ final class DocumentTypography {
     if (body.length < 2) {
       return fallback;
     }
-    final double lineHeight = _median(<double>[
+    // `_median` assumes sorted input. The body samples arrive in observation
+    // order, so sort their heights before taking the median.
+    final List<double> bodyHeights = <double>[
       for (final _LineSample sample in body) sample.height,
-    ]);
+    ]..sort();
+    final double lineHeight = _median(bodyHeights);
 
     final List<double> charAdvances = <double>[
       for (final _LineSample sample in body)

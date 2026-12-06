@@ -414,7 +414,10 @@ void main() {
     }
   });
 
-  test('a unit annotation never owns a column cell', () {
+  test('a unit annotation never owns a cell under a clean header', () {
+    // The invariant is scoped to a clean header. A header repaired from an
+    // OCR-merged line box yields to the intact unit line; see
+    // caption_header_fragmentation_test.dart.
     final SyntheticFormPage page = _page()
       ..fillRectPt(100, 220, 84, 28, _white)
       ..fillRectPt(100, 280, 84, 28, _white);

@@ -607,6 +607,9 @@ final class FieldTyping {
     final List<_CaptionBlock> captionBlocks = _buildCaptionBlocksInternal(
       observations,
       effectiveConfig,
+      singleLineHeightPt: typography.isMeasured
+          ? typography.lineHeightPt
+          : null,
     );
     final Map<int, _CaptionBlock> blockByLine = <int, _CaptionBlock>{
       for (final _CaptionBlock block in captionBlocks)
@@ -688,6 +691,68 @@ final class FieldTyping {
       fields: _applyControlledOptionNormalization(fields),
     );
   }
+
+  /// Diagnostic view of the caption blocks [assign] builds.
+  ///
+  /// This is not a production path: it runs the same deterministic block
+  /// builder over [observations] and returns plain maps so a lab harness can
+  /// see why a stacked header was split. It never changes an assignment.
+  static List<Map<String, Object?>> debugCaptionBlocks(
+    List<LabelObservation> observations, {
+    FieldTypingConfig config = FieldTypingConfig.production,
+  }) {
+    final DocumentTypography typography = DocumentTypography.estimate(
+      observations,
+    );
+    final FieldTypingConfig effective = config.calibrated(typography);
+    final List<_CaptionBlock> blocks = _buildCaptionBlocksInternal(
+      observations,
+      effective,
+      singleLineHeightPt: typography.isMeasured
+          ? typography.lineHeightPt
+          : null,
+    );
+    return <Map<String, Object?>>[
+      for (final _CaptionBlock block in blocks)
+        <String, Object?>{
+          'lineIndices': block.lineIndices,
+          'texts': <String>[
+            for (final int index in block.lineIndices) observations[index].text,
+          ],
+          'rect': _debugRect(block.rect),
+          'anchorIndex': block.anchorIndex,
+          'wrapped': block.wrapped,
+          'helpChain': _isHelpChainBlock(block, observations, effective),
+          'lines': <Map<String, Object?>>[
+            for (final int index in block.lineIndices)
+              <String, Object?>{
+                'index': index,
+                'text': observations[index].text,
+                'rect': _debugRect(observations[index].rect),
+                'flowRect': _debugRect(
+                  _flowRect(
+                    observations[index],
+                    typography.isMeasured ? typography.lineHeightPt : null,
+                  ),
+                ),
+                'helpHead': _helpContinuationHead(
+                  index,
+                  observations,
+                  effective,
+                ),
+                'headingLike': _isHeadingLikeText(observations[index].text),
+              },
+          ],
+        },
+    ];
+  }
+
+  static Map<String, Object?> _debugRect(DisplayRect rect) => <String, Object?>{
+    'x': rect.x,
+    'y': rect.y,
+    'width': rect.width,
+    'height': rect.height,
+  };
 
   /// Applies the controlled option normalization to checkbox assignments.
   ///
@@ -2182,6 +2247,14 @@ final class FieldTyping {
     // merely because it is printed higher on the page.
     final List<_CaptionBlock> ordered = List<_CaptionBlock>.of(blocks)
       ..sort((_CaptionBlock a, _CaptionBlock b) {
+        // A unit annotation is a fallback shared caption: it is processed
+        // after every real header, so it can only replace a repaired-header
+        // label, never claim a column before the header does.
+        final int aUnit = _isUnitAnnotation(a.text.trim()) ? 1 : 0;
+        final int bUnit = _isUnitAnnotation(b.text.trim()) ? 1 : 0;
+        if (aUnit != bUnit) {
+          return aUnit.compareTo(bUnit);
+        }
         final double aBottom = a.rect.y + a.rect.height;
         final double bBottom = b.rect.y + b.rect.height;
         final int byBottom = bBottom.compareTo(aBottom);
@@ -2200,10 +2273,18 @@ final class FieldTyping {
       });
     for (final _CaptionBlock block in ordered) {
       final String text = block.text.trim();
+      final bool unitAnnotation = _isUnitAnnotation(text);
+      // A pure unit annotation is not an individual field caption. It becomes
+      // the shared caption of an aligned column only when the richer header
+      // above it was repaired from an OCR-merged line box: that header's text
+      // is then unreliable, while the printed unit line is intact.
+      final bool unitFallback =
+          unitAnnotation &&
+          _hasRepairedHeaderAbove(block, blocks, observations, config);
       if (text.isEmpty ||
           !_hasCaptionLetter(text) ||
           _isBareDateMask(text) ||
-          _isUnitAnnotation(text) ||
+          (unitAnnotation && !unitFallback) ||
           (!_isHeadingLikeText(text) && block.lineIndices.length < 2)) {
         continue;
       }
@@ -2338,7 +2419,14 @@ final class FieldTyping {
       };
       for (final int index in domain) {
         final _RankedLabel? existing = owned[index];
-        if (existing != null &&
+        if (unitFallback) {
+          // The unit line replaces only a label assigned by the repaired
+          // header above it. It never labels an unlabelled cell and never
+          // overwrites a nearer field-owned caption.
+          if (existing == null || !existing.repairedHeader) {
+            continue;
+          }
+        } else if (existing != null &&
             !_isHelpContinuationOverride(
               existing,
               observations,
@@ -2367,6 +2455,7 @@ final class FieldTyping {
           position: FieldLabelPosition.above,
           gapPt: field.y - headerBottom,
           score: 0.5,
+          repairedHeader: block.inflated,
         );
       }
     }
@@ -2628,6 +2717,44 @@ final class FieldTyping {
         config.columnOverlapFraction * math.min(band.width, other.width);
   }
 
+  /// Whether an intact caption header above [unit] contains an OCR merge.
+  ///
+  /// A repaired header (a chain carrying an inflated line box) is still the
+  /// structural column header, but its text contains merged-row recognition.
+  /// An intact unit annotation in the same column band is then the trustworthy
+  /// shared caption for the column's cells.
+  static bool _hasRepairedHeaderAbove(
+    _CaptionBlock unit,
+    List<_CaptionBlock> blocks,
+    List<LabelObservation> observations,
+    FieldTypingConfig config,
+  ) {
+    final double unitTop = unit.rect.y;
+    for (final _CaptionBlock block in blocks) {
+      if (identical(block, unit) || !block.inflated) {
+        continue;
+      }
+      if (block.rect.y + block.rect.height > unitTop + 0.5) {
+        continue;
+      }
+      final String text = block.text.trim();
+      if (text.isEmpty ||
+          !_hasCaptionLetter(text) ||
+          _isBareDateMask(text) ||
+          _isUnitAnnotation(text)) {
+        continue;
+      }
+      if (_isHelpChainBlock(block, observations, config)) {
+        continue;
+      }
+      if (!_sharesHeaderBand(unit.rect, block.rect, config)) {
+        continue;
+      }
+      return true;
+    }
+    return false;
+  }
+
   /// Whether [block] is a label block between [header] and [field].
   ///
   /// A block that is wide enough to occupy the field's band and sits entirely
@@ -2766,29 +2893,56 @@ final class FieldTyping {
   /// lowercase continuation with at least two words on both lines). A block
   /// is the label unit for an above/group header; a side label keeps the
   /// anchor line that names the control.
-  /// The word-union rectangle when a line box is inflated by an OCR merge.
+  /// The flow rectangle of one OCR line.
   ///
-  /// A normal line keeps its own rectangle. When the word boxes are much
-  /// shorter than the line box, the words describe the printed line and the
-  /// line box includes a neighbouring row; the union of the words is the
-  /// flow rectangle. No text is changed.
-  static DisplayRect _flowRect(LabelObservation observation) {
+  /// A normal line keeps its own rectangle. Two recognition artefacts are
+  /// replaced for caption flow only; the emitted label geometry is unchanged:
+  ///
+  ///  * A line box inflated across a neighbouring row is replaced by a
+  ///    [singleLineHeightPt]-tall band centred on the box when the document's
+  ///    typography is measured. ML Kit can return both the line box and its
+  ///    word boxes about twice the body line height; neither box then describes
+  ///    a printed line, while the measured body height does.
+  ///  * Otherwise, when the word boxes are much shorter than the line box, the
+  ///    union of the words is the printed line.
+  static DisplayRect _flowRect(
+    LabelObservation observation,
+    double? singleLineHeightPt,
+  ) {
     final DisplayRect rect = observation.rect;
+    double x0 = rect.x;
+    double y0 = rect.y;
+    double x1 = rect.x + rect.width;
+    double y1 = rect.y + rect.height;
+    final List<double> heights = <double>[];
+    if (observation.words.length >= 2) {
+      final LabelWord first = observation.words.first;
+      x0 = first.rect.x;
+      y0 = first.rect.y;
+      x1 = x0 + first.rect.width;
+      y1 = y0 + first.rect.height;
+      for (final LabelWord word in observation.words) {
+        final DisplayRect r = word.rect;
+        x0 = math.min(x0, r.x);
+        y0 = math.min(y0, r.y);
+        x1 = math.max(x1, r.x + r.width);
+        y1 = math.max(y1, r.y + r.height);
+        heights.add(r.height);
+      }
+    }
+    final bool typographyMeasured =
+        singleLineHeightPt != null &&
+        singleLineHeightPt.isFinite &&
+        singleLineHeightPt > 0;
+    if (typographyMeasured &&
+        rect.width >= rect.height &&
+        rect.height > singleLineHeightPt * _captionBodyHeightMaxFactor) {
+      final double height = singleLineHeightPt;
+      final double y = rect.y + (rect.height - height) / 2;
+      return DisplayRect(x: x0, y: y, width: x1 - x0, height: height);
+    }
     if (observation.words.length < 2) {
       return rect;
-    }
-    double x0 = observation.words.first.rect.x;
-    double y0 = observation.words.first.rect.y;
-    double x1 = x0 + observation.words.first.rect.width;
-    double y1 = y0 + observation.words.first.rect.height;
-    final List<double> heights = <double>[];
-    for (final LabelWord word in observation.words) {
-      final DisplayRect r = word.rect;
-      x0 = math.min(x0, r.x);
-      y0 = math.min(y0, r.y);
-      x1 = math.max(x1, r.x + r.width);
-      y1 = math.max(y1, r.y + r.height);
-      heights.add(r.height);
     }
     heights.sort();
     final double medianWordHeight = heights[heights.length ~/ 2];
@@ -2891,6 +3045,7 @@ final class FieldTyping {
       anchorIndex: chain.last.index,
       wrapped: _isWrappedCaptionChain(chain),
       lineRects: <DisplayRect>[for (final _BlockLine line in chain) line.rect],
+      inflated: chain.any((_BlockLine line) => line.inflated),
     );
   }
 
@@ -2898,6 +3053,7 @@ final class FieldTyping {
     _BlockLine upper,
     _BlockLine lower,
     FieldTypingConfig config,
+    double? singleLineHeightPt,
   ) {
     if (!_hasTwoLetters(upper.text) || !_hasTwoLetters(lower.text)) {
       return false;
@@ -2909,7 +3065,8 @@ final class FieldTyping {
     final double lowerHeight = math.max(1.0, lower.flowRect.height);
     final double ratio =
         math.max(upperHeight, lowerHeight) / math.min(upperHeight, lowerHeight);
-    if (ratio > _captionMaxHeightRatio) {
+    if (ratio > _captionMaxHeightRatio &&
+        !_bothWithinBodyBand(upperHeight, lowerHeight, singleLineHeightPt)) {
       return false;
     }
     final double gap =
@@ -2938,6 +3095,30 @@ final class FieldTyping {
       return false;
     }
     return gap <= _captionWeakGapRatio * math.max(upperHeight, lowerHeight);
+  }
+
+  /// Whether both caption lines lie in the document's measured body band.
+  ///
+  /// A measured document has one body type scale; ML Kit's line boxes for that
+  /// scale vary by more than the pairwise caption ratio (ascenders, descenders,
+  /// merged rows). Inside the band the pairwise ratio is padding noise, not a
+  /// type-size difference, so it must not split a stacked header.
+  static bool _bothWithinBodyBand(
+    double upperHeight,
+    double lowerHeight,
+    double? singleLineHeightPt,
+  ) {
+    if (singleLineHeightPt == null ||
+        !singleLineHeightPt.isFinite ||
+        singleLineHeightPt <= 0) {
+      return false;
+    }
+    final double low = singleLineHeightPt * _captionBodyHeightMinFactor;
+    final double high = singleLineHeightPt * _captionBodyHeightMaxFactor;
+    return upperHeight >= low &&
+        upperHeight <= high &&
+        lowerHeight >= low &&
+        lowerHeight <= high;
   }
 
   static bool _strongCaptionContinuation(_BlockLine upper, _BlockLine lower) {
@@ -3104,7 +3285,19 @@ final class FieldTyping {
     if (_captionWordCount(stripped) > 5 || stripped.length > 70) {
       return false;
     }
-    return !stripped.endsWith('.') && !stripped.endsWith(';');
+    if (stripped.endsWith(';')) {
+      return false;
+    }
+    if (stripped.endsWith('.')) {
+      // A short final token ending in a period is an abbreviation (`bzw.`,
+      // `ggf.`, `ca.`), not a sentence end. It keeps a stacked column header
+      // one heading instead of truncating it before the next caption line. A
+      // lone abbreviation (`kA.`) is a fragment, not a caption line, so it
+      // stays non-heading and cannot become a one-word column header.
+      final List<String> tokens = stripped.split(RegExp(r'\s+'));
+      return tokens.length >= 2 && tokens.last.toLowerCase().length <= 4;
+    }
+    return true;
   }
 
   /// Whether [text] ends in a printed word-break hyphen.
@@ -3995,6 +4188,15 @@ const double _captionMinOverlapRatio = 0.55;
 /// Maximum line-height ratio of two lines of one caption.
 const double _captionMaxHeightRatio = 1.55;
 
+/// Body-text height band of the measured document typography.
+///
+/// It mirrors `DocumentTypography.estimate`'s dominant band. Two caption lines
+/// whose heights both lie inside this band are the same printed type scale even
+/// when ML Kit's line boxes differ by more than [_captionMaxHeightRatio]; the
+/// pairwise ratio gate would otherwise split a stacked header on box padding.
+const double _captionBodyHeightMinFactor = 0.55;
+const double _captionBodyHeightMaxFactor = 1.75;
+
 /// Indent tolerance for a caption continuation that is not fully overlapped.
 const double _captionIndentTolerancePt = 6.0;
 
@@ -4175,6 +4377,7 @@ final class _CaptionBlock {
     required this.anchorIndex,
     required this.wrapped,
     required this.lineRects,
+    required this.inflated,
   });
 
   /// Observation indices in reading order (top to bottom).
@@ -4199,6 +4402,13 @@ final class _CaptionBlock {
 
   /// The original OCR line rectangles, top to bottom.
   final List<DisplayRect> lineRects;
+
+  /// Whether the chain contains an OCR line box inflated across two rows.
+  ///
+  /// The flow rectangle repairs the chain, but the block's text is then known
+  /// to contain merged-row recognition. A column header with this evidence is
+  /// not trusted as the sole caption when an intact unit line is available.
+  final bool inflated;
 }
 
 /// One OCR line considered by the caption block builder.
@@ -4209,6 +4419,7 @@ final class _BlockLine {
     required this.rect,
     required this.flowRect,
     required this.confidence,
+    required this.inflated,
   });
 
   final int index;
@@ -4226,6 +4437,9 @@ final class _BlockLine {
   final DisplayRect flowRect;
 
   final double confidence;
+
+  /// Whether the line box is inflated beyond the measured body scale.
+  final bool inflated;
 }
 
 /// Deterministic chain-selection key for the caption block builder.
@@ -4285,6 +4499,7 @@ final class _RankedLabel {
     required this.score,
     this.ownable = true,
     this.anchorText,
+    this.repairedHeader = false,
   });
 
   final int observationIndex;
@@ -4309,6 +4524,11 @@ final class _RankedLabel {
   /// Non-caption lines (bare item numbers, private-use glyphs) participate in
   /// the conservative ambiguity comparison but are never emitted.
   final bool ownable;
+
+  /// Whether a shared column header that contains a repaired OCR merge
+  /// assigned this label. The intact unit fallback may replace only such a
+  /// label, never a nearer field-owned caption and never an unlabeled cell.
+  final bool repairedHeader;
 }
 
 final class _Semantics {
