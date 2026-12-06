@@ -90,11 +90,11 @@ FieldTypingResult _assignMany(
 FieldAssignment _only(FieldTypingResult result) => result.fields.single;
 
 void main() {
-  test('production config keeps the repair off by default', () {
-    expect(FieldTypingConfig.production.labelRepairEnabled, isFalse);
+  test('production config enables the repair by default', () {
+    expect(FieldTypingConfig.production.labelRepairEnabled, isTrue);
     expect(
-      const FieldTypingConfig(labelRepairEnabled: true).labelRepairEnabled,
-      isTrue,
+      const FieldTypingConfig(labelRepairEnabled: false).labelRepairEnabled,
+      isFalse,
     );
   });
 

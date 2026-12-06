@@ -346,10 +346,11 @@ final class FieldTypingConfig {
 
   /// Whether the multiline label repair pass runs.
   ///
-  /// Off by default. The pass is enabled for the T403 parity build with
-  /// `--dart-define=FELDEXA_LABEL_REPAIR=true`; production keeps the flag off
-  /// until the reviewed E2E is accepted. Rollback is this flag, not a data
-  /// migration.
+  /// On in [production] after the reviewed merged-HEAD E2E showed a gain with
+  /// no coverage, checkbox, CER or export regression. The flag remains so a
+  /// caller can disable the pass with
+  /// `FieldTypingConfig(labelRepairEnabled: false)`; rollback is this flag,
+  /// not a data migration.
   final bool labelRepairEnabled;
 
   /// Largest vertical reach of a column header above a multiline field.
@@ -361,9 +362,11 @@ final class FieldTypingConfig {
 
   /// The production configuration.
   ///
-  /// The multiline label repair stays off in production; a parity build passes
-  /// `FieldTypingConfig(labelRepairEnabled: true)` explicitly.
-  static const FieldTypingConfig production = FieldTypingConfig();
+  /// The multiline label repair is enabled; pass
+  /// `FieldTypingConfig(labelRepairEnabled: false)` to turn it off.
+  static const FieldTypingConfig production = FieldTypingConfig(
+    labelRepairEnabled: true,
+  );
 
   /// Returns this configuration with the typographic thresholds calibrated to
   /// the page's measured [DocumentTypography].
