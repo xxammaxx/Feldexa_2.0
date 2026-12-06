@@ -1,0 +1,441 @@
+{
+ "schemaVersion": 1,
+ "kind": "t403-multiline-label-repair",
+ "task": "multiline label repair (24 wrong)",
+ "date": "2026-12-05",
+ "branch": "fex-de-multiline",
+ "baseCommit": "c68b61325279144fee6e9fcfe98e04f4fff544ed",
+ "model": "deepseek/deepseek-v4-flash",
+ "inputs": {
+  "run": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/run-20261205-mask-textnorm/wohngeld-run.json",
+  "runSha256": "58bacc933d2173d40f0fe9eab68bca47c0201b6407c602b16235e2c59bd4711f",
+  "pdf": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/run-20261205-mask-textnorm/Wohngeldantrag.pdf",
+  "pdfSha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463",
+  "qualification": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/run-20261205-mask-textnorm/wohngeld-qualification.json",
+  "qualificationSha256": "df3b93d7797af9f353fbefb58fbf75684008d255e23fe008ab34d094ee190c4f",
+  "reference": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-t403-gt-full/specs/001-scanned-form-workflow/reports/artifacts/2026-12-05-t403-gt-full-v2/reference.json",
+  "referenceSha256": "64e85745befba52b28cabfd9d553b132b96f3b50af18f848b6efac0d8639549a",
+  "coverageMatrix": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-t403-gt-full/specs/001-scanned-form-workflow/reports/artifacts/2026-12-05-t403-gt-full-v2/coverage-matrix.json",
+  "coverageMatrixSha256": "b2bfdf1d034b6dfdfb9753f4a2de8dd52b56a3aa82628df4ff2e378545619aba",
+  "benchmarkBAssignment": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/recognition-optimizer/benchmark-B/export/wohngeld-bayern-mietzuschuss.assignments.json",
+  "benchmarkBAssignmentSha256": "5bec13fbbed5cb4e59a9c9ae6b309a2950a44c241906f0b729fefd2f0de30f90",
+  "benchmarkBGt": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-corpus-gt/specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt/wohngeld/wohngeld-bayern-mietzuschuss.json",
+  "benchmarkBGtSha256": "cf8ca6b307a87a03e6bde01bee9aaf2385b9e44a472400c3b0f8a4ecb180c688"
+ },
+ "baseline": {
+  "suggestions": 361,
+  "labeled": 310,
+  "matched": 256,
+  "mismatched": 54,
+  "coverage": 0.8587257617728532,
+  "accuracy": 0.8258064516129032,
+  "multiline": {
+   "total": 61,
+   "matched": 37,
+   "mismatched": 24
+  },
+  "byType": {
+   "multiline": {
+    "matched": 37,
+    "mismatched": 24
+   },
+   "checkbox": {
+    "matched": 177,
+    "mismatched": 16,
+    "notLabeled": 9
+   },
+   "text": {
+    "matched": 26,
+    "mismatched": 11,
+    "notLabeled": 42
+   },
+   "date": {
+    "matched": 9,
+    "mismatched": 2
+   },
+   "number": {
+    "matched": 4,
+    "mismatched": 1
+   },
+   "signature": {
+    "matched": 3,
+    "mismatched": 0
+   }
+  }
+ },
+ "after": {
+  "suggestions": 361,
+  "labeled": 310,
+  "matched": 268,
+  "mismatched": 42,
+  "coverage": 0.8587257617728532,
+  "accuracy": 0.864516129032258,
+  "multiline": {
+   "total": 61,
+   "matched": 49,
+   "mismatched": 12
+  },
+  "byType": {
+   "multiline": {
+    "matched": 49,
+    "mismatched": 12
+   },
+   "checkbox": {
+    "matched": 177,
+    "mismatched": 16,
+    "notLabeled": 9
+   },
+   "text": {
+    "matched": 26,
+    "mismatched": 11,
+    "notLabeled": 42
+   },
+   "date": {
+    "matched": 9,
+    "mismatched": 2
+   },
+   "number": {
+    "matched": 4,
+    "mismatched": 1
+   },
+   "signature": {
+    "matched": 3,
+    "mismatched": 0
+   }
+  }
+ },
+ "delta": {
+  "matched": 12,
+  "accuracyPp": 3.8709677419354827,
+  "coverage": 0.0,
+  "multilineMatched": 12
+ },
+ "repairs": [
+  {
+   "fieldId": "s_p0_0024",
+   "reason": "local_above_caption",
+   "oldLabel": "Rentner/in oder Pensionär/in Jarbeitslos Jaus sonstigen Gründen nicht erwerbstäig",
+   "newLabel": "Derzeit ausgeübte Tätigkeit",
+   "refId": "p01-text-009",
+   "refLabel": "Derzeit ausgeübte Tätigkeit",
+   "refAgreeBefore": false,
+   "refAgreeAfter": true,
+   "scorerBefore": "mismatched",
+   "scorerAfter": "matched"
+  },
+  {
+   "fieldId": "s_p1_0034",
+   "reason": "column_header",
+   "oldLabel": "erhöhen oder verringern?",
+   "newLabel": "Name, Vorname,\nggf. Geburtsname",
+   "refId": "p02-text-020",
+   "refLabel": "Name, Vorname,\nggf. Geburtsname",
+   "refAgreeBefore": false,
+   "refAgreeAfter": true,
+   "scorerBefore": "mismatched",
+   "scorerAfter": "matched"
+  },
+  {
+   "fieldId": "s_p1_0039",
+   "reason": "column_header",
+   "oldLabel": "nein",
+   "newLabel": "Derzeit ausgeübte\nTätigkeit",
+   "refId": "p02-text-023",
+   "refLabel": "Derzeit ausgeübte\nTätigkeit",
+   "refAgreeBefore": false,
+   "refAgreeAfter": true,
+   "scorerBefore": "mismatched",
+   "scorerAfter": "matched"
+  },
+  {
+   "fieldId": "s_p1_0073",
+   "reason": "local_above_caption",
+   "oldLabel": "Welche Kinder?",
+   "newLabel": "Name, Vorname, Geburtsdatum",
+   "refId": "p02-text-037",
+   "refLabel": "Name Vorname Geburtsdatum",
+   "refAgreeBefore": false,
+   "refAgreeAfter": true,
+   "scorerBefore": "mismatched",
+   "scorerAfter": "matched"
+  },
+  {
+   "fieldId": "s_p1_0075",
+   "reason": "local_above_caption",
+   "oldLabel": "Anderer betreuender",
+   "newLabel": "Name, Vorname, Anschrift",
+   "refId": "p02-mult-004",
+   "refLabel": "Name, Vorname, Anschrift",
+   "refAgreeBefore": false,
+   "refAgreeAfter": true,
+   "scorerBefore": "mismatched",
+   "scorerAfter": "matched"
+  },
+  {
+   "fieldId": "s_p3_0003",
+   "reason": "unit_annotation",
+   "oldLabel": "rpositiven Ein- (erhöhte Werbungskosten und Kinderbetreuungskosten",
+   "newLabel": "- in Euro -",
+   "refId": "p04-numb-001",
+   "refLabel": "13-1-",
+   "refAgreeBefore": false,
+   "refAgreeAfter": false,
+   "scorerBefore": "mismatched",
+   "scorerAfter": "matched"
+  },
+  {
+   "fieldId": "s_p3_0009",
+   "reason": "unit_annotation",
+   "oldLabel": "rpositiven Ein- (erhöhte Werbungskosten und Kinderbetreuungskosten",
+   "newLabel": "- in Euro -",
+   "refId": "p04-numb-002",
+   "refLabel": "13-1-",
+   "refAgreeBefore": false,
+   "refAgreeAfter": false,
+   "scorerBefore": "mismatched",
+   "scorerAfter": "matched"
+  },
+  {
+   "fieldId": "s_p3_0014",
+   "reason": "unit_annotation",
+   "oldLabel": "rpositiven Ein- (erhöhte Werbungskosten und Kinderbetreuungskosten",
+   "newLabel": "- in Euro -",
+   "refId": "p04-numb-003",
+   "refLabel": "13-2-",
+   "refAgreeBefore": false,
+   "refAgreeAfter": false,
+   "scorerBefore": "mismatched",
+   "scorerAfter": "matched"
+  },
+  {
+   "fieldId": "s_p3_0020",
+   "reason": "unit_annotation",
+   "oldLabel": "rpositiven Ein- (erhöhte Werbungskosten und Kinderbetreuungskosten",
+   "newLabel": "- in Euro -",
+   "refId": "p04-numb-004",
+   "refLabel": "13-2-",
+   "refAgreeBefore": false,
+   "refAgreeAfter": false,
+   "scorerBefore": "mismatched",
+   "scorerAfter": "matched"
+  },
+  {
+   "fieldId": "s_p3_0025",
+   "reason": "unit_annotation",
+   "oldLabel": "rpositiven Ein- (erhöhte Werbungskosten und Kinderbetreuungskosten",
+   "newLabel": "- in Euro -",
+   "refId": "p04-numb-005",
+   "refLabel": "13-3-",
+   "refAgreeBefore": false,
+   "refAgreeAfter": false,
+   "scorerBefore": "mismatched",
+   "scorerAfter": "matched"
+  },
+  {
+   "fieldId": "s_p6_0009",
+   "reason": "inline_caption",
+   "oldLabel": "D für einen anderen Wohnraum (bitte Anschrift angeben)",
+   "newLabel": "Anschrift",
+   "refId": "p07-mult-002",
+   "refLabel": "Anschrift",
+   "refAgreeBefore": true,
+   "refAgreeAfter": true,
+   "scorerBefore": "matched",
+   "scorerAfter": "matched"
+  },
+  {
+   "fieldId": "s_p7_0002",
+   "reason": "inline_caption",
+   "oldLabel": "Änderungen oder Ergänzungen unter Nummer(n)",
+   "newLabel": "Ort, Datum",
+   "refId": "p08-text-002",
+   "refLabel": "Ort, Datum",
+   "refAgreeBefore": false,
+   "refAgreeAfter": true,
+   "scorerBefore": "mismatched",
+   "scorerAfter": "matched"
+  },
+  {
+   "fieldId": "s_p7_0005",
+   "reason": "inline_caption",
+   "oldLabel": "Die Fragen, die Hinweise und die Erklärung in deutscher Sprache habe ich verstanden bzw. wurden mir übersetzt.",
+   "newLabel": "Ort, Datum",
+   "refId": "p08-text-003",
+   "refLabel": "Ort, Datum",
+   "refAgreeBefore": false,
+   "refAgreeAfter": true,
+   "scorerBefore": "mismatched",
+   "scorerAfter": "matched"
+  }
+ ],
+ "ablation": [
+  {
+   "rules": "baseline",
+   "multilineMatched": 37,
+   "overallMatched": 256
+  },
+  {
+   "rules": "local_above_caption",
+   "multilineMatched": 40,
+   "overallMatched": 259,
+   "delta": 3
+  },
+  {
+   "rules": "column_header",
+   "multilineMatched": 39,
+   "overallMatched": 258,
+   "delta": 2
+  },
+  {
+   "rules": "unit_annotation",
+   "multilineMatched": 42,
+   "overallMatched": 261,
+   "delta": 5
+  },
+  {
+   "rules": "inline_caption",
+   "multilineMatched": 39,
+   "overallMatched": 258,
+   "delta": 2,
+   "changed": 3,
+   "note": "s_p6_0009 already correct; label shortened to the column caption"
+  },
+  {
+   "rules": "all",
+   "multilineMatched": 49,
+   "overallMatched": 268,
+   "delta": 12,
+   "changed": 13
+  }
+ ],
+ "reference": {
+  "source": "independent reference 2026-12-05-t403-gt-full-v2",
+  "allMultilineBefore": 30,
+  "allMultilineAfter": 37,
+  "original24Before": 0,
+  "original24After": 7,
+  "confirmedGains": [
+   "s_p0_0024",
+   "s_p1_0034",
+   "s_p1_0039",
+   "s_p1_0073",
+   "s_p1_0075",
+   "s_p7_0002",
+   "s_p7_0005"
+  ],
+  "notConfirmed": {
+   "s_p3_0003": "reference label is row marker 13-1-",
+   "s_p3_0009": "reference label is row marker 13-1-",
+   "s_p3_0014": "reference label is row marker 13-2-",
+   "s_p3_0020": "reference label is row marker 13-2-",
+   "s_p3_0025": "reference label is row marker 13-3-"
+  }
+ },
+ "duplicates": {
+  "overallGroupsBefore": 37,
+  "overallGroupsAfter": 39,
+  "overallExtrasBefore": 181,
+  "overallExtrasAfter": 183,
+  "multilineGroupsBefore": 13,
+  "multilineGroupsAfter": 14,
+  "multilineExtrasBefore": 36,
+  "multilineExtrasAfter": 38,
+  "newLabelShares": {
+   "s_p0_0024": "Derzeit ausgeübte Tätigkeit",
+   "s_p1_0034": "Name, Vorname, ggf. Geburtsname",
+   "s_p1_0039": "Derzeit ausgeübte Tätigkeit",
+   "s_p1_0073": "Name, Vorname, Geburtsdatum",
+   "s_p1_0075": "Name, Vorname, Anschrift"
+  }
+ },
+ "benchmarkB": {
+  "officialAssignment": {
+   "before": {
+    "correct": 148,
+    "withTruth": 216,
+    "accuracy": 0.6852,
+    "coverage": 0.9642857142857143,
+    "duplicate": 65
+   },
+   "after": {
+    "correct": 148,
+    "withTruth": 216,
+    "accuracy": 0.6852,
+    "coverage": 0.9642857142857143,
+    "duplicate": 65
+   }
+  },
+  "assignmentLabelsChanged": [
+   "s_p7_0002",
+   "s_p7_0005"
+  ],
+  "assignmentChangesInGtMatchSet": 0,
+  "productLabelProbe": {
+   "before": {
+    "correct": 106,
+    "withTruth": 216,
+    "accuracy": 0.4907,
+    "coverage": 0.9598214285714286,
+    "duplicate": 90
+   },
+   "after": {
+    "correct": 108,
+    "withTruth": 216,
+    "accuracy": 0.5,
+    "coverage": 0.9598214285714286,
+    "duplicate": 86
+   }
+  },
+  "productLabelsChanged": [
+   "s_p1_0034",
+   "s_p6_0007",
+   "s_p7_0002",
+   "s_p7_0005"
+  ]
+ },
+ "tests": {
+  "red": {
+   "command": "monkeypatch _repair_for_field -> None; unittest tests.test_multiline_repair",
+   "tests": 14,
+   "failures": 6,
+   "errors": 1,
+   "log": "reports/fex-de/2026-12-05-t403-multiline-repair-tests-red.log"
+  },
+  "green": {
+   "command": "PYTHONPATH=. python -m unittest tests.test_multiline_repair",
+   "tests": 14,
+   "failures": 0,
+   "errors": 0,
+   "log": "reports/fex-de/2026-12-05-t403-multiline-repair-tests-green.log"
+  },
+  "ids": [
+   "test_local_above_caption_replaces_side_row_label",
+   "test_short_above_caption_beats_far_column_header",
+   "test_inline_caption_wins_for_tall_field_over_section_heading",
+   "test_column_header_above_replaces_below_row_heading",
+   "test_column_header_not_used_when_current_label_is_a_left_row_label",
+   "test_unit_annotation_replaces_garbled_long_label",
+   "test_supported_label_is_kept",
+   "test_list_block_is_not_a_caption",
+   "test_prose_section_heading_is_not_promoted",
+   "test_group_heading_is_not_a_caption",
+   "test_non_multiline_fields_are_not_repaired",
+   "test_repair_is_idempotent",
+   "test_apply_repairs_only_changes_target_labels",
+   "test_repair_module_contains_no_form_specific_evidence"
+  ]
+ },
+ "code": {
+  "module": "tools/research/recognition_optimizer/recognition_optimizer/repair/multiline_labels.py",
+  "cli": "tools/research/recognition_optimizer/recognition_optimizer/repair/cli.py",
+  "tests": "tools/research/recognition_optimizer/tests/test_multiline_repair.py"
+ },
+ "blockers": [
+  "T403 v2 label accuracy 0.8645 still below the 0.90 gate; gap 3.55 pp.",
+  "12 original multiline mismatches remain: 8 wrong row/column-header cases and 4 text-segmentation cases.",
+  "s_p1_0045/s_p1_0050 and s_p3_0031/s_p3_0036/s_p3_0042/s_p3_0047 need a shared column header more than 140 pt above the field; T403 v2 cannot associate it.",
+  "s_p3_0002/s_p3_0008/s_p3_0019/s_p3_0030/s_p3_0041/s_p3_0052 have only list-item or prose candidates; promoting them would be unsafe.",
+  "Reference page-4 labels are row markers (13-1-, 13-2-), so the 5 unit repairs are scorer-confirmed but not reference-confirmed.",
+  "Benchmark-B has only 2 GT multiline fields; it cannot validate multiline repair depth."
+ ]
+}

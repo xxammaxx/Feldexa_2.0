@@ -1,0 +1,153 @@
+{
+ "fields": 361,
+ "kind": "multiline-label-repair-audit",
+ "multilineFields": 61,
+ "repairs": [
+  {
+   "blockId": "p01-line-059",
+   "fieldId": "s_p0_0024",
+   "gapPt": 0.011,
+   "labelRelation": null,
+   "newLabel": "Derzeit ausge\u00fcbte T\u00e4tigkeit",
+   "oldLabel": "Rentner/in oder Pension\u00e4r/in Jarbeitslos Jaus sonstigen Gr\u00fcnden nicht erwerbst\u00e4ig",
+   "reason": "local_above_caption",
+   "relation": "above",
+   "supportKind": "none"
+  },
+  {
+   "blockId": "p02-line-006",
+   "fieldId": "s_p1_0034",
+   "gapPt": 134.631,
+   "labelRelation": "below",
+   "newLabel": "Name, Vorname,\nggf. Geburtsname",
+   "oldLabel": "erh\u00f6hen oder verringern?",
+   "reason": "column_header",
+   "relation": "above",
+   "supportKind": "none"
+  },
+  {
+   "blockId": "p02-line-034",
+   "fieldId": "s_p1_0039",
+   "gapPt": 134.631,
+   "labelRelation": "below",
+   "newLabel": "Derzeit ausge\u00fcbte\nT\u00e4tigkeit",
+   "oldLabel": "nein",
+   "reason": "column_header",
+   "relation": "above",
+   "supportKind": "none"
+  },
+  {
+   "blockId": "p02-line-077",
+   "fieldId": "s_p1_0073",
+   "gapPt": -0.384,
+   "labelRelation": "left",
+   "newLabel": "Name, Vorname, Geburtsdatum",
+   "oldLabel": "Welche Kinder?",
+   "reason": "local_above_caption",
+   "relation": "above",
+   "supportKind": "none"
+  },
+  {
+   "blockId": "p02-line-079",
+   "fieldId": "s_p1_0075",
+   "gapPt": -0.454,
+   "labelRelation": "left",
+   "newLabel": "Name, Vorname, Anschrift",
+   "oldLabel": "Anderer betreuender",
+   "reason": "local_above_caption",
+   "relation": "above",
+   "supportKind": "none"
+  },
+  {
+   "blockId": "p04-line-091",
+   "fieldId": "s_p3_0003",
+   "gapPt": 19.586,
+   "labelRelation": "above",
+   "newLabel": "- in Euro -",
+   "oldLabel": "rpositiven Ein- (erh\u00f6hte Werbungskosten und Kinderbetreuungskosten",
+   "reason": "unit_annotation",
+   "relation": "above",
+   "supportKind": "none"
+  },
+  {
+   "blockId": "p04-line-091",
+   "fieldId": "s_p3_0009",
+   "gapPt": 48.836,
+   "labelRelation": "above",
+   "newLabel": "- in Euro -",
+   "oldLabel": "rpositiven Ein- (erh\u00f6hte Werbungskosten und Kinderbetreuungskosten",
+   "reason": "unit_annotation",
+   "relation": "above",
+   "supportKind": "none"
+  },
+  {
+   "blockId": "p04-line-091",
+   "fieldId": "s_p3_0014",
+   "gapPt": 77.586,
+   "labelRelation": "above",
+   "newLabel": "- in Euro -",
+   "oldLabel": "rpositiven Ein- (erh\u00f6hte Werbungskosten und Kinderbetreuungskosten",
+   "reason": "unit_annotation",
+   "relation": "above",
+   "supportKind": "none"
+  },
+  {
+   "blockId": "p04-line-091",
+   "fieldId": "s_p3_0020",
+   "gapPt": 106.336,
+   "labelRelation": "above",
+   "newLabel": "- in Euro -",
+   "oldLabel": "rpositiven Ein- (erh\u00f6hte Werbungskosten und Kinderbetreuungskosten",
+   "reason": "unit_annotation",
+   "relation": "above",
+   "supportKind": "none"
+  },
+  {
+   "blockId": "p04-line-091",
+   "fieldId": "s_p3_0025",
+   "gapPt": 135.961,
+   "labelRelation": "above",
+   "newLabel": "- in Euro -",
+   "oldLabel": "rpositiven Ein- (erh\u00f6hte Werbungskosten und Kinderbetreuungskosten",
+   "reason": "unit_annotation",
+   "relation": "above",
+   "supportKind": "none"
+  },
+  {
+   "blockId": "p07-line-021",
+   "fieldId": "s_p6_0009",
+   "gapPt": null,
+   "labelRelation": "left",
+   "newLabel": "Anschrift",
+   "oldLabel": "D f\u00fcr einen anderen Wohnraum (bitte Anschrift angeben)",
+   "reason": "inline_caption",
+   "relation": "inline",
+   "supportKind": "none"
+  },
+  {
+   "blockId": "p08-line-052",
+   "fieldId": "s_p7_0002",
+   "gapPt": null,
+   "labelRelation": "above",
+   "newLabel": "Ort, Datum",
+   "oldLabel": "\u00c4nderungen oder Erg\u00e4nzungen unter Nummer(n)",
+   "reason": "inline_caption",
+   "relation": "inline",
+   "supportKind": "exact"
+  },
+  {
+   "blockId": "p08-line-056",
+   "fieldId": "s_p7_0005",
+   "gapPt": null,
+   "labelRelation": "above",
+   "newLabel": "Ort, Datum",
+   "oldLabel": "Die Fragen, die Hinweise und die Erkl\u00e4rung in deutscher Sprache habe ich verstanden bzw. wurden mir \u00fcbersetzt.",
+   "reason": "inline_caption",
+   "relation": "inline",
+   "supportKind": "none"
+  }
+ ],
+ "schemaVersion": 1,
+ "sourcePdf": "Wohngeldantrag.pdf",
+ "sourceRun": "wohngeld-run.json"
+}

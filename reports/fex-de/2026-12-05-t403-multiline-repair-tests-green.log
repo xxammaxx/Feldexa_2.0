@@ -1,0 +1,19 @@
+test_column_header_above_replaces_below_row_heading (tests.test_multiline_repair.ColumnHeaderTest.test_column_header_above_replaces_below_row_heading) ... ok
+test_column_header_not_used_when_current_label_is_a_left_row_label (tests.test_multiline_repair.ColumnHeaderTest.test_column_header_not_used_when_current_label_is_a_left_row_label) ... ok
+test_unit_annotation_replaces_garbled_long_label (tests.test_multiline_repair.ColumnHeaderTest.test_unit_annotation_replaces_garbled_long_label) ... ok
+test_apply_repairs_only_changes_target_labels (tests.test_multiline_repair.ConservativeTest.test_apply_repairs_only_changes_target_labels) ... ok
+test_group_heading_is_not_a_caption (tests.test_multiline_repair.ConservativeTest.test_group_heading_is_not_a_caption) ... ok
+test_list_block_is_not_a_caption (tests.test_multiline_repair.ConservativeTest.test_list_block_is_not_a_caption) ... ok
+test_non_multiline_fields_are_not_repaired (tests.test_multiline_repair.ConservativeTest.test_non_multiline_fields_are_not_repaired) ... ok
+test_prose_section_heading_is_not_promoted (tests.test_multiline_repair.ConservativeTest.test_prose_section_heading_is_not_promoted) ... ok
+test_repair_is_idempotent (tests.test_multiline_repair.ConservativeTest.test_repair_is_idempotent) ... ok
+test_supported_label_is_kept (tests.test_multiline_repair.ConservativeTest.test_supported_label_is_kept) ... ok
+test_repair_module_contains_no_form_specific_evidence (tests.test_multiline_repair.LeakageTest.test_repair_module_contains_no_form_specific_evidence) ... ok
+test_inline_caption_wins_for_tall_field_over_section_heading (tests.test_multiline_repair.LocalCaptionTest.test_inline_caption_wins_for_tall_field_over_section_heading) ... ok
+test_local_above_caption_replaces_side_row_label (tests.test_multiline_repair.LocalCaptionTest.test_local_above_caption_replaces_side_row_label) ... ok
+test_short_above_caption_beats_far_column_header (tests.test_multiline_repair.LocalCaptionTest.test_short_above_caption_beats_far_column_header) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.002s
+
+OK
