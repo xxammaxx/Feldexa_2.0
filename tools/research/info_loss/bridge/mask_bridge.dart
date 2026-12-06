@@ -75,7 +75,19 @@ Future<void> main(List<String> args) async {
         'maskPixels': mask.fieldPixelCount,
         'backgroundSource': mask.assessment.backgroundSource.name,
       },
-      'maskedFieldCount': text.maskedFieldCount,
+      'maskRegions': [
+      for (final region in mask.regions)
+        {
+          'surface': region.surface.name,
+          'rectPx': {
+            'left': region.rectPx.left,
+            'top': region.rectPx.top,
+            'right': region.rectPx.right,
+            'bottom': region.rectPx.bottom,
+          },
+        },
+    ],
+    'maskedFieldCount': text.maskedFieldCount,
       'maskedPixelCount': text.maskedPixelCount,
       'inventoryFingerprint': text.inventoryFingerprint,
       'contrastLow': text.contrastLowBound,
