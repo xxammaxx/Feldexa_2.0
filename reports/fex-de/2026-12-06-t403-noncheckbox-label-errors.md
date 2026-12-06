@@ -49,3 +49,29 @@ If the 36 sibling/stacked errors were fixed, the canonical diagnostic would rise
 from 58.3 % to roughly 89.6 % before any OCR or detection change. This is the
 largest single non-checkbox quality lever and is independent of the recall
 reconstruction.
+
+
+## Refined reclassification of the wrong labels (correction)
+
+The canonical diagnostic has 67 correct and **48 wrong** labels out of 115
+matched non-checkbox fields. A second pass compared each product label with the
+GT primary, its containment, nearby reference fields and table fragments. The 48
+are not one error class:
+
+| Class | Count | Meaning |
+|---|---:|---|
+| Partial/combined header | 5 | Product label is a valid line or extension of the GT primary (e.g. `Name, Vorname, ggf. Geburtsname` vs `Name, Vorname,`). GT convention. |
+| Sibling field label | 7 | Product label equals a different reference field's label nearby (3 `divers`, 2 `nein`, `Grund für die Änderung`, `Für wen? ...`). |
+| Page-4 table fragment | 5 | `(Name, Vorname)` or `Haushaltsmitglied` captured as the label instead of the column/row header. |
+| Unrelated | 27 | Mostly page-4 row labels/column fragments; needs table-role reconstruction. |
+| Other/instruction | 4 | Empty or non-comparable labels, including `p07-mult-002` (an instruction fragment re-bucketed from the script's `partial` class). |
+
+Page 4 accounts for 24 of the 48 (16 unrelated + 5 table fragments + 3 other).
+
+The earlier statement that fixing the wrong labels would reach ~89.6 % was too
+optimistic. The clear near-term ownership target is **7 sibling cases**. Fixing
+them raises the canonical diagnostic from 67/115 to about 74/115 = 64.3 %. The
+page-4 table cluster (24/48) is a separate table-role/header problem, not a
+sibling-caption bug. Evidence scripts and JSON are under
+`reports/t403/lab-fex-de-textmissing/` (`wrong_label_pairs.json`,
+`wrong_roles.txt`); only aggregate counts are committed.

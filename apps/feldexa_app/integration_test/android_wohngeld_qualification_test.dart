@@ -162,7 +162,11 @@ String _fold(String value) {
 /// labelled as a control measurement, never as the production analysis result.
 /// The run file keeps the raw lines, so the host scorer can compare them with
 /// the PDF text layer. The lines never reach a log.
-Future<Map<String, Object?>> _ocrControl(Uint8List pdf) async {
+Future<Map<String, Object?>> _ocrControl(Uint8List pdf) => _ocrPage(pdf, 0);
+
+/// One controlled ML Kit recognition on a production raster. Lab evidence
+/// only; it never feeds the analysis or the export.
+Future<Map<String, Object?>> _ocrPage(Uint8List pdf, int pageIndex) async {
   final AndroidPdfrxRasterClient raster = AndroidPdfrxRasterClient(
     sourceBytes: (String _) async => pdf,
   );
@@ -171,7 +175,7 @@ Future<Map<String, Object?>> _ocrControl(Uint8List pdf) async {
     final RasterImage image = await raster.renderPage(
       RasterRequest(
         sourceId: _sourceId,
-        pageIndex: 0,
+        pageIndex: pageIndex,
         scale: 200 / 72.0,
         format: RasterFormat.gray8,
       ),
@@ -179,7 +183,7 @@ Future<Map<String, Object?>> _ocrControl(Uint8List pdf) async {
     final List<OcrBlock> blocks = await ocr.recognize(
       OcrRequest(
         image: image,
-        pageIndex: 0,
+        pageIndex: pageIndex,
         languageHint: _language,
         pageWidthPt: 595.32,
         pageHeightPt: 841.92,
@@ -199,9 +203,9 @@ Future<Map<String, Object?>> _ocrControl(Uint8List pdf) async {
             'confidence': line.confidence,
           },
     ];
-    _marker('OCR_CONTROL:PAGE=0:LINES=${lines.length}');
+    _marker('OCR_CONTROL:PAGE=$pageIndex:LINES=${lines.length}');
     return <String, Object?>{
-      'pageIndex': 0,
+      'pageIndex': pageIndex,
       'dpi': 200,
       'source': 'production-raster-port+production-mlkit-control',
       'lines': lines,
@@ -210,6 +214,21 @@ Future<Map<String, Object?>> _ocrControl(Uint8List pdf) async {
     await ocr.dispose();
     await raster.evict(_sourceId);
   }
+}
+
+Future<Map<String, Object?>> _ocrDiagnostics(
+  Uint8List pdf,
+  int pageCount,
+) async {
+  final List<Map<String, Object?>> pages = <Map<String, Object?>>[];
+  for (int index = 0; index < pageCount; index++) {
+    pages.add(await _ocrPage(pdf, index));
+  }
+  return <String, Object?>{
+    'dpi': 200,
+    'source': 'production-raster-port+production-mlkit-control',
+    'pages': pages,
+  };
 }
 
 Future<Uint8List> _readArtifactBytesAsync(String artifactId) async {
@@ -378,6 +397,10 @@ void main() {
       // --- ML Kit control recognition --------------------------------------
       final Map<String, Object?> ocrControl = await _ocrControl(pdf);
       expect((ocrControl['lines']! as List<Object?>).isNotEmpty, isTrue);
+      final Map<String, Object?> ocrDiagnostics = await _ocrDiagnostics(
+        pdf,
+        pageCount,
+      );
 
       // Persist the analysis before the review/fill/export legs so a failing
       // later leg still leaves the recognized field inventory for the host
@@ -408,6 +431,7 @@ void main() {
         },
         'content': state.content!.toJson(),
         'ocrControl': ocrControl,
+        'ocrDiagnostics': ocrDiagnostics,
         'filledTypes': <String>[],
         'textLeg': null,
         'dateLeg': null,
@@ -693,6 +717,7 @@ void main() {
         'source': sourceRef,
         'content': state.content!.toJson(),
         'ocrControl': ocrControl,
+        'ocrDiagnostics': ocrDiagnostics,
         'filledTypes': filledTypes,
         'textLeg': textField == null
             ? null

@@ -37,8 +37,8 @@ driver and lab bridge only.
 | Export artifact | 8 pages, no AcroForm, sha256 recorded |
 | Placement | `PLACEMENT_EXIT:0`, `PLACEMENT:PROVEN` |
 | Export values | `VALUE_PRESENT` x3, `EXPORT_VALUES:PASS` |
-| Static gates | direct `flutter analyze --no-pub` exit 0; final combined driver rerun NOT_RUN |
-| Overall | driver exits 1 because the unchanged 90 % label gate is missed at 82.96 % |
+| Static gates | `STATIC_GATES:analyze=0:format=0` |
+| Overall | `RESULT:FAIL_LABEL_GATE`; driver exits 1 because the unchanged 90 % label gate is missed at 82.96 % |
 
 The same analysis content is produced (323 suggestions, 311 labeled); the
 failing stage is only the pre-existing label-accuracy gate.
@@ -50,3 +50,25 @@ failing stage is only the pre-existing label-accuracy gate.
 
 No NOT_RUN is hidden: the final combined driver rerun after the analyze fix is
 marked NOT_RUN; the direct analyze command is the evidence.
+
+
+## Final combined run (replaces the previous NOT_RUN)
+
+Run `run-20261206-textmissing-ocrwords` (and the later captionfix run) executed
+every stage on the final product state:
+
+```
+TEST_EXIT:0  MARKERS_COMPLETE
+SCORING_EXIT:1  LABEL_GATE:FAIL
+ARTIFACT:8 pages, no AcroForm, sha256 recorded
+PLACEMENT_EXIT:0  PLACEMENT:PROVEN
+VALUE_PRESENT x3  EXPORT_VALUES:PASS
+STATIC_GATES:analyze=0:format=0
+PRIVACY_LOG_CHECK:PASS  PRIVACY_SOURCE_CHECK:PASS
+RESULT:FAIL_LABEL_GATE
+compute_slot SETTLED exit_code=1 adopted_failures=[]
+```
+
+The Gradle daemon no longer holds the slot: the compute slot settled
+immediately with no adopted failures. The wrapper exit code is 1, matching the
+driver.

@@ -2728,6 +2728,7 @@ final class FieldTyping {
           index: index,
           text: text,
           rect: observation.rect,
+          flowRect: _flowRect(observation),
           confidence: observation.ocrConfidence,
         ),
       );
@@ -2743,11 +2744,11 @@ final class FieldTyping {
           continue;
         }
         final _ChainChoice choice = _ChainChoice(
-          gap: line.rect.y - (last.rect.y + last.rect.height),
-          overlap: -_blockOverlapRatio(last.rect, line.rect),
-          bottom: last.rect.y + last.rect.height,
+          gap: line.flowRect.y - (last.flowRect.y + last.flowRect.height),
+          overlap: -_blockOverlapRatio(last.flowRect, line.flowRect),
+          bottom: last.flowRect.y + last.flowRect.height,
           text: last.text,
-          x: last.rect.x,
+          x: last.flowRect.x,
         );
         if (bestChoice == null || choice.compareTo(bestChoice) < 0) {
           bestChoice = choice;
@@ -2774,6 +2775,41 @@ final class FieldTyping {
     return <_CaptionBlock>[
       for (final List<_BlockLine> chain in chains) _makeCaptionBlock(chain),
     ];
+  }
+
+  /// The word-union rectangle when a line box is inflated by an OCR merge.
+  ///
+  /// A normal line keeps its own rectangle. When the word boxes are much
+  /// shorter than the line box, the words describe the printed line and the
+  /// line box includes a neighbouring row; the union of the words is the
+  /// flow rectangle. No text is changed.
+  static DisplayRect _flowRect(LabelObservation observation) {
+    final DisplayRect rect = observation.rect;
+    if (observation.words.length < 2) {
+      return rect;
+    }
+    double x0 = observation.words.first.rect.x;
+    double y0 = observation.words.first.rect.y;
+    double x1 = x0 + observation.words.first.rect.width;
+    double y1 = y0 + observation.words.first.rect.height;
+    final List<double> heights = <double>[];
+    for (final LabelWord word in observation.words) {
+      final DisplayRect r = word.rect;
+      x0 = math.min(x0, r.x);
+      y0 = math.min(y0, r.y);
+      x1 = math.max(x1, r.x + r.width);
+      y1 = math.max(y1, r.y + r.height);
+      heights.add(r.height);
+    }
+    heights.sort();
+    final double medianWordHeight = heights[heights.length ~/ 2];
+    final double unionHeight = y1 - y0;
+    if (medianWordHeight <= 0 ||
+        unionHeight > rect.height * 1.35 ||
+        unionHeight >= rect.height * 0.85) {
+      return rect;
+    }
+    return DisplayRect(x: x0, y: y0, width: x1 - x0, height: unionHeight);
   }
 
   static int _compareBlockLines(_BlockLine first, _BlockLine second) {
@@ -2827,7 +2863,7 @@ final class FieldTyping {
     if (top.isEmpty || bottom.isEmpty) {
       return false;
     }
-    if (_endsWithDash(top) || _startsLowercase(bottom)) {
+    if (_continuesWithDash(top) || _startsLowercase(bottom)) {
       return true;
     }
     final String first = bottom.substring(0, 1);
@@ -2847,15 +2883,15 @@ final class FieldTyping {
   }
 
   static _CaptionBlock _makeCaptionBlock(List<_BlockLine> chain) {
-    double x0 = chain.first.rect.x;
-    double y0 = chain.first.rect.y;
-    double x1 = chain.first.rect.x + chain.first.rect.width;
-    double y1 = chain.first.rect.y + chain.first.rect.height;
+    double x0 = chain.first.flowRect.x;
+    double y0 = chain.first.flowRect.y;
+    double x1 = chain.first.flowRect.x + chain.first.flowRect.width;
+    double y1 = chain.first.flowRect.y + chain.first.flowRect.height;
     for (final _BlockLine line in chain.skip(1)) {
-      x0 = math.min(x0, line.rect.x);
-      y0 = math.min(y0, line.rect.y);
-      x1 = math.max(x1, line.rect.x + line.rect.width);
-      y1 = math.max(y1, line.rect.y + line.rect.height);
+      x0 = math.min(x0, line.flowRect.x);
+      y0 = math.min(y0, line.flowRect.y);
+      x1 = math.max(x1, line.flowRect.x + line.flowRect.width);
+      y1 = math.max(y1, line.flowRect.y + line.flowRect.height);
     }
     return _CaptionBlock(
       lineIndices: <int>[for (final _BlockLine line in chain) line.index],
@@ -2879,14 +2915,15 @@ final class FieldTyping {
     if (_isValueLikeText(upper.text) || _isValueLikeText(lower.text)) {
       return false;
     }
-    final double upperHeight = math.max(1.0, upper.rect.height);
-    final double lowerHeight = math.max(1.0, lower.rect.height);
+    final double upperHeight = math.max(1.0, upper.flowRect.height);
+    final double lowerHeight = math.max(1.0, lower.flowRect.height);
     final double ratio =
         math.max(upperHeight, lowerHeight) / math.min(upperHeight, lowerHeight);
     if (ratio > _captionMaxHeightRatio) {
       return false;
     }
-    final double gap = lower.rect.y - (upper.rect.y + upper.rect.height);
+    final double gap =
+        lower.flowRect.y - (upper.flowRect.y + upper.flowRect.height);
     if (gap < _captionMinGapPt) {
       return false;
     }
@@ -2897,7 +2934,7 @@ final class FieldTyping {
         )) {
       return false;
     }
-    if (!_horizontallyContinuous(upper.rect, lower.rect)) {
+    if (!_horizontallyContinuous(upper.flowRect, lower.flowRect)) {
       return false;
     }
     if (_strongCaptionContinuation(upper, lower)) {
@@ -2924,10 +2961,20 @@ final class FieldTyping {
         return true;
       }
     }
+    if (top.endsWith('.')) {
+      // A short final token ending in a period is an abbreviation
+      // (`bzw.`, `ggf.`, `ca.`), not a sentence end; a lowercase
+      // continuation belongs to the same printed caption.
+      final List<String> tokens = top.split(RegExp(r'\s+'));
+      final String last = tokens.last.toLowerCase();
+      if (last.length <= 4 && _startsLowercase(bottom)) {
+        return true;
+      }
+    }
     if (top.endsWith('.') || top.endsWith('?') || top.endsWith('!')) {
       return false;
     }
-    if (top.endsWith(_softHyphen) || _endsWithDash(top)) {
+    if (top.endsWith(_softHyphen) || _continuesWithDash(top)) {
       return true;
     }
     if (top.endsWith(',') ||
@@ -3070,6 +3117,7 @@ final class FieldTyping {
     return !stripped.endsWith('.') && !stripped.endsWith(';');
   }
 
+  /// Whether [text] ends in a printed word-break hyphen.
   static bool _endsWithDash(String text) {
     final String trimmed = text.trimRight();
     if (trimmed.isEmpty) {
@@ -3082,6 +3130,18 @@ final class FieldTyping {
         last == 0x2012 ||
         last == 0x2013 ||
         last == 0x2014;
+  }
+
+  /// Whether a hyphenated word continues after closing punctuation.
+  ///
+  /// `Höhe der (Brutto-)` continues on the next line even though the line ends
+  /// in `)`. This is used only for chain eligibility, never for text joining.
+  static bool _continuesWithDash(String text) {
+    final String trimmed = text
+        .trimRight()
+        .replaceFirst(RegExp(r'[)\]}>»”]+$'), '')
+        .trimRight();
+    return _endsWithDash(trimmed);
   }
 
   static bool _isValueLikeText(String text) {
@@ -4153,12 +4213,24 @@ final class _BlockLine {
     required this.index,
     required this.text,
     required this.rect,
+    required this.flowRect,
     required this.confidence,
   });
 
   final int index;
   final String text;
+
+  /// The line rectangle used for display and ownership.
   final DisplayRect rect;
+
+  /// The word-union rectangle used only for caption-chain flow.
+  ///
+  /// ML Kit occasionally returns one line box inflated across a neighbouring
+  /// row while its word boxes are normal. The inflated height breaks the
+  /// caption chain and splits a stacked table header. The word union restores
+  /// the printed line's own flow without changing the emitted label geometry.
+  final DisplayRect flowRect;
+
   final double confidence;
 }
 
