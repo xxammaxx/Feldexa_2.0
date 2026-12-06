@@ -346,10 +346,11 @@ final class FieldTypingConfig {
 
   /// Whether the multiline label repair pass runs.
   ///
-  /// Off by default: the pass replaces an already-owned caption only when the
-  /// current label is unsupported or a distant row heading, and its production
-  /// behaviour is enabled after the emulator parity check. Rollback is this
-  /// flag, not a data migration.
+  /// The production configuration enables the pass after the T403 emulator
+  /// parity check measured +9 matches with no coverage, checkbox, CER or
+  /// export regression. A caller can disable it with
+  /// `FieldTypingConfig(labelRepairEnabled: false)`; rollback is this flag,
+  /// not a data migration.
   final bool labelRepairEnabled;
 
   /// Largest vertical reach of a column header above a multiline field.
@@ -360,7 +361,12 @@ final class FieldTypingConfig {
   final double labelRepairHeaderReachPt;
 
   /// The production configuration.
-  static const FieldTypingConfig production = FieldTypingConfig();
+  ///
+  /// The multiline label repair is enabled; pass
+  /// `FieldTypingConfig(labelRepairEnabled: false)` to turn it off.
+  static const FieldTypingConfig production = FieldTypingConfig(
+    labelRepairEnabled: true,
+  );
 
   /// Returns this configuration with the typographic thresholds calibrated to
   /// the page's measured [DocumentTypography].

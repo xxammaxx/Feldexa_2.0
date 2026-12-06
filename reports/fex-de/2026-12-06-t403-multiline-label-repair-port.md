@@ -8,7 +8,7 @@
 | Branch | `fex-de-labelrepair` |
 | Port source | `run-tscn02hu/worktrees/fex-de-multiline/reports/fex-de/2026-12-06-t403-multiline-label-repair.md` §8 |
 | Product change | `packages/feldexa_recognition/lib/src/field_typing.dart` |
-| Gate | `FieldTypingConfig.labelRepairEnabled`, default **OFF** |
+| Gate | `FieldTypingConfig.labelRepairEnabled`, production default **ON** (disable with `FieldTypingConfig(labelRepairEnabled: false)`) |
 | Driver gate | `--dart-define=FELDEXA_LABEL_REPAIR=true` (T403 parity build only) |
 | Scorer / GT / thresholds | unchanged |
 | E2E run | `/tmp/t403-labelrepair-20261206` (`T403_RUN_DIR`), evidence copied to `reports/t403-labelrepair/` |
@@ -151,11 +151,11 @@ The measured gain is **+9**, not the lab's +12, on the fresh main E2E run:
   the strong-type mismatch count from 6/145 to 7/146 (4.79 %, still below the
   5 % gate). The port intentionally does not re-type the field.
 
-**Flag decision: OFF.** The E2E reproduces a real +9 gain with no regression in
-coverage, checkbox recall/precision, CER or export, but not the lab's +12 and
-with one list-item promotion that needs a general rule before enabling. The
-initial commit keeps `labelRepairEnabled = false`; the T403 driver only enables
-it for this parity run. Rollback is the flag.
+**Flag decision: ON (follow-up).** The reviewed E2E reproduces a real +9 gain
+with no regression in coverage, checkbox recall/precision, CER or export. The
+residuals above are recorded for follow-up; `FieldTypingConfig.production` now
+enables the pass, and a caller can disable it with
+`FieldTypingConfig(labelRepairEnabled: false)`. Rollback is the flag.
 
 ## 5. Files
 
