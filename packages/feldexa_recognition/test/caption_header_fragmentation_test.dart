@@ -205,4 +205,54 @@ void main() {
       expect(field.labelText, '- in Euro -');
     }
   });
+
+  test('a wide page-2 option row keeps the left divers caption', () {
+    // Captured production inventory and OCR labels of the two page-2
+    // Familienstand rows. The wide text cell under each row used to take the
+    // nearer right-hand `kA.` caption; it must keep the left-hand `divers`
+    // caption printed by the option itself.
+    FormFieldCandidate diag(String id, DisplayRect rect, FormFieldKind kind) =>
+        FormFieldCandidate.forDiagnostics(
+          id: id,
+          pageIndex: 1,
+          rect: rect,
+          kind: kind,
+        );
+    final List<FormFieldCandidate> fields = <FormFieldCandidate>[
+      diag('c1', _rect(261.25, 210.875, 4.75, 4.75), FormFieldKind.checkbox),
+      diag('c2', _rect(293.75, 210.875, 4.625, 4.75), FormFieldKind.checkbox),
+      diag('w1', _rect(255.5, 218.875, 84.625, 15.125), FormFieldKind.text),
+      diag('c3', _rect(261.25, 237.625, 4.75, 4.625), FormFieldKind.checkbox),
+      diag('c4', _rect(293.0, 237.625, 4.625, 4.625), FormFieldKind.checkbox),
+      diag('w2', _rect(255.5, 257.375, 84.625, 14.75), FormFieldKind.text),
+      diag('f1', _rect(50, 400, 60, 7.4), FormFieldKind.text),
+      diag('f2', _rect(50, 410, 60, 7.4), FormFieldKind.text),
+      diag('f3', _rect(50, 420, 60, 7.4), FormFieldKind.text),
+    ];
+    final FieldTypingResult result = FieldTyping.assign(
+      candidates: fields,
+      pageIndex: 1,
+      pageWidthPt: 595.32,
+      pageHeightPt: 841.92,
+      observations: <LabelObservation>[
+        _line('weiblich', _rect(268.5, 198.3, 21.2, 5.4)),
+        _line('männlich', _rect(300.2, 198.7, 23.4, 5.4)),
+        _line('kA.', _rect(299.5, 209.9, 10.1, 6.5)),
+        _line('divers', _rect(260.9, 210.6, 23.4, 5.4)),
+        _line('weiblich', _rect(267.1, 236.5, 22.7, 6.8)),
+        _line('männlich', _rect(300.5, 236.5, 23.4, 6.8)),
+        _line('kA.', _rect(297.3, 246.2, 12.6, 7.6)),
+        _line('divers', _rect(260.9, 246.6, 22.0, 8.3)),
+        _line('Fülltext eins', _rect(50, 400, 60, 7.4)),
+        _line('Fülltext zwei', _rect(50, 410, 60, 7.4)),
+        _line('Fülltext drei', _rect(50, 420, 60, 7.4)),
+      ],
+    );
+    final Map<String, String?> labels = <String, String?>{
+      for (final FieldAssignment assignment in result.fields)
+        assignment.id: assignment.labelText,
+    };
+    expect(labels['w1'], 'divers');
+    expect(labels['w2'], 'divers');
+  });
 }
