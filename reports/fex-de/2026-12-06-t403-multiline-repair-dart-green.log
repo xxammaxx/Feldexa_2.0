@@ -1,0 +1,22 @@
+00:00 +0: loading /home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-labelrepair/packages/feldexa_recognition/test/field_typing_label_repair_test.dart
+00:00 +0: production config enables the repair by default
+00:00 +1: test_local_above_caption_replaces_side_row_label
+00:00 +2: test_short_above_caption_beats_far_column_header
+00:00 +3: test_inline_caption_wins_for_tall_field_over_section_heading
+00:00 +4: test_column_header_above_replaces_below_row_heading
+00:00 +5: test_column_header_not_used_when_current_label_is_a_left_row_label
+00:00 +6: test_unit_annotation_does_not_replace_a_column_cell_label
+00:00 +7: test_unit_annotation_never_owns_a_shared_column_cell
+00:00 +8: test_help_continuation_yields_to_the_shared_column_header
+00:01 +9: test_bulletless_vertical_list_item_is_not_a_caption
+00:01 +10: test_production_bulletless_list_with_wrapped_sibling_is_not_a_caption
+00:01 +11: test_near_supported_caption_is_not_overridden_by_inline_block
+00:01 +12: test_supported_label_is_kept
+00:01 +13: test_list_block_is_not_a_caption
+00:01 +14: test_prose_section_heading_is_not_promoted
+00:01 +15: test_group_heading_is_not_a_caption
+00:01 +16: test_non_multiline_fields_are_not_repaired
+00:01 +17: test_repair_is_idempotent
+00:01 +18: test_raw_label_is_preserved_and_repair_evidence_is_set
+00:01 +19: test_masked_or_low_confidence_inline_block_is_not_promoted
+00:01 +20: All tests passed!

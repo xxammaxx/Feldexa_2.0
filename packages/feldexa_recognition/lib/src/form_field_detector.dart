@@ -388,6 +388,42 @@ final class FormFieldCandidate {
     );
   }
 
+  /// Creates a synthetic candidate for deterministic unit tests.
+  ///
+  /// Production candidates come from [FormFieldDetector.detect]. This
+  /// constructor exists so tests of downstream stages (label typing) can
+  /// address controlled rectangles without a raster mask; it carries no
+  /// detection evidence and is never emitted by the detector.
+  factory FormFieldCandidate.synthetic({
+    required String id,
+    required DisplayRect rect,
+    int pageIndex = 0,
+    FormFieldKind kind = FormFieldKind.text,
+    double pageWidthPt = 595.28,
+    double pageHeightPt = 841.89,
+  }) {
+    return FormFieldCandidate._(
+      id: id,
+      pageIndex: pageIndex,
+      rect: rect,
+      normalizedRect: DisplayRect(
+        x: rect.x / pageWidthPt,
+        y: rect.y / pageHeightPt,
+        width: rect.width / pageWidthPt,
+        height: rect.height / pageHeightPt,
+      ),
+      kind: kind,
+      evidence: FormFieldCandidateEvidence.structural,
+      confidence: 1,
+      uncertain: false,
+      fillRatio: 1,
+      inkFraction: 0,
+      componentAreaPx: 0,
+      collapsedDuplicateCount: 1,
+      surface: FieldSurface.unknown,
+    );
+  }
+
   /// Stable id `f_p<page>_<ordinal>` in deterministic reading order.
   final String id;
 
