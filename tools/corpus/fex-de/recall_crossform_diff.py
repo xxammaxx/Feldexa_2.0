@@ -230,12 +230,14 @@ def to_display(
 ) -> dict[str, Any]:
     sx = geometry["width"] / pdf_page["width"] if pdf_page["width"] else 1.0
     sy = geometry["height"] / pdf_page["height"] if pdf_page["height"] else 1.0
+    # pdftotext -bbox already emits page-display coordinates with a top-left
+    # origin, the same frame as the run rectangles; only scale them.
     return {
         "text": word["text"],
         "x0": word["x0"] * sx,
         "x1": word["x1"] * sx,
-        "y0": geometry["height"] - word["y1"] * sy,
-        "y1": geometry["height"] - word["y0"] * sy,
+        "y0": word["y0"] * sy,
+        "y1": word["y1"] * sy,
     }
 
 
@@ -261,32 +263,84 @@ def words_inside(words: list[dict[str, Any]], band: dict[str, float]) -> list[st
     return result
 
 
+def caption_lines(
+    words: list[dict[str, Any]], band: dict[str, float]
+) -> list[dict[str, Any]]:
+    """Text lines above or below the band that horizontally overlap it."""
+    above = []
+    below = []
+    for word in words:
+        overlap = min(right(band), word["x1"]) - max(band["x"], word["x0"])
+        if overlap <= 2.0:
+            continue
+        # An in-cell caption may touch or slightly overlap the writing band.
+        gap_above = band["y"] - word["y1"]
+        if -4.0 <= gap_above <= 40.0:
+            above.append((gap_above, word))
+        gap_below = word["y0"] - bottom(band)
+        if -4.0 <= gap_below <= 40.0:
+            below.append((gap_below, word))
+
+    lines: list[dict[str, Any]] = []
+    for side, candidates in (("above", above), ("below", below)):
+        candidates.sort(key=lambda item: (item[0], item[1]["x0"]))
+        index = 0
+        while index < len(candidates):
+            gap, first = candidates[index]
+            group = [first]
+            index += 1
+            while index < len(candidates):
+                next_gap, word = candidates[index]
+                if abs(next_gap - gap) > 3.0:
+                    break
+                group.append(word)
+                index += 1
+            group.sort(key=lambda word: word["x0"])
+            lines.append(
+                {
+                    "side": side,
+                    "gap": gap,
+                    "text": " ".join(word["text"] for word in group),
+                    "words": group,
+                }
+            )
+    return lines
+
+
 def nearest_caption(
     words: list[dict[str, Any]], band: dict[str, float]
-) -> tuple[str, float] | None:
-    """Nearest text line above the band that horizontally overlaps it."""
-    candidates = []
-    for word in words:
-        gap = band["y"] - word["y1"]
-        if gap < -1.0 or gap > 40.0:
-            continue
-        overlap = min(right(band), word["x1"]) - max(band["x"], word["x0"])
-        if overlap <= 0.15 * band["width"]:
-            continue
-        candidates.append((gap, word))
-    if not candidates:
+) -> tuple[str, float, str] | None:
+    lines = caption_lines(words, band)
+    if not lines:
         return None
+    nearest = min(lines, key=lambda line: line["gap"])
+    return nearest["text"], nearest["gap"], nearest["side"]
 
-    # Join words of the nearest line (same y band) into one caption.
-    candidates.sort(key=lambda item: (item[0], item[1]["x0"]))
-    best_gap = candidates[0][0]
-    line = [
-        word
-        for gap, word in candidates
-        if abs(gap - best_gap) <= 3.0
-    ]
-    line.sort(key=lambda word: word["x0"])
-    return " ".join(word["text"] for word in line), best_gap
+
+def label_is_local(
+    label: str, words: list[dict[str, Any]], band: dict[str, float]
+) -> bool:
+    """Whether the label text appears in a nearby caption line or word."""
+    if not label.strip():
+        return False
+    for line in caption_lines(words, band):
+        if token_overlap(label, line["text"]) >= 0.5:
+            return True
+    # Inline labels (left/right of the band) are single words in this text
+    # layer; require vertical overlap so a distant row cannot lend its text.
+    for word in words:
+        vertical = min(bottom(band), word["y1"]) - max(band["y"], word["y0"])
+        smaller = min(band["height"], word["y1"] - word["y0"])
+        if smaller <= 0 or vertical / smaller < 0.5:
+            continue
+        horizontal_gap = max(
+            word["x0"] - right(band), band["x"] - word["x1"], 0.0
+        )
+        if horizontal_gap > 60.0:
+            continue
+        if token_overlap(label, word["text"]) >= 0.5:
+            return True
+    return False
 
 
 def structural_flags(
@@ -357,7 +411,9 @@ def structural_flags(
     inside: list[str] = []
     caption: str | None = None
     caption_gap: float | None = None
+    caption_side: str | None = None
     label_overlap: float | None = None
+    label_local: bool | None = None
     if words is not None:
         inside = words_inside(words, rect)
         significant = [
@@ -369,15 +425,11 @@ def structural_flags(
             flags.append("printed-text-inside")
         nearest = nearest_caption(words, rect)
         if nearest is not None:
-            caption, caption_gap = nearest
+            caption, caption_gap, caption_side = nearest
             label_overlap = round(token_overlap(label, caption), 3)
-            if label and label_overlap < 0.5:
-                flags.append("label-not-in-nearest-caption")
-        elif label:
-            # The label may be inherited (IBAN/BIC header) or borrowed; record
-            # the absence instead of inventing a caption.
-            flags.append("no-caption-above")
-            label_overlap = 0.0
+        label_local = label_is_local(label, words, rect) if label else False
+        if label and not label_local:
+            flags.append("label-not-local")
     return {
         "flags": flags,
         "duplicates": duplicates,
@@ -385,7 +437,9 @@ def structural_flags(
         "printedTextInside": inside,
         "nearestCaption": caption,
         "nearestCaptionGapPt": None if caption_gap is None else round(caption_gap, 2),
+        "nearestCaptionSide": caption_side,
         "labelTokenOverlapWithCaption": label_overlap,
+        "labelLocal": label_local,
     }
 
 

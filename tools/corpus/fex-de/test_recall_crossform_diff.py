@@ -193,7 +193,21 @@ class CompareTests(unittest.TestCase):
 
         borrowed = suggestion("s_p0_0002", 0, 10, 100, 100, 12, label="Geburtsdatum")
         assessed_borrowed = diff.structural_flags(borrowed, [borrowed], baseline, words)
-        self.assertIn("label-not-in-nearest-caption", assessed_borrowed["flags"])
+        self.assertIn("label-not-local", assessed_borrowed["flags"])
+
+        below_words = [
+            {"text": "Foerderungsnummer", "x0": 10, "x1": 90, "y0": 120, "y1": 126},
+            {"text": "(falls", "x0": 92, "x1": 110, "y0": 120, "y1": 126},
+            {"text": "vorhanden)", "x0": 112, "x1": 150, "y0": 120, "y1": 126},
+        ]
+        below = suggestion(
+            "s_p0_0002", 0, 10, 100, 100, 12,
+            label="Foerderungsnummer (falls vorhanden)",
+        )
+        assessed_below = diff.structural_flags(below, [below], baseline, below_words)
+        self.assertTrue(assessed_below["labelLocal"])
+        self.assertNotIn("label-not-local", assessed_below["flags"])
+        self.assertEqual(assessed_below["nearestCaptionSide"], "below")
 
 
 def gt_field(field_id: str, page: int, x: float, y: float, width: float, height: float, field_type: str = "text", label: str | None = None) -> dict:
