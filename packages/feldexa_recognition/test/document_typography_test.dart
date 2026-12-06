@@ -38,4 +38,18 @@ void main() {
     expect(again.lineHeightPt, typography.lineHeightPt);
     expect(again.charAdvancePt, typography.charAdvancePt);
   });
+
+  test('the body median is independent of observation order', () {
+    LabelObservation line(double height, double y) => LabelObservation(
+      text: 'Zeile',
+      rect: DisplayRect(x: 10, y: y, width: 30, height: height),
+      ocrConfidence: 0.95,
+    );
+    final DocumentTypography typography = DocumentTypography.estimate(
+      <LabelObservation>[line(6, 10), line(10, 20), line(7, 30), line(9, 40)],
+    );
+    expect(typography.isMeasured, isTrue);
+    // Sorted body heights are 6, 7, 9, 10; the even median is 8.
+    expect(typography.lineHeightPt, 8);
+  });
 }

@@ -110,6 +110,7 @@ import 'package:feldexa_recognition/src/raster.dart';
 import 'package:feldexa_recognition/src/suggestion_schema.dart';
 import 'package:feldexa_recognition/src/text_mask.dart';
 
+import 'ocr_label_debug.dart';
 import 'raster_page_stage.dart';
 import 'raster_page_stage_runner.dart';
 
@@ -502,11 +503,13 @@ abstract final class AnalyzeDocument {
       }
 
       final int ocrStart = clock.elapsedMilliseconds;
+      final RasterImage ocrImage = _ocrImage(textMask, rendered.evidence);
       final _OcrStage ocr = await _runOcr(
         port: request.ocrPort,
-        image: _ocrImage(textMask, rendered.evidence),
+        image: ocrImage,
         page: page,
       );
+      _emitDebugOcrLabels(page.pageIndex, ocr, ocrImage, detection.fields);
       ocrMs = _elapsed(clock, ocrStart);
 
       if (watch.requested ||
@@ -747,6 +750,33 @@ abstract final class AnalyzeDocument {
       // recoverable and continues geometry-only with the §3.3 penalty.
       return const _OcrStage(labels: <LabelObservation>[], ocrUsed: false);
     }
+  }
+
+  /// Hands one page's production OCR observations to an installed debug sink.
+  ///
+  /// The sink is null in every normal run, so this returns before building the
+  /// payload. It never feeds a suggestion, an envelope or the export.
+  static void _emitDebugOcrLabels(
+    int pageIndex,
+    _OcrStage stage,
+    RasterImage image,
+    List<FormFieldCandidate> candidates,
+  ) {
+    final DebugOcrLabelSink? sink = debugOcrLabelSink;
+    if (sink == null) {
+      return;
+    }
+    sink(
+      buildDebugOcrLabels(
+        pageIndex: pageIndex,
+        ocrUsed: stage.ocrUsed,
+        labels: stage.labels,
+        candidates: candidates,
+        ocrInputBytes: image.bytes,
+        ocrInputWidth: image.width,
+        ocrInputHeight: image.height,
+      ),
+    );
   }
 
   static List<LabelObservation> _labelsFromBlocks(

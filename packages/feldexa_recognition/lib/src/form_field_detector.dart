@@ -353,6 +353,41 @@ final class FormFieldCandidate {
     required this.surface,
   });
 
+  /// Diagnostic reconstruction of one candidate from a serialized report.
+  ///
+  /// Lab and test replay tools use it to run [FieldTyping] over a captured
+  /// production inventory without a raster. Production always builds
+  /// candidates through [FormFieldDetector]; [FieldTyping] reads only the id,
+  /// page index, kind and rect, so the mask-relative fields take neutral
+  /// defaults.
+  factory FormFieldCandidate.forDiagnostics({
+    required String id,
+    required int pageIndex,
+    required DisplayRect rect,
+    required FormFieldKind kind,
+    FormFieldCandidateEvidence evidence = FormFieldCandidateEvidence.structural,
+    double confidence = 0.9,
+    bool uncertain = false,
+    int componentAreaPx = 1,
+    FieldSurface surface = FieldSurface.gridCell,
+  }) {
+    return FormFieldCandidate._(
+      id: id,
+      pageIndex: pageIndex,
+      rect: rect,
+      normalizedRect: rect,
+      kind: kind,
+      evidence: evidence,
+      confidence: confidence,
+      uncertain: uncertain,
+      fillRatio: 1,
+      inkFraction: 0,
+      componentAreaPx: componentAreaPx,
+      collapsedDuplicateCount: 0,
+      surface: surface,
+    );
+  }
+
   /// Creates a synthetic candidate for deterministic unit tests.
   ///
   /// Production candidates come from [FormFieldDetector.detect]. This
@@ -386,6 +421,8 @@ final class FormFieldCandidate {
       componentAreaPx: 0,
       collapsedDuplicateCount: 1,
       surface: FieldSurface.unknown,
+    );
+  }
     );
   }
 
