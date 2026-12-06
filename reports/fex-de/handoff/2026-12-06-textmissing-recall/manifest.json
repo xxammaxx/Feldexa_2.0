@@ -79,5 +79,12 @@
   "v2 and v3 metrics are separate series.",
   "90% label-accuracy gate unchanged.",
   "Graph solver remains disabled."
- ]
+ ],
+ "headCommit": "0f64206",
+ "addendum": {
+  "path": "reports/fex-de/handoff/2026-12-06-textmissing-recall/ADDENDUM.md"
+ },
+ "ocrWordEvidence": "control ML Kit sees the full page-4 Euro header; production analysis loses it",
+ "captionFixProductEffect": "neutral on T403 (0 label diffs)",
+ "e2eStages": "TEST 0, SCORING 1/LABEL_GATE FAIL, PLACEMENT PROVEN, EXPORT_VALUES PASS, STATIC_GATES PASS"
 }
