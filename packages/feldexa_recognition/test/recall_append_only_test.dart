@@ -218,4 +218,94 @@ void main() {
     expect(suggestions, hasLength(1));
     expect(suggestions.single['labelText'], isNull);
   });
+
+  test(
+    'an untrusted reconstructed band cannot borrow an unrelated global caption',
+    () {
+      // A lone unit annotation (`Euro`) is a trustworthy reconstruction band
+      // but not a field caption. The global ownership pass would happily label
+      // it with the nearby instruction; the no-caption rule must suppress it.
+      final FormFieldCandidate unit = _reconstructed(
+        id: 'r_p0_0001',
+        rect: DisplayRect(x: 150, y: 150, width: 200, height: 18),
+        captionText: 'Euro',
+        captionRole: 'unit',
+      );
+      final List<LabelObservation> observations = <LabelObservation>[
+        _label(
+          'Zukünftiges monatliches Einkommen in Euro',
+          DisplayRect(x: 150, y: 130, width: 200, height: 12),
+        ),
+      ];
+      final FieldTypingResult typing = _assign(<FormFieldCandidate>[
+        unit,
+      ], observations);
+      expect(typing.fields.single.labelText, isNull);
+      expect(typing.fields.single.proposedType, isNull);
+      expect(
+        FieldAssembly.assemble(
+          pageIndex: 0,
+          candidates: <FormFieldCandidate>[unit],
+          typing: typing,
+          ocrUsed: true,
+          pageContrastLow: false,
+        ),
+        isEmpty,
+      );
+    },
+  );
+
+  test(
+    'a tall single-line table cell stays text, a true multiline is multiline',
+    () {
+      // A household name cell is tall but has a single-line table_cell surface.
+      final FormFieldCandidate household = _reconstructed(
+        id: 'r_p0_0001',
+        rect: DisplayRect(x: 59.4, y: 268.5, width: 93.6, height: 36.4),
+        captionText: 'Haushaltsmitglied (Name, Vorname)',
+        surface: 'table_cell',
+      );
+      final FieldAssignment householdAssignment = _assign(<FormFieldCandidate>[
+        household,
+      ], const <LabelObservation>[]).fields.single;
+      expect(householdAssignment.proposedType, 'text');
+
+      final FormFieldCandidate address = _reconstructed(
+        id: 'r_p0_0002',
+        rect: DisplayRect(x: 59.4, y: 129.0, width: 243.0, height: 96.8),
+        captionText: 'Anschrift der Wohngeldbehörde',
+        surface: 'multiline',
+      );
+      final FieldAssignment addressAssignment = _assign(<FormFieldCandidate>[
+        address,
+      ], const <LabelObservation>[]).fields.single;
+      expect(addressAssignment.proposedType, 'multiline');
+    },
+  );
+
+  test('the caption question word decides date, text and amount types', () {
+    String typeOf(String caption) {
+      final FormFieldCandidate candidate = _reconstructed(
+        id: 'r_p0_0001',
+        rect: DisplayRect(x: 59.4, y: 340.0, width: 200.0, height: 16.0),
+        captionText: caption,
+      );
+      return _assign(<FormFieldCandidate>[
+        candidate,
+      ], const <LabelObservation>[]).fields.single.proposedType!;
+    }
+
+    expect(typeOf('Wenn ja, wann? (voraussichtlich)'), 'date');
+    expect(typeOf('Wenn ja, wer? (Name, Vorname, Geburtsdatum)'), 'text');
+    expect(typeOf('Ort, Datum'), 'date');
+    expect(typeOf('Ab wann?'), 'date');
+    expect(
+      typeOf(
+        'Wie hoch ist das monatliche Entgelt, das Sie für die '
+        'Untervermietung oder das Mitbewohnen erhalten?',
+      ),
+      'number',
+    );
+    expect(typeOf('In welcher Höhe? (Angabe in Euro)'), 'number');
+  });
 }

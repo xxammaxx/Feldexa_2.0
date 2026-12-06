@@ -846,7 +846,6 @@ final class FieldTyping {
             ),
             index < repairs.length ? repairs[index] : null,
           ),
-          singleLineMedianHeightPt: singleLineMedianHeightPt,
         ),
     ];
 
@@ -3690,18 +3689,23 @@ final class FieldTyping {
   static FieldAssignment _buildTypedAssignment({
     required FormFieldCandidate candidate,
     required FieldAssignment base,
-    required double? singleLineMedianHeightPt,
   }) {
     final ReconstructionCandidateEvidence? evidence = candidate.reconstruction;
     if (evidence != null) {
       final FieldAssignment? local = _reconstructedAssignment(
         candidate,
         evidence,
-        singleLineMedianHeightPt: singleLineMedianHeightPt,
       );
       if (local != null) {
         return local;
       }
+      // The reconstruction's caption is the only admissible label evidence for
+      // an appended band. When the role gate did not produce a trustworthy
+      // caption, the global ownership pass must not lend this band an
+      // unrelated distant caption. Return the null-label assignment; assembly
+      // suppresses a reconstructed candidate without a label (the no-caption
+      // rule). Original detector candidates never take this path.
+      return _untypedAssignment(candidate);
     }
     return base;
   }
@@ -3713,9 +3717,8 @@ final class FieldTyping {
   /// candidate, observation or threshold is changed.
   static FieldAssignment? _reconstructedAssignment(
     FormFieldCandidate candidate,
-    ReconstructionCandidateEvidence evidence, {
-    required double? singleLineMedianHeightPt,
-  }) {
+    ReconstructionCandidateEvidence evidence,
+  ) {
     final String? caption = evidence.captionText?.trim();
     if (caption == null || caption.isEmpty) {
       return null;
@@ -3726,9 +3729,13 @@ final class FieldTyping {
     )) {
       return null;
     }
-    final bool multilineGeometry =
-        evidence.surface == 'multiline' ||
-        _isMultilineGeometry(candidate.rect, singleLineMedianHeightPt);
+    // The reconstruction's own surface is the measured writing geometry: a
+    // `multiline` cell is a multi-line writing area, a `table_cell` is a
+    // single-line cell. The page-wide >=2.2-line geometry test is a detector
+    // heuristic; on an appended band it would turn a tall single-line table
+    // cell (name, IBAN, household row) into a multiline field. Use only the
+    // reconstructed surface here.
+    final bool multilineGeometry = evidence.surface == 'multiline';
     final bool measurementValue = _isMeasurementValue(
       labelText: caption,
       multilineGeometry: multilineGeometry,
@@ -3739,13 +3746,18 @@ final class FieldTyping {
       multilineGeometry: multilineGeometry,
       measurementValue: measurementValue,
     );
+    // The caption names the value; use its own words over the keyword class.
+    // A `wer` enumeration that happens to list a date noun remains a text line
+    // (`wer? (Name, ..., Geburtsdatum)`), a `wann` question or a date noun is a
+    // date even with a trailing qualifier, and an amount noun or currency unit
+    // is numeric.
     String proposedType = semantics.type;
-    if (semantics.keywordType == null) {
-      if (_isDateCaption(caption)) {
-        proposedType = 'date';
-      } else if (_isCurrencyValueCaption(caption)) {
-        proposedType = 'number';
-      }
+    if (_isTextDateCaption(caption)) {
+      proposedType = 'text';
+    } else if (_isDateCaption(caption)) {
+      proposedType = 'date';
+    } else if (_isAmountCaption(caption)) {
+      proposedType = 'number';
     }
     final List<String> cues = <String>[
       ..._alignmentCues(FieldLabelPosition.above),
@@ -3793,57 +3805,110 @@ final class FieldTyping {
     return letters >= 2;
   }
 
-  /// A date caption (`Sterbedatum`, `Einzugsdatum`, or a bare date question).
-  static bool _isDateCaption(String text) {
-    final String normalized = _normalizeForMatching(text)
-        .replaceAll(RegExp(r'[^a-z0-9 ]+'), ' ')
-        .replaceAll(RegExp(r'\s+'), ' ')
-        .trim();
-    if (normalized.contains('datum') || normalized.contains('geburtstag')) {
-      return true;
+  /// Question words that ask for a date.
+  static const Set<String> _dateQuestionWords = <String>{'wann'};
+
+  /// Question words that ask for a person, place or thing before any later
+  /// date noun. A caption led by one of these is a text line even when it
+  /// lists a date (`wer? (Name, ..., Geburtsdatum)`).
+  static const Set<String> _nonDateQuestionWords = <String>{
+    'wer',
+    'wen',
+    'wem',
+    'wo',
+    'was',
+    'wie',
+    'welche',
+    'welcher',
+    'welches',
+    'wohin',
+    'woher',
+    'warum',
+    'wieso',
+    'weshalb',
+  };
+
+  /// Tokens that name an amount or quantity value.
+  static const Set<String> _amountCues = <String>{
+    'betrag',
+    'summe',
+    'hoehe',
+    'hoch',
+    'miete',
+    'zahl',
+    'anzahl',
+    'brutto',
+    'netto',
+    'insgesamt',
+    'monatlich',
+    'jaehrlich',
+    'euro',
+    'eur',
+    'cent',
+  };
+
+  /// A caption that names a date word but asks for a person
+  /// (`wer? (Name, Vorname, Geburtsdatum)`). The date noun is an enumeration
+  /// of what identifies the named person, not the value of this field.
+  static bool _isTextDateCaption(String text) {
+    final List<String> tokens = _captionTokens(text);
+    final String normalized = tokens.join(' ');
+    final bool namesDate =
+        normalized.contains('datum') || normalized.contains('geburtstag');
+    if (!namesDate) {
+      return false;
     }
-    return normalized == 'wann' ||
-        normalized == 'ab wann' ||
-        normalized == 'seit wann';
+    final Set<String> set = tokens.toSet();
+    return set.contains('wer') || set.contains('wen') || set.contains('wem');
   }
 
-  /// Value nouns that make a currency caption numeric.
-  static bool _isCurrencyValueNoun(String token) {
-    return token == 'betrag' ||
-        token == 'summe' ||
-        token == 'hoehe' ||
-        token == 'miete' ||
-        token == 'zahl' ||
-        token == 'anzahl' ||
-        token.endsWith('einkommen') ||
-        token.endsWith('zahlung') ||
-        token.endsWith('betrag') ||
-        token.endsWith('summe') ||
-        token.endsWith('miete');
+  /// A date caption (`Sterbedatum`, `Einzugsdatum`, or a date question).
+  ///
+  /// The caption's own question word decides: a `wann` question is a date even
+  /// with a qualifier, and a caption led by a person/place question is not.
+  static bool _isDateCaption(String text) {
+    if (_isTextDateCaption(text)) {
+      return false;
+    }
+    final List<String> tokens = _captionTokens(text);
+    for (final String token in tokens) {
+      if (_dateQuestionWords.contains(token)) {
+        return true;
+      }
+      if (_nonDateQuestionWords.contains(token)) {
+        break;
+      }
+    }
+    final String normalized = tokens.join(' ');
+    return normalized.contains('datum') || normalized.contains('geburtstag');
   }
 
-  /// A value caption that names a currency unit and a value noun
-  /// (`Zukünftiges monatliches Einkommen in Euro`).
-  static bool _isCurrencyValueCaption(String text) {
-    final List<String> tokens = _normalizeForMatching(text)
+  /// An amount caption (`Betrag`, `Höhe`, `monatlich`, `Euro`, `Brutto`,
+  /// `Summe`, `insgesamt`), including the value-noun compounds.
+  static bool _isAmountCaption(String text) {
+    for (final String token in _captionTokens(text)) {
+      if (_amountCues.contains(token)) {
+        return true;
+      }
+      if (token.endsWith('betrag') ||
+          token.endsWith('summe') ||
+          token.endsWith('miete') ||
+          token.endsWith('einkommen') ||
+          token.endsWith('entgelt') ||
+          token.endsWith('zahlung')) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /// Lowercase word tokens of a caption with punctuation and umlauts folded.
+  static List<String> _captionTokens(String text) {
+    return _normalizeForMatching(text)
         .replaceAll(RegExp(r'[^a-z0-9€ ]+'), ' ')
         .split(RegExp(r'\s+'))
         .where((String token) => token.isNotEmpty)
         .toList(growable: false);
-    bool unit = false;
-    bool value = false;
-    for (final String token in tokens) {
-      if (token == 'euro' ||
-          token == 'eur' ||
-          token == 'cent' ||
-          token == '€') {
-        unit = true;
-      }
-      if (_isCurrencyValueNoun(token)) {
-        value = true;
-      }
-    }
-    return unit && value;
   }
 
   // -- multiline label repair (FEX-DE label repair port) ------------------
