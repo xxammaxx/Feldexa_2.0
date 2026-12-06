@@ -49,13 +49,13 @@ import 'package:feldexa_recognition/src/text_mask.dart';
 /// worker calls, so the bound applies to each phase.
 const Duration defaultPageAnalysisDeadline = Duration(seconds: 10);
 
-/// Compile-time gate for the multiline label repair pass.
+/// Compile-time override for the multiline label repair pass.
 ///
-/// Production constructs [FieldTypingConfig.production] with the repair off;
-/// the T403 driver enables the pass with
-/// `--dart-define=FELDEXA_LABEL_REPAIR=true` for the parity run, and this const
-/// selects an explicit repair-enabled config for that build. Both branches are
-/// live: the compile-time default is false.
+/// [FieldTypingConfig.production] already enables the repair, so this const no
+/// longer changes the default behaviour. The T403 driver still sets
+/// `--dart-define=FELDEXA_LABEL_REPAIR=true` for an explicit parity build,
+/// which selects the same repair-enabled config and keeps the parity procedure
+/// working if the production default is ever turned off again.
 const bool activeLabelRepair = bool.fromEnvironment('FELDEXA_LABEL_REPAIR');
 
 /// Which deterministic phase a [RasterPageStageTask] carries.
