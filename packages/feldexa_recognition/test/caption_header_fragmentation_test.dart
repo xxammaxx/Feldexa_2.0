@@ -206,11 +206,14 @@ void main() {
     }
   });
 
-  test('a wide page-2 option row keeps the left divers caption', () {
+  test('a wide option row keeps the left option caption', () {
     // Captured production inventory and OCR labels of the two page-2
-    // Familienstand rows. The wide text cell under each row used to take the
-    // nearer right-hand `kA.` caption; it must keep the left-hand `divers`
-    // caption printed by the option itself.
+    // Familienstand rows. A wide text cell under an option row must keep the
+    // left-hand option caption (`divers`), not the nearer right-hand `kA.`.
+    // This is a general option-row guard: the pre-final build without the
+    // lone-abbreviation heading guard assigned `kA.` here (RED), while both
+    // 9d7eb03 and this tree assign `divers` (GREEN). It does not claim a
+    // 9d7eb03 regression, which the captured full-document replay disproves.
     FormFieldCandidate diag(String id, DisplayRect rect, FormFieldKind kind) =>
         FormFieldCandidate.forDiagnostics(
           id: id,
