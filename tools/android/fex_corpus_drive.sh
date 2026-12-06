@@ -111,6 +111,15 @@ record_exit() {
   record "exit=$code cmd=$*"
 }
 
+# Optional compile-time recall reconstruction flag. Empty means the production
+# default (ON); only the explicit 0|1 build flag is forwarded so the evidence
+# records exactly which path ran. `=0` is the explicit disable path.
+RECALL_RECONSTRUCTION="${FEX_DE_RECALL_RECONSTRUCTION:-}"
+case "$RECALL_RECONSTRUCTION" in
+  ''|'0'|'1') ;;
+  *) fail "FEX_DE_RECALL_RECONSTRUCTION must be 0 or 1, got '$RECALL_RECONSTRUCTION'" ;;
+esac
+
 # Normalize the device staging directory and reject anything the later
 # `rm -rf` must never receive: relative paths, `..`/`.` components, `//`,
 # the root itself, or characters outside the safe set. Prints the normalized
@@ -343,6 +352,7 @@ write_failure_evidence() {
   TEST_STARTED="$TEST_STARTED" \
   STAGING="$STAGING" \
   TEST_EXIT="${TEST_EXIT:-}" \
+  RECALL_RECONSTRUCTION="${RECALL_RECONSTRUCTION:-}" \
   DRIVER="$ROOT/tools/android/fex_corpus_drive.sh" \
   GIT_HEAD_FAIL="$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || true)" \
   GIT_BRANCH_FAIL="$(git -C "$ROOT" rev-parse --abbrev-ref HEAD 2>/dev/null || true)" \
@@ -425,6 +435,10 @@ record = {
     "branch": env.get("GIT_BRANCH_FAIL", ""),
     "head": env.get("GIT_HEAD_FAIL", ""),
     "deviceDirectory": env.get("STAGING", ""),
+    "dartDefines": {
+        "FEX_DE_RECALL_RECONSTRUCTION": env.get("RECALL_RECONSTRUCTION", "")
+        or "default-on",
+    },
     "failure": {
         "exitCode": int(status) if status.isdigit() else None,
         "message": env.get("FAILURE_MESSAGE", ""),
@@ -645,6 +659,7 @@ cd "$ROOT"
 PUB_EXIT=$?
 record_exit "$PUB_EXIT" "flutter pub get --offline --directory $APP"
 [[ "$PUB_EXIT" -eq 0 ]] || fail "flutter pub get --offline failed (see $PUB_LOG)"
+record "RECALL_RECONSTRUCTION:${RECALL_RECONSTRUCTION:-default-on}"
 
 rm -f "$TEST_EXIT_FILE" "$TEST_PID_FILE"
 # Run the test in its own session (setsid) and pass the staging directory it
@@ -653,13 +668,14 @@ rm -f "$TEST_EXIT_FILE" "$TEST_PID_FILE"
 # fork, so `$!` is not reliably the session leader whose group we later kill.
 TEST_WRAPPER=(
   bash -c '
-    pid_file=$1 app=$2 flutter=$3 test_file=$4 serial=$5 device_dir=$6 log=$7 exit_file=$8
+    pid_file=$1 app=$2 flutter=$3 test_file=$4 serial=$5 device_dir=$6 log=$7 exit_file=$8 recall=$9
     printf "%s" "$$" >"$pid_file"
     cd "$app" || exit 1
-    "$flutter" test --no-pub "$test_file" -d "$serial" \
-      "--dart-define=FEX_CORPUS_DEVICE_DIR=$device_dir" >"$log" 2>&1
+    defines=("--dart-define=FEX_CORPUS_DEVICE_DIR=$device_dir")
+    [[ -n "$recall" ]] && defines+=("--dart-define=FEX_DE_RECALL_RECONSTRUCTION=$recall")
+    "$flutter" test --no-pub "$test_file" -d "$serial" "${defines[@]}" >"$log" 2>&1
     printf "%s\n" "$?" >"$exit_file"
-  ' _ "$TEST_PID_FILE" "$APP" "$FLUTTER" "$TEST_FILE" "$SERIAL" "$STAGING" "$LOG" "$TEST_EXIT_FILE"
+  ' _ "$TEST_PID_FILE" "$APP" "$FLUTTER" "$TEST_FILE" "$SERIAL" "$STAGING" "$LOG" "$TEST_EXIT_FILE" "$RECALL_RECONSTRUCTION"
 )
 if command -v setsid >/dev/null 2>&1; then
   setsid "${TEST_WRAPPER[@]}" &
@@ -765,7 +781,9 @@ wait "$TEST_PID" 2>/dev/null || true
 TEST_PID=""
 TEST_EXIT="255"
 [[ -f "$TEST_EXIT_FILE" ]] && TEST_EXIT="$(cat "$TEST_EXIT_FILE")"
-record_exit "$TEST_EXIT" "flutter test --no-pub $TEST_FILE -d $SERIAL --dart-define=FEX_CORPUS_DEVICE_DIR=$STAGING"
+RECORDED_RECALL_DEFINE=""
+[[ -n "$RECALL_RECONSTRUCTION" ]] && RECORDED_RECALL_DEFINE=" --dart-define=FEX_DE_RECALL_RECONSTRUCTION=$RECALL_RECONSTRUCTION"
+record_exit "$TEST_EXIT" "flutter test --no-pub $TEST_FILE -d $SERIAL --dart-define=FEX_CORPUS_DEVICE_DIR=$STAGING$RECORDED_RECALL_DEFINE"
 
 # Pull any record whose marker raced the test exit; run-as works while the app
 # is installed, so a completed record is still recoverable.
@@ -837,6 +855,7 @@ MANIFEST="$MANIFEST" \
 CORPUS_ROOT="$CORPUS_ROOT" \
 TEST_FILE="$TEST_FILE" \
 TEST_EXIT="$TEST_EXIT" \
+RECALL_RECONSTRUCTION="$RECALL_RECONSTRUCTION" \
 GIT_HEAD="$GIT_HEAD" \
 GIT_TREE="$GIT_TREE" \
 GIT_BRANCH="$GIT_BRANCH" \
@@ -904,6 +923,10 @@ inputs = {
     "test": {
         "file": env["TEST_FILE"],
         "exitCode": int(env["TEST_EXIT"]) if env["TEST_EXIT"].isdigit() else None,
+        "dartDefines": {
+            "FEX_DE_RECALL_RECONSTRUCTION": env["RECALL_RECONSTRUCTION"]
+            or "default-on",
+        },
     },
     "driver": {
         "path": env["DRIVER"],

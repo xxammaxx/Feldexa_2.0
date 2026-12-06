@@ -61,6 +61,8 @@ final class RecallReconstructionConfig {
     this.instructionMinWords = 8,
     this.instructionMinChars = 90,
     this.tallBandLineRatio = 8.0,
+    this.captionSpanGapRatio = 1.5,
+    this.captionSpanMinGapPt = 6.0,
     this.checkboxMinSidePt = 4,
     this.checkboxMaxSidePt = 14,
     this.checkboxMaxAspect = 1.35,
@@ -139,6 +141,13 @@ final class RecallReconstructionConfig {
   /// Band-height / median-line-height ratio of a single-word header that is a
   /// box or column label, not a field caption.
   final double tallBandLineRatio;
+
+  /// Word-gap / line-height ratio at or above which one OCR caption line is
+  /// split into side-by-side caption spans.
+  final double captionSpanGapRatio;
+
+  /// Smallest absolute word gap, in points, that splits caption spans.
+  final double captionSpanMinGapPt;
 
   /// Smallest nominal drawn side of an option square, in points.
   final double checkboxMinSidePt;
@@ -756,7 +765,13 @@ abstract final class FieldRecallReconstruction {
         bandLineRatio: null,
       );
     }
-    final String role = _classifyTextRole(block.text, config);
+    final String captionText = _captionSpanText(
+      block,
+      band.rect,
+      labels,
+      config,
+    );
+    final String role = _classifyTextRole(captionText, config);
     final double lineHeight = block.medianLineHeight;
     final double ratio = lineHeight > 0 ? band.rect.height / lineHeight : 0;
     final String blockId = 'ocr_${pageIndex}_${block.anchorIndex}';
@@ -766,19 +781,19 @@ abstract final class FieldRecallReconstruction {
         reason: 'unit-evidence',
         role: role,
         blockId: blockId,
-        blockText: block.text,
+        blockText: captionText,
         bandLineRatio: _round2(ratio),
       );
     }
     if (role == 'header' &&
-        _wordCount(block.text) <= 1 &&
+        _wordCount(captionText) <= 1 &&
         ratio >= config.tallBandLineRatio) {
       return _RoleDecision(
         accepted: false,
         reason: 'single-word-header-over-tall-band',
         role: role,
         blockId: blockId,
-        blockText: block.text,
+        blockText: captionText,
         bandLineRatio: _round2(ratio),
       );
     }
@@ -787,9 +802,106 @@ abstract final class FieldRecallReconstruction {
       reason: role,
       role: role,
       blockId: blockId,
-      blockText: block.text,
+      blockText: captionText,
       bandLineRatio: _round2(ratio),
     );
+  }
+
+  /// Selects the caption span that belongs to [band].
+  ///
+  /// ML Kit sometimes joins two side-by-side printed captions into one OCR
+  /// line. The line box then spans both columns, and the joined text would
+  /// label one column's band with the other column's caption. A single-line
+  /// caption block is split at word gaps that are large relative to the
+  /// measured line height; the span with the largest horizontal overlap with
+  /// the writing band is the band's own caption. Multi-line blocks are left
+  /// unchanged because their lines can wrap within one caption column.
+  static String _captionSpanText(
+    CaptionBlock block,
+    DisplayRect band,
+    List<LabelObservation> labels,
+    RecallReconstructionConfig config,
+  ) {
+    if (block.lineIndices.length != 1) {
+      return block.text;
+    }
+    final int lineIndex = block.lineIndices.single;
+    if (lineIndex < 0 || lineIndex >= labels.length) {
+      return block.text;
+    }
+    final List<LabelWord> words = labels[lineIndex].words;
+    if (words.length < 2) {
+      return block.text;
+    }
+    final double lineHeight = block.medianLineHeight > 0
+        ? block.medianLineHeight
+        : labels[lineIndex].rect.height;
+    if (lineHeight <= 0) {
+      return block.text;
+    }
+    final double gapThreshold = math.max(
+      config.captionSpanMinGapPt,
+      config.captionSpanGapRatio * lineHeight,
+    );
+    final List<List<LabelWord>> spans = <List<LabelWord>>[
+      <LabelWord>[words.first],
+    ];
+    for (final LabelWord word in words.skip(1)) {
+      final LabelWord previous = spans.last.last;
+      final double gap = word.rect.x - (previous.rect.x + previous.rect.width);
+      if (gap > gapThreshold) {
+        spans.add(<LabelWord>[word]);
+      } else {
+        spans.last.add(word);
+      }
+    }
+    if (spans.length < 2) {
+      return block.text;
+    }
+    List<LabelWord> best = spans.first;
+    double bestOverlap = _spanOverlap(band, best);
+    double bestDistance = _spanCentreDistance(band, best);
+    for (final List<LabelWord> span in spans.skip(1)) {
+      final double overlap = _spanOverlap(band, span);
+      final double distance = _spanCentreDistance(band, span);
+      if (overlap > bestOverlap + 1e-9 ||
+          (overlap >= bestOverlap - 1e-9 && distance < bestDistance)) {
+        best = span;
+        bestOverlap = overlap;
+        bestDistance = distance;
+      }
+    }
+    final String text = best
+        .map((LabelWord word) => word.text.trim())
+        .where((String word) => word.isNotEmpty)
+        .join(' ');
+    return text.isEmpty ? block.text : text;
+  }
+
+  static double _spanOverlap(DisplayRect band, List<LabelWord> span) {
+    final double left = span.first.rect.x;
+    final double right = span
+        .map((LabelWord word) => word.rect.x + word.rect.width)
+        .reduce(math.max);
+    return _horizontalOverlap(
+      band,
+      DisplayRect(
+        x: left,
+        y: span.first.rect.y,
+        width: right - left,
+        height: span.first.rect.height,
+      ),
+    );
+  }
+
+  static double _spanCentreDistance(DisplayRect band, List<LabelWord> span) {
+    final double left = span.first.rect.x;
+    final double right = span
+        .map((LabelWord word) => word.rect.x + word.rect.width)
+        .reduce(math.max);
+    final double spanCentre = (left + right) / 2;
+    final double bandCentre = band.x + band.width / 2;
+    return (spanCentre - bandCentre).abs();
   }
 
   static CaptionBlock? _closestBlock(

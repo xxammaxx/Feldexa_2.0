@@ -117,11 +117,13 @@ LabelObservation _label(
   double y, {
   double width = 60,
   double height = 7,
+  List<LabelWord> words = const <LabelWord>[],
 }) {
   return LabelObservation(
     text: text,
     rect: DisplayRect(x: x, y: y, width: width, height: height),
     ocrConfidence: 0.95,
+    words: words,
   );
 }
 
@@ -417,5 +419,94 @@ void main() {
     );
     expect(noLabels.reconstructed, isEmpty);
     expect(noLabels.evidence.ocrUsed, isTrue);
+  });
+
+  test('a merged side-by-side caption line selects the band-column span', () {
+    final _Page page = _Page();
+    final DisplayRect cell = DisplayRect(x: 30, y: 80, width: 120, height: 40);
+    _frameCell(page, cell, captionTopPt: 4, captionHeightPt: 4);
+    // ML Kit joins two printed signature captions into one line. The left
+    // span lies over the writing band; the right span belongs to the
+    // neighbouring column.
+    final List<LabelWord> words = <LabelWord>[
+      LabelWord(
+        text: 'Datum,',
+        rect: DisplayRect(x: 35, y: 84, width: 20, height: 4),
+      ),
+      LabelWord(
+        text: 'Unterschrift/Namensangabe',
+        rect: DisplayRect(x: 57, y: 84, width: 80, height: 4),
+      ),
+      LabelWord(
+        text: 'Person',
+        rect: DisplayRect(x: 139, y: 84, width: 25, height: 4),
+      ),
+      LabelWord(
+        text: 'Datum,',
+        rect: DisplayRect(x: 185, y: 84, width: 20, height: 4),
+      ),
+      LabelWord(
+        text: 'Unterschrift/Namensangabe',
+        rect: DisplayRect(x: 207, y: 84, width: 80, height: 4),
+      ),
+    ];
+    final RecallReconstructionResult result = _run(
+      page,
+      labels: <LabelObservation>[
+        _label(
+          'Datum, Unterschrift/Namensangabe Person '
+          'Datum, Unterschrift/Namensangabe',
+          35,
+          84,
+          width: 252,
+          height: 4,
+          words: words,
+        ),
+      ],
+    );
+    expect(result.reconstructed, hasLength(1));
+    expect(
+      result.reconstructed.single.reconstruction?.captionText,
+      'Datum, Unterschrift/Namensangabe Person',
+    );
+  });
+
+  test('a normal caption line is not split into spans', () {
+    final _Page page = _Page();
+    final DisplayRect cell = DisplayRect(x: 30, y: 80, width: 120, height: 40);
+    _frameCell(page, cell, captionTopPt: 4, captionHeightPt: 4);
+    // Word gaps stay below the line-height-derived threshold.
+    final List<LabelWord> words = <LabelWord>[
+      LabelWord(
+        text: 'Datum,',
+        rect: DisplayRect(x: 35, y: 84, width: 20, height: 4),
+      ),
+      LabelWord(
+        text: 'Unterschrift/Namensangabe',
+        rect: DisplayRect(x: 57, y: 84, width: 80, height: 4),
+      ),
+      LabelWord(
+        text: 'Person',
+        rect: DisplayRect(x: 141, y: 84, width: 25, height: 4),
+      ),
+    ];
+    final RecallReconstructionResult result = _run(
+      page,
+      labels: <LabelObservation>[
+        _label(
+          'Datum, Unterschrift/Namensangabe Person',
+          35,
+          84,
+          width: 131,
+          height: 4,
+          words: words,
+        ),
+      ],
+    );
+    expect(result.reconstructed, hasLength(1));
+    expect(
+      result.reconstructed.single.reconstruction?.captionText,
+      'Datum, Unterschrift/Namensangabe Person',
+    );
   });
 }

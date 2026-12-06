@@ -55,11 +55,51 @@ class DriverDeviceDirTests(unittest.TestCase):
         self.assertIn(
             '"--dart-define=FEX_CORPUS_DEVICE_DIR=$device_dir"', text
         )
+        self.assertIn(
+            '"--dart-define=FEX_DE_RECALL_RECONSTRUCTION=$recall"', text
+        )
         expected_record = (
             'record_exit "$TEST_EXIT" "flutter test --no-pub $TEST_FILE '
-            '-d $SERIAL --dart-define=FEX_CORPUS_DEVICE_DIR=$STAGING"'
+            '-d $SERIAL --dart-define=FEX_CORPUS_DEVICE_DIR=$STAGING'
+            '$RECORDED_RECALL_DEFINE"'
         )
         self.assertIn(expected_record, text)
+        self.assertIn('RECORDED_RECALL_DEFINE=""', text)
+        self.assertIn(
+            '[[ -n "$RECALL_RECONSTRUCTION" ]] && '
+            'RECORDED_RECALL_DEFINE=" '
+            '--dart-define=FEX_DE_RECALL_RECONSTRUCTION='
+            '$RECALL_RECONSTRUCTION"',
+            text,
+        )
+
+    def test_driver_passes_the_optional_recall_flag(self) -> None:
+        text = DRIVER.read_text(encoding="utf-8")
+        self.assertIn('RECALL_RECONSTRUCTION="${FEX_DE_RECALL_RECONSTRUCTION:-}"', text)
+        self.assertIn(
+            'record "RECALL_RECONSTRUCTION:${RECALL_RECONSTRUCTION:-default-on}"',
+            text,
+        )
+        self.assertIn(
+            '"FEX_DE_RECALL_RECONSTRUCTION": env["RECALL_RECONSTRUCTION"]',
+            text,
+        )
+        # Both evidence writers record the resolved effective value: an empty
+        # flag means the production default ON, not an explicit 0.
+        self.assertIn(
+            '"FEX_DE_RECALL_RECONSTRUCTION": env.get("RECALL_RECONSTRUCTION", "")'
+            '\n        or "default-on",',
+            text,
+        )
+        self.assertIn(
+            '"FEX_DE_RECALL_RECONSTRUCTION": env["RECALL_RECONSTRUCTION"]'
+            '\n            or "default-on",',
+            text,
+        )
+        self.assertNotIn(
+            'FEX_DE_RECALL_RECONSTRUCTION"]\n            or "0"', text
+        )
+        self.assertNotIn('RECALL_RECONSTRUCTION", "")\n        or "0"', text)
 
     def test_driver_starts_adb_before_opening_the_lock(self) -> None:
         text = DRIVER.read_text(encoding="utf-8")

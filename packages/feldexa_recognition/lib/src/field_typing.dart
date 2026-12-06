@@ -3751,20 +3751,32 @@ final class FieldTyping {
     // (`wer? (Name, ..., Geburtsdatum)`), a `wann` question or a date noun is a
     // date even with a trailing qualifier, and an amount noun or currency unit
     // is numeric.
+    // A printed signature prompt names a text value even when it also carries
+    // a `Datum` noun (`Datum, Unterschrift/Namensangabe ...`). The signature
+    // noun wins over the date noun: a signing line is never a date field.
     String proposedType = semantics.type;
-    if (_isTextDateCaption(caption)) {
+    if (_isSignatureNounCaption(caption)) {
+      proposedType = 'text';
+    } else if (_isTextDateCaption(caption)) {
       proposedType = 'text';
     } else if (_isDateCaption(caption)) {
       proposedType = 'date';
     } else if (_isAmountCaption(caption)) {
       proposedType = 'number';
+    } else if (_isWideTallHeaderBand(candidate, evidence)) {
+      // A wide writing band under a short header caption that is more than
+      // two and a half lines tall is a multi-line writing area, even when the
+      // reconstructed cell surface was classified as a single-line table cell.
+      proposedType = 'multiline';
     }
     final List<String> cues = <String>[
       ..._alignmentCues(FieldLabelPosition.above),
       ...semantics.keywordCues,
       if (semantics.hasNumericFamily) 'numeric_context',
     ]..sort();
-    final String labelText = _displayText(caption);
+    final String labelText = _displayText(
+      _repairSignatureCaptionJoins(caption),
+    );
     return FieldAssignment._(
       id: candidate.id,
       pageIndex: candidate.pageIndex,
@@ -3860,6 +3872,76 @@ final class FieldTyping {
     }
     final Set<String> set = tokens.toSet();
     return set.contains('wer') || set.contains('wen') || set.contains('wem');
+  }
+
+  /// A caption that names a signature or name statement.
+  ///
+  /// The printed signature prompts are generic German form vocabulary
+  /// (`Unterschrift`, `Namensangabe`, `unterschrieben`, `Unterschrift(en)`).
+  /// A combined `Datum, Unterschrift ...` prompt asks for a signature and a
+  /// date; its value is a signing line, not a date field, so this class wins
+  /// over the date class in the reconstructed-band typing.
+  static bool _isSignatureNounCaption(String text) {
+    for (final String token in _captionTokens(text)) {
+      if (token.startsWith('unterschrif') ||
+          token.startsWith('namensangabe') ||
+          token == 'unterschrieben' ||
+          token == 'unterschreibt') {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /// A wide writing band under a short header caption that is taller than
+  /// two and a half printed lines.
+  ///
+  /// The reconstructed cell surface classifies a single-line table cell from
+  /// its cell height; a wide, tall blank band under a short header is a
+  /// multi-line writing area even when the cell is just below that limit.
+  /// Narrow table rows and question/date/amount captions are excluded by the
+  /// caller's earlier type classes and by the width and height limits.
+  static bool _isWideTallHeaderBand(
+    FormFieldCandidate candidate,
+    ReconstructionCandidateEvidence evidence,
+  ) {
+    if (evidence.captionRole != 'header') {
+      return false;
+    }
+    if (candidate.normalizedRect.width < 0.4) {
+      return false;
+    }
+    final double? lineRatio = evidence.bandLineRatio;
+    return lineRatio != null && lineRatio.isFinite && lineRatio > 2.5;
+  }
+
+  /// Repairs OCR losses of the printed slash in generic form compounds.
+  ///
+  /// ML Kit drops the slash of `Unterschrift/Namensangabe` and can fuse a
+  /// stray `U` before it (`UnterschriftUNamensangabe`,
+  /// `UnterschriftU/Namensangabe`) or drop the final `t`
+  /// (`UnterschrifUNamensangabe`). It also reads the slash and the following
+  /// capital of a feminine/masculine agent-noun pair as one `N`
+  /// (`Vertreterin/Vertreters` -> `VertreterinNertreters`). The second repair
+  /// is accepted only when the recovered `V` plus the remainder is exactly the
+  /// first noun's stem plus its ending, so unrelated words cannot change.
+  /// The repair is label-only: it never changes a field or rectangle.
+  static String _repairSignatureCaptionJoins(String text) {
+    final String repaired = text.replaceAll(
+      RegExp(r'Unterschrif(?:t)?U?/?(?=Namensangabe)'),
+      'Unterschrift/',
+    );
+    return repaired.replaceAllMapped(
+      RegExp(r'([A-ZÄÖÜ][a-zäöüß]{3,})inN([a-zäöüß]+)'),
+      (Match match) {
+        final String stem = match.group(1)!;
+        final String rest = match.group(2)!;
+        if ('V$rest' == '${stem}s') {
+          return '${stem}in/V$rest';
+        }
+        return match.group(0)!;
+      },
+    );
   }
 
   /// A date caption (`Sterbedatum`, `Einzugsdatum`, or a date question).

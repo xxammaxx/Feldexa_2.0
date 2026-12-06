@@ -1,0 +1,120 @@
+{
+ "schemaVersion": 1,
+ "task": "FEX-DE-CROSSFORM-RECALL-FIX",
+ "date": "2026-12-06",
+ "branch": "fex-de-crossform-recall",
+ "baseCommit": "10ebb5de8c9c8c603e9b9c418f499169e86e7599",
+ "fixCommit": "f0685e86243eff8064139372026555756ff75010",
+ "device": {
+  "serial": "emulator-5554",
+  "avd": "T025_Pixel7_API35_KVM_20261115",
+  "api": 35
+ },
+ "corpus": {
+  "version": "fex-de-0.1-pilot-2026-12-03",
+  "forms": 26,
+  "pages": 99
+ },
+ "runs": {
+  "off": {
+   "flag": "FEX_DE_RECALL_RECONSTRUCTION=0",
+   "evidenceDir": "run-tscn02hu/reports/fex-de/corpus/run-20261206-crossform-fix-off",
+   "status": "PASS"
+  },
+  "on": {
+   "flag": "FEX_DE_RECALL_RECONSTRUCTION=1",
+   "evidenceDir": "run-tscn02hu/reports/fex-de/corpus/run-20261206-crossform-fix-on",
+   "status": "PASS"
+  },
+  "diff": {
+   "path": "run-tscn02hu/reports/fex-de/corpus/run-20261206-crossform-fix-diff.json"
+  }
+ },
+ "crossform": {
+  "baselineSuggestions": 1408,
+  "candidateSuggestions": 1427,
+  "additions": 19,
+  "labeledAdditions": 19,
+  "appendOnlyForms": 26,
+  "flagCounts": {},
+  "groundTruth": {
+   "baseline": {
+    "typeAccuracy": 0.8765,
+    "labelAccuracy": 0.6049,
+    "labelCorrect": 49,
+    "labelClaims": 81
+   },
+   "candidate": {
+    "typeAccuracy": 0.8809,
+    "labelAccuracy": 0.619,
+    "labelCorrect": 52,
+    "labelClaims": 84
+   },
+   "additions": {
+    "trueNew": 3,
+    "duplicateOfBaselineGt": 0,
+    "falseAddition": 0,
+    "trueNewTypeCorrect": 3,
+    "trueNewLabelCorrect": 3,
+    "trueNewLabelClaims": 3
+   }
+  },
+  "bafoeg1": {
+   "baselineSuggestions": 84,
+   "candidateSuggestions": 87,
+   "typeAccuracy": 1.0,
+   "labelAccuracy": 0.5435,
+   "fullyCorrect": 25
+  },
+  "bafoeg7": {
+   "baselineSuggestions": 29,
+   "candidateSuggestions": 31,
+   "flaggedAdditions": []
+  }
+ },
+ "wohngeldOn": {
+  "evidenceDir": "run-tscn02hu/reports/t403/run-20261206-crossform-fix-wohngeld-on",
+  "qualification": {
+   "verdict": "FAIL_LABEL_GATE_PREEXISTING",
+   "suggestions": 371,
+   "labeled": 359,
+   "coverage": 0.96765,
+   "labelAccuracy": 0.88022,
+   "checkboxRecall": 1.0,
+   "checkboxPrecision": 1.0,
+   "cer": 0.013867,
+   "exportVerified": true
+  },
+  "v3": {
+   "precision": 0.983827,
+   "recall": 0.940722,
+   "f1": 0.961792,
+   "typeAccuracy": 0.780822,
+   "labelCoverage": 0.967123
+  },
+  "priorMainLabelAccuracy": 0.8617
+ },
+ "gates": {
+  "analyze": "PASS",
+  "format": "PASS 448 files 0 changed",
+  "recognitionTests": "699 passed",
+  "applicationTests": "227 passed",
+  "corpusIntegration": "PASS 26/26 forms 99/99 pages",
+  "privacy": "PASS",
+  "targetedRecallTests": "27 passed",
+  "driverContractTests": "8 passed",
+  "driverEvidenceWriters": "success and failure writers record resolved default-on/0/1"
+ },
+ "recommendation": "activate (production default ON; explicit =0 disables)",
+ "caveat": "Wohngeld qualification suite keeps its pre-existing 0.90 label gate; the 0.88 floor and all task targets pass.",
+ "default": "ON",
+ "disablePath": "--dart-define=FEX_DE_RECALL_RECONSTRUCTION=0 (or FEX_DE_RECALL_RECONSTRUCTION=0 to a driver); the flag fails open, so only the exact trimmed 0 disables",
+ "gtCoverage": {
+  "forms": 2,
+  "formsTotal": 26,
+  "additions": 3,
+  "additionsTotal": 19,
+  "note": "one GT label ends with '*'; label correctness uses punctuation normalization, strict exact-text 2/3"
+ },
+ "testsNote": "2 new test blocks in recall_reconstruction_test.dart and 3 in recall_append_only_test.dart (13 and 7 tests total)"
+}

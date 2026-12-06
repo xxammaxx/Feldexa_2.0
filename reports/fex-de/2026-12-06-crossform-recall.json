@@ -1,0 +1,1048 @@
+{
+ "schemaVersion": 1,
+ "task": "FEX-DE-CROSSFORM-RECALL",
+ "date": "2026-12-06",
+ "branch": "fex-de-crossform-recall",
+ "baseCommit": "10ebb5de8c9c8c603e9b9c418f499169e86e7599",
+ "evidenceHead": "a693db8029b6b4dbe92e015225b6739c7f74cbda",
+ "evidenceTree": "01a05388f88b161dd8145f4724da3bda85f8b738",
+ "candidate": "this commit (report-only commit on top of the evidence head)",
+ "device": {
+  "serial": "emulator-5554",
+  "avd": "T025_Pixel7_API35_KVM_20261115",
+  "api": 35,
+  "qemu": true
+ },
+ "corpus": {
+  "version": "fex-de-0.1-pilot-2026-12-03",
+  "manifestSha256": "b088f9db02af50280ad3869fbdff995cadd14e1568a6b7be6ebb14692b6a89f5",
+  "forms": 26,
+  "families": {
+   "bafoeg": 10,
+   "buergergeld": 16
+  },
+  "pages": 99
+ },
+ "runs": {
+  "off": {
+   "flag": "FEX_DE_RECALL_RECONSTRUCTION=0",
+   "evidenceDir": "run-tscn02hu/reports/fex-de/corpus/run-20261206-crossform-recall-off",
+   "evidenceSha256": "cf8791e6f1e4cb2a215bf74b671a2a87e61cc2a25fbe95624e69dd5ad4c01019",
+   "status": "PASS",
+   "totals": {
+    "forms": 26,
+    "pages": 99,
+    "suggestions": 1408,
+    "labeled": 1256,
+    "totalMs": 1470343,
+    "productionAnalysisMs": 1161189,
+    "peakResidentBytes": 856363008
+   }
+  },
+  "on": {
+   "flag": "FEX_DE_RECALL_RECONSTRUCTION=1",
+   "evidenceDir": "run-tscn02hu/reports/fex-de/corpus/run-20261206-crossform-recall-on",
+   "evidenceSha256": "7d8a97a972ac14fa290d369ad7f3503b28a8174afb797cd66ce8cf0ead96c466",
+   "status": "PASS",
+   "totals": {
+    "forms": 26,
+    "pages": 99,
+    "suggestions": 1427,
+    "labeled": 1275,
+    "totalMs": 1570741,
+    "productionAnalysisMs": 1262699,
+    "peakResidentBytes": 902393856
+   }
+  }
+ },
+ "diff": {
+  "path": "run-tscn02hu/reports/fex-de/corpus/run-20261206-crossform-recall-diff.json",
+  "sha256": "843c69d56255c2f8a50fcca59a4d83403932e3bdd23cc22aca292d838e139d10",
+  "totals": {
+   "forms": 26,
+   "baselineSuggestions": 1408,
+   "candidateSuggestions": 1427,
+   "additions": 19,
+   "labeledAdditions": 19,
+   "appendOnlyForms": 26,
+   "formsWithAdditions": 10,
+   "flagCounts": {
+    "long-label": 1
+   },
+   "families": {
+    "bafoeg": {
+     "forms": 10,
+     "baselineSuggestions": 386,
+     "candidateSuggestions": 405,
+     "additions": 19,
+     "labeledAdditions": 19,
+     "flaggedAdditions": 1,
+     "formsWithAdditions": 10
+    },
+    "buergergeld": {
+     "forms": 16,
+     "baselineSuggestions": 1022,
+     "candidateSuggestions": 1022,
+     "additions": 0,
+     "labeledAdditions": 0,
+     "flaggedAdditions": 0,
+     "formsWithAdditions": 0
+    }
+   }
+  }
+ },
+ "forms": [
+  {
+   "id": "bafoeg-formblatt-1",
+   "family": "bafoeg",
+   "pages": 8,
+   "off": 84,
+   "on": 87,
+   "additions": 3,
+   "labeledAdditions": 3,
+   "additionTypeCounts": {
+    "text": 1,
+    "date": 2
+   },
+   "appendOnly": true,
+   "idChanges": 20,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "bafoeg-formblatt-10",
+   "family": "bafoeg",
+   "pages": 4,
+   "off": 30,
+   "on": 32,
+   "additions": 2,
+   "labeledAdditions": 2,
+   "additionTypeCounts": {
+    "text": 1,
+    "date": 1
+   },
+   "appendOnly": true,
+   "idChanges": 13,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "bafoeg-formblatt-2",
+   "family": "bafoeg",
+   "pages": 2,
+   "off": 43,
+   "on": 44,
+   "additions": 1,
+   "labeledAdditions": 1,
+   "additionTypeCounts": {
+    "text": 1
+   },
+   "appendOnly": true,
+   "idChanges": 28,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "bafoeg-formblatt-3",
+   "family": "bafoeg",
+   "pages": 6,
+   "off": 72,
+   "on": 74,
+   "additions": 2,
+   "labeledAdditions": 2,
+   "additionTypeCounts": {
+    "text": 1,
+    "date": 1
+   },
+   "appendOnly": true,
+   "idChanges": 22,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "bafoeg-formblatt-4",
+   "family": "bafoeg",
+   "pages": 2,
+   "off": 22,
+   "on": 25,
+   "additions": 3,
+   "labeledAdditions": 3,
+   "additionTypeCounts": {
+    "text": 1,
+    "date": 2
+   },
+   "appendOnly": true,
+   "idChanges": 17,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "bafoeg-formblatt-5",
+   "family": "bafoeg",
+   "pages": 2,
+   "off": 4,
+   "on": 5,
+   "additions": 1,
+   "labeledAdditions": 1,
+   "additionTypeCounts": {
+    "text": 1
+   },
+   "appendOnly": true,
+   "idChanges": 4,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "bafoeg-formblatt-6",
+   "family": "bafoeg",
+   "pages": 2,
+   "off": 30,
+   "on": 32,
+   "additions": 2,
+   "labeledAdditions": 2,
+   "additionTypeCounts": {
+    "text": 1,
+    "date": 1
+   },
+   "appendOnly": true,
+   "idChanges": 19,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "bafoeg-formblatt-7",
+   "family": "bafoeg",
+   "pages": 4,
+   "off": 29,
+   "on": 31,
+   "additions": 2,
+   "labeledAdditions": 2,
+   "additionTypeCounts": {
+    "date": 2
+   },
+   "appendOnly": true,
+   "idChanges": 0,
+   "flaggedAdditions": 1
+  },
+  {
+   "id": "bafoeg-formblatt-8",
+   "family": "bafoeg",
+   "pages": 2,
+   "off": 39,
+   "on": 41,
+   "additions": 2,
+   "labeledAdditions": 2,
+   "additionTypeCounts": {
+    "text": 1,
+    "date": 1
+   },
+   "appendOnly": true,
+   "idChanges": 23,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "bafoeg-formblatt-9",
+   "family": "bafoeg",
+   "pages": 2,
+   "off": 33,
+   "on": 34,
+   "additions": 1,
+   "labeledAdditions": 1,
+   "additionTypeCounts": {
+    "date": 1
+   },
+   "appendOnly": true,
+   "idChanges": 1,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "buergergeld-anlage-bb",
+   "family": "buergergeld",
+   "pages": 2,
+   "off": 32,
+   "on": 32,
+   "additions": 0,
+   "labeledAdditions": 0,
+   "additionTypeCounts": {},
+   "appendOnly": true,
+   "idChanges": 0,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "buergergeld-anlage-ek",
+   "family": "buergergeld",
+   "pages": 4,
+   "off": 70,
+   "on": 70,
+   "additions": 0,
+   "labeledAdditions": 0,
+   "additionTypeCounts": {},
+   "appendOnly": true,
+   "idChanges": 0,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "buergergeld-anlage-hg",
+   "family": "buergergeld",
+   "pages": 2,
+   "off": 27,
+   "on": 27,
+   "additions": 0,
+   "labeledAdditions": 0,
+   "additionTypeCounts": {},
+   "appendOnly": true,
+   "idChanges": 0,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "buergergeld-anlage-kdu",
+   "family": "buergergeld",
+   "pages": 3,
+   "off": 83,
+   "on": 83,
+   "additions": 0,
+   "labeledAdditions": 0,
+   "additionTypeCounts": {},
+   "appendOnly": true,
+   "idChanges": 0,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "buergergeld-anlage-ki",
+   "family": "buergergeld",
+   "pages": 5,
+   "off": 57,
+   "on": 57,
+   "additions": 0,
+   "labeledAdditions": 0,
+   "additionTypeCounts": {},
+   "appendOnly": true,
+   "idChanges": 0,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "buergergeld-anlage-meb",
+   "family": "buergergeld",
+   "pages": 4,
+   "off": 51,
+   "on": 51,
+   "additions": 0,
+   "labeledAdditions": 0,
+   "additionTypeCounts": {},
+   "appendOnly": true,
+   "idChanges": 0,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "buergergeld-anlage-se",
+   "family": "buergergeld",
+   "pages": 3,
+   "off": 44,
+   "on": 44,
+   "additions": 0,
+   "labeledAdditions": 0,
+   "additionTypeCounts": {},
+   "appendOnly": true,
+   "idChanges": 0,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "buergergeld-anlage-sv",
+   "family": "buergergeld",
+   "pages": 2,
+   "off": 19,
+   "on": 19,
+   "additions": 0,
+   "labeledAdditions": 0,
+   "additionTypeCounts": {},
+   "appendOnly": true,
+   "idChanges": 0,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "buergergeld-anlage-uf",
+   "family": "buergergeld",
+   "pages": 7,
+   "off": 164,
+   "on": 164,
+   "additions": 0,
+   "labeledAdditions": 0,
+   "additionTypeCounts": {},
+   "appendOnly": true,
+   "idChanges": 0,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "buergergeld-anlage-uh1",
+   "family": "buergergeld",
+   "pages": 3,
+   "off": 52,
+   "on": 52,
+   "additions": 0,
+   "labeledAdditions": 0,
+   "additionTypeCounts": {},
+   "appendOnly": true,
+   "idChanges": 0,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "buergergeld-anlage-uh2",
+   "family": "buergergeld",
+   "pages": 3,
+   "off": 52,
+   "on": 52,
+   "additions": 0,
+   "labeledAdditions": 0,
+   "additionTypeCounts": {},
+   "appendOnly": true,
+   "idChanges": 0,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "buergergeld-anlage-uh3",
+   "family": "buergergeld",
+   "pages": 4,
+   "off": 69,
+   "on": 69,
+   "additions": 0,
+   "labeledAdditions": 0,
+   "additionTypeCounts": {},
+   "appendOnly": true,
+   "idChanges": 0,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "buergergeld-anlage-ve",
+   "family": "buergergeld",
+   "pages": 2,
+   "off": 18,
+   "on": 18,
+   "additions": 0,
+   "labeledAdditions": 0,
+   "additionTypeCounts": {},
+   "appendOnly": true,
+   "idChanges": 0,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "buergergeld-anlage-vm",
+   "family": "buergergeld",
+   "pages": 6,
+   "off": 92,
+   "on": 92,
+   "additions": 0,
+   "labeledAdditions": 0,
+   "additionTypeCounts": {},
+   "appendOnly": true,
+   "idChanges": 0,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "buergergeld-anlage-wep",
+   "family": "buergergeld",
+   "pages": 7,
+   "off": 92,
+   "on": 92,
+   "additions": 0,
+   "labeledAdditions": 0,
+   "additionTypeCounts": {},
+   "appendOnly": true,
+   "idChanges": 0,
+   "flaggedAdditions": 0
+  },
+  {
+   "id": "buergergeld-hauptantrag",
+   "family": "buergergeld",
+   "pages": 8,
+   "off": 100,
+   "on": 100,
+   "additions": 0,
+   "labeledAdditions": 0,
+   "additionTypeCounts": {},
+   "appendOnly": true,
+   "idChanges": 0,
+   "flaggedAdditions": 0
+  }
+ ],
+ "additions": [
+  {
+   "form": "bafoeg-formblatt-1",
+   "family": "bafoeg",
+   "id": "s_p0_0001",
+   "pageIndex": 0,
+   "rect": {
+    "x": 118.75,
+    "y": 34.875,
+    "width": 275.75,
+    "height": 24.125
+   },
+   "proposedType": "text",
+   "labelText": "Förderungsnummer (falls vorhanden)",
+   "flags": [],
+   "nearestCaption": "Förderungsnummer (falls vorhanden)",
+   "nearestCaptionSide": "above",
+   "labelLocal": true,
+   "printedTextInside": []
+  },
+  {
+   "form": "bafoeg-formblatt-1",
+   "family": "bafoeg",
+   "id": "s_p5_0004",
+   "pageIndex": 5,
+   "rect": {
+    "x": 315.25,
+    "y": 735.75,
+    "width": 250.125,
+    "height": 22.25
+   },
+   "proposedType": "date",
+   "labelText": "Datum, Unterschrift/Namensangabe der/des gesetzlichen VertreterinNertreters (bei Minderjährigen)",
+   "flags": [],
+   "nearestCaption": "Datum, Unterschrift/Namensangabe der/des gesetzlichen Vertreterin/Vertreters (bei Minderjährigen)*",
+   "nearestCaptionSide": "above",
+   "labelLocal": true,
+   "printedTextInside": []
+  },
+  {
+   "form": "bafoeg-formblatt-1",
+   "family": "bafoeg",
+   "id": "s_p5_0005",
+   "pageIndex": 5,
+   "rect": {
+    "x": 60.125,
+    "y": 736.125,
+    "width": 249.375,
+    "height": 21.875
+   },
+   "proposedType": "date",
+   "labelText": "Datum, UnterschriftUNamensangabe durch die auszubildende Person",
+   "flags": [],
+   "nearestCaption": "Datum, Unterschrift/Namensangabe durch die auszubildende Person",
+   "nearestCaptionSide": "above",
+   "labelLocal": true,
+   "printedTextInside": []
+  },
+  {
+   "form": "bafoeg-formblatt-10",
+   "family": "bafoeg",
+   "id": "s_p0_0001",
+   "pageIndex": 0,
+   "rect": {
+    "x": 158.375,
+    "y": 34.875,
+    "width": 275.625,
+    "height": 24.125
+   },
+   "proposedType": "text",
+   "labelText": "Förderungsnummer (nur falls vorhanden)",
+   "flags": [],
+   "nearestCaption": "Förderungsnummer (nur falls vorhanden)",
+   "nearestCaptionSide": "above",
+   "labelLocal": true,
+   "printedTextInside": []
+  },
+  {
+   "form": "bafoeg-formblatt-10",
+   "family": "bafoeg",
+   "id": "s_p2_0002",
+   "pageIndex": 2,
+   "rect": {
+    "x": 60.125,
+    "y": 157.25,
+    "width": 372.875,
+    "height": 22.0
+   },
+   "proposedType": "date",
+   "labelText": "Datum, UnterschriftU/Namensangabe der auszubildenden Person",
+   "flags": [],
+   "nearestCaption": "Datum, Unterschrift/Namensangabe der auszubildenden Person",
+   "nearestCaptionSide": "above",
+   "labelLocal": true,
+   "printedTextInside": []
+  },
+  {
+   "form": "bafoeg-formblatt-2",
+   "family": "bafoeg",
+   "id": "s_p0_0001",
+   "pageIndex": 0,
+   "rect": {
+    "x": 204.125,
+    "y": 35.625,
+    "width": 275.625,
+    "height": 24.125
+   },
+   "proposedType": "text",
+   "labelText": "Förderungsnummer (falls vorhanden)",
+   "flags": [],
+   "nearestCaption": "Förderungsnummer (falls vorhanden)",
+   "nearestCaptionSide": "above",
+   "labelLocal": true,
+   "printedTextInside": []
+  },
+  {
+   "form": "bafoeg-formblatt-3",
+   "family": "bafoeg",
+   "id": "s_p0_0001",
+   "pageIndex": 0,
+   "rect": {
+    "x": 152.625,
+    "y": 35.25,
+    "width": 275.625,
+    "height": 23.75
+   },
+   "proposedType": "text",
+   "labelText": "Förderungsnummer (falls vorhanden)",
+   "flags": [],
+   "nearestCaption": "Förderungsnummer (falls vorhanden)",
+   "nearestCaptionSide": "above",
+   "labelLocal": true,
+   "printedTextInside": []
+  },
+  {
+   "form": "bafoeg-formblatt-3",
+   "family": "bafoeg",
+   "id": "s_p3_0004",
+   "pageIndex": 3,
+   "rect": {
+    "x": 60.125,
+    "y": 768.5,
+    "width": 331.125,
+    "height": 21.5
+   },
+   "proposedType": "date",
+   "labelText": "Datum, UnterschrifUNamensangabe durch die erklärende Person",
+   "flags": [],
+   "nearestCaption": "Datum, Unterschrift/Namensangabe durch die erklärende Person",
+   "nearestCaptionSide": "above",
+   "labelLocal": true,
+   "printedTextInside": []
+  },
+  {
+   "form": "bafoeg-formblatt-4",
+   "family": "bafoeg",
+   "id": "s_p0_0001",
+   "pageIndex": 0,
+   "rect": {
+    "x": 118.75,
+    "y": 34.875,
+    "width": 275.75,
+    "height": 24.125
+   },
+   "proposedType": "text",
+   "labelText": "Förderungsnummer (falls vorhanden)",
+   "flags": [],
+   "nearestCaption": "Förderungsnummer (falls vorhanden)",
+   "nearestCaptionSide": "above",
+   "labelLocal": true,
+   "printedTextInside": []
+  },
+  {
+   "form": "bafoeg-formblatt-4",
+   "family": "bafoeg",
+   "id": "s_p1_0006",
+   "pageIndex": 1,
+   "rect": {
+    "x": 59.375,
+    "y": 293.0,
+    "width": 334.75,
+    "height": 21.625
+   },
+   "proposedType": "date",
+   "labelText": "Datum, UnterschriftUNamensangabe durch die auszubildende Person",
+   "flags": [],
+   "nearestCaption": "Datum, Unterschrift/Namensangabe durch die auszubildende Person",
+   "nearestCaptionSide": "above",
+   "labelLocal": true,
+   "printedTextInside": []
+  },
+  {
+   "form": "bafoeg-formblatt-4",
+   "family": "bafoeg",
+   "id": "s_p1_0008",
+   "pageIndex": 1,
+   "rect": {
+    "x": 59.375,
+    "y": 762.75,
+    "width": 334.75,
+    "height": 21.5
+   },
+   "proposedType": "date",
+   "labelText": "Datum, Unterschrift/Namensangabe durch den anderen Elternteil",
+   "flags": [],
+   "nearestCaption": "Datum, Unterschrift/Namensangabe durch den anderen Elternteil",
+   "nearestCaptionSide": "above",
+   "labelLocal": true,
+   "printedTextInside": []
+  },
+  {
+   "form": "bafoeg-formblatt-5",
+   "family": "bafoeg",
+   "id": "s_p0_0001",
+   "pageIndex": 0,
+   "rect": {
+    "x": 198.0,
+    "y": 34.875,
+    "width": 275.625,
+    "height": 24.125
+   },
+   "proposedType": "text",
+   "labelText": "Förderungsnummer (falls vorhanden)",
+   "flags": [],
+   "nearestCaption": "Förderungsnummer (falls vorhanden)",
+   "nearestCaptionSide": "above",
+   "labelLocal": true,
+   "printedTextInside": []
+  },
+  {
+   "form": "bafoeg-formblatt-6",
+   "family": "bafoeg",
+   "id": "s_p0_0001",
+   "pageIndex": 0,
+   "rect": {
+    "x": 158.375,
+    "y": 34.875,
+    "width": 275.625,
+    "height": 24.125
+   },
+   "proposedType": "text",
+   "labelText": "Förderungsnummer (falls vorhanden)",
+   "flags": [],
+   "nearestCaption": "Förderungsnummer (falls vorhanden)",
+   "nearestCaptionSide": "above",
+   "labelLocal": true,
+   "printedTextInside": []
+  },
+  {
+   "form": "bafoeg-formblatt-6",
+   "family": "bafoeg",
+   "id": "s_p1_0012",
+   "pageIndex": 1,
+   "rect": {
+    "x": 59.375,
+    "y": 567.25,
+    "width": 375.0,
+    "height": 22.375
+   },
+   "proposedType": "date",
+   "labelText": "Datum, Unterschrift/Namensangabe durch die auszubildende Person",
+   "flags": [],
+   "nearestCaption": "Datum, Unterschrift/Namensangabe durch die auszubildende Person",
+   "nearestCaptionSide": "above",
+   "labelLocal": true,
+   "printedTextInside": []
+  },
+  {
+   "form": "bafoeg-formblatt-7",
+   "family": "bafoeg",
+   "id": "s_p0_0008",
+   "pageIndex": 0,
+   "rect": {
+    "x": 59.375,
+    "y": 710.875,
+    "width": 184.25,
+    "height": 22.625
+   },
+   "proposedType": "date",
+   "labelText": "Datum, UnterschriftUNamensangabe durch die auszubildende Person Datum, UnterschrifUNamensangabe durch die gesetzliche",
+   "flags": [
+    "long-label"
+   ],
+   "nearestCaption": "Datum, Unterschrift/Namensangabe durch die auszubildende Person",
+   "nearestCaptionSide": "above",
+   "labelLocal": true,
+   "printedTextInside": []
+  },
+  {
+   "form": "bafoeg-formblatt-7",
+   "family": "bafoeg",
+   "id": "s_p3_0003",
+   "pageIndex": 3,
+   "rect": {
+    "x": 59.375,
+    "y": 335.125,
+    "width": 288.625,
+    "height": 22.25
+   },
+   "proposedType": "date",
+   "labelText": "Datum, UnterschriftUNamensangabe durch die Einkommen beziehende Person",
+   "flags": [],
+   "nearestCaption": "Datum, Unterschrift/Namensangabe durch die Einkommen beziehende Person",
+   "nearestCaptionSide": "above",
+   "labelLocal": true,
+   "printedTextInside": []
+  },
+  {
+   "form": "bafoeg-formblatt-8",
+   "family": "bafoeg",
+   "id": "s_p0_0001",
+   "pageIndex": 0,
+   "rect": {
+    "x": 158.375,
+    "y": 34.875,
+    "width": 275.625,
+    "height": 24.125
+   },
+   "proposedType": "text",
+   "labelText": "Förderungsnummer (falls vorhanden)",
+   "flags": [],
+   "nearestCaption": "Förderungsnummer (falls vorhanden)",
+   "nearestCaptionSide": "above",
+   "labelLocal": true,
+   "printedTextInside": []
+  },
+  {
+   "form": "bafoeg-formblatt-8",
+   "family": "bafoeg",
+   "id": "s_p1_0017",
+   "pageIndex": 1,
+   "rect": {
+    "x": 60.125,
+    "y": 696.875,
+    "width": 373.5,
+    "height": 21.875
+   },
+   "proposedType": "date",
+   "labelText": "Datum, Unterschrift/Namensangabe durch die auszubildende Person",
+   "flags": [],
+   "nearestCaption": "Datum, Unterschrift/Namensangabe durch die auszubildende Person",
+   "nearestCaptionSide": "above",
+   "labelLocal": true,
+   "printedTextInside": []
+  },
+  {
+   "form": "bafoeg-formblatt-9",
+   "family": "bafoeg",
+   "id": "s_p1_0010",
+   "pageIndex": 1,
+   "rect": {
+    "x": 59.375,
+    "y": 679.5,
+    "width": 249.375,
+    "height": 22.375
+   },
+   "proposedType": "date",
+   "labelText": "Datum, Unterschrift/Namensangabe durch die auszubildende Person",
+   "flags": [],
+   "nearestCaption": "Datum, Unterschrift/Namensangabe durch die auszubildende Person",
+   "nearestCaptionSide": "above",
+   "labelLocal": true,
+   "printedTextInside": []
+  }
+ ],
+ "groundTruth": {
+  "artifactRoot": "specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt",
+  "note": "Committed extractor artifacts; not the T403 v3 GT. Absolute rates are conservative because the product suggestion rectangles include labels while the widget GT is the writing box; the OFF-vs-ON delta and the addition classification are the evidence.",
+  "totals": {
+   "forms": [
+    "bafoeg-formblatt-1",
+    "buergergeld-anlage-uh1"
+   ],
+   "baseline": {
+    "gtFields": 279,
+    "predictions": 136,
+    "truePositive": 81,
+    "falsePositive": 55,
+    "falseNegative": 198,
+    "precision": 0.5956,
+    "recall": 0.2903,
+    "f1": 0.3904,
+    "typeAccuracy": 0.8765,
+    "labelAccuracy": 0.6049,
+    "labelClaims": 81,
+    "labelCorrect": 49,
+    "matchedLabelRequired": 81,
+    "fullyCorrect": 43
+   },
+   "candidate": {
+    "gtFields": 279,
+    "predictions": 139,
+    "truePositive": 84,
+    "falsePositive": 55,
+    "falseNegative": 195,
+    "precision": 0.6043,
+    "recall": 0.3011,
+    "f1": 0.4019,
+    "typeAccuracy": 0.8452,
+    "labelAccuracy": 0.5952,
+    "labelClaims": 84,
+    "labelCorrect": 50,
+    "matchedLabelRequired": 84,
+    "fullyCorrect": 43
+   },
+   "additions": {
+    "trueNew": 3,
+    "duplicateOfBaselineGt": 0,
+    "falseAddition": 0,
+    "trueNewTypeCorrect": 0,
+    "trueNewLabelCorrect": 1,
+    "trueNewLabelClaims": 3
+   }
+  },
+  "forms": {
+   "bafoeg-formblatt-1": {
+    "fields": 235,
+    "baseline": {
+     "gtFields": 235,
+     "predictions": 84,
+     "truePositive": 43,
+     "falsePositive": 41,
+     "falseNegative": 192,
+     "precision": 0.5119,
+     "recall": 0.183,
+     "f1": 0.2696,
+     "typeAccuracy": 1.0,
+     "labelAccuracy": 0.5116,
+     "labelClaims": 43,
+     "labelCorrect": 22,
+     "labelCoverage": 0.9767,
+     "matchedLabelRequired": 43,
+     "fullyCorrect": 22
+    },
+    "candidate": {
+     "gtFields": 235,
+     "predictions": 87,
+     "truePositive": 46,
+     "falsePositive": 41,
+     "falseNegative": 189,
+     "precision": 0.5287,
+     "recall": 0.1957,
+     "f1": 0.2857,
+     "typeAccuracy": 0.9348,
+     "labelAccuracy": 0.5,
+     "labelClaims": 46,
+     "labelCorrect": 23,
+     "labelCoverage": 0.9783,
+     "matchedLabelRequired": 46,
+     "fullyCorrect": 22
+    },
+    "additions": {
+     "trueNew": 3,
+     "duplicateOfBaselineGt": 0,
+     "falseAddition": 0,
+     "trueNewTypeCorrect": 0,
+     "trueNewLabelCorrect": 1,
+     "trueNewLabelClaims": 3,
+     "trueNewDetails": [
+      {
+       "id": "s_p5_0005",
+       "pageIndex": 5,
+       "proposedType": "date",
+       "gtType": "text",
+       "labelText": "Datum, UnterschriftUNamensangabe durch die auszubildende Person",
+       "gtLabel": "Datum, Unterschrift/Namensangabe durch die auszubildende Person",
+       "iou": 0.8972
+      },
+      {
+       "id": "s_p5_0004",
+       "pageIndex": 5,
+       "proposedType": "date",
+       "gtType": "text",
+       "labelText": "Datum, Unterschrift/Namensangabe der/des gesetzlichen VertreterinNertreters (bei Minderjährigen)",
+       "gtLabel": "Datum, Unterschrift/Namensangabe der/des gesetzlichen Vertreterin/Vertreters (bei Minderjährigen)*",
+       "iou": 0.8885
+      },
+      {
+       "id": "s_p0_0001",
+       "pageIndex": 0,
+       "proposedType": "text",
+       "gtType": "multiline",
+       "labelText": "Förderungsnummer (falls vorhanden)",
+       "gtLabel": "Förderungsnummer (falls vorhanden)",
+       "iou": 0.7447
+      }
+     ],
+     "duplicateDetails": [],
+     "falseDetails": []
+    }
+   },
+   "buergergeld-anlage-uh1": {
+    "fields": 44,
+    "baseline": {
+     "gtFields": 44,
+     "predictions": 52,
+     "truePositive": 38,
+     "falsePositive": 14,
+     "falseNegative": 6,
+     "precision": 0.7308,
+     "recall": 0.8636,
+     "f1": 0.7917,
+     "typeAccuracy": 0.7368,
+     "labelAccuracy": 0.7105,
+     "labelClaims": 38,
+     "labelCorrect": 27,
+     "labelCoverage": 0.8947,
+     "matchedLabelRequired": 38,
+     "fullyCorrect": 21
+    },
+    "candidate": {
+     "gtFields": 44,
+     "predictions": 52,
+     "truePositive": 38,
+     "falsePositive": 14,
+     "falseNegative": 6,
+     "precision": 0.7308,
+     "recall": 0.8636,
+     "f1": 0.7917,
+     "typeAccuracy": 0.7368,
+     "labelAccuracy": 0.7105,
+     "labelClaims": 38,
+     "labelCorrect": 27,
+     "labelCoverage": 0.8947,
+     "matchedLabelRequired": 38,
+     "fullyCorrect": 21
+    },
+    "additions": {
+     "trueNew": 0,
+     "duplicateOfBaselineGt": 0,
+     "falseAddition": 0,
+     "trueNewTypeCorrect": 0,
+     "trueNewLabelCorrect": 0,
+     "trueNewLabelClaims": 0,
+     "trueNewDetails": [],
+     "duplicateDetails": [],
+     "falseDetails": []
+    }
+   }
+  }
+ },
+ "risks": {
+  "falseAdditionsOnGt": 0,
+  "duplicateAdditions": 0,
+  "unlabeledAdditions": 0,
+  "checkboxContainedAdditions": 0,
+  "printedTextInsideAdditions": 0,
+  "labelNotLocal": 0,
+  "longLabels": 1,
+  "longLabelDetails": [
+   {
+    "form": "bafoeg-formblatt-7",
+    "id": "s_p0_0008",
+    "label": "Datum, UnterschriftUNamensangabe durch die auszubildende Person Datum, UnterschrifUNamensangabe durch die gesetzliche"
+   }
+  ],
+  "typeMismatchesAgainstGt": 3,
+  "ocrSlashLabelArtifacts": 5
+ },
+ "gates": {
+  "integrationOff": "PASS",
+  "integrationOn": "PASS",
+  "privacy": "PASS both",
+  "flutterAnalyze": "PASS (no issues, 124.4s)",
+  "dartFormat": "PASS (448 files, 0 changed)",
+  "recognitionTests": "694 passed",
+  "applicationTests": "227 passed",
+  "corpusToolTests": "driver contract, predictions, selector, recall diff: OK"
+ },
+ "recommendation": {
+  "flag": "KEEP_OFF",
+  "reason": "No false additions and all 26 forms append-only, but adding fields regresses GT type accuracy 87.65% -> 84.52% and label accuracy 60.49% -> 59.52% on the two GT forms: 11 signature bands are typed date although the GT signature fields are text, and one addition on bafoeg-formblatt-7 merges two adjacent signature captions.",
+  "generalFixes": [
+   {
+    "id": "signature-type-gate",
+    "summary": "Type a band whose caption contains Unterschrift/Namensangabe (or Datum plus Unterschrift) as multiline/text, not date."
+   },
+   {
+    "id": "caption-span-split",
+    "summary": "Split a caption line at large horizontal gaps and choose the span with the greatest x-overlap with the band, so side-by-side signature captions cannot merge."
+   },
+   {
+    "id": "ocr-label-repair",
+    "summary": "Normalise OCR slash/word joins such as 'UnterschriftUNamensangabe' and 'VertreterinNertreters' in label repair; this affects baseline OCR labels too."
+   }
+  ],
+  "activationCondition": "Rerun this harness after the two general fixes; activate when the three bafoeg-1 additions are type- and label-correct, the long-label flag is gone, and all 26 forms remain append-only with zero false additions."
+ }
+}

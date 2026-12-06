@@ -46,6 +46,7 @@ FormFieldCandidate _reconstructed({
   String? captionText,
   String captionRole = 'header',
   String surface = 'table_cell',
+  double bandLineRatio = 2,
 }) {
   final DisplayRect normalized = DisplayRect(
     x: rect.x / _pageWidthPt,
@@ -72,7 +73,7 @@ FormFieldCandidate _reconstructed({
       captionBlockId: captionText == null ? null : 'ocr_0_1',
       captionText: captionText,
       captionRole: captionRole,
-      bandLineRatio: 2,
+      bandLineRatio: bandLineRatio,
       accepted: true,
       gateReason: captionRole,
     ),
@@ -307,5 +308,113 @@ void main() {
       'number',
     );
     expect(typeOf('In welcher Höhe? (Angabe in Euro)'), 'number');
+  });
+
+  test('a signature noun wins over a date noun on a reconstructed band', () {
+    FieldAssignment assign(String caption, {String surface = 'table_cell'}) {
+      final FormFieldCandidate candidate = _reconstructed(
+        id: 'r_p0_0001',
+        rect: DisplayRect(x: 59.4, y: 340.0, width: 200.0, height: 16.0),
+        captionText: caption,
+        surface: surface,
+      );
+      return _assign(<FormFieldCandidate>[
+        candidate,
+      ], const <LabelObservation>[]).fields.single;
+    }
+
+    for (final String caption in <String>[
+      'Datum, Unterschrift/Namensangabe durch die auszubildende Person',
+      'Datum, UnterschriftUNamensangabe durch die auszubildende Person',
+      'Datum, UnterschrifUNamensangabe durch die erklärende Person',
+      'Datum, Unterschrift(en) und Namensangabe',
+      'Datum, unterschrieben von der antragstellenden Person',
+      'Namensangabe',
+    ]) {
+      expect(assign(caption).proposedType, 'text', reason: caption);
+    }
+    // A genuine date caption without a signature noun stays a date.
+    expect(assign('Ort, Datum').proposedType, 'date');
+    expect(assign('Datum').proposedType, 'date');
+    expect(assign('Seit wann?').proposedType, 'date');
+  });
+
+  test('the generic signature slash join is repaired in the label only', () {
+    final FormFieldCandidate candidate = _reconstructed(
+      id: 'r_p0_0001',
+      rect: DisplayRect(x: 59.4, y: 340.0, width: 200.0, height: 16.0),
+      captionText:
+          'Datum, UnterschriftUNamensangabe durch die auszubildende Person',
+    );
+    final FieldAssignment assignment = _assign(<FormFieldCandidate>[
+      candidate,
+    ], const <LabelObservation>[]).fields.single;
+    expect(
+      assignment.labelText,
+      'Datum, Unterschrift/Namensangabe durch die auszubildende Person',
+    );
+    expect(candidate.reconstruction!.captionText, contains('UNamensangabe'));
+
+    final FormFieldCandidate representative = _reconstructed(
+      id: 'r_p0_0002',
+      rect: DisplayRect(x: 59.4, y: 360.0, width: 200.0, height: 16.0),
+      captionText:
+          'Datum, Unterschrift/Namensangabe des gesetzlichen '
+          'VertreterinNertreters',
+    );
+    expect(
+      _assign(<FormFieldCandidate>[
+        representative,
+      ], const <LabelObservation>[]).fields.single.labelText,
+      'Datum, Unterschrift/Namensangabe des gesetzlichen '
+      'Vertreterin/Vertreters',
+    );
+
+    // An unrelated compound with the same letter pattern stays unchanged.
+    final FormFieldCandidate unrelated = _reconstructed(
+      id: 'r_p0_0003',
+      rect: DisplayRect(x: 59.4, y: 380.0, width: 200.0, height: 16.0),
+      captionText: 'GebäudeNertreters',
+    );
+    expect(
+      _assign(<FormFieldCandidate>[
+        unrelated,
+      ], const <LabelObservation>[]).fields.single.labelText,
+      'GebäudeNertreters',
+    );
+  });
+
+  test('a wide tall header band is multiline, a narrow one stays text', () {
+    FieldAssignment typed({required double width, required double ratio}) {
+      final FormFieldCandidate candidate = _reconstructed(
+        id: 'r_p0_0001',
+        rect: DisplayRect(x: 100.0, y: 200.0, width: width, height: 24.0),
+        captionText: 'Förderungsnummer (falls vorhanden)',
+        captionRole: 'header',
+        bandLineRatio: ratio,
+      );
+      return _assign(<FormFieldCandidate>[
+        candidate,
+      ], const <LabelObservation>[]).fields.single;
+    }
+
+    // 0.4 of the 595.28 pt page is 238.1 pt.
+    expect(typed(width: 275.0, ratio: 4.3).proposedType, 'multiline');
+    expect(typed(width: 120.0, ratio: 4.3).proposedType, 'text');
+    expect(typed(width: 275.0, ratio: 2.0).proposedType, 'text');
+    // Signature captions keep the signature gate even in a wide tall band.
+    final FormFieldCandidate signature = _reconstructed(
+      id: 'r_p0_0002',
+      rect: DisplayRect(x: 100.0, y: 250.0, width: 275.0, height: 24.0),
+      captionText: 'Datum, Unterschrift/Namensangabe durch die Person',
+      captionRole: 'header',
+      bandLineRatio: 4.3,
+    );
+    expect(
+      _assign(<FormFieldCandidate>[
+        signature,
+      ], const <LabelObservation>[]).fields.single.proposedType,
+      'text',
+    );
   });
 }
