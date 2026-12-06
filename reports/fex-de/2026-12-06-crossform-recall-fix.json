@@ -100,8 +100,11 @@
   "recognitionTests": "699 passed",
   "applicationTests": "227 passed",
   "corpusIntegration": "PASS 26/26 forms 99/99 pages",
-  "privacy": "PASS"
+  "privacy": "PASS",
+  "targetedRecallTests": "27 passed"
  },
- "recommendation": "activate",
- "caveat": "Wohngeld qualification suite keeps its pre-existing 0.90 label gate; the 0.88 floor and all task targets pass."
+ "recommendation": "activate (production default ON; explicit =0 disables)",
+ "caveat": "Wohngeld qualification suite keeps its pre-existing 0.90 label gate; the 0.88 floor and all task targets pass.",
+ "default": "ON",
+ "disablePath": "--dart-define=FEX_DE_RECALL_RECONSTRUCTION=0 (or FEX_DE_RECALL_RECONSTRUCTION=0 to a driver)"
 }

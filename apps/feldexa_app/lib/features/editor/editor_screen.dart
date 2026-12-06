@@ -132,6 +132,18 @@ import 'package:feldexa_ui/feldexa_ui.dart';
 import 'package:flutter/foundation.dart' show debugPrint, kDebugMode, kIsWeb;
 import 'package:flutter/material.dart' hide PageView;
 
+/// Whether the post-OCR recall reconstruction stage runs for an analysis.
+///
+/// The production default is ON. Only an explicit compile-time
+/// `--dart-define=FEX_DE_RECALL_RECONSTRUCTION=0` disables the stage; any
+/// other value (including an absent define) keeps it enabled. [rawValue] is a
+/// test seam for the compile-time value.
+bool recallReconstructionEnabled({String? rawValue}) {
+  final String value =
+      rawValue ?? const String.fromEnvironment('FEX_DE_RECALL_RECONSTRUCTION');
+  return value.trim() != '0';
+}
+
 /// Stable key for a completed first analysis run whose revision was saved.
 const String editorAnalysisReadyKey = 'analysis-ready';
 
@@ -897,7 +909,7 @@ class EditorScreenState extends State<EditorScreen> {
       'ANALYSIS_START:PAGES=${pages.length}:UNREADABLE=${unreadable.length}:SOURCE_BYTES=${loaded.sourceBytes.isEmpty ? 0 : 1}:OCR=${widget.runtime.ocr == null ? 0 : 1}',
     );
     _analysisDiagnostic(
-      'ANALYSIS_RECALL:${const String.fromEnvironment('FEX_DE_RECALL_RECONSTRUCTION')}',
+      'ANALYSIS_RECALL:${recallReconstructionEnabled() ? 1 : 0}',
     );
     final Stopwatch stopwatch = Stopwatch()..start();
     final analysis.DocumentAnalysisResult result;
@@ -912,11 +924,11 @@ class EditorScreenState extends State<EditorScreen> {
           ocrPort: widget.runtime.ocr,
         ),
         execution: widget.runtime.recognitionExecution,
-        // Compile-time flag: `--dart-define=FEX_DE_RECALL_RECONSTRUCTION=1`.
+        // Compile-time flag; the recall stage is ON by default. An explicit
+        // `--dart-define=FEX_DE_RECALL_RECONSTRUCTION=0` disables it.
         // `bool.fromEnvironment` only accepts `true`/`false`, so the 0|1
         // build flag is read as a string.
-        recallReconstruction:
-            const String.fromEnvironment('FEX_DE_RECALL_RECONSTRUCTION') == '1',
+        recallReconstruction: recallReconstructionEnabled(),
       ).timeout(widget.analysisTimeout);
     } on TimeoutException {
       stopwatch.stop();

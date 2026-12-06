@@ -6,7 +6,8 @@
 | Branch | `fex-de-crossform-recall` |
 | Base | `main` `10ebb5d` (recall reconstruction default OFF) |
 | Fix commit | `f0685e8` (`fix(recognition): gate signature typing and split merged caption spans`) |
-| Flag | `FEX_DE_RECALL_RECONSTRUCTION=0` vs `=1` |
+| Default flip | this commit: the recall stage is now ON by default; `--dart-define=FEX_DE_RECALL_RECONSTRUCTION=0` disables it |
+| Flag used in the OFF/ON evidence | `FEX_DE_RECALL_RECONSTRUCTION=0` vs `=1` (both still accepted) |
 | Device | `emulator-5554`, AVD `T025_Pixel7_API35_KVM_20261115`, API 35 |
 | Corpus | `fex-de-0.1-pilot-2026-12-03`, development split, 26 forms / 99 pages |
 | OFF run | `reports/fex-de/corpus/run-20261206-crossform-fix-off` — PASS |
@@ -15,8 +16,10 @@
 | Wohngeld E2E ON | `reports/t403/run-20261206-crossform-fix-wohngeld-on` |
 | Prior finding | `reports/fex-de/2026-12-06-crossform-recall.md` |
 
-No product default changed: the reconstruction flag stays OFF unless the owner
-activates it. This branch is not merged.
+The production default is now ON (this commit). An explicit
+`--dart-define=FEX_DE_RECALL_RECONSTRUCTION=0` is the only disable path; an
+absent define or any other value keeps the stage enabled. This branch is not
+merged.
 
 ## 1. General fixes
 
@@ -110,19 +113,24 @@ All metric floors named for this task pass. The full driver ran every stage:
 |---|---|
 | `flutter analyze --no-pub` | PASS, no issues |
 | `dart format --set-exit-if-changed .` | PASS, 448 files, 0 changed |
-| `flutter test` recognition | 699 passed |
+| Targeted recall/default tests after the default flip | 27 passed |
+| `flutter test` recognition (fix commit) | 699 passed |
 | `flutter test` application | 227 passed |
 | Corpus OFF / ON integration | PASS, 26 / 26 forms, 99 / 99 pages |
 | Privacy checks | PASS both runs |
 
 ## 5. Activation recommendation
 
-**Activate `FEX_DE_RECALL_RECONSTRUCTION=1`.** Every stated activation target
+**Activate (`FEX_DE_RECALL_RECONSTRUCTION` default ON).** Every stated activation target
 passes: the three BAföG 1 additions are type- and label-correct, aggregate type
 and label accuracy are restored above the OFF values, the long-label flag is
 gone, all 26 forms are append-only with zero false, duplicate, checkbox,
 printed-text or unlabeled additions, and the Wohngeld field recall/F1, type,
 label and coverage/checkbox/CER/export gates hold or improve.
+
+Disable path: pass `--dart-define=FEX_DE_RECALL_RECONSTRUCTION=0` to the build,
+or export `FEX_DE_RECALL_RECONSTRUCTION=0` to the corpus/T403 drivers. The
+production flag function treats only the exact value `0` as disabled.
 
 Caveat for the owner: the Wohngeld qualification driver keeps its pre-existing
 strict 0.90 label gate, which no recent main or recall run has met. If that

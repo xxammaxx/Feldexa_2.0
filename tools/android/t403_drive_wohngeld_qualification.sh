@@ -51,12 +51,17 @@ if [[ "${T403_LABEL_REPAIR:-0}" == "1" ]]; then
   log "T403 LABEL REPAIR: enabled for this build"
 fi
 
-# Recall-reconstruction build flag (default off). The integration test reads
-# the compile-time define from the editor screen; the driver forwards it.
+# Recall-reconstruction build flag (production default ON). The integration
+# test reads the compile-time define from the editor screen. An explicit `=0`
+# is forwarded as the disable path; `=1` is forwarded explicitly for evidence;
+# an empty value forwards no define so the production default applies.
 DART_DEFINES=()
-if [[ "${FEX_DE_RECALL_RECONSTRUCTION:-0}" == "1" ]]; then
-  DART_DEFINES+=(--dart-define=FEX_DE_RECALL_RECONSTRUCTION=1)
-fi
+case "${FEX_DE_RECALL_RECONSTRUCTION:-}" in
+  '') ;;
+  '0') DART_DEFINES+=(--dart-define=FEX_DE_RECALL_RECONSTRUCTION=0) ;;
+  '1') DART_DEFINES+=(--dart-define=FEX_DE_RECALL_RECONSTRUCTION=1) ;;
+  *) echo "T403 DRIVER: FEX_DE_RECALL_RECONSTRUCTION must be 0 or 1" >&2; exit 1 ;;
+esac
 
 TEST_PID=""
 ACK_PID=""
@@ -198,7 +203,7 @@ else
     "${DART_DEFINES[@]}" ${LABEL_REPAIR_DEFINE[@]+"${LABEL_REPAIR_DEFINE[@]}"} >"$LOG" 2>&1 &
 fi
 TEST_PID=$!
-record "RECALL_RECONSTRUCTION:${FEX_DE_RECALL_RECONSTRUCTION:-0}"
+record "RECALL_RECONSTRUCTION:${FEX_DE_RECALL_RECONSTRUCTION:-default-on}"
 record "TEST_STARTED:pid=$TEST_PID"
 
 OUTPUT_DEVICE=""

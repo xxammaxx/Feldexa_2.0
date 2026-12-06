@@ -112,8 +112,8 @@ record_exit() {
 }
 
 # Optional compile-time recall reconstruction flag. Empty means the production
-# default (OFF); only the explicit 0|1 build flag is accepted so the evidence
-# records exactly which path ran.
+# default (ON); only the explicit 0|1 build flag is forwarded so the evidence
+# records exactly which path ran. `=0` is the explicit disable path.
 RECALL_RECONSTRUCTION="${FEX_DE_RECALL_RECONSTRUCTION:-}"
 case "$RECALL_RECONSTRUCTION" in
   ''|'0'|'1') ;;
@@ -437,7 +437,7 @@ record = {
     "deviceDirectory": env.get("STAGING", ""),
     "dartDefines": {
         "FEX_DE_RECALL_RECONSTRUCTION": env.get("RECALL_RECONSTRUCTION", "")
-        or "0",
+        or "default-on",
     },
     "failure": {
         "exitCode": int(status) if status.isdigit() else None,
@@ -659,7 +659,7 @@ cd "$ROOT"
 PUB_EXIT=$?
 record_exit "$PUB_EXIT" "flutter pub get --offline --directory $APP"
 [[ "$PUB_EXIT" -eq 0 ]] || fail "flutter pub get --offline failed (see $PUB_LOG)"
-record "RECALL_RECONSTRUCTION:${RECALL_RECONSTRUCTION:-0}"
+record "RECALL_RECONSTRUCTION:${RECALL_RECONSTRUCTION:-default-on}"
 
 rm -f "$TEST_EXIT_FILE" "$TEST_PID_FILE"
 # Run the test in its own session (setsid) and pass the staging directory it
@@ -781,7 +781,9 @@ wait "$TEST_PID" 2>/dev/null || true
 TEST_PID=""
 TEST_EXIT="255"
 [[ -f "$TEST_EXIT_FILE" ]] && TEST_EXIT="$(cat "$TEST_EXIT_FILE")"
-record_exit "$TEST_EXIT" "flutter test --no-pub $TEST_FILE -d $SERIAL --dart-define=FEX_CORPUS_DEVICE_DIR=$STAGING --dart-define=FEX_DE_RECALL_RECONSTRUCTION=${RECALL_RECONSTRUCTION:-0}"
+RECORDED_RECALL_DEFINE=""
+[[ -n "$RECALL_RECONSTRUCTION" ]] && RECORDED_RECALL_DEFINE=" --dart-define=FEX_DE_RECALL_RECONSTRUCTION=$RECALL_RECONSTRUCTION"
+record_exit "$TEST_EXIT" "flutter test --no-pub $TEST_FILE -d $SERIAL --dart-define=FEX_CORPUS_DEVICE_DIR=$STAGING$RECORDED_RECALL_DEFINE"
 
 # Pull any record whose marker raced the test exit; run-as works while the app
 # is installed, so a completed record is still recoverable.
