@@ -153,17 +153,13 @@ void main() {
       _label('dertem Blatt)', _rect(295.85, 197.65, 45.85, 7.43)),
     ]);
     // The heading stack before the help sentence stays one shared column
-    // header. It starts at the top line and keeps the following printed
-    // caption lines; the wrapped help sentence itself is never a header.
+    // header: the top line plus every following printed caption line. The
+    // wrapped help sentence itself is never a header.
+    const String header =
+        'Höhe der (Brutto-) Einnahmen bzw. rpositiven Einkünfte '
+        '(erhöhte Werbungskosten und Kinderbetreuungskosten';
     for (final FieldAssignment assignment in result.fields) {
-      expect(
-        assignment.labelText,
-        contains('Höhe der (Brutto-)'),
-        reason: assignment.id,
-      );
-      expect(assignment.labelText, contains('Einnahmen bzw.'));
-      expect(assignment.labelText, contains('betreuungskosten'));
-      expect(assignment.labelText, isNot(contains('ggf. bitte auf geson-')));
+      expect(assignment.labelText, header, reason: assignment.id);
     }
   });
 

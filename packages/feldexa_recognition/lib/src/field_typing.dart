@@ -2245,6 +2245,14 @@ final class FieldTyping {
     // merely because it is printed higher on the page.
     final List<_CaptionBlock> ordered = List<_CaptionBlock>.of(blocks)
       ..sort((_CaptionBlock a, _CaptionBlock b) {
+        // A unit annotation is a fallback shared caption: it is processed
+        // after every real header, so it can only replace a repaired-header
+        // label, never claim a column before the header does.
+        final int aUnit = _isUnitAnnotation(a.text.trim()) ? 1 : 0;
+        final int bUnit = _isUnitAnnotation(b.text.trim()) ? 1 : 0;
+        if (aUnit != bUnit) {
+          return aUnit.compareTo(bUnit);
+        }
         final double aBottom = a.rect.y + a.rect.height;
         final double bBottom = b.rect.y + b.rect.height;
         final int byBottom = bBottom.compareTo(aBottom);
@@ -2409,8 +2417,14 @@ final class FieldTyping {
       };
       for (final int index in domain) {
         final _RankedLabel? existing = owned[index];
-        if (existing != null &&
-            !unitFallback &&
+        if (unitFallback) {
+          // The unit line replaces only a label assigned by the repaired
+          // header above it. It never labels an unlabelled cell and never
+          // overwrites a nearer field-owned caption.
+          if (existing == null || !existing.repairedHeader) {
+            continue;
+          }
+        } else if (existing != null &&
             !_isHelpContinuationOverride(
               existing,
               observations,
@@ -2439,6 +2453,7 @@ final class FieldTyping {
           position: FieldLabelPosition.above,
           gapPt: field.y - headerBottom,
           score: 0.5,
+          repairedHeader: block.inflated,
         );
       }
     }
@@ -2900,6 +2915,7 @@ final class FieldTyping {
               singleLineHeightPt != null &&
               singleLineHeightPt.isFinite &&
               singleLineHeightPt > 0 &&
+              observation.rect.width >= observation.rect.height &&
               observation.rect.height >
                   singleLineHeightPt * _captionBodyHeightMaxFactor,
         ),
@@ -3000,6 +3016,7 @@ final class FieldTyping {
         singleLineHeightPt.isFinite &&
         singleLineHeightPt > 0;
     if (typographyMeasured &&
+        rect.width >= rect.height &&
         rect.height > singleLineHeightPt * _captionBodyHeightMaxFactor) {
       final double height = singleLineHeightPt;
       final double y = rect.y + (rect.height - height) / 2;
@@ -4558,6 +4575,7 @@ final class _RankedLabel {
     required this.score,
     this.ownable = true,
     this.anchorText,
+    this.repairedHeader = false,
   });
 
   final int observationIndex;
@@ -4582,6 +4600,11 @@ final class _RankedLabel {
   /// Non-caption lines (bare item numbers, private-use glyphs) participate in
   /// the conservative ambiguity comparison but are never emitted.
   final bool ownable;
+
+  /// Whether a shared column header that contains a repaired OCR merge
+  /// assigned this label. The intact unit fallback may replace only such a
+  /// label, never a nearer field-owned caption and never an unlabeled cell.
+  final bool repairedHeader;
 }
 
 final class _Semantics {

@@ -162,6 +162,32 @@ void main() {
     }
   });
 
+  test('a rotated vertical line is not a normalised caption box', () {
+    final List<LabelObservation> observations = <LabelObservation>[
+      _line('Fülltext eins', _rect(50, 400, 60, 8)),
+      _line('Fülltext zwei', _rect(50, 410, 60, 8)),
+      _line('Fülltext drei', _rect(50, 420, 60, 8)),
+      _line('Stand: Januar 2023', _rect(40, 60, 11.88, 57.59)),
+    ];
+    final List<Map<String, Object?>> blocks = FieldTyping.debugCaptionBlocks(
+      observations,
+    );
+    final Map<String, Object?> stampBlock = blocks.firstWhere(
+      (Map<String, Object?> block) =>
+          (block['texts']! as List<Object?>).contains('Stand: Januar 2023'),
+    );
+    final Map<String, Object?> stampLine =
+        (stampBlock['lines']! as List<Object?>)
+            .cast<Map<String, Object?>>()
+            .firstWhere(
+              (Map<String, Object?> line) =>
+                  line['text'] == 'Stand: Januar 2023',
+            );
+    final Map<String, Object?> flow =
+        stampLine['flowRect']! as Map<String, Object?>;
+    expect(flow['height'], 57.59);
+  });
+
   test('a repaired header yields to the intact unit line', () {
     final List<FormFieldCandidate> fields = _fields(
       _page(<double>[260, 290, 320]),
