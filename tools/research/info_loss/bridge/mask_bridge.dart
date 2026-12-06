@@ -1,3 +1,6 @@
+// Lab-only bridge: it imports workspace packages without a pubspec entry.
+// ignore_for_file: depend_on_referenced_packages
+
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
