@@ -3804,7 +3804,7 @@ final class FieldTyping {
     // caption height, and the current owner is a far above caption. A near
     // supported above caption stays the field's caption even when an inline
     // block exists.
-    final double farGapPt = math.max(_repairLocalGapPt, 2 * lineHeightPt);
+    final double farGapPt = math.max(_repairLocalGapPt, 2.5 * lineHeightPt);
     if (label.position == FieldLabelPosition.above && label.gapPt >= farGapPt) {
       _CaptionBlock? inline;
       for (final _CaptionBlock block in blocks) {
@@ -4079,7 +4079,7 @@ final class FieldTyping {
   /// Whether [block] is a list item, including a bullet-less OCR row.
   ///
   /// A bullet-less item is recognized structurally: at least three short
-  /// same-column blocks stacked with a row pitch of at most 2 line heights.
+  /// same-column blocks stacked with a row pitch of at most 3 line heights.
   /// A wrapped header is one block (or at most two), so it does not match.
   static bool _isRepairListLike(
     _CaptionBlock block,
@@ -4089,7 +4089,7 @@ final class FieldTyping {
     if (_isRepairListBlock(block)) {
       return true;
     }
-    final double maxPitch = 2.0 * math.max(1.0, lineHeightPt);
+    final double maxPitch = 3.0 * math.max(1.0, lineHeightPt);
     int siblings = 0;
     for (final _CaptionBlock other in blocks) {
       if (identical(other, block)) {
@@ -4114,7 +4114,7 @@ final class FieldTyping {
       final double ratio =
           math.max(block.rect.height, other.rect.height) /
           math.min(block.rect.height, other.rect.height);
-      if (ratio > 1.6) {
+      if (ratio > 2.5) {
         continue;
       }
       final double gap = other.rect.y >= block.rect.y

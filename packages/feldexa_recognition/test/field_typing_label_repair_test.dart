@@ -128,9 +128,9 @@ void main() {
         _observation(
           'Aenderungen oder Ergaenzungen unter Nummer(n)',
           100,
-          470,
+          465,
           180,
-          10,
+          8,
         ),
         _observation('Ort, Datum', 100, 505, 60, 8),
       ]),
@@ -269,6 +269,28 @@ void main() {
     expect(field.labelRepairReason, isNull);
     expect(field.labelText, isNot('Sachleistungen'));
   });
+
+  test(
+    'test_production_bulletless_list_with_wrapped_sibling_is_not_a_caption',
+    () {
+      final FieldAssignment field = _only(
+        _assign(_field('f', 155.875, 249.75, 134.25, 28.5), <LabelObservation>[
+          _observation('(Name, Vorname)', 62.6, 262.8, 62.6, 7.6),
+          _observation('Elterngeld', 168.1, 213.4, 35.3, 7.6),
+          _observation(
+            'auslaendische Einkuenfte / Einnahmen',
+            167.7,
+            221.4,
+            101.9,
+            16.9,
+          ),
+          _observation('Sachleistungen', 167.7, 240.8, 54.3, 8.3),
+        ]),
+      );
+      expect(field.labelRepairReason, isNull);
+      expect(field.labelText, isNot('Sachleistungen'));
+    },
+  );
 
   test('test_near_supported_caption_is_not_overridden_by_inline_block', () {
     final FieldAssignment field = _only(
