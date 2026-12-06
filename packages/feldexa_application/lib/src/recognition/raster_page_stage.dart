@@ -472,12 +472,19 @@ RasterPageStageOutcome _reconstruct(RasterPageStageTask task) {
 
 RasterPageStageOutcome _assemble(RasterPageStageTask task) {
   try {
+    // Reconstruction appends its bands after the frozen detector inventory.
+    // Type that prefix on its own first so no appended band can rewrite an
+    // original field's label or type (append-only behavior, not only ids).
+    final int reconstructedAt = task.candidates.indexWhere(
+      (FormFieldCandidate candidate) => candidate.reconstruction != null,
+    );
     final FieldTypingResult typing = FieldTyping.assign(
       candidates: task.candidates,
       pageIndex: task.pageIndex,
       pageWidthPt: task.pageWidthPt,
       pageHeightPt: task.pageHeightPt,
       observations: task.labels,
+      frozenPrefix: reconstructedAt > 0 ? reconstructedAt : null,
     );
     final List<Map<String, Object?>> suggestions = FieldAssembly.assemble(
       pageIndex: task.pageIndex,

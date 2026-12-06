@@ -54,6 +54,14 @@ abstract final class FieldAssembly {
     for (int index = 0; index < candidates.length; index++) {
       final FormFieldCandidate candidate = candidates[index];
       final FieldAssignment assignment = typing.fields[index];
+      if (candidate.reconstruction != null && assignment.labelText == null) {
+        // The recall reconstruction appends only evidence-backed candidates.
+        // A reconstructed band that no trustworthy local caption reached is
+        // not a field: it has no printed caption and no value type, so it is
+        // suppressed here (the spec's no-caption rule). Original detector
+        // candidates are never suppressed this way.
+        continue;
+      }
       final String proposedType = _proposedType(candidate, assignment);
       if (!admitsValueOfType(
         rect: candidate.rect,

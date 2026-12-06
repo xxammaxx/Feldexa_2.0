@@ -585,6 +585,59 @@ final class FieldTyping {
     required double pageHeightPt,
     required List<LabelObservation> observations,
     FieldTypingConfig config = FieldTypingConfig.production,
+    int? frozenPrefix,
+  }) {
+    if (frozenPrefix != null &&
+        frozenPrefix > 0 &&
+        frozenPrefix < candidates.length) {
+      // The recall reconstruction stage appends candidates after the frozen
+      // detector inventory. Typing the original prefix alone first keeps every
+      // pre-existing assignment byte-identical; the appended candidates are
+      // typed in a second pass that may compete with each other but never
+      // rewrites an original field's label or type.
+      final FieldTypingResult frozen = _assignCore(
+        candidates: candidates.sublist(0, frozenPrefix),
+        pageIndex: pageIndex,
+        pageWidthPt: pageWidthPt,
+        pageHeightPt: pageHeightPt,
+        observations: observations,
+        config: config,
+      );
+      final FieldTypingResult whole = _assignCore(
+        candidates: candidates,
+        pageIndex: pageIndex,
+        pageWidthPt: pageWidthPt,
+        pageHeightPt: pageHeightPt,
+        observations: observations,
+        config: config,
+      );
+      return FieldTypingResult._(
+        pageIndex: pageIndex,
+        pageWidthPt: pageWidthPt,
+        pageHeightPt: pageHeightPt,
+        fields: <FieldAssignment>[
+          ...frozen.fields,
+          ...whole.fields.sublist(frozenPrefix),
+        ],
+      );
+    }
+    return _assignCore(
+      candidates: candidates,
+      pageIndex: pageIndex,
+      pageWidthPt: pageWidthPt,
+      pageHeightPt: pageHeightPt,
+      observations: observations,
+      config: config,
+    );
+  }
+
+  static FieldTypingResult _assignCore({
+    required List<FormFieldCandidate> candidates,
+    required int pageIndex,
+    required double pageWidthPt,
+    required double pageHeightPt,
+    required List<LabelObservation> observations,
+    FieldTypingConfig config = FieldTypingConfig.production,
   }) {
     _validateObservations(
       observations,
@@ -673,7 +726,7 @@ final class FieldTyping {
 
     final List<FieldAssignment> fields = <FieldAssignment>[
       for (int index = 0; index < candidates.length; index++)
-        _buildAssignment(
+        _buildTypedAssignment(
           candidate: candidates[index],
           label: owned[index],
           ambiguous: owned[index] != null && ambiguous[index],
@@ -3510,6 +3563,186 @@ final class FieldTyping {
       ambiguousLabel: false,
       addedCues: const <String>[],
     );
+  }
+
+  /// Builds one assignment, preferring the reconstruction's local caption.
+  ///
+  /// A post-OCR reconstructed candidate carries the text-role gate's nearest
+  /// local caption block as evidence. The global ownership pass can prefer a
+  /// distant instruction paragraph or another row's option text because the
+  /// reconstructed band has no original detector semantics. For an appended
+  /// candidate the local caption selected by the reconstruction stage is the
+  /// stronger evidence, and the original inventory is already typed and frozen
+  /// by its own pass.
+  static FieldAssignment _buildTypedAssignment({
+    required FormFieldCandidate candidate,
+    required _RankedLabel? label,
+    required bool ambiguous,
+    required bool conflict,
+    required List<LabelObservation> observations,
+    required double? singleLineMedianHeightPt,
+    required FieldTypingConfig config,
+  }) {
+    final ReconstructionCandidateEvidence? evidence = candidate.reconstruction;
+    if (evidence != null) {
+      final FieldAssignment? local = _reconstructedAssignment(
+        candidate,
+        evidence,
+        singleLineMedianHeightPt: singleLineMedianHeightPt,
+      );
+      if (local != null) {
+        return local;
+      }
+    }
+    return _buildAssignment(
+      candidate: candidate,
+      label: label,
+      ambiguous: ambiguous,
+      conflict: conflict,
+      observations: observations,
+      singleLineMedianHeightPt: singleLineMedianHeightPt,
+      config: config,
+    );
+  }
+
+  /// Assigns an appended candidate the caption block the reconstruction stage
+  /// selected, or returns null when that block is not a trustworthy caption.
+  ///
+  /// Only the reconstruction's own evidence is consumed. No original
+  /// candidate, observation or threshold is changed.
+  static FieldAssignment? _reconstructedAssignment(
+    FormFieldCandidate candidate,
+    ReconstructionCandidateEvidence evidence, {
+    required double? singleLineMedianHeightPt,
+  }) {
+    final String? caption = evidence.captionText?.trim();
+    if (caption == null || caption.isEmpty) {
+      return null;
+    }
+    if (!_isTrustworthyReconstructionCaption(
+      role: evidence.captionRole,
+      text: caption,
+    )) {
+      return null;
+    }
+    final bool multilineGeometry =
+        evidence.surface == 'multiline' ||
+        _isMultilineGeometry(candidate.rect, singleLineMedianHeightPt);
+    final bool measurementValue = _isMeasurementValue(
+      labelText: caption,
+      multilineGeometry: multilineGeometry,
+    );
+    final _Semantics semantics = _semantics(
+      caption,
+      false,
+      multilineGeometry: multilineGeometry,
+      measurementValue: measurementValue,
+    );
+    String proposedType = semantics.type;
+    if (semantics.keywordType == null) {
+      if (_isDateCaption(caption)) {
+        proposedType = 'date';
+      } else if (_isCurrencyValueCaption(caption)) {
+        proposedType = 'number';
+      }
+    }
+    final List<String> cues = <String>[
+      ..._alignmentCues(FieldLabelPosition.above),
+      ...semantics.keywordCues,
+      if (semantics.hasNumericFamily) 'numeric_context',
+    ]..sort();
+    final String labelText = _displayText(caption);
+    return FieldAssignment._(
+      id: candidate.id,
+      pageIndex: candidate.pageIndex,
+      kind: candidate.kind,
+      rect: candidate.rect,
+      proposedType: proposedType,
+      labelText: labelText,
+      rawLabelText: labelText,
+      labelRect: null,
+      labelPosition: FieldLabelPosition.above,
+      labelConfidence: 0.5,
+      assignmentConfidence: 0.5,
+      labelScore: null,
+      labelGapPt: 0,
+      ambiguousLabel: false,
+      addedCues: cues.toSet().toList()..sort(),
+    );
+  }
+
+  /// Caption roles that describe the field itself and are safe to use as its
+  /// label. A `unit` block (`Euro`, `m 2`) annotates a value and never becomes
+  /// its label; an unknown role or a symbol-only block is not a caption.
+  static bool _isTrustworthyReconstructionCaption({
+    required String role,
+    required String text,
+  }) {
+    if (role != 'caption' && role != 'header' && role != 'instruction') {
+      return false;
+    }
+    int letters = 0;
+    for (final int rune in text.runes) {
+      if ((rune >= 0x41 && rune <= 0x5A) ||
+          (rune >= 0x61 && rune <= 0x7A) ||
+          (rune >= 0xC0 && rune <= 0x24F)) {
+        letters++;
+      }
+    }
+    return letters >= 2;
+  }
+
+  /// A date caption (`Sterbedatum`, `Einzugsdatum`, or a bare date question).
+  static bool _isDateCaption(String text) {
+    final String normalized = _normalizeForMatching(text)
+        .replaceAll(RegExp(r'[^a-z0-9 ]+'), ' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    if (normalized.contains('datum') || normalized.contains('geburtstag')) {
+      return true;
+    }
+    return normalized == 'wann' ||
+        normalized == 'ab wann' ||
+        normalized == 'seit wann';
+  }
+
+  /// Value nouns that make a currency caption numeric.
+  static bool _isCurrencyValueNoun(String token) {
+    return token == 'betrag' ||
+        token == 'summe' ||
+        token == 'hoehe' ||
+        token == 'miete' ||
+        token == 'zahl' ||
+        token == 'anzahl' ||
+        token.endsWith('einkommen') ||
+        token.endsWith('zahlung') ||
+        token.endsWith('betrag') ||
+        token.endsWith('summe') ||
+        token.endsWith('miete');
+  }
+
+  /// A value caption that names a currency unit and a value noun
+  /// (`Zukünftiges monatliches Einkommen in Euro`).
+  static bool _isCurrencyValueCaption(String text) {
+    final List<String> tokens = _normalizeForMatching(text)
+        .replaceAll(RegExp(r'[^a-z0-9€ ]+'), ' ')
+        .split(RegExp(r'\s+'))
+        .where((String token) => token.isNotEmpty)
+        .toList(growable: false);
+    bool unit = false;
+    bool value = false;
+    for (final String token in tokens) {
+      if (token == 'euro' ||
+          token == 'eur' ||
+          token == 'cent' ||
+          token == '€') {
+        unit = true;
+      }
+      if (_isCurrencyValueNoun(token)) {
+        value = true;
+      }
+    }
+    return unit && value;
   }
 
   static FieldAssignment _buildAssignment({
