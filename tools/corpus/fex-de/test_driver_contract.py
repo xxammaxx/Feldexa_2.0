@@ -86,7 +86,16 @@ class DriverDeviceDirTests(unittest.TestCase):
         )
         # Both evidence writers record the resolved effective value: an empty
         # flag means the production default ON, not an explicit 0.
-        self.assertIn('"default-on",', text)
+        self.assertIn(
+            '"FEX_DE_RECALL_RECONSTRUCTION": env.get("RECALL_RECONSTRUCTION", "")'
+            '\n        or "default-on",',
+            text,
+        )
+        self.assertIn(
+            '"FEX_DE_RECALL_RECONSTRUCTION": env["RECALL_RECONSTRUCTION"]'
+            '\n            or "default-on",',
+            text,
+        )
         self.assertNotIn(
             'FEX_DE_RECALL_RECONSTRUCTION"]\n            or "0"', text
         )
