@@ -40,6 +40,7 @@ import 'package:feldexa_recognition/src/geometry_detector.dart'
     show DisplayRect;
 import 'package:feldexa_recognition/src/label_observation.dart';
 import 'package:feldexa_recognition/src/page_analysis.dart';
+import 'package:feldexa_recognition/src/recall_reconstruction.dart';
 import 'package:feldexa_recognition/src/text_mask.dart';
 
 /// Hard per-page bound on one page's off-isolate stage run.
@@ -50,7 +51,7 @@ import 'package:feldexa_recognition/src/text_mask.dart';
 const Duration defaultPageAnalysisDeadline = Duration(seconds: 10);
 
 /// Which deterministic phase a [RasterPageStageTask] carries.
-enum RasterPageStagePhase { detect, assemble }
+enum RasterPageStagePhase { detect, reconstruct, assemble }
 
 /// One bytes-level stage task.
 ///
@@ -109,6 +110,47 @@ final class RasterPageStageTask {
       rgba: Uint8List(0),
       width: 0,
       height: 0,
+      candidates: List<FormFieldCandidate>.unmodifiable(candidates),
+      labels: List<LabelObservation>.unmodifiable(labels),
+      ocrUsed: ocrUsed,
+      pageContrastLow: pageContrastLow,
+      nativePdfFields: const <DisplayRect>[],
+    );
+  }
+
+  /// Creates a reconstruct task from the frozen inventory, the OCR lines and
+  /// the same RGBA render the detect phase used.
+  ///
+  /// The stage rebuilds the deterministic production [FormFieldMask] from the
+  /// bytes (no second render and no second detector) and appends evidence-only
+  /// writing-band candidates. It never runs OCR.
+  factory RasterPageStageTask.reconstruct({
+    required int pageIndex,
+    required double pageWidthPt,
+    required double pageHeightPt,
+    required Uint8List rgba,
+    required int width,
+    required int height,
+    required List<FormFieldCandidate> candidates,
+    required List<LabelObservation> labels,
+    required bool ocrUsed,
+    required bool pageContrastLow,
+  }) {
+    _validatePage(pageIndex, pageWidthPt, pageHeightPt);
+    if (width <= 0 || height <= 0) {
+      throw ArgumentError('raster dimensions must be positive.');
+    }
+    if (rgba.length != width * height * 4) {
+      throw ArgumentError('rgba.length must be exactly width * height * 4.');
+    }
+    return RasterPageStageTask._(
+      phase: RasterPageStagePhase.reconstruct,
+      pageIndex: pageIndex,
+      pageWidthPt: pageWidthPt,
+      pageHeightPt: pageHeightPt,
+      rgba: rgba,
+      width: width,
+      height: height,
       candidates: List<FormFieldCandidate>.unmodifiable(candidates),
       labels: List<LabelObservation>.unmodifiable(labels),
       ocrUsed: ocrUsed,
@@ -198,6 +240,7 @@ final class RasterPageStageOutcome {
     required this.cancelled,
     this.detection,
     this.textMask,
+    this.reconstruction,
   });
 
   /// A detect outcome with the frozen inventory and the OCR text mask.
@@ -226,6 +269,20 @@ final class RasterPageStageOutcome {
       discardedSuggestions: 0,
       timedOut: false,
       cancelled: false,
+    );
+  }
+
+  /// A reconstruct outcome with the amended inventory and diagnostics.
+  factory RasterPageStageOutcome.reconstructed(
+    RecallReconstructionResult reconstruction,
+  ) {
+    return RasterPageStageOutcome._(
+      suggestions: const <Map<String, Object?>>[],
+      failureCategory: null,
+      discardedSuggestions: 0,
+      timedOut: false,
+      cancelled: false,
+      reconstruction: reconstruction,
     );
   }
 
@@ -289,6 +346,9 @@ final class RasterPageStageOutcome {
   /// The OCR text mask; detect outcome only.
   final TextMaskResult? textMask;
 
+  /// The amended inventory; reconstruct outcome only.
+  final RecallReconstructionResult? reconstruction;
+
   /// Whether the stage produced no terminal result.
   bool get isFailed => failureCategory != null;
 
@@ -327,10 +387,14 @@ typedef RasterPageStageWork = RasterPageStageOutcome Function(
 /// for a page-level failure — failures are reported through
 /// [RasterPageStageOutcome].
 RasterPageStageOutcome runRasterPageStage(RasterPageStageTask task) {
-  if (task.phase == RasterPageStagePhase.detect) {
-    return _detect(task);
+  switch (task.phase) {
+    case RasterPageStagePhase.detect:
+      return _detect(task);
+    case RasterPageStagePhase.reconstruct:
+      return _reconstruct(task);
+    case RasterPageStagePhase.assemble:
+      return _assemble(task);
   }
-  return _assemble(task);
 }
 
 RasterPageStageOutcome _detect(RasterPageStageTask task) {
@@ -368,6 +432,42 @@ RasterPageStageOutcome _detect(RasterPageStageTask task) {
     detection: detection,
     textMask: textMask,
   );
+}
+
+RasterPageStageOutcome _reconstruct(RasterPageStageTask task) {
+  try {
+    return RasterPageStageOutcome.reconstructed(
+      FieldRecallReconstruction.reconstruct(
+        pageIndex: task.pageIndex,
+        pageWidthPt: task.pageWidthPt,
+        pageHeightPt: task.pageHeightPt,
+        rgba: task.rgba,
+        width: task.width,
+        height: task.height,
+        candidates: task.candidates,
+        labels: task.labels,
+        ocrUsed: task.ocrUsed,
+        pageContrastLow: task.pageContrastLow,
+      ),
+    );
+  } catch (_) {
+    // The stage is additive and fail-closed: any reconstruction fault leaves
+    // the frozen inventory exactly as detected, never a page failure.
+    return RasterPageStageOutcome.reconstructed(
+      FieldRecallReconstruction.reconstruct(
+        pageIndex: task.pageIndex,
+        pageWidthPt: task.pageWidthPt,
+        pageHeightPt: task.pageHeightPt,
+        rgba: task.rgba,
+        width: task.width,
+        height: task.height,
+        candidates: task.candidates,
+        labels: const <LabelObservation>[],
+        ocrUsed: false,
+        pageContrastLow: task.pageContrastLow,
+      ),
+    );
+  }
 }
 
 RasterPageStageOutcome _assemble(RasterPageStageTask task) {

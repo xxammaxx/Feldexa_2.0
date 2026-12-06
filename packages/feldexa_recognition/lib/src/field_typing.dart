@@ -233,6 +233,8 @@ import 'keyword_lexicon.dart';
 import 'label_observation.dart';
 import 'suggestion_schema.dart';
 
+part 'caption_blocks.dart';
+
 /// The documented position of an assigned label relative to its field.
 enum FieldLabelPosition {
   /// Printed on the field's own row, to its left (reading direction).
@@ -602,7 +604,7 @@ final class FieldTyping {
     // Group the page's OCR lines into deterministic caption blocks once. The
     // block is the label unit: a wrapped caption is not split between fields
     // and a stacked column header is not reduced to its bottom line.
-    final List<_CaptionBlock> captionBlocks = _buildCaptionBlocks(
+    final List<_CaptionBlock> captionBlocks = _buildCaptionBlocksInternal(
       observations,
       effectiveConfig,
     );
@@ -2764,81 +2766,6 @@ final class FieldTyping {
   /// lowercase continuation with at least two words on both lines). A block
   /// is the label unit for an above/group header; a side label keeps the
   /// anchor line that names the control.
-  static List<_CaptionBlock> _buildCaptionBlocks(
-    List<LabelObservation> observations,
-    FieldTypingConfig config,
-  ) {
-    final List<_BlockLine> lines = <_BlockLine>[];
-    for (int index = 0; index < observations.length; index++) {
-      final LabelObservation observation = observations[index];
-      final String text = observation.text.trim();
-      if (text.isEmpty ||
-          observation.ocrConfidence + 1e-9 < config.minLabelConfidence) {
-        continue;
-      }
-      lines.add(
-        _BlockLine(
-          index: index,
-          text: text,
-          rect: observation.rect,
-          flowRect: _flowRect(observation),
-          confidence: observation.ocrConfidence,
-        ),
-      );
-    }
-    lines.sort(_compareBlockLines);
-    final List<List<_BlockLine>> chains = <List<_BlockLine>>[];
-    for (final _BlockLine line in lines) {
-      int? bestChain;
-      _ChainChoice? bestChoice;
-      for (int index = 0; index < chains.length; index++) {
-        final _BlockLine last = chains[index].last;
-        if (!_canContinueCaption(last, line, config)) {
-          continue;
-        }
-        final _ChainChoice choice = _ChainChoice(
-          gap: line.flowRect.y - (last.flowRect.y + last.flowRect.height),
-          overlap: -_blockOverlapRatio(last.flowRect, line.flowRect),
-          bottom: last.flowRect.y + last.flowRect.height,
-          text: last.text,
-          x: last.flowRect.x,
-        );
-        if (bestChoice == null || choice.compareTo(bestChoice) < 0) {
-          bestChoice = choice;
-          bestChain = index;
-        }
-      }
-      if (bestChain == null) {
-        chains.add(<_BlockLine>[line]);
-      } else {
-        chains[bestChain].add(line);
-      }
-    }
-    final List<List<_BlockLine>> captionChains = <List<_BlockLine>>[];
-    for (final List<_BlockLine> chain in chains) {
-      captionChains.addAll(
-        _splitLeadingHeadingFromHelpChain(chain, observations, config),
-      );
-    }
-    chains
-      ..clear()
-      ..addAll(captionChains);
-    chains.sort((List<_BlockLine> first, List<_BlockLine> second) {
-      final int byY = first.first.rect.y.compareTo(second.first.rect.y);
-      if (byY != 0) {
-        return byY;
-      }
-      final int byX = first.first.rect.x.compareTo(second.first.rect.x);
-      if (byX != 0) {
-        return byX;
-      }
-      return first.last.text.compareTo(second.last.text);
-    });
-    return <_CaptionBlock>[
-      for (final List<_BlockLine> chain in chains) _makeCaptionBlock(chain),
-    ];
-  }
-
   /// The word-union rectangle when a line box is inflated by an OCR merge.
   ///
   /// A normal line keeps its own rectangle. When the word boxes are much
@@ -2963,6 +2890,7 @@ final class FieldTyping {
       rect: DisplayRect(x: x0, y: y0, width: x1 - x0, height: y1 - y0),
       anchorIndex: chain.last.index,
       wrapped: _isWrappedCaptionChain(chain),
+      lineRects: <DisplayRect>[for (final _BlockLine line in chain) line.rect],
     );
   }
 
@@ -4246,6 +4174,7 @@ final class _CaptionBlock {
     required this.rect,
     required this.anchorIndex,
     required this.wrapped,
+    required this.lineRects,
   });
 
   /// Observation indices in reading order (top to bottom).
@@ -4267,6 +4196,9 @@ final class _CaptionBlock {
   /// A stack of independent captions (`Geburtsdatum,` / `Geburtsort`) is only
   /// one display unit: each cell still types from its own anchor line.
   final bool wrapped;
+
+  /// The original OCR line rectangles, top to bottom.
+  final List<DisplayRect> lineRects;
 }
 
 /// One OCR line considered by the caption block builder.

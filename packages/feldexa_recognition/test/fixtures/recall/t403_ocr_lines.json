@@ -1,0 +1,6971 @@
+{
+ "pageSizePt": {
+  "width": 595.32,
+  "height": 841.92
+ },
+ "lines": [
+  {
+   "pageIndex": 0,
+   "text": "Stand: Januar 2023",
+   "rect": {
+    "x": 32.39347037484885,
+    "y": 38.51451047456178,
+    "width": 11.877605804111246,
+    "height": 57.591791363830694
+   },
+   "confidence": 0.861328125
+  },
+  {
+   "pageIndex": 0,
+   "text": "Antrag auf Wohngeld - Mietzuschuss",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 38.15456177853784,
+    "width": 280.02355501813787,
+    "height": 15.117845233005559
+   },
+   "confidence": 0.8944010138511658
+  },
+  {
+   "pageIndex": 0,
+   "text": "Erstantrag",
+   "rect": {
+    "x": 79.54396614268441,
+    "y": 69.11014963659684,
+    "width": 59.0281015719468,
+    "height": 11.51835827276614
+   },
+   "confidence": 0.873046875
+  },
+  {
+   "pageIndex": 0,
+   "text": "Erhöhungsantrag wegen",
+   "rect": {
+    "x": 86.38258766626362,
+    "y": 95.74635314236853,
+    "width": 133.53308343409915,
+    "height": 15.117845233005559
+   },
+   "confidence": 0.890429675579071
+  },
+  {
+   "pageIndex": 0,
+   "text": "Anschrift der Wohngeldbehörde",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 123.46240273621206,
+    "width": 111.93743651753326,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8535879850387573
+  },
+  {
+   "pageIndex": 0,
+   "text": "Ausfüllhinweise:",
+   "rect": {
+    "x": 56.50860943168078,
+    "y": 233.24675502351434,
+    "width": 62.98730350665055,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.805419921875
+  },
+  {
+   "pageIndex": 0,
+   "text": "Weiterleistungsantrag",
+   "rect": {
+    "x": 213.79690447400245,
+    "y": 68.39025224454895,
+    "width": 125.25475211608223,
+    "height": 12.958153056861907
+   },
+   "confidence": 0.9092261791229248
+  },
+  {
+   "pageIndex": 0,
+   "text": "Bitte beachten Sie die beiliegenden Erläuterungen!",
+   "rect": {
+    "x": 71.26563482466747,
+    "y": 246.9248054724241,
+    "width": 191.8413301088271,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8918402791023254
+  },
+  {
+   "pageIndex": 0,
+   "text": "ggf. Geburtsname",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 382.26551517742627,
+    "width": 66.58657799274486,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.875
+  },
+  {
+   "pageIndex": 0,
+   "text": "D Erhöhung der",
+   "rect": {
+    "x": 272.4650785973398,
+    "y": 91.06702009405728,
+    "width": 59.38802902055623,
+    "height": 10.798460880718256
+   },
+   "confidence": 0.7815755009651184
+  },
+  {
+   "pageIndex": 0,
+   "text": "Personenzahl",
+   "rect": {
+    "x": 274.26471584038694,
+    "y": 104.0251731509192,
+    "width": 57.22846432889964,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8841145634651184
+  },
+  {
+   "pageIndex": 0,
+   "text": "Persönliche Verhältnisse:",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 479.45166310389055,
+    "width": 109.0580169286578,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8683268427848816
+  },
+  {
+   "pageIndex": 0,
+   "text": "Geburtsdatum",
+   "rect": {
+    "x": 268.14594921402664,
+    "y": 384.06525865754594,
+    "width": 53.98911729141476,
+    "height": 6.1191278324070115
+   },
+   "confidence": 0.91015625
+  },
+  {
+   "pageIndex": 0,
+   "text": "Anschrift (Straße, Hausnr., ggf. Wohnungsnr., Postleitzahl, Ort)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 417.1805386917486,
+    "width": 227.1142200725514,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8444234728813171
+  },
+  {
+   "pageIndex": 0,
+   "text": "Bitte füllen Sie den Antrag vollständig in Druckschrift aus und kreuzen Sie zutreffende Kästchen an.",
+   "rect": {
+    "x": 71.26563482466747,
+    "y": 256.2834715690466,
+    "width": 359.92744860943174,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8849927186965942
+  },
+  {
+   "pageIndex": 0,
+   "text": "Immer wenn Sie dieses Zeichen sehen, legen Sie bitte einen Nachweis zu Ihren Angaben vor.",
+   "rect": {
+    "x": 71.62556227327691,
+    "y": 267.08193244976485,
+    "width": 342.650931076179,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8732291460037231
+  },
+  {
+   "pageIndex": 0,
+   "text": "Wenn der vorgesehene Platz im Vordruck nicht ausreicht, setzen Sie bitte Ihre Angaben auf einem gesonderten Blatt fort.",
+   "rect": {
+    "x": 70.90570737605805,
+    "y": 277.8803933304831,
+    "width": 427.23388149939547,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.867302417755127
+  },
+  {
+   "pageIndex": 0,
+   "text": "Denken Sie bitte daran, die Hinweise und die Erklärung am Ende des Antrags zu lesen und den Antrag zu unterschreiben!",
+   "rect": {
+    "x": 71.26563482466747,
+    "y": 285.4393159469859,
+    "width": 461.42698911729144,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8786272406578064
+  },
+  {
+   "pageIndex": 0,
+   "text": "Vorname",
+   "rect": {
+    "x": 324.294631197098,
+    "y": 340.87141513467293,
+    "width": 33.83318016928658,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8643973469734192
+  },
+  {
+   "pageIndex": 0,
+   "text": "Wohngeldberechtigte Person (=Antragstellerin/Antragsteller)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 307.7561351004703,
+    "width": 288.3018863361548,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8746573328971863
+  },
+  {
+   "pageIndex": 0,
+   "text": "Wohngeldberechtigt ist, wer den Mietvertrag bzw. die Nutzungsvereinbarung abgeschlossen hat. Dies gilt auch, wenn die Person durch",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 318.91454467721246,
+    "width": 477.6237243047159,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8735608458518982
+  },
+  {
+   "pageIndex": 0,
+   "text": "den Bezug einer Transferleistung (siehe Erläuterungen bzw. Nr. 11 des Antrags) selbst kein Wohngeld bekommen kann.",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 328.99310816588286,
+    "width": 423.9945344619106,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8786695003509521
+  },
+  {
+   "pageIndex": 0,
+   "text": "Name",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 341.5913125267208,
+    "width": 21.23571946795647,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.86328125
+  },
+  {
+   "pageIndex": 0,
+   "text": "Wohngeldnummer",
+   "rect": {
+    "x": 414.99634824667476,
+    "y": 32.395382642154765,
+    "width": 78.82411124546555,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8900669813156128
+  },
+  {
+   "pageIndex": 0,
+   "text": "O Verringerung des",
+   "rect": {
+    "x": 364.60650544135433,
+    "y": 91.06702009405728,
+    "width": 74.50498186215236,
+    "height": 11.158409576742198
+   },
+   "confidence": 0.83642578125
+  },
+  {
+   "pageIndex": 0,
+   "text": "Verfügen Sie noch über anderen Wohnraum? (Zweitwohnsitz)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 650.067345019239,
+    "width": 272.1051511487304,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8632031083106995
+  },
+  {
+   "pageIndex": 0,
+   "text": "Wenn ja, Anschrift (Straße, Hausnr., ggf. Wohnungsnr., Postleitzahl, Ort)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 666.6249850363404,
+    "width": 262.0271825876663,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8197115659713745
+  },
+  {
+   "pageIndex": 0,
+   "text": "Oin dem Wohnraum, für den Wohngeld beantragt wird",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 750.1330825138948,
+    "width": 222.07523579201936,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.8448660969734192
+  },
+  {
+   "pageIndex": 0,
+   "text": "Din anderem Wohnraum (bitte Anschrift angeben)",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 768.8504147071399,
+    "width": 192.9211124546554,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8581364154815674
+  },
+  {
+   "pageIndex": 0,
+   "text": "(bitte eintragen soweit bekannt):",
+   "rect": {
+    "x": 398.07975816203145,
+    "y": 44.63363830696879,
+    "width": 112.65729141475212,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8802083134651184
+  },
+  {
+   "pageIndex": 0,
+   "text": "Einkommens",
+   "rect": {
+    "x": 367.12599758162037,
+    "y": 104.0251731509192,
+    "width": 55.06889963724305,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8871093988418579
+  },
+  {
+   "pageIndex": 0,
+   "text": "Eingangsstempel",
+   "rect": {
+    "x": 364.96643288996376,
+    "y": 133.90091492090636,
+    "width": 59.747956469165665,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8697916865348816
+  },
+  {
+   "pageIndex": 0,
+   "text": "Geburtsort",
+   "rect": {
+    "x": 338.69172914147526,
+    "y": 383.705309961522,
+    "width": 40.671801692865785,
+    "height": 6.1191278324070115
+   },
+   "confidence": 0.9281250238418579
+  },
+  {
+   "pageIndex": 0,
+   "text": "ledig verheiratet",
+   "rect": {
+    "x": 206.95828295042324,
+    "y": 478.0118683197948,
+    "width": 81.703530834341,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.838134765625
+  },
+  {
+   "pageIndex": 0,
+   "text": "D eingetragene Lebenspartnerschaft",
+   "rect": {
+    "x": 200.83951632406288,
+    "y": 494.20955964087216,
+    "width": 128.49409915356713,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.85595703125
+  },
+  {
+   "pageIndex": 0,
+   "text": "JArbeitnehmer/in USelbständige/rBeamter/Beamtin UStudent/in oder Auszubildender",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 512.2069944420692,
+    "width": 364.60650544135433,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.7980208396911621
+  },
+  {
+   "pageIndex": 0,
+   "text": "Rentner/in oder Pensionär/in Jarbeitslos Jaus sonstigen Gründen nicht erwerbstäig",
+   "rect": {
+    "x": 77.02447400241839,
+    "y": 527.6847883710988,
+    "width": 333.6527448609432,
+    "height": 10.078563488670373
+   },
+   "confidence": 0.8092358708381653
+  },
+  {
+   "pageIndex": 0,
+   "text": "Anschrift",
+   "rect": {
+    "x": 296.2202902055623,
+    "y": 743.2940572894399,
+    "width": 34.91296251511488,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8602430820465088
+  },
+  {
+   "pageIndex": 0,
+   "text": "getrennt lebend",
+   "rect": {
+    "x": 326.814123337364,
+    "y": 478.37181701581875,
+    "width": 51.829552599758166,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8540736436843872
+  },
+  {
+   "pageIndex": 0,
+   "text": "Seite 1 von 8 (MZ)",
+   "rect": {
+    "x": 264.90660217654175,
+    "y": 797.2863616930313,
+    "width": 65.14686819830715,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.833984375
+  },
+  {
+   "pageIndex": 0,
+   "text": "Telefonnummer (freiwillige Angabe)",
+   "rect": {
+    "x": 338.3318016928658,
+    "y": 416.8205899957247,
+    "width": 121.29555018137849,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8763427734375
+  },
+  {
+   "pageIndex": 0,
+   "text": "2 Haben Sie in den letzten zwölf Monaten bereits Wohngeld beantragt oder erhalten?",
+   "rect": {
+    "x": 46.07071342200726,
+    "y": 555.4008379649423,
+    "width": 409.5974365175333,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.883984386920929
+  },
+  {
+   "pageIndex": 0,
+   "text": "3 Wohnraum, für den Wohngeld beantragt wird",
+   "rect": {
+    "x": 51.1096977025393,
+    "y": 576.6378110303549,
+    "width": 226.03443772672313,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.8997043967247009
+  },
+  {
+   "pageIndex": 0,
+   "text": "geschieden",
+   "rect": {
+    "x": 408.8775816203144,
+    "y": 478.0118683197948,
+    "width": 39.592019347037485,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.910937488079071
+  },
+  {
+   "pageIndex": 0,
+   "text": "Bezieht sich der Antrag auf einen Wohnraum, in den Sie erst umziehen werden?",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 595.7150919196238,
+    "width": 378.64367593712217,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.89788818359375
+  },
+  {
+   "pageIndex": 0,
+   "text": "Wenn ja, neue Anschrift (Straße, Hausnr., ggf. Wohnungsnr., Postleitzahl, Ort)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 611.5528345446772,
+    "width": 282.90297460701333,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8256340622901917
+  },
+  {
+   "pageIndex": 0,
+   "text": "Erhöhung der",
+   "rect": {
+    "x": 476.18401451027813,
+    "y": 91.06702009405728,
+    "width": 53.629189842805324,
+    "height": 10.798460880718256
+   },
+   "confidence": 0.8611505627632141
+  },
+  {
+   "pageIndex": 0,
+   "text": "Miete",
+   "rect": {
+    "x": 472.94466747279324,
+    "y": 104.0251731509192,
+    "width": 21.955574365175334,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.88671875
+  },
+  {
+   "pageIndex": 0,
+   "text": "ggf. E-Mail-Adresse (freiwillige Angabe)",
+   "rect": {
+    "x": 338.69172914147526,
+    "y": 445.61648567764,
+    "width": 135.69264812575577,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8525126576423645
+  },
+  {
+   "pageIndex": 0,
+   "text": "Geschlecht",
+   "rect": {
+    "x": 459.2674244256349,
+    "y": 341.5913125267208,
+    "width": 42.831366384522376,
+    "height": 6.1191278324070115
+   },
+   "confidence": 0.908984363079071
+  },
+  {
+   "pageIndex": 0,
+   "text": "weiblich männlich",
+   "rect": {
+    "x": 472.94466747279324,
+    "y": 354.54946558358273,
+    "width": 60.82773881499396,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8291015625
+  },
+  {
+   "pageIndex": 0,
+   "text": "O ja",
+   "rect": {
+    "x": 438.39163240628784,
+    "y": 691.1014963659684,
+    "width": 19.07615477629988,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.5130208134651184
+  },
+  {
+   "pageIndex": 0,
+   "text": "D divers Dk.A.",
+   "rect": {
+    "x": 467.9056831922612,
+    "y": 367.50761864044466,
+    "width": 47.15049576783555,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.6591796875
+  },
+  {
+   "pageIndex": 0,
+   "text": "Staatsangehörigkeit",
+   "rect": {
+    "x": 459.2674244256349,
+    "y": 383.705309961522,
+    "width": 75.9446916565901,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8462170958518982
+  },
+  {
+   "pageIndex": 0,
+   "text": "nichteheliche Lebensgemeinschaft",
+   "rect": {
+    "x": 366.7660701330109,
+    "y": 496.3692518170158,
+    "width": 122.73525997581622,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8826864957809448
+  },
+  {
+   "pageIndex": 0,
+   "text": "Derzeit ausgeübte Tätigkeit",
+   "rect": {
+    "x": 438.39163240628784,
+    "y": 510.0473022659256,
+    "width": 103.2991777509069,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8692187666893005
+  },
+  {
+   "pageIndex": 0,
+   "text": "verwitwet",
+   "rect": {
+    "x": 489.1414026602177,
+    "y": 478.37181701581875,
+    "width": 32.39347037484885,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.8637152910232544
+  },
+  {
+   "pageIndex": 0,
+   "text": "ja",
+   "rect": {
+    "x": 487.34176541717056,
+    "y": 557.200581445062,
+    "width": 5.758839177750907,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.724609375
+  },
+  {
+   "pageIndex": 0,
+   "text": "ja",
+   "rect": {
+    "x": 483.02263603385734,
+    "y": 594.9951945275759,
+    "width": 9.718041112454657,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.703125
+  },
+  {
+   "pageIndex": 0,
+   "text": "Ab wann?",
+   "rect": {
+    "x": 473.3045949214027,
+    "y": 610.8329371526294,
+    "width": 37.07252720677147,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8024553656578064
+  },
+  {
+   "pageIndex": 0,
+   "text": "nein",
+   "rect": {
+    "x": 522.6146553808949,
+    "y": 556.4806840530141,
+    "width": 14.397097944377268,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.7958984375
+  },
+  {
+   "pageIndex": 0,
+   "text": "nein",
+   "rect": {
+    "x": 522.6146553808949,
+    "y": 596.4349893116716,
+    "width": 14.037170495767837,
+    "height": 6.1191278324070115
+   },
+   "confidence": 0.7890625
+  },
+  {
+   "pageIndex": 0,
+   "text": "Dja nein",
+   "rect": {
+    "x": 474.0244498186216,
+    "y": 649.3474476271912,
+    "width": 63.707158403869414,
+    "height": 11.878306968790081
+   },
+   "confidence": 0.6389508843421936
+  },
+  {
+   "pageIndex": 0,
+   "text": "Wurde hierfür Wohngeld",
+   "rect": {
+    "x": 438.0317049576784,
+    "y": 666.9849337323643,
+    "width": 92.86128174123338,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8892577886581421
+  },
+  {
+   "pageIndex": 0,
+   "text": "bewilligt oder beantragt?",
+   "rect": {
+    "x": 438.0317049576784,
+    "y": 674.1839076528431,
+    "width": 93.58113663845225,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.904891312122345
+  },
+  {
+   "pageIndex": 0,
+   "text": "Bitte legen Sie eine Bescheinigung der dortigen Wohngeldbehörde vor, ob Wohngeld bewilligt ist/wird.",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 697.9405215904233,
+    "width": 358.12781136638455,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8625266551971436
+  },
+  {
+   "pageIndex": 0,
+   "text": "In welchem Wohnraum befindet sich lhr Mittelpunkt der Lebensbeziehungen?",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 709.0989311671655,
+    "width": 366.7660701330109,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.88824462890625
+  },
+  {
+   "pageIndex": 0,
+   "text": "Auch bei mehreren Wohnsitzen kann jede Person nur einen Mittelpunkt der Lebensbeziehungen haben, mit welchem sie ihre überwie-",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 719.5374433518598,
+    "width": 475.10423216444985,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8781178593635559
+  },
+  {
+   "pageIndex": 0,
+   "text": "genden Lebensinteressen und persönlichen Beziehungen verbindet.",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 730.3359042325781,
+    "width": 240.07160822249094,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8790409564971924
+  },
+  {
+   "pageIndex": 0,
+   "text": "nein",
+   "rect": {
+    "x": 516.855816203144,
+    "y": 693.261188542112,
+    "width": 14.7570253929867,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.77734375
+  },
+  {
+   "pageIndex": 1,
+   "text": "4",
+   "rect": {
+    "x": 45.710785973397826,
+    "y": 41.394100042753315,
+    "width": 3.2393470374848854,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.37890625
+  },
+  {
+   "pageIndex": 1,
+   "text": "5",
+   "rect": {
+    "x": 46.07071342200726,
+    "y": 312.4354681487815,
+    "width": 4.679056831922612,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.92578125
+  },
+  {
+   "pageIndex": 1,
+   "text": "Weitere Haushaltsmitglieder",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 32.755331338178706,
+    "width": 133.53308343409915,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.9035456776618958
+  },
+  {
+   "pageIndex": 1,
+   "text": "7",
+   "rect": {
+    "x": 46.07071342200726,
+    "y": 453.1754082941428,
+    "width": 3.959201934703749,
+    "height": 5.039281744335186
+   },
+   "confidence": 0.453125
+  },
+  {
+   "pageIndex": 1,
+   "text": "Hier sind Ehegatten, Partner und Familienangehörige einzutragen, die in dem Wohnraum, für den Sie Wohngeld beantragen, ihren",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 44.27368961094485,
+    "width": 461.42698911729144,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8730106949806213
+  },
+  {
+   "pageIndex": 1,
+   "text": "Mittelpunkt der Lebensbeziehungen haben und die den Wohnraum mit Ihnen gemeinsam nutzen.",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 53.99230440359128,
+    "width": 341.9310761789601,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8687094449996948
+  },
+  {
+   "pageIndex": 1,
+   "text": "Name, Vorname,",
+   "rect": {
+    "x": 65.866723095526,
+    "y": 65.15071398033348,
+    "width": 55.788754534461916,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.8401442170143127
+  },
+  {
+   "pageIndex": 1,
+   "text": "ggf. Geburtsname",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 76.30912355707568,
+    "width": 63.707158403869414,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8744791746139526
+  },
+  {
+   "pageIndex": 1,
+   "text": "Wenn ja, wann? (voraussichtlich)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 334.03238991021806,
+    "width": 119.85584038694076,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8732489347457886
+  },
+  {
+   "pageIndex": 1,
+   "text": "Geburtsdatum,",
+   "rect": {
+    "x": 175.64459492140267,
+    "y": 66.95045746045318,
+    "width": 50.38984280532044,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.8716946840286255
+  },
+  {
+   "pageIndex": 1,
+   "text": "Geburtsort",
+   "rect": {
+    "x": 175.64459492140267,
+    "y": 76.30912355707568,
+    "width": 37.79238210399033,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8765624761581421
+  },
+  {
+   "pageIndex": 1,
+   "text": "Wenn ja, wer? (Name, Vorname)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 471.89274048738775,
+    "width": 118.41613059250304,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8839062452316284
+  },
+  {
+   "pageIndex": 1,
+   "text": "Wenn ja, wer? (Name, Vorname)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 584.9166310389055,
+    "width": 118.77605804111246,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8774999976158142
+  },
+  {
+   "pageIndex": 1,
+   "text": "Welche Kinder?",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 665.9050876442924,
+    "width": 67.30643288996373,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.9011418223381042
+  },
+  {
+   "pageIndex": 1,
+   "text": "Anderer betreuender",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 706.219341598974,
+    "width": 87.82229746070134,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8986545205116272
+  },
+  {
+   "pageIndex": 1,
+   "text": "Eltern- oder Pflege-",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 714.4981616075246,
+    "width": 82.06345828295044,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.8368055820465088
+  },
+  {
+   "pageIndex": 1,
+   "text": "elternteil?",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 725.6565711842668,
+    "width": 41.03172914147522,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8529829382896423
+  },
+  {
+   "pageIndex": 1,
+   "text": "Wer betreut zu",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 751.5728772979907,
+    "width": 61.54759371221282,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8997395634651184
+  },
+  {
+   "pageIndex": 1,
+   "text": "welchem Anteil?",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 762.0113894826849,
+    "width": 70.18585247883918,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8942522406578064
+  },
+  {
+   "pageIndex": 1,
+   "text": "Familienstand",
+   "rect": {
+    "x": 260.947400241838,
+    "y": 67.67035485250106,
+    "width": 48.95013301088271,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8903245329856873
+  },
+  {
+   "pageIndex": 1,
+   "text": "(z. B. ledig, verheiratet)",
+   "rect": {
+    "x": 260.5874727932286,
+    "y": 76.30912355707568,
+    "width": 61.54759371221282,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8378056883811951
+  },
+  {
+   "pageIndex": 1,
+   "text": "Geschlecht",
+   "rect": {
+    "x": 260.2275453446191,
+    "y": 90.3471227020094,
+    "width": 39.592019347037485,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.887890636920929
+  },
+  {
+   "pageIndex": 1,
+   "text": "Wo? (Anschrift)",
+   "rect": {
+    "x": 203.71893591293835,
+    "y": 470.452945703292,
+    "width": 55.42882708585248,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8479352593421936
+  },
+  {
+   "pageIndex": 1,
+   "text": "O weiblich",
+   "rect": {
+    "x": 268.50587666263607,
+    "y": 122.02260795211629,
+    "width": 22.675429262394196,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8268229365348816
+  },
+  {
+   "pageIndex": 1,
+   "text": "O divers D kA.",
+   "rect": {
+    "x": 267.0661668681983,
+    "y": 133.54096622488242,
+    "width": 42.47143893591294,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.7198153138160706
+  },
+  {
+   "pageIndex": 1,
+   "text": "weiblich männlich",
+   "rect": {
+    "x": 272.4650785973398,
+    "y": 159.45727233860623,
+    "width": 52.1894800483676,
+    "height": 6.1191278324070115
+   },
+   "confidence": 0.7578125
+  },
+  {
+   "pageIndex": 1,
+   "text": "D divers",
+   "rect": {
+    "x": 267.7860217654172,
+    "y": 171.69552800342026,
+    "width": 16.55666263603386,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.7472098469734192
+  },
+  {
+   "pageIndex": 1,
+   "text": "Wird sich in den kommenden Monaten die Zahl der Haushaltsmitglieder auf Dauer",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 308.11608379649425,
+    "width": 387.2819347037485,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8937618136405945
+  },
+  {
+   "pageIndex": 1,
+   "text": "erhöhen oder verringern?",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 319.6344420692604,
+    "width": 120.57569528415962,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8796164989471436
+  },
+  {
+   "pageIndex": 1,
+   "text": "Name, Vorname, Anschrift",
+   "rect": {
+    "x": 165.20669891172915,
+    "y": 697.9405215904233,
+    "width": 92.86128174123338,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.8375355005264282
+  },
+  {
+   "pageIndex": 1,
+   "text": "Antragsteller(in)",
+   "rect": {
+    "x": 164.12691656590087,
+    "y": 745.4537494655835,
+    "width": 56.14868198307135,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.8382353186607361
+  },
+  {
+   "pageIndex": 1,
+   "text": "weiblich",
+   "rect": {
+    "x": 268.50587666263607,
+    "y": 198.33173150919197,
+    "width": 21.23571946795647,
+    "height": 5.399230440359128
+   },
+   "confidence": 0.87060546875
+  },
+  {
+   "pageIndex": 1,
+   "text": "O divers",
+   "rect": {
+    "x": 260.947400241838,
+    "y": 210.569987174006,
+    "width": 23.395284159613063,
+    "height": 5.399230440359128
+   },
+   "confidence": 0.7321428656578064
+  },
+  {
+   "pageIndex": 1,
+   "text": "%",
+   "rect": {
+    "x": 218.47596130592504,
+    "y": 759.4917486105173,
+    "width": 8.998186215235792,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.64453125
+  },
+  {
+   "pageIndex": 1,
+   "text": "O weiblich",
+   "rect": {
+    "x": 267.0661668681983,
+    "y": 236.4862932877298,
+    "width": 22.675429262394196,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.7330729365348816
+  },
+  {
+   "pageIndex": 1,
+   "text": "Ddivers",
+   "rect": {
+    "x": 260.947400241838,
+    "y": 246.56485677640018,
+    "width": 21.955574365175334,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.7739955186843872
+  },
+  {
+   "pageIndex": 1,
+   "text": "6 Stehen Sie oder ein volljähriges Haushaltsmitglied unter gesetzlicher Betreuung?",
+   "rect": {
+    "x": 46.07071342200726,
+    "y": 373.26679777682773,
+    "width": 402.3988875453447,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.8824379444122314
+  },
+  {
+   "pageIndex": 1,
+   "text": "Wenn ja, wer? (Name, Vorname)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 389.824437793929,
+    "width": 118.77605804111246,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8478124737739563
+  },
+  {
+   "pageIndex": 1,
+   "text": "männlich",
+   "rect": {
+    "x": 301.61920193470377,
+    "y": 122.02260795211629,
+    "width": 23.395284159613063,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.826171875
+  },
+  {
+   "pageIndex": 1,
+   "text": "Grund für die Änderung",
+   "rect": {
+    "x": 204.07886336154777,
+    "y": 332.59259512612226,
+    "width": 89.98186215235793,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8546463847160339
+  },
+  {
+   "pageIndex": 1,
+   "text": "Ok.A.",
+   "rect": {
+    "x": 294.0607255139057,
+    "y": 172.41542539546816,
+    "width": 16.55666263603386,
+    "height": 5.399230440359128
+   },
+   "confidence": 0.42656248807907104
+  },
+  {
+   "pageIndex": 1,
+   "text": "Verfügt ein unter Nummer 4 genanntes Haushaltsmitglied noch über anderen",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 447.0562804617358,
+    "width": 365.3263603385732,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.899677574634552
+  },
+  {
+   "pageIndex": 1,
+   "text": "Wohnraum?",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 458.57463873450195,
+    "width": 56.50860943168078,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8845486044883728
+  },
+  {
+   "pageIndex": 1,
+   "text": "männlich",
+   "rect": {
+    "x": 300.17949214026606,
+    "y": 198.6916802052159,
+    "width": 23.395284159613063,
+    "height": 5.399230440359128
+   },
+   "confidence": 0.7880859375
+  },
+  {
+   "pageIndex": 1,
+   "text": "O kA.",
+   "rect": {
+    "x": 299.45963724304715,
+    "y": 209.8500897819581,
+    "width": 10.077968561064088,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.51171875
+  },
+  {
+   "pageIndex": 1,
+   "text": "O weiblich männlich",
+   "rect": {
+    "x": 267.0661668681983,
+    "y": 275.0008037622916,
+    "width": 56.86853688029021,
+    "height": 5.399230440359128
+   },
+   "confidence": 0.7580422759056091
+  },
+  {
+   "pageIndex": 1,
+   "text": "männlich",
+   "rect": {
+    "x": 300.5394195888755,
+    "y": 236.4862932877298,
+    "width": 23.395284159613063,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.8583984375
+  },
+  {
+   "pageIndex": 1,
+   "text": "OkA.",
+   "rect": {
+    "x": 297.3000725513906,
+    "y": 246.20490808037624,
+    "width": 12.59746070133011,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.4677734375
+  },
+  {
+   "pageIndex": 1,
+   "text": "D divers DkA",
+   "rect": {
+    "x": 267.42609431680773,
+    "y": 286.87911073108165,
+    "width": 40.671801692865785,
+    "height": 5.399230440359128
+   },
+   "confidence": 0.6558593511581421
+  },
+  {
+   "pageIndex": 1,
+   "text": "Name, Vorname, Geburtsdatum",
+   "rect": {
+    "x": 165.20669891172915,
+    "y": 648.2676015391193,
+    "width": 111.93743651753326,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.8707812428474426
+  },
+  {
+   "pageIndex": 1,
+   "text": "Wohnen in Ihrem Wohnraum neben den unter Nummer 4 genannten Haushaltsmit-",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 528.7646344591706,
+    "width": 390.8812091898428,
+    "height": 10.078563488670373
+   },
+   "confidence": 0.8782241940498352
+  },
+  {
+   "pageIndex": 1,
+   "text": "gliedern noch weitere Personen?",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 542.0827362120565,
+    "width": 156.20851269649336,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.896484375
+  },
+  {
+   "pageIndex": 1,
+   "text": "Wenn ja, wer? (Name, Vorname)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 556.4806840530141,
+    "width": 118.77605804111246,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8760937452316284
+  },
+  {
+   "pageIndex": 1,
+   "text": "Name und Anschrift des Betreuers",
+   "rect": {
+    "x": 254.10877871825878,
+    "y": 389.824437793929,
+    "width": 130.65366384522372,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.900390625
+  },
+  {
+   "pageIndex": 1,
+   "text": "Bei nicht nur vorübergehend getrennt lebenden Eltern oder Pflegeeltern:",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 622.3512954253955,
+    "width": 343.37078597339786,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8874008059501648
+  },
+  {
+   "pageIndex": 1,
+   "text": "Teilen Sie sich die Betreuung für ein oder mehrere Kind/er?",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 633.5097050021377,
+    "width": 281.10333736396615,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8783593773841858
+  },
+  {
+   "pageIndex": 1,
+   "text": "Staatsange-",
+   "rect": {
+    "x": 350.20940749697706,
+    "y": 65.51066267635741,
+    "width": 37.432454655380894,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.8462358117103577
+  },
+  {
+   "pageIndex": 1,
+   "text": "hörigkeit",
+   "rect": {
+    "x": 353.44875453446195,
+    "y": 76.66907225309961,
+    "width": 29.5140507859734,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.7578125
+  },
+  {
+   "pageIndex": 1,
+   "text": "Verhältnis zur",
+   "rect": {
+    "x": 404.91837968561066,
+    "y": 67.67035485250106,
+    "width": 47.87035066505442,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.756911039352417
+  },
+  {
+   "pageIndex": 1,
+   "text": "antragstellen-",
+   "rect": {
+    "x": 407.0779443772673,
+    "y": 75.22927746900385,
+    "width": 45.710785973397826,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8853236436843872
+  },
+  {
+   "pageIndex": 1,
+   "text": "den Person",
+   "rect": {
+    "x": 408.8775816203144,
+    "y": 86.0277383497221,
+    "width": 40.31187424425635,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8407118320465088
+  },
+  {
+   "pageIndex": 1,
+   "text": "Seite 2 von 8 (MZ)",
+   "rect": {
+    "x": 264.90660217654175,
+    "y": 797.6463103890552,
+    "width": 64.42701330108828,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.84375
+  },
+  {
+   "pageIndex": 1,
+   "text": "Anderer Eltern-/Pflegeelternteil",
+   "rect": {
+    "x": 242.59110036275698,
+    "y": 744.7338520735357,
+    "width": 104.3789600967352,
+    "height": 10.078563488670373
+   },
+   "confidence": 0.8146421313285828
+  },
+  {
+   "pageIndex": 1,
+   "text": "%",
+   "rect": {
+    "x": 340.13143893591297,
+    "y": 759.8516973065413,
+    "width": 7.5584764207980655,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.84375
+  },
+  {
+   "pageIndex": 1,
+   "text": "Oja",
+   "rect": {
+    "x": 445.23025392986705,
+    "y": 496.3692518170158,
+    "width": 19.07615477629988,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.51171875
+  },
+  {
+   "pageIndex": 1,
+   "text": "Verhältnis zur antragstellenden Person?",
+   "rect": {
+    "x": 338.69172914147526,
+    "y": 556.4806840530141,
+    "width": 152.60923821039904,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8905165195465088
+  },
+  {
+   "pageIndex": 1,
+   "text": "Antragsteller(in)",
+   "rect": {
+    "x": 359.92744860943174,
+    "y": 747.6134416417273,
+    "width": 55.42882708585248,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8357077240943909
+  },
+  {
+   "pageIndex": 1,
+   "text": "Derzeit ausgeübte",
+   "rect": {
+    "x": 472.94466747279324,
+    "y": 67.67035485250106,
+    "width": 64.06708585247884,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.883056640625
+  },
+  {
+   "pageIndex": 1,
+   "text": "Tätigkeit",
+   "rect": {
+    "x": 489.5013301088271,
+    "y": 75.94917486105173,
+    "width": 30.233905683192262,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8446180820465088
+  },
+  {
+   "pageIndex": 1,
+   "text": "Dia",
+   "rect": {
+    "x": 468.6255380894801,
+    "y": 312.79541684480546,
+    "width": 18.716227327690447,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.5078125
+  },
+  {
+   "pageIndex": 1,
+   "text": "Verhältnis zur antragstellenden Person?",
+   "rect": {
+    "x": 338.69172914147526,
+    "y": 584.9166310389055,
+    "width": 152.96916565900847,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8764106035232544
+  },
+  {
+   "pageIndex": 1,
+   "text": "Name, Vorname, Anschrift",
+   "rect": {
+    "x": 360.28737605804116,
+    "y": 697.9405215904233,
+    "width": 92.86128174123338,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.8409090638160706
+  },
+  {
+   "pageIndex": 1,
+   "text": "%",
+   "rect": {
+    "x": 407.0779443772673,
+    "y": 759.8516973065413,
+    "width": 7.918403869407498,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.671875
+  },
+  {
+   "pageIndex": 1,
+   "text": "Wurde hierfür Wohngeld",
+   "rect": {
+    "x": 444.8703264812576,
+    "y": 471.89274048738775,
+    "width": 92.86128174123338,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.875
+  },
+  {
+   "pageIndex": 1,
+   "text": "bewilligt oder beantragt?",
+   "rect": {
+    "x": 445.23025392986705,
+    "y": 481.2514065840103,
+    "width": 93.58113663845225,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.902683436870575
+  },
+  {
+   "pageIndex": 1,
+   "text": "Dja Inein",
+   "rect": {
+    "x": 468.6255380894801,
+    "y": 372.18695168875587,
+    "width": 69.82592503022975,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.59423828125
+  },
+  {
+   "pageIndex": 1,
+   "text": "Dia Onein",
+   "rect": {
+    "x": 468.6255380894801,
+    "y": 451.3756648140231,
+    "width": 70.18585247883918,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.4912109375
+  },
+  {
+   "pageIndex": 1,
+   "text": "Da",
+   "rect": {
+    "x": 468.6255380894801,
+    "y": 534.8837622915776,
+    "width": 18.716227327690447,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.373046875
+  },
+  {
+   "pageIndex": 1,
+   "text": "Name, Vorname, Geburtsdatum",
+   "rect": {
+    "x": 360.28737605804116,
+    "y": 648.2676015391193,
+    "width": 112.2973639661427,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8846874833106995
+  },
+  {
+   "pageIndex": 1,
+   "text": "O nein",
+   "rect": {
+    "x": 522.9745828295042,
+    "y": 312.0755194527576,
+    "width": 15.836807738814995,
+    "height": 11.158409576742198
+   },
+   "confidence": 0.640625
+  },
+  {
+   "pageIndex": 1,
+   "text": "Oa",
+   "rect": {
+    "x": 468.6255380894801,
+    "y": 626.6706797776828,
+    "width": 18.356299879081018,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.35546875
+  },
+  {
+   "pageIndex": 1,
+   "text": "nein",
+   "rect": {
+    "x": 511.45690447400244,
+    "y": 499.24884138520736,
+    "width": 14.037170495767837,
+    "height": 6.1191278324070115
+   },
+   "confidence": 0.810546875
+  },
+  {
+   "pageIndex": 1,
+   "text": "O nein",
+   "rect": {
+    "x": 522.6146553808949,
+    "y": 533.8039162035058,
+    "width": 15.836807738814995,
+    "height": 10.798460880718256
+   },
+   "confidence": 0.635937511920929
+  },
+  {
+   "pageIndex": 1,
+   "text": "nein",
+   "rect": {
+    "x": 524.414292623942,
+    "y": 628.8303719538264,
+    "width": 14.397097944377268,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.81640625
+  },
+  {
+   "pageIndex": 1,
+   "text": "Anderer Eltern-/Pflegeelternteil",
+   "rect": {
+    "x": 433.7125755743652,
+    "y": 745.8136981616076,
+    "width": 103.65910519951633,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8204385042190552
+  },
+  {
+   "pageIndex": 1,
+   "text": "%",
+   "rect": {
+    "x": 528.7334220072552,
+    "y": 759.8516973065413,
+    "width": 8.27833131801693,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.84765625
+  },
+  {
+   "pageIndex": 2,
+   "text": "10 Ist ein Haushaltsmitglied innerhalb der letzten zwölf Monate verstorben?",
+   "rect": {
+    "x": 40.671801692865785,
+    "y": 32.755331338178706,
+    "width": 364.96643288996376,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8868963122367859
+  },
+  {
+   "pageIndex": 2,
+   "text": "Wenn ja, wer? (Name, Vorname, Geburtsdatum)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 48.23312526720821,
+    "width": 173.8449576783555,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8799341917037964
+  },
+  {
+   "pageIndex": 2,
+   "text": "11",
+   "rect": {
+    "x": 40.671801692865785,
+    "y": 199.4115775972638,
+    "width": 8.998186215235792,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.869140625
+  },
+  {
+   "pageIndex": 2,
+   "text": "12",
+   "rect": {
+    "x": 40.671801692865785,
+    "y": 573.3982727661394,
+    "width": 9.358113663845224,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.884765625
+  },
+  {
+   "pageIndex": 2,
+   "text": "Sind Sie nach dem Todesfall umgezogen?",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 77.02902094912356,
+    "width": 179.243869407497,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8787878751754761
+  },
+  {
+   "pageIndex": 2,
+   "text": "Hat sich seit dem Todesfall die Zahl der Haushaltsmitglieder wieder erhöht?",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 93.58666096622488,
+    "width": 323.21484885126966,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8841345906257629
+  },
+  {
+   "pageIndex": 2,
+   "text": "Wenn ja, durch wen? (Name, Vorname)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 109.06445489525439,
+    "width": 145.05076178960098,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8662760257720947
+  },
+  {
+   "pageIndex": 2,
+   "text": "Hat die verstorbene Person eine Transferleistung zum Zeitpunkt ihres Todes bezogen?",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 138.2202992731937,
+    "width": 370.36534461910526,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8996682167053223
+  },
+  {
+   "pageIndex": 2,
+   "text": "Wenn ja, welche Transferleistung?",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 153.33814450619923,
+    "width": 130.65366384522372,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8842447996139526
+  },
+  {
+   "pageIndex": 2,
+   "text": "Transferleistungen",
+   "rect": {
+    "x": 61.907521160822256,
+    "y": 187.5332706284737,
+    "width": 89.6219347037485,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.8734809160232544
+  },
+  {
+   "pageIndex": 2,
+   "text": "Erhalten Sie oder ein anderes Haushaltsmitglied eine der folgenden Leistungen oder ist",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 201.93121846943137,
+    "width": 373.24476420798067,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8952083587646484
+  },
+  {
+   "pageIndex": 2,
+   "text": "eine solche beantragt? (bitte ankreuzen und ggf. den entsprechenden Bescheid beifügen)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 212.3697306541257,
+    "width": 333.6527448609432,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8835834860801697
+  },
+  {
+   "pageIndex": 2,
+   "text": "D Bürgergeld (SGB II, früher",
+   "rect": {
+    "x": 71.26563482466747,
+    "y": 226.40772979905944,
+    "width": 98.98004836759372,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.7887369990348816
+  },
+  {
+   "pageIndex": 2,
+   "text": "Arbeitslosengeld ll oder",
+   "rect": {
+    "x": 77.02447400241839,
+    "y": 235.7663958956819,
+    "width": 84.58295042321645,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8167613744735718
+  },
+  {
+   "pageIndex": 2,
+   "text": "Sozialgeld)",
+   "rect": {
+    "x": 77.38440145102781,
+    "y": 246.56485677640018,
+    "width": 39.23209189842806,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8469460010528564
+  },
+  {
+   "pageIndex": 2,
+   "text": "O Zuschuss für Unterkunft an",
+   "rect": {
+    "x": 72.7053446191052,
+    "y": 259.5230098332621,
+    "width": 100.41975816203144,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.83447265625
+  },
+  {
+   "pageIndex": 2,
+   "text": "Auszubildende (SGB II)",
+   "rect": {
+    "x": 77.38440145102781,
+    "y": 269.9615220179564,
+    "width": 83.14324062877873,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.818554699420929
+  },
+  {
+   "pageIndex": 2,
+   "text": "D Kosten der Unterkunft nach",
+   "rect": {
+    "x": 72.7053446191052,
+    "y": 282.5597263787944,
+    "width": 101.85946795646917,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.84228515625
+  },
+  {
+   "pageIndex": 2,
+   "text": "SGB I|",
+   "rect": {
+    "x": 77.38440145102781,
+    "y": 291.91839247541685,
+    "width": 21.955574365175334,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.6507812738418579
+  },
+  {
+   "pageIndex": 2,
+   "text": "Wenn ja, wer? (Name, Vorname)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 337.2719281744335,
+    "width": 125.25475211608223,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8610937595367432
+  },
+  {
+   "pageIndex": 2,
+   "text": "fordert, Wohngeld zu beantragen?",
+   "rect": {
+    "x": 61.907521160822256,
+    "y": 432.65833262077814,
+    "width": 161.96735187424426,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8962823152542114
+  },
+  {
+   "pageIndex": 2,
+   "text": "Hinweis:",
+   "rect": {
+    "x": 61.54759371221282,
+    "y": 445.2565369816161,
+    "width": 33.11332527206772,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.84033203125
+  },
+  {
+   "pageIndex": 2,
+   "text": "Verletztengeld in Höhe",
+   "rect": {
+    "x": 209.47777509068925,
+    "y": 227.1276271911073,
+    "width": 80.98367593712213,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.847460925579071
+  },
+  {
+   "pageIndex": 2,
+   "text": "des Bürgergeldes (SGB II)",
+   "rect": {
+    "x": 208.39799274486097,
+    "y": 235.7663958956819,
+    "width": 92.50135429262394,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.830078125
+  },
+  {
+   "pageIndex": 2,
+   "text": "n Vorschuss auf Leistung",
+   "rect": {
+    "x": 206.23842805320436,
+    "y": 248.36460025651988,
+    "width": 84.94287787182589,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8699776530265808
+  },
+  {
+   "pageIndex": 2,
+   "text": "der Rentenversicherung in",
+   "rect": {
+    "x": 208.39799274486097,
+    "y": 258.0832150491663,
+    "width": 93.22120918984281,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.9043818116188049
+  },
+  {
+   "pageIndex": 2,
+   "text": "Höhe des Bürgergeldes",
+   "rect": {
+    "x": 208.7579201934704,
+    "y": 267.4418811457888,
+    "width": 84.22302297460702,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8628700375556946
+  },
+  {
+   "pageIndex": 2,
+   "text": "(SGB II)",
+   "rect": {
+    "x": 209.11784764207982,
+    "y": 277.8803933304831,
+    "width": 28.794195888754537,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.7209821343421936
+  },
+  {
+   "pageIndex": 2,
+   "text": "Von welcher Behörde?",
+   "rect": {
+    "x": 317.0960822249093,
+    "y": 153.33814450619923,
+    "width": 85.66273276904475,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8951823115348816
+  },
+  {
+   "pageIndex": 2,
+   "text": "Wurden Sie von der Transferleistungsbehörde (z. B. Jobcenter, Sozialamt) aufge-",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 419.7001795639162,
+    "width": 385.12237001209195,
+    "height": 10.798460880718256
+   },
+   "confidence": 0.8752790093421936
+  },
+  {
+   "pageIndex": 2,
+   "text": "Grundsicherung im Alter oder",
+   "rect": {
+    "x": 324.294631197098,
+    "y": 226.40772979905944,
+    "width": 105.09881499395406,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8551562428474426
+  },
+  {
+   "pageIndex": 2,
+   "text": "bei Erwerbsminderung nach",
+   "rect": {
+    "x": 323.9347037484885,
+    "y": 235.40644719965798,
+    "width": 98.62012091898428,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.887567937374115
+  },
+  {
+   "pageIndex": 2,
+   "text": "SGB XI|",
+   "rect": {
+    "x": 324.294631197098,
+    "y": 244.4051646002565,
+    "width": 27.35448609431681,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.6881510615348816
+  },
+  {
+   "pageIndex": 2,
+   "text": "- Die angekreuzte Transferleistung wird vollständig als Darlehen gewährt.",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 508.6075074818298,
+    "width": 261.30732769044744,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8774038553237915
+  },
+  {
+   "pageIndex": 2,
+   "text": "Hilfe zum Lebensunterhalt",
+   "rect": {
+    "x": 327.8939056831923,
+    "y": 259.1630611372381,
+    "width": 88.90207980652963,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.83644700050354
+  },
+  {
+   "pageIndex": 2,
+   "text": "(SGB XII)",
+   "rect": {
+    "x": 324.294631197098,
+    "y": 267.4418811457888,
+    "width": 32.753397823458286,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.65576171875
+  },
+  {
+   "pageIndex": 2,
+   "text": "O Ergänzende Hilfe zum Le-",
+   "rect": {
+    "x": 322.4949939540508,
+    "y": 281.4798802907225,
+    "width": 94.3009915356711,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8123224377632141
+  },
+  {
+   "pageIndex": 2,
+   "text": "bensunterhalt nach dem BVG",
+   "rect": {
+    "x": 325.01448609431685,
+    "y": 291.91839247541685,
+    "width": 104.01903264812576,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8726223111152649
+  },
+  {
+   "pageIndex": 2,
+   "text": "Das Wohngeld ist vom Betrag gleich hoch oder höher als die angekreuzte Transferleistung.",
+   "rect": {
+    "x": 71.62556227327691,
+    "y": 481.2514065840103,
+    "width": 320.6953567110036,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8733038902282715
+  },
+  {
+   "pageIndex": 2,
+   "text": "Rente",
+   "rect": {
+    "x": 76.30461910519952,
+    "y": 596.7949380076956,
+    "width": 20.51586457073761,
+    "height": 6.1191278324070115
+   },
+   "confidence": 0.875
+  },
+  {
+   "pageIndex": 2,
+   "text": "Unterhaltsvorschuss",
+   "rect": {
+    "x": 76.66454655380896,
+    "y": 611.1928858486533,
+    "width": 71.98548972188634,
+    "height": 6.1191278324070115
+   },
+   "confidence": 0.8885690569877625
+  },
+  {
+   "pageIndex": 2,
+   "text": "Kinderzuschlag nach BKGG",
+   "rect": {
+    "x": 77.74432889963725,
+    "y": 624.870936297563,
+    "width": 98.62012091898428,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8822798132896423
+  },
+  {
+   "pageIndex": 2,
+   "text": "O Wohngeld",
+   "rect": {
+    "x": 71.26563482466747,
+    "y": 637.469140658401,
+    "width": 41.391656590084644,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.765625
+  },
+  {
+   "pageIndex": 2,
+   "text": "Wenn ja, wer? (Name, Vorname)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 698.6604189824711,
+    "width": 125.25475211608223,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8798437714576721
+  },
+  {
+   "pageIndex": 2,
+   "text": "- In der angekreuzten Transferleistung werden keine Kosten der Unterkunft berücksichtigt.",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 517.9661735784523,
+    "width": 321.41521160822253,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8630834817886353
+  },
+  {
+   "pageIndex": 2,
+   "text": "Sind Sie vom Wohngeld ausgeschlossen, beantragen aber für andere",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 534.5238135955536,
+    "width": 327.53397823458283,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.9130162000656128
+  },
+  {
+   "pageIndex": 2,
+   "text": "Haushaltsmitglieder Wohngeld?",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 546.0421718683198,
+    "width": 151.1695284159613,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8893694281578064
+  },
+  {
+   "pageIndex": 2,
+   "text": "Erhalten Sie oder ein anderes Haushaltsmitglied eine der folgenden Leistungen",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 567.2791449337324,
+    "width": 375.4043288996373,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.8977481722831726
+  },
+  {
+   "pageIndex": 2,
+   "text": "oder ist eine solche beantragt? (bitte ankreuzen und ggf. den entsprechenden Bescheid beifügen)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 579.1574519025224,
+    "width": 384.0425876662636,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8736822009086609
+  },
+  {
+   "pageIndex": 2,
+   "text": "O Ausbildungsgeld (SGB II)",
+   "rect": {
+    "x": 198.6799516324063,
+    "y": 637.8290893544249,
+    "width": 96.4605562273277,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.76613450050354
+  },
+  {
+   "pageIndex": 2,
+   "text": "D Berufsausbildungsbeihilfe nach SGB III",
+   "rect": {
+    "x": 200.83951632406288,
+    "y": 596.4349893116716,
+    "width": 140.7316324062878,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.7974175214767456
+  },
+  {
+   "pageIndex": 2,
+   "text": "D Leistungen der Ausbildungsförderung",
+   "rect": {
+    "x": 199.7597339782346,
+    "y": 610.4729884566054,
+    "width": 136.77243047158404,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8617876768112183
+  },
+  {
+   "pageIndex": 2,
+   "text": "(BAföG)",
+   "rect": {
+    "x": 204.4387908101572,
+    "y": 625.230884993587,
+    "width": 28.074340991535674,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8465401530265808
+  },
+  {
+   "pageIndex": 2,
+   "text": "Dia",
+   "rect": {
+    "x": 466.82590084643294,
+    "y": 32.03543394613082,
+    "width": 19.07615477629988,
+    "height": 10.078563488670373
+   },
+   "confidence": 0.4622395932674408
+  },
+  {
+   "pageIndex": 2,
+   "text": "O Leistungen aus dem MobiPro-EU-Programm",
+   "rect": {
+    "x": 200.11966142684403,
+    "y": 652.5869858914066,
+    "width": 161.60742442563483,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8345268964767456
+  },
+  {
+   "pageIndex": 2,
+   "text": "Seite 3 von 8 (MZ)",
+   "rect": {
+    "x": 264.90660217654175,
+    "y": 797.2863616930313,
+    "width": 64.7869407496977,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8445870280265808
+  },
+  {
+   "pageIndex": 2,
+   "text": "Wann? (Sterbedatum)",
+   "rect": {
+    "x": 451.70894800483677,
+    "y": 46.79333048311244,
+    "width": 78.46418379685612,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8324652910232544
+  },
+  {
+   "pageIndex": 2,
+   "text": "D ja",
+   "rect": {
+    "x": 477.6237243047159,
+    "y": 75.94917486105173,
+    "width": 8.27833131801693,
+    "height": 11.158409576742198
+   },
+   "confidence": 0.60546875
+  },
+  {
+   "pageIndex": 2,
+   "text": "Genaue Bezeichnung der Leistungsart",
+   "rect": {
+    "x": 353.08882708585253,
+    "y": 337.2719281744335,
+    "width": 164.12691656590087,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.90673828125
+  },
+  {
+   "pageIndex": 2,
+   "text": "Wenn Sie eine der oben genannten Leistungen beziehen, können Sie Wohngeld nur erhalten, wenn eine der folgenden Voraussetzun-",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 459.65448482257375,
+    "width": 475.8240870616687,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8771701455116272
+  },
+  {
+   "pageIndex": 2,
+   "text": "gen erfüllt ist:",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 467.5733561351005,
+    "width": 46.07071342200726,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8172432780265808
+  },
+  {
+   "pageIndex": 2,
+   "text": "Jja",
+   "rect": {
+    "x": 472.5847400241838,
+    "y": 92.14686618212912,
+    "width": 11.877605804111246,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.6171875
+  },
+  {
+   "pageIndex": 2,
+   "text": "Das Wohngeld wird für ein Kind oder mehrere Kinder unter 25 Jahren Ihrer Bedarfsgemeinschaft beantragt und ist vom Betrag her",
+   "rect": {
+    "x": 71.62556227327691,
+    "y": 490.2501239846088,
+    "width": 459.2674244256349,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8874926567077637
+  },
+  {
+   "pageIndex": 2,
+   "text": "gleich hoch oder höher als der auf diese Kinder entfallende Anteil der angekreuzten Transferleistung.",
+   "rect": {
+    "x": 71.26563482466747,
+    "y": 499.6087900812313,
+    "width": 354.88846432889966,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8719815611839294
+  },
+  {
+   "pageIndex": 2,
+   "text": "O ja",
+   "rect": {
+    "x": 466.82590084643294,
+    "y": 136.42055579307396,
+    "width": 18.716227327690447,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.6119791865348816
+  },
+  {
+   "pageIndex": 2,
+   "text": "Dja",
+   "rect": {
+    "x": 466.82590084643294,
+    "y": 199.77152629328774,
+    "width": 19.07615477629988,
+    "height": 10.078563488670373
+   },
+   "confidence": 0.6223958134651184
+  },
+  {
+   "pageIndex": 2,
+   "text": "11 angekreuzt",
+   "rect": {
+    "x": 396.64004836759375,
+    "y": 674.903805044891,
+    "width": 48.23027811366385,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.8225911259651184
+  },
+  {
+   "pageIndex": 2,
+   "text": "Wann? (Einzugsdatum)",
+   "rect": {
+    "x": 451.70894800483677,
+    "y": 107.26471141513467,
+    "width": 83.50316807738815,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8386101722717285
+  },
+  {
+   "pageIndex": 2,
+   "text": "nein",
+   "rect": {
+    "x": 522.6146553808949,
+    "y": 33.83517742625053,
+    "width": 14.037170495767837,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.7490234375
+  },
+  {
+   "pageIndex": 2,
+   "text": "nein",
+   "rect": {
+    "x": 522.6146553808949,
+    "y": 78.10886703719538,
+    "width": 14.397097944377268,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8173828125
+  },
+  {
+   "pageIndex": 2,
+   "text": "D Leistungen der Kinder-",
+   "rect": {
+    "x": 452.7887303506651,
+    "y": 226.40772979905944,
+    "width": 88.90207980652963,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8426339030265808
+  },
+  {
+   "pageIndex": 2,
+   "text": "und Jugendhilfe nach",
+   "rect": {
+    "x": 461.42698911729144,
+    "y": 236.4862932877298,
+    "width": 75.22483675937123,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8726128339767456
+  },
+  {
+   "pageIndex": 2,
+   "text": "SGB VI",
+   "rect": {
+    "x": 461.42698911729144,
+    "y": 244.4051646002565,
+    "width": 25.914776299879083,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.7242187261581421
+  },
+  {
+   "pageIndex": 2,
+   "text": "nein",
+   "rect": {
+    "x": 522.6146553808949,
+    "y": 94.30655835827277,
+    "width": 14.037170495767837,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.77734375
+  },
+  {
+   "pageIndex": 2,
+   "text": "D Asylbewerberleistung",
+   "rect": {
+    "x": 452.7887303506651,
+    "y": 258.44316374519025,
+    "width": 83.8630955259976,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.835565447807312
+  },
+  {
+   "pageIndex": 2,
+   "text": "O ja",
+   "rect": {
+    "x": 466.82590084643294,
+    "y": 538.843197947841,
+    "width": 19.07615477629988,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.4791666567325592
+  },
+  {
+   "pageIndex": 2,
+   "text": "O Übergangsgeld nach SGB VI*",
+   "rect": {
+    "x": 400.23932285368807,
+    "y": 596.0750406156477,
+    "width": 112.65729141475212,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.7888997197151184
+  },
+  {
+   "pageIndex": 2,
+   "text": "nein",
+   "rect": {
+    "x": 522.6146553808949,
+    "y": 138.58024796921762,
+    "width": 14.037170495767837,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.806640625
+  },
+  {
+   "pageIndex": 2,
+   "text": "D ja Onein",
+   "rect": {
+    "x": 477.6237243047159,
+    "y": 425.4593587002993,
+    "width": 59.0281015719468,
+    "height": 11.158409576742198
+   },
+   "confidence": 0.64794921875
+  },
+  {
+   "pageIndex": 2,
+   "text": "nein",
+   "rect": {
+    "x": 522.9745828295042,
+    "y": 202.29116716545533,
+    "width": 14.037170495767837,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8134765625
+  },
+  {
+   "pageIndex": 2,
+   "text": "soweit nicht bereits unter Nummer",
+   "rect": {
+    "x": 395.56026602176547,
+    "y": 666.9849337323643,
+    "width": 122.01540507859735,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8500808477401733
+  },
+  {
+   "pageIndex": 2,
+   "text": "Genaue Bezeichnung der Leistungsart",
+   "rect": {
+    "x": 353.08882708585253,
+    "y": 698.6604189824711,
+    "width": 163.76698911729142,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8995361328125
+  },
+  {
+   "pageIndex": 2,
+   "text": "ja nein",
+   "rect": {
+    "x": 480.8630713422008,
+    "y": 571.5985292860197,
+    "width": 56.86853688029021,
+    "height": 11.158409576742198
+   },
+   "confidence": 0.77734375
+  },
+  {
+   "pageIndex": 2,
+   "text": "D Verletztengeld nach dem SGB VII",
+   "rect": {
+    "x": 400.23932285368807,
+    "y": 610.1130397605815,
+    "width": 129.93380894800484,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.7946428656578064
+  },
+  {
+   "pageIndex": 2,
+   "text": "nein",
+   "rect": {
+    "x": 522.2547279322854,
+    "y": 540.6429414279606,
+    "width": 14.037170495767837,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.7802734375
+  },
+  {
+   "pageIndex": 2,
+   "text": "O Leistungen der Kinder- und Jugend-",
+   "rect": {
+    "x": 400.23932285368807,
+    "y": 624.1510389055152,
+    "width": 136.0525755743652,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8521925210952759
+  },
+  {
+   "pageIndex": 2,
+   "text": "hilfe nach SGB VI",
+   "rect": {
+    "x": 409.2375090689238,
+    "y": 633.1497563061138,
+    "width": 62.98730350665055,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.81640625
+  },
+  {
+   "pageIndex": 3,
+   "text": "13 Angaben zum Einkommen - Bitte unbedingt volliständig ausfüllen -",
+   "rect": {
+    "x": 40.671801692865785,
+    "y": 34.19512612227447,
+    "width": 299.81956469165664,
+    "height": 10.078563488670373
+   },
+   "confidence": 0.855805516242981
+  },
+  {
+   "pageIndex": 3,
+   "text": "14",
+   "rect": {
+    "x": 40.671801692865785,
+    "y": 612.2727319367251,
+    "width": 9.358113663845224,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.931640625
+  },
+  {
+   "pageIndex": 3,
+   "text": "15",
+   "rect": {
+    "x": 40.671801692865785,
+    "y": 717.0178024796921,
+    "width": 9.718041112454657,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.892578125
+  },
+  {
+   "pageIndex": 3,
+   "text": "Es sind alle Einnahmen in Geld und Geldeswert anzugeben ohne Rücksicht auf ihre Quelle und unabhängig davon, ob sie",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 52.19256092347157,
+    "width": 461.42698911729144,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.9030283689498901
+  },
+  {
+   "pageIndex": 3,
+   "text": "wohngeldrechtlich als Einkommen zu berücksichtigen sind. Tragen Sie bitte alle Einkünfte und Einnahmen einzeln mit ihrem",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 61.19127832407012,
+    "width": 456.02807738815,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8761904835700989
+  },
+  {
+   "pageIndex": 3,
+   "text": "Bruttobetrag ein. Wenn der Platz für die Angaben im Formular nicht ausreicht, verwenden Sie bitte ein gesondertes Blat.",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 69.83004702864473,
+    "width": 430.4732285368803,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8864506483078003
+  },
+  {
+   "pageIndex": 3,
+   "text": "Bitte Nachweise und Belege beifügen.",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 84.58794356562633,
+    "width": 143.25112454655383,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.9129638671875
+  },
+  {
+   "pageIndex": 3,
+   "text": "Haushaltsmitglieder",
+   "rect": {
+    "x": 68.38621523579202,
+    "y": 124.18230012825994,
+    "width": 75.58476420798065,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8791118264198303
+  },
+  {
+   "pageIndex": 3,
+   "text": "Antragsteller(in)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 253.0439333048311,
+    "width": 61.18766626360339,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8520220518112183
+  },
+  {
+   "pageIndex": 3,
+   "text": "(Name, Vorname)",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 262.7625480974776,
+    "width": 62.627376058041115,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8434709906578064
+  },
+  {
+   "pageIndex": 3,
+   "text": "Haushaltsmitglied",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 310.9956733646858,
+    "width": 68.0262877871826,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8922334313392639
+  },
+  {
+   "pageIndex": 3,
+   "text": "(Name, Vorname)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 319.27449337323645,
+    "width": 62.627376058041115,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8250557780265808
+  },
+  {
+   "pageIndex": 3,
+   "text": "Haushaltsmitglied",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 369.30736212056433,
+    "width": 68.0262877871826,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8933823704719543
+  },
+  {
+   "pageIndex": 3,
+   "text": "(Name, Vorname)",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 378.66602821718686,
+    "width": 62.627376058041115,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8604910969734192
+  },
+  {
+   "pageIndex": 3,
+   "text": "Haushaltsmitglied",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 426.8991534843951,
+    "width": 67.66636033857316,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8747702240943909
+  },
+  {
+   "pageIndex": 3,
+   "text": "(Name, Vorname)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 434.81802479692175,
+    "width": 62.26744860943169,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.865234375
+  },
+  {
+   "pageIndex": 3,
+   "text": "Haushaltsmitglied",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 483.4110987601539,
+    "width": 68.0262877871826,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8586856722831726
+  },
+  {
+   "pageIndex": 3,
+   "text": "(Name, Vorname)",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 492.04986746472855,
+    "width": 62.627376058041115,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.875
+  },
+  {
+   "pageIndex": 3,
+   "text": "Haushaltsmitglied",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 542.4426849080804,
+    "width": 68.0262877871826,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8993566036224365
+  },
+  {
+   "pageIndex": 3,
+   "text": "(Name, Vorname)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 550.0016075245832,
+    "width": 62.26744860943169,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.8373326063156128
+  },
+  {
+   "pageIndex": 3,
+   "text": "Art der Einnahmen, z. B.",
+   "rect": {
+    "x": 160.88756952841598,
+    "y": 122.02260795211629,
+    "width": 90.70171704957679,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.853320300579071
+  },
+  {
+   "pageIndex": 3,
+   "text": "Gehalt/Lohn (auch bei Nebentä-",
+   "rect": {
+    "x": 168.0861185006046,
+    "y": 130.30142796066696,
+    "width": 113.37714631197099,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8433159589767456
+  },
+  {
+   "pageIndex": 3,
+   "text": "tigkeit oder geringfügiger Be-",
+   "rect": {
+    "x": 168.0861185006046,
+    "y": 138.94019666524156,
+    "width": 101.13961305925031,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8608217835426331
+  },
+  {
+   "pageIndex": 3,
+   "text": "schäftigung, Minijob)",
+   "rect": {
+    "x": 168.0861185006046,
+    "y": 149.73865754595982,
+    "width": 72.7053446191052,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.832226574420929
+  },
+  {
+   "pageIndex": 3,
+   "text": "Renten, Pensionen",
+   "rect": {
+    "x": 168.44604594921404,
+    "y": 158.73737494655836,
+    "width": 66.9465054413543,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.915283203125
+  },
+  {
+   "pageIndex": 3,
+   "text": "Arbeitslosengeld",
+   "rect": {
+    "x": 167.7261910519952,
+    "y": 168.09604104318086,
+    "width": 59.0281015719468,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.878662109375
+  },
+  {
+   "pageIndex": 3,
+   "text": "Einnahmen/Einkünfte",
+   "rect": {
+    "x": 227.83407496977028,
+    "y": 96.46625053441642,
+    "width": 74.86490931076179,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8229851722717285
+  },
+  {
+   "pageIndex": 3,
+   "text": "Bitte jede Art einzeln aufführen",
+   "rect": {
+    "x": 209.47777509068925,
+    "y": 105.46496793501497,
+    "width": 112.2973639661427,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.8895089030265808
+  },
+  {
+   "pageIndex": 3,
+   "text": "- Krankengeld",
+   "rect": {
+    "x": 160.88756952841598,
+    "y": 175.65496365968363,
+    "width": 50.749770253929874,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8610026240348816
+  },
+  {
+   "pageIndex": 3,
+   "text": "Zinsen aus Kapital",
+   "rect": {
+    "x": 167.36626360338573,
+    "y": 184.65368106028217,
+    "width": 65.50679564691657,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.848876953125
+  },
+  {
+   "pageIndex": 3,
+   "text": "Unterhalt",
+   "rect": {
+    "x": 168.44604594921404,
+    "y": 195.45214194100043,
+    "width": 31.67361547762999,
+    "height": 6.1191278324070115
+   },
+   "confidence": 0.8493923544883728
+  },
+  {
+   "pageIndex": 3,
+   "text": "- Vermietung und Verpachtung",
+   "rect": {
+    "x": 160.88756952841598,
+    "y": 203.37101325352714,
+    "width": 109.77787182587667,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8760937452316284
+  },
+  {
+   "pageIndex": 3,
+   "text": "Elterngeld",
+   "rect": {
+    "x": 168.0861185006046,
+    "y": 213.44957674219754,
+    "width": 35.27288996372431,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.7992187738418579
+  },
+  {
+   "pageIndex": 3,
+   "text": "ausländische Einkünfte / Ein-",
+   "rect": {
+    "x": 167.7261910519952,
+    "y": 221.36844805472424,
+    "width": 101.85946795646917,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8673377633094788
+  },
+  {
+   "pageIndex": 3,
+   "text": "nahmen",
+   "rect": {
+    "x": 168.44604594921404,
+    "y": 232.52685763146644,
+    "width": 28.074340991535674,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8815104365348816
+  },
+  {
+   "pageIndex": 3,
+   "text": "Sachleistungen",
+   "rect": {
+    "x": 167.7261910519952,
+    "y": 240.8056776400171,
+    "width": 54.34904474002419,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8794642686843872
+  },
+  {
+   "pageIndex": 3,
+   "text": "Höhe der (Brutto-)",
+   "rect": {
+    "x": 296.2202902055623,
+    "y": 122.02260795211629,
+    "width": 67.30643288996373,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.9013671875
+  },
+  {
+   "pageIndex": 3,
+   "text": "Einnahmen bzw.",
+   "rect": {
+    "x": 296.2202902055623,
+    "y": 131.02132535271483,
+    "width": 61.18766626360339,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.85546875
+  },
+  {
+   "pageIndex": 3,
+   "text": "rpositiven Ein-",
+   "rect": {
+    "x": 306.65818621523584,
+    "y": 136.42055579307396,
+    "width": 56.14868198307135,
+    "height": 14.397947840957674
+   },
+   "confidence": 0.7686942219734192
+  },
+  {
+   "pageIndex": 3,
+   "text": "(erhöhte Werbungs-",
+   "rect": {
+    "x": 295.86036275695284,
+    "y": 158.01747755451046,
+    "width": 70.90570737605805,
+    "height": 10.078563488670373
+   },
+   "confidence": 0.8616728186607361
+  },
+  {
+   "pageIndex": 3,
+   "text": "kosten und Kinder-",
+   "rect": {
+    "x": 296.2202902055623,
+    "y": 167.7360923471569,
+    "width": 65.866723095526,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.867919921875
+  },
+  {
+   "pageIndex": 3,
+   "text": "betreuungskosten",
+   "rect": {
+    "x": 296.2202902055623,
+    "y": 179.25445061992303,
+    "width": 62.627376058041115,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.887451171875
+  },
+  {
+   "pageIndex": 3,
+   "text": "ggf. bitte auf geson-",
+   "rect": {
+    "x": 295.5004353083434,
+    "y": 186.4534245404019,
+    "width": 71.62556227327691,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.833984375
+  },
+  {
+   "pageIndex": 3,
+   "text": "dertem Blatt)",
+   "rect": {
+    "x": 295.5004353083434,
+    "y": 196.53198802907227,
+    "width": 44.99093107617897,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8421223759651184
+  },
+  {
+   "pageIndex": 3,
+   "text": "Wenn ja, wer? (Name, Vorname)",
+   "rect": {
+    "x": 61.907521160822256,
+    "y": 736.814980761009,
+    "width": 119.13598548972189,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.88671875
+  },
+  {
+   "pageIndex": 3,
+   "text": "der",
+   "rect": {
+    "x": 295.86036275695284,
+    "y": 140.37999144933733,
+    "width": 11.157750906892383,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.9140625
+  },
+  {
+   "pageIndex": 3,
+   "text": "künfte",
+   "rect": {
+    "x": 296.2202902055623,
+    "y": 149.37870884993586,
+    "width": 23.395284159613063,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8977864384651184
+  },
+  {
+   "pageIndex": 3,
+   "text": "Welche Leistung?",
+   "rect": {
+    "x": 231.4333494558646,
+    "y": 630.2701667379222,
+    "width": 68.0262877871826,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.9036458134651184
+  },
+  {
+   "pageIndex": 3,
+   "text": "- in Euro -",
+   "rect": {
+    "x": 316.37622732769046,
+    "y": 221.36844805472424,
+    "width": 33.83318016928658,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.64453125
+  },
+  {
+   "pageIndex": 3,
+   "text": "Werden",
+   "rect": {
+    "x": 380.8032406287787,
+    "y": 96.10630183839248,
+    "width": 28.794195888754537,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.9108073115348816
+  },
+  {
+   "pageIndex": 3,
+   "text": "Steuern",
+   "rect": {
+    "x": 381.1631680773882,
+    "y": 105.10501923899102,
+    "width": 29.15412333736397,
+    "height": 6.1191278324070115
+   },
+   "confidence": 0.8683035969734192
+  },
+  {
+   "pageIndex": 3,
+   "text": "Vom",
+   "rect": {
+    "x": 380.8032406287787,
+    "y": 115.90348011970929,
+    "width": 16.196735187424427,
+    "height": 4.319384352287303
+   },
+   "confidence": 0.6966145634651184
+  },
+  {
+   "pageIndex": 3,
+   "text": "Welche Leistung?",
+   "rect": {
+    "x": 231.4333494558646,
+    "y": 735.3751859769133,
+    "width": 67.66636033857316,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.9057291746139526
+  },
+  {
+   "pageIndex": 3,
+   "text": "Einkom-",
+   "rect": {
+    "x": 384.40251511487304,
+    "y": 122.74250534416417,
+    "width": 28.434268440145104,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8521205186843872
+  },
+  {
+   "pageIndex": 3,
+   "text": "men",
+   "rect": {
+    "x": 381.1631680773882,
+    "y": 134.62081231295426,
+    "width": 15.476880290205564,
+    "height": 4.319384352287303
+   },
+   "confidence": 0.828125
+  },
+  {
+   "pageIndex": 3,
+   "text": "Seite 4 von 8 (MZ)",
+   "rect": {
+    "x": 264.90660217654175,
+    "y": 797.6463103890552,
+    "width": 64.7869407496977,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8063616156578064
+  },
+  {
+   "pageIndex": 3,
+   "text": "entrich-",
+   "rect": {
+    "x": 382.6028778718259,
+    "y": 140.37999144933733,
+    "width": 26.99455864570738,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.87841796875
+  },
+  {
+   "pageIndex": 3,
+   "text": "tet?",
+   "rect": {
+    "x": 380.8032406287787,
+    "y": 151.53840102607953,
+    "width": 14.037170495767837,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8935546875
+  },
+  {
+   "pageIndex": 3,
+   "text": "Wann?",
+   "rect": {
+    "x": 366.40614268440146,
+    "y": 631.350012825994,
+    "width": 26.274703748488516,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.864062488079071
+  },
+  {
+   "pageIndex": 3,
+   "text": "Oja",
+   "rect": {
+    "x": 394.1205562273277,
+    "y": 267.08193244976485,
+    "width": 14.037170495767837,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.6744791865348816
+  },
+  {
+   "pageIndex": 3,
+   "text": "O nein",
+   "rect": {
+    "x": 401.67903264812577,
+    "y": 279.68013681060285,
+    "width": 14.397097944377268,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.7085937261581421
+  },
+  {
+   "pageIndex": 3,
+   "text": "D ja",
+   "rect": {
+    "x": 401.67903264812577,
+    "y": 325.0336725096195,
+    "width": 7.5584764207980655,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.6731770634651184
+  },
+  {
+   "pageIndex": 3,
+   "text": "nein",
+   "rect": {
+    "x": 403.8385973397824,
+    "y": 339.07167165455326,
+    "width": 12.237533252720677,
+    "height": 4.6793330483112445
+   },
+   "confidence": 0.7958984375
+  },
+  {
+   "pageIndex": 3,
+   "text": "Wann?",
+   "rect": {
+    "x": 366.40614268440146,
+    "y": 736.814980761009,
+    "width": 26.274703748488516,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.864062488079071
+  },
+  {
+   "pageIndex": 3,
+   "text": "D ja",
+   "rect": {
+    "x": 401.31910519951634,
+    "y": 382.6254638734502,
+    "width": 7.198548972188634,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.6588541865348816
+  },
+  {
+   "pageIndex": 3,
+   "text": "O nein",
+   "rect": {
+    "x": 400.9591777509069,
+    "y": 395.94356562633607,
+    "width": 15.116952841596131,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.7132812738418579
+  },
+  {
+   "pageIndex": 3,
+   "text": "Oja",
+   "rect": {
+    "x": 394.1205562273277,
+    "y": 440.9371526293288,
+    "width": 14.037170495767837,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.6158854365348816
+  },
+  {
+   "pageIndex": 3,
+   "text": "nein",
+   "rect": {
+    "x": 403.8385973397824,
+    "y": 454.61520307823855,
+    "width": 12.237533252720677,
+    "height": 5.039281744335186
+   },
+   "confidence": 0.796875
+  },
+  {
+   "pageIndex": 3,
+   "text": "Oja",
+   "rect": {
+    "x": 394.1205562273277,
+    "y": 498.5289439931595,
+    "width": 14.397097944377268,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.6158854365348816
+  },
+  {
+   "pageIndex": 3,
+   "text": "O nein",
+   "rect": {
+    "x": 401.67903264812577,
+    "y": 511.1271483539974,
+    "width": 14.397097944377268,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.7085937261581421
+  },
+  {
+   "pageIndex": 3,
+   "text": "Oja",
+   "rect": {
+    "x": 394.1205562273277,
+    "y": 556.4806840530141,
+    "width": 14.037170495767837,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.6627604365348816
+  },
+  {
+   "pageIndex": 3,
+   "text": "nein",
+   "rect": {
+    "x": 403.8385973397824,
+    "y": 570.5186831979479,
+    "width": 12.237533252720677,
+    "height": 5.039281744335186
+   },
+   "confidence": 0.841796875
+  },
+  {
+   "pageIndex": 3,
+   "text": "Werden lau-",
+   "rect": {
+    "x": 430.1133010882709,
+    "y": 94.66650705429672,
+    "width": 46.07071342200726,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8355468511581421
+  },
+  {
+   "pageIndex": 3,
+   "text": "fende Pflicht-",
+   "rect": {
+    "x": 430.1133010882709,
+    "y": 104.0251731509192,
+    "width": 50.02991535671101,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8713942170143127
+  },
+  {
+   "pageIndex": 3,
+   "text": "beiträge zur",
+   "rect": {
+    "x": 430.4732285368803,
+    "y": 114.4636853356135,
+    "width": 44.2710761789601,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8803266882896423
+  },
+  {
+   "pageIndex": 3,
+   "text": "gesetzlichen",
+   "rect": {
+    "x": 430.1133010882709,
+    "y": 122.38255664814024,
+    "width": 46.07071342200726,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.884765625
+  },
+  {
+   "pageIndex": 3,
+   "text": "Rentenversi-",
+   "rect": {
+    "x": 430.4732285368803,
+    "y": 131.02132535271483,
+    "width": 47.15049576783555,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8880208134651184
+  },
+  {
+   "pageIndex": 3,
+   "text": "cherung oder",
+   "rect": {
+    "x": 430.1133010882709,
+    "y": 141.09988884138522,
+    "width": 49.31006045949214,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.9012784361839294
+  },
+  {
+   "pageIndex": 3,
+   "text": "vergleichbare",
+   "rect": {
+    "x": 430.1133010882709,
+    "y": 150.09860624198376,
+    "width": 50.38984280532044,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.9002403616905212
+  },
+  {
+   "pageIndex": 3,
+   "text": "freiwillige",
+   "rect": {
+    "x": 430.1133010882709,
+    "y": 158.37742625053443,
+    "width": 36.3526723095526,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.9147727489471436
+  },
+  {
+   "pageIndex": 3,
+   "text": "Erhalten Sie oder ein anderes Haushaltsmitglied Sonderzuwendungen wie Weihnachts-",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 709.0989311671655,
+    "width": 373.24476420798067,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.8940496444702148
+  },
+  {
+   "pageIndex": 3,
+   "text": "oder Urlaubsgeld, Gratifikationen oder gleichwertige Bezüge?",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 720.6172894399316,
+    "width": 263.466892382104,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.9026278257369995
+  },
+  {
+   "pageIndex": 3,
+   "text": "Beiträge",
+   "rect": {
+    "x": 430.1133010882709,
+    "y": 168.4559897392048,
+    "width": 29.5140507859734,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.88037109375
+  },
+  {
+   "pageIndex": 3,
+   "text": "entrichtet?",
+   "rect": {
+    "x": 430.1133010882709,
+    "y": 177.45470713980333,
+    "width": 39.95194679564692,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8991477489471436
+  },
+  {
+   "pageIndex": 3,
+   "text": "Haben Sie oder ein anderes Haushaltsmitglied innerhalb der letzten zwölf Monate eine Ab-",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 605.7936554082942,
+    "width": 384.40251511487304,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8770559430122375
+  },
+  {
+   "pageIndex": 3,
+   "text": "findung, Entschädigung oder ähnliche Leistung erhalten?",
+   "rect": {
+    "x": 61.907521160822256,
+    "y": 617.6719623770842,
+    "width": 246.1903748488513,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.9045312404632568
+  },
+  {
+   "pageIndex": 3,
+   "text": "Wenn ja, wer? (Name, Vorname)",
+   "rect": {
+    "x": 61.907521160822256,
+    "y": 631.350012825994,
+    "width": 119.13598548972189,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8651562333106995
+  },
+  {
+   "pageIndex": 3,
+   "text": "Oja",
+   "rect": {
+    "x": 443.07068923821043,
+    "y": 266.362035057717,
+    "width": 14.397097944377268,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.6471354365348816
+  },
+  {
+   "pageIndex": 3,
+   "text": "Erwarten Sie oder ein anderes Haushaltsmitglied in den nächsten zwölf Monaten entspre-",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 678.1433433091065,
+    "width": 381.52309552599763,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.8816666603088379
+  },
+  {
+   "pageIndex": 3,
+   "text": "chende Einnahmen?",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 690.0216502778966,
+    "width": 87.46237001209191,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8662109375
+  },
+  {
+   "pageIndex": 3,
+   "text": "O nein",
+   "rect": {
+    "x": 451.34902055622734,
+    "y": 279.3201881145789,
+    "width": 14.037170495767837,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.692187488079071
+  },
+  {
+   "pageIndex": 3,
+   "text": "D ja",
+   "rect": {
+    "x": 450.6291656590085,
+    "y": 324.6737238135956,
+    "width": 6.478694074969771,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.6536458134651184
+  },
+  {
+   "pageIndex": 3,
+   "text": "O nein",
+   "rect": {
+    "x": 450.6291656590085,
+    "y": 337.63187687045746,
+    "width": 14.7570253929867,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.719531238079071
+  },
+  {
+   "pageIndex": 3,
+   "text": "Onein",
+   "rect": {
+    "x": 443.43061668681986,
+    "y": 396.30351432236,
+    "width": 21.955574365175334,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.6968749761581421
+  },
+  {
+   "pageIndex": 3,
+   "text": "D ja",
+   "rect": {
+    "x": 450.6291656590085,
+    "y": 382.98541256947414,
+    "width": 6.478694074969771,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.6341145634651184
+  },
+  {
+   "pageIndex": 3,
+   "text": "Oja",
+   "rect": {
+    "x": 443.43061668681986,
+    "y": 440.9371526293288,
+    "width": 14.037170495767837,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.5846354365348816
+  },
+  {
+   "pageIndex": 3,
+   "text": "O nein",
+   "rect": {
+    "x": 443.43061668681986,
+    "y": 453.8953056861907,
+    "width": 21.955574365175334,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.7171875238418579
+  },
+  {
+   "pageIndex": 3,
+   "text": "D ja",
+   "rect": {
+    "x": 443.43061668681986,
+    "y": 498.5289439931595,
+    "width": 14.397097944377268,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.5989583134651184
+  },
+  {
+   "pageIndex": 3,
+   "text": "Dja",
+   "rect": {
+    "x": 443.43061668681986,
+    "y": 556.4806840530141,
+    "width": 14.037170495767837,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.6080729365348816
+  },
+  {
+   "pageIndex": 3,
+   "text": "O nein",
+   "rect": {
+    "x": 451.34902055622734,
+    "y": 510.7671996579735,
+    "width": 14.037170495767837,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.7203124761581421
+  },
+  {
+   "pageIndex": 3,
+   "text": "O nein",
+   "rect": {
+    "x": 450.26923821039907,
+    "y": 568.7189397178281,
+    "width": 14.7570253929867,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.6937500238418579
+  },
+  {
+   "pageIndex": 3,
+   "text": "Oja",
+   "rect": {
+    "x": 458.9074969770254,
+    "y": 610.8329371526294,
+    "width": 19.07615477629988,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.46484375
+  },
+  {
+   "pageIndex": 3,
+   "text": "Oja",
+   "rect": {
+    "x": 458.9074969770254,
+    "y": 683.9025224454896,
+    "width": 19.07615477629988,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.5260416865348816
+  },
+  {
+   "pageIndex": 3,
+   "text": "Werden",
+   "rect": {
+    "x": 493.8204594921403,
+    "y": 96.10630183839248,
+    "width": 28.794195888754537,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.9108073115348816
+  },
+  {
+   "pageIndex": 3,
+   "text": "laufende",
+   "rect": {
+    "x": 493.8204594921403,
+    "y": 104.38512184694314,
+    "width": 32.03354292623942,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8623046875
+  },
+  {
+   "pageIndex": 3,
+   "text": "Pflicht-",
+   "rect": {
+    "x": 498.85944377267236,
+    "y": 113.38383924754169,
+    "width": 21.23571946795647,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.87060546875
+  },
+  {
+   "pageIndex": 3,
+   "text": "Oja",
+   "rect": {
+    "x": 458.9074969770254,
+    "y": 715.5780076955964,
+    "width": 19.07615477629988,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.5078125
+  },
+  {
+   "pageIndex": 3,
+   "text": "beiträge zur",
+   "rect": {
+    "x": 493.8204594921403,
+    "y": 122.74250534416417,
+    "width": 44.2710761789601,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8856534361839294
+  },
+  {
+   "pageIndex": 3,
+   "text": "gesetzlichen",
+   "rect": {
+    "x": 493.8204594921403,
+    "y": 131.74122274476272,
+    "width": 46.790568319226125,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8863932490348816
+  },
+  {
+   "pageIndex": 3,
+   "text": "Kranken-",
+   "rect": {
+    "x": 494.5403143893592,
+    "y": 140.37999144933733,
+    "width": 33.47325272067715,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.86279296875
+  },
+  {
+   "pageIndex": 3,
+   "text": "und Pflege-",
+   "rect": {
+    "x": 493.8204594921403,
+    "y": 150.4585549380077,
+    "width": 43.19129383313181,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8480468988418579
+  },
+  {
+   "pageIndex": 3,
+   "text": "versiche-",
+   "rect": {
+    "x": 493.8204594921403,
+    "y": 158.73737494655836,
+    "width": 34.19310761789601,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8589409589767456
+  },
+  {
+   "pageIndex": 3,
+   "text": "rung oder",
+   "rect": {
+    "x": 494.1803869407497,
+    "y": 168.81593843522873,
+    "width": 35.99274486094317,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.88916015625
+  },
+  {
+   "pageIndex": 3,
+   "text": "vergleichba-",
+   "rect": {
+    "x": 493.8204594921403,
+    "y": 176.3748610517315,
+    "width": 46.07071342200726,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.8489583134651184
+  },
+  {
+   "pageIndex": 3,
+   "text": "re freiwillige",
+   "rect": {
+    "x": 494.1803869407497,
+    "y": 188.2531680205216,
+    "width": 46.07071342200726,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.9038461446762085
+  },
+  {
+   "pageIndex": 3,
+   "text": "Beiträge",
+   "rect": {
+    "x": 494.1803869407497,
+    "y": 195.81209063702437,
+    "width": 30.953760580411128,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8876953125
+  },
+  {
+   "pageIndex": 3,
+   "text": "entrichtet?",
+   "rect": {
+    "x": 493.8204594921403,
+    "y": 205.17075673364687,
+    "width": 39.23209189842806,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8714488744735718
+  },
+  {
+   "pageIndex": 3,
+   "text": "O ja",
+   "rect": {
+    "x": 514.3363240628779,
+    "y": 266.362035057717,
+    "width": 7.198548972188634,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.6380208134651184
+  },
+  {
+   "pageIndex": 3,
+   "text": "O nein",
+   "rect": {
+    "x": 513.9763966142685,
+    "y": 279.3201881145789,
+    "width": 15.116952841596131,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.6968749761581421
+  },
+  {
+   "pageIndex": 3,
+   "text": "O ja",
+   "rect": {
+    "x": 513.9763966142685,
+    "y": 324.6737238135956,
+    "width": 6.838621523579203,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.6041666865348816
+  },
+  {
+   "pageIndex": 3,
+   "text": "O nein",
+   "rect": {
+    "x": 507.1377750906893,
+    "y": 338.35177426250533,
+    "width": 21.955574365175334,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.72265625
+  },
+  {
+   "pageIndex": 3,
+   "text": "O ja",
+   "rect": {
+    "x": 514.3363240628779,
+    "y": 382.6254638734502,
+    "width": 6.118766626360339,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.6328125
+  },
+  {
+   "pageIndex": 3,
+   "text": "O nein",
+   "rect": {
+    "x": 513.9763966142685,
+    "y": 395.94356562633607,
+    "width": 15.116952841596131,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.7093750238418579
+  },
+  {
+   "pageIndex": 3,
+   "text": "Oja",
+   "rect": {
+    "x": 507.1377750906893,
+    "y": 440.9371526293288,
+    "width": 13.677243047158406,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.6705729365348816
+  },
+  {
+   "pageIndex": 3,
+   "text": "O nein",
+   "rect": {
+    "x": 513.9763966142685,
+    "y": 453.53535699016675,
+    "width": 15.116952841596131,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.721875011920929
+  },
+  {
+   "pageIndex": 3,
+   "text": "O ja",
+   "rect": {
+    "x": 514.6962515114874,
+    "y": 498.5289439931595,
+    "width": 6.118766626360339,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.6380208134651184
+  },
+  {
+   "pageIndex": 3,
+   "text": "nein",
+   "rect": {
+    "x": 516.855816203144,
+    "y": 512.2069944420692,
+    "width": 12.237533252720677,
+    "height": 5.039281744335186
+   },
+   "confidence": 0.8505859375
+  },
+  {
+   "pageIndex": 3,
+   "text": "D ja",
+   "rect": {
+    "x": 513.9763966142685,
+    "y": 556.4806840530141,
+    "width": 7.198548972188634,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.6276041865348816
+  },
+  {
+   "pageIndex": 3,
+   "text": "nein",
+   "rect": {
+    "x": 524.414292623942,
+    "y": 613.7125267208208,
+    "width": 14.397097944377268,
+    "height": 6.1191278324070115
+   },
+   "confidence": 0.712890625
+  },
+  {
+   "pageIndex": 3,
+   "text": "Gesamtbetrag in Euro",
+   "rect": {
+    "x": 458.547569528416,
+    "y": 631.350012825994,
+    "width": 82.42338573155986,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.9014756679534912
+  },
+  {
+   "pageIndex": 3,
+   "text": "O nein",
+   "rect": {
+    "x": 514.6962515114874,
+    "y": 569.078888413852,
+    "width": 14.397097944377268,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.7054687738418579
+  },
+  {
+   "pageIndex": 3,
+   "text": "nein",
+   "rect": {
+    "x": 524.414292623942,
+    "y": 686.7821120136811,
+    "width": 13.677243047158406,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8076171875
+  },
+  {
+   "pageIndex": 3,
+   "text": "Onein",
+   "rect": {
+    "x": 510.7370495767836,
+    "y": 715.5780076955964,
+    "width": 27.71441354292624,
+    "height": 10.078563488670373
+   },
+   "confidence": 0.645312488079071
+  },
+  {
+   "pageIndex": 3,
+   "text": "Gesamtbetrag in Euro",
+   "rect": {
+    "x": 458.547569528416,
+    "y": 736.814980761009,
+    "width": 82.78331318016929,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.8810763955116272
+  },
+  {
+   "pageIndex": 4,
+   "text": "Werden sich Ihre Einnahmen oder die der anderen Haus-",
+   "rect": {
+    "x": 61.907521160822256,
+    "y": 32.03543394613082,
+    "width": 269.2257315598549,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.8845486044883728
+  },
+  {
+   "pageIndex": 4,
+   "text": "16 haltsmitglieder in den nächsten zwölf Monaten verringern",
+   "rect": {
+    "x": 40.671801692865785,
+    "y": 44.27368961094485,
+    "width": 293.7007980652963,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.878831148147583
+  },
+  {
+   "pageIndex": 4,
+   "text": "18",
+   "rect": {
+    "x": 40.671801692865785,
+    "y": 276.4405985463874,
+    "width": 9.718041112454657,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.818359375
+  },
+  {
+   "pageIndex": 4,
+   "text": "oder erhöhen?",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 55.792047883710985,
+    "width": 68.0262877871826,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8310546875
+  },
+  {
+   "pageIndex": 4,
+   "text": "Wenn ja, bei wem? (Name, Vorname)",
+   "rect": {
+    "x": 61.907521160822256,
+    "y": 71.2698418127405,
+    "width": 137.13235792019347,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8805803656578064
+  },
+  {
+   "pageIndex": 4,
+   "text": "17 Haben Sie oder andere Haushaltsmitglieder Vermögenswerte?",
+   "rect": {
+    "x": 40.671801692865785,
+    "y": 150.4585549380077,
+    "width": 316.37622732769046,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8851996660232544
+  },
+  {
+   "pageIndex": 4,
+   "text": "21",
+   "rect": {
+    "x": 40.31187424425635,
+    "y": 629.5502693458743,
+    "width": 8.998186215235792,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8984375
+  },
+  {
+   "pageIndex": 4,
+   "text": "OImmobilien, Grundbesitz (auch im Ausland)",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 183.9337836682343,
+    "width": 163.04713422007256,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8192845582962036
+  },
+  {
+   "pageIndex": 4,
+   "text": "D Geldvermögen, Forderungen und sonstige Rechte",
+   "rect": {
+    "x": 71.98548972188634,
+    "y": 203.37101325352714,
+    "width": 178.88394195888756,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8607701063156128
+  },
+  {
+   "pageIndex": 4,
+   "text": "Grund der Veränderung der Einnahmen (z. B. Arbeitsaufnahme, Antrag auf Rente, Arbeitslosengeld, Sozialhilfe, Ausbildungsförde-",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 98.62594271056007,
+    "width": 471.86488512696496,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8582687973976135
+  },
+  {
+   "pageIndex": 4,
+   "text": "rung, Versicherungsleistung)",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 109.06445489525439,
+    "width": 100.41975816203144,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8939525485038757
+  },
+  {
+   "pageIndex": 4,
+   "text": "Falls ja, ergänzen Sie bitte die folgenden Angaben und legen Sie entsprechende Unterlagen bei:",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 167.01619495510903,
+    "width": 340.13143893591297,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8732638955116272
+  },
+  {
+   "pageIndex": 4,
+   "text": "OWertgegenstände, bewegliche Sachen (z. B. Auto, Schmuck)",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 223.88808892689184,
+    "width": 227.1142200725514,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8288143277168274
+  },
+  {
+   "pageIndex": 4,
+   "text": "Ab wann?",
+   "rect": {
+    "x": 276.784207980653,
+    "y": 71.2698418127405,
+    "width": 37.432454655380894,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8549107313156128
+  },
+  {
+   "pageIndex": 4,
+   "text": "O Sonstige Vermögenswerte (z. B. Bausparvertrag, Lebensversicherung)",
+   "rect": {
+    "x": 72.7053446191052,
+    "y": 244.4051646002565,
+    "width": 250.8694316807739,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8520035147666931
+  },
+  {
+   "pageIndex": 4,
+   "text": "Falls ja, welcher Unterhaltsanspruch und für wen?",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 298.03752030782385,
+    "width": 190.40162031438936,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.9080668687820435
+  },
+  {
+   "pageIndex": 4,
+   "text": "Schwer-",
+   "rect": {
+    "x": 233.59291414752118,
+    "y": 362.46833689610946,
+    "width": 24.834993954050788,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8069196343421936
+  },
+  {
+   "pageIndex": 4,
+   "text": "behinderung",
+   "rect": {
+    "x": 219.55574365175335,
+    "y": 371.82700299273193,
+    "width": 47.87035066505442,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.9119318127632141
+  },
+  {
+   "pageIndex": 4,
+   "text": "(Grad der",
+   "rect": {
+    "x": 226.75429262394198,
+    "y": 380.82572039333047,
+    "width": 33.47325272067715,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.83056640625
+  },
+  {
+   "pageIndex": 4,
+   "text": "Behinderung)",
+   "rect": {
+    "x": 219.91567110036277,
+    "y": 389.824437793929,
+    "width": 47.15049576783555,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.84375
+  },
+  {
+   "pageIndex": 4,
+   "text": "Wenn ja, für welches Kind? (Name, Vorname)",
+   "rect": {
+    "x": 61.907521160822256,
+    "y": 508.6075074818298,
+    "width": 169.52582829504234,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.8822699785232544
+  },
+  {
+   "pageIndex": 4,
+   "text": "Wenn ja, wer?",
+   "rect": {
+    "x": 61.907521160822256,
+    "y": 646.1079093629756,
+    "width": 53.26926239419589,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8792613744735718
+  },
+  {
+   "pageIndex": 4,
+   "text": "Haben Sie oder andere Haushaltsmitglieder einen Anspruch auf Unterhalt, der noch",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 270.68141941000425,
+    "width": 395.56026602176547,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.9021763205528259
+  },
+  {
+   "pageIndex": 4,
+   "text": "nicht durchgesetzt werden konnte?",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 282.19977768277045,
+    "width": 167.0063361547763,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.9049479365348816
+  },
+  {
+   "pageIndex": 4,
+   "text": "19 Angaben für Freibeträge für Sie und weitere Haushaltsmitglieder",
+   "rect": {
+    "x": 40.671801692865785,
+    "y": 346.27064557503206,
+    "width": 327.53397823458283,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8997171521186829
+  },
+  {
+   "pageIndex": 4,
+   "text": "Name, Vorname",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 363.54818298418127,
+    "width": 60.1078839177751,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.8727213740348816
+  },
+  {
+   "pageIndex": 4,
+   "text": "(Name, Vorname)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 655.4665754595982,
+    "width": 61.54759371221282,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8454241156578064
+  },
+  {
+   "pageIndex": 4,
+   "text": "Pflegeart",
+   "rect": {
+    "x": 306.65818621523584,
+    "y": 362.1083882000855,
+    "width": 35.632817412333736,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8719618320465088
+  },
+  {
+   "pageIndex": 4,
+   "text": "-bedürftigkeit",
+   "rect": {
+    "x": 299.09970979443773,
+    "y": 372.9068490808038,
+    "width": 51.1096977025393,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8236607313156128
+  },
+  {
+   "pageIndex": 4,
+   "text": "Oin Kurzzeitpflege",
+   "rect": {
+    "x": 287.2221039903265,
+    "y": 431.21853783668234,
+    "width": 53.629189842805324,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8056066036224365
+  },
+  {
+   "pageIndex": 4,
+   "text": "20 Wird für ein Haushaltsmitglied Kindergeld gezahlt?",
+   "rect": {
+    "x": 40.31187424425635,
+    "y": 490.61007268063275,
+    "width": 262.74703748488514,
+    "height": 11.158409576742198
+   },
+   "confidence": 0.8839760422706604
+  },
+  {
+   "pageIndex": 4,
+   "text": "O häuslich pflegebedürftig",
+   "rect": {
+    "x": 288.6618137847642,
+    "y": 405.6621804189825,
+    "width": 74.86490931076179,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.7965494990348816
+  },
+  {
+   "pageIndex": 4,
+   "text": "Wertangabe in Euro (ca.)",
+   "rect": {
+    "x": 346.9700604594922,
+    "y": 184.65368106028217,
+    "width": 88.18222490931078,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.87890625
+  },
+  {
+   "pageIndex": 4,
+   "text": "Wertangabe in Euro (ca.)",
+   "rect": {
+    "x": 346.9700604594922,
+    "y": 204.8108080376229,
+    "width": 88.18222490931078,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.847284197807312
+  },
+  {
+   "pageIndex": 4,
+   "text": "O in teilstationärer Pflege",
+   "rect": {
+    "x": 280.7434099153567,
+    "y": 419.3402308678923,
+    "width": 79.90389359129384,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8343098759651184
+  },
+  {
+   "pageIndex": 4,
+   "text": "Wertangabe in Euro (ca.)",
+   "rect": {
+    "x": 346.9700604594922,
+    "y": 224.96793501496367,
+    "width": 88.90207980652963,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8848586082458496
+  },
+  {
+   "pageIndex": 4,
+   "text": "O in Kurzzeitpflege",
+   "rect": {
+    "x": 288.3018863361548,
+    "y": 469.73304831124415,
+    "width": 52.54940749697703,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8069853186607361
+  },
+  {
+   "pageIndex": 4,
+   "text": "ja, verringern",
+   "rect": {
+    "x": 366.7660701330109,
+    "y": 44.63363830696879,
+    "width": 49.31006045949214,
+    "height": 10.078563488670373
+   },
+   "confidence": 0.8473557829856873
+  },
+  {
+   "pageIndex": 4,
+   "text": "Wertangabe in Euro (ca.)",
+   "rect": {
+    "x": 346.9700604594922,
+    "y": 245.48501068832834,
+    "width": 88.90207980652963,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8850446343421936
+  },
+  {
+   "pageIndex": 4,
+   "text": "O häuslich pflegebedürftig",
+   "rect": {
+    "x": 280.7434099153567,
+    "y": 443.81674219752034,
+    "width": 82.42338573155986,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8151041865348816
+  },
+  {
+   "pageIndex": 4,
+   "text": "Zahlen Sie oder ein anderes Haushaltsmitglied Unterhalt?",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 629.5502693458743,
+    "width": 273.18493349455866,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8966405987739563
+  },
+  {
+   "pageIndex": 4,
+   "text": "in teilstationärer Pflege",
+   "rect": {
+    "x": 291.18130592503024,
+    "y": 456.7748952543822,
+    "width": 69.46599758162031,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.86769700050354
+  },
+  {
+   "pageIndex": 4,
+   "text": "Zukünftiges monatliches Einkommen in Euro",
+   "rect": {
+    "x": 368.20577992744865,
+    "y": 71.2698418127405,
+    "width": 170.2456831922612,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8692989945411682
+  },
+  {
+   "pageIndex": 4,
+   "text": "Seite 5 Von 8 (MZ)",
+   "rect": {
+    "x": 264.90660217654175,
+    "y": 797.6463103890552,
+    "width": 64.7869407496977,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8211495280265808
+  },
+  {
+   "pageIndex": 4,
+   "text": "An wen? (Name, Vorname, Geburtsdatum, Anschrift)",
+   "rect": {
+    "x": 160.88756952841598,
+    "y": 650.427293715263,
+    "width": 189.32183796856108,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8774527907371521
+  },
+  {
+   "pageIndex": 4,
+   "text": "Jja, erhöhen",
+   "rect": {
+    "x": 438.39163240628784,
+    "y": 43.91374091492091,
+    "width": 54.70897218863362,
+    "height": 10.078563488670373
+   },
+   "confidence": 0.7723721861839294
+  },
+  {
+   "pageIndex": 4,
+   "text": "Pflege-",
+   "rect": {
+    "x": 381.52309552599763,
+    "y": 362.46833689610946,
+    "width": 24.475066505441355,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8058035969734192
+  },
+  {
+   "pageIndex": 4,
+   "text": "grad",
+   "rect": {
+    "x": 385.8422249093108,
+    "y": 372.9068490808038,
+    "width": 16.55666263603386,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.91015625
+  },
+  {
+   "pageIndex": 4,
+   "text": "An wen? (Name, Vorname der kindergeldberechtigten Person)",
+   "rect": {
+    "x": 262.0271825876663,
+    "y": 508.2475587858059,
+    "width": 223.15501813784766,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8745404481887817
+  },
+  {
+   "pageIndex": 4,
+   "text": "Dja nein",
+   "rect": {
+    "x": 473.66452237001215,
+    "y": 148.29886276186406,
+    "width": 64.7869407496977,
+    "height": 11.878306968790081
+   },
+   "confidence": 0.7366071343421936
+  },
+  {
+   "pageIndex": 4,
+   "text": "Dja",
+   "rect": {
+    "x": 475.4641596130593,
+    "y": 275.72070115433945,
+    "width": 17.996372430471585,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.5794270634651184
+  },
+  {
+   "pageIndex": 4,
+   "text": "Verwandt-",
+   "rect": {
+    "x": 399.1595405078598,
+    "y": 644.6681145788799,
+    "width": 34.91296251511488,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.84375
+  },
+  {
+   "pageIndex": 4,
+   "text": "schaftsverhältnis",
+   "rect": {
+    "x": 395.20033857315605,
+    "y": 655.1066267635742,
+    "width": 64.7869407496977,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8432904481887817
+  },
+  {
+   "pageIndex": 4,
+   "text": "Liegt eine notariell beurkundete Unterhaltsvereinbarung, ein Unterhaltstitel (z. B.",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 745.8136981616076,
+    "width": 381.88302297460706,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8943750262260437
+  },
+  {
+   "pageIndex": 4,
+   "text": "vom Gericht) oder ein Unterhaltsbescheid vor?",
+   "rect": {
+    "x": 61.907521160822256,
+    "y": 757.3320564343737,
+    "width": 222.79509068923824,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.893261730670929
+  },
+  {
+   "pageIndex": 4,
+   "text": "nein",
+   "rect": {
+    "x": 521.894800483676,
+    "y": 44.99358700299273,
+    "width": 15.476880290205564,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8271484375
+  },
+  {
+   "pageIndex": 4,
+   "text": "Monatlicher Gesamtbetrag in Euro",
+   "rect": {
+    "x": 417.15591293833137,
+    "y": 297.6775716117999,
+    "width": 120.93562273276905,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8911637663841248
+  },
+  {
+   "pageIndex": 4,
+   "text": "(ca.)",
+   "rect": {
+    "x": 417.15591293833137,
+    "y": 307.3961864044463,
+    "width": 14.7570253929867,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8414062261581421
+  },
+  {
+   "pageIndex": 4,
+   "text": "Opfer nationalsozialistischer",
+   "rect": {
+    "x": 421.47504232164454,
+    "y": 363.54818298418127,
+    "width": 109.0580169286578,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8928571343421936
+  },
+  {
+   "pageIndex": 4,
+   "text": "Verfolgung oder ihnen GIleich-",
+   "rect": {
+    "x": 421.1151148730351,
+    "y": 370.3872082086362,
+    "width": 113.73707376058042,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8459201455116272
+  },
+  {
+   "pageIndex": 4,
+   "text": "gestellte im Sinne des Bundes-",
+   "rect": {
+    "x": 421.47504232164454,
+    "y": 380.46577169730654,
+    "width": 117.33634824667473,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8852163553237915
+  },
+  {
+   "pageIndex": 4,
+   "text": "entschädigungsgesetzes",
+   "rect": {
+    "x": 421.1151148730351,
+    "y": 391.2642325780248,
+    "width": 95.02084643288997,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8718039989471436
+  },
+  {
+   "pageIndex": 4,
+   "text": "nein",
+   "rect": {
+    "x": 524.414292623942,
+    "y": 278.24034202650705,
+    "width": 14.037170495767837,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.73828125
+  },
+  {
+   "pageIndex": 4,
+   "text": "Dja nein",
+   "rect": {
+    "x": 475.4641596130593,
+    "y": 490.9700213766567,
+    "width": 62.627376058041115,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.6294642686843872
+  },
+  {
+   "pageIndex": 4,
+   "text": "O ja",
+   "rect": {
+    "x": 474.0244498186216,
+    "y": 627.3905771697307,
+    "width": 18.716227327690447,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.6041666865348816
+  },
+  {
+   "pageIndex": 4,
+   "text": "Dja",
+   "rect": {
+    "x": 474.0244498186216,
+    "y": 749.4131851218469,
+    "width": 19.07615477629988,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.5729166865348816
+  },
+  {
+   "pageIndex": 4,
+   "text": "Unein",
+   "rect": {
+    "x": 510.7370495767836,
+    "y": 628.1104745617786,
+    "width": 27.71441354292624,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.686718761920929
+  },
+  {
+   "pageIndex": 4,
+   "text": "Monatlicher Be-",
+   "rect": {
+    "x": 473.66452237001215,
+    "y": 645.3880119709278,
+    "width": 59.0281015719468,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.9054129719734192
+  },
+  {
+   "pageIndex": 4,
+   "text": "trag (in Euro)",
+   "rect": {
+    "x": 473.3045949214027,
+    "y": 653.3068832834545,
+    "width": 46.43064087061669,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.828125
+  },
+  {
+   "pageIndex": 4,
+   "text": "nein",
+   "rect": {
+    "x": 521.894800483676,
+    "y": 751.2129286019666,
+    "width": 14.397097944377268,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.794921875
+  },
+  {
+   "pageIndex": 5,
+   "text": "22",
+   "rect": {
+    "x": 40.31187424425635,
+    "y": 52.55250961949551,
+    "width": 10.077968561064088,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.943359375
+  },
+  {
+   "pageIndex": 5,
+   "text": "23",
+   "rect": {
+    "x": 40.31187424425635,
+    "y": 131.02132535271483,
+    "width": 10.077968561064088,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.923828125
+  },
+  {
+   "pageIndex": 5,
+   "text": "24",
+   "rect": {
+    "x": 40.31187424425635,
+    "y": 219.2087558785806,
+    "width": 10.077968561064088,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.958984375
+  },
+  {
+   "pageIndex": 5,
+   "text": "25",
+   "rect": {
+    "x": 40.31187424425635,
+    "y": 253.763830696879,
+    "width": 9.718041112454657,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.955078125
+  },
+  {
+   "pageIndex": 5,
+   "text": "Angabern zum Wohnraum, für den Wohngeld beantragt wird (Fragen Sie ggf. bitte Ihren Vemieter)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 34.19512612227447,
+    "width": 447.0298911729142,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.844042956829071
+  },
+  {
+   "pageIndex": 5,
+   "text": "Der Antrag bezieht sich auf die Nutzung des Wohnraums als",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 53.99230440359128,
+    "width": 285.0625392986699,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.9073079228401184
+  },
+  {
+   "pageIndex": 5,
+   "text": "28",
+   "rect": {
+    "x": 38.87216444981863,
+    "y": 744.0139546814878,
+    "width": 9.358113663845224,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.833984375
+  },
+  {
+   "pageIndex": 5,
+   "text": "O Hauptmieter(in) DUntermieter(in) O Heimbewohner(in)",
+   "rect": {
+    "x": 70.90570737605805,
+    "y": 69.83004702864473,
+    "width": 221.71530834340993,
+    "height": 10.798460880718256
+   },
+   "confidence": 0.7869100570678711
+  },
+  {
+   "pageIndex": 5,
+   "text": "Bewohner(in) von Wohnraum im eigenen Mehrfamilienhaus (Haus mit mehr als zwei Wohnungen)",
+   "rect": {
+    "x": 74.14505441354294,
+    "y": 86.38768704574605,
+    "width": 344.81049576783556,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.8485186696052551
+  },
+  {
+   "pageIndex": 5,
+   "text": "O sonstige(r) Nutzungsberechtigte(r) (z. B. Inhaber(in) einer Genossenschaftswohnung oder eines mietähnlichen Dauervwohnrechts)",
+   "rect": {
+    "x": 71.98548972188634,
+    "y": 97.54609662248825,
+    "width": 459.2674244256349,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8305159211158752
+  },
+  {
+   "pageIndex": 5,
+   "text": "Wer hat Ihnen den Wohnraum vermietet oder untervermietet?",
+   "rect": {
+    "x": 61.907521160822256,
+    "y": 126.34199230440359,
+    "width": 290.8213784764208,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8843749761581421
+  },
+  {
+   "pageIndex": 5,
+   "text": "Bitte legen Sie den Mietvertrag oder eine Mietbescheinigung vor.",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 137.14045318512186,
+    "width": 228.1940024183797,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8701869249343872
+  },
+  {
+   "pageIndex": 5,
+   "text": "(Name, Vorname, ggf. Geburtsname, Anschrift)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 151.1784523300556,
+    "width": 166.64640870616688,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.870410144329071
+  },
+  {
+   "pageIndex": 5,
+   "text": "Sind Sie oder ein Haushaltsmitglied mit dem Vermieter verwandt?",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 184.29373236425823,
+    "width": 311.69717049576786,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8840199112892151
+  },
+  {
+   "pageIndex": 5,
+   "text": "Gesamtfläche des Wohnraums",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 214.1694741342454,
+    "width": 145.05076178960098,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8766276240348816
+  },
+  {
+   "pageIndex": 5,
+   "text": "(Falls Sie in Untermiete wohnen, geben Sie bitte nur die Quadratmeter der Räume an, die Sie gemietet haben.)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 226.04778110303548,
+    "width": 392.3209189842806,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8683035969734192
+  },
+  {
+   "pageIndex": 5,
+   "text": "Die Miete / das Nutzungsentgelt / der Mietwert",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 253.40388200085508,
+    "width": 217.0362515114873,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.8903245329856873
+  },
+  {
+   "pageIndex": 5,
+   "text": "beträgt einschließlich der Nebenkosten monatlich (sog. \"Warmmiete\")",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 267.4418811457888,
+    "width": 315.6563724304716,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8917776346206665
+  },
+  {
+   "pageIndex": 5,
+   "text": "(Wenn Sie eine Wohnung im eigenen Mehrfamilienhaus (Haus mit mehr als zwei Wohnungen) bewohnen, geben",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 280.0400855066268,
+    "width": 398.4396856106409,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8779184818267822
+  },
+  {
+   "pageIndex": 5,
+   "text": "Sie bitte als Mietwert den Betrag an, den Sie für vergleichbaren Wohnraum einschließlich Nebenkosten bezahlen",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 289.39875160324925,
+    "width": 398.4396856106409,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8660361766815186
+  },
+  {
+   "pageIndex": 5,
+   "text": "müssten.)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 297.6775716117999,
+    "width": 33.47325272067715,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.83203125
+  },
+  {
+   "pageIndex": 5,
+   "text": "In der monatlichen Miete sind folgende Kosten/Gebühren enthalten",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 312.4354681487815,
+    "width": 317.4560096735188,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8874040842056274
+  },
+  {
+   "pageIndex": 5,
+   "text": "(Falls für Nebenkosten keine gesonderten Beträge vereinbart worden sind, brauchen Sie diese nur anzukreuzen.)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 325.7535699016674,
+    "width": 400.5992503022975,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8861083984375
+  },
+  {
+   "pageIndex": 5,
+   "text": "O Kosten für Heizung und Warmwasser",
+   "rect": {
+    "x": 72.7053446191052,
+    "y": 340.87141513467293,
+    "width": 149.72981862152358,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.8442708253860474
+  },
+  {
+   "pageIndex": 5,
+   "text": "O Kosten der eigenständig gewerblichen Lieferung von Wärme und Warmwasser",
+   "rect": {
+    "x": 72.7053446191052,
+    "y": 360.66859341598973,
+    "width": 315.6563724304716,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.86260986328125
+  },
+  {
+   "pageIndex": 5,
+   "text": "O Kosten der Haushaltsenergie (Strom-/Gasverbrauch für Haushaltsgeräte/Beleuchtung)",
+   "rect": {
+    "x": 73.42519951632407,
+    "y": 381.1856690893544,
+    "width": 344.81049576783556,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.8650568127632141
+  },
+  {
+   "pageIndex": 5,
+   "text": "O Garage/Stellplatz/Carport",
+   "rect": {
+    "x": 72.7053446191052,
+    "y": 402.422642154767,
+    "width": 103.2991777509069,
+    "height": 11.158409576742198
+   },
+   "confidence": 0.7810997366905212
+  },
+  {
+   "pageIndex": 5,
+   "text": "sonstige Kosten (z. B. Servicepauschale):",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 421.8598717400599,
+    "width": 177.80415961305926,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8643369674682617
+  },
+  {
+   "pageIndex": 5,
+   "text": "26 Wurde die Miete gemindert oder mit dem Vermieter eine niedrigere Miete vereinbart?ja",
+   "rect": {
+    "x": 38.87216444981863,
+    "y": 460.3743822146216,
+    "width": 455.66814993954057,
+    "height": 10.798460880718256
+   },
+   "confidence": 0.9040104150772095
+  },
+  {
+   "pageIndex": 5,
+   "text": "In welcher Höhe? (geminderte Kaltmiete in Euro)",
+   "rect": {
+    "x": 307.7379685610641,
+    "y": 478.37181701581875,
+    "width": 175.28466747279325,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8602324724197388
+  },
+  {
+   "pageIndex": 5,
+   "text": "Wenn ja, für welchen Zeitraum?",
+   "rect": {
+    "x": 60.82773881499396,
+    "y": 478.37181701581875,
+    "width": 119.85584038694076,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8843148946762085
+  },
+  {
+   "pageIndex": 5,
+   "text": "27 Zusätzliche Angaben zur sonstigen Nutzung des Wohnraums",
+   "rect": {
+    "x": 38.87216444981863,
+    "y": 517.9661735784523,
+    "width": 312.0570979443773,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8946078419685364
+  },
+  {
+   "pageIndex": 5,
+   "text": "Von der gesamten Wohnfläche werden",
+   "rect": {
+    "x": 60.82773881499396,
+    "y": 535.6036596836254,
+    "width": 164.84677146311972,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8986979126930237
+  },
+  {
+   "pageIndex": 5,
+   "text": "D ausschließlich beruflich oder gewerblich genutzt",
+   "rect": {
+    "x": 70.90570737605805,
+    "y": 551.4414023086789,
+    "width": 193.28103990326483,
+    "height": 11.158409576742198
+   },
+   "confidence": 0.8368923664093018
+  },
+  {
+   "pageIndex": 5,
+   "text": "Danderen Personen entgeltlich (bitte Untermietvertrag vorlegen) oder unentgeltlich überlassen",
+   "rect": {
+    "x": 61.18766626360339,
+    "y": 573.7582214621633,
+    "width": 380.4433131801693,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.8469209671020508
+  },
+  {
+   "pageIndex": 5,
+   "text": "von anderen Personen entgeltlich (bitte Vertrag vorlegen)) oder unentgeltlich mitbewohnt",
+   "rect": {
+    "x": 73.42519951632407,
+    "y": 594.635245831552,
+    "width": 350.20940749697706,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.8508702516555786
+  },
+  {
+   "pageIndex": 5,
+   "text": "Wie hoch ist das monatliche Entgelt, das Sie für die Untervermietung oder das Mitbewohnen",
+   "rect": {
+    "x": 60.82773881499396,
+    "y": 614.0724754168448,
+    "width": 394.48048367593714,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8995168805122375
+  },
+  {
+   "pageIndex": 5,
+   "text": "erhalten?",
+   "rect": {
+    "x": 60.82773881499396,
+    "y": 624.870936297563,
+    "width": 39.95194679564692,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8506944179534912
+  },
+  {
+   "pageIndex": 5,
+   "text": "In dem Entgelt sind enthalten:",
+   "rect": {
+    "x": 61.18766626360339,
+    "y": 644.308165882856,
+    "width": 117.69627569528417,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8659855723381042
+  },
+  {
+   "pageIndex": 5,
+   "text": "O Kosten für Heizung und Warmwasser",
+   "rect": {
+    "x": 71.26563482466747,
+    "y": 664.8252415562206,
+    "width": 150.44967351874246,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8450520634651184
+  },
+  {
+   "pageIndex": 5,
+   "text": "D Kosten für Haushaltsenergie (Strom-/Gasverbrauch für Haushaltsgeräte/Beleuchtung)",
+   "rect": {
+    "x": 70.54577992744862,
+    "y": 686.4221633176571,
+    "width": 343.37078597339786,
+    "height": 10.078563488670373
+   },
+   "confidence": 0.8650568127632141
+  },
+  {
+   "pageIndex": 5,
+   "text": "D Garage/Stellplatz/Carport",
+   "rect": {
+    "x": 71.98548972188634,
+    "y": 707.2991876870458,
+    "width": 102.93925030229747,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.8162559866905212
+  },
+  {
+   "pageIndex": 5,
+   "text": "Wurde der Wohnraum mit öffentlichen Mitteln gefördert und unterliegt deshalb der",
+   "rect": {
+    "x": 60.82773881499396,
+    "y": 738.2547755451047,
+    "width": 390.8812091898428,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8946986794471741
+  },
+  {
+   "pageIndex": 5,
+   "text": "Mietpreisbindung? (siehe Mietvertrag oder fragen Sie lhren Vermieter)",
+   "rect": {
+    "x": 61.18766626360339,
+    "y": 749.4131851218469,
+    "width": 271.38529625151153,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8426789045333862
+  },
+  {
+   "pageIndex": 5,
+   "text": "Dja",
+   "rect": {
+    "x": 474.0244498186216,
+    "y": 183.57383497221034,
+    "width": 18.716227327690447,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.55859375
+  },
+  {
+   "pageIndex": 5,
+   "text": "Seite 6 Von 8 (MZ)",
+   "rect": {
+    "x": 264.90660217654175,
+    "y": 797.6463103890552,
+    "width": 64.7869407496977,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8141741156578064
+  },
+  {
+   "pageIndex": 5,
+   "text": "Oja",
+   "rect": {
+    "x": 472.2248125755744,
+    "y": 742.5741598973921,
+    "width": 19.07615477629988,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.5325520634651184
+  },
+  {
+   "pageIndex": 5,
+   "text": "nein",
+   "rect": {
+    "x": 522.2547279322854,
+    "y": 185.733527148354,
+    "width": 14.7570253929867,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.796875
+  },
+  {
+   "pageIndex": 5,
+   "text": "Euro",
+   "rect": {
+    "x": 525.8540024183798,
+    "y": 253.40388200085508,
+    "width": 15.116952841596131,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8291015625
+  },
+  {
+   "pageIndex": 5,
+   "text": "Euro",
+   "rect": {
+    "x": 525.8540024183798,
+    "y": 339.7915690466011,
+    "width": 15.116952841596131,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.794921875
+  },
+  {
+   "pageIndex": 5,
+   "text": "m",
+   "rect": {
+    "x": 537.731608222491,
+    "y": 217.76896109448484,
+    "width": 1.4397097944377268,
+    "height": 5.399230440359128
+   },
+   "confidence": 0.84765625
+  },
+  {
+   "pageIndex": 5,
+   "text": "Euro",
+   "rect": {
+    "x": 525.8540024183798,
+    "y": 359.58874732791793,
+    "width": 15.116952841596131,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8154296875
+  },
+  {
+   "pageIndex": 5,
+   "text": "Euro",
+   "rect": {
+    "x": 525.8540024183798,
+    "y": 379.38592560923473,
+    "width": 15.476880290205564,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.849609375
+  },
+  {
+   "pageIndex": 5,
+   "text": "Euro",
+   "rect": {
+    "x": 525.8540024183798,
+    "y": 400.6228986746473,
+    "width": 15.116952841596131,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8330078125
+  },
+  {
+   "pageIndex": 5,
+   "text": "Euro",
+   "rect": {
+    "x": 525.1341475211609,
+    "y": 422.57976913210774,
+    "width": 16.196735187424427,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.845703125
+  },
+  {
+   "pageIndex": 5,
+   "text": "nein",
+   "rect": {
+    "x": 522.6146553808949,
+    "y": 462.8940230867892,
+    "width": 14.037170495767837,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.76953125
+  },
+  {
+   "pageIndex": 5,
+   "text": "m",
+   "rect": {
+    "x": 535.5720435308344,
+    "y": 554.3209918768705,
+    "width": 1.7996372430471586,
+    "height": 6.1191278324070115
+   },
+   "confidence": 0.84375
+  },
+  {
+   "pageIndex": 5,
+   "text": "m",
+   "rect": {
+    "x": 535.9319709794438,
+    "y": 575.198016246259,
+    "width": 1.7996372430471586,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8515625
+  },
+  {
+   "pageIndex": 5,
+   "text": "m",
+   "rect": {
+    "x": 536.2918984280533,
+    "y": 596.4349893116716,
+    "width": 1.7996372430471586,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.609375
+  },
+  {
+   "pageIndex": 5,
+   "text": "Euro",
+   "rect": {
+    "x": 524.414292623942,
+    "y": 611.5528345446772,
+    "width": 15.836807738814995,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.837890625
+  },
+  {
+   "pageIndex": 5,
+   "text": "Onein",
+   "rect": {
+    "x": 507.8576299879081,
+    "y": 742.5741598973921,
+    "width": 27.35448609431681,
+    "height": 10.078563488670373
+   },
+   "confidence": 0.647656261920929
+  },
+  {
+   "pageIndex": 5,
+   "text": "Euro",
+   "rect": {
+    "x": 524.0543651753326,
+    "y": 660.5058572039333,
+    "width": 15.836807738814995,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8212890625
+  },
+  {
+   "pageIndex": 5,
+   "text": "Euro",
+   "rect": {
+    "x": 524.0543651753326,
+    "y": 682.4627276613937,
+    "width": 15.836807738814995,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8330078125
+  },
+  {
+   "pageIndex": 5,
+   "text": "Euro",
+   "rect": {
+    "x": 524.0543651753326,
+    "y": 702.9798033347585,
+    "width": 16.196735187424427,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8251953125
+  },
+  {
+   "pageIndex": 6,
+   "text": "29",
+   "rect": {
+    "x": 41.391656590084644,
+    "y": 38.51451047456178,
+    "width": 9.358113663845224,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.923828125
+  },
+  {
+   "pageIndex": 6,
+   "text": "30",
+   "rect": {
+    "x": 40.31187424425635,
+    "y": 133.1810175288585,
+    "width": 9.718041112454657,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.845703125
+  },
+  {
+   "pageIndex": 6,
+   "text": "31",
+   "rect": {
+    "x": 40.31187424425635,
+    "y": 211.6498332620778,
+    "width": 8.998186215235792,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.908203125
+  },
+  {
+   "pageIndex": 6,
+   "text": "Erhalten Sie private oder öffentliche Leistungen /Zuschüsse zur Bezahlung der",
+   "rect": {
+    "x": 62.98730350665055,
+    "y": 32.395382642154765,
+    "width": 376.12418379685613,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.9010224938392639
+  },
+  {
+   "pageIndex": 6,
+   "text": "Miete oder haben Sie diese beantragt? (z. B. EOF)",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 43.91374091492091,
+    "width": 229.273784764208,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8866235017776489
+  },
+  {
+   "pageIndex": 6,
+   "text": "Wenn ja, welche?",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 59.75148353997435,
+    "width": 66.22665054413544,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.9012276530265808
+  },
+  {
+   "pageIndex": 6,
+   "text": "Wenn ja,",
+   "rect": {
+    "x": 61.54759371221282,
+    "y": 151.89834972210346,
+    "width": 32.753397823458286,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8861607313156128
+  },
+  {
+   "pageIndex": 6,
+   "text": "Steht Ihnen oder einem anderen Haushaltsmitglied ein notariell verbrieftes, unent-",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 125.98204360837966,
+    "width": 390.16135429262397,
+    "height": 10.078563488670373
+   },
+   "confidence": 0.890946090221405
+  },
+  {
+   "pageIndex": 6,
+   "text": "geltliches Wohnrecht zu?",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 138.58024796921762,
+    "width": 119.85584038694076,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8810369372367859
+  },
+  {
+   "pageIndex": 6,
+   "text": "O für den Wohnraum, für den Wohngeld beantragt wird",
+   "rect": {
+    "x": 71.26563482466747,
+    "y": 163.77665669089356,
+    "width": 188.6019830713422,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8703669905662537
+  },
+  {
+   "pageIndex": 6,
+   "text": "Von wem? (Name, Vorname; Unternehmen oder",
+   "rect": {
+    "x": 210.91748488512698,
+    "y": 59.75148353997435,
+    "width": 174.20488512696494,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8707682490348816
+  },
+  {
+   "pageIndex": 6,
+   "text": "Behörde)",
+   "rect": {
+    "x": 211.2774123337364,
+    "y": 68.7502009405729,
+    "width": 32.03354292623942,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.87158203125
+  },
+  {
+   "pageIndex": 6,
+   "text": "D für einen anderen Wohnraum (bitte Anschrift angeben)",
+   "rect": {
+    "x": 72.7053446191052,
+    "y": 178.53455322787516,
+    "width": 193.64096735187425,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8618683218955994
+  },
+  {
+   "pageIndex": 6,
+   "text": "Für ausländische Personen Ihres Haushalts auszufüllen",
+   "rect": {
+    "x": 62.98730350665055,
+    "y": 210.569987174006,
+    "width": 263.8268198307134,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8854166865348816
+  },
+  {
+   "pageIndex": 6,
+   "text": "Wenn ja, wer? (Name, Vorname, Anschrift)",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 260.24290722531,
+    "width": 154.04894800483677,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8816964030265808
+  },
+  {
+   "pageIndex": 6,
+   "text": "32 Auszahlung des Wohngeldes",
+   "rect": {
+    "x": 40.31187424425635,
+    "y": 335.83213339033773,
+    "width": 158.7280048367594,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.913281261920929
+  },
+  {
+   "pageIndex": 6,
+   "text": "Hat sich eine dritte Person gegenüber der Ausländerbehörde/Auslandsvertretung nach § 68 des",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 227.48757588713124,
+    "width": 363.52672309552605,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8734375238418579
+  },
+  {
+   "pageIndex": 6,
+   "text": "Aufenthaltsgesetzes verpflichtet, die Kosten für den Lebensunterhalt einschließlich des Wohn-",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 235.7663958956819,
+    "width": 359.56752116082225,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8826729655265808
+  },
+  {
+   "pageIndex": 6,
+   "text": "raums für Sie oder ein anderes Haushaltsmitglied zu tragen?",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 246.20490808037624,
+    "width": 230.3535671100363,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8883271813392639
+  },
+  {
+   "pageIndex": 6,
+   "text": "IBAN",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 419.3402308678923,
+    "width": 18.356299879081018,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.7353515625
+  },
+  {
+   "pageIndex": 6,
+   "text": "Das Wohngeld soll überwiesen werden an",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 354.1895168875588,
+    "width": 178.52401451027814,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8901515007019043
+  },
+  {
+   "pageIndex": 6,
+   "text": "Omich",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 368.58746472851647,
+    "width": 26.274703748488516,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.6851562261581421
+  },
+  {
+   "pageIndex": 6,
+   "text": "Wichtige Hinweise",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 463.61392047883714,
+    "width": 104.3789600967352,
+    "height": 11.158409576742198
+   },
+   "confidence": 0.86669921875
+  },
+  {
+   "pageIndex": 6,
+   "text": "Anschrift",
+   "rect": {
+    "x": 289.0217412333737,
+    "y": 154.41799059427106,
+    "width": 30.593833131801695,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8689236044883728
+  },
+  {
+   "pageIndex": 6,
+   "text": "Für wen? (Name, Vorname)",
+   "rect": {
+    "x": 237.55211608222493,
+    "y": 260.24290722531,
+    "width": 100.05983071342202,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8681175708770752
+  },
+  {
+   "pageIndex": 6,
+   "text": "O folgende/n Person/Leistungsträger (Name, Vorname, Anschrift)",
+   "rect": {
+    "x": 128.85402660217656,
+    "y": 368.9474134245404,
+    "width": 223.8748730350665,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8309347629547119
+  },
+  {
+   "pageIndex": 6,
+   "text": "vom Steuerabzug freigestellte Kapitalerträge erzielt wurden;",
+   "rect": {
+    "x": 66.9465054413543,
+    "y": 618.751808465156,
+    "width": 212.3571946795647,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8546164631843567
+  },
+  {
+   "pageIndex": 6,
+   "text": "- bereits VWohngeld beantragt oder empfangen wird oder wurde;",
+   "rect": {
+    "x": 64.06708585247884,
+    "y": 627.0306284737068,
+    "width": 223.5149455864571,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8605542182922363
+  },
+  {
+   "pageIndex": 6,
+   "text": "Seit wann?",
+   "rect": {
+    "x": 402.7588149939541,
+    "y": 59.39153484395041,
+    "width": 41.391656590084644,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8589409589767456
+  },
+  {
+   "pageIndex": 6,
+   "text": "- die Bundesagentur für Arbeit die Leistung von Arbeitslosengeld I eingestellt hat;",
+   "rect": {
+    "x": 65.50679564691657,
+    "y": 636.7492432663531,
+    "width": 283.9827569528416,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8425564169883728
+  },
+  {
+   "pageIndex": 6,
+   "text": "BIC",
+   "rect": {
+    "x": 381.88302297460706,
+    "y": 418.98028217186834,
+    "width": 11.877605804111246,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.7526041865348816
+  },
+  {
+   "pageIndex": 6,
+   "text": "eine versicherungspflichtige oder geringfügige Beschäftigung besteht oder bestand;",
+   "rect": {
+    "x": 67.30643288996373,
+    "y": 664.8252415562206,
+    "width": 296.58021765417175,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8722916841506958
+  },
+  {
+   "pageIndex": 6,
+   "text": "Dja",
+   "rect": {
+    "x": 447.3898186215236,
+    "y": 235.40644719965798,
+    "width": 18.716227327690447,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.5481770634651184
+  },
+  {
+   "pageIndex": 6,
+   "text": "- Leistungen der Renten- und Unfallversicherungen gezahlt worden sind.",
+   "rect": {
+    "x": 64.06708585247884,
+    "y": 672.3841641727234,
+    "width": 255.5484885126965,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8758820295333862
+  },
+  {
+   "pageIndex": 6,
+   "text": "O ja Onein",
+   "rect": {
+    "x": 474.0244498186216,
+    "y": 37.074715690466014,
+    "width": 64.7869407496977,
+    "height": 10.438512184694314
+   },
+   "confidence": 0.58251953125
+  },
+  {
+   "pageIndex": 6,
+   "text": "In welcher Höhe?",
+   "rect": {
+    "x": 473.66452237001215,
+    "y": 58.311688755878585,
+    "width": 64.06708585247884,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8736048936843872
+  },
+  {
+   "pageIndex": 6,
+   "text": "(Angabe in Euro)",
+   "rect": {
+    "x": 473.66452237001215,
+    "y": 71.2698418127405,
+    "width": 59.38802902055623,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8582589030265808
+  },
+  {
+   "pageIndex": 6,
+   "text": "Wohngeld ist eine Sozialleistung. Wer Sozialleistungen beantragt oder erhält, muss alle Tatsachen angeben, die für die Leistung",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 480.89145788798635,
+    "width": 456.02807738815,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8802083134651184
+  },
+  {
+   "pageIndex": 6,
+   "text": "erheblich sind (S 60 Sozialgesetzbuch Buch I (SGB I); andernfalls kann die Leistung versagt oder entzogen (§ 66 SGB I) oder der",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 489.170277896537,
+    "width": 461.78691656590087,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8507885932922363
+  },
+  {
+   "pageIndex": 6,
+   "text": "Antrag nach dem Grundsatz der materiellen Beweislast abgelehnt werden. Die Angaben sind erforderlich, um nach den Vorschriften",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 499.24884138520736,
+    "width": 468.6255380894801,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8697443008422852
+  },
+  {
+   "pageIndex": 6,
+   "text": "des Wohngeldgesetzes (WoGG) über den Antrag entscheiden und die Wohngeldstatistik führen zu können. Rechtsgrundlagen für die",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 508.2475587858059,
+    "width": 472.5847400241838,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8714162707328796
+  },
+  {
+   "pageIndex": 6,
+   "text": "Verarbeitung (d. h. insbesondere Datenerhebung, -erfassung und -übermittlung) sind neben der Europäischen Datenschutz-",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 516.1664300983326,
+    "width": 442.710761789601,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8630232810974121
+  },
+  {
+   "pageIndex": 6,
+   "text": "Grundverordnung (DS-GVO) die $$ 67 a ff. SGB X und $$ 34 bis 36 WoGG. Ausführliche Hinweise zum Datenschutz erhalten Sie",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 526.9648909790509,
+    "width": 460.7071342200726,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.8169140815734863
+  },
+  {
+   "pageIndex": 6,
+   "text": "von Ihrer Wohngeldbehörde.",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 534.5238135955536,
+    "width": 100.41975816203144,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8277994990348816
+  },
+  {
+   "pageIndex": 6,
+   "text": "Seite 7 von 8 (MZ)",
+   "rect": {
+    "x": 264.90660217654175,
+    "y": 797.6463103890552,
+    "width": 64.7869407496977,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8353794813156128
+  },
+  {
+   "pageIndex": 6,
+   "text": "Dja",
+   "rect": {
+    "x": 474.0244498186216,
+    "y": 132.4611201368106,
+    "width": 19.07615477629988,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.5989583134651184
+  },
+  {
+   "pageIndex": 6,
+   "text": "Im Antrag unbeantwortete Fragestellungen können weitere und gegebenenfalls zeitintensive Nachfragen zur Folge haben.",
+   "rect": {
+    "x": 62.98730350665055,
+    "y": 548.5618127404874,
+    "width": 462.5067714631198,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8837890625
+  },
+  {
+   "pageIndex": 6,
+   "text": "Die Angaben sind mit entsprechenden Nachweisen zu belegen.",
+   "rect": {
+    "x": 62.98730350665055,
+    "y": 558.6403762291578,
+    "width": 224.5947279322854,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.9059436321258545
+  },
+  {
+   "pageIndex": 6,
+   "text": "nein",
+   "rect": {
+    "x": 509.2973397823459,
+    "y": 237.20619067977768,
+    "width": 14.7570253929867,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8125
+  },
+  {
+   "pageIndex": 6,
+   "text": "Die Wohngeldbehörde nimmt zur Vermeidung rechtswidriger Inanspruchnahme von Wohngeld für Zeiträume, für die Wohngeld bewilligt",
+   "rect": {
+    "x": 62.98730350665055,
+    "y": 570.8786318939718,
+    "width": 478.34357920193474,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8610142469406128
+  },
+  {
+   "pageIndex": 6,
+   "text": "worden ist, regelmäßig Überprüfungen der Angaben im Wege eines (automatisierten) Datenabgleichs vor. Dabei wird überprüft, ob",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 578.7975032064985,
+    "width": 462.1468440145103,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.858593761920929
+  },
+  {
+   "pageIndex": 6,
+   "text": "- zu berücksichtigende Haushaltsmitglieder Transferleistungen, die zum Ausschluss von Wohngeld führen (vgl. Erläuterungen zu die-",
+   "rect": {
+    "x": 63.707158403869414,
+    "y": 590.6758101752886,
+    "width": 470.7851027811367,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.865726888179779
+  },
+  {
+   "pageIndex": 6,
+   "text": "sem Antrag), beantragt haben oder erhalten; dies gilt auch für zu berücksichtigende Haushaltsmitglieder, die bei der Berechnung des",
+   "rect": {
+    "x": 66.58657799274486,
+    "y": 600.394424967935,
+    "width": 472.2248125755744,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8765419125556946
+  },
+  {
+   "pageIndex": 6,
+   "text": "Bedarfs für die Transferleistung mit berücksichtigt worden sind;",
+   "rect": {
+    "x": 66.9465054413543,
+    "y": 609.7530910645576,
+    "width": 223.15501813784766,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.875
+  },
+  {
+   "pageIndex": 6,
+   "text": "nein",
+   "rect": {
+    "x": 524.7742200725514,
+    "y": 134.62081231295426,
+    "width": 14.037170495767837,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.78515625
+  },
+  {
+   "pageIndex": 6,
+   "text": "Wie hoch sind monatlich",
+   "rect": {
+    "x": 446.66996372430475,
+    "y": 260.6028559213339,
+    "width": 88.90207980652963,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8994140625
+  },
+  {
+   "pageIndex": 6,
+   "text": "die übernommenen Kos-",
+   "rect": {
+    "x": 446.66996372430475,
+    "y": 268.52172723386064,
+    "width": 87.82229746070134,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8373766541481018
+  },
+  {
+   "pageIndex": 6,
+   "text": "ten für den Wohnraum?",
+   "rect": {
+    "x": 446.66996372430475,
+    "y": 278.9602394185549,
+    "width": 83.50316807738815,
+    "height": 6.1191278324070115
+   },
+   "confidence": 0.8819444179534912
+  },
+  {
+   "pageIndex": 6,
+   "text": "(Angabe in Euro)",
+   "rect": {
+    "x": 447.0298911729142,
+    "y": 287.9589568191535,
+    "width": 59.38802902055623,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8582589030265808
+  },
+  {
+   "pageIndex": 6,
+   "text": "- ein zu berücksichtigendes Haushaltsmitglied nicht mehr in der Wohnung gemeldet ist, für die Wohngeld geleistet wurde, und unter",
+   "rect": {
+    "x": 64.7869407496977,
+    "y": 645.7479606669517,
+    "width": 464.3064087061669,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8760205507278442
+  },
+  {
+   "pageIndex": 6,
+   "text": "welcher neuen Anschrift es gemeldet ist;",
+   "rect": {
+    "x": 66.58657799274486,
+    "y": 655.8265241556221,
+    "width": 143.25112454655383,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8707589507102966
+  },
+  {
+   "pageIndex": 6,
+   "text": "Die Überprüfungen sind bis zum Ablauf von 10 Jahren nach Bekanntgabe der dazugehörigen Wohngeldbewilligung zulässig. Rechts-",
+   "rect": {
+    "x": 62.98730350665055,
+    "y": 684.6224198375374,
+    "width": 468.26561064087065,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8771860599517822
+  },
+  {
+   "pageIndex": 6,
+   "text": "grundlage für den Datenabgleich ist § 33 WOGG in Verbindung mit $$ 16 bis 21 der Wohngeldverordnung. Wenn aufgrund des (auto-",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 693.6211372381359,
+    "width": 468.6255380894801,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8622767925262451
+  },
+  {
+   "pageIndex": 6,
+   "text": "matisierten) Datenabgleichs der Verdacht besteht oder feststeht, dass Wohngeld rechtswidrig in Anspruch genommen wurde oder wird,",
+   "rect": {
+    "x": 62.98730350665055,
+    "y": 704.0596494228303,
+    "width": 474.384377267231,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8939144611358643
+  },
+  {
+   "pageIndex": 6,
+   "text": "sind durch die Wohngeldbehörde weitere Ermittlungen durchzuführen. Sofern die wohngeldberechtigte Person oder ein berücksichtig-",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 712.6984181274049,
+    "width": 470.06524788391783,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8606657385826111
+  },
+  {
+   "pageIndex": 6,
+   "text": "tes Haushaltsmitglied nicht oder nicht vollständig an der Aufklärung mitwirkt, kann die Wohngeldbehörde nach § 23 WoGG bzw. § 3",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 722.4170329200513,
+    "width": 463.58655380894805,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8646556735038757
+  },
+  {
+   "pageIndex": 6,
+   "text": "SGB X bei anderen Stellen (z. B. Arbeitgeber, Banken und Kreditinstitute, Rententrägern, Agentur für Arbeit) - teils kostenpflichtige",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 731.7756990166738,
+    "width": 459.98727932285374,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8578259944915771
+  },
+  {
+   "pageIndex": 6,
+   "text": "Auskünfte einholen. Die Kosten für weitere Auskunftsersuchen hat dielder Mitwirkungspflichtige der VWohngeldbehörde zu erstatten.",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 739.6945703292005,
+    "width": 462.5067714631198,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8655037879943848
+  },
+  {
+   "pageIndex": 6,
+   "text": "Beachten Sie im Übrigen bitte die Erläuterungen zu diesem Antrag.",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 750.1330825138948,
+    "width": 251.58928657799277,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8460518717765808
+  },
+  {
+   "pageIndex": 7,
+   "text": "Erklärung der Antragstellerin/des Antragstellers",
+   "rect": {
+    "x": 62.98730350665055,
+    "y": 48.23312526720821,
+    "width": 249.7896493349456,
+    "height": 10.798460880718256
+   },
+   "confidence": 0.8769965171813965
+  },
+  {
+   "pageIndex": 7,
+   "text": "Ich versichere, dass ich die Erläuterungen zu diesem Antrag zur Kenntnis genommen habe und meine Angaben, auch soweit",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 69.11014963659684,
+    "width": 474.0244498186216,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8881640434265137
+  },
+  {
+   "pageIndex": 7,
+   "text": "sie in Anlagen zum Antrag gemacht sind, richtig und vollständig sind. Insbesondere bestätige ich, dass ich und die in Num-",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 76.66907225309961,
+    "width": 468.6255380894801,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8815988898277283
+  },
+  {
+   "pageIndex": 7,
+   "text": "mer 4 genannten Haushaltsmitglieder keine weiteren Einnahmen als die angegebenen haben, auch nicht solche aus gelegent-",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 86.0277383497221,
+    "width": 477.6237243047159,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.9004281759262085
+  },
+  {
+   "pageIndex": 7,
+   "text": "licher Nebentäigkeit oder geringfügiger Beschätigung.",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 94.66650705429672,
+    "width": 210.91748488512698,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.8745216727256775
+  },
+  {
+   "pageIndex": 7,
+   "text": "Mir ist bekannt, dass ich gesetzlich verpflichtet bin, der Wohngeldbehörde Änderungen in den Verhältnissen, die für die Leis-",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 107.26471141513467,
+    "width": 475.4641596130593,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8832465410232544
+  },
+  {
+   "pageIndex": 7,
+   "text": "tung von Wohngeld erheblich sind, unverzüglich mitzuteilen. Dies gilt auch schon vor Bekanntgabe des Wohngeldbescheids.",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 118.06317229585294,
+    "width": 475.4641596130593,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8923363089561462
+  },
+  {
+   "pageIndex": 7,
+   "text": "Insbesondere muss ich es der Wohngeldbehörde mitteilen, wenn sich nicht nur vorübergehend",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 127.42183839247542,
+    "width": 361.36715840386944,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.887770414352417
+  },
+  {
+   "pageIndex": 7,
+   "text": "die Anzahl der zu berücksichtigenden Haushaltsmitglieder (§ 6 Abs. 1 WoGG) auf mindestens ein zu berücksichtigendes",
+   "rect": {
+    "x": 80.26382103990328,
+    "y": 140.0200427533134,
+    "width": 456.74793228536885,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8788281083106995
+  },
+  {
+   "pageIndex": 7,
+   "text": "Haushaltsmitglied verringert oder die Anzahl der vom Wohngeld ausgeschlossenen Haushaltsmitglieder (SS 7 und 8",
+   "rect": {
+    "x": 80.6237484885127,
+    "y": 148.29886276186406,
+    "width": 440.5511970979444,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8801143765449524
+  },
+  {
+   "pageIndex": 7,
+   "text": "Abs. 1 WoGG) erhöht,",
+   "rect": {
+    "x": 80.26382103990328,
+    "y": 158.01747755451046,
+    "width": 82.78331318016929,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8687959313392639
+  },
+  {
+   "pageIndex": 7,
+   "text": "die monatliche Miete (§ 9 WoGG) um mehr als 15 Prozent gegenüber der im Bewilligungsbescheid genannten Miete ver-",
+   "rect": {
+    "x": 80.26382103990328,
+    "y": 169.89578452330056,
+    "width": 454.2284401451028,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8788248896598816
+  },
+  {
+   "pageIndex": 7,
+   "text": "ringert oder",
+   "rect": {
+    "x": 80.26382103990328,
+    "y": 178.53455322787516,
+    "width": 43.551221281741235,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8799715638160706
+  },
+  {
+   "pageIndex": 7,
+   "text": "die Summe aus den monatlichen positiven Einkünften nach § 14 Abs. 1 WoGG und den monatlichen Einnahmen nach",
+   "rect": {
+    "x": 80.26382103990328,
+    "y": 192.93250106883283,
+    "width": 445.9501088270859,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8780816197395325
+  },
+  {
+   "pageIndex": 7,
+   "text": "§ 14 Abs. 2 WoGG aller zu berücksichtigenden Haushaltsmitglieder um mehr als 15 Prozent gegenüber dem im Bewilli-",
+   "rect": {
+    "x": 80.26382103990328,
+    "y": 200.85137238135957,
+    "width": 450.9890931076179,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8818359375
+  },
+  {
+   "pageIndex": 7,
+   "text": "gungsbescheid genannten Betrag erhöht; dies gilt auch, wenn sich der Betrag um mehr als 15 Prozent erhöht, weil sich",
+   "rect": {
+    "x": 80.6237484885127,
+    "y": 209.49014108593417,
+    "width": 453.14865779927453,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8761957883834839
+  },
+  {
+   "pageIndex": 7,
+   "text": "die Anzahl der zu berücksichtigenden Haushaltsmitglieder erhöht hat.",
+   "rect": {
+    "x": 80.26382103990328,
+    "y": 220.64855066267637,
+    "width": 265.2665296251512,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8824923038482666
+  },
+  {
+   "pageIndex": 7,
+   "text": "Diese Mitteilungspflichten bestehen auch, wenn sich die Änderungen auf einen abgelaufenen Bewilligungszeitraum beziehen, längs-",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 231.80696023941857,
+    "width": 468.26561064087065,
+    "height": 9.71861479264643
+   },
+   "confidence": 0.8375822305679321
+  },
+  {
+   "pageIndex": 7,
+   "text": "tens für drei Jahre vor Kenntnis von der Änderung der Verhältnisse; der Kenntnis steht die Nichtkenntnis infolge grober Fahrlässigkeit",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 241.16562633604104,
+    "width": 471.50495767835554,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8633486032485962
+  },
+  {
+   "pageIndex": 7,
+   "text": "gleich.",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 251.60413852073535,
+    "width": 21.955574365175334,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8370535969734192
+  },
+  {
+   "pageIndex": 7,
+   "text": "Ebenso muss ich es der Wohngeldbehörde unverzüglich mitteilen,",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 263.48244548952545,
+    "width": 251.58928657799277,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8822442889213562
+  },
+  {
+   "pageIndex": 7,
+   "text": "wenn der Wohnraum, für den Wohngeld bewilligt ist, von keinem zu berücksichtigenden Haushaltsmitglied mehr benutzt",
+   "rect": {
+    "x": 80.26382103990328,
+    "y": 276.4405985463874,
+    "width": 457.8277146311971,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8919531106948853
+  },
+  {
+   "pageIndex": 7,
+   "text": "wird (dies gilt auch für einen Umzug innerhalb des Wohngebäudes) oder",
+   "rect": {
+    "x": 80.26382103990328,
+    "y": 283.6395724668662,
+    "width": 275.7044256348247,
+    "height": 9.358666096622489
+   },
+   "confidence": 0.8826800584793091
+  },
+  {
+   "pageIndex": 7,
+   "text": "wenn für ein zu berücksichtigendes Haushaltsmitglied ein Verwaltungsverfahren zur Feststellung von Grund und Höhe",
+   "rect": {
+    "x": 80.26382103990328,
+    "y": 298.3974690038478,
+    "width": 451.34902055622734,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.895312488079071
+  },
+  {
+   "pageIndex": 7,
+   "text": "einer Transferleistung begonnen hat oder ein zu berücksichtigendes Haushaltsmitglied eine solche Transferleistung er-",
+   "rect": {
+    "x": 80.26382103990328,
+    "y": 305.9563916203506,
+    "width": 454.58836759371223,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.889471709728241
+  },
+  {
+   "pageIndex": 7,
+   "text": "hält.",
+   "rect": {
+    "x": 80.6237484885127,
+    "y": 316.75485250106885,
+    "width": 15.116952841596131,
+    "height": 5.75917913638307
+   },
+   "confidence": 0.8226562738418579
+  },
+  {
+   "pageIndex": 7,
+   "text": "Ob mitteilungspflichtige Änderungen der Verhältnisse vorliegen, klären Sie bitte im Zweifelsfall mit Ihrer Wohngeldbehörde. Im Übrigen",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 327.5533133817871,
+    "width": 475.10423216444985,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8414850234985352
+  },
+  {
+   "pageIndex": 7,
+   "text": "kann eine Neuberechnung des Wohngeldes im Einzelfall auch geboten sein, wenn die Voraussetzungen für eine mitteilungspflichtige",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 337.9918255664814,
+    "width": 468.9854655380895,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8754185438156128
+  },
+  {
+   "pageIndex": 7,
+   "text": "Änderung der Verhältnisse nicht vorliegen.",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 345.9106968790081,
+    "width": 149.36989117291415,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8552631735801697
+  },
+  {
+   "pageIndex": 7,
+   "text": "Mir ist bekannt, dass unrichtige bzw. unvollständige Angaben im Antragsverfahren oder Verstöße gegen diese Mitteilungs-",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 358.14895254382213,
+    "width": 466.1060459492141,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.899404764175415
+  },
+  {
+   "pageIndex": 7,
+   "text": "pflichten als Straftat (Betrug) nach § 263 Strafgesetzbuch mit Freiheitsstrafen bis zu 5 Jahren bzw. als Ordnungswidrigkeit mit",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 368.22751603249253,
+    "width": 477.9836517533253,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8886008262634277
+  },
+  {
+   "pageIndex": 7,
+   "text": "einer Geldbuße bis zu 2.000 Euro geahndet werden können. Die Wohngeldbehörden teilen solche Fälle der Staatsanwaltschaft",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 377.586182129115,
+    "width": 479.0634340991536,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8896205425262451
+  },
+  {
+   "pageIndex": 7,
+   "text": "mit bzw. werden unverzüglich ein Bußgeldverfahren einleiten.",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 386.9448482257375,
+    "width": 233.9528415961306,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8878037929534912
+  },
+  {
+   "pageIndex": 7,
+   "text": "Mir ist weiter bekannt, dass zu Unrecht empfangenes Wohngeld zurückzuzahlen ist und dass alle volljährigen, bei der Be-",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 397.3833604104318,
+    "width": 460.7071342200726,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8755744695663452
+  },
+  {
+   "pageIndex": 7,
+   "text": "rechnung des Wohngeldes berücksichtigten Haushaltsmitglieder dafür als Gesamtschuldner haften.",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 408.541769987174,
+    "width": 380.0833857315599,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8775890469551086
+  },
+  {
+   "pageIndex": 7,
+   "text": "Im Rahmen der allgemeinen Sorgfaltspflicht habe ich den auf der Grundlage dieses Antrags erlassenen Wohngeldbescheid",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 420.780025651988,
+    "width": 467.5457557436518,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.9026501178741455
+  },
+  {
+   "pageIndex": 7,
+   "text": "auf Übereinstimmung mit den von mir in diesem Antrag gemachten Angaben zu überprüfen.",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 428.69889696451474,
+    "width": 348.4097702539299,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8709867000579834
+  },
+  {
+   "pageIndex": 7,
+   "text": "lch nehme zur Kenntnis, dass Kosten, die mir selbst im Zusammenhang mit der Stellung des Wohngeldantrags entstehen,",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 441.6570500213767,
+    "width": 463.2266263603386,
+    "height": 7.558922616502779
+   },
+   "confidence": 0.8858506679534912
+  },
+  {
+   "pageIndex": 7,
+   "text": "nicht erstattet werden. Weiterhin nehme ich zur Kenntnis, dass die für die Berechnung und Zahlung des Wohngeldes erforder-",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 449.93587002992734,
+    "width": 480.1432164449819,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8857142925262451
+  },
+  {
+   "pageIndex": 7,
+   "text": "lichen personenbezogenen Daten im Wege der automatisierten Datenverarbeitung abgeglichen, verarbeitet und gespeichert",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 460.3743822146216,
+    "width": 469.3453929866989,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.9050338864326477
+  },
+  {
+   "pageIndex": 7,
+   "text": "werden.",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 469.0131509191962,
+    "width": 28.434268440145104,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.8822544813156128
+  },
+  {
+   "pageIndex": 7,
+   "text": "Ort, Datum",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 484.49094484822575,
+    "width": 38.15230955259976,
+    "height": 6.1191278324070115
+   },
+   "confidence": 0.8463541865348816
+  },
+  {
+   "pageIndex": 7,
+   "text": "Bei nachträglichen Änderungen:",
+   "rect": {
+    "x": 66.9465054413543,
+    "y": 546.0421718683198,
+    "width": 118.41613059250304,
+    "height": 8.998717400598547
+   },
+   "confidence": 0.8489118218421936
+  },
+  {
+   "pageIndex": 7,
+   "text": "Ich bestätige die Richtigkeit und Vollständigkeit der nachträglich durch mich oder die Wohngeldbehörde vorgenommenen",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 560.0801710132536,
+    "width": 462.5067714631198,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8817505836486816
+  },
+  {
+   "pageIndex": 7,
+   "text": "Änderungen oder Ergänzungen unter Nummer(n)",
+   "rect": {
+    "x": 67.30643288996373,
+    "y": 568.3589910218042,
+    "width": 181.04350665054415,
+    "height": 8.278820008550662
+   },
+   "confidence": 0.8555688858032227
+  },
+  {
+   "pageIndex": 7,
+   "text": "Ort, Datum",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 596.0750406156477,
+    "width": 38.51223700120919,
+    "height": 6.839025224454895
+   },
+   "confidence": 0.8203125
+  },
+  {
+   "pageIndex": 7,
+   "text": "Unterschrift der Antragstellerin/des Antragstellers",
+   "rect": {
+    "x": 319.2556469165659,
+    "y": 510.40725096194956,
+    "width": 173.12510278113666,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.8568522334098816
+  },
+  {
+   "pageIndex": 7,
+   "text": "Für ausländische Personen:",
+   "rect": {
+    "x": 65.14686819830715,
+    "y": 669.8645233005558,
+    "width": 105.09881499395406,
+    "height": 8.638768704574606
+   },
+   "confidence": 0.8610026240348816
+  },
+  {
+   "pageIndex": 7,
+   "text": "Unterschrift der Antragstellerin/des Antragstellers",
+   "rect": {
+    "x": 318.8957194679565,
+    "y": 637.469140658401,
+    "width": 173.12510278113666,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.85107421875
+  },
+  {
+   "pageIndex": 7,
+   "text": "Die Fragen, die Hinweise und die Erklärung in deutscher Sprache habe ich verstanden bzw. wurden mir übersetzt.",
+   "rect": {
+    "x": 62.627376058041115,
+    "y": 683.1826250534416,
+    "width": 431.55301088270863,
+    "height": 7.198973920478837
+   },
+   "confidence": 0.886095404624939
+  },
+  {
+   "pageIndex": 7,
+   "text": "Ort. Datum",
+   "rect": {
+    "x": 62.26744860943169,
+    "y": 701.1800598546388,
+    "width": 38.51223700120919,
+    "height": 6.479076528430953
+   },
+   "confidence": 0.8155381679534912
+  },
+  {
+   "pageIndex": 7,
+   "text": "Unterschrift der Antragstellerin/des Antragstellers",
+   "rect": {
+    "x": 319.2556469165659,
+    "y": 742.5741598973921,
+    "width": 173.12510278113666,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8558756709098816
+  },
+  {
+   "pageIndex": 7,
+   "text": "Seite 8 Von 8 (MZ)",
+   "rect": {
+    "x": 264.90660217654175,
+    "y": 797.6463103890552,
+    "width": 64.7869407496977,
+    "height": 7.918871312526721
+   },
+   "confidence": 0.8138951063156128
+  }
+ ]
+}

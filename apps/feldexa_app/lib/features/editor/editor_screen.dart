@@ -896,6 +896,9 @@ class EditorScreenState extends State<EditorScreen> {
     _analysisDiagnostic(
       'ANALYSIS_START:PAGES=${pages.length}:UNREADABLE=${unreadable.length}:SOURCE_BYTES=${loaded.sourceBytes.isEmpty ? 0 : 1}:OCR=${widget.runtime.ocr == null ? 0 : 1}',
     );
+    _analysisDiagnostic(
+      'ANALYSIS_RECALL:${const String.fromEnvironment('FEX_DE_RECALL_RECONSTRUCTION')}',
+    );
     final Stopwatch stopwatch = Stopwatch()..start();
     final analysis.DocumentAnalysisResult result;
     try {
@@ -909,6 +912,11 @@ class EditorScreenState extends State<EditorScreen> {
           ocrPort: widget.runtime.ocr,
         ),
         execution: widget.runtime.recognitionExecution,
+        // Compile-time flag: `--dart-define=FEX_DE_RECALL_RECONSTRUCTION=1`.
+        // `bool.fromEnvironment` only accepts `true`/`false`, so the 0|1
+        // build flag is read as a string.
+        recallReconstruction:
+            const String.fromEnvironment('FEX_DE_RECALL_RECONSTRUCTION') == '1',
       ).timeout(widget.analysisTimeout);
     } on TimeoutException {
       stopwatch.stop();

@@ -1,0 +1,26 @@
+{
+ "inventoryCount": 323,
+ "conservativeAdditions": 38,
+ "reconstructionAdditions": 40,
+ "predictions": 361,
+ "tp": 353,
+ "fp": 8,
+ "fn": 35,
+ "recall": 0.9098,
+ "precision": 0.9778,
+ "f1": 0.9426,
+ "falseAdditionNearestIous": [
+  0.456,
+  0.457
+ ],
+ "perPageConservative": {
+  "0": 9,
+  "1": 7,
+  "2": 5,
+  "3": 8,
+  "4": 3,
+  "5": 5,
+  "6": 1,
+  "7": 0
+ }
+}
