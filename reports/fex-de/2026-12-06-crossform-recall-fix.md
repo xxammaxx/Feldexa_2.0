@@ -123,6 +123,7 @@ All metric floors named for this task pass. The full driver ran every stage:
 | `dart format --set-exit-if-changed .` | PASS, 448 files, 0 changed |
 | Targeted recall/default tests after the default flip | 27 passed |
 | Corpus driver contract tests | 8 passed |
+| Driver evidence writers | both success `inputs.json` and failure `evidence.json` record the resolved `default-on`/`0`/`1` value |
 | `flutter test` recognition (fix commit) | 699 passed |
 | `flutter test` application | 227 passed |
 | Corpus OFF / ON integration | PASS, 26 / 26 forms, 99 / 99 pages |
