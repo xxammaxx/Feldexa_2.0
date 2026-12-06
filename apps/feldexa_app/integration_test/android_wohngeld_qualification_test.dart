@@ -38,6 +38,7 @@ import 'package:feldexa_app/features/editor/editor_screen.dart';
 import 'package:feldexa_app/features/export/export_controller.dart';
 import 'package:feldexa_app/features/start/stored_items.dart';
 import 'package:feldexa_app/main.dart' as app;
+import 'package:feldexa_application/src/recognition/ocr_label_debug.dart';
 import 'package:feldexa_application/src/review/confirm_suggestion.dart'
     as review;
 import 'package:feldexa_application/src/review/set_value.dart' as value_edit;
@@ -231,6 +232,64 @@ Future<Map<String, Object?>> _ocrDiagnostics(
   };
 }
 
+/// Compares the exact production OCR input of page 3 with a direct gray8
+/// render at the same scale.
+///
+/// Both images come from the same PDFium page and the same 200 dpi scale; the
+/// production path renders RGBA and converts with the Rec. 601 integer
+/// luminance, the control renders gray8 in the adapter. A large difference
+/// would make the OCR input, not the typing, the first loss point.
+Future<Map<String, Object?>> _compareOcrInputs(
+  Uint8List pdf,
+  Uint8List production,
+  Map<String, Object?> productionInput,
+) async {
+  final AndroidPdfrxRasterClient raster = AndroidPdfrxRasterClient(
+    sourceBytes: (String _) async => pdf,
+  );
+  try {
+    final RasterImage control = await raster.renderPage(
+      RasterRequest(
+        sourceId: _sourceId,
+        pageIndex: 3,
+        scale: 200 / 72.0,
+        format: RasterFormat.gray8,
+      ),
+    );
+    final int count = control.bytes.length < production.length
+        ? control.bytes.length
+        : production.length;
+    int differing = 0;
+    int totalAbs = 0;
+    int maxAbs = 0;
+    for (int index = 0; index < count; index++) {
+      final int diff = (control.bytes[index] - production[index]).abs();
+      if (diff != 0) {
+        differing++;
+        totalAbs += diff;
+        if (diff > maxAbs) {
+          maxAbs = diff;
+        }
+      }
+    }
+    return <String, Object?>{
+      'pageIndex': 3,
+      'controlWidth': control.width,
+      'controlHeight': control.height,
+      'controlByteLength': control.bytes.length,
+      'productionWidth': productionInput['width'],
+      'productionHeight': productionInput['height'],
+      'productionByteLength': production.length,
+      'comparedBytes': count,
+      'differingBytes': differing,
+      'meanAbsDiffOnDiffering': differing == 0 ? 0 : totalAbs / differing,
+      'maxAbsDiff': maxAbs,
+    };
+  } finally {
+    await raster.evict(_sourceId);
+  }
+}
+
 Future<Uint8List> _readArtifactBytesAsync(String artifactId) async {
   final Object? raw = await _platform.invokeMethod<Object?>(
     'export.readArtifact',
@@ -331,6 +390,25 @@ void main() {
     expect(pageCount, 8);
     _marker('FIXTURE_VERIFIED:PAGES=$pageCount:SHA256_MATCH=1');
 
+    // Test-only production OCR label capture. The sink is null in every normal
+    // run; this test installs it before the analysis starts and writes the
+    // observations into its own run file.
+    final Map<int, Map<String, Object?>> productionOcrPages =
+        <int, Map<String, Object?>>{};
+    Uint8List? productionOcrInputPage3;
+    debugOcrLabelSink = (DebugOcrLabelPage page) {
+      productionOcrPages[page.pageIndex] = <String, Object?>{
+        'pageIndex': page.pageIndex,
+        'ocrUsed': page.ocrUsed,
+        'ocrInput': page.ocrInput,
+        'labels': page.labels,
+        'candidates': page.candidates,
+      };
+      if (page.pageIndex == 3) {
+        productionOcrInputPage3 = page.ocrInputBytes;
+      }
+    };
+
     // --- Production import and analysis ------------------------------------
     await app.main();
     await _pumpUntil(
@@ -401,6 +479,31 @@ void main() {
         pdf,
         pageCount,
       );
+      Map<String, Object?>? ocrInputComparison;
+      final Uint8List? productionInput = productionOcrInputPage3;
+      final Map<String, Object?>? productionPage3 = productionOcrPages[3];
+      if (productionInput != null && productionPage3 != null) {
+        final Map<String, Object?> input =
+            productionPage3['ocrInput']! as Map<String, Object?>;
+        ocrInputComparison = await _compareOcrInputs(
+          pdf,
+          productionInput,
+          input,
+        );
+        _marker(
+          'PRODUCTION_OCR_INPUT:PAGE=4:'
+          'DIFFERING=${ocrInputComparison['differingBytes']}:'
+          'MAX=${ocrInputComparison['maxAbsDiff']}',
+        );
+      }
+      final Map<String, Object?> productionOcr = <String, Object?>{
+        'source': 'production-analysis-_OcrStage',
+        'pages': <Map<String, Object?>>[
+          for (int index = 0; index < pageCount; index++)
+            if (productionOcrPages[index] != null) productionOcrPages[index]!,
+        ],
+        'inputComparison': ocrInputComparison,
+      };
 
       // Persist the analysis before the review/fill/export legs so a failing
       // later leg still leaves the recognized field inventory for the host
@@ -432,6 +535,7 @@ void main() {
         'content': state.content!.toJson(),
         'ocrControl': ocrControl,
         'ocrDiagnostics': ocrDiagnostics,
+        'productionOcr': productionOcr,
         'filledTypes': <String>[],
         'textLeg': null,
         'dateLeg': null,
@@ -718,6 +822,7 @@ void main() {
         'content': state.content!.toJson(),
         'ocrControl': ocrControl,
         'ocrDiagnostics': ocrDiagnostics,
+        'productionOcr': productionOcr,
         'filledTypes': filledTypes,
         'textLeg': textField == null
             ? null
@@ -758,6 +863,7 @@ void main() {
       await _waitForOutputPickup();
       _marker('OUTPUT_PICKUP_ACKED');
     } finally {
+      debugOcrLabelSink = null;
       if (hookArmed) {
         try {
           await _clearHook();
