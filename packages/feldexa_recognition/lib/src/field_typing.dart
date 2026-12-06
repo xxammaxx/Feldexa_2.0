@@ -2680,6 +2680,59 @@ final class FieldTyping {
     return false;
   }
 
+  /// Splits a caption heading off a block that continues as help prose.
+  ///
+  /// A printed column header can share a paragraph with an instruction that
+  /// wraps below it. The instruction lines are not a header, but the heading
+  /// line above them still is. When a block chains into a help segment, the
+  /// leading heading-like lines become their own caption block so the help
+  /// continuation can keep yielding to the header without absorbing it.
+  static List<List<_BlockLine>> _splitLeadingHeadingFromHelpChain(
+    List<_BlockLine> chain,
+    List<LabelObservation> observations,
+    FieldTypingConfig config,
+  ) {
+    if (chain.length < 2) {
+      return <List<_BlockLine>>[chain];
+    }
+    int? headIndex;
+    for (int index = 1; index < chain.length; index++) {
+      headIndex = _helpContinuationHead(
+        chain[index].index,
+        observations,
+        config,
+      );
+      if (headIndex != null) {
+        break;
+      }
+    }
+    if (headIndex == null) {
+      return <List<_BlockLine>>[chain];
+    }
+    int headPosition = -1;
+    for (int index = 0; index < chain.length; index++) {
+      if (chain[index].index == headIndex) {
+        headPosition = index;
+        break;
+      }
+    }
+    if (headPosition <= 0) {
+      return <List<_BlockLine>>[chain];
+    }
+    int headingEnd = 0;
+    while (headingEnd < headPosition &&
+        _isHeadingLikeText(chain[headingEnd].text)) {
+      headingEnd++;
+    }
+    if (headingEnd == 0) {
+      return <List<_BlockLine>>[chain];
+    }
+    return <List<_BlockLine>>[
+      chain.sublist(0, headingEnd),
+      chain.sublist(headingEnd),
+    ];
+  }
+
   /// Whether a block is a wrapped help/instruction chain, not a label block.
   ///
   /// Any lowercase line of the block that continues a hyphen-ended line and
@@ -2761,6 +2814,15 @@ final class FieldTyping {
         chains[bestChain].add(line);
       }
     }
+    final List<List<_BlockLine>> captionChains = <List<_BlockLine>>[];
+    for (final List<_BlockLine> chain in chains) {
+      captionChains.addAll(
+        _splitLeadingHeadingFromHelpChain(chain, observations, config),
+      );
+    }
+    chains
+      ..clear()
+      ..addAll(captionChains);
     chains.sort((List<_BlockLine> first, List<_BlockLine> second) {
       final int byY = first.first.rect.y.compareTo(second.first.rect.y);
       if (byY != 0) {
