@@ -152,6 +152,7 @@ def main() -> int:
             "matched": matched,
             "false": len(false_additions),
             "recovered": len(recovered),
+            "recoveredIds": sorted(recovered),
             "surfaces": dict(Counter(c.surface for c in additions)),
             "falseExamples": [
                 {

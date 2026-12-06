@@ -1,0 +1,83 @@
+{
+ "schemaVersion": 1,
+ "task": "FEX-DE-RECALL-HANDOFF",
+ "date": "2026-12-06",
+ "branch": "fex-de-textmissing",
+ "base": "c68b613",
+ "commits": [
+  "6edddbc",
+  "7bc312b",
+  "a9ca6f0",
+  "f6c27a0",
+  "22a06ac",
+  "2ef321e"
+ ],
+ "summary": {
+  "path": "reports/fex-de/handoff/2026-12-06-textmissing-recall/summary.pdf",
+  "sha256": "b21a4214169a9807b7a6619c69290b3582b4d96a49f55bc61a88a2dd57b21cd0",
+  "bytes": 857430,
+  "pages": 2
+ },
+ "metrics": {
+  "v2": {
+   "before": {
+    "suggestions": 361,
+    "labeled": 310,
+    "correct": 256,
+    "accuracy": 0.825806,
+    "coverage": 0.858726
+   },
+   "after": {
+    "suggestions": 323,
+    "labeled": 311,
+    "correct": 258,
+    "accuracy": 0.829582,
+    "coverage": 0.962848
+   }
+  },
+  "v3": {
+   "before": {
+    "falseCandidates": 44,
+    "precision": 0.878116,
+    "recall": 0.81701,
+    "labelAccuracy": 0.690852,
+    "coverage": 0.955836,
+    "fullyCorrect": 184
+   },
+   "after": {
+    "falseCandidates": 6,
+    "precision": 0.981424,
+    "recall": 0.81701,
+    "labelAccuracy": 0.697161,
+    "coverage": 0.962145,
+    "fullyCorrect": 186
+   }
+  },
+  "labRecallFusion": {
+   "predictions": 363,
+   "tp": 353,
+   "fp": 10,
+   "recall": 0.909794,
+   "precision": 0.972452,
+   "f1": 0.94008,
+   "recoveredFalseNegatives": 36,
+   "falseAdditions": 4
+  }
+ },
+ "screenshots": [
+  {
+   "path": "reports/fex-de/handoff/2026-12-05-combined-v2/images/emulator-splash.png",
+   "note": "real emulator screenshot, previous run"
+  }
+ ],
+ "overlays": [
+  "overlay_p1.png",
+  "overlay_p5.png"
+ ],
+ "caveats": [
+  "Recall fusion is lab-only and not product-activated.",
+  "v2 and v3 metrics are separate series.",
+  "90% label-accuracy gate unchanged.",
+  "Graph solver remains disabled."
+ ]
+}
