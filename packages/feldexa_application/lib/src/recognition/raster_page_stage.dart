@@ -51,10 +51,11 @@ const Duration defaultPageAnalysisDeadline = Duration(seconds: 10);
 
 /// Compile-time gate for the multiline label repair pass.
 ///
-/// Default off. The T403 driver enables it with
-/// `--dart-define=FELDEXA_LABEL_REPAIR=true` for the parity run; the pass
-/// itself also carries [FieldTypingConfig.labelRepairEnabled], so a caller can
-/// gate it independently of the application default.
+/// Production constructs [FieldTypingConfig.production] with the repair off;
+/// the T403 driver enables the pass with
+/// `--dart-define=FELDEXA_LABEL_REPAIR=true` for the parity run, and this const
+/// selects an explicit repair-enabled config for that build. Both branches are
+/// live: the compile-time default is false.
 const bool activeLabelRepair = bool.fromEnvironment('FELDEXA_LABEL_REPAIR');
 
 /// Which deterministic phase a [RasterPageStageTask] carries.

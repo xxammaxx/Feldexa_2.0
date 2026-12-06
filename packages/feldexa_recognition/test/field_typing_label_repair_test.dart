@@ -70,14 +70,28 @@ FieldTypingResult _assign(
   );
 }
 
+FieldTypingResult _assignMany(
+  List<FormFieldCandidate> fields,
+  List<LabelObservation> observations,
+) {
+  return FieldTyping.assign(
+    candidates: fields,
+    pageIndex: 0,
+    pageWidthPt: _pageWidthPt,
+    pageHeightPt: _pageHeightPt,
+    observations: observations,
+    config: FieldTypingConfig(labelRepairEnabled: _repairEnabled),
+  );
+}
+
 FieldAssignment _only(FieldTypingResult result) => result.fields.single;
 
 void main() {
-  test('production config enables the repair by default', () {
-    expect(FieldTypingConfig.production.labelRepairEnabled, isTrue);
+  test('production config keeps the repair off by default', () {
+    expect(FieldTypingConfig.production.labelRepairEnabled, isFalse);
     expect(
-      const FieldTypingConfig(labelRepairEnabled: false).labelRepairEnabled,
-      isFalse,
+      const FieldTypingConfig(labelRepairEnabled: true).labelRepairEnabled,
+      isTrue,
     );
   });
 
@@ -111,7 +125,7 @@ void main() {
         _observation(
           'Aenderungen oder Ergaenzungen unter Nummer(n)',
           100,
-          480,
+          470,
           180,
           10,
         ),
@@ -153,7 +167,7 @@ void main() {
     },
   );
 
-  test('test_unit_annotation_replaces_garbled_long_label', () {
+  test('test_unit_annotation_does_not_replace_a_column_cell_label', () {
     final FieldAssignment field = _only(
       _assign(_field('f', 300, 200, 80, 30), <LabelObservation>[
         _observation(
@@ -173,8 +187,80 @@ void main() {
         ),
       ]),
     );
-    expect(field.labelText, '- in Euro -');
-    expect(field.labelRepairReason, 'unit_annotation');
+    expect(field.labelText, 'rpositiven Ein- (erhoehte Werbungskosten');
+    expect(field.labelRepairReason, isNull);
+  });
+
+  test('test_unit_annotation_never_owns_a_shared_column_cell', () {
+    final FieldTypingResult result = _assignMany(
+      <FormFieldCandidate>[
+        _field('upper', 100, 220, 84, 28),
+        _field('lower', 100, 280, 84, 28),
+      ],
+      <LabelObservation>[
+        _observation('Hoehe der (Brutto-)', 100, 120, 84, 8),
+        _observation('- in Euro -', 110, 200, 60, 8),
+      ],
+    );
+    for (final FieldAssignment assignment in result.fields) {
+      expect(assignment.labelText, 'Hoehe der (Brutto-)');
+      expect(assignment.labelRepairReason, isNull);
+    }
+  });
+
+  test('test_help_continuation_yields_to_the_shared_column_header', () {
+    final FieldTypingResult result = _assignMany(
+      <FormFieldCandidate>[
+        _field('upper', 290.875, 249.75, 84.125, 28.5),
+        _field('lower', 290.875, 279, 84.125, 28),
+      ],
+      <LabelObservation>[
+        _observation('Hoehe der (Brutto-)', 295.85, 121.93, 68.94, 7.43),
+        _observation('Einnahmen bzw.', 295.85, 131.17, 62.71, 7.43),
+        _observation('der positiven Ein-', 295.85, 140.29, 67.26, 7.43),
+        _observation('kuenfte', 295.85, 149.53, 24.03, 7.43),
+        _observation('(erhoehte Werbungs-', 295.85, 160.93, 71.34, 7.43),
+        _observation('kosten und Kinder-', 295.85, 170.05, 67.26, 7.43),
+        _observation('betreuungskosten', 295.85, 179.29, 63.68, 7.43),
+        _observation('ggf. bitte auf geson-', 295.85, 188.41, 70.86, 7.43),
+        _observation('dertem Blatt)', 295.85, 197.65, 45.85, 7.43),
+        _observation('- in Euro -', 314.33, 222.73, 37.5, 7.43),
+      ],
+    );
+    for (final FieldAssignment assignment in result.fields) {
+      expect(assignment.labelText, 'Hoehe der (Brutto-)');
+      expect(assignment.labelRepairReason, isNull);
+    }
+  });
+
+  test('test_bulletless_vertical_list_item_is_not_a_caption', () {
+    final FieldAssignment field = _only(
+      _assign(_field('f', 155, 300, 134, 28), <LabelObservation>[
+        _observation('Antragsteller(in)\n(Name, Vorname)', 62, 303, 64, 17),
+        _observation('Gehalt/Lohn', 160, 269, 120, 8),
+        _observation('Renten, Pensionen', 160, 281, 120, 8),
+        _observation('Sachleistungen', 160, 293, 120, 8),
+      ]),
+    );
+    expect(field.labelRepairReason, isNull);
+    expect(field.labelText, isNot('Sachleistungen'));
+  });
+
+  test('test_near_supported_caption_is_not_overridden_by_inline_block', () {
+    final FieldAssignment field = _only(
+      _assign(_field('f', 100, 500, 200, 60), <LabelObservation>[
+        _observation(
+          'Aenderungen oder Ergaenzungen unter Nummer(n)',
+          100,
+          485,
+          180,
+          8,
+        ),
+        _observation('Ort, Datum', 100, 505, 60, 8),
+      ]),
+    );
+    expect(field.labelText, 'Aenderungen oder Ergaenzungen unter Nummer(n)');
+    expect(field.labelRepairReason, isNull);
   });
 
   test('test_supported_label_is_kept', () {

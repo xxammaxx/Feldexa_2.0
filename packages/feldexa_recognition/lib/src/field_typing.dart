@@ -346,11 +346,10 @@ final class FieldTypingConfig {
 
   /// Whether the multiline label repair pass runs.
   ///
-  /// The production configuration enables the pass after the T403 emulator
-  /// parity check measured +9 matches with no coverage, checkbox, CER or
-  /// export regression. A caller can disable it with
-  /// `FieldTypingConfig(labelRepairEnabled: false)`; rollback is this flag,
-  /// not a data migration.
+  /// Off by default. The pass is enabled for the T403 parity build with
+  /// `--dart-define=FELDEXA_LABEL_REPAIR=true`; production keeps the flag off
+  /// until the reviewed E2E is accepted. Rollback is this flag, not a data
+  /// migration.
   final bool labelRepairEnabled;
 
   /// Largest vertical reach of a column header above a multiline field.
@@ -362,11 +361,9 @@ final class FieldTypingConfig {
 
   /// The production configuration.
   ///
-  /// The multiline label repair is enabled; pass
-  /// `FieldTypingConfig(labelRepairEnabled: false)` to turn it off.
-  static const FieldTypingConfig production = FieldTypingConfig(
-    labelRepairEnabled: true,
-  );
+  /// The multiline label repair stays off in production; a parity build passes
+  /// `FieldTypingConfig(labelRepairEnabled: true)` explicitly.
+  static const FieldTypingConfig production = FieldTypingConfig();
 
   /// Returns this configuration with the typographic thresholds calibrated to
   /// the page's measured [DocumentTypography].
@@ -767,6 +764,7 @@ final class FieldTyping {
             blocks: captionBlocks,
             config: effectiveConfig,
             pageWidthPt: pageWidthPt,
+            lineHeightPt: typography.lineHeightPt,
             singleLineMedianHeightPt: singleLineMedianHeightPt,
           )
         : const <_LabelRepair?>[];
@@ -3522,9 +3520,6 @@ final class FieldTyping {
   /// Tolerance of the repair's block-inside-field containment test.
   static const double _repairContainsTolerancePt = 2.0;
 
-  /// Similarity at which an existing label counts as supported by a caption.
-  static const double _repairSupportSimilarity = 0.75;
-
   /// Returns [field] with the repair label applied, or [field] unchanged.
   ///
   /// The repair never creates a label: an unlabeled field and a disabled or
@@ -3550,6 +3545,7 @@ final class FieldTyping {
     required List<_CaptionBlock> blocks,
     required FieldTypingConfig config,
     required double pageWidthPt,
+    required double lineHeightPt,
     required double? singleLineMedianHeightPt,
   }) {
     final List<_LabelRepair?> repairs = List<_LabelRepair?>.filled(
@@ -3575,6 +3571,7 @@ final class FieldTyping {
         blocks,
         config,
         pageWidthPt,
+        lineHeightPt,
       );
     }
     return repairs;
@@ -3587,18 +3584,14 @@ final class FieldTyping {
     List<_CaptionBlock> blocks,
     FieldTypingConfig config,
     double pageWidthPt,
+    double lineHeightPt,
   ) {
     final String current = label.text.trim();
     if (current.isEmpty) {
       return null;
     }
     final DisplayRect field = candidate.rect;
-    final _RepairSupport support = _repairSupport(
-      field,
-      current,
-      blocks,
-      config,
-    );
+    final _RepairSupport support = _repairSupport(field, label, blocks);
     final _CaptionRelation? labelRelation = _repairLabelRelation(
       field,
       current,
@@ -3607,13 +3600,15 @@ final class FieldTyping {
 
     // Conditional inline caption: only when the block was observed (the
     // production text mask can hide it), the field is at least twice the
-    // caption height, and the current owner is a far section heading.
-    if (label.position == FieldLabelPosition.above &&
-        label.gapPt > _repairLocalGapPt) {
+    // caption height, and the current owner is a far above caption. A near
+    // supported above caption stays the field's caption even when an inline
+    // block exists.
+    final double farGapPt = math.max(_repairLocalGapPt, 2 * lineHeightPt);
+    if (label.position == FieldLabelPosition.above && label.gapPt >= farGapPt) {
       _CaptionBlock? inline;
       for (final _CaptionBlock block in blocks) {
         if (_repairRelation(field, block.rect) != _CaptionRelation.inline ||
-            !_isRepairShortCaption(block, pageWidthPt, config)) {
+            !_isRepairShortCaption(block, pageWidthPt, blocks, lineHeightPt)) {
           continue;
         }
         if (inline == null ||
@@ -3623,7 +3618,15 @@ final class FieldTyping {
           inline = block;
         }
       }
-      if (inline != null &&
+      final bool mayOverrideSupported =
+          !support.supported ||
+          (support.relation == _CaptionRelation.above &&
+              (support.gapPt ?? double.negativeInfinity) >= farGapPt &&
+              support.block != null &&
+              (_isRepairProse(support.block!.text) ||
+                  _isHeadingLikeText(support.block!.text)));
+      if (mayOverrideSupported &&
+          inline != null &&
           field.height + 1e-9 >=
               _repairMinInlineHeightRatio * inline.rect.height) {
         return _LabelRepair(
@@ -3651,7 +3654,7 @@ final class FieldTyping {
       }
       final double gap = _repairGap(field, block.rect);
       if (gap <= _repairLocalGapPt) {
-        if (_isRepairShortCaption(block, pageWidthPt, config)) {
+        if (_isRepairShortCaption(block, pageWidthPt, blocks, lineHeightPt)) {
           candidates.add(
             _RepairCandidate(
               gap: gap,
@@ -3665,18 +3668,10 @@ final class FieldTyping {
       if (gap > config.labelRepairHeaderReachPt) {
         continue;
       }
-      if (_isUnitAnnotation(block.text)) {
-        if (!_isRepairListBlock(block) && !_isValueLikeText(block.text)) {
-          candidates.add(
-            _RepairCandidate(gap: gap, block: block, reason: 'unit_annotation'),
-          );
-        }
-        continue;
-      }
       if (labelRelation == _CaptionRelation.below &&
           _isHeadingLikeText(block.text) &&
           _captionWordCount(block.text) <= _repairMaxHeaderWords &&
-          !_isRepairListBlock(block) &&
+          !_isRepairListLike(block, blocks, lineHeightPt) &&
           !_isValueLikeText(block.text) &&
           !_isRepairProse(block.text)) {
         candidates.add(
@@ -3771,58 +3766,61 @@ final class FieldTyping {
     }
   }
 
-  /// Whether the current label is supported by a near inline/above caption.
+  /// Whether the current label is supported by its own caption block.
+  ///
+  /// A label that owned an inline or above [block] is supported exactly:
+  /// the block is the label's own ownership evidence, at any distance the
+  /// assignment itself accepted. The repair header reach is not used here, so
+  /// a shared column header more than 140 pt above a lower cell still supports
+  /// that cell's label. Token similarity must be 1.0, or the canonical texts
+  /// must be equal; a partial overlap is not support.
   static _RepairSupport _repairSupport(
     DisplayRect field,
-    String label,
+    _RankedLabel label,
     List<_CaptionBlock> blocks,
-    FieldTypingConfig config,
   ) {
-    double best = 0;
-    _CaptionRelation? bestRelation;
-    _CaptionBlock? bestBlock;
     for (final _CaptionBlock block in blocks) {
-      final _CaptionRelation relation = _repairRelation(field, block.rect);
-      if (relation == _CaptionRelation.inline ||
-          (relation == _CaptionRelation.above &&
-              _repairGap(field, block.rect) <=
-                  config.labelRepairHeaderReachPt)) {
-        final double similarity =
-            _canonicalRepairText(label) == _canonicalRepairText(block.text)
-            ? 1.0
-            : _repairTokenSimilarity(label, block.text);
-        if (similarity > best) {
-          best = similarity;
-          bestRelation = relation;
-          bestBlock = block;
-        }
+      if (!block.lineIndices.contains(label.observationIndex)) {
+        continue;
       }
-    }
-    if (bestBlock != null &&
-        _canonicalRepairText(label) == _canonicalRepairText(bestBlock.text)) {
+      final _CaptionRelation relation = _repairRelation(field, block.rect);
+      if (relation != _CaptionRelation.inline &&
+          relation != _CaptionRelation.above) {
+        return const _RepairSupport(
+          supported: false,
+          kind: 'none',
+          similarity: 0,
+          relation: null,
+        );
+      }
+      final double similarity =
+          _canonicalRepairText(label.text) == _canonicalRepairText(block.text)
+          ? 1.0
+          : _repairTokenSimilarity(label.text, block.text);
+      if (similarity + 1e-9 >= 1.0) {
+        return _RepairSupport(
+          supported: true,
+          kind: 'exact',
+          similarity: similarity,
+          relation: relation,
+          block: block,
+          gapPt: _repairGap(field, block.rect),
+        );
+      }
       return _RepairSupport(
-        supported: true,
-        kind: 'exact',
-        similarity: best,
-        relation: bestRelation,
+        supported: false,
+        kind: 'none',
+        similarity: similarity,
+        relation: relation,
+        block: block,
+        gapPt: _repairGap(field, block.rect),
       );
     }
-    if (bestBlock != null &&
-        best >= _repairSupportSimilarity &&
-        (_isHeadingLikeText(bestBlock.text) ||
-            _isUnitAnnotation(bestBlock.text))) {
-      return _RepairSupport(
-        supported: true,
-        kind: 'heading',
-        similarity: best,
-        relation: bestRelation,
-      );
-    }
-    return _RepairSupport(
+    return const _RepairSupport(
       supported: false,
       kind: 'none',
-      similarity: best,
-      relation: bestRelation,
+      similarity: 0,
+      relation: null,
     );
   }
 
@@ -3877,6 +3875,60 @@ final class FieldTyping {
         !_isUnitAnnotation(block.text);
   }
 
+  /// Whether [block] is a list item, including a bullet-less OCR row.
+  ///
+  /// A bullet-less item is recognized structurally: at least three short
+  /// same-column blocks stacked with a row pitch of at most 2 line heights.
+  /// A wrapped header is one block (or at most two), so it does not match.
+  static bool _isRepairListLike(
+    _CaptionBlock block,
+    List<_CaptionBlock> blocks,
+    double lineHeightPt,
+  ) {
+    if (_isRepairListBlock(block)) {
+      return true;
+    }
+    final double maxPitch = 2.0 * math.max(1.0, lineHeightPt);
+    int siblings = 0;
+    for (final _CaptionBlock other in blocks) {
+      if (identical(other, block)) {
+        continue;
+      }
+      if (!_hasCaptionLetter(other.text) ||
+          _captionWordCount(other.text) > _repairMaxCaptionWords ||
+          _isValueLikeText(other.text) ||
+          _isRepairProse(other.text)) {
+        continue;
+      }
+      final double overlap = _overlap(
+        block.rect.x,
+        block.rect.x + block.rect.width,
+        other.rect.x,
+        other.rect.x + other.rect.width,
+      );
+      final double narrower = math.min(block.rect.width, other.rect.width);
+      if (narrower <= 0 || overlap < 0.5 * narrower) {
+        continue;
+      }
+      final double ratio =
+          math.max(block.rect.height, other.rect.height) /
+          math.min(block.rect.height, other.rect.height);
+      if (ratio > 1.6) {
+        continue;
+      }
+      final double gap = other.rect.y >= block.rect.y
+          ? other.rect.y - (block.rect.y + block.rect.height)
+          : block.rect.y - (other.rect.y + other.rect.height);
+      if (gap >= -2.0 && gap <= maxPitch) {
+        siblings++;
+        if (siblings >= 2) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   /// Whether [text] is running prose, never a field caption.
   static bool _isRepairProse(String text) {
     final int words = _captionWordCount(text);
@@ -3894,12 +3946,13 @@ final class FieldTyping {
   static bool _isRepairShortCaption(
     _CaptionBlock block,
     double pageWidthPt,
-    FieldTypingConfig config,
+    List<_CaptionBlock> blocks,
+    double lineHeightPt,
   ) {
     return _hasCaptionLetter(block.text) &&
         _captionWordCount(block.text) <= _repairMaxCaptionWords &&
         !_isValueLikeText(block.text) &&
-        !_isRepairListBlock(block) &&
+        !_isRepairListLike(block, blocks, lineHeightPt) &&
         !_isRepairProse(block.text) &&
         !_isRepairGroupHeading(block, pageWidthPt);
   }
@@ -4780,12 +4833,16 @@ final class _RepairSupport {
     required this.kind,
     required this.similarity,
     required this.relation,
+    this.block,
+    this.gapPt,
   });
 
   final bool supported;
   final String kind;
   final double similarity;
   final _CaptionRelation? relation;
+  final _CaptionBlock? block;
+  final double? gapPt;
 }
 
 /// One candidate replacement for a field, before the deterministic sort.
