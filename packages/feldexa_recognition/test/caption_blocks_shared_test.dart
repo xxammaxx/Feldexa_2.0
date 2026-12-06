@@ -57,9 +57,11 @@ void main() {
     final CaptionBlock header = blocks.firstWhere(
       (CaptionBlock block) => block.text.contains('Höhe der (Brutto-)'),
     );
-    expect(header.lineIndices, hasLength(4));
+    expect(header.lineIndices, hasLength(7));
     expect(header.text, contains('Einnahmen bzw.'));
     expect(header.text, contains('künfte'));
+    expect(header.text, contains('Werbungskosten'));
+    expect(header.text, contains('Kinderbetreuungskosten'));
     expect(header.medianLineHeight, greaterThan(0));
   });
 
