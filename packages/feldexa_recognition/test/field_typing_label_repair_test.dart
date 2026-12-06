@@ -9,10 +9,13 @@ library;
 
 import 'package:feldexa_recognition/src/field_typing.dart';
 import 'package:feldexa_recognition/src/form_field_detector.dart';
+import 'package:feldexa_recognition/src/form_field_mask.dart';
 import 'package:feldexa_recognition/src/geometry_detector.dart'
     show DisplayRect;
 import 'package:feldexa_recognition/src/label_observation.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'support/synthetic_form_page.dart';
 
 const double _pageWidthPt = 595.28;
 const double _pageHeightPt = 841.89;
@@ -209,26 +212,47 @@ void main() {
   });
 
   test('test_help_continuation_yields_to_the_shared_column_header', () {
-    final FieldTypingResult result = _assignMany(
-      <FormFieldCandidate>[
-        _field('upper', 290.875, 249.75, 84.125, 28.5),
-        _field('lower', 290.875, 279, 84.125, 28),
-      ],
-      <LabelObservation>[
-        _observation('Hoehe der (Brutto-)', 295.85, 121.93, 68.94, 7.43),
-        _observation('Einnahmen bzw.', 295.85, 131.17, 62.71, 7.43),
-        _observation('der positiven Ein-', 295.85, 140.29, 67.26, 7.43),
-        _observation('kuenfte', 295.85, 149.53, 24.03, 7.43),
-        _observation('(erhoehte Werbungs-', 295.85, 160.93, 71.34, 7.43),
-        _observation('kosten und Kinder-', 295.85, 170.05, 67.26, 7.43),
-        _observation('betreuungskosten', 295.85, 179.29, 63.68, 7.43),
-        _observation('ggf. bitte auf geson-', 295.85, 188.41, 70.86, 7.43),
-        _observation('dertem Blatt)', 295.85, 197.65, 45.85, 7.43),
-        _observation('- in Euro -', 314.33, 222.73, 37.5, 7.43),
-      ],
+    final SyntheticFormPage page =
+        SyntheticFormPage(
+            dpi: 150,
+            background: <int>[196, 157, 86],
+            pageWidthPt: _pageWidthPt,
+            pageHeightPt: _pageHeightPt,
+          )
+          ..fillRectPt(290.875, 249.75, 84.125, 28.5, <int>[255, 255, 255])
+          ..fillRectPt(290.875, 279, 84.125, 28, <int>[255, 255, 255]);
+    final FormFieldMask mask = FormFieldMaskBuilder.build(
+      rgba: page.rgba,
+      widthPx: page.widthPx,
+      heightPx: page.heightPx,
+      pageWidthPt: _pageWidthPt,
+      pageHeightPt: _pageHeightPt,
+      pageIndex: 0,
     );
+    final List<FormFieldCandidate> fields =
+        List<FormFieldCandidate>.of(FormFieldDetector.detect(mask).fields)
+          ..sort(
+            (FormFieldCandidate a, FormFieldCandidate b) =>
+                a.rect.y.compareTo(b.rect.y),
+          );
+    expect(fields, hasLength(2));
+    final FieldTypingResult result = _assignMany(fields, <LabelObservation>[
+      _observation('Höhe der (Brutto-)', 295.85, 121.93, 68.94, 7.43),
+      _observation('Einnahmen bzw.', 295.85, 131.17, 62.71, 7.43),
+      _observation('der', 295.85, 140.38, 11.16, 5.76),
+      _observation('rpositiven Ein-', 306.66, 136.42, 56.15, 14.4),
+      _observation('künfte', 295.85, 149.53, 24.03, 7.43),
+      _observation('(erhöhte Werbungs-', 295.85, 160.93, 71.34, 7.43),
+      _observation('kosten und Kinder-', 295.85, 170.05, 67.26, 7.43),
+      _observation('betreuungskosten', 295.85, 179.29, 63.68, 7.43),
+      _observation('ggf. bitte auf geson-', 295.85, 188.41, 70.86, 7.43),
+      _observation('dertem Blatt)', 295.85, 197.65, 45.85, 7.43),
+    ]);
+    const String header =
+        'Höhe der (Brutto-) Einnahmen bzw. rpositiven Einkünfte '
+        '(erhöhte Werbungskosten und Kinderbetreuungskosten';
     for (final FieldAssignment assignment in result.fields) {
-      expect(assignment.labelText, 'Hoehe der (Brutto-)');
+      expect(assignment.labelText, header);
       expect(assignment.labelRepairReason, isNull);
     }
   });

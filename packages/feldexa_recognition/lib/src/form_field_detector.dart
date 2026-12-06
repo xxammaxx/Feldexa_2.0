@@ -423,8 +423,6 @@ final class FormFieldCandidate {
       surface: FieldSurface.unknown,
     );
   }
-    );
-  }
 
   /// Stable id `f_p<page>_<ordinal>` in deterministic reading order.
   final String id;
