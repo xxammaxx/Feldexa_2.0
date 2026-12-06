@@ -84,6 +84,12 @@ cleanup() {
     kill -TERM "$TEST_PID" 2>/dev/null || true
     wait "$TEST_PID" 2>/dev/null || true
   fi
+  # A Gradle daemon left as a child of the compute-slot wrapper keeps the
+  # heavy lock and the completion notification alive after the test has
+  # finished. Stop it explicitly once the test process is gone.
+  if [[ -x "$APP/android/gradlew" ]]; then
+    ( cd "$APP/android" && ./gradlew --stop >/dev/null 2>&1 || true )
+  fi
   if [[ "$DEVICE_BOUND" -eq 1 ]]; then
     "$ADB" -s "$SERIAL" shell rm -rf "$STAGING" 2>/dev/null || true
     "$ADB" -s "$SERIAL" shell pm clear "$APP_ID" 2>/dev/null || true
@@ -297,7 +303,11 @@ python3 tools/metrics/pdf_vector_boxes.py \
   >"$RUN_DIR/scoring.log" 2>&1
 SCORE_EXIT=$?
 record "SCORING_EXIT:$SCORE_EXIT"
-[[ "$SCORE_EXIT" -eq 0 ]] || fail "the Wohngeld qualification did not PASS (exit $SCORE_EXIT; see $RUN_DIR/scoring.log)"
+QUALIFICATION_STATUS=PASS
+if [[ "$SCORE_EXIT" -ne 0 ]]; then
+  QUALIFICATION_STATUS=FAIL
+  record "LABEL_GATE:FAIL"
+fi
 
 ARTIFACT_SHA="$(sha256sum "$PULLED_PDF" | awk '{print $1}')"
 ARTIFACT_SIZE="$(stat -c %s "$PULLED_PDF")"
@@ -347,14 +357,19 @@ PLACEMENT_EXIT=$?
 record "PLACEMENT_EXIT:$PLACEMENT_EXIT"
 [[ "$PLACEMENT_EXIT" -eq 0 ]] || fail "placement verification failed (see $RUN_DIR/placement.txt)"
 grep -q 'placement_verdict=PROVEN' "$RUN_DIR/placement.txt" || fail "placement verdict is not PROVEN"
+record "PLACEMENT:PROVEN"
 
+EXPORT_TEXT="$(pdftotext -enc UTF-8 "$PULLED_PDF" -)"
 for word in "Müller" "24.12.2025" "1234,56"; do
-  if pdftotext -enc UTF-8 "$PULLED_PDF" - | grep -Fq "$word"; then
+  # Read the full text once: `pdftotext | grep -q` exits early and pipefail
+  # reports SIGPIPE (141) although the value was found.
+  if grep -Fq "$word" <<<"$EXPORT_TEXT"; then
     record "VALUE_PRESENT:$(printf '%s' "$word" | sha256sum | cut -c1-12)"
   else
     fail "the exported PDF does not carry a filled value"
   fi
 done
+record "EXPORT_VALUES:PASS"
 
 cd "$ROOT"
 "$FLUTTER" analyze --no-pub >"$RUN_DIR/analyze.log" 2>&1
@@ -401,6 +416,11 @@ cp "$LOG" "$RUN_DIR/marker-sequence.txt" "$RUN_DIR/wohngeld-run.json" \
 } >"$RUN_DIR/device-binding.txt"
 cp "$RUN_DIR/device-binding.txt" "$EVIDENCE_DIR/" 2>/dev/null || true
 
+if [[ "$QUALIFICATION_STATUS" != "PASS" ]]; then
+  record "RESULT:FAIL_LABEL_GATE"
+  log "T403 DRIVER: FAIL (label gate; test, scoring, export, placement and static checks recorded separately)"
+  exit 1
+fi
 record "RESULT:PASS"
 log "T403 DRIVER: PASS"
 exit 0

@@ -648,6 +648,13 @@ final class FieldTyping {
       effectiveConfig,
       captionBlocks,
     );
+    _shareStackedWritingCaptions(
+      candidates,
+      observations,
+      owned,
+      effectiveConfig,
+      blockByLine,
+    );
     for (int index = 0; index < owned.length; index++) {
       owned[index] = _joinTypographicContinuation(
         owned[index],
@@ -2363,6 +2370,160 @@ final class FieldTyping {
     }
   }
 
+  /// Shares a caption owned by the top row of a vertically contiguous
+  /// writing stack with the stack's other rows.
+  ///
+  /// A writing area printed once above several blank rows (one question, not
+  /// one caption per row) leaves every row below the first unlabelled: the
+  /// shared caption is owned by exactly one candidate. The stack itself is the
+  /// evidence: identical x-band and width, a near-zero row gap, similar row
+  /// height, the caption owned by the top row in the `above` position, and no
+  /// other caption printed in the band between the caption and a row. Only a
+  /// single printed caption line is shared; a multi-line column header stays
+  /// with the table-column rule.
+  static void _shareStackedWritingCaptions(
+    List<FormFieldCandidate> candidates,
+    List<LabelObservation> observations,
+    List<_RankedLabel?> owned,
+    FieldTypingConfig config,
+    Map<int, _CaptionBlock> blockByLine,
+  ) {
+    for (int head = 0; head < candidates.length; head++) {
+      final _RankedLabel? caption = owned[head];
+      if (caption == null ||
+          caption.position != FieldLabelPosition.above ||
+          candidates[head].kind == FormFieldKind.checkbox) {
+        continue;
+      }
+      final _CaptionBlock? block = blockByLine[caption.observationIndex];
+      final String text = caption.text.trim();
+      if (block == null ||
+          block.lineIndices.length != 1 ||
+          !_hasCaptionLetter(text) ||
+          _isValueLikeText(text) ||
+          _isUnitAnnotation(text) ||
+          _isBareDateMask(text)) {
+        continue;
+      }
+      final DisplayRect captionRect = caption.rect;
+      final double captionBottom = captionRect.y + captionRect.height;
+      if (candidates[head].rect.y - captionBottom >
+          _stackCaptionMaxGapPt + 1e-9) {
+        continue;
+      }
+      final List<int> members = <int>[head];
+      int current = head;
+      while (true) {
+        int? next;
+        double? nextGap;
+        for (int index = 0; index < candidates.length; index++) {
+          if (members.contains(index) ||
+              owned[index] != null ||
+              candidates[index].kind == FormFieldKind.checkbox) {
+            continue;
+          }
+          final DisplayRect previous = candidates[current].rect;
+          final DisplayRect candidate = candidates[index].rect;
+          final double gap = candidate.y - (previous.y + previous.height);
+          if (candidate.y <= previous.y ||
+              gap < -_stackRowGapTolerancePt - 1e-9 ||
+              gap > _stackRowGapTolerancePt + 1e-9) {
+            continue;
+          }
+          if ((candidate.x - previous.x).abs() > config.rowTolerancePt + 1e-9 ||
+              (candidate.width - previous.width).abs() >
+                  config.rowTolerancePt + 1e-9) {
+            continue;
+          }
+          final double taller = math.max(candidate.height, previous.height);
+          final double shorter = math.min(candidate.height, previous.height);
+          if (shorter <= 0 || taller / shorter > _stackMaxHeightRatio + 1e-9) {
+            continue;
+          }
+          if (nextGap == null || gap < nextGap) {
+            next = index;
+            nextGap = gap;
+          }
+        }
+        if (next == null) {
+          break;
+        }
+        // A printed caption between the shared caption and this row starts a
+        // new label region; the stack ends before it.
+        if (_hasCaptionInColumnBand(
+          observations,
+          captionBottom,
+          candidates[next].rect.y,
+          candidates[next].rect,
+          config,
+        )) {
+          break;
+        }
+        members.add(next);
+        current = next;
+      }
+      if (members.length < 2) {
+        continue;
+      }
+      for (final int index in members.skip(1)) {
+        final DisplayRect field = candidates[index].rect;
+        owned[index] = _RankedLabel(
+          observationIndex: caption.observationIndex,
+          text: caption.text,
+          anchorText: caption.anchorText,
+          rect: captionRect,
+          confidence: caption.confidence,
+          position: FieldLabelPosition.above,
+          gapPt: field.y - captionBottom,
+          score: caption.score,
+        );
+      }
+    }
+  }
+
+  /// Whether a printed caption sits in [band] between [top] and [bottom].
+  static bool _hasCaptionInColumnBand(
+    List<LabelObservation> observations,
+    double top,
+    double bottom,
+    DisplayRect band,
+    FieldTypingConfig config,
+  ) {
+    for (final LabelObservation observation in observations) {
+      final DisplayRect rect = observation.rect;
+      if (rect.y < top - 0.5 || rect.y + rect.height > bottom + 0.5) {
+        continue;
+      }
+      final String text = observation.text.trim();
+      if (!_hasCaptionLetter(text) ||
+          _isValueLikeText(text) ||
+          _isUnitAnnotation(text) ||
+          _isBareDateMask(text)) {
+        continue;
+      }
+      final double overlap = _overlap(
+        rect.x,
+        rect.x + rect.width,
+        band.x,
+        band.x + band.width,
+      );
+      if (overlap + 1e-9 >=
+          config.columnOverlapFraction * math.min(rect.width, band.width)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /// Maximum caption-to-first-row gap of a shared writing stack.
+  static const double _stackCaptionMaxGapPt = 40;
+
+  /// Maximum vertical gap (or overlap) between two rows of one stack.
+  static const double _stackRowGapTolerancePt = 1.5;
+
+  /// Maximum row-height ratio inside one writing stack.
+  static const double _stackMaxHeightRatio = 1.5;
+
   /// The block line nearest above [field] that no closer cell has claimed.
   ///
   /// The reference anchor is the bottom line of a block, but a stacked table
@@ -2519,6 +2680,59 @@ final class FieldTyping {
     return false;
   }
 
+  /// Splits a caption heading off a block that continues as help prose.
+  ///
+  /// A printed column header can share a paragraph with an instruction that
+  /// wraps below it. The instruction lines are not a header, but the heading
+  /// line above them still is. When a block chains into a help segment, the
+  /// leading heading-like lines become their own caption block so the help
+  /// continuation can keep yielding to the header without absorbing it.
+  static List<List<_BlockLine>> _splitLeadingHeadingFromHelpChain(
+    List<_BlockLine> chain,
+    List<LabelObservation> observations,
+    FieldTypingConfig config,
+  ) {
+    if (chain.length < 2) {
+      return <List<_BlockLine>>[chain];
+    }
+    int? headIndex;
+    for (int index = 1; index < chain.length; index++) {
+      headIndex = _helpContinuationHead(
+        chain[index].index,
+        observations,
+        config,
+      );
+      if (headIndex != null) {
+        break;
+      }
+    }
+    if (headIndex == null) {
+      return <List<_BlockLine>>[chain];
+    }
+    int headPosition = -1;
+    for (int index = 0; index < chain.length; index++) {
+      if (chain[index].index == headIndex) {
+        headPosition = index;
+        break;
+      }
+    }
+    if (headPosition <= 0) {
+      return <List<_BlockLine>>[chain];
+    }
+    int headingEnd = 0;
+    while (headingEnd < headPosition &&
+        _isHeadingLikeText(chain[headingEnd].text)) {
+      headingEnd++;
+    }
+    if (headingEnd == 0) {
+      return <List<_BlockLine>>[chain];
+    }
+    return <List<_BlockLine>>[
+      chain.sublist(0, headingEnd),
+      chain.sublist(headingEnd),
+    ];
+  }
+
   /// Whether a block is a wrapped help/instruction chain, not a label block.
   ///
   /// Any lowercase line of the block that continues a hyphen-ended line and
@@ -2567,6 +2781,7 @@ final class FieldTyping {
           index: index,
           text: text,
           rect: observation.rect,
+          flowRect: _flowRect(observation),
           confidence: observation.ocrConfidence,
         ),
       );
@@ -2582,11 +2797,11 @@ final class FieldTyping {
           continue;
         }
         final _ChainChoice choice = _ChainChoice(
-          gap: line.rect.y - (last.rect.y + last.rect.height),
-          overlap: -_blockOverlapRatio(last.rect, line.rect),
-          bottom: last.rect.y + last.rect.height,
+          gap: line.flowRect.y - (last.flowRect.y + last.flowRect.height),
+          overlap: -_blockOverlapRatio(last.flowRect, line.flowRect),
+          bottom: last.flowRect.y + last.flowRect.height,
           text: last.text,
-          x: last.rect.x,
+          x: last.flowRect.x,
         );
         if (bestChoice == null || choice.compareTo(bestChoice) < 0) {
           bestChoice = choice;
@@ -2599,6 +2814,15 @@ final class FieldTyping {
         chains[bestChain].add(line);
       }
     }
+    final List<List<_BlockLine>> captionChains = <List<_BlockLine>>[];
+    for (final List<_BlockLine> chain in chains) {
+      captionChains.addAll(
+        _splitLeadingHeadingFromHelpChain(chain, observations, config),
+      );
+    }
+    chains
+      ..clear()
+      ..addAll(captionChains);
     chains.sort((List<_BlockLine> first, List<_BlockLine> second) {
       final int byY = first.first.rect.y.compareTo(second.first.rect.y);
       if (byY != 0) {
@@ -2613,6 +2837,41 @@ final class FieldTyping {
     return <_CaptionBlock>[
       for (final List<_BlockLine> chain in chains) _makeCaptionBlock(chain),
     ];
+  }
+
+  /// The word-union rectangle when a line box is inflated by an OCR merge.
+  ///
+  /// A normal line keeps its own rectangle. When the word boxes are much
+  /// shorter than the line box, the words describe the printed line and the
+  /// line box includes a neighbouring row; the union of the words is the
+  /// flow rectangle. No text is changed.
+  static DisplayRect _flowRect(LabelObservation observation) {
+    final DisplayRect rect = observation.rect;
+    if (observation.words.length < 2) {
+      return rect;
+    }
+    double x0 = observation.words.first.rect.x;
+    double y0 = observation.words.first.rect.y;
+    double x1 = x0 + observation.words.first.rect.width;
+    double y1 = y0 + observation.words.first.rect.height;
+    final List<double> heights = <double>[];
+    for (final LabelWord word in observation.words) {
+      final DisplayRect r = word.rect;
+      x0 = math.min(x0, r.x);
+      y0 = math.min(y0, r.y);
+      x1 = math.max(x1, r.x + r.width);
+      y1 = math.max(y1, r.y + r.height);
+      heights.add(r.height);
+    }
+    heights.sort();
+    final double medianWordHeight = heights[heights.length ~/ 2];
+    final double unionHeight = y1 - y0;
+    if (medianWordHeight <= 0 ||
+        unionHeight > rect.height * 1.35 ||
+        unionHeight >= rect.height * 0.85) {
+      return rect;
+    }
+    return DisplayRect(x: x0, y: y0, width: x1 - x0, height: unionHeight);
   }
 
   static int _compareBlockLines(_BlockLine first, _BlockLine second) {
@@ -2666,7 +2925,7 @@ final class FieldTyping {
     if (top.isEmpty || bottom.isEmpty) {
       return false;
     }
-    if (_endsWithDash(top) || _startsLowercase(bottom)) {
+    if (_continuesWithDash(top) || _startsLowercase(bottom)) {
       return true;
     }
     final String first = bottom.substring(0, 1);
@@ -2686,15 +2945,15 @@ final class FieldTyping {
   }
 
   static _CaptionBlock _makeCaptionBlock(List<_BlockLine> chain) {
-    double x0 = chain.first.rect.x;
-    double y0 = chain.first.rect.y;
-    double x1 = chain.first.rect.x + chain.first.rect.width;
-    double y1 = chain.first.rect.y + chain.first.rect.height;
+    double x0 = chain.first.flowRect.x;
+    double y0 = chain.first.flowRect.y;
+    double x1 = chain.first.flowRect.x + chain.first.flowRect.width;
+    double y1 = chain.first.flowRect.y + chain.first.flowRect.height;
     for (final _BlockLine line in chain.skip(1)) {
-      x0 = math.min(x0, line.rect.x);
-      y0 = math.min(y0, line.rect.y);
-      x1 = math.max(x1, line.rect.x + line.rect.width);
-      y1 = math.max(y1, line.rect.y + line.rect.height);
+      x0 = math.min(x0, line.flowRect.x);
+      y0 = math.min(y0, line.flowRect.y);
+      x1 = math.max(x1, line.flowRect.x + line.flowRect.width);
+      y1 = math.max(y1, line.flowRect.y + line.flowRect.height);
     }
     return _CaptionBlock(
       lineIndices: <int>[for (final _BlockLine line in chain) line.index],
@@ -2718,14 +2977,15 @@ final class FieldTyping {
     if (_isValueLikeText(upper.text) || _isValueLikeText(lower.text)) {
       return false;
     }
-    final double upperHeight = math.max(1.0, upper.rect.height);
-    final double lowerHeight = math.max(1.0, lower.rect.height);
+    final double upperHeight = math.max(1.0, upper.flowRect.height);
+    final double lowerHeight = math.max(1.0, lower.flowRect.height);
     final double ratio =
         math.max(upperHeight, lowerHeight) / math.min(upperHeight, lowerHeight);
     if (ratio > _captionMaxHeightRatio) {
       return false;
     }
-    final double gap = lower.rect.y - (upper.rect.y + upper.rect.height);
+    final double gap =
+        lower.flowRect.y - (upper.flowRect.y + upper.flowRect.height);
     if (gap < _captionMinGapPt) {
       return false;
     }
@@ -2736,7 +2996,7 @@ final class FieldTyping {
         )) {
       return false;
     }
-    if (!_horizontallyContinuous(upper.rect, lower.rect)) {
+    if (!_horizontallyContinuous(upper.flowRect, lower.flowRect)) {
       return false;
     }
     if (_strongCaptionContinuation(upper, lower)) {
@@ -2763,10 +3023,20 @@ final class FieldTyping {
         return true;
       }
     }
+    if (top.endsWith('.')) {
+      // A short final token ending in a period is an abbreviation
+      // (`bzw.`, `ggf.`, `ca.`), not a sentence end; a lowercase
+      // continuation belongs to the same printed caption.
+      final List<String> tokens = top.split(RegExp(r'\s+'));
+      final String last = tokens.last.toLowerCase();
+      if (last.length <= 4 && _startsLowercase(bottom)) {
+        return true;
+      }
+    }
     if (top.endsWith('.') || top.endsWith('?') || top.endsWith('!')) {
       return false;
     }
-    if (top.endsWith(_softHyphen) || _endsWithDash(top)) {
+    if (top.endsWith(_softHyphen) || _continuesWithDash(top)) {
       return true;
     }
     if (top.endsWith(',') ||
@@ -2909,6 +3179,7 @@ final class FieldTyping {
     return !stripped.endsWith('.') && !stripped.endsWith(';');
   }
 
+  /// Whether [text] ends in a printed word-break hyphen.
   static bool _endsWithDash(String text) {
     final String trimmed = text.trimRight();
     if (trimmed.isEmpty) {
@@ -2921,6 +3192,18 @@ final class FieldTyping {
         last == 0x2012 ||
         last == 0x2013 ||
         last == 0x2014;
+  }
+
+  /// Whether a hyphenated word continues after closing punctuation.
+  ///
+  /// `Höhe der (Brutto-)` continues on the next line even though the line ends
+  /// in `)`. This is used only for chain eligibility, never for text joining.
+  static bool _continuesWithDash(String text) {
+    final String trimmed = text
+        .trimRight()
+        .replaceFirst(RegExp(r'[)\]}>»”]+$'), '')
+        .trimRight();
+    return _endsWithDash(trimmed);
   }
 
   static bool _isValueLikeText(String text) {
@@ -3992,12 +4275,24 @@ final class _BlockLine {
     required this.index,
     required this.text,
     required this.rect,
+    required this.flowRect,
     required this.confidence,
   });
 
   final int index;
   final String text;
+
+  /// The line rectangle used for display and ownership.
   final DisplayRect rect;
+
+  /// The word-union rectangle used only for caption-chain flow.
+  ///
+  /// ML Kit occasionally returns one line box inflated across a neighbouring
+  /// row while its word boxes are normal. The inflated height breaks the
+  /// caption chain and splits a stacked table header. The word union restores
+  /// the printed line's own flow without changing the emitted label geometry.
+  final DisplayRect flowRect;
+
   final double confidence;
 }
 

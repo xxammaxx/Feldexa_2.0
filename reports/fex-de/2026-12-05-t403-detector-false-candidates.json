@@ -1,0 +1,190 @@
+{
+ "schemaVersion": 1,
+ "task": "FEX-DE-DETECTOR-FALSE-CANDIDATES",
+ "date": "2026-12-05",
+ "branch": "fex-de-textmissing",
+ "baseCommit": "c68b613",
+ "headCommit": "pending (this commit)",
+ "method": {
+  "lab": "production FormFieldMask/Detector via tools/research/info_loss/bridge/mask_bridge.dart on 200 dpi page rasters; PDF text layer/vector/structure for reference; v3 GT for evaluation only",
+  "rule": "non-checkbox structural candidate with aspect < 0.90, fillRatio < 0.99, interior inkFraction > 0.02, area < 3000 pt2, and surface not gridCell/bottomCaption/native is printed matter; checkboxes and native PDF fields are never filtered",
+  "noHardcoding": "no Unicode code point, page position, margin-only rule, form id or fixture constant"
+ },
+ "t403": {
+  "candidates": 365,
+  "targetInvalid": 37,
+  "rejected": 37,
+  "extraRejected": 0,
+  "trueTextFieldsRejected": 0,
+  "checkboxesRejected": 0
+ },
+ "crossForm": {
+  "bafoeg_formblatt_1": {
+   "candidates": 88,
+   "rejected": 2,
+   "matchedGenuineFields": 43,
+   "genuineRejected": 0,
+   "rejectedKind": "printed logo/text fragment and arrow glyph (unmatched to AcroForm GT)"
+  },
+  "buergergeld_hauptantrag": {
+   "candidates": 97,
+   "rejected": 0,
+   "matchedGenuineFields": 85,
+   "genuineRejected": 0
+  },
+  "genuineTextBoxStats": {
+   "t403_minWidthPt": 39.25,
+   "t403_minAspect": 1.047,
+   "bafoeg_minWidthPt": 25.8,
+   "bafoeg_minAspect": 1.83,
+   "buergergeld_minWidthPt": 75.0,
+   "buergergeld_minAspect": 4.17
+  }
+ },
+ "e2e": {
+  "runDir": "reports/t403/run-20261205-textmissing-product",
+  "device": "emulator-5554 T025_Pixel7_API35_KVM_20261115 API 35",
+  "suggestions": 323,
+  "labeled": 311,
+  "matched": 258,
+  "mismatched": 53,
+  "accuracy": 0.8295819935691319,
+  "coverage": 0.9628482972136223,
+  "checkboxes": {
+   "groundTruth": 202,
+   "tp": 202,
+   "fn": 0,
+   "fp": 0,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "typeCounts": {
+   "checkbox": 202,
+   "multiline": 61,
+   "text": 41,
+   "date": 11,
+   "number": 5,
+   "signature": 3
+  },
+  "cer": 0.01386748844375963,
+  "before": {
+   "suggestions": 361,
+   "labeled": 310,
+   "matched": 256,
+   "mismatched": 54,
+   "accuracy": 0.8258064516129032,
+   "coverage": 0.8587257617728532
+  },
+  "delta": {
+   "suggestions": -38,
+   "labeled": 1,
+   "matched": 2,
+   "mismatched": -1,
+   "accuracyPp": 0.3775,
+   "coveragePp": 10.4122
+  },
+  "removedAllV3NonFields": true,
+  "note": "38 removed = 36 clipboard glyph counters + 1 rotated stamp + 1 further v3 glyph-or-icon (s_p2_0033, previously a wrong label). The writing-stack rule contributes +2 matched labels (page-5 rows p05-text-007/009)."
+ },
+ "hypothesisReconciliation": {
+  "hypothesized": {
+   "candidates": 324,
+   "labeled": 312,
+   "matched": 258,
+   "coverage": 0.963,
+   "accuracy": 0.8269
+  },
+  "actual": {
+   "candidates": 323,
+   "labeled": 311,
+   "matched": 258,
+   "coverage": 0.96285,
+   "accuracy": 0.82958
+  },
+  "reason": "The detector rule also removed the small printed instruction glyph s_p2_0033 (v3 glyph-or-icon), which carried a wrong label; removing it raises accuracy and lowers the labeled count by one."
+ },
+ "residualRisk": [
+  "A genuinely rotated, preprinted field with aspect < 0.9, interior ink and no gridCell/bottomCaption surface would be filtered. Native PDF fields are exempt; a framed table cell is exempt. Monitor corpus holdout families.",
+  "The 0.90 aspect / 0.99 fill / 0.02 ink bounds are calibrated norms; any tightening could reject printed date masks in narrow fields."
+ ],
+ "review": {
+  "status": "PASS",
+  "reviewer": "child agent fex-det-review (DeepSeek V4 Flash)",
+  "evidence": "independently reproduced 24/24 Dart target tests and 8/8 Python tests; RED on base c68b613; 38 removed IDs all in v3 nonfields; scorer/GT untouched; E2E numbers match",
+  "findings": [
+   "Medium: residual risk for a genuine narrow rotated/preprinted field on a non-framed surface (documented; not observed; holdout unproven)",
+   "Medium: cross-form lab evidence not reproducible from the commit (fixed: tools/research/recognition_optimizer/tools/false_candidate_lab.py drives the production bridge and evaluator)",
+   "Low: native/gridCell/bottomCaption exemptions not covered in Dart tests (native test added)",
+   "Low: stacked rule could chain to an unowned row above head (fixed: forward-only row gap)",
+   "Low: no intervening-caption band test (code-only path; accepted)"
+  ]
+ },
+ "tests": {
+  "python": "tests/test_false_candidates.py 8/8",
+  "dart_filter": "printed_graphic_filter_test.dart 4/4",
+  "detector": "form_field_detector/mask/geometry 45/45",
+  "recognitionFull": "637/637"
+ },
+ "graphIsolation": {
+  "source": "recognition_optimizer.assignment.global_solver on PDF text layer; v3 primary labels for the 117 covered true fields; same fields/observations in both arms",
+  "A_current_geometry": {
+   "fields": 361,
+   "true_assigned": 111,
+   "true_correct": 64,
+   "false_claims": 8
+  },
+  "B_cleaned_geometry": {
+   "fields": 323,
+   "true_assigned": 111,
+   "true_correct": 64,
+   "false_claims": 0
+  },
+  "conclusion": "The 38 false candidates took 8 labels but did not reduce true-field assignment or primary correctness. Cleaning removes 8 false claims with no true-label change. The graph solver shows no quality gain over production FieldTyping on this form (64/111 v3 primary, no default activation)."
+ },
+ "reproducibleLab": "tools/research/recognition_optimizer/tools/false_candidate_lab.py (rasterize -> production mask/detector via info-loss bridge -> rule -> optional GT match); the bridge keeps raw candidates when MASK_BRIDGE_KEEP_PRINTED_GRAPHICS=1",
+ "v3Metrics": {
+  "source": "official field_metrics parity (recognition_optimizer.benchmark.metrics) on field-gt-v3.json / field-gt-v3-noncheckbox.json",
+  "fullForm": {
+   "before": {
+    "matched": 317,
+    "predictions": 361,
+    "falseCandidates": 44,
+    "fieldPrecision": 0.878116,
+    "fieldRecall": 0.81701,
+    "labelAccuracy": 0.690852,
+    "labelCoverage": 0.955836,
+    "e2eRecall": 0.564433,
+    "fullyCorrect": 184,
+    "typeAccuracy": 0.776025
+   },
+   "after": {
+    "matched": 317,
+    "predictions": 323,
+    "falseCandidates": 6,
+    "fieldPrecision": 0.981424,
+    "fieldRecall": 0.81701,
+    "labelAccuracy": 0.697161,
+    "labelCoverage": 0.962145,
+    "e2eRecall": 0.569588,
+    "fullyCorrect": 186,
+    "typeAccuracy": 0.776025
+   }
+  },
+  "nonCheckbox": {
+   "before": {
+    "matched": 115,
+    "labelAccuracy": 0.486957,
+    "labelCoverage": 0.956522,
+    "e2eRecall": 0.301075,
+    "fullyCorrect": 21
+   },
+   "after": {
+    "matched": 115,
+    "labelAccuracy": 0.504348,
+    "labelCoverage": 0.973913,
+    "e2eRecall": 0.311828,
+    "fullyCorrect": 23
+   }
+  }
+ }
+}

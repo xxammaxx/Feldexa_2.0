@@ -1,0 +1,172 @@
+{
+ "schemaVersion": 1,
+ "task": "FEX-DE-RECALL-RECONSTRUCTION",
+ "date": "2026-12-06",
+ "branch": "fex-de-textmissing",
+ "baseCommit": "c68b613",
+ "head": "pending (this commit)",
+ "validatedStartingState": {
+  "source": "reports/fex-de/2026-12-05-t403-detector-false-candidates.{md,json}; run-20261205-textmissing-product; v3 artifact 2026-12-05-t403-gt-full-v3",
+  "fieldPrecision": 0.981424,
+  "fieldRecall": 0.81701,
+  "fieldF1": 0.891702,
+  "falseCandidates": 6,
+  "labelAccuracyV2": 0.829582,
+  "labelCoverageV2": 0.962848,
+  "labelAccuracyV3Full": 0.697161,
+  "labelCoverageV3Full": 0.962145,
+  "nonCheckboxLabelAccuracy": 0.504348,
+  "fullyCorrect": 186,
+  "typeAccuracy": 0.776025,
+  "recognitionTests": "638/638",
+  "targetedTests": "25/25",
+  "review": "PASS"
+ },
+ "falseNegatives": {
+  "count": 71,
+  "types": {
+   "text": 33,
+   "number": 24,
+   "date": 7,
+   "multiline": 7
+  },
+  "containerSource": {
+   "enclosing-cell": 69,
+   "enclosing-cell-open-l": 1,
+   "enclosing-cell-open-r": 1
+  },
+  "tableContext": {
+   "table-cell": 60,
+   "unresolved": 11
+  },
+  "containerSides": {
+   "LRTB": 69,
+   "RTB": 1,
+   "LTB": 1
+  },
+  "cause": {
+   "inCellCaption": 67,
+   "blankCell": 4
+  },
+  "nearMiss": "69 of 71 have zero IoU with any production prediction; 2 are only contained by a prediction. The cells are not segmenting into writable bands at all.",
+  "rootCause": "A printed caption inside the framed cell splits/rejects the white interior; the large-field text filter rejects the whole cell. The writable band below the caption is never emitted."
+ },
+ "labMethod": {
+  "prototype": "recognition_optimizer.geometry.raster (existing research prototype): ruled table cells, blank writing band below an in-cell caption, multiline areas",
+  "gates": "table_cell blank-band height / cell height >= 0.55; multiline >= 0.50; drop candidates overlapping a production prediction at IoU >= 0.5",
+  "driver": "tools/research/recognition_optimizer/tools/table_recall_lab.py (reproducible; host-local PDF/GT/run; no product or scorer change)",
+  "status": "lab only; no product activation"
+ },
+ "fusion": {
+  "production": {
+   "predictions": 323,
+   "tp": 317,
+   "fp": 6
+  },
+  "reconstruction": {
+   "additions": 40,
+   "matched": 36,
+   "false": 4,
+   "recoveredFn": 36,
+   "surfaces": {
+    "table_cell": 32,
+    "multiline": 8
+   }
+  },
+  "fused": {
+   "predictions": 363,
+   "tp": 353,
+   "fp": 10,
+   "recall": 0.909794,
+   "precision": 0.972452,
+   "f1": 0.94008
+  },
+  "delta": {
+   "recallPp": 9.2784,
+   "precisionPp": -0.8972,
+   "f1Pp": 4.8378,
+   "recoveredFn": 36
+  }
+ },
+ "graphDiagnostic": {
+  "normalizer": "canonical_text (lab diagnostic only; never mixed with the official metric)",
+  "base": {
+   "assigned": 309,
+   "correct": 259,
+   "precision": 0.838188
+  },
+  "fused": {
+   "assigned": 345,
+   "correct": 291,
+   "precision": 0.843478
+  },
+  "delta": {
+   "correct": 32,
+   "assigned": 36,
+   "precisionPp": 0.529
+  }
+ },
+ "falseAdditions": [
+  {
+   "page": 1,
+   "surface": "multiline",
+   "rect": {
+    "x": 362.52,
+    "y": 141.84,
+    "width": 182.52,
+    "height": 84.24
+   },
+   "blankRatio": 0.863
+  },
+  {
+   "page": 4,
+   "surface": "table_cell",
+   "rect": {
+    "x": 59.76,
+    "y": 130.68,
+    "width": 93.24,
+    "height": 116.28
+   },
+   "blankRatio": 0.748
+  },
+  {
+   "page": 6,
+   "surface": "table_cell",
+   "rect": {
+    "x": 469.44,
+    "y": 666.72,
+    "width": 74.16,
+    "height": 11.52
+   },
+   "blankRatio": 0.552
+  },
+  {
+   "page": 6,
+   "surface": "table_cell",
+   "rect": {
+    "x": 469.44,
+    "y": 709.2,
+    "width": 74.16,
+    "height": 11.52
+   },
+   "blankRatio": 0.561
+  }
+ ],
+ "risks": [
+  "36 recovered fields need labels; the graph diagnostic shows 32 additional correct primary labels and 13 wrong claims (9 spurious + 4 wrong labels), so text-role gating is the next constraint.",
+  "The prototype uses PDF text-layer words. Production scans supply OCR words; the caption/band logic is word-source agnostic, but an OCR-word trial is required before porting.",
+  "The 4 false additions are large blank areas/strips; a text-role gate must reject blanks with no caption evidence.",
+  "A product port needs a post-OCR reconstruction stage (or a detect-stage cell split) with explicit evidence; it cannot be added inside FieldTyping without breaking the inventory invariant."
+ ],
+ "portPlan": [
+  "1. Port the blank-band reconstruction as an explicit evidence stage in the Python lab with OCR-control words (not the PDF text layer) and measure the same fusion on the T403 emulator run.",
+  "2. Add text-role gating (caption vs header/instruction/unit) to reduce the 4 false additions and the 4 wrong labels.",
+  "3. Design the product stage: reconstruct after OCR, then add candidates to the frozen inventory with evidence before typing/assembly; independent review required.",
+  "4. Run cross-form development families (Bafoeg, Buergergeld) before any product activation.",
+  "5. Keep the graph solver off by default; compare it only as a diagnostic."
+ ],
+ "noChanges": [
+  "no product code changed in this step",
+  "no scorer or GT changed"
+ ]
+}

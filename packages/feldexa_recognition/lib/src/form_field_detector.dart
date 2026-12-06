@@ -139,6 +139,11 @@ final class FormFieldDetectorConfig {
     this.nestedContainment = 0.8,
     this.readingOrderRowTolerancePt = 0.5,
     this.uncertaintyConfidence = 0.5,
+    this.rejectPrintedGraphicCandidates = true,
+    this.printedGraphicMaxAspect = 0.90,
+    this.printedGraphicMaxFillRatio = 0.99,
+    this.printedGraphicMinInkFraction = 0.02,
+    this.printedGraphicMaxAreaPt2 = 3000,
   }) : assert(printMarginPt >= 0),
        assert(minFieldSidePt > 0),
        assert(minCheckboxSidePt > 0),
@@ -162,7 +167,15 @@ final class FormFieldDetectorConfig {
        assert(overlapIou > 0 && overlapIou <= 1),
        assert(nestedContainment > 0 && nestedContainment <= 1),
        assert(readingOrderRowTolerancePt > 0),
-       assert(uncertaintyConfidence >= 0 && uncertaintyConfidence <= 1);
+       assert(uncertaintyConfidence >= 0 && uncertaintyConfidence <= 1),
+       assert(printedGraphicMaxAspect > 0 && printedGraphicMaxAspect <= 1),
+       assert(
+         printedGraphicMaxFillRatio > 0 && printedGraphicMaxFillRatio <= 1,
+       ),
+       assert(
+         printedGraphicMinInkFraction >= 0 && printedGraphicMinInkFraction <= 1,
+       ),
+       assert(printedGraphicMaxAreaPt2 > 0);
 
   /// Page-edge band inside which an area wholly contained is print margin.
   final double printMarginPt;
@@ -294,6 +307,29 @@ final class FormFieldDetectorConfig {
 
   /// Confidence below which a candidate is flagged uncertain.
   final double uncertaintyConfidence;
+
+  /// Whether a component that is printed matter, not a fillable area, is
+  /// dropped before the inventory is frozen.
+  ///
+  /// The rule is evidence-only: a non-checkbox component that is taller than
+  /// wide, carries interior printed ink, is not almost completely white, is
+  /// small, and is not a framed table/caption area is a printed symbol,
+  /// pictogram counter, margin mark or stamp. It never uses a code point, a
+  /// page position, a form id or a fixture constant. Checkbox-shaped
+  /// components and native PDF fields are never dropped.
+  final bool rejectPrintedGraphicCandidates;
+
+  /// Largest width/height ratio of a printed-graphic candidate.
+  final double printedGraphicMaxAspect;
+
+  /// Largest white fill ratio of a printed-graphic candidate.
+  final double printedGraphicMaxFillRatio;
+
+  /// Smallest interior ink fraction of a printed-graphic candidate.
+  final double printedGraphicMinInkFraction;
+
+  /// Largest area of a printed-graphic candidate, in square points.
+  final double printedGraphicMaxAreaPt2;
 
   /// The production configuration.
   static const FormFieldDetectorConfig production = FormFieldDetectorConfig();
@@ -873,6 +909,11 @@ final class FormFieldDetector {
       }
       nativeOrder++;
     }
+    if (config.rejectPrintedGraphicCandidates) {
+      survivors.removeWhere(
+        (_Measurement measurement) => _isPrintedGraphic(measurement, config),
+      );
+    }
     survivors.sort((_Measurement a, _Measurement b) {
       return _compareMeasurements(a, b, config);
     });
@@ -982,6 +1023,49 @@ final class FormFieldDetector {
         rect.y + rect.height > pageHeightPt + epsilon) {
       throw ArgumentError('native PDF field rect must be inside the page');
     }
+  }
+
+  /// Whether [measurement] is printed matter rather than a fillable area.
+  ///
+  /// Calibrated on the T403 production inventory and cross-checked against
+  /// Bafoeg/Buergergeld native widgets: every genuine non-checkbox field is
+  /// wider than tall, and an empty field is almost pure white. Printed symbol
+  /// counters and rotated stamps are narrow, carry printed ink and are not
+  /// pure white. Framed table cells and caption bands are preserved because a
+  /// printed date/number mask may sit inside them; checkboxes and native PDF
+  /// fields are never filtered.
+  static bool _isPrintedGraphic(
+    _Measurement measurement,
+    FormFieldDetectorConfig config,
+  ) {
+    if (measurement.kind == FormFieldKind.checkbox) {
+      return false;
+    }
+    if (measurement.evidence == FormFieldCandidateEvidence.native) {
+      return false;
+    }
+    switch (measurement.surface) {
+      case FieldSurface.gridCell:
+      case FieldSurface.bottomCaption:
+      case FieldSurface.native:
+        return false;
+      case FieldSurface.photometric:
+      case FieldSurface.hole:
+      case FieldSurface.underlineBand:
+      case FieldSurface.whitespaceBand:
+      case FieldSurface.openFrame:
+      case FieldSurface.unknown:
+        break;
+    }
+    if (measurement.widthPt <= 0 || measurement.heightPt <= 0) {
+      return false;
+    }
+    final double aspect = measurement.widthPt / measurement.heightPt;
+    return aspect < config.printedGraphicMaxAspect &&
+        measurement.fillRatio < config.printedGraphicMaxFillRatio &&
+        measurement.inkFraction > config.printedGraphicMinInkFraction &&
+        measurement.widthPt * measurement.heightPt <
+            config.printedGraphicMaxAreaPt2;
   }
 
   static _Measurement _nativeMeasurement(
