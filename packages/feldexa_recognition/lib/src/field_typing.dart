@@ -268,6 +268,8 @@ final class FieldTypingConfig {
     this.maxSameRowRightLabelGapPt = double.infinity,
     this.minLabelHeightPt = 0,
     this.maxLabelHeightPt = double.infinity,
+    this.labelRepairEnabled = false,
+    this.labelRepairHeaderReachPt = 140.0,
   }) : assert(minLabelConfidence >= 0 && minLabelConfidence <= 1),
        assert(maxGapHeightFactor > 0),
        assert(rowOverlapFraction > 0 && rowOverlapFraction <= 1),
@@ -280,7 +282,8 @@ final class FieldTypingConfig {
        assert(maxSameRowLabelGapPt >= 0),
        assert(maxSameRowRightLabelGapPt >= 0),
        assert(minLabelHeightPt >= 0),
-       assert(maxLabelHeightPt >= minLabelHeightPt);
+       assert(maxLabelHeightPt >= minLabelHeightPt),
+       assert(labelRepairHeaderReachPt >= 0);
 
   /// Minimum OCR confidence for a label observation to be credible.
   final double minLabelConfidence;
@@ -341,6 +344,21 @@ final class FieldTypingConfig {
   /// a field caption.
   final double maxLabelHeightPt;
 
+  /// Whether the multiline label repair pass runs.
+  ///
+  /// Off by default: the pass replaces an already-owned caption only when the
+  /// current label is unsupported or a distant row heading, and its production
+  /// behaviour is enabled after the emulator parity check. Rollback is this
+  /// flag, not a data migration.
+  final bool labelRepairEnabled;
+
+  /// Largest vertical reach of a column header above a multiline field.
+  ///
+  /// The default is the lab calibration (140 pt at the document body line).
+  /// [calibrated] replaces it with a multiple of the measured line height on a
+  /// page that has a measured type scale.
+  final double labelRepairHeaderReachPt;
+
   /// The production configuration.
   static const FieldTypingConfig production = FieldTypingConfig();
 
@@ -372,6 +390,9 @@ final class FieldTypingConfig {
           lineHeight * DocumentTypography.sameRowRightReachFactor,
       minLabelHeightPt: lineHeight * DocumentTypography.minLabelHeightFactor,
       maxLabelHeightPt: lineHeight * DocumentTypography.maxLabelHeightFactor,
+      labelRepairEnabled: labelRepairEnabled,
+      labelRepairHeaderReachPt:
+          lineHeight * DocumentTypography.labelRepairHeaderReachFactor,
     );
   }
 }
@@ -402,6 +423,11 @@ final class FieldAssignment {
     required this.labelGapPt,
     required this.ambiguousLabel,
     required List<String> addedCues,
+    this.labelRepairReason,
+    this.labelRepairBlockId,
+    this.labelRepairGapPt,
+    this.labelRepairSupport,
+    this.labelRepairRelation,
   }) : addedCues = List<String>.unmodifiable(addedCues);
 
   /// The candidate id, unchanged from PASS A.
@@ -459,6 +485,26 @@ final class FieldAssignment {
   /// Contract cue tokens contributed by this assignment, sorted and unique.
   final List<String> addedCues;
 
+  /// The multiline repair rule that replaced [rawLabelText], or null.
+  ///
+  /// One of `local_above_caption`, `column_header`, `unit_annotation` or
+  /// `inline_caption`. Null for an untouched assignment.
+  final String? labelRepairReason;
+
+  /// Deterministic id of the caption block the repair used.
+  final String? labelRepairBlockId;
+
+  /// Vertical gap in points between the repair block and the field.
+  ///
+  /// Null for the inline observation whose block is inside the field.
+  final double? labelRepairGapPt;
+
+  /// How the pre-repair label was supported: `exact`, `heading` or `none`.
+  final String? labelRepairSupport;
+
+  /// Where the repair block sits relative to the field: `above` or `inline`.
+  final String? labelRepairRelation;
+
   /// A report-ready summary including the label text (document content).
   Map<String, Object?> toJson() => <String, Object?>{
     'id': id,
@@ -482,6 +528,11 @@ final class FieldAssignment {
     'labelGapPt': labelGapPt,
     'ambiguousLabel': ambiguousLabel,
     'addedCues': addedCues,
+    'labelRepairReason': labelRepairReason,
+    'labelRepairBlockId': labelRepairBlockId,
+    'labelRepairGapPt': labelRepairGapPt,
+    'labelRepairSupport': labelRepairSupport,
+    'labelRepairRelation': labelRepairRelation,
   };
 
   /// Returns this assignment with a controlled option label applied.
@@ -505,6 +556,40 @@ final class FieldAssignment {
       labelGapPt: labelGapPt,
       ambiguousLabel: ambiguousLabel,
       addedCues: addedCues,
+      labelRepairReason: labelRepairReason,
+      labelRepairBlockId: labelRepairBlockId,
+      labelRepairGapPt: labelRepairGapPt,
+      labelRepairSupport: labelRepairSupport,
+      labelRepairRelation: labelRepairRelation,
+    );
+  }
+
+  /// Returns this assignment with a multiline repair label applied.
+  ///
+  /// [rawLabelText] keeps the pre-repair label so the original OCR evidence is
+  /// never overwritten; the assignment type and geometry stay unchanged.
+  FieldAssignment _withRepairedLabel(_LabelRepair repair) {
+    return FieldAssignment._(
+      id: id,
+      pageIndex: pageIndex,
+      kind: kind,
+      rect: rect,
+      proposedType: proposedType,
+      labelText: FieldTyping._displayText(repair.newLabel),
+      rawLabelText: rawLabelText ?? labelText,
+      labelRect: labelRect,
+      labelPosition: labelPosition,
+      labelConfidence: labelConfidence,
+      assignmentConfidence: assignmentConfidence,
+      labelScore: labelScore,
+      labelGapPt: labelGapPt,
+      ambiguousLabel: ambiguousLabel,
+      addedCues: addedCues,
+      labelRepairReason: repair.reason,
+      labelRepairBlockId: repair.blockId,
+      labelRepairGapPt: repair.gapPt,
+      labelRepairSupport: repair.supportKind,
+      labelRepairRelation: repair.relation,
     );
   }
 }
@@ -666,16 +751,33 @@ final class FieldTyping {
       );
     }
 
+    // The multiline label repair is a last, gated pass over an already-owned
+    // label. It never creates a label, never touches an unlabeled field and
+    // never merges fields; see the pass documentation below.
+    final List<_LabelRepair?> repairs = effectiveConfig.labelRepairEnabled
+        ? _repairMultilineLabels(
+            candidates: candidates,
+            owned: owned,
+            blocks: captionBlocks,
+            config: effectiveConfig,
+            pageWidthPt: pageWidthPt,
+            singleLineMedianHeightPt: singleLineMedianHeightPt,
+          )
+        : const <_LabelRepair?>[];
+
     final List<FieldAssignment> fields = <FieldAssignment>[
       for (int index = 0; index < candidates.length; index++)
-        _buildAssignment(
-          candidate: candidates[index],
-          label: owned[index],
-          ambiguous: owned[index] != null && ambiguous[index],
-          conflict: owned[index] != null && conflicting[index],
-          observations: observations,
-          singleLineMedianHeightPt: singleLineMedianHeightPt,
-          config: effectiveConfig,
+        _applyLabelRepair(
+          _buildAssignment(
+            candidate: candidates[index],
+            label: owned[index],
+            ambiguous: owned[index] != null && ambiguous[index],
+            conflict: owned[index] != null && conflicting[index],
+            observations: observations,
+            singleLineMedianHeightPt: singleLineMedianHeightPt,
+            config: effectiveConfig,
+          ),
+          index < repairs.length ? repairs[index] : null,
         ),
     ];
 
@@ -3391,6 +3493,411 @@ final class FieldTyping {
     );
   }
 
+  // -- multiline label repair (FEX-DE label repair port) ------------------
+
+  /// Largest gap between a local above caption and the field, in points.
+  static const double _repairLocalGapPt = 6.0;
+
+  /// Maximum words in a short caption block.
+  static const int _repairMaxCaptionWords = 6;
+
+  /// Maximum words in a column-header block.
+  static const int _repairMaxHeaderWords = 5;
+
+  /// Minimum field-height / inline-caption-height ratio.
+  static const double _repairMinInlineHeightRatio = 2.0;
+
+  /// A block at least this share of the page width is a group heading.
+  static const double _repairGroupWidthRatio = 0.4;
+
+  /// Tolerance of the repair's own above/below/left/right relation test.
+  static const double _repairRelationTolerancePt = 4.0;
+
+  /// Tolerance of the repair's block-inside-field containment test.
+  static const double _repairContainsTolerancePt = 2.0;
+
+  /// Similarity at which an existing label counts as supported by a caption.
+  static const double _repairSupportSimilarity = 0.75;
+
+  /// Returns [field] with the repair label applied, or [field] unchanged.
+  ///
+  /// The repair never creates a label: an unlabeled field and a disabled or
+  /// empty repair pass keep the assignment exactly as assigned.
+  static FieldAssignment _applyLabelRepair(
+    FieldAssignment field,
+    _LabelRepair? repair,
+  ) {
+    if (repair == null || field.labelText == null) {
+      return field;
+    }
+    return field._withRepairedLabel(repair);
+  }
+
+  /// Computes deterministic multiline label repairs for the owned labels.
+  ///
+  /// The pass only re-reads the printed caption of a field that already owns a
+  /// label and has multiline geometry. It uses the same caption blocks the
+  /// assignment used. A field without a credible replacement keeps its label.
+  static List<_LabelRepair?> _repairMultilineLabels({
+    required List<FormFieldCandidate> candidates,
+    required List<_RankedLabel?> owned,
+    required List<_CaptionBlock> blocks,
+    required FieldTypingConfig config,
+    required double pageWidthPt,
+    required double? singleLineMedianHeightPt,
+  }) {
+    final List<_LabelRepair?> repairs = List<_LabelRepair?>.filled(
+      candidates.length,
+      null,
+    );
+    for (int index = 0; index < candidates.length; index++) {
+      final FormFieldCandidate candidate = candidates[index];
+      final _RankedLabel? label = owned[index];
+      if (candidate.kind == FormFieldKind.checkbox || label == null) {
+        continue;
+      }
+      final double singleLineReference = math.max(
+        singleLineMedianHeightPt ?? 0.0,
+        label.rect.height,
+      );
+      if (!_isMultilineGeometry(candidate.rect, singleLineReference)) {
+        continue;
+      }
+      repairs[index] = _repairForField(
+        candidate,
+        label,
+        blocks,
+        config,
+        pageWidthPt,
+      );
+    }
+    return repairs;
+  }
+
+  /// One field's repair decision, in the documented rule order.
+  static _LabelRepair? _repairForField(
+    FormFieldCandidate candidate,
+    _RankedLabel label,
+    List<_CaptionBlock> blocks,
+    FieldTypingConfig config,
+    double pageWidthPt,
+  ) {
+    final String current = label.text.trim();
+    if (current.isEmpty) {
+      return null;
+    }
+    final DisplayRect field = candidate.rect;
+    final _RepairSupport support = _repairSupport(
+      field,
+      current,
+      blocks,
+      config,
+    );
+    final _CaptionRelation? labelRelation = _repairLabelRelation(
+      field,
+      current,
+      blocks,
+    );
+
+    // Conditional inline caption: only when the block was observed (the
+    // production text mask can hide it), the field is at least twice the
+    // caption height, and the current owner is a far section heading.
+    if (label.position == FieldLabelPosition.above &&
+        label.gapPt > _repairLocalGapPt) {
+      _CaptionBlock? inline;
+      for (final _CaptionBlock block in blocks) {
+        if (_repairRelation(field, block.rect) != _CaptionRelation.inline ||
+            !_isRepairShortCaption(block, pageWidthPt, config)) {
+          continue;
+        }
+        if (inline == null ||
+            block.rect.y < inline.rect.y ||
+            (block.rect.y == inline.rect.y &&
+                block.anchorIndex < inline.anchorIndex)) {
+          inline = block;
+        }
+      }
+      if (inline != null &&
+          field.height + 1e-9 >=
+              _repairMinInlineHeightRatio * inline.rect.height) {
+        return _LabelRepair(
+          newLabel: inline.text.trim(),
+          reason: 'inline_caption',
+          relation: 'inline',
+          gapPt: null,
+          blockId: _repairBlockId(inline),
+          supportKind: support.kind,
+        );
+      }
+    }
+
+    // Rule 4: a label already supported by an inline or above caption is
+    // never changed.
+    if (support.supported) {
+      return null;
+    }
+
+    final List<_RepairCandidate> candidates = <_RepairCandidate>[];
+    for (final _CaptionBlock block in blocks) {
+      final _CaptionRelation relation = _repairRelation(field, block.rect);
+      if (relation != _CaptionRelation.above) {
+        continue;
+      }
+      final double gap = _repairGap(field, block.rect);
+      if (gap <= _repairLocalGapPt) {
+        if (_isRepairShortCaption(block, pageWidthPt, config)) {
+          candidates.add(
+            _RepairCandidate(
+              gap: gap,
+              block: block,
+              reason: 'local_above_caption',
+            ),
+          );
+        }
+        continue;
+      }
+      if (gap > config.labelRepairHeaderReachPt) {
+        continue;
+      }
+      if (_isUnitAnnotation(block.text)) {
+        if (!_isRepairListBlock(block) && !_isValueLikeText(block.text)) {
+          candidates.add(
+            _RepairCandidate(gap: gap, block: block, reason: 'unit_annotation'),
+          );
+        }
+        continue;
+      }
+      if (labelRelation == _CaptionRelation.below &&
+          _isHeadingLikeText(block.text) &&
+          _captionWordCount(block.text) <= _repairMaxHeaderWords &&
+          !_isRepairListBlock(block) &&
+          !_isValueLikeText(block.text) &&
+          !_isRepairProse(block.text)) {
+        candidates.add(
+          _RepairCandidate(gap: gap, block: block, reason: 'column_header'),
+        );
+      }
+    }
+    if (candidates.isEmpty) {
+      return null;
+    }
+    candidates.sort((_RepairCandidate first, _RepairCandidate second) {
+      final int byGap = first.gap.compareTo(second.gap);
+      if (byGap != 0) {
+        return byGap;
+      }
+      return first.block.anchorIndex.compareTo(second.block.anchorIndex);
+    });
+    final _RepairCandidate best = candidates.first;
+    return _LabelRepair(
+      newLabel: best.block.text.trim(),
+      reason: best.reason,
+      relation: 'above',
+      gapPt: best.gap,
+      blockId: _repairBlockId(best.block),
+      supportKind: support.kind,
+    );
+  }
+
+  static String _repairBlockId(_CaptionBlock block) =>
+      'caption-block-${block.anchorIndex}';
+
+  /// Where [block] sits relative to [field], with the repair's own tolerance.
+  static _CaptionRelation _repairRelation(
+    DisplayRect field,
+    DisplayRect block,
+  ) {
+    bool contains(DisplayRect outer, DisplayRect inner) =>
+        inner.x >= outer.x - _repairContainsTolerancePt &&
+        inner.y >= outer.y - _repairContainsTolerancePt &&
+        inner.x + inner.width <=
+            outer.x + outer.width + _repairContainsTolerancePt &&
+        inner.y + inner.height <=
+            outer.y + outer.height + _repairContainsTolerancePt;
+    final double overlapX = _overlap(
+      field.x,
+      field.x + field.width,
+      block.x,
+      block.x + block.width,
+    );
+    final double overlapY = _overlap(
+      field.y,
+      field.y + field.height,
+      block.y,
+      block.y + block.height,
+    );
+    if (contains(field, block)) {
+      return _CaptionRelation.inline;
+    }
+    if (block.y + block.height <= field.y + _repairRelationTolerancePt &&
+        overlapX > 0) {
+      return _CaptionRelation.above;
+    }
+    if (block.y >= field.y + field.height - _repairRelationTolerancePt &&
+        overlapX > 0) {
+      return _CaptionRelation.below;
+    }
+    if (block.x + block.width <= field.x + _repairRelationTolerancePt &&
+        overlapY > 0) {
+      return _CaptionRelation.left;
+    }
+    if (block.x >= field.x + field.width - _repairRelationTolerancePt &&
+        overlapY > 0) {
+      return _CaptionRelation.right;
+    }
+    return _CaptionRelation.other;
+  }
+
+  static double _repairGap(DisplayRect field, DisplayRect block) {
+    final _CaptionRelation relation = _repairRelation(field, block);
+    switch (relation) {
+      case _CaptionRelation.above:
+        return field.y - (block.y + block.height);
+      case _CaptionRelation.below:
+        return block.y - (field.y + field.height);
+      case _CaptionRelation.left:
+        return field.x - (block.x + block.width);
+      case _CaptionRelation.right:
+        return block.x - (field.x + field.width);
+      case _CaptionRelation.inline:
+      case _CaptionRelation.other:
+        return 0;
+    }
+  }
+
+  /// Whether the current label is supported by a near inline/above caption.
+  static _RepairSupport _repairSupport(
+    DisplayRect field,
+    String label,
+    List<_CaptionBlock> blocks,
+    FieldTypingConfig config,
+  ) {
+    double best = 0;
+    _CaptionRelation? bestRelation;
+    _CaptionBlock? bestBlock;
+    for (final _CaptionBlock block in blocks) {
+      final _CaptionRelation relation = _repairRelation(field, block.rect);
+      if (relation == _CaptionRelation.inline ||
+          (relation == _CaptionRelation.above &&
+              _repairGap(field, block.rect) <=
+                  config.labelRepairHeaderReachPt)) {
+        final double similarity =
+            _canonicalRepairText(label) == _canonicalRepairText(block.text)
+            ? 1.0
+            : _repairTokenSimilarity(label, block.text);
+        if (similarity > best) {
+          best = similarity;
+          bestRelation = relation;
+          bestBlock = block;
+        }
+      }
+    }
+    if (bestBlock != null &&
+        _canonicalRepairText(label) == _canonicalRepairText(bestBlock.text)) {
+      return _RepairSupport(
+        supported: true,
+        kind: 'exact',
+        similarity: best,
+        relation: bestRelation,
+      );
+    }
+    if (bestBlock != null &&
+        best >= _repairSupportSimilarity &&
+        (_isHeadingLikeText(bestBlock.text) ||
+            _isUnitAnnotation(bestBlock.text))) {
+      return _RepairSupport(
+        supported: true,
+        kind: 'heading',
+        similarity: best,
+        relation: bestRelation,
+      );
+    }
+    return _RepairSupport(
+      supported: false,
+      kind: 'none',
+      similarity: best,
+      relation: bestRelation,
+    );
+  }
+
+  /// Where the current label text actually sits among the caption blocks.
+  static _CaptionRelation? _repairLabelRelation(
+    DisplayRect field,
+    String label,
+    List<_CaptionBlock> blocks,
+  ) {
+    double best = 0;
+    _CaptionRelation? relation;
+    for (final _CaptionBlock block in blocks) {
+      final double similarity =
+          _canonicalRepairText(label) == _canonicalRepairText(block.text)
+          ? 1.0
+          : _repairTokenSimilarity(label, block.text);
+      if (similarity > best) {
+        best = similarity;
+        relation = _repairRelation(field, block.rect);
+      }
+    }
+    return best >= 0.5 ? relation : null;
+  }
+
+  /// Canonical comparison form: folded, lower-case, punctuation collapsed.
+  static String _canonicalRepairText(String text) {
+    return _normalizeForMatching(text)
+        .replaceAll(RegExp(r'[^0-9a-z²€]+'), ' ')
+        .trim();
+  }
+
+  /// Share of the label's tokens that also occur in [caption].
+  static double _repairTokenSimilarity(String label, String caption) {
+    final Set<String> first = _canonicalRepairText(label)
+        .split(RegExp(r'\s+'))
+        .where((String token) => token.isNotEmpty)
+        .toSet();
+    final Set<String> second = _canonicalRepairText(caption)
+        .split(RegExp(r'\s+'))
+        .where((String token) => token.isNotEmpty)
+        .toSet();
+    if (first.isEmpty || second.isEmpty) {
+      return 0;
+    }
+    return first.intersection(second).length / first.length;
+  }
+
+  /// Whether [block] is a measurement-unit annotation.
+  static bool _isRepairListBlock(_CaptionBlock block) {
+    final String firstLine = block.text.trim().split('\n').first;
+    return RegExp(r'^[-\u2013\u2014\u2022]').hasMatch(firstLine) &&
+        !_isUnitAnnotation(block.text);
+  }
+
+  /// Whether [text] is running prose, never a field caption.
+  static bool _isRepairProse(String text) {
+    final int words = _captionWordCount(text);
+    return words > 10 ||
+        (text.contains('?') && words > 5) ||
+        (text.trim().endsWith('.') && words > 6);
+  }
+
+  static bool _isRepairGroupHeading(_CaptionBlock block, double pageWidthPt) {
+    return pageWidthPt > 0 &&
+        block.rect.width > _repairGroupWidthRatio * pageWidthPt;
+  }
+
+  /// Whether [block] is a credible short caption for a local above rule.
+  static bool _isRepairShortCaption(
+    _CaptionBlock block,
+    double pageWidthPt,
+    FieldTypingConfig config,
+  ) {
+    return _hasCaptionLetter(block.text) &&
+        _captionWordCount(block.text) <= _repairMaxCaptionWords &&
+        !_isValueLikeText(block.text) &&
+        !_isRepairListBlock(block) &&
+        !_isRepairProse(block.text) &&
+        !_isRepairGroupHeading(block, pageWidthPt);
+  }
+
   static FieldAssignment _buildAssignment({
     required FormFieldCandidate candidate,
     required _RankedLabel? label,
@@ -4237,6 +4744,56 @@ final List<_Lexeme> _lexemes =
           .indexOf(first.key)
           .compareTo(SuggestionSchema.keywordLexiconV1.indexOf(second.key));
     });
+
+/// The relative position of a caption block used by the label repair.
+enum _CaptionRelation { inline, above, below, left, right, other }
+
+/// One accepted multiline label replacement with its geometric evidence.
+final class _LabelRepair {
+  const _LabelRepair({
+    required this.newLabel,
+    required this.reason,
+    required this.relation,
+    required this.gapPt,
+    required this.blockId,
+    required this.supportKind,
+  });
+
+  final String newLabel;
+  final String reason;
+  final String relation;
+  final double? gapPt;
+  final String blockId;
+  final String supportKind;
+}
+
+/// How the pre-repair label was supported by a near caption.
+final class _RepairSupport {
+  const _RepairSupport({
+    required this.supported,
+    required this.kind,
+    required this.similarity,
+    required this.relation,
+  });
+
+  final bool supported;
+  final String kind;
+  final double similarity;
+  final _CaptionRelation? relation;
+}
+
+/// One candidate replacement for a field, before the deterministic sort.
+final class _RepairCandidate {
+  const _RepairCandidate({
+    required this.gap,
+    required this.block,
+    required this.reason,
+  });
+
+  final double gap;
+  final _CaptionBlock block;
+  final String reason;
+}
 
 /// One deterministic caption block: stacked OCR lines that form one label.
 final class _CaptionBlock {

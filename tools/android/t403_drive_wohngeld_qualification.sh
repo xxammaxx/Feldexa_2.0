@@ -43,6 +43,13 @@ DEVICE_PDF="/sdcard/Download/Wohngeldantrag.pdf"
 EXPECTED_SIZE=525339
 EXPECTED_SHA="57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463"
 PLACEMENT_REQUEST="$RUN_DIR/placement-request.json"
+# Opt-in gate for the multiline label repair parity run. The product default
+# stays off; the parity run builds with the pass enabled.
+LABEL_REPAIR_DEFINE=()
+if [[ "${T403_LABEL_REPAIR:-0}" == "1" ]]; then
+  LABEL_REPAIR_DEFINE=(--dart-define=FELDEXA_LABEL_REPAIR=true)
+  log "T403 LABEL REPAIR: enabled for this build"
+fi
 
 TEST_PID=""
 ACK_PID=""
@@ -177,9 +184,11 @@ cd "$ROOT"
 cd "$APP"
 if [[ -n "${T403_USE_APPLICATION_BINARY:-}" ]]; then
   "$FLUTTER" drive --driver=test_driver/integration_test.dart --target="$TEST_FILE" \
-    -d "$SERIAL" --use-application-binary="$T403_USE_APPLICATION_BINARY" --no-pub >"$LOG" 2>&1 &
+    -d "$SERIAL" --use-application-binary="$T403_USE_APPLICATION_BINARY" --no-pub \
+    ${LABEL_REPAIR_DEFINE[@]+"${LABEL_REPAIR_DEFINE[@]}"} >"$LOG" 2>&1 &
 else
-  "$FLUTTER" test --no-pub "$TEST_FILE" -d "$SERIAL" >"$LOG" 2>&1 &
+  "$FLUTTER" test --no-pub "$TEST_FILE" -d "$SERIAL" \
+    ${LABEL_REPAIR_DEFINE[@]+"${LABEL_REPAIR_DEFINE[@]}"} >"$LOG" 2>&1 &
 fi
 TEST_PID=$!
 record "TEST_STARTED:pid=$TEST_PID"

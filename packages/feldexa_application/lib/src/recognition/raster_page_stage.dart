@@ -49,6 +49,14 @@ import 'package:feldexa_recognition/src/text_mask.dart';
 /// worker calls, so the bound applies to each phase.
 const Duration defaultPageAnalysisDeadline = Duration(seconds: 10);
 
+/// Compile-time gate for the multiline label repair pass.
+///
+/// Default off. The T403 driver enables it with
+/// `--dart-define=FELDEXA_LABEL_REPAIR=true` for the parity run; the pass
+/// itself also carries [FieldTypingConfig.labelRepairEnabled], so a caller can
+/// gate it independently of the application default.
+const bool activeLabelRepair = bool.fromEnvironment('FELDEXA_LABEL_REPAIR');
+
 /// Which deterministic phase a [RasterPageStageTask] carries.
 enum RasterPageStagePhase { detect, assemble }
 
@@ -378,6 +386,9 @@ RasterPageStageOutcome _assemble(RasterPageStageTask task) {
       pageWidthPt: task.pageWidthPt,
       pageHeightPt: task.pageHeightPt,
       observations: task.labels,
+      config: activeLabelRepair
+          ? const FieldTypingConfig(labelRepairEnabled: true)
+          : FieldTypingConfig.production,
     );
     final List<Map<String, Object?>> suggestions = FieldAssembly.assemble(
       pageIndex: task.pageIndex,
