@@ -134,10 +134,12 @@ import 'package:flutter/material.dart' hide PageView;
 
 /// Whether the post-OCR recall reconstruction stage runs for an analysis.
 ///
-/// The production default is ON. Only an explicit compile-time
-/// `--dart-define=FEX_DE_RECALL_RECONSTRUCTION=0` disables the stage; any
-/// other value (including an absent define) keeps it enabled. [rawValue] is a
-/// test seam for the compile-time value.
+/// The production default is ON and the flag fails open. Only the exact
+/// trimmed compile-time value `0` disables the stage;
+/// `--dart-define=FEX_DE_RECALL_RECONSTRUCTION=0` is the documented disable
+/// path. An absent define and every other spelling (for example `false`,
+/// `off` or an empty value) keep the stage enabled. [rawValue] is a test seam
+/// for the compile-time value.
 bool recallReconstructionEnabled({String? rawValue}) {
   final String value =
       rawValue ?? const String.fromEnvironment('FEX_DE_RECALL_RECONSTRUCTION');

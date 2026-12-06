@@ -28,6 +28,9 @@ merged.
    `unterschrieben`, `Namensangabe`) now types as `text`, never `date`, even
    when the same caption also contains `Datum`. Genuine date captions without a
    signature noun (`Datum`, `Ort, Datum`, `Wann?`, `Seit wann?`) stay `date`.
+   The heuristic is broader than a pure signing line: any caption that carries
+   both a signature noun and a date noun types `text`. No regression was
+   observed on the 26-form harness; the only such bands are signing lines.
 2. **Caption span split.** A single OCR caption line that merges two
    side-by-side printed captions is split at word gaps larger than
    `max(6 pt, 1.5 x line height)`; the span with the largest horizontal overlap
@@ -45,8 +48,9 @@ merged.
    (`VertreterinNertreters` -> `Vertreterin/Vertreters`). The repair is
    label-only; field, rectangle, id, order and type are untouched.
 
-Tests: `recall_reconstruction_test.dart` (7 new/updated) and
-`recall_append_only_test.dart` (5 new) cover signature text vs genuine date,
+Tests: 2 new test blocks in `recall_reconstruction_test.dart` and 3 in
+`recall_append_only_test.dart` (reviewer-counted totals 13 and 7). They cover
+signature text vs genuine date,
 multiline-surface fallback, wide/narrow header typing, merged-span selection,
 the normal (unsplit) caption negative case and the slash repair with an
 unrelated-compound negative case.
@@ -72,6 +76,10 @@ unrelated-compound negative case.
 The 16 Bürgergeld forms are still byte-identical field-for-field (1022
 suggestions, 0 additions, 0 id shifts).
 
+GT coverage is 2 of 26 forms (BAföG 1 and Bürgergeld uh1) and 3 of 19
+additions. One GT label ends with `*`; label correctness uses punctuation
+normalization, so the strict exact-text count for the additions is 2 / 3.
+
 ### BAföG 1 additions (all GT type- and label-correct)
 
 | Page | Type | Label |
@@ -83,7 +91,7 @@ suggestions, 0 additions, 0 id shifts).
 ### BAföG 7 long-label fix
 
 The p0 addition is now labelled with its own left column caption only:
-`Datum, Unterschrift/Namensangabe durch die auszubildende Person` (7 words,
+`Datum, Unterschrift/Namensangabe durch die auszubildende Person` (6 words,
 no `long-label` flag). The right column caption is no longer borrowed.
 
 ## 3. Wohngeld E2E with the flag ON
@@ -114,6 +122,7 @@ All metric floors named for this task pass. The full driver ran every stage:
 | `flutter analyze --no-pub` | PASS, no issues |
 | `dart format --set-exit-if-changed .` | PASS, 448 files, 0 changed |
 | Targeted recall/default tests after the default flip | 27 passed |
+| Corpus driver contract tests | 8 passed |
 | `flutter test` recognition (fix commit) | 699 passed |
 | `flutter test` application | 227 passed |
 | Corpus OFF / ON integration | PASS, 26 / 26 forms, 99 / 99 pages |
@@ -130,7 +139,9 @@ label and coverage/checkbox/CER/export gates hold or improve.
 
 Disable path: pass `--dart-define=FEX_DE_RECALL_RECONSTRUCTION=0` to the build,
 or export `FEX_DE_RECALL_RECONSTRUCTION=0` to the corpus/T403 drivers. The
-production flag function treats only the exact value `0` as disabled.
+production flag fails open: only the exact trimmed value `0` disables it.
+An absent define and every other spelling (`false`, `off`, empty) keep the
+stage ON.
 
 Caveat for the owner: the Wohngeld qualification driver keeps its pre-existing
 strict 0.90 label gate, which no recent main or recall run has met. If that

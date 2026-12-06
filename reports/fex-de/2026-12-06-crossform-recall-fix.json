@@ -101,10 +101,19 @@
   "applicationTests": "227 passed",
   "corpusIntegration": "PASS 26/26 forms 99/99 pages",
   "privacy": "PASS",
-  "targetedRecallTests": "27 passed"
+  "targetedRecallTests": "27 passed",
+  "driverContractTests": "8 passed"
  },
  "recommendation": "activate (production default ON; explicit =0 disables)",
  "caveat": "Wohngeld qualification suite keeps its pre-existing 0.90 label gate; the 0.88 floor and all task targets pass.",
  "default": "ON",
- "disablePath": "--dart-define=FEX_DE_RECALL_RECONSTRUCTION=0 (or FEX_DE_RECALL_RECONSTRUCTION=0 to a driver)"
+ "disablePath": "--dart-define=FEX_DE_RECALL_RECONSTRUCTION=0 (or FEX_DE_RECALL_RECONSTRUCTION=0 to a driver); the flag fails open, so only the exact trimmed 0 disables",
+ "gtCoverage": {
+  "forms": 2,
+  "formsTotal": 26,
+  "additions": 3,
+  "additionsTotal": 19,
+  "note": "one GT label ends with '*'; label correctness uses punctuation normalization, strict exact-text 2/3"
+ },
+ "testsNote": "2 new test blocks in recall_reconstruction_test.dart and 3 in recall_append_only_test.dart (13 and 7 tests total)"
 }

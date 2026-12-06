@@ -925,7 +925,7 @@ inputs = {
         "exitCode": int(env["TEST_EXIT"]) if env["TEST_EXIT"].isdigit() else None,
         "dartDefines": {
             "FEX_DE_RECALL_RECONSTRUCTION": env["RECALL_RECONSTRUCTION"]
-            or "0",
+            or "default-on",
         },
     },
     "driver": {
