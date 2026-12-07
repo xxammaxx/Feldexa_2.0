@@ -668,15 +668,14 @@ rm -f "$TEST_EXIT_FILE" "$TEST_PID_FILE"
 # fork, so `$!` is not reliably the session leader whose group we later kill.
 TEST_WRAPPER=(
   bash -c '
-    pid_file=$1 app=$2 flutter=$3 test_file=$4 serial=$5 device_dir=$6 log=$7 exit_file=$8 recall=$9 capture=${10}
+    pid_file=$1 app=$2 flutter=$3 test_file=$4 serial=$5 device_dir=$6 log=$7 exit_file=$8 recall=$9
     printf "%s" "$$" >"$pid_file"
     cd "$app" || exit 1
     defines=("--dart-define=FEX_CORPUS_DEVICE_DIR=$device_dir")
     [[ -n "$recall" ]] && defines+=("--dart-define=FEX_DE_RECALL_RECONSTRUCTION=$recall")
-    [[ -n "$capture" ]] && defines+=("--dart-define=FEX_CORPUS_OCR_CAPTURE=$capture")
     "$flutter" test --no-pub "$test_file" -d "$serial" "${defines[@]}" >"$log" 2>&1
     printf "%s\n" "$?" >"$exit_file"
-  ' _ "$TEST_PID_FILE" "$APP" "$FLUTTER" "$TEST_FILE" "$SERIAL" "$STAGING" "$LOG" "$TEST_EXIT_FILE" "$RECALL_RECONSTRUCTION" "${FEX_CORPUS_OCR_CAPTURE:-}"
+  ' _ "$TEST_PID_FILE" "$APP" "$FLUTTER" "$TEST_FILE" "$SERIAL" "$STAGING" "$LOG" "$TEST_EXIT_FILE" "$RECALL_RECONSTRUCTION"
 )
 if command -v setsid >/dev/null 2>&1; then
   setsid "${TEST_WRAPPER[@]}" &

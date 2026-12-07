@@ -311,6 +311,10 @@ reports 0 metric mismatches across all 38 forms.
   `fex-de-native-fields` drive held the emulator lock and the earlier full run
   failed at VM-service connect. The page-0 control OCR and the retained
   full-corpus predictions are the evidence basis.
+* `harness/ocr-capture.patch` is an optional, default-off test-only patch that
+  would capture the production observations for every page of a selected
+  corpus run. It was not used for the committed numbers; the patch is kept so
+  a later full-corpus pass can reuse it without touching product code.
 
 ## 8. Reproduce
 
