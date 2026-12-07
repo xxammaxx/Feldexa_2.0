@@ -3458,7 +3458,7 @@
    "newRegressionsOverall": 0,
    "clusterEffect": {
     "page4": "+12 amount-column labels (p04-numb-001..012), 0 page-4 regressions",
-    "page6": "+4 labels fixed by the resulting clean block set; 0 regressions after the all-lowercase/all-alpha guard",
+    "page6": "no incremental change vs V0 on page 6; the four clean-text fixes are already in the baseline",
     "page8": "none"
    },
    "note": "the all-lowercase/all-alpha guard on rule (a) removed the earlier page-6 regression p06-chk-011"
@@ -5081,7 +5081,7 @@
   "reason": "the errors are column/row caption ownership and detection gates; no cross-field inference beyond the existing capacitated assignment is justified"
  },
  "risks": [
-  "Do not port the lab solver wholesale: V4 regresses 13 fields against the product, including p08-text-001 (Ort, Datum) -> None on page 8.",
+  "Do not port the lab solver wholesale: V4 regresses 13 fields against the product, including p08-text-001 (Ort, Datum) inside the page-8 cluster and 12 fields on other pages.",
   "H3 ownership must be restricted to ruled table columns; without that guard it can override legitimate same-column captions.",
   "H1 rule (a) needs the all-lowercase/all-alphabetic guard; without it p06-chk-011 (Garage/Stellplatz/Carport) regresses.",
   "Detection recoveries are lab-only; the product detector/filter gates are unchanged."

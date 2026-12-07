@@ -208,7 +208,7 @@ V6 glyph/option hygiene. V5 and V6 change nothing beyond V4 in this model.
 
 | H | Rule | Variant | New fixes (overall) | New regressions | Cluster effect |
 | --- | --- | --- | --- | --- | --- |
-| H1 | caption-stack completion | V1_header_stack | 11 | 0 | page4: +12 amount-column labels (p04-numb-001..012), 0 page-4 regressions; page6: +4 labels fixed by the resulting clean block set; 0 regressions after the all-lowercase/all-alpha guard; page8: none |
+| H1 | caption-stack completion | V1_header_stack | 11 | 0 | page4: +12 amount-column labels (p04-numb-001..012), 0 page-4 regressions; page6: no incremental change vs V0 (the four clean-text fixes are in the baseline); the all-lowercase/all-alpha guard prevents a regression; page8: none |
 | H2 | guidance-list header region + abbreviation heading | V2_guidance_header | 7 | 0 | page4: +8 income-column labels standalone; +12 with H3 ownership; 0 page-4 regressions; page6: none; page8: none |
 | H3 | column-header ownership | V4_stack_guidance_ownership (increment over V3) | 6 | 1 | page4: +6 income-column labels; 25/25 page-4 errors fixed with H1+H2; page6: none; page8: none |
 | H4 | instruction/paragraph guard | V5_plus_instruction | 0 | 0 | page4: none (already claimed by the header); page6: none (the far-left caption is not an admissible candidate); page8: none |
@@ -279,8 +279,8 @@ Priorities are ordered by measured fixes per unit of risk:
 ## 9. Risks and what not to do
 
 - Do not port the lab solver wholesale. V4 regresses 13 product-correct fields
-  outside the clusters, including `p08-text-001` (`Ort, Datum` → no label) on
-  page 8.
+  against the product, including `p08-text-001` (`Ort, Datum` → no label)
+  inside the page-8 cluster and 12 fields on other pages.
 - Restrict header ownership to ruled table columns; without that guard it can
   override a legitimate same-column caption.
 - Keep H1 rule (a) to all-lowercase/all-alphabetic single words; otherwise
