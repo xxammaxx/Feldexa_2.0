@@ -1,0 +1,670 @@
+{
+ "baseline": {
+  "bafoeg": {
+   "gt": 822,
+   "pred": 405,
+   "matched": 251,
+   "unmatchedGt": 571,
+   "falsePred": 154,
+   "precision": 0.6197530864197531,
+   "recall": 0.305352798053528,
+   "f1": 0.4091279543602282,
+   "labelAccuracy": 0.6374501992031872,
+   "coverage": 0.3004866180048662,
+   "e2e": 0.19464720194647203,
+   "fullyCorrect": 160
+  },
+  "buergergeld": {
+   "gt": 1230,
+   "pred": 1022,
+   "matched": 820,
+   "unmatchedGt": 410,
+   "falsePred": 202,
+   "precision": 0.8023483365949119,
+   "recall": 0.6666666666666666,
+   "f1": 0.7282415630550622,
+   "labelAccuracy": 0.7428924598269468,
+   "coverage": 0.6121951219512195,
+   "e2e": 0.4886178861788618,
+   "fullyCorrect": 518
+  },
+  "justiz": {
+   "gt": 837,
+   "pred": 723,
+   "matched": 526,
+   "unmatchedGt": 311,
+   "falsePred": 197,
+   "precision": 0.7275242047026279,
+   "recall": 0.6284348864994026,
+   "f1": 0.6743589743589743,
+   "labelAccuracy": 0.48722986247544203,
+   "coverage": 0.5758661887694145,
+   "e2e": 0.2962962962962963,
+   "fullyCorrect": 205
+  },
+  "rente": {
+   "gt": 1031,
+   "pred": 582,
+   "matched": 536,
+   "unmatchedGt": 495,
+   "falsePred": 46,
+   "precision": 0.9209621993127147,
+   "recall": 0.5198836081474297,
+   "f1": 0.6646001239925604,
+   "labelAccuracy": 0.2462686567164179,
+   "coverage": 0.518913676042677,
+   "e2e": 0.1280310378273521,
+   "fullyCorrect": 101
+  },
+  "wohngeld": {
+   "gt": 1429,
+   "pred": 1349,
+   "matched": 1020,
+   "unmatchedGt": 409,
+   "falsePred": 329,
+   "precision": 0.7561156412157154,
+   "recall": 0.7137858642407278,
+   "f1": 0.7343412526997841,
+   "labelAccuracy": 0.6728205128205128,
+   "coverage": 0.6396081175647306,
+   "e2e": 0.45906228131560534,
+   "fullyCorrect": 583
+  }
+ },
+ "nativePath": {
+  "mask": {
+   "bafoeg": {
+    "precision": 0.6197530864197531,
+    "recall": 0.305352798053528,
+    "f1": 0.4091279543602282,
+    "sameType": 249,
+    "fully": 160,
+    "labelAccuracy": 0.6374501992031872,
+    "e2e": 0.19464720194647203
+   },
+   "buergergeld": {
+    "precision": 0.8023483365949119,
+    "recall": 0.6666666666666666,
+    "f1": 0.7282415630550622,
+    "sameType": 714,
+    "fully": 518,
+    "labelAccuracy": 0.7428924598269468,
+    "e2e": 0.4886178861788618
+   },
+   "justiz": {
+    "precision": 0.7275242047026279,
+    "recall": 0.6284348864994026,
+    "f1": 0.6743589743589743,
+    "sameType": 442,
+    "fully": 205,
+    "labelAccuracy": 0.48722986247544203,
+    "e2e": 0.2962962962962963
+   },
+   "rente": {
+    "precision": 0.9209621993127147,
+    "recall": 0.5198836081474297,
+    "f1": 0.6646001239925604,
+    "sameType": 492,
+    "fully": 101,
+    "labelAccuracy": 0.2462686567164179,
+    "e2e": 0.1280310378273521
+   },
+   "wohngeld": {
+    "precision": 0.7561156412157154,
+    "recall": 0.7137858642407278,
+    "f1": 0.7343412526997841,
+    "sameType": 902,
+    "fully": 583,
+    "labelAccuracy": 0.6728205128205128,
+    "e2e": 0.45906228131560534
+   },
+   "total": {
+    "precision": 0.7726047537368292,
+    "recall": 0.5894559730790802,
+    "f1": 0.6687168610816544,
+    "sameType": 2799,
+    "fully": 1567,
+    "gt": 5349,
+    "pred": 4081,
+    "matched": 3153,
+    "labelAccuracy": 0.5834415584415584,
+    "e2e": 0.33595064498037014
+   }
+  },
+  "native": {
+   "bafoeg": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "sameType": 822,
+    "fully": 0,
+    "labelAccuracy": 0.0,
+    "e2e": 0.0
+   },
+   "buergergeld": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "sameType": 1230,
+    "fully": 0,
+    "labelAccuracy": 0.0,
+    "e2e": 0.0
+   },
+   "justiz": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "sameType": 837,
+    "fully": 0,
+    "labelAccuracy": 0.0,
+    "e2e": 0.0
+   },
+   "rente": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "sameType": 1031,
+    "fully": 0,
+    "labelAccuracy": 0.0,
+    "e2e": 0.0
+   },
+   "wohngeld": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "sameType": 1429,
+    "fully": 0,
+    "labelAccuracy": 0.0,
+    "e2e": 0.0
+   },
+   "total": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "sameType": 5349,
+    "fully": 0,
+    "gt": 5349,
+    "pred": 5349,
+    "matched": 5349,
+    "labelAccuracy": 0.0,
+    "e2e": 0.0
+   }
+  },
+  "merged": {
+   "bafoeg": {
+    "precision": 0.8422131147540983,
+    "recall": 1.0,
+    "f1": 0.914349276974416,
+    "sameType": 820,
+    "fully": 160,
+    "labelAccuracy": 0.20752269779507135,
+    "e2e": 0.19464720194647203
+   },
+   "buergergeld": {
+    "precision": 0.8589385474860335,
+    "recall": 1.0,
+    "f1": 0.9241172051089406,
+    "sameType": 1124,
+    "fully": 518,
+    "labelAccuracy": 0.493431855500821,
+    "e2e": 0.4886178861788618
+   },
+   "justiz": {
+    "precision": 0.8083657587548638,
+    "recall": 0.992831541218638,
+    "f1": 0.8911528150134048,
+    "sameType": 747,
+    "fully": 205,
+    "labelAccuracy": 0.31273644388398486,
+    "e2e": 0.2962962962962963
+   },
+   "rente": {
+    "precision": 0.957288765088208,
+    "recall": 1.0,
+    "f1": 0.9781783681214421,
+    "sameType": 987,
+    "fully": 101,
+    "labelAccuracy": 0.1280310378273521,
+    "e2e": 0.1280310378273521
+   },
+   "wohngeld": {
+    "precision": 0.8128555176336746,
+    "recall": 1.0,
+    "f1": 0.8967681204894886,
+    "sameType": 1311,
+    "fully": 583,
+    "labelAccuracy": 0.4841328413284133,
+    "e2e": 0.45906228131560534
+   },
+   "total": {
+    "precision": 0.852017222133631,
+    "recall": 0.9988782950084127,
+    "f1": 0.9196213425129086,
+    "sameType": 4989,
+    "fully": 1567,
+    "gt": 5349,
+    "pred": 6271,
+    "matched": 5343,
+    "labelAccuracy": 0.3477167182662539,
+    "e2e": 0.33595064498037014
+   }
+  }
+ },
+ "page0": {
+  "mask_current": {
+   "bafoeg": {
+    "gt": 282,
+    "matched": 97,
+    "fully": 79,
+    "labelAccuracy": 0.8144329896907216,
+    "coverage": 1.0,
+    "e2e": 0.2801418439716312,
+    "precision": 0.49375
+   },
+   "buergergeld": {
+    "gt": 227,
+    "matched": 205,
+    "fully": 145,
+    "labelAccuracy": 0.8768472906403941,
+    "coverage": 0.9560975609756097,
+    "e2e": 0.7841409691629956,
+    "precision": 0.6544117647058824
+   },
+   "justiz": {
+    "gt": 190,
+    "matched": 110,
+    "fully": 42,
+    "labelAccuracy": 0.4722222222222222,
+    "coverage": 0.9636363636363636,
+    "e2e": 0.26842105263157895,
+    "precision": 0.3355263157894737
+   },
+   "rente": {
+    "gt": 44,
+    "matched": 31,
+    "fully": 12,
+    "labelAccuracy": 0.7096774193548387,
+    "coverage": 1.0,
+    "e2e": 0.5,
+    "precision": 0.6875
+   },
+   "wohngeld": {
+    "gt": 223,
+    "matched": 194,
+    "fully": 87,
+    "labelAccuracy": 0.563953488372093,
+    "coverage": 0.8041237113402062,
+    "e2e": 0.4349775784753363,
+    "precision": 0.5574712643678161
+   },
+   "total": {
+    "gt": 966,
+    "matched": 637,
+    "fully": 365,
+    "labelAccuracy": 0.6988543371522095,
+    "coverage": 0.9199372056514914,
+    "e2e": 0.4420289855072464,
+    "precision": 0.540506329113924
+   }
+  },
+  "mask_guard": {
+   "bafoeg": {
+    "gt": 282,
+    "matched": 97,
+    "fully": 65,
+    "labelAccuracy": 0.6701030927835051,
+    "coverage": 1.0,
+    "e2e": 0.23049645390070922,
+    "precision": 0.39634146341463417
+   },
+   "buergergeld": {
+    "gt": 227,
+    "matched": 205,
+    "fully": 124,
+    "labelAccuracy": 0.7783251231527094,
+    "coverage": 0.9951219512195122,
+    "e2e": 0.6960352422907489,
+    "precision": 0.5249169435215947
+   },
+   "justiz": {
+    "gt": 190,
+    "matched": 110,
+    "fully": 31,
+    "labelAccuracy": 0.3888888888888889,
+    "coverage": 0.990909090909091,
+    "e2e": 0.22105263157894736,
+    "precision": 0.23728813559322035
+   },
+   "rente": {
+    "gt": 44,
+    "matched": 31,
+    "fully": 14,
+    "labelAccuracy": 0.5806451612903226,
+    "coverage": 1.0,
+    "e2e": 0.4090909090909091,
+    "precision": 0.5294117647058824
+   },
+   "wohngeld": {
+    "gt": 223,
+    "matched": 194,
+    "fully": 76,
+    "labelAccuracy": 0.48255813953488375,
+    "coverage": 0.8298969072164949,
+    "e2e": 0.3721973094170404,
+    "precision": 0.4486486486486487
+   },
+   "total": {
+    "gt": 966,
+    "matched": 637,
+    "fully": 310,
+    "labelAccuracy": 0.5990180032733224,
+    "coverage": 0.945054945054945,
+    "e2e": 0.37888198757763975,
+    "precision": 0.4250871080139373
+   }
+  },
+  "mask_all": {
+   "bafoeg": {
+    "gt": 282,
+    "matched": 97,
+    "fully": 54,
+    "labelAccuracy": 0.5567010309278351,
+    "coverage": 0.9896907216494846,
+    "e2e": 0.19148936170212766,
+    "precision": 0.34394904458598724
+   },
+   "buergergeld": {
+    "gt": 227,
+    "matched": 205,
+    "fully": 96,
+    "labelAccuracy": 0.6403940886699507,
+    "coverage": 0.9804878048780488,
+    "e2e": 0.5726872246696035,
+    "precision": 0.4452054794520548
+   },
+   "justiz": {
+    "gt": 190,
+    "matched": 110,
+    "fully": 24,
+    "labelAccuracy": 0.3148148148148148,
+    "coverage": 0.7454545454545455,
+    "e2e": 0.17894736842105263,
+    "precision": 0.2595419847328244
+   },
+   "rente": {
+    "gt": 44,
+    "matched": 31,
+    "fully": 9,
+    "labelAccuracy": 0.3870967741935484,
+    "coverage": 0.7419354838709677,
+    "e2e": 0.2727272727272727,
+    "precision": 0.46153846153846156
+   },
+   "wohngeld": {
+    "gt": 223,
+    "matched": 194,
+    "fully": 59,
+    "labelAccuracy": 0.37209302325581395,
+    "coverage": 0.654639175257732,
+    "e2e": 0.28699551569506726,
+    "precision": 0.423841059602649
+   },
+   "total": {
+    "gt": 966,
+    "matched": 637,
+    "fully": 242,
+    "labelAccuracy": 0.48117839607201307,
+    "coverage": 0.8304552590266876,
+    "e2e": 0.30434782608695654,
+    "precision": 0.38837516512549536
+   }
+  },
+  "merged_current": {
+   "bafoeg": {
+    "gt": 282,
+    "matched": 282,
+    "fully": 79,
+    "labelAccuracy": 0.2801418439716312,
+    "coverage": 0.34397163120567376,
+    "e2e": 0.2801418439716312,
+    "precision": 0.49375
+   },
+   "buergergeld": {
+    "gt": 227,
+    "matched": 227,
+    "fully": 145,
+    "labelAccuracy": 0.7911111111111111,
+    "coverage": 0.8634361233480177,
+    "e2e": 0.7841409691629956,
+    "precision": 0.6544117647058824
+   },
+   "justiz": {
+    "gt": 190,
+    "matched": 185,
+    "fully": 42,
+    "labelAccuracy": 0.281767955801105,
+    "coverage": 0.572972972972973,
+    "e2e": 0.26842105263157895,
+    "precision": 0.3355263157894737
+   },
+   "rente": {
+    "gt": 44,
+    "matched": 44,
+    "fully": 12,
+    "labelAccuracy": 0.5,
+    "coverage": 0.7045454545454546,
+    "e2e": 0.5,
+    "precision": 0.6875
+   },
+   "wohngeld": {
+    "gt": 223,
+    "matched": 223,
+    "fully": 87,
+    "labelAccuracy": 0.485,
+    "coverage": 0.6995515695067265,
+    "e2e": 0.4349775784753363,
+    "precision": 0.5574712643678161
+   },
+   "total": {
+    "gt": 966,
+    "matched": 961,
+    "fully": 365,
+    "labelAccuracy": 0.4581545064377682,
+    "coverage": 0.6097814776274714,
+    "e2e": 0.4420289855072464,
+    "precision": 0.540506329113924
+   }
+  },
+  "merged_guard": {
+   "bafoeg": {
+    "gt": 282,
+    "matched": 282,
+    "fully": 161,
+    "labelAccuracy": 0.5709219858156028,
+    "coverage": 0.875886524822695,
+    "e2e": 0.5709219858156028,
+    "precision": 0.5127388535031847
+   },
+   "buergergeld": {
+    "gt": 227,
+    "matched": 227,
+    "fully": 141,
+    "labelAccuracy": 0.7777777777777778,
+    "coverage": 0.9955947136563876,
+    "e2e": 0.7709251101321586,
+    "precision": 0.541795665634675
+   },
+   "justiz": {
+    "gt": 190,
+    "matched": 185,
+    "fully": 66,
+    "labelAccuracy": 0.425414364640884,
+    "coverage": 0.9135135135135135,
+    "e2e": 0.4052631578947368,
+    "precision": 0.33771929824561403
+   },
+   "rente": {
+    "gt": 44,
+    "matched": 44,
+    "fully": 19,
+    "labelAccuracy": 0.5227272727272727,
+    "coverage": 0.9318181818181818,
+    "e2e": 0.5227272727272727,
+    "precision": 0.5227272727272727
+   },
+   "wohngeld": {
+    "gt": 223,
+    "matched": 223,
+    "fully": 88,
+    "labelAccuracy": 0.475,
+    "coverage": 0.8340807174887892,
+    "e2e": 0.4260089686098655,
+    "precision": 0.4523809523809524
+   },
+   "total": {
+    "gt": 966,
+    "matched": 961,
+    "fully": 475,
+    "labelAccuracy": 0.5697424892703863,
+    "coverage": 0.9042663891779397,
+    "e2e": 0.5496894409937888,
+    "precision": 0.4745308310991957
+   }
+  },
+  "merged_fill": {
+   "bafoeg": {
+    "gt": 282,
+    "matched": 282,
+    "fully": 174,
+    "labelAccuracy": 0.6170212765957447,
+    "coverage": 0.875886524822695,
+    "e2e": 0.6170212765957447,
+    "precision": 0.554140127388535
+   },
+   "buergergeld": {
+    "gt": 227,
+    "matched": 227,
+    "fully": 162,
+    "labelAccuracy": 0.8711111111111111,
+    "coverage": 0.9955947136563876,
+    "e2e": 0.8634361233480177,
+    "precision": 0.6068111455108359
+   },
+   "justiz": {
+    "gt": 190,
+    "matched": 185,
+    "fully": 77,
+    "labelAccuracy": 0.47513812154696133,
+    "coverage": 0.9135135135135135,
+    "e2e": 0.45263157894736844,
+    "precision": 0.37719298245614036
+   },
+   "rente": {
+    "gt": 44,
+    "matched": 44,
+    "fully": 18,
+    "labelAccuracy": 0.6363636363636364,
+    "coverage": 0.9318181818181818,
+    "e2e": 0.6363636363636364,
+    "precision": 0.6363636363636364
+   },
+   "wohngeld": {
+    "gt": 223,
+    "matched": 223,
+    "fully": 98,
+    "labelAccuracy": 0.54,
+    "coverage": 0.8340807174887892,
+    "e2e": 0.484304932735426,
+    "precision": 0.5142857142857142
+   },
+   "total": {
+    "gt": 966,
+    "matched": 961,
+    "fully": 529,
+    "labelAccuracy": 0.6351931330472103,
+    "coverage": 0.9042663891779397,
+    "e2e": 0.6128364389233955,
+    "precision": 0.5290437890974083
+   }
+  }
+ },
+ "taxonomy": {
+  "bafoeg": {
+   "single_token": 21,
+   "fragment_other_label": 8,
+   "other": 12,
+   "partial_caption": 18,
+   "other_label_diagonal_near": 3,
+   "other_label_diagonal_mid": 1,
+   "ocr_variant": 14,
+   "prose": 7,
+   "missing": 4,
+   "other_label_diagonal_far": 3
+  },
+  "buergergeld": {
+   "missing": 60,
+   "other": 21,
+   "ocr_variant": 30,
+   "partial_caption": 55,
+   "other_label_above_far": 11,
+   "prose": 11,
+   "fragment_other_label": 11,
+   "other_label_above_mid": 2,
+   "single_token": 1,
+   "other_label_diagonal_near": 1,
+   "other_label_diagonal_far": 5
+  },
+  "justiz": {
+   "ocr_variant": 67,
+   "missing": 38,
+   "partial_caption": 41,
+   "prose": 4,
+   "other_label_above_mid": 5,
+   "fragment_other_label": 37,
+   "other": 25,
+   "single_token": 5,
+   "other_label_above_far": 4,
+   "other_label_below_near": 2,
+   "other_label_above_near": 3,
+   "other_label_right_far": 1,
+   "other_label_left_near": 1,
+   "other_label_diagonal_mid": 3,
+   "other_label_left_far": 1,
+   "other_label_diagonal_far": 12,
+   "other_label_diagonal_near": 12
+  },
+  "rente": {
+   "partial_caption": 21,
+   "single_token": 47,
+   "other_label_right_near": 81,
+   "other_label_diagonal_near": 7,
+   "other": 74,
+   "other_label_diagonal_far": 89,
+   "fragment_other_label": 57,
+   "other_label_above_far": 6,
+   "other_label_diagonal_mid": 3,
+   "other_label_above_mid": 4,
+   "prose": 5,
+   "other_label_above_near": 5,
+   "ocr_variant": 4,
+   "missing": 1
+  },
+  "wohngeld": {
+   "other": 19,
+   "ocr_variant": 54,
+   "missing": 77,
+   "partial_caption": 76,
+   "fragment_other_label": 33,
+   "single_token": 21,
+   "other_label_above_mid": 3,
+   "other_label_above_far": 15,
+   "prose": 5,
+   "other_label_below_far": 3,
+   "other_label_below_mid": 1,
+   "other_label_diagonal_near": 4,
+   "other_label_left_near": 1,
+   "other_label_diagonal_far": 7
+  }
+ },
+ "transitions": {}
+}

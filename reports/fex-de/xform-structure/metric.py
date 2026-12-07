@@ -104,7 +104,7 @@ def match(fields: list[dict], preds: list[dict]) -> list[tuple[int, int, float]]
 def score(fields: list[dict], preds: list[dict]) -> dict:
     pairs = match(fields, preds)
     accuracy = denominator = exact = normalized = verifiable = 0
-    coverage = recall = label_required = 0
+    coverage = coverage_denominator = recall = label_required = 0
     claims = 0
     same_type = 0
     fully_correct = 0
@@ -129,6 +129,7 @@ def score(fields: list[dict], preds: list[dict]) -> dict:
             normalized += int(correct)
         if field["labelRequired"]:
             coverage += int(bool(claim))
+            coverage_denominator += 1
             recall += int(correct)
         if field["type"] == pred["type"]:
             same_type += 1
@@ -140,7 +141,7 @@ def score(fields: list[dict], preds: list[dict]) -> dict:
         "matched": matched, "unmatchedGt": len(fields) - matched,
         "falsePredictions": len(preds) - matched,
         "labelAccuracy": [accuracy, denominator],
-        "coverage": [coverage, label_required],
+        "coverage": [coverage, coverage_denominator],
         "endToEndRecall": [recall, label_required],
         "precision": [accuracy, claims],
         "exactMatch": [exact, verifiable],

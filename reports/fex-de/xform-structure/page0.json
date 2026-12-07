@@ -1,0 +1,9720 @@
+{
+ "families": {
+  "bafoeg": {
+   "mask_all": {
+    "coverage": [
+     96,
+     97
+    ],
+    "detectionF1": [
+     97,
+     354
+    ],
+    "detectionPrecision": [
+     97,
+     169
+    ],
+    "detectionRecall": [
+     97,
+     282
+    ],
+    "endToEndRecall": [
+     54,
+     282
+    ],
+    "exactMatch": [
+     54,
+     96
+    ],
+    "falsePredictions": 72,
+    "fullyCorrect": 54,
+    "gtFields": 282,
+    "labelAccuracy": [
+     54,
+     97
+    ],
+    "matched": 97,
+    "normalizedMatch": [
+     54,
+     96
+    ],
+    "precision": [
+     54,
+     157
+    ],
+    "predictions": 169,
+    "sameType": 95,
+    "sameTypePrecision": [
+     95,
+     169
+    ],
+    "sameTypeRecall": [
+     95,
+     282
+    ],
+    "unmatchedGt": 185
+   },
+   "mask_current": {
+    "coverage": [
+     97,
+     97
+    ],
+    "detectionF1": [
+     97,
+     354
+    ],
+    "detectionPrecision": [
+     97,
+     169
+    ],
+    "detectionRecall": [
+     97,
+     282
+    ],
+    "endToEndRecall": [
+     79,
+     282
+    ],
+    "exactMatch": [
+     78,
+     97
+    ],
+    "falsePredictions": 72,
+    "fullyCorrect": 79,
+    "gtFields": 282,
+    "labelAccuracy": [
+     79,
+     97
+    ],
+    "matched": 97,
+    "normalizedMatch": [
+     79,
+     97
+    ],
+    "precision": [
+     79,
+     160
+    ],
+    "predictions": 169,
+    "sameType": 95,
+    "sameTypePrecision": [
+     95,
+     169
+    ],
+    "sameTypeRecall": [
+     95,
+     282
+    ],
+    "unmatchedGt": 185
+   },
+   "mask_guard": {
+    "coverage": [
+     97,
+     97
+    ],
+    "detectionF1": [
+     97,
+     354
+    ],
+    "detectionPrecision": [
+     97,
+     169
+    ],
+    "detectionRecall": [
+     97,
+     282
+    ],
+    "endToEndRecall": [
+     65,
+     282
+    ],
+    "exactMatch": [
+     64,
+     97
+    ],
+    "falsePredictions": 72,
+    "fullyCorrect": 65,
+    "gtFields": 282,
+    "labelAccuracy": [
+     65,
+     97
+    ],
+    "matched": 97,
+    "normalizedMatch": [
+     65,
+     97
+    ],
+    "precision": [
+     65,
+     164
+    ],
+    "predictions": 169,
+    "sameType": 95,
+    "sameTypePrecision": [
+     95,
+     169
+    ],
+    "sameTypeRecall": [
+     95,
+     282
+    ],
+    "unmatchedGt": 185
+   },
+   "merged_current": {
+    "coverage": [
+     97,
+     282
+    ],
+    "detectionF1": [
+     282,
+     354
+    ],
+    "detectionPrecision": [
+     282,
+     354
+    ],
+    "detectionRecall": [
+     282,
+     282
+    ],
+    "endToEndRecall": [
+     79,
+     282
+    ],
+    "exactMatch": [
+     78,
+     97
+    ],
+    "falsePredictions": 72,
+    "fullyCorrect": 79,
+    "gtFields": 282,
+    "labelAccuracy": [
+     79,
+     282
+    ],
+    "matched": 282,
+    "normalizedMatch": [
+     79,
+     97
+    ],
+    "precision": [
+     79,
+     160
+    ],
+    "predictions": 354,
+    "sameType": 280,
+    "sameTypePrecision": [
+     280,
+     354
+    ],
+    "sameTypeRecall": [
+     280,
+     282
+    ],
+    "unmatchedGt": 0
+   },
+   "merged_fill": {
+    "coverage": [
+     247,
+     282
+    ],
+    "detectionF1": [
+     282,
+     354
+    ],
+    "detectionPrecision": [
+     282,
+     354
+    ],
+    "detectionRecall": [
+     282,
+     282
+    ],
+    "endToEndRecall": [
+     174,
+     282
+    ],
+    "exactMatch": [
+     165,
+     247
+    ],
+    "falsePredictions": 72,
+    "fullyCorrect": 174,
+    "gtFields": 282,
+    "labelAccuracy": [
+     174,
+     282
+    ],
+    "matched": 282,
+    "normalizedMatch": [
+     174,
+     247
+    ],
+    "precision": [
+     174,
+     314
+    ],
+    "predictions": 354,
+    "sameType": 280,
+    "sameTypePrecision": [
+     280,
+     354
+    ],
+    "sameTypeRecall": [
+     280,
+     282
+    ],
+    "unmatchedGt": 0
+   },
+   "merged_guard": {
+    "coverage": [
+     247,
+     282
+    ],
+    "detectionF1": [
+     282,
+     354
+    ],
+    "detectionPrecision": [
+     282,
+     354
+    ],
+    "detectionRecall": [
+     282,
+     282
+    ],
+    "endToEndRecall": [
+     161,
+     282
+    ],
+    "exactMatch": [
+     152,
+     247
+    ],
+    "falsePredictions": 72,
+    "fullyCorrect": 161,
+    "gtFields": 282,
+    "labelAccuracy": [
+     161,
+     282
+    ],
+    "matched": 282,
+    "normalizedMatch": [
+     161,
+     247
+    ],
+    "precision": [
+     161,
+     314
+    ],
+    "predictions": 354,
+    "sameType": 280,
+    "sameTypePrecision": [
+     280,
+     354
+    ],
+    "sameTypeRecall": [
+     280,
+     282
+    ],
+    "unmatchedGt": 0
+   }
+  },
+  "buergergeld": {
+   "mask_all": {
+    "coverage": [
+     201,
+     205
+    ],
+    "detectionF1": [
+     205,
+     326
+    ],
+    "detectionPrecision": [
+     205,
+     304
+    ],
+    "detectionRecall": [
+     205,
+     227
+    ],
+    "endToEndRecall": [
+     130,
+     227
+    ],
+    "exactMatch": [
+     129,
+     199
+    ],
+    "falsePredictions": 99,
+    "fullyCorrect": 96,
+    "gtFields": 227,
+    "labelAccuracy": [
+     130,
+     203
+    ],
+    "matched": 205,
+    "normalizedMatch": [
+     130,
+     199
+    ],
+    "precision": [
+     130,
+     292
+    ],
+    "predictions": 304,
+    "sameType": 164,
+    "sameTypePrecision": [
+     164,
+     304
+    ],
+    "sameTypeRecall": [
+     164,
+     227
+    ],
+    "unmatchedGt": 22
+   },
+   "mask_current": {
+    "coverage": [
+     196,
+     205
+    ],
+    "detectionF1": [
+     205,
+     326
+    ],
+    "detectionPrecision": [
+     205,
+     304
+    ],
+    "detectionRecall": [
+     205,
+     227
+    ],
+    "endToEndRecall": [
+     178,
+     227
+    ],
+    "exactMatch": [
+     177,
+     196
+    ],
+    "falsePredictions": 99,
+    "fullyCorrect": 145,
+    "gtFields": 227,
+    "labelAccuracy": [
+     178,
+     203
+    ],
+    "matched": 205,
+    "normalizedMatch": [
+     178,
+     196
+    ],
+    "precision": [
+     178,
+     272
+    ],
+    "predictions": 304,
+    "sameType": 164,
+    "sameTypePrecision": [
+     164,
+     304
+    ],
+    "sameTypeRecall": [
+     164,
+     227
+    ],
+    "unmatchedGt": 22
+   },
+   "mask_guard": {
+    "coverage": [
+     204,
+     205
+    ],
+    "detectionF1": [
+     205,
+     326
+    ],
+    "detectionPrecision": [
+     205,
+     304
+    ],
+    "detectionRecall": [
+     205,
+     227
+    ],
+    "endToEndRecall": [
+     158,
+     227
+    ],
+    "exactMatch": [
+     157,
+     202
+    ],
+    "falsePredictions": 99,
+    "fullyCorrect": 124,
+    "gtFields": 227,
+    "labelAccuracy": [
+     158,
+     203
+    ],
+    "matched": 205,
+    "normalizedMatch": [
+     158,
+     202
+    ],
+    "precision": [
+     158,
+     301
+    ],
+    "predictions": 304,
+    "sameType": 164,
+    "sameTypePrecision": [
+     164,
+     304
+    ],
+    "sameTypeRecall": [
+     164,
+     227
+    ],
+    "unmatchedGt": 22
+   },
+   "merged_current": {
+    "coverage": [
+     196,
+     227
+    ],
+    "detectionF1": [
+     227,
+     326
+    ],
+    "detectionPrecision": [
+     227,
+     326
+    ],
+    "detectionRecall": [
+     227,
+     227
+    ],
+    "endToEndRecall": [
+     178,
+     227
+    ],
+    "exactMatch": [
+     177,
+     196
+    ],
+    "falsePredictions": 99,
+    "fullyCorrect": 145,
+    "gtFields": 227,
+    "labelAccuracy": [
+     178,
+     225
+    ],
+    "matched": 227,
+    "normalizedMatch": [
+     178,
+     196
+    ],
+    "precision": [
+     178,
+     272
+    ],
+    "predictions": 326,
+    "sameType": 186,
+    "sameTypePrecision": [
+     186,
+     326
+    ],
+    "sameTypeRecall": [
+     186,
+     227
+    ],
+    "unmatchedGt": 0
+   },
+   "merged_fill": {
+    "coverage": [
+     226,
+     227
+    ],
+    "detectionF1": [
+     227,
+     326
+    ],
+    "detectionPrecision": [
+     227,
+     326
+    ],
+    "detectionRecall": [
+     227,
+     227
+    ],
+    "endToEndRecall": [
+     196,
+     227
+    ],
+    "exactMatch": [
+     188,
+     224
+    ],
+    "falsePredictions": 99,
+    "fullyCorrect": 162,
+    "gtFields": 227,
+    "labelAccuracy": [
+     196,
+     225
+    ],
+    "matched": 227,
+    "normalizedMatch": [
+     196,
+     224
+    ],
+    "precision": [
+     196,
+     323
+    ],
+    "predictions": 326,
+    "sameType": 186,
+    "sameTypePrecision": [
+     186,
+     326
+    ],
+    "sameTypeRecall": [
+     186,
+     227
+    ],
+    "unmatchedGt": 0
+   },
+   "merged_guard": {
+    "coverage": [
+     226,
+     227
+    ],
+    "detectionF1": [
+     227,
+     326
+    ],
+    "detectionPrecision": [
+     227,
+     326
+    ],
+    "detectionRecall": [
+     227,
+     227
+    ],
+    "endToEndRecall": [
+     175,
+     227
+    ],
+    "exactMatch": [
+     167,
+     224
+    ],
+    "falsePredictions": 99,
+    "fullyCorrect": 141,
+    "gtFields": 227,
+    "labelAccuracy": [
+     175,
+     225
+    ],
+    "matched": 227,
+    "normalizedMatch": [
+     175,
+     224
+    ],
+    "precision": [
+     175,
+     323
+    ],
+    "predictions": 326,
+    "sameType": 186,
+    "sameTypePrecision": [
+     186,
+     326
+    ],
+    "sameTypeRecall": [
+     186,
+     227
+    ],
+    "unmatchedGt": 0
+   }
+  },
+  "justiz": {
+   "mask_all": {
+    "coverage": [
+     82,
+     110
+    ],
+    "detectionF1": [
+     110,
+     271
+    ],
+    "detectionPrecision": [
+     110,
+     191
+    ],
+    "detectionRecall": [
+     110,
+     190
+    ],
+    "endToEndRecall": [
+     34,
+     190
+    ],
+    "exactMatch": [
+     26,
+     81
+    ],
+    "falsePredictions": 81,
+    "fullyCorrect": 24,
+    "gtFields": 190,
+    "labelAccuracy": [
+     34,
+     108
+    ],
+    "matched": 110,
+    "normalizedMatch": [
+     34,
+     81
+    ],
+    "precision": [
+     34,
+     131
+    ],
+    "predictions": 191,
+    "sameType": 80,
+    "sameTypePrecision": [
+     80,
+     191
+    ],
+    "sameTypeRecall": [
+     80,
+     190
+    ],
+    "unmatchedGt": 80
+   },
+   "mask_current": {
+    "coverage": [
+     106,
+     110
+    ],
+    "detectionF1": [
+     110,
+     271
+    ],
+    "detectionPrecision": [
+     110,
+     191
+    ],
+    "detectionRecall": [
+     110,
+     190
+    ],
+    "endToEndRecall": [
+     51,
+     190
+    ],
+    "exactMatch": [
+     43,
+     104
+    ],
+    "falsePredictions": 81,
+    "fullyCorrect": 42,
+    "gtFields": 190,
+    "labelAccuracy": [
+     51,
+     108
+    ],
+    "matched": 110,
+    "normalizedMatch": [
+     51,
+     104
+    ],
+    "precision": [
+     51,
+     152
+    ],
+    "predictions": 191,
+    "sameType": 80,
+    "sameTypePrecision": [
+     80,
+     191
+    ],
+    "sameTypeRecall": [
+     80,
+     190
+    ],
+    "unmatchedGt": 80
+   },
+   "mask_guard": {
+    "coverage": [
+     109,
+     110
+    ],
+    "detectionF1": [
+     110,
+     271
+    ],
+    "detectionPrecision": [
+     110,
+     191
+    ],
+    "detectionRecall": [
+     110,
+     190
+    ],
+    "endToEndRecall": [
+     42,
+     190
+    ],
+    "exactMatch": [
+     33,
+     107
+    ],
+    "falsePredictions": 81,
+    "fullyCorrect": 31,
+    "gtFields": 190,
+    "labelAccuracy": [
+     42,
+     108
+    ],
+    "matched": 110,
+    "normalizedMatch": [
+     42,
+     107
+    ],
+    "precision": [
+     42,
+     177
+    ],
+    "predictions": 191,
+    "sameType": 80,
+    "sameTypePrecision": [
+     80,
+     191
+    ],
+    "sameTypeRecall": [
+     80,
+     190
+    ],
+    "unmatchedGt": 80
+   },
+   "merged_current": {
+    "coverage": [
+     106,
+     185
+    ],
+    "detectionF1": [
+     185,
+     271
+    ],
+    "detectionPrecision": [
+     185,
+     266
+    ],
+    "detectionRecall": [
+     185,
+     190
+    ],
+    "endToEndRecall": [
+     51,
+     190
+    ],
+    "exactMatch": [
+     43,
+     104
+    ],
+    "falsePredictions": 81,
+    "fullyCorrect": 42,
+    "gtFields": 190,
+    "labelAccuracy": [
+     51,
+     181
+    ],
+    "matched": 185,
+    "normalizedMatch": [
+     51,
+     104
+    ],
+    "precision": [
+     51,
+     152
+    ],
+    "predictions": 266,
+    "sameType": 155,
+    "sameTypePrecision": [
+     155,
+     266
+    ],
+    "sameTypeRecall": [
+     155,
+     190
+    ],
+    "unmatchedGt": 5
+   },
+   "merged_fill": {
+    "coverage": [
+     169,
+     185
+    ],
+    "detectionF1": [
+     185,
+     271
+    ],
+    "detectionPrecision": [
+     185,
+     266
+    ],
+    "detectionRecall": [
+     185,
+     190
+    ],
+    "endToEndRecall": [
+     86,
+     190
+    ],
+    "exactMatch": [
+     76,
+     165
+    ],
+    "falsePredictions": 81,
+    "fullyCorrect": 77,
+    "gtFields": 190,
+    "labelAccuracy": [
+     86,
+     181
+    ],
+    "matched": 185,
+    "normalizedMatch": [
+     86,
+     165
+    ],
+    "precision": [
+     86,
+     228
+    ],
+    "predictions": 266,
+    "sameType": 155,
+    "sameTypePrecision": [
+     155,
+     266
+    ],
+    "sameTypeRecall": [
+     155,
+     190
+    ],
+    "unmatchedGt": 5
+   },
+   "merged_guard": {
+    "coverage": [
+     169,
+     185
+    ],
+    "detectionF1": [
+     185,
+     271
+    ],
+    "detectionPrecision": [
+     185,
+     266
+    ],
+    "detectionRecall": [
+     185,
+     190
+    ],
+    "endToEndRecall": [
+     77,
+     190
+    ],
+    "exactMatch": [
+     66,
+     165
+    ],
+    "falsePredictions": 81,
+    "fullyCorrect": 66,
+    "gtFields": 190,
+    "labelAccuracy": [
+     77,
+     181
+    ],
+    "matched": 185,
+    "normalizedMatch": [
+     77,
+     165
+    ],
+    "precision": [
+     77,
+     228
+    ],
+    "predictions": 266,
+    "sameType": 155,
+    "sameTypePrecision": [
+     155,
+     266
+    ],
+    "sameTypeRecall": [
+     155,
+     190
+    ],
+    "unmatchedGt": 5
+   }
+  },
+  "rente": {
+   "mask_all": {
+    "coverage": [
+     23,
+     31
+    ],
+    "detectionF1": [
+     31,
+     47
+    ],
+    "detectionPrecision": [
+     31,
+     34
+    ],
+    "detectionRecall": [
+     31,
+     44
+    ],
+    "endToEndRecall": [
+     12,
+     44
+    ],
+    "exactMatch": [
+     11,
+     23
+    ],
+    "falsePredictions": 3,
+    "fullyCorrect": 9,
+    "gtFields": 44,
+    "labelAccuracy": [
+     12,
+     31
+    ],
+    "matched": 31,
+    "normalizedMatch": [
+     12,
+     23
+    ],
+    "precision": [
+     12,
+     26
+    ],
+    "predictions": 34,
+    "sameType": 21,
+    "sameTypePrecision": [
+     21,
+     34
+    ],
+    "sameTypeRecall": [
+     21,
+     44
+    ],
+    "unmatchedGt": 13
+   },
+   "mask_current": {
+    "coverage": [
+     31,
+     31
+    ],
+    "detectionF1": [
+     31,
+     47
+    ],
+    "detectionPrecision": [
+     31,
+     34
+    ],
+    "detectionRecall": [
+     31,
+     44
+    ],
+    "endToEndRecall": [
+     22,
+     44
+    ],
+    "exactMatch": [
+     19,
+     31
+    ],
+    "falsePredictions": 3,
+    "fullyCorrect": 12,
+    "gtFields": 44,
+    "labelAccuracy": [
+     22,
+     31
+    ],
+    "matched": 31,
+    "normalizedMatch": [
+     22,
+     31
+    ],
+    "precision": [
+     22,
+     32
+    ],
+    "predictions": 34,
+    "sameType": 21,
+    "sameTypePrecision": [
+     21,
+     34
+    ],
+    "sameTypeRecall": [
+     21,
+     44
+    ],
+    "unmatchedGt": 13
+   },
+   "mask_guard": {
+    "coverage": [
+     31,
+     31
+    ],
+    "detectionF1": [
+     31,
+     47
+    ],
+    "detectionPrecision": [
+     31,
+     34
+    ],
+    "detectionRecall": [
+     31,
+     44
+    ],
+    "endToEndRecall": [
+     18,
+     44
+    ],
+    "exactMatch": [
+     17,
+     31
+    ],
+    "falsePredictions": 3,
+    "fullyCorrect": 14,
+    "gtFields": 44,
+    "labelAccuracy": [
+     18,
+     31
+    ],
+    "matched": 31,
+    "normalizedMatch": [
+     18,
+     31
+    ],
+    "precision": [
+     18,
+     34
+    ],
+    "predictions": 34,
+    "sameType": 21,
+    "sameTypePrecision": [
+     21,
+     34
+    ],
+    "sameTypeRecall": [
+     21,
+     44
+    ],
+    "unmatchedGt": 13
+   },
+   "merged_current": {
+    "coverage": [
+     31,
+     44
+    ],
+    "detectionF1": [
+     44,
+     47
+    ],
+    "detectionPrecision": [
+     44,
+     47
+    ],
+    "detectionRecall": [
+     44,
+     44
+    ],
+    "endToEndRecall": [
+     22,
+     44
+    ],
+    "exactMatch": [
+     19,
+     31
+    ],
+    "falsePredictions": 3,
+    "fullyCorrect": 12,
+    "gtFields": 44,
+    "labelAccuracy": [
+     22,
+     44
+    ],
+    "matched": 44,
+    "normalizedMatch": [
+     22,
+     31
+    ],
+    "precision": [
+     22,
+     32
+    ],
+    "predictions": 47,
+    "sameType": 34,
+    "sameTypePrecision": [
+     34,
+     47
+    ],
+    "sameTypeRecall": [
+     34,
+     44
+    ],
+    "unmatchedGt": 0
+   },
+   "merged_fill": {
+    "coverage": [
+     41,
+     44
+    ],
+    "detectionF1": [
+     44,
+     47
+    ],
+    "detectionPrecision": [
+     44,
+     47
+    ],
+    "detectionRecall": [
+     44,
+     44
+    ],
+    "endToEndRecall": [
+     28,
+     44
+    ],
+    "exactMatch": [
+     22,
+     41
+    ],
+    "falsePredictions": 3,
+    "fullyCorrect": 18,
+    "gtFields": 44,
+    "labelAccuracy": [
+     28,
+     44
+    ],
+    "matched": 44,
+    "normalizedMatch": [
+     28,
+     41
+    ],
+    "precision": [
+     28,
+     44
+    ],
+    "predictions": 47,
+    "sameType": 34,
+    "sameTypePrecision": [
+     34,
+     47
+    ],
+    "sameTypeRecall": [
+     34,
+     44
+    ],
+    "unmatchedGt": 0
+   },
+   "merged_guard": {
+    "coverage": [
+     41,
+     44
+    ],
+    "detectionF1": [
+     44,
+     47
+    ],
+    "detectionPrecision": [
+     44,
+     47
+    ],
+    "detectionRecall": [
+     44,
+     44
+    ],
+    "endToEndRecall": [
+     23,
+     44
+    ],
+    "exactMatch": [
+     19,
+     41
+    ],
+    "falsePredictions": 3,
+    "fullyCorrect": 19,
+    "gtFields": 44,
+    "labelAccuracy": [
+     23,
+     44
+    ],
+    "matched": 44,
+    "normalizedMatch": [
+     23,
+     41
+    ],
+    "precision": [
+     23,
+     44
+    ],
+    "predictions": 47,
+    "sameType": 34,
+    "sameTypePrecision": [
+     34,
+     47
+    ],
+    "sameTypeRecall": [
+     34,
+     44
+    ],
+    "unmatchedGt": 0
+   }
+  },
+  "wohngeld": {
+   "mask_all": {
+    "coverage": [
+     127,
+     194
+    ],
+    "detectionF1": [
+     194,
+     248
+    ],
+    "detectionPrecision": [
+     194,
+     219
+    ],
+    "detectionRecall": [
+     194,
+     223
+    ],
+    "endToEndRecall": [
+     64,
+     223
+    ],
+    "exactMatch": [
+     62,
+     119
+    ],
+    "falsePredictions": 25,
+    "fullyCorrect": 59,
+    "gtFields": 223,
+    "labelAccuracy": [
+     64,
+     172
+    ],
+    "matched": 194,
+    "normalizedMatch": [
+     64,
+     119
+    ],
+    "precision": [
+     64,
+     151
+    ],
+    "predictions": 219,
+    "sameType": 182,
+    "sameTypePrecision": [
+     182,
+     219
+    ],
+    "sameTypeRecall": [
+     182,
+     223
+    ],
+    "unmatchedGt": 29
+   },
+   "mask_current": {
+    "coverage": [
+     156,
+     194
+    ],
+    "detectionF1": [
+     194,
+     248
+    ],
+    "detectionPrecision": [
+     194,
+     219
+    ],
+    "detectionRecall": [
+     194,
+     223
+    ],
+    "endToEndRecall": [
+     97,
+     223
+    ],
+    "exactMatch": [
+     96,
+     146
+    ],
+    "falsePredictions": 25,
+    "fullyCorrect": 87,
+    "gtFields": 223,
+    "labelAccuracy": [
+     97,
+     172
+    ],
+    "matched": 194,
+    "normalizedMatch": [
+     97,
+     146
+    ],
+    "precision": [
+     97,
+     174
+    ],
+    "predictions": 219,
+    "sameType": 182,
+    "sameTypePrecision": [
+     182,
+     219
+    ],
+    "sameTypeRecall": [
+     182,
+     223
+    ],
+    "unmatchedGt": 29
+   },
+   "mask_guard": {
+    "coverage": [
+     161,
+     194
+    ],
+    "detectionF1": [
+     194,
+     248
+    ],
+    "detectionPrecision": [
+     194,
+     219
+    ],
+    "detectionRecall": [
+     194,
+     223
+    ],
+    "endToEndRecall": [
+     83,
+     223
+    ],
+    "exactMatch": [
+     82,
+     147
+    ],
+    "falsePredictions": 25,
+    "fullyCorrect": 76,
+    "gtFields": 223,
+    "labelAccuracy": [
+     83,
+     172
+    ],
+    "matched": 194,
+    "normalizedMatch": [
+     83,
+     147
+    ],
+    "precision": [
+     83,
+     185
+    ],
+    "predictions": 219,
+    "sameType": 182,
+    "sameTypePrecision": [
+     182,
+     219
+    ],
+    "sameTypeRecall": [
+     182,
+     223
+    ],
+    "unmatchedGt": 29
+   },
+   "merged_current": {
+    "coverage": [
+     156,
+     223
+    ],
+    "detectionF1": [
+     223,
+     248
+    ],
+    "detectionPrecision": [
+     223,
+     248
+    ],
+    "detectionRecall": [
+     223,
+     223
+    ],
+    "endToEndRecall": [
+     97,
+     223
+    ],
+    "exactMatch": [
+     96,
+     146
+    ],
+    "falsePredictions": 25,
+    "fullyCorrect": 87,
+    "gtFields": 223,
+    "labelAccuracy": [
+     97,
+     200
+    ],
+    "matched": 223,
+    "normalizedMatch": [
+     97,
+     146
+    ],
+    "precision": [
+     97,
+     174
+    ],
+    "predictions": 248,
+    "sameType": 211,
+    "sameTypePrecision": [
+     211,
+     248
+    ],
+    "sameTypeRecall": [
+     211,
+     223
+    ],
+    "unmatchedGt": 0
+   },
+   "merged_fill": {
+    "coverage": [
+     186,
+     223
+    ],
+    "detectionF1": [
+     223,
+     248
+    ],
+    "detectionPrecision": [
+     223,
+     248
+    ],
+    "detectionRecall": [
+     223,
+     223
+    ],
+    "endToEndRecall": [
+     108,
+     223
+    ],
+    "exactMatch": [
+     106,
+     172
+    ],
+    "falsePredictions": 25,
+    "fullyCorrect": 98,
+    "gtFields": 223,
+    "labelAccuracy": [
+     108,
+     200
+    ],
+    "matched": 223,
+    "normalizedMatch": [
+     108,
+     172
+    ],
+    "precision": [
+     108,
+     210
+    ],
+    "predictions": 248,
+    "sameType": 211,
+    "sameTypePrecision": [
+     211,
+     248
+    ],
+    "sameTypeRecall": [
+     211,
+     223
+    ],
+    "unmatchedGt": 0
+   },
+   "merged_guard": {
+    "coverage": [
+     186,
+     223
+    ],
+    "detectionF1": [
+     223,
+     248
+    ],
+    "detectionPrecision": [
+     223,
+     248
+    ],
+    "detectionRecall": [
+     223,
+     223
+    ],
+    "endToEndRecall": [
+     95,
+     223
+    ],
+    "exactMatch": [
+     93,
+     172
+    ],
+    "falsePredictions": 25,
+    "fullyCorrect": 88,
+    "gtFields": 223,
+    "labelAccuracy": [
+     95,
+     200
+    ],
+    "matched": 223,
+    "normalizedMatch": [
+     95,
+     172
+    ],
+    "precision": [
+     95,
+     210
+    ],
+    "predictions": 248,
+    "sameType": 211,
+    "sameTypePrecision": [
+     211,
+     248
+    ],
+    "sameTypeRecall": [
+     211,
+     223
+    ],
+    "unmatchedGt": 0
+   }
+  }
+ },
+ "forms": [
+  {
+   "family": "bafoeg",
+   "id": "bafoeg-formblatt-1",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      10,
+      10
+     ],
+     "endToEndRecall": [
+      7,
+      37
+     ],
+     "exactMatch": [
+      7,
+      10
+     ],
+     "falsePredictions": 11,
+     "fullyCorrect": 7,
+     "gtFields": 37,
+     "labelAccuracy": [
+      7,
+      10
+     ],
+     "matched": 10,
+     "normalizedMatch": [
+      7,
+      10
+     ],
+     "precision": [
+      7,
+      20
+     ],
+     "predictions": 21,
+     "sameType": 10,
+     "unmatchedGt": 27
+    },
+    "mask_current": {
+     "coverage": [
+      10,
+      10
+     ],
+     "endToEndRecall": [
+      8,
+      37
+     ],
+     "exactMatch": [
+      8,
+      10
+     ],
+     "falsePredictions": 11,
+     "fullyCorrect": 8,
+     "gtFields": 37,
+     "labelAccuracy": [
+      8,
+      10
+     ],
+     "matched": 10,
+     "normalizedMatch": [
+      8,
+      10
+     ],
+     "precision": [
+      8,
+      20
+     ],
+     "predictions": 21,
+     "sameType": 10,
+     "unmatchedGt": 27
+    },
+    "mask_guard": {
+     "coverage": [
+      10,
+      10
+     ],
+     "endToEndRecall": [
+      8,
+      37
+     ],
+     "exactMatch": [
+      8,
+      10
+     ],
+     "falsePredictions": 11,
+     "fullyCorrect": 8,
+     "gtFields": 37,
+     "labelAccuracy": [
+      8,
+      10
+     ],
+     "matched": 10,
+     "normalizedMatch": [
+      8,
+      10
+     ],
+     "precision": [
+      8,
+      20
+     ],
+     "predictions": 21,
+     "sameType": 10,
+     "unmatchedGt": 27
+    },
+    "merged_current": {
+     "coverage": [
+      10,
+      37
+     ],
+     "endToEndRecall": [
+      8,
+      37
+     ],
+     "exactMatch": [
+      8,
+      10
+     ],
+     "falsePredictions": 11,
+     "fullyCorrect": 8,
+     "gtFields": 37,
+     "labelAccuracy": [
+      8,
+      37
+     ],
+     "matched": 37,
+     "normalizedMatch": [
+      8,
+      10
+     ],
+     "precision": [
+      8,
+      20
+     ],
+     "predictions": 48,
+     "sameType": 37,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      32,
+      37
+     ],
+     "endToEndRecall": [
+      21,
+      37
+     ],
+     "exactMatch": [
+      19,
+      32
+     ],
+     "falsePredictions": 11,
+     "fullyCorrect": 21,
+     "gtFields": 37,
+     "labelAccuracy": [
+      21,
+      37
+     ],
+     "matched": 37,
+     "normalizedMatch": [
+      21,
+      32
+     ],
+     "precision": [
+      21,
+      42
+     ],
+     "predictions": 48,
+     "sameType": 37,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      32,
+      37
+     ],
+     "endToEndRecall": [
+      21,
+      37
+     ],
+     "exactMatch": [
+      19,
+      32
+     ],
+     "falsePredictions": 11,
+     "fullyCorrect": 21,
+     "gtFields": 37,
+     "labelAccuracy": [
+      21,
+      37
+     ],
+     "matched": 37,
+     "normalizedMatch": [
+      21,
+      32
+     ],
+     "precision": [
+      21,
+      42
+     ],
+     "predictions": 48,
+     "sameType": 37,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "bafoeg",
+   "id": "bafoeg-formblatt-10",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      1,
+      1
+     ],
+     "endToEndRecall": [
+      1,
+      5
+     ],
+     "exactMatch": [
+      1,
+      1
+     ],
+     "falsePredictions": 2,
+     "fullyCorrect": 1,
+     "gtFields": 5,
+     "labelAccuracy": [
+      1,
+      1
+     ],
+     "matched": 1,
+     "normalizedMatch": [
+      1,
+      1
+     ],
+     "precision": [
+      1,
+      2
+     ],
+     "predictions": 3,
+     "sameType": 1,
+     "unmatchedGt": 4
+    },
+    "mask_current": {
+     "coverage": [
+      1,
+      1
+     ],
+     "endToEndRecall": [
+      1,
+      5
+     ],
+     "exactMatch": [
+      1,
+      1
+     ],
+     "falsePredictions": 2,
+     "fullyCorrect": 1,
+     "gtFields": 5,
+     "labelAccuracy": [
+      1,
+      1
+     ],
+     "matched": 1,
+     "normalizedMatch": [
+      1,
+      1
+     ],
+     "precision": [
+      1,
+      2
+     ],
+     "predictions": 3,
+     "sameType": 1,
+     "unmatchedGt": 4
+    },
+    "mask_guard": {
+     "coverage": [
+      1,
+      1
+     ],
+     "endToEndRecall": [
+      1,
+      5
+     ],
+     "exactMatch": [
+      1,
+      1
+     ],
+     "falsePredictions": 2,
+     "fullyCorrect": 1,
+     "gtFields": 5,
+     "labelAccuracy": [
+      1,
+      1
+     ],
+     "matched": 1,
+     "normalizedMatch": [
+      1,
+      1
+     ],
+     "precision": [
+      1,
+      2
+     ],
+     "predictions": 3,
+     "sameType": 1,
+     "unmatchedGt": 4
+    },
+    "merged_current": {
+     "coverage": [
+      1,
+      5
+     ],
+     "endToEndRecall": [
+      1,
+      5
+     ],
+     "exactMatch": [
+      1,
+      1
+     ],
+     "falsePredictions": 2,
+     "fullyCorrect": 1,
+     "gtFields": 5,
+     "labelAccuracy": [
+      1,
+      5
+     ],
+     "matched": 5,
+     "normalizedMatch": [
+      1,
+      1
+     ],
+     "precision": [
+      1,
+      2
+     ],
+     "predictions": 7,
+     "sameType": 5,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      5,
+      5
+     ],
+     "endToEndRecall": [
+      4,
+      5
+     ],
+     "exactMatch": [
+      4,
+      5
+     ],
+     "falsePredictions": 2,
+     "fullyCorrect": 4,
+     "gtFields": 5,
+     "labelAccuracy": [
+      4,
+      5
+     ],
+     "matched": 5,
+     "normalizedMatch": [
+      4,
+      5
+     ],
+     "precision": [
+      4,
+      6
+     ],
+     "predictions": 7,
+     "sameType": 5,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      5,
+      5
+     ],
+     "endToEndRecall": [
+      4,
+      5
+     ],
+     "exactMatch": [
+      4,
+      5
+     ],
+     "falsePredictions": 2,
+     "fullyCorrect": 4,
+     "gtFields": 5,
+     "labelAccuracy": [
+      4,
+      5
+     ],
+     "matched": 5,
+     "normalizedMatch": [
+      4,
+      5
+     ],
+     "precision": [
+      4,
+      6
+     ],
+     "predictions": 7,
+     "sameType": 5,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "bafoeg",
+   "id": "bafoeg-formblatt-2",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      24,
+      24
+     ],
+     "endToEndRecall": [
+      14,
+      46
+     ],
+     "exactMatch": [
+      14,
+      24
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 14,
+     "gtFields": 46,
+     "labelAccuracy": [
+      14,
+      24
+     ],
+     "matched": 24,
+     "normalizedMatch": [
+      14,
+      24
+     ],
+     "precision": [
+      14,
+      28
+     ],
+     "predictions": 29,
+     "sameType": 24,
+     "unmatchedGt": 22
+    },
+    "mask_current": {
+     "coverage": [
+      24,
+      24
+     ],
+     "endToEndRecall": [
+      23,
+      46
+     ],
+     "exactMatch": [
+      23,
+      24
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 23,
+     "gtFields": 46,
+     "labelAccuracy": [
+      23,
+      24
+     ],
+     "matched": 24,
+     "normalizedMatch": [
+      23,
+      24
+     ],
+     "precision": [
+      23,
+      29
+     ],
+     "predictions": 29,
+     "sameType": 24,
+     "unmatchedGt": 22
+    },
+    "mask_guard": {
+     "coverage": [
+      24,
+      24
+     ],
+     "endToEndRecall": [
+      18,
+      46
+     ],
+     "exactMatch": [
+      18,
+      24
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 18,
+     "gtFields": 46,
+     "labelAccuracy": [
+      18,
+      24
+     ],
+     "matched": 24,
+     "normalizedMatch": [
+      18,
+      24
+     ],
+     "precision": [
+      18,
+      29
+     ],
+     "predictions": 29,
+     "sameType": 24,
+     "unmatchedGt": 22
+    },
+    "merged_current": {
+     "coverage": [
+      24,
+      46
+     ],
+     "endToEndRecall": [
+      23,
+      46
+     ],
+     "exactMatch": [
+      23,
+      24
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 23,
+     "gtFields": 46,
+     "labelAccuracy": [
+      23,
+      46
+     ],
+     "matched": 46,
+     "normalizedMatch": [
+      23,
+      24
+     ],
+     "precision": [
+      23,
+      29
+     ],
+     "predictions": 51,
+     "sameType": 46,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      42,
+      46
+     ],
+     "endToEndRecall": [
+      32,
+      46
+     ],
+     "exactMatch": [
+      31,
+      42
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 32,
+     "gtFields": 46,
+     "labelAccuracy": [
+      32,
+      46
+     ],
+     "matched": 46,
+     "normalizedMatch": [
+      32,
+      42
+     ],
+     "precision": [
+      32,
+      47
+     ],
+     "predictions": 51,
+     "sameType": 46,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      42,
+      46
+     ],
+     "endToEndRecall": [
+      27,
+      46
+     ],
+     "exactMatch": [
+      26,
+      42
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 27,
+     "gtFields": 46,
+     "labelAccuracy": [
+      27,
+      46
+     ],
+     "matched": 46,
+     "normalizedMatch": [
+      27,
+      42
+     ],
+     "precision": [
+      27,
+      47
+     ],
+     "predictions": 51,
+     "sameType": 46,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "bafoeg",
+   "id": "bafoeg-formblatt-3",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      15,
+      15
+     ],
+     "endToEndRecall": [
+      6,
+      34
+     ],
+     "exactMatch": [
+      6,
+      15
+     ],
+     "falsePredictions": 8,
+     "fullyCorrect": 6,
+     "gtFields": 34,
+     "labelAccuracy": [
+      6,
+      15
+     ],
+     "matched": 15,
+     "normalizedMatch": [
+      6,
+      15
+     ],
+     "precision": [
+      6,
+      23
+     ],
+     "predictions": 23,
+     "sameType": 15,
+     "unmatchedGt": 19
+    },
+    "mask_current": {
+     "coverage": [
+      15,
+      15
+     ],
+     "endToEndRecall": [
+      9,
+      34
+     ],
+     "exactMatch": [
+      9,
+      15
+     ],
+     "falsePredictions": 8,
+     "fullyCorrect": 9,
+     "gtFields": 34,
+     "labelAccuracy": [
+      9,
+      15
+     ],
+     "matched": 15,
+     "normalizedMatch": [
+      9,
+      15
+     ],
+     "precision": [
+      9,
+      21
+     ],
+     "predictions": 23,
+     "sameType": 15,
+     "unmatchedGt": 19
+    },
+    "mask_guard": {
+     "coverage": [
+      15,
+      15
+     ],
+     "endToEndRecall": [
+      7,
+      34
+     ],
+     "exactMatch": [
+      7,
+      15
+     ],
+     "falsePredictions": 8,
+     "fullyCorrect": 7,
+     "gtFields": 34,
+     "labelAccuracy": [
+      7,
+      15
+     ],
+     "matched": 15,
+     "normalizedMatch": [
+      7,
+      15
+     ],
+     "precision": [
+      7,
+      23
+     ],
+     "predictions": 23,
+     "sameType": 15,
+     "unmatchedGt": 19
+    },
+    "merged_current": {
+     "coverage": [
+      15,
+      34
+     ],
+     "endToEndRecall": [
+      9,
+      34
+     ],
+     "exactMatch": [
+      9,
+      15
+     ],
+     "falsePredictions": 8,
+     "fullyCorrect": 9,
+     "gtFields": 34,
+     "labelAccuracy": [
+      9,
+      34
+     ],
+     "matched": 34,
+     "normalizedMatch": [
+      9,
+      15
+     ],
+     "precision": [
+      9,
+      21
+     ],
+     "predictions": 42,
+     "sameType": 34,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      31,
+      34
+     ],
+     "endToEndRecall": [
+      17,
+      34
+     ],
+     "exactMatch": [
+      15,
+      31
+     ],
+     "falsePredictions": 8,
+     "fullyCorrect": 17,
+     "gtFields": 34,
+     "labelAccuracy": [
+      17,
+      34
+     ],
+     "matched": 34,
+     "normalizedMatch": [
+      17,
+      31
+     ],
+     "precision": [
+      17,
+      39
+     ],
+     "predictions": 42,
+     "sameType": 34,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      31,
+      34
+     ],
+     "endToEndRecall": [
+      15,
+      34
+     ],
+     "exactMatch": [
+      13,
+      31
+     ],
+     "falsePredictions": 8,
+     "fullyCorrect": 15,
+     "gtFields": 34,
+     "labelAccuracy": [
+      15,
+      34
+     ],
+     "matched": 34,
+     "normalizedMatch": [
+      15,
+      31
+     ],
+     "precision": [
+      15,
+      39
+     ],
+     "predictions": 42,
+     "sameType": 34,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "bafoeg",
+   "id": "bafoeg-formblatt-4",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      6,
+      33
+     ],
+     "exactMatch": [
+      6,
+      7
+     ],
+     "falsePredictions": 10,
+     "fullyCorrect": 6,
+     "gtFields": 33,
+     "labelAccuracy": [
+      6,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      6,
+      7
+     ],
+     "precision": [
+      6,
+      15
+     ],
+     "predictions": 17,
+     "sameType": 7,
+     "unmatchedGt": 26
+    },
+    "mask_current": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      7,
+      33
+     ],
+     "exactMatch": [
+      7,
+      7
+     ],
+     "falsePredictions": 10,
+     "fullyCorrect": 7,
+     "gtFields": 33,
+     "labelAccuracy": [
+      7,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      7,
+      7
+     ],
+     "precision": [
+      7,
+      15
+     ],
+     "predictions": 17,
+     "sameType": 7,
+     "unmatchedGt": 26
+    },
+    "mask_guard": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      7,
+      33
+     ],
+     "exactMatch": [
+      7,
+      7
+     ],
+     "falsePredictions": 10,
+     "fullyCorrect": 7,
+     "gtFields": 33,
+     "labelAccuracy": [
+      7,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      7,
+      7
+     ],
+     "precision": [
+      7,
+      16
+     ],
+     "predictions": 17,
+     "sameType": 7,
+     "unmatchedGt": 26
+    },
+    "merged_current": {
+     "coverage": [
+      7,
+      33
+     ],
+     "endToEndRecall": [
+      7,
+      33
+     ],
+     "exactMatch": [
+      7,
+      7
+     ],
+     "falsePredictions": 10,
+     "fullyCorrect": 7,
+     "gtFields": 33,
+     "labelAccuracy": [
+      7,
+      33
+     ],
+     "matched": 33,
+     "normalizedMatch": [
+      7,
+      7
+     ],
+     "precision": [
+      7,
+      15
+     ],
+     "predictions": 43,
+     "sameType": 33,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      30,
+      33
+     ],
+     "endToEndRecall": [
+      28,
+      33
+     ],
+     "exactMatch": [
+      27,
+      30
+     ],
+     "falsePredictions": 10,
+     "fullyCorrect": 28,
+     "gtFields": 33,
+     "labelAccuracy": [
+      28,
+      33
+     ],
+     "matched": 33,
+     "normalizedMatch": [
+      28,
+      30
+     ],
+     "precision": [
+      28,
+      39
+     ],
+     "predictions": 43,
+     "sameType": 33,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      30,
+      33
+     ],
+     "endToEndRecall": [
+      28,
+      33
+     ],
+     "exactMatch": [
+      27,
+      30
+     ],
+     "falsePredictions": 10,
+     "fullyCorrect": 28,
+     "gtFields": 33,
+     "labelAccuracy": [
+      28,
+      33
+     ],
+     "matched": 33,
+     "normalizedMatch": [
+      28,
+      30
+     ],
+     "precision": [
+      28,
+      39
+     ],
+     "predictions": 43,
+     "sameType": 33,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "bafoeg",
+   "id": "bafoeg-formblatt-5",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      3,
+      3
+     ],
+     "endToEndRecall": [
+      1,
+      21
+     ],
+     "exactMatch": [
+      1,
+      3
+     ],
+     "falsePredictions": 2,
+     "fullyCorrect": 1,
+     "gtFields": 21,
+     "labelAccuracy": [
+      1,
+      3
+     ],
+     "matched": 3,
+     "normalizedMatch": [
+      1,
+      3
+     ],
+     "precision": [
+      1,
+      4
+     ],
+     "predictions": 5,
+     "sameType": 3,
+     "unmatchedGt": 18
+    },
+    "mask_current": {
+     "coverage": [
+      3,
+      3
+     ],
+     "endToEndRecall": [
+      3,
+      21
+     ],
+     "exactMatch": [
+      3,
+      3
+     ],
+     "falsePredictions": 2,
+     "fullyCorrect": 3,
+     "gtFields": 21,
+     "labelAccuracy": [
+      3,
+      3
+     ],
+     "matched": 3,
+     "normalizedMatch": [
+      3,
+      3
+     ],
+     "precision": [
+      3,
+      5
+     ],
+     "predictions": 5,
+     "sameType": 3,
+     "unmatchedGt": 18
+    },
+    "mask_guard": {
+     "coverage": [
+      3,
+      3
+     ],
+     "endToEndRecall": [
+      2,
+      21
+     ],
+     "exactMatch": [
+      2,
+      3
+     ],
+     "falsePredictions": 2,
+     "fullyCorrect": 2,
+     "gtFields": 21,
+     "labelAccuracy": [
+      2,
+      3
+     ],
+     "matched": 3,
+     "normalizedMatch": [
+      2,
+      3
+     ],
+     "precision": [
+      2,
+      5
+     ],
+     "predictions": 5,
+     "sameType": 3,
+     "unmatchedGt": 18
+    },
+    "merged_current": {
+     "coverage": [
+      3,
+      21
+     ],
+     "endToEndRecall": [
+      3,
+      21
+     ],
+     "exactMatch": [
+      3,
+      3
+     ],
+     "falsePredictions": 2,
+     "fullyCorrect": 3,
+     "gtFields": 21,
+     "labelAccuracy": [
+      3,
+      21
+     ],
+     "matched": 21,
+     "normalizedMatch": [
+      3,
+      3
+     ],
+     "precision": [
+      3,
+      5
+     ],
+     "predictions": 23,
+     "sameType": 21,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      20,
+      21
+     ],
+     "endToEndRecall": [
+      13,
+      21
+     ],
+     "exactMatch": [
+      12,
+      20
+     ],
+     "falsePredictions": 2,
+     "fullyCorrect": 13,
+     "gtFields": 21,
+     "labelAccuracy": [
+      13,
+      21
+     ],
+     "matched": 21,
+     "normalizedMatch": [
+      13,
+      20
+     ],
+     "precision": [
+      13,
+      22
+     ],
+     "predictions": 23,
+     "sameType": 21,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      20,
+      21
+     ],
+     "endToEndRecall": [
+      12,
+      21
+     ],
+     "exactMatch": [
+      11,
+      20
+     ],
+     "falsePredictions": 2,
+     "fullyCorrect": 12,
+     "gtFields": 21,
+     "labelAccuracy": [
+      12,
+      21
+     ],
+     "matched": 21,
+     "normalizedMatch": [
+      12,
+      20
+     ],
+     "precision": [
+      12,
+      22
+     ],
+     "predictions": 23,
+     "sameType": 21,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "bafoeg",
+   "id": "bafoeg-formblatt-6",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      9,
+      9
+     ],
+     "endToEndRecall": [
+      4,
+      35
+     ],
+     "exactMatch": [
+      4,
+      9
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 4,
+     "gtFields": 35,
+     "labelAccuracy": [
+      4,
+      9
+     ],
+     "matched": 9,
+     "normalizedMatch": [
+      4,
+      9
+     ],
+     "precision": [
+      4,
+      15
+     ],
+     "predictions": 16,
+     "sameType": 9,
+     "unmatchedGt": 26
+    },
+    "mask_current": {
+     "coverage": [
+      9,
+      9
+     ],
+     "endToEndRecall": [
+      5,
+      35
+     ],
+     "exactMatch": [
+      5,
+      9
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 5,
+     "gtFields": 35,
+     "labelAccuracy": [
+      5,
+      9
+     ],
+     "matched": 9,
+     "normalizedMatch": [
+      5,
+      9
+     ],
+     "precision": [
+      5,
+      15
+     ],
+     "predictions": 16,
+     "sameType": 9,
+     "unmatchedGt": 26
+    },
+    "mask_guard": {
+     "coverage": [
+      9,
+      9
+     ],
+     "endToEndRecall": [
+      5,
+      35
+     ],
+     "exactMatch": [
+      5,
+      9
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 5,
+     "gtFields": 35,
+     "labelAccuracy": [
+      5,
+      9
+     ],
+     "matched": 9,
+     "normalizedMatch": [
+      5,
+      9
+     ],
+     "precision": [
+      5,
+      16
+     ],
+     "predictions": 16,
+     "sameType": 9,
+     "unmatchedGt": 26
+    },
+    "merged_current": {
+     "coverage": [
+      9,
+      35
+     ],
+     "endToEndRecall": [
+      5,
+      35
+     ],
+     "exactMatch": [
+      5,
+      9
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 5,
+     "gtFields": 35,
+     "labelAccuracy": [
+      5,
+      35
+     ],
+     "matched": 35,
+     "normalizedMatch": [
+      5,
+      9
+     ],
+     "precision": [
+      5,
+      15
+     ],
+     "predictions": 42,
+     "sameType": 35,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      27,
+      35
+     ],
+     "endToEndRecall": [
+      19,
+      35
+     ],
+     "exactMatch": [
+      18,
+      27
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 19,
+     "gtFields": 35,
+     "labelAccuracy": [
+      19,
+      35
+     ],
+     "matched": 35,
+     "normalizedMatch": [
+      19,
+      27
+     ],
+     "precision": [
+      19,
+      34
+     ],
+     "predictions": 42,
+     "sameType": 35,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      27,
+      35
+     ],
+     "endToEndRecall": [
+      20,
+      35
+     ],
+     "exactMatch": [
+      19,
+      27
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 20,
+     "gtFields": 35,
+     "labelAccuracy": [
+      20,
+      35
+     ],
+     "matched": 35,
+     "normalizedMatch": [
+      20,
+      27
+     ],
+     "precision": [
+      20,
+      34
+     ],
+     "predictions": 42,
+     "sameType": 35,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "bafoeg",
+   "id": "bafoeg-formblatt-7",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      0,
+      1
+     ],
+     "endToEndRecall": [
+      0,
+      13
+     ],
+     "exactMatch": [
+      0,
+      0
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 0,
+     "gtFields": 13,
+     "labelAccuracy": [
+      0,
+      1
+     ],
+     "matched": 1,
+     "normalizedMatch": [
+      0,
+      0
+     ],
+     "precision": [
+      0,
+      6
+     ],
+     "predictions": 8,
+     "sameType": 0,
+     "unmatchedGt": 12
+    },
+    "mask_current": {
+     "coverage": [
+      1,
+      1
+     ],
+     "endToEndRecall": [
+      0,
+      13
+     ],
+     "exactMatch": [
+      0,
+      1
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 0,
+     "gtFields": 13,
+     "labelAccuracy": [
+      0,
+      1
+     ],
+     "matched": 1,
+     "normalizedMatch": [
+      0,
+      1
+     ],
+     "precision": [
+      0,
+      8
+     ],
+     "predictions": 8,
+     "sameType": 0,
+     "unmatchedGt": 12
+    },
+    "mask_guard": {
+     "coverage": [
+      1,
+      1
+     ],
+     "endToEndRecall": [
+      0,
+      13
+     ],
+     "exactMatch": [
+      0,
+      1
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 0,
+     "gtFields": 13,
+     "labelAccuracy": [
+      0,
+      1
+     ],
+     "matched": 1,
+     "normalizedMatch": [
+      0,
+      1
+     ],
+     "precision": [
+      0,
+      8
+     ],
+     "predictions": 8,
+     "sameType": 0,
+     "unmatchedGt": 12
+    },
+    "merged_current": {
+     "coverage": [
+      1,
+      13
+     ],
+     "endToEndRecall": [
+      0,
+      13
+     ],
+     "exactMatch": [
+      0,
+      1
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 0,
+     "gtFields": 13,
+     "labelAccuracy": [
+      0,
+      13
+     ],
+     "matched": 13,
+     "normalizedMatch": [
+      0,
+      1
+     ],
+     "precision": [
+      0,
+      8
+     ],
+     "predictions": 20,
+     "sameType": 12,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      11,
+      13
+     ],
+     "endToEndRecall": [
+      4,
+      13
+     ],
+     "exactMatch": [
+      4,
+      11
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 4,
+     "gtFields": 13,
+     "labelAccuracy": [
+      4,
+      13
+     ],
+     "matched": 13,
+     "normalizedMatch": [
+      4,
+      11
+     ],
+     "precision": [
+      4,
+      18
+     ],
+     "predictions": 20,
+     "sameType": 12,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      11,
+      13
+     ],
+     "endToEndRecall": [
+      4,
+      13
+     ],
+     "exactMatch": [
+      4,
+      11
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 4,
+     "gtFields": 13,
+     "labelAccuracy": [
+      4,
+      13
+     ],
+     "matched": 13,
+     "normalizedMatch": [
+      4,
+      11
+     ],
+     "precision": [
+      4,
+      18
+     ],
+     "predictions": 20,
+     "sameType": 12,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "bafoeg",
+   "id": "bafoeg-formblatt-8",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      15,
+      15
+     ],
+     "endToEndRecall": [
+      7,
+      29
+     ],
+     "exactMatch": [
+      7,
+      15
+     ],
+     "falsePredictions": 9,
+     "fullyCorrect": 7,
+     "gtFields": 29,
+     "labelAccuracy": [
+      7,
+      15
+     ],
+     "matched": 15,
+     "normalizedMatch": [
+      7,
+      15
+     ],
+     "precision": [
+      7,
+      22
+     ],
+     "predictions": 24,
+     "sameType": 15,
+     "unmatchedGt": 14
+    },
+    "mask_current": {
+     "coverage": [
+      15,
+      15
+     ],
+     "endToEndRecall": [
+      12,
+      29
+     ],
+     "exactMatch": [
+      11,
+      15
+     ],
+     "falsePredictions": 9,
+     "fullyCorrect": 12,
+     "gtFields": 29,
+     "labelAccuracy": [
+      12,
+      15
+     ],
+     "matched": 15,
+     "normalizedMatch": [
+      12,
+      15
+     ],
+     "precision": [
+      12,
+      23
+     ],
+     "predictions": 24,
+     "sameType": 15,
+     "unmatchedGt": 14
+    },
+    "mask_guard": {
+     "coverage": [
+      15,
+      15
+     ],
+     "endToEndRecall": [
+      9,
+      29
+     ],
+     "exactMatch": [
+      8,
+      15
+     ],
+     "falsePredictions": 9,
+     "fullyCorrect": 9,
+     "gtFields": 29,
+     "labelAccuracy": [
+      9,
+      15
+     ],
+     "matched": 15,
+     "normalizedMatch": [
+      9,
+      15
+     ],
+     "precision": [
+      9,
+      23
+     ],
+     "predictions": 24,
+     "sameType": 15,
+     "unmatchedGt": 14
+    },
+    "merged_current": {
+     "coverage": [
+      15,
+      29
+     ],
+     "endToEndRecall": [
+      12,
+      29
+     ],
+     "exactMatch": [
+      11,
+      15
+     ],
+     "falsePredictions": 9,
+     "fullyCorrect": 12,
+     "gtFields": 29,
+     "labelAccuracy": [
+      12,
+      29
+     ],
+     "matched": 29,
+     "normalizedMatch": [
+      12,
+      15
+     ],
+     "precision": [
+      12,
+      23
+     ],
+     "predictions": 38,
+     "sameType": 29,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      25,
+      29
+     ],
+     "endToEndRecall": [
+      17,
+      29
+     ],
+     "exactMatch": [
+      16,
+      25
+     ],
+     "falsePredictions": 9,
+     "fullyCorrect": 17,
+     "gtFields": 29,
+     "labelAccuracy": [
+      17,
+      29
+     ],
+     "matched": 29,
+     "normalizedMatch": [
+      17,
+      25
+     ],
+     "precision": [
+      17,
+      33
+     ],
+     "predictions": 38,
+     "sameType": 29,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      25,
+      29
+     ],
+     "endToEndRecall": [
+      14,
+      29
+     ],
+     "exactMatch": [
+      13,
+      25
+     ],
+     "falsePredictions": 9,
+     "fullyCorrect": 14,
+     "gtFields": 29,
+     "labelAccuracy": [
+      14,
+      29
+     ],
+     "matched": 29,
+     "normalizedMatch": [
+      14,
+      25
+     ],
+     "precision": [
+      14,
+      33
+     ],
+     "predictions": 38,
+     "sameType": 29,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "bafoeg",
+   "id": "bafoeg-formblatt-9",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      12,
+      12
+     ],
+     "endToEndRecall": [
+      8,
+      29
+     ],
+     "exactMatch": [
+      8,
+      12
+     ],
+     "falsePredictions": 11,
+     "fullyCorrect": 8,
+     "gtFields": 29,
+     "labelAccuracy": [
+      8,
+      12
+     ],
+     "matched": 12,
+     "normalizedMatch": [
+      8,
+      12
+     ],
+     "precision": [
+      8,
+      22
+     ],
+     "predictions": 23,
+     "sameType": 11,
+     "unmatchedGt": 17
+    },
+    "mask_current": {
+     "coverage": [
+      12,
+      12
+     ],
+     "endToEndRecall": [
+      11,
+      29
+     ],
+     "exactMatch": [
+      11,
+      12
+     ],
+     "falsePredictions": 11,
+     "fullyCorrect": 11,
+     "gtFields": 29,
+     "labelAccuracy": [
+      11,
+      12
+     ],
+     "matched": 12,
+     "normalizedMatch": [
+      11,
+      12
+     ],
+     "precision": [
+      11,
+      22
+     ],
+     "predictions": 23,
+     "sameType": 11,
+     "unmatchedGt": 17
+    },
+    "mask_guard": {
+     "coverage": [
+      12,
+      12
+     ],
+     "endToEndRecall": [
+      8,
+      29
+     ],
+     "exactMatch": [
+      8,
+      12
+     ],
+     "falsePredictions": 11,
+     "fullyCorrect": 8,
+     "gtFields": 29,
+     "labelAccuracy": [
+      8,
+      12
+     ],
+     "matched": 12,
+     "normalizedMatch": [
+      8,
+      12
+     ],
+     "precision": [
+      8,
+      22
+     ],
+     "predictions": 23,
+     "sameType": 11,
+     "unmatchedGt": 17
+    },
+    "merged_current": {
+     "coverage": [
+      12,
+      29
+     ],
+     "endToEndRecall": [
+      11,
+      29
+     ],
+     "exactMatch": [
+      11,
+      12
+     ],
+     "falsePredictions": 11,
+     "fullyCorrect": 11,
+     "gtFields": 29,
+     "labelAccuracy": [
+      11,
+      29
+     ],
+     "matched": 29,
+     "normalizedMatch": [
+      11,
+      12
+     ],
+     "precision": [
+      11,
+      22
+     ],
+     "predictions": 40,
+     "sameType": 28,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      24,
+      29
+     ],
+     "endToEndRecall": [
+      19,
+      29
+     ],
+     "exactMatch": [
+      19,
+      24
+     ],
+     "falsePredictions": 11,
+     "fullyCorrect": 19,
+     "gtFields": 29,
+     "labelAccuracy": [
+      19,
+      29
+     ],
+     "matched": 29,
+     "normalizedMatch": [
+      19,
+      24
+     ],
+     "precision": [
+      19,
+      34
+     ],
+     "predictions": 40,
+     "sameType": 28,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      24,
+      29
+     ],
+     "endToEndRecall": [
+      16,
+      29
+     ],
+     "exactMatch": [
+      16,
+      24
+     ],
+     "falsePredictions": 11,
+     "fullyCorrect": 16,
+     "gtFields": 29,
+     "labelAccuracy": [
+      16,
+      29
+     ],
+     "matched": 29,
+     "normalizedMatch": [
+      16,
+      24
+     ],
+     "precision": [
+      16,
+      34
+     ],
+     "predictions": 40,
+     "sameType": 28,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "buergergeld",
+   "id": "buergergeld-anlage-bb",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      17,
+      18
+     ],
+     "endToEndRecall": [
+      5,
+      18
+     ],
+     "exactMatch": [
+      5,
+      15
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 3,
+     "gtFields": 18,
+     "labelAccuracy": [
+      5,
+      16
+     ],
+     "matched": 18,
+     "normalizedMatch": [
+      5,
+      15
+     ],
+     "precision": [
+      5,
+      23
+     ],
+     "predictions": 24,
+     "sameType": 16,
+     "unmatchedGt": 0
+    },
+    "mask_current": {
+     "coverage": [
+      15,
+      18
+     ],
+     "endToEndRecall": [
+      14,
+      18
+     ],
+     "exactMatch": [
+      14,
+      15
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 12,
+     "gtFields": 18,
+     "labelAccuracy": [
+      14,
+      16
+     ],
+     "matched": 18,
+     "normalizedMatch": [
+      14,
+      15
+     ],
+     "precision": [
+      14,
+      20
+     ],
+     "predictions": 24,
+     "sameType": 16,
+     "unmatchedGt": 0
+    },
+    "mask_guard": {
+     "coverage": [
+      18,
+      18
+     ],
+     "endToEndRecall": [
+      12,
+      18
+     ],
+     "exactMatch": [
+      12,
+      16
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 10,
+     "gtFields": 18,
+     "labelAccuracy": [
+      12,
+      16
+     ],
+     "matched": 18,
+     "normalizedMatch": [
+      12,
+      16
+     ],
+     "precision": [
+      12,
+      24
+     ],
+     "predictions": 24,
+     "sameType": 16,
+     "unmatchedGt": 0
+    },
+    "merged_current": {
+     "coverage": [
+      15,
+      18
+     ],
+     "endToEndRecall": [
+      14,
+      18
+     ],
+     "exactMatch": [
+      14,
+      15
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 12,
+     "gtFields": 18,
+     "labelAccuracy": [
+      14,
+      16
+     ],
+     "matched": 18,
+     "normalizedMatch": [
+      14,
+      15
+     ],
+     "precision": [
+      14,
+      20
+     ],
+     "predictions": 24,
+     "sameType": 16,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      18,
+      18
+     ],
+     "endToEndRecall": [
+      14,
+      18
+     ],
+     "exactMatch": [
+      14,
+      16
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 12,
+     "gtFields": 18,
+     "labelAccuracy": [
+      14,
+      16
+     ],
+     "matched": 18,
+     "normalizedMatch": [
+      14,
+      16
+     ],
+     "precision": [
+      14,
+      24
+     ],
+     "predictions": 24,
+     "sameType": 16,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      18,
+      18
+     ],
+     "endToEndRecall": [
+      12,
+      18
+     ],
+     "exactMatch": [
+      12,
+      16
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 10,
+     "gtFields": 18,
+     "labelAccuracy": [
+      12,
+      16
+     ],
+     "matched": 18,
+     "normalizedMatch": [
+      12,
+      16
+     ],
+     "precision": [
+      12,
+      24
+     ],
+     "predictions": 24,
+     "sameType": 16,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "buergergeld",
+   "id": "buergergeld-anlage-ek",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      6,
+      9
+     ],
+     "exactMatch": [
+      6,
+      7
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 4,
+     "gtFields": 9,
+     "labelAccuracy": [
+      6,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      6,
+      7
+     ],
+     "precision": [
+      6,
+      13
+     ],
+     "predictions": 13,
+     "sameType": 5,
+     "unmatchedGt": 2
+    },
+    "mask_current": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      7,
+      9
+     ],
+     "exactMatch": [
+      7,
+      7
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 5,
+     "gtFields": 9,
+     "labelAccuracy": [
+      7,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      7,
+      7
+     ],
+     "precision": [
+      7,
+      12
+     ],
+     "predictions": 13,
+     "sameType": 5,
+     "unmatchedGt": 2
+    },
+    "mask_guard": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      7,
+      9
+     ],
+     "exactMatch": [
+      7,
+      7
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 5,
+     "gtFields": 9,
+     "labelAccuracy": [
+      7,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      7,
+      7
+     ],
+     "precision": [
+      7,
+      13
+     ],
+     "predictions": 13,
+     "sameType": 5,
+     "unmatchedGt": 2
+    },
+    "merged_current": {
+     "coverage": [
+      7,
+      9
+     ],
+     "endToEndRecall": [
+      7,
+      9
+     ],
+     "exactMatch": [
+      7,
+      7
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 5,
+     "gtFields": 9,
+     "labelAccuracy": [
+      7,
+      9
+     ],
+     "matched": 9,
+     "normalizedMatch": [
+      7,
+      7
+     ],
+     "precision": [
+      7,
+      12
+     ],
+     "predictions": 15,
+     "sameType": 7,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      9,
+      9
+     ],
+     "endToEndRecall": [
+      8,
+      9
+     ],
+     "exactMatch": [
+      7,
+      9
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 6,
+     "gtFields": 9,
+     "labelAccuracy": [
+      8,
+      9
+     ],
+     "matched": 9,
+     "normalizedMatch": [
+      8,
+      9
+     ],
+     "precision": [
+      8,
+      15
+     ],
+     "predictions": 15,
+     "sameType": 7,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      9,
+      9
+     ],
+     "endToEndRecall": [
+      8,
+      9
+     ],
+     "exactMatch": [
+      7,
+      9
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 6,
+     "gtFields": 9,
+     "labelAccuracy": [
+      8,
+      9
+     ],
+     "matched": 9,
+     "normalizedMatch": [
+      8,
+      9
+     ],
+     "precision": [
+      8,
+      15
+     ],
+     "predictions": 15,
+     "sameType": 7,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "buergergeld",
+   "id": "buergergeld-anlage-hg",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      13,
+      13
+     ],
+     "endToEndRecall": [
+      11,
+      15
+     ],
+     "exactMatch": [
+      11,
+      13
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 9,
+     "gtFields": 15,
+     "labelAccuracy": [
+      11,
+      13
+     ],
+     "matched": 13,
+     "normalizedMatch": [
+      11,
+      13
+     ],
+     "precision": [
+      11,
+      19
+     ],
+     "predictions": 19,
+     "sameType": 11,
+     "unmatchedGt": 2
+    },
+    "mask_current": {
+     "coverage": [
+      13,
+      13
+     ],
+     "endToEndRecall": [
+      13,
+      15
+     ],
+     "exactMatch": [
+      13,
+      13
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 11,
+     "gtFields": 15,
+     "labelAccuracy": [
+      13,
+      13
+     ],
+     "matched": 13,
+     "normalizedMatch": [
+      13,
+      13
+     ],
+     "precision": [
+      13,
+      17
+     ],
+     "predictions": 19,
+     "sameType": 11,
+     "unmatchedGt": 2
+    },
+    "mask_guard": {
+     "coverage": [
+      13,
+      13
+     ],
+     "endToEndRecall": [
+      12,
+      15
+     ],
+     "exactMatch": [
+      12,
+      13
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 10,
+     "gtFields": 15,
+     "labelAccuracy": [
+      12,
+      13
+     ],
+     "matched": 13,
+     "normalizedMatch": [
+      12,
+      13
+     ],
+     "precision": [
+      12,
+      19
+     ],
+     "predictions": 19,
+     "sameType": 11,
+     "unmatchedGt": 2
+    },
+    "merged_current": {
+     "coverage": [
+      13,
+      15
+     ],
+     "endToEndRecall": [
+      13,
+      15
+     ],
+     "exactMatch": [
+      13,
+      13
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 11,
+     "gtFields": 15,
+     "labelAccuracy": [
+      13,
+      15
+     ],
+     "matched": 15,
+     "normalizedMatch": [
+      13,
+      13
+     ],
+     "precision": [
+      13,
+      17
+     ],
+     "predictions": 21,
+     "sameType": 13,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      15,
+      15
+     ],
+     "endToEndRecall": [
+      13,
+      15
+     ],
+     "exactMatch": [
+      13,
+      15
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 11,
+     "gtFields": 15,
+     "labelAccuracy": [
+      13,
+      15
+     ],
+     "matched": 15,
+     "normalizedMatch": [
+      13,
+      15
+     ],
+     "precision": [
+      13,
+      21
+     ],
+     "predictions": 21,
+     "sameType": 13,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      15,
+      15
+     ],
+     "endToEndRecall": [
+      12,
+      15
+     ],
+     "exactMatch": [
+      12,
+      15
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 10,
+     "gtFields": 15,
+     "labelAccuracy": [
+      12,
+      15
+     ],
+     "matched": 15,
+     "normalizedMatch": [
+      12,
+      15
+     ],
+     "precision": [
+      12,
+      21
+     ],
+     "predictions": 21,
+     "sameType": 13,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "buergergeld",
+   "id": "buergergeld-anlage-kdu",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      15,
+      16
+     ],
+     "endToEndRecall": [
+      9,
+      16
+     ],
+     "exactMatch": [
+      9,
+      15
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 6,
+     "gtFields": 16,
+     "labelAccuracy": [
+      9,
+      16
+     ],
+     "matched": 16,
+     "normalizedMatch": [
+      9,
+      15
+     ],
+     "precision": [
+      9,
+      20
+     ],
+     "predictions": 21,
+     "sameType": 12,
+     "unmatchedGt": 0
+    },
+    "mask_current": {
+     "coverage": [
+      13,
+      16
+     ],
+     "endToEndRecall": [
+      11,
+      16
+     ],
+     "exactMatch": [
+      11,
+      13
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 8,
+     "gtFields": 16,
+     "labelAccuracy": [
+      11,
+      16
+     ],
+     "matched": 16,
+     "normalizedMatch": [
+      11,
+      13
+     ],
+     "precision": [
+      11,
+      16
+     ],
+     "predictions": 21,
+     "sameType": 12,
+     "unmatchedGt": 0
+    },
+    "mask_guard": {
+     "coverage": [
+      15,
+      16
+     ],
+     "endToEndRecall": [
+      9,
+      16
+     ],
+     "exactMatch": [
+      9,
+      15
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 6,
+     "gtFields": 16,
+     "labelAccuracy": [
+      9,
+      16
+     ],
+     "matched": 16,
+     "normalizedMatch": [
+      9,
+      15
+     ],
+     "precision": [
+      9,
+      20
+     ],
+     "predictions": 21,
+     "sameType": 12,
+     "unmatchedGt": 0
+    },
+    "merged_current": {
+     "coverage": [
+      13,
+      16
+     ],
+     "endToEndRecall": [
+      11,
+      16
+     ],
+     "exactMatch": [
+      11,
+      13
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 8,
+     "gtFields": 16,
+     "labelAccuracy": [
+      11,
+      16
+     ],
+     "matched": 16,
+     "normalizedMatch": [
+      11,
+      13
+     ],
+     "precision": [
+      11,
+      16
+     ],
+     "predictions": 21,
+     "sameType": 12,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      15,
+      16
+     ],
+     "endToEndRecall": [
+      11,
+      16
+     ],
+     "exactMatch": [
+      11,
+      15
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 8,
+     "gtFields": 16,
+     "labelAccuracy": [
+      11,
+      16
+     ],
+     "matched": 16,
+     "normalizedMatch": [
+      11,
+      15
+     ],
+     "precision": [
+      11,
+      20
+     ],
+     "predictions": 21,
+     "sameType": 12,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      15,
+      16
+     ],
+     "endToEndRecall": [
+      9,
+      16
+     ],
+     "exactMatch": [
+      9,
+      15
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 6,
+     "gtFields": 16,
+     "labelAccuracy": [
+      9,
+      16
+     ],
+     "matched": 16,
+     "normalizedMatch": [
+      9,
+      15
+     ],
+     "precision": [
+      9,
+      20
+     ],
+     "predictions": 21,
+     "sameType": 12,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "buergergeld",
+   "id": "buergergeld-anlage-ki",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      19,
+      20
+     ],
+     "endToEndRecall": [
+      10,
+      22
+     ],
+     "exactMatch": [
+      10,
+      19
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 8,
+     "gtFields": 22,
+     "labelAccuracy": [
+      10,
+      20
+     ],
+     "matched": 20,
+     "normalizedMatch": [
+      10,
+      19
+     ],
+     "precision": [
+      10,
+      23
+     ],
+     "predictions": 25,
+     "sameType": 18,
+     "unmatchedGt": 2
+    },
+    "mask_current": {
+     "coverage": [
+      20,
+      20
+     ],
+     "endToEndRecall": [
+      16,
+      22
+     ],
+     "exactMatch": [
+      16,
+      20
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 14,
+     "gtFields": 22,
+     "labelAccuracy": [
+      16,
+      20
+     ],
+     "matched": 20,
+     "normalizedMatch": [
+      16,
+      20
+     ],
+     "precision": [
+      16,
+      24
+     ],
+     "predictions": 25,
+     "sameType": 18,
+     "unmatchedGt": 2
+    },
+    "mask_guard": {
+     "coverage": [
+      20,
+      20
+     ],
+     "endToEndRecall": [
+      14,
+      22
+     ],
+     "exactMatch": [
+      14,
+      20
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 12,
+     "gtFields": 22,
+     "labelAccuracy": [
+      14,
+      20
+     ],
+     "matched": 20,
+     "normalizedMatch": [
+      14,
+      20
+     ],
+     "precision": [
+      14,
+      25
+     ],
+     "predictions": 25,
+     "sameType": 18,
+     "unmatchedGt": 2
+    },
+    "merged_current": {
+     "coverage": [
+      20,
+      22
+     ],
+     "endToEndRecall": [
+      16,
+      22
+     ],
+     "exactMatch": [
+      16,
+      20
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 14,
+     "gtFields": 22,
+     "labelAccuracy": [
+      16,
+      22
+     ],
+     "matched": 22,
+     "normalizedMatch": [
+      16,
+      20
+     ],
+     "precision": [
+      16,
+      24
+     ],
+     "predictions": 27,
+     "sameType": 20,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      22,
+      22
+     ],
+     "endToEndRecall": [
+      17,
+      22
+     ],
+     "exactMatch": [
+      17,
+      22
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 15,
+     "gtFields": 22,
+     "labelAccuracy": [
+      17,
+      22
+     ],
+     "matched": 22,
+     "normalizedMatch": [
+      17,
+      22
+     ],
+     "precision": [
+      17,
+      27
+     ],
+     "predictions": 27,
+     "sameType": 20,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      22,
+      22
+     ],
+     "endToEndRecall": [
+      15,
+      22
+     ],
+     "exactMatch": [
+      15,
+      22
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 13,
+     "gtFields": 22,
+     "labelAccuracy": [
+      15,
+      22
+     ],
+     "matched": 22,
+     "normalizedMatch": [
+      15,
+      22
+     ],
+     "precision": [
+      15,
+      27
+     ],
+     "predictions": 27,
+     "sameType": 20,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "buergergeld",
+   "id": "buergergeld-anlage-meb",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      11,
+      11
+     ],
+     "endToEndRecall": [
+      7,
+      11
+     ],
+     "exactMatch": [
+      7,
+      11
+     ],
+     "falsePredictions": 8,
+     "fullyCorrect": 3,
+     "gtFields": 11,
+     "labelAccuracy": [
+      7,
+      11
+     ],
+     "matched": 11,
+     "normalizedMatch": [
+      7,
+      11
+     ],
+     "precision": [
+      7,
+      18
+     ],
+     "predictions": 19,
+     "sameType": 7,
+     "unmatchedGt": 0
+    },
+    "mask_current": {
+     "coverage": [
+      11,
+      11
+     ],
+     "endToEndRecall": [
+      11,
+      11
+     ],
+     "exactMatch": [
+      11,
+      11
+     ],
+     "falsePredictions": 8,
+     "fullyCorrect": 7,
+     "gtFields": 11,
+     "labelAccuracy": [
+      11,
+      11
+     ],
+     "matched": 11,
+     "normalizedMatch": [
+      11,
+      11
+     ],
+     "precision": [
+      11,
+      17
+     ],
+     "predictions": 19,
+     "sameType": 7,
+     "unmatchedGt": 0
+    },
+    "mask_guard": {
+     "coverage": [
+      11,
+      11
+     ],
+     "endToEndRecall": [
+      11,
+      11
+     ],
+     "exactMatch": [
+      11,
+      11
+     ],
+     "falsePredictions": 8,
+     "fullyCorrect": 7,
+     "gtFields": 11,
+     "labelAccuracy": [
+      11,
+      11
+     ],
+     "matched": 11,
+     "normalizedMatch": [
+      11,
+      11
+     ],
+     "precision": [
+      11,
+      18
+     ],
+     "predictions": 19,
+     "sameType": 7,
+     "unmatchedGt": 0
+    },
+    "merged_current": {
+     "coverage": [
+      11,
+      11
+     ],
+     "endToEndRecall": [
+      11,
+      11
+     ],
+     "exactMatch": [
+      11,
+      11
+     ],
+     "falsePredictions": 8,
+     "fullyCorrect": 7,
+     "gtFields": 11,
+     "labelAccuracy": [
+      11,
+      11
+     ],
+     "matched": 11,
+     "normalizedMatch": [
+      11,
+      11
+     ],
+     "precision": [
+      11,
+      17
+     ],
+     "predictions": 19,
+     "sameType": 7,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      11,
+      11
+     ],
+     "endToEndRecall": [
+      11,
+      11
+     ],
+     "exactMatch": [
+      11,
+      11
+     ],
+     "falsePredictions": 8,
+     "fullyCorrect": 7,
+     "gtFields": 11,
+     "labelAccuracy": [
+      11,
+      11
+     ],
+     "matched": 11,
+     "normalizedMatch": [
+      11,
+      11
+     ],
+     "precision": [
+      11,
+      18
+     ],
+     "predictions": 19,
+     "sameType": 7,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      11,
+      11
+     ],
+     "endToEndRecall": [
+      11,
+      11
+     ],
+     "exactMatch": [
+      11,
+      11
+     ],
+     "falsePredictions": 8,
+     "fullyCorrect": 7,
+     "gtFields": 11,
+     "labelAccuracy": [
+      11,
+      11
+     ],
+     "matched": 11,
+     "normalizedMatch": [
+      11,
+      11
+     ],
+     "precision": [
+      11,
+      18
+     ],
+     "predictions": 19,
+     "sameType": 7,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "buergergeld",
+   "id": "buergergeld-anlage-se",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      5,
+      7
+     ],
+     "exactMatch": [
+      5,
+      7
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 3,
+     "gtFields": 7,
+     "labelAccuracy": [
+      5,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      5,
+      7
+     ],
+     "precision": [
+      5,
+      13
+     ],
+     "predictions": 13,
+     "sameType": 5,
+     "unmatchedGt": 0
+    },
+    "mask_current": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      7,
+      7
+     ],
+     "exactMatch": [
+      7,
+      7
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 5,
+     "gtFields": 7,
+     "labelAccuracy": [
+      7,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      7,
+      7
+     ],
+     "precision": [
+      7,
+      12
+     ],
+     "predictions": 13,
+     "sameType": 5,
+     "unmatchedGt": 0
+    },
+    "mask_guard": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      6,
+      7
+     ],
+     "exactMatch": [
+      6,
+      7
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 4,
+     "gtFields": 7,
+     "labelAccuracy": [
+      6,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      6,
+      7
+     ],
+     "precision": [
+      6,
+      13
+     ],
+     "predictions": 13,
+     "sameType": 5,
+     "unmatchedGt": 0
+    },
+    "merged_current": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      7,
+      7
+     ],
+     "exactMatch": [
+      7,
+      7
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 5,
+     "gtFields": 7,
+     "labelAccuracy": [
+      7,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      7,
+      7
+     ],
+     "precision": [
+      7,
+      12
+     ],
+     "predictions": 13,
+     "sameType": 5,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      7,
+      7
+     ],
+     "exactMatch": [
+      7,
+      7
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 5,
+     "gtFields": 7,
+     "labelAccuracy": [
+      7,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      7,
+      7
+     ],
+     "precision": [
+      7,
+      13
+     ],
+     "predictions": 13,
+     "sameType": 5,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      6,
+      7
+     ],
+     "exactMatch": [
+      6,
+      7
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 4,
+     "gtFields": 7,
+     "labelAccuracy": [
+      6,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      6,
+      7
+     ],
+     "precision": [
+      6,
+      13
+     ],
+     "predictions": 13,
+     "sameType": 5,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "buergergeld",
+   "id": "buergergeld-anlage-sv",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      5,
+      9
+     ],
+     "exactMatch": [
+      5,
+      7
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 4,
+     "gtFields": 9,
+     "labelAccuracy": [
+      5,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      5,
+      7
+     ],
+     "precision": [
+      5,
+      13
+     ],
+     "predictions": 13,
+     "sameType": 5,
+     "unmatchedGt": 2
+    },
+    "mask_current": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      6,
+      9
+     ],
+     "exactMatch": [
+      6,
+      7
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 5,
+     "gtFields": 9,
+     "labelAccuracy": [
+      6,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      6,
+      7
+     ],
+     "precision": [
+      6,
+      12
+     ],
+     "predictions": 13,
+     "sameType": 5,
+     "unmatchedGt": 2
+    },
+    "mask_guard": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      6,
+      9
+     ],
+     "exactMatch": [
+      6,
+      7
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 5,
+     "gtFields": 9,
+     "labelAccuracy": [
+      6,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      6,
+      7
+     ],
+     "precision": [
+      6,
+      13
+     ],
+     "predictions": 13,
+     "sameType": 5,
+     "unmatchedGt": 2
+    },
+    "merged_current": {
+     "coverage": [
+      7,
+      9
+     ],
+     "endToEndRecall": [
+      6,
+      9
+     ],
+     "exactMatch": [
+      6,
+      7
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 5,
+     "gtFields": 9,
+     "labelAccuracy": [
+      6,
+      9
+     ],
+     "matched": 9,
+     "normalizedMatch": [
+      6,
+      7
+     ],
+     "precision": [
+      6,
+      12
+     ],
+     "predictions": 15,
+     "sameType": 7,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      9,
+      9
+     ],
+     "endToEndRecall": [
+      8,
+      9
+     ],
+     "exactMatch": [
+      7,
+      9
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 7,
+     "gtFields": 9,
+     "labelAccuracy": [
+      8,
+      9
+     ],
+     "matched": 9,
+     "normalizedMatch": [
+      8,
+      9
+     ],
+     "precision": [
+      8,
+      15
+     ],
+     "predictions": 15,
+     "sameType": 7,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      9,
+      9
+     ],
+     "endToEndRecall": [
+      8,
+      9
+     ],
+     "exactMatch": [
+      7,
+      9
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 7,
+     "gtFields": 9,
+     "labelAccuracy": [
+      8,
+      9
+     ],
+     "matched": 9,
+     "normalizedMatch": [
+      8,
+      9
+     ],
+     "precision": [
+      8,
+      15
+     ],
+     "predictions": 15,
+     "sameType": 7,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "buergergeld",
+   "id": "buergergeld-anlage-uf",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      14,
+      14
+     ],
+     "endToEndRecall": [
+      9,
+      14
+     ],
+     "exactMatch": [
+      9,
+      14
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 7,
+     "gtFields": 14,
+     "labelAccuracy": [
+      9,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      9,
+      14
+     ],
+     "precision": [
+      9,
+      21
+     ],
+     "predictions": 21,
+     "sameType": 11,
+     "unmatchedGt": 0
+    },
+    "mask_current": {
+     "coverage": [
+      14,
+      14
+     ],
+     "endToEndRecall": [
+      11,
+      14
+     ],
+     "exactMatch": [
+      11,
+      14
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 9,
+     "gtFields": 14,
+     "labelAccuracy": [
+      11,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      11,
+      14
+     ],
+     "precision": [
+      11,
+      20
+     ],
+     "predictions": 21,
+     "sameType": 11,
+     "unmatchedGt": 0
+    },
+    "mask_guard": {
+     "coverage": [
+      14,
+      14
+     ],
+     "endToEndRecall": [
+      10,
+      14
+     ],
+     "exactMatch": [
+      10,
+      14
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 8,
+     "gtFields": 14,
+     "labelAccuracy": [
+      10,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      10,
+      14
+     ],
+     "precision": [
+      10,
+      21
+     ],
+     "predictions": 21,
+     "sameType": 11,
+     "unmatchedGt": 0
+    },
+    "merged_current": {
+     "coverage": [
+      14,
+      14
+     ],
+     "endToEndRecall": [
+      11,
+      14
+     ],
+     "exactMatch": [
+      11,
+      14
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 9,
+     "gtFields": 14,
+     "labelAccuracy": [
+      11,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      11,
+      14
+     ],
+     "precision": [
+      11,
+      20
+     ],
+     "predictions": 21,
+     "sameType": 11,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      14,
+      14
+     ],
+     "endToEndRecall": [
+      11,
+      14
+     ],
+     "exactMatch": [
+      11,
+      14
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 9,
+     "gtFields": 14,
+     "labelAccuracy": [
+      11,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      11,
+      14
+     ],
+     "precision": [
+      11,
+      21
+     ],
+     "predictions": 21,
+     "sameType": 11,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      14,
+      14
+     ],
+     "endToEndRecall": [
+      10,
+      14
+     ],
+     "exactMatch": [
+      10,
+      14
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 8,
+     "gtFields": 14,
+     "labelAccuracy": [
+      10,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      10,
+      14
+     ],
+     "precision": [
+      10,
+      21
+     ],
+     "predictions": 21,
+     "sameType": 11,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "buergergeld",
+   "id": "buergergeld-anlage-uh1",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      13,
+      14
+     ],
+     "endToEndRecall": [
+      6,
+      14
+     ],
+     "exactMatch": [
+      6,
+      13
+     ],
+     "falsePredictions": 8,
+     "fullyCorrect": 3,
+     "gtFields": 14,
+     "labelAccuracy": [
+      6,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      6,
+      13
+     ],
+     "precision": [
+      6,
+      20
+     ],
+     "predictions": 22,
+     "sameType": 8,
+     "unmatchedGt": 0
+    },
+    "mask_current": {
+     "coverage": [
+      12,
+      14
+     ],
+     "endToEndRecall": [
+      9,
+      14
+     ],
+     "exactMatch": [
+      9,
+      12
+     ],
+     "falsePredictions": 8,
+     "fullyCorrect": 7,
+     "gtFields": 14,
+     "labelAccuracy": [
+      9,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      9,
+      12
+     ],
+     "precision": [
+      9,
+      18
+     ],
+     "predictions": 22,
+     "sameType": 8,
+     "unmatchedGt": 0
+    },
+    "mask_guard": {
+     "coverage": [
+      14,
+      14
+     ],
+     "endToEndRecall": [
+      8,
+      14
+     ],
+     "exactMatch": [
+      8,
+      14
+     ],
+     "falsePredictions": 8,
+     "fullyCorrect": 5,
+     "gtFields": 14,
+     "labelAccuracy": [
+      8,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      8,
+      14
+     ],
+     "precision": [
+      8,
+      22
+     ],
+     "predictions": 22,
+     "sameType": 8,
+     "unmatchedGt": 0
+    },
+    "merged_current": {
+     "coverage": [
+      12,
+      14
+     ],
+     "endToEndRecall": [
+      9,
+      14
+     ],
+     "exactMatch": [
+      9,
+      12
+     ],
+     "falsePredictions": 8,
+     "fullyCorrect": 7,
+     "gtFields": 14,
+     "labelAccuracy": [
+      9,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      9,
+      12
+     ],
+     "precision": [
+      9,
+      18
+     ],
+     "predictions": 22,
+     "sameType": 8,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      14,
+      14
+     ],
+     "endToEndRecall": [
+      10,
+      14
+     ],
+     "exactMatch": [
+      10,
+      14
+     ],
+     "falsePredictions": 8,
+     "fullyCorrect": 7,
+     "gtFields": 14,
+     "labelAccuracy": [
+      10,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      10,
+      14
+     ],
+     "precision": [
+      10,
+      22
+     ],
+     "predictions": 22,
+     "sameType": 8,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      14,
+      14
+     ],
+     "endToEndRecall": [
+      8,
+      14
+     ],
+     "exactMatch": [
+      8,
+      14
+     ],
+     "falsePredictions": 8,
+     "fullyCorrect": 5,
+     "gtFields": 14,
+     "labelAccuracy": [
+      8,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      8,
+      14
+     ],
+     "precision": [
+      8,
+      22
+     ],
+     "predictions": 22,
+     "sameType": 8,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "buergergeld",
+   "id": "buergergeld-anlage-uh2",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      11,
+      11
+     ],
+     "endToEndRecall": [
+      5,
+      11
+     ],
+     "exactMatch": [
+      5,
+      11
+     ],
+     "falsePredictions": 10,
+     "fullyCorrect": 3,
+     "gtFields": 11,
+     "labelAccuracy": [
+      5,
+      11
+     ],
+     "matched": 11,
+     "normalizedMatch": [
+      5,
+      11
+     ],
+     "precision": [
+      5,
+      19
+     ],
+     "predictions": 21,
+     "sameType": 8,
+     "unmatchedGt": 0
+    },
+    "mask_current": {
+     "coverage": [
+      10,
+      11
+     ],
+     "endToEndRecall": [
+      9,
+      11
+     ],
+     "exactMatch": [
+      9,
+      10
+     ],
+     "falsePredictions": 10,
+     "fullyCorrect": 7,
+     "gtFields": 11,
+     "labelAccuracy": [
+      9,
+      11
+     ],
+     "matched": 11,
+     "normalizedMatch": [
+      9,
+      10
+     ],
+     "precision": [
+      9,
+      18
+     ],
+     "predictions": 21,
+     "sameType": 8,
+     "unmatchedGt": 0
+    },
+    "mask_guard": {
+     "coverage": [
+      11,
+      11
+     ],
+     "endToEndRecall": [
+      6,
+      11
+     ],
+     "exactMatch": [
+      6,
+      11
+     ],
+     "falsePredictions": 10,
+     "fullyCorrect": 4,
+     "gtFields": 11,
+     "labelAccuracy": [
+      6,
+      11
+     ],
+     "matched": 11,
+     "normalizedMatch": [
+      6,
+      11
+     ],
+     "precision": [
+      6,
+      21
+     ],
+     "predictions": 21,
+     "sameType": 8,
+     "unmatchedGt": 0
+    },
+    "merged_current": {
+     "coverage": [
+      10,
+      11
+     ],
+     "endToEndRecall": [
+      9,
+      11
+     ],
+     "exactMatch": [
+      9,
+      10
+     ],
+     "falsePredictions": 10,
+     "fullyCorrect": 7,
+     "gtFields": 11,
+     "labelAccuracy": [
+      9,
+      11
+     ],
+     "matched": 11,
+     "normalizedMatch": [
+      9,
+      10
+     ],
+     "precision": [
+      9,
+      18
+     ],
+     "predictions": 21,
+     "sameType": 8,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      11,
+      11
+     ],
+     "endToEndRecall": [
+      9,
+      11
+     ],
+     "exactMatch": [
+      9,
+      11
+     ],
+     "falsePredictions": 10,
+     "fullyCorrect": 7,
+     "gtFields": 11,
+     "labelAccuracy": [
+      9,
+      11
+     ],
+     "matched": 11,
+     "normalizedMatch": [
+      9,
+      11
+     ],
+     "precision": [
+      9,
+      21
+     ],
+     "predictions": 21,
+     "sameType": 8,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      11,
+      11
+     ],
+     "endToEndRecall": [
+      6,
+      11
+     ],
+     "exactMatch": [
+      6,
+      11
+     ],
+     "falsePredictions": 10,
+     "fullyCorrect": 4,
+     "gtFields": 11,
+     "labelAccuracy": [
+      6,
+      11
+     ],
+     "matched": 11,
+     "normalizedMatch": [
+      6,
+      11
+     ],
+     "precision": [
+      6,
+      21
+     ],
+     "predictions": 21,
+     "sameType": 8,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "buergergeld",
+   "id": "buergergeld-anlage-uh3",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      14,
+      14
+     ],
+     "endToEndRecall": [
+      10,
+      14
+     ],
+     "exactMatch": [
+      10,
+      14
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 7,
+     "gtFields": 14,
+     "labelAccuracy": [
+      10,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      10,
+      14
+     ],
+     "precision": [
+      10,
+      19
+     ],
+     "predictions": 21,
+     "sameType": 11,
+     "unmatchedGt": 0
+    },
+    "mask_current": {
+     "coverage": [
+      14,
+      14
+     ],
+     "endToEndRecall": [
+      13,
+      14
+     ],
+     "exactMatch": [
+      13,
+      14
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 10,
+     "gtFields": 14,
+     "labelAccuracy": [
+      13,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      13,
+      14
+     ],
+     "precision": [
+      13,
+      20
+     ],
+     "predictions": 21,
+     "sameType": 11,
+     "unmatchedGt": 0
+    },
+    "mask_guard": {
+     "coverage": [
+      14,
+      14
+     ],
+     "endToEndRecall": [
+      11,
+      14
+     ],
+     "exactMatch": [
+      11,
+      14
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 8,
+     "gtFields": 14,
+     "labelAccuracy": [
+      11,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      11,
+      14
+     ],
+     "precision": [
+      11,
+      21
+     ],
+     "predictions": 21,
+     "sameType": 11,
+     "unmatchedGt": 0
+    },
+    "merged_current": {
+     "coverage": [
+      14,
+      14
+     ],
+     "endToEndRecall": [
+      13,
+      14
+     ],
+     "exactMatch": [
+      13,
+      14
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 10,
+     "gtFields": 14,
+     "labelAccuracy": [
+      13,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      13,
+      14
+     ],
+     "precision": [
+      13,
+      20
+     ],
+     "predictions": 21,
+     "sameType": 11,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      14,
+      14
+     ],
+     "endToEndRecall": [
+      13,
+      14
+     ],
+     "exactMatch": [
+      13,
+      14
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 10,
+     "gtFields": 14,
+     "labelAccuracy": [
+      13,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      13,
+      14
+     ],
+     "precision": [
+      13,
+      21
+     ],
+     "predictions": 21,
+     "sameType": 11,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      14,
+      14
+     ],
+     "endToEndRecall": [
+      11,
+      14
+     ],
+     "exactMatch": [
+      11,
+      14
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 8,
+     "gtFields": 14,
+     "labelAccuracy": [
+      11,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      11,
+      14
+     ],
+     "precision": [
+      11,
+      21
+     ],
+     "predictions": 21,
+     "sameType": 11,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "buergergeld",
+   "id": "buergergeld-anlage-ve",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      4,
+      13
+     ],
+     "exactMatch": [
+      4,
+      7
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 2,
+     "gtFields": 13,
+     "labelAccuracy": [
+      4,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      4,
+      7
+     ],
+     "precision": [
+      4,
+      11
+     ],
+     "predictions": 12,
+     "sameType": 5,
+     "unmatchedGt": 6
+    },
+    "mask_current": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      7,
+      13
+     ],
+     "exactMatch": [
+      7,
+      7
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 5,
+     "gtFields": 13,
+     "labelAccuracy": [
+      7,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      7,
+      7
+     ],
+     "precision": [
+      7,
+      10
+     ],
+     "predictions": 12,
+     "sameType": 5,
+     "unmatchedGt": 6
+    },
+    "mask_guard": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      6,
+      13
+     ],
+     "exactMatch": [
+      6,
+      7
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 4,
+     "gtFields": 13,
+     "labelAccuracy": [
+      6,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      6,
+      7
+     ],
+     "precision": [
+      6,
+      11
+     ],
+     "predictions": 12,
+     "sameType": 5,
+     "unmatchedGt": 6
+    },
+    "merged_current": {
+     "coverage": [
+      7,
+      13
+     ],
+     "endToEndRecall": [
+      7,
+      13
+     ],
+     "exactMatch": [
+      7,
+      7
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 5,
+     "gtFields": 13,
+     "labelAccuracy": [
+      7,
+      13
+     ],
+     "matched": 13,
+     "normalizedMatch": [
+      7,
+      7
+     ],
+     "precision": [
+      7,
+      10
+     ],
+     "predictions": 18,
+     "sameType": 11,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      13,
+      13
+     ],
+     "endToEndRecall": [
+      12,
+      13
+     ],
+     "exactMatch": [
+      11,
+      13
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 10,
+     "gtFields": 13,
+     "labelAccuracy": [
+      12,
+      13
+     ],
+     "matched": 13,
+     "normalizedMatch": [
+      12,
+      13
+     ],
+     "precision": [
+      12,
+      17
+     ],
+     "predictions": 18,
+     "sameType": 11,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      13,
+      13
+     ],
+     "endToEndRecall": [
+      11,
+      13
+     ],
+     "exactMatch": [
+      10,
+      13
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 9,
+     "gtFields": 13,
+     "labelAccuracy": [
+      11,
+      13
+     ],
+     "matched": 13,
+     "normalizedMatch": [
+      11,
+      13
+     ],
+     "precision": [
+      11,
+      17
+     ],
+     "predictions": 18,
+     "sameType": 11,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "buergergeld",
+   "id": "buergergeld-anlage-vm",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      8,
+      8
+     ],
+     "endToEndRecall": [
+      7,
+      14
+     ],
+     "exactMatch": [
+      7,
+      8
+     ],
+     "falsePredictions": 4,
+     "fullyCorrect": 6,
+     "gtFields": 14,
+     "labelAccuracy": [
+      7,
+      8
+     ],
+     "matched": 8,
+     "normalizedMatch": [
+      7,
+      8
+     ],
+     "precision": [
+      7,
+      12
+     ],
+     "predictions": 12,
+     "sameType": 7,
+     "unmatchedGt": 6
+    },
+    "mask_current": {
+     "coverage": [
+      8,
+      8
+     ],
+     "endToEndRecall": [
+      8,
+      14
+     ],
+     "exactMatch": [
+      8,
+      8
+     ],
+     "falsePredictions": 4,
+     "fullyCorrect": 7,
+     "gtFields": 14,
+     "labelAccuracy": [
+      8,
+      8
+     ],
+     "matched": 8,
+     "normalizedMatch": [
+      8,
+      8
+     ],
+     "precision": [
+      8,
+      11
+     ],
+     "predictions": 12,
+     "sameType": 7,
+     "unmatchedGt": 6
+    },
+    "mask_guard": {
+     "coverage": [
+      8,
+      8
+     ],
+     "endToEndRecall": [
+      7,
+      14
+     ],
+     "exactMatch": [
+      7,
+      8
+     ],
+     "falsePredictions": 4,
+     "fullyCorrect": 6,
+     "gtFields": 14,
+     "labelAccuracy": [
+      7,
+      8
+     ],
+     "matched": 8,
+     "normalizedMatch": [
+      7,
+      8
+     ],
+     "precision": [
+      7,
+      12
+     ],
+     "predictions": 12,
+     "sameType": 7,
+     "unmatchedGt": 6
+    },
+    "merged_current": {
+     "coverage": [
+      8,
+      14
+     ],
+     "endToEndRecall": [
+      8,
+      14
+     ],
+     "exactMatch": [
+      8,
+      8
+     ],
+     "falsePredictions": 4,
+     "fullyCorrect": 7,
+     "gtFields": 14,
+     "labelAccuracy": [
+      8,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      8,
+      8
+     ],
+     "precision": [
+      8,
+      11
+     ],
+     "predictions": 18,
+     "sameType": 13,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      14,
+      14
+     ],
+     "endToEndRecall": [
+      14,
+      14
+     ],
+     "exactMatch": [
+      11,
+      14
+     ],
+     "falsePredictions": 4,
+     "fullyCorrect": 13,
+     "gtFields": 14,
+     "labelAccuracy": [
+      14,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      14,
+      14
+     ],
+     "precision": [
+      14,
+      18
+     ],
+     "predictions": 18,
+     "sameType": 13,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      14,
+      14
+     ],
+     "endToEndRecall": [
+      13,
+      14
+     ],
+     "exactMatch": [
+      10,
+      14
+     ],
+     "falsePredictions": 4,
+     "fullyCorrect": 12,
+     "gtFields": 14,
+     "labelAccuracy": [
+      13,
+      14
+     ],
+     "matched": 14,
+     "normalizedMatch": [
+      13,
+      14
+     ],
+     "precision": [
+      13,
+      18
+     ],
+     "predictions": 18,
+     "sameType": 13,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "buergergeld",
+   "id": "buergergeld-anlage-wep",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      20,
+      20
+     ],
+     "endToEndRecall": [
+      17,
+      20
+     ],
+     "exactMatch": [
+      16,
+      20
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 15,
+     "gtFields": 20,
+     "labelAccuracy": [
+      17,
+      20
+     ],
+     "matched": 20,
+     "normalizedMatch": [
+      17,
+      20
+     ],
+     "precision": [
+      17,
+      27
+     ],
+     "predictions": 27,
+     "sameType": 18,
+     "unmatchedGt": 0
+    },
+    "mask_current": {
+     "coverage": [
+      20,
+      20
+     ],
+     "endToEndRecall": [
+      19,
+      20
+     ],
+     "exactMatch": [
+      18,
+      20
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 17,
+     "gtFields": 20,
+     "labelAccuracy": [
+      19,
+      20
+     ],
+     "matched": 20,
+     "normalizedMatch": [
+      19,
+      20
+     ],
+     "precision": [
+      19,
+      25
+     ],
+     "predictions": 27,
+     "sameType": 18,
+     "unmatchedGt": 0
+    },
+    "mask_guard": {
+     "coverage": [
+      20,
+      20
+     ],
+     "endToEndRecall": [
+      17,
+      20
+     ],
+     "exactMatch": [
+      16,
+      20
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 15,
+     "gtFields": 20,
+     "labelAccuracy": [
+      17,
+      20
+     ],
+     "matched": 20,
+     "normalizedMatch": [
+      17,
+      20
+     ],
+     "precision": [
+      17,
+      27
+     ],
+     "predictions": 27,
+     "sameType": 18,
+     "unmatchedGt": 0
+    },
+    "merged_current": {
+     "coverage": [
+      20,
+      20
+     ],
+     "endToEndRecall": [
+      19,
+      20
+     ],
+     "exactMatch": [
+      18,
+      20
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 17,
+     "gtFields": 20,
+     "labelAccuracy": [
+      19,
+      20
+     ],
+     "matched": 20,
+     "normalizedMatch": [
+      19,
+      20
+     ],
+     "precision": [
+      19,
+      25
+     ],
+     "predictions": 27,
+     "sameType": 18,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      20,
+      20
+     ],
+     "endToEndRecall": [
+      19,
+      20
+     ],
+     "exactMatch": [
+      18,
+      20
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 17,
+     "gtFields": 20,
+     "labelAccuracy": [
+      19,
+      20
+     ],
+     "matched": 20,
+     "normalizedMatch": [
+      19,
+      20
+     ],
+     "precision": [
+      19,
+      27
+     ],
+     "predictions": 27,
+     "sameType": 18,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      20,
+      20
+     ],
+     "endToEndRecall": [
+      17,
+      20
+     ],
+     "exactMatch": [
+      16,
+      20
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 15,
+     "gtFields": 20,
+     "labelAccuracy": [
+      17,
+      20
+     ],
+     "matched": 20,
+     "normalizedMatch": [
+      17,
+      20
+     ],
+     "precision": [
+      17,
+      27
+     ],
+     "predictions": 27,
+     "sameType": 18,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "buergergeld",
+   "id": "buergergeld-hauptantrag",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      18,
+      18
+     ],
+     "endToEndRecall": [
+      14,
+      20
+     ],
+     "exactMatch": [
+      14,
+      18
+     ],
+     "falsePredictions": 3,
+     "fullyCorrect": 13,
+     "gtFields": 20,
+     "labelAccuracy": [
+      14,
+      18
+     ],
+     "matched": 18,
+     "normalizedMatch": [
+      14,
+      18
+     ],
+     "precision": [
+      14,
+      21
+     ],
+     "predictions": 21,
+     "sameType": 17,
+     "unmatchedGt": 2
+    },
+    "mask_current": {
+     "coverage": [
+      18,
+      18
+     ],
+     "endToEndRecall": [
+      17,
+      20
+     ],
+     "exactMatch": [
+      17,
+      18
+     ],
+     "falsePredictions": 3,
+     "fullyCorrect": 16,
+     "gtFields": 20,
+     "labelAccuracy": [
+      17,
+      18
+     ],
+     "matched": 18,
+     "normalizedMatch": [
+      17,
+      18
+     ],
+     "precision": [
+      17,
+      20
+     ],
+     "predictions": 21,
+     "sameType": 17,
+     "unmatchedGt": 2
+    },
+    "mask_guard": {
+     "coverage": [
+      18,
+      18
+     ],
+     "endToEndRecall": [
+      16,
+      20
+     ],
+     "exactMatch": [
+      16,
+      18
+     ],
+     "falsePredictions": 3,
+     "fullyCorrect": 15,
+     "gtFields": 20,
+     "labelAccuracy": [
+      16,
+      18
+     ],
+     "matched": 18,
+     "normalizedMatch": [
+      16,
+      18
+     ],
+     "precision": [
+      16,
+      21
+     ],
+     "predictions": 21,
+     "sameType": 17,
+     "unmatchedGt": 2
+    },
+    "merged_current": {
+     "coverage": [
+      18,
+      20
+     ],
+     "endToEndRecall": [
+      17,
+      20
+     ],
+     "exactMatch": [
+      17,
+      18
+     ],
+     "falsePredictions": 3,
+     "fullyCorrect": 16,
+     "gtFields": 20,
+     "labelAccuracy": [
+      17,
+      20
+     ],
+     "matched": 20,
+     "normalizedMatch": [
+      17,
+      18
+     ],
+     "precision": [
+      17,
+      20
+     ],
+     "predictions": 23,
+     "sameType": 19,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      20,
+      20
+     ],
+     "endToEndRecall": [
+      19,
+      20
+     ],
+     "exactMatch": [
+      18,
+      20
+     ],
+     "falsePredictions": 3,
+     "fullyCorrect": 18,
+     "gtFields": 20,
+     "labelAccuracy": [
+      19,
+      20
+     ],
+     "matched": 20,
+     "normalizedMatch": [
+      19,
+      20
+     ],
+     "precision": [
+      19,
+      23
+     ],
+     "predictions": 23,
+     "sameType": 19,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      20,
+      20
+     ],
+     "endToEndRecall": [
+      18,
+      20
+     ],
+     "exactMatch": [
+      17,
+      20
+     ],
+     "falsePredictions": 3,
+     "fullyCorrect": 17,
+     "gtFields": 20,
+     "labelAccuracy": [
+      18,
+      20
+     ],
+     "matched": 20,
+     "normalizedMatch": [
+      18,
+      20
+     ],
+     "precision": [
+      18,
+      23
+     ],
+     "predictions": 23,
+     "sameType": 19,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "development"
+  },
+  {
+   "family": "justiz",
+   "id": "justiz-beratungshilfe",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      19,
+      32
+     ],
+     "endToEndRecall": [
+      8,
+      48
+     ],
+     "exactMatch": [
+      7,
+      19
+     ],
+     "falsePredictions": 16,
+     "fullyCorrect": 2,
+     "gtFields": 48,
+     "labelAccuracy": [
+      8,
+      32
+     ],
+     "matched": 32,
+     "normalizedMatch": [
+      8,
+      19
+     ],
+     "precision": [
+      8,
+      34
+     ],
+     "predictions": 48,
+     "sameType": 22,
+     "unmatchedGt": 16
+    },
+    "mask_current": {
+     "coverage": [
+      31,
+      32
+     ],
+     "endToEndRecall": [
+      15,
+      48
+     ],
+     "exactMatch": [
+      14,
+      31
+     ],
+     "falsePredictions": 16,
+     "fullyCorrect": 9,
+     "gtFields": 48,
+     "labelAccuracy": [
+      15,
+      32
+     ],
+     "matched": 32,
+     "normalizedMatch": [
+      15,
+      31
+     ],
+     "precision": [
+      15,
+      38
+     ],
+     "predictions": 48,
+     "sameType": 22,
+     "unmatchedGt": 16
+    },
+    "mask_guard": {
+     "coverage": [
+      32,
+      32
+     ],
+     "endToEndRecall": [
+      11,
+      48
+     ],
+     "exactMatch": [
+      10,
+      32
+     ],
+     "falsePredictions": 16,
+     "fullyCorrect": 5,
+     "gtFields": 48,
+     "labelAccuracy": [
+      11,
+      32
+     ],
+     "matched": 32,
+     "normalizedMatch": [
+      11,
+      32
+     ],
+     "precision": [
+      11,
+      48
+     ],
+     "predictions": 48,
+     "sameType": 22,
+     "unmatchedGt": 16
+    },
+    "merged_current": {
+     "coverage": [
+      31,
+      48
+     ],
+     "endToEndRecall": [
+      15,
+      48
+     ],
+     "exactMatch": [
+      14,
+      31
+     ],
+     "falsePredictions": 16,
+     "fullyCorrect": 9,
+     "gtFields": 48,
+     "labelAccuracy": [
+      15,
+      47
+     ],
+     "matched": 48,
+     "normalizedMatch": [
+      15,
+      31
+     ],
+     "precision": [
+      15,
+      38
+     ],
+     "predictions": 64,
+     "sameType": 38,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      47,
+      48
+     ],
+     "endToEndRecall": [
+      22,
+      48
+     ],
+     "exactMatch": [
+      21,
+      46
+     ],
+     "falsePredictions": 16,
+     "fullyCorrect": 16,
+     "gtFields": 48,
+     "labelAccuracy": [
+      22,
+      47
+     ],
+     "matched": 48,
+     "normalizedMatch": [
+      22,
+      46
+     ],
+     "precision": [
+      22,
+      60
+     ],
+     "predictions": 64,
+     "sameType": 38,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      47,
+      48
+     ],
+     "endToEndRecall": [
+      18,
+      48
+     ],
+     "exactMatch": [
+      17,
+      46
+     ],
+     "falsePredictions": 16,
+     "fullyCorrect": 12,
+     "gtFields": 48,
+     "labelAccuracy": [
+      18,
+      47
+     ],
+     "matched": 48,
+     "normalizedMatch": [
+      18,
+      46
+     ],
+     "precision": [
+      18,
+      60
+     ],
+     "predictions": 64,
+     "sameType": 38,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "validation"
+  },
+  {
+   "family": "justiz",
+   "id": "justiz-durchsuchungsanordnung",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      7,
+      8
+     ],
+     "endToEndRecall": [
+      0,
+      9
+     ],
+     "exactMatch": [
+      0,
+      6
+     ],
+     "falsePredictions": 14,
+     "fullyCorrect": 0,
+     "gtFields": 9,
+     "labelAccuracy": [
+      0,
+      6
+     ],
+     "matched": 8,
+     "normalizedMatch": [
+      0,
+      6
+     ],
+     "precision": [
+      0,
+      11
+     ],
+     "predictions": 22,
+     "sameType": 7,
+     "unmatchedGt": 1
+    },
+    "mask_current": {
+     "coverage": [
+      8,
+      8
+     ],
+     "endToEndRecall": [
+      4,
+      9
+     ],
+     "exactMatch": [
+      2,
+      6
+     ],
+     "falsePredictions": 14,
+     "fullyCorrect": 3,
+     "gtFields": 9,
+     "labelAccuracy": [
+      4,
+      6
+     ],
+     "matched": 8,
+     "normalizedMatch": [
+      4,
+      6
+     ],
+     "precision": [
+      4,
+      22
+     ],
+     "predictions": 22,
+     "sameType": 7,
+     "unmatchedGt": 1
+    },
+    "mask_guard": {
+     "coverage": [
+      8,
+      8
+     ],
+     "endToEndRecall": [
+      4,
+      9
+     ],
+     "exactMatch": [
+      2,
+      6
+     ],
+     "falsePredictions": 14,
+     "fullyCorrect": 3,
+     "gtFields": 9,
+     "labelAccuracy": [
+      4,
+      6
+     ],
+     "matched": 8,
+     "normalizedMatch": [
+      4,
+      6
+     ],
+     "precision": [
+      4,
+      22
+     ],
+     "predictions": 22,
+     "sameType": 7,
+     "unmatchedGt": 1
+    },
+    "merged_current": {
+     "coverage": [
+      8,
+      9
+     ],
+     "endToEndRecall": [
+      4,
+      9
+     ],
+     "exactMatch": [
+      2,
+      6
+     ],
+     "falsePredictions": 14,
+     "fullyCorrect": 3,
+     "gtFields": 9,
+     "labelAccuracy": [
+      4,
+      7
+     ],
+     "matched": 9,
+     "normalizedMatch": [
+      4,
+      6
+     ],
+     "precision": [
+      4,
+      22
+     ],
+     "predictions": 23,
+     "sameType": 8,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      9,
+      9
+     ],
+     "endToEndRecall": [
+      4,
+      9
+     ],
+     "exactMatch": [
+      2,
+      7
+     ],
+     "falsePredictions": 14,
+     "fullyCorrect": 3,
+     "gtFields": 9,
+     "labelAccuracy": [
+      4,
+      7
+     ],
+     "matched": 9,
+     "normalizedMatch": [
+      4,
+      7
+     ],
+     "precision": [
+      4,
+      23
+     ],
+     "predictions": 23,
+     "sameType": 8,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      9,
+      9
+     ],
+     "endToEndRecall": [
+      4,
+      9
+     ],
+     "exactMatch": [
+      2,
+      7
+     ],
+     "falsePredictions": 14,
+     "fullyCorrect": 3,
+     "gtFields": 9,
+     "labelAccuracy": [
+      4,
+      7
+     ],
+     "matched": 9,
+     "normalizedMatch": [
+      4,
+      7
+     ],
+     "precision": [
+      4,
+      23
+     ],
+     "predictions": 23,
+     "sameType": 8,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "validation"
+  },
+  {
+   "family": "justiz",
+   "id": "justiz-mahnbescheid-nur",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      5,
+      6
+     ],
+     "endToEndRecall": [
+      2,
+      33
+     ],
+     "exactMatch": [
+      2,
+      5
+     ],
+     "falsePredictions": 33,
+     "fullyCorrect": 1,
+     "gtFields": 33,
+     "labelAccuracy": [
+      2,
+      6
+     ],
+     "matched": 6,
+     "normalizedMatch": [
+      2,
+      5
+     ],
+     "precision": [
+      2,
+      25
+     ],
+     "predictions": 39,
+     "sameType": 5,
+     "unmatchedGt": 27
+    },
+    "mask_current": {
+     "coverage": [
+      5,
+      6
+     ],
+     "endToEndRecall": [
+      2,
+      33
+     ],
+     "exactMatch": [
+      2,
+      5
+     ],
+     "falsePredictions": 33,
+     "fullyCorrect": 1,
+     "gtFields": 33,
+     "labelAccuracy": [
+      2,
+      6
+     ],
+     "matched": 6,
+     "normalizedMatch": [
+      2,
+      5
+     ],
+     "precision": [
+      2,
+      16
+     ],
+     "predictions": 39,
+     "sameType": 5,
+     "unmatchedGt": 27
+    },
+    "mask_guard": {
+     "coverage": [
+      6,
+      6
+     ],
+     "endToEndRecall": [
+      2,
+      33
+     ],
+     "exactMatch": [
+      2,
+      6
+     ],
+     "falsePredictions": 33,
+     "fullyCorrect": 1,
+     "gtFields": 33,
+     "labelAccuracy": [
+      2,
+      6
+     ],
+     "matched": 6,
+     "normalizedMatch": [
+      2,
+      6
+     ],
+     "precision": [
+      2,
+      28
+     ],
+     "predictions": 39,
+     "sameType": 5,
+     "unmatchedGt": 27
+    },
+    "merged_current": {
+     "coverage": [
+      5,
+      28
+     ],
+     "endToEndRecall": [
+      2,
+      33
+     ],
+     "exactMatch": [
+      2,
+      5
+     ],
+     "falsePredictions": 33,
+     "fullyCorrect": 1,
+     "gtFields": 33,
+     "labelAccuracy": [
+      2,
+      28
+     ],
+     "matched": 28,
+     "normalizedMatch": [
+      2,
+      5
+     ],
+     "precision": [
+      2,
+      16
+     ],
+     "predictions": 61,
+     "sameType": 27,
+     "unmatchedGt": 5
+    },
+    "merged_fill": {
+     "coverage": [
+      23,
+      28
+     ],
+     "endToEndRecall": [
+      15,
+      33
+     ],
+     "exactMatch": [
+      14,
+      23
+     ],
+     "falsePredictions": 33,
+     "fullyCorrect": 14,
+     "gtFields": 33,
+     "labelAccuracy": [
+      15,
+      28
+     ],
+     "matched": 28,
+     "normalizedMatch": [
+      15,
+      23
+     ],
+     "precision": [
+      15,
+      39
+     ],
+     "predictions": 61,
+     "sameType": 27,
+     "unmatchedGt": 5
+    },
+    "merged_guard": {
+     "coverage": [
+      23,
+      28
+     ],
+     "endToEndRecall": [
+      15,
+      33
+     ],
+     "exactMatch": [
+      14,
+      23
+     ],
+     "falsePredictions": 33,
+     "fullyCorrect": 14,
+     "gtFields": 33,
+     "labelAccuracy": [
+      15,
+      28
+     ],
+     "matched": 28,
+     "normalizedMatch": [
+      15,
+      23
+     ],
+     "precision": [
+      15,
+      39
+     ],
+     "predictions": 61,
+     "sameType": 27,
+     "unmatchedGt": 5
+    }
+   },
+   "split": "validation"
+  },
+  {
+   "family": "justiz",
+   "id": "justiz-pkh-erklaerung",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      36,
+      48
+     ],
+     "endToEndRecall": [
+      21,
+      60
+     ],
+     "exactMatch": [
+      16,
+      36
+     ],
+     "falsePredictions": 12,
+     "fullyCorrect": 19,
+     "gtFields": 60,
+     "labelAccuracy": [
+      21,
+      48
+     ],
+     "matched": 48,
+     "normalizedMatch": [
+      21,
+      36
+     ],
+     "precision": [
+      21,
+      41
+     ],
+     "predictions": 60,
+     "sameType": 31,
+     "unmatchedGt": 12
+    },
+    "mask_current": {
+     "coverage": [
+      48,
+      48
+     ],
+     "endToEndRecall": [
+      21,
+      60
+     ],
+     "exactMatch": [
+      17,
+      48
+     ],
+     "falsePredictions": 12,
+     "fullyCorrect": 20,
+     "gtFields": 60,
+     "labelAccuracy": [
+      21,
+      48
+     ],
+     "matched": 48,
+     "normalizedMatch": [
+      21,
+      48
+     ],
+     "precision": [
+      21,
+      57
+     ],
+     "predictions": 60,
+     "sameType": 31,
+     "unmatchedGt": 12
+    },
+    "mask_guard": {
+     "coverage": [
+      48,
+      48
+     ],
+     "endToEndRecall": [
+      21,
+      60
+     ],
+     "exactMatch": [
+      16,
+      48
+     ],
+     "falsePredictions": 12,
+     "fullyCorrect": 18,
+     "gtFields": 60,
+     "labelAccuracy": [
+      21,
+      48
+     ],
+     "matched": 48,
+     "normalizedMatch": [
+      21,
+      48
+     ],
+     "precision": [
+      21,
+      58
+     ],
+     "predictions": 60,
+     "sameType": 31,
+     "unmatchedGt": 12
+    },
+    "merged_current": {
+     "coverage": [
+      48,
+      60
+     ],
+     "endToEndRecall": [
+      21,
+      60
+     ],
+     "exactMatch": [
+      17,
+      48
+     ],
+     "falsePredictions": 12,
+     "fullyCorrect": 20,
+     "gtFields": 60,
+     "labelAccuracy": [
+      21,
+      60
+     ],
+     "matched": 60,
+     "normalizedMatch": [
+      21,
+      48
+     ],
+     "precision": [
+      21,
+      57
+     ],
+     "predictions": 72,
+     "sameType": 43,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      56,
+      60
+     ],
+     "endToEndRecall": [
+      26,
+      60
+     ],
+     "exactMatch": [
+      21,
+      56
+     ],
+     "falsePredictions": 12,
+     "fullyCorrect": 25,
+     "gtFields": 60,
+     "labelAccuracy": [
+      26,
+      60
+     ],
+     "matched": 60,
+     "normalizedMatch": [
+      26,
+      56
+     ],
+     "precision": [
+      26,
+      66
+     ],
+     "predictions": 72,
+     "sameType": 43,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      56,
+      60
+     ],
+     "endToEndRecall": [
+      26,
+      60
+     ],
+     "exactMatch": [
+      20,
+      56
+     ],
+     "falsePredictions": 12,
+     "fullyCorrect": 23,
+     "gtFields": 60,
+     "labelAccuracy": [
+      26,
+      60
+     ],
+     "matched": 60,
+     "normalizedMatch": [
+      26,
+      56
+     ],
+     "precision": [
+      26,
+      66
+     ],
+     "predictions": 72,
+     "sameType": 43,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "validation"
+  },
+  {
+   "family": "justiz",
+   "id": "justiz-vollstreckungsauftrag-gv",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      15,
+      16
+     ],
+     "endToEndRecall": [
+      3,
+      40
+     ],
+     "exactMatch": [
+      1,
+      15
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 2,
+     "gtFields": 40,
+     "labelAccuracy": [
+      3,
+      16
+     ],
+     "matched": 16,
+     "normalizedMatch": [
+      3,
+      15
+     ],
+     "precision": [
+      3,
+      20
+     ],
+     "predictions": 22,
+     "sameType": 15,
+     "unmatchedGt": 24
+    },
+    "mask_current": {
+     "coverage": [
+      14,
+      16
+     ],
+     "endToEndRecall": [
+      9,
+      40
+     ],
+     "exactMatch": [
+      8,
+      14
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 9,
+     "gtFields": 40,
+     "labelAccuracy": [
+      9,
+      16
+     ],
+     "matched": 16,
+     "normalizedMatch": [
+      9,
+      14
+     ],
+     "precision": [
+      9,
+      19
+     ],
+     "predictions": 22,
+     "sameType": 15,
+     "unmatchedGt": 24
+    },
+    "mask_guard": {
+     "coverage": [
+      15,
+      16
+     ],
+     "endToEndRecall": [
+      4,
+      40
+     ],
+     "exactMatch": [
+      3,
+      15
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 4,
+     "gtFields": 40,
+     "labelAccuracy": [
+      4,
+      16
+     ],
+     "matched": 16,
+     "normalizedMatch": [
+      4,
+      15
+     ],
+     "precision": [
+      4,
+      21
+     ],
+     "predictions": 22,
+     "sameType": 15,
+     "unmatchedGt": 24
+    },
+    "merged_current": {
+     "coverage": [
+      14,
+      40
+     ],
+     "endToEndRecall": [
+      9,
+      40
+     ],
+     "exactMatch": [
+      8,
+      14
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 9,
+     "gtFields": 40,
+     "labelAccuracy": [
+      9,
+      39
+     ],
+     "matched": 40,
+     "normalizedMatch": [
+      9,
+      14
+     ],
+     "precision": [
+      9,
+      19
+     ],
+     "predictions": 46,
+     "sameType": 39,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      34,
+      40
+     ],
+     "endToEndRecall": [
+      19,
+      40
+     ],
+     "exactMatch": [
+      18,
+      33
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 19,
+     "gtFields": 40,
+     "labelAccuracy": [
+      19,
+      39
+     ],
+     "matched": 40,
+     "normalizedMatch": [
+      19,
+      33
+     ],
+     "precision": [
+      19,
+      40
+     ],
+     "predictions": 46,
+     "sameType": 39,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      34,
+      40
+     ],
+     "endToEndRecall": [
+      14,
+      40
+     ],
+     "exactMatch": [
+      13,
+      33
+     ],
+     "falsePredictions": 6,
+     "fullyCorrect": 14,
+     "gtFields": 40,
+     "labelAccuracy": [
+      14,
+      39
+     ],
+     "matched": 40,
+     "normalizedMatch": [
+      14,
+      33
+     ],
+     "precision": [
+      14,
+      40
+     ],
+     "predictions": 46,
+     "sameType": 39,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "validation"
+  },
+  {
+   "family": "rente",
+   "id": "rente-r0100-versichertenrente",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      2,
+      4
+     ],
+     "endToEndRecall": [
+      2,
+      11
+     ],
+     "exactMatch": [
+      2,
+      2
+     ],
+     "falsePredictions": 1,
+     "fullyCorrect": 2,
+     "gtFields": 11,
+     "labelAccuracy": [
+      2,
+      4
+     ],
+     "matched": 4,
+     "normalizedMatch": [
+      2,
+      2
+     ],
+     "precision": [
+      2,
+      3
+     ],
+     "predictions": 5,
+     "sameType": 4,
+     "unmatchedGt": 7
+    },
+    "mask_current": {
+     "coverage": [
+      4,
+      4
+     ],
+     "endToEndRecall": [
+      4,
+      11
+     ],
+     "exactMatch": [
+      4,
+      4
+     ],
+     "falsePredictions": 1,
+     "fullyCorrect": 4,
+     "gtFields": 11,
+     "labelAccuracy": [
+      4,
+      4
+     ],
+     "matched": 4,
+     "normalizedMatch": [
+      4,
+      4
+     ],
+     "precision": [
+      4,
+      4
+     ],
+     "predictions": 5,
+     "sameType": 4,
+     "unmatchedGt": 7
+    },
+    "mask_guard": {
+     "coverage": [
+      4,
+      4
+     ],
+     "endToEndRecall": [
+      4,
+      11
+     ],
+     "exactMatch": [
+      4,
+      4
+     ],
+     "falsePredictions": 1,
+     "fullyCorrect": 4,
+     "gtFields": 11,
+     "labelAccuracy": [
+      4,
+      4
+     ],
+     "matched": 4,
+     "normalizedMatch": [
+      4,
+      4
+     ],
+     "precision": [
+      4,
+      5
+     ],
+     "predictions": 5,
+     "sameType": 4,
+     "unmatchedGt": 7
+    },
+    "merged_current": {
+     "coverage": [
+      4,
+      11
+     ],
+     "endToEndRecall": [
+      4,
+      11
+     ],
+     "exactMatch": [
+      4,
+      4
+     ],
+     "falsePredictions": 1,
+     "fullyCorrect": 4,
+     "gtFields": 11,
+     "labelAccuracy": [
+      4,
+      11
+     ],
+     "matched": 11,
+     "normalizedMatch": [
+      4,
+      4
+     ],
+     "precision": [
+      4,
+      4
+     ],
+     "predictions": 12,
+     "sameType": 11,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      8,
+      11
+     ],
+     "endToEndRecall": [
+      7,
+      11
+     ],
+     "exactMatch": [
+      6,
+      8
+     ],
+     "falsePredictions": 1,
+     "fullyCorrect": 7,
+     "gtFields": 11,
+     "labelAccuracy": [
+      7,
+      11
+     ],
+     "matched": 11,
+     "normalizedMatch": [
+      7,
+      8
+     ],
+     "precision": [
+      7,
+      9
+     ],
+     "predictions": 12,
+     "sameType": 11,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      8,
+      11
+     ],
+     "endToEndRecall": [
+      7,
+      11
+     ],
+     "exactMatch": [
+      6,
+      8
+     ],
+     "falsePredictions": 1,
+     "fullyCorrect": 7,
+     "gtFields": 11,
+     "labelAccuracy": [
+      7,
+      11
+     ],
+     "matched": 11,
+     "normalizedMatch": [
+      7,
+      8
+     ],
+     "precision": [
+      7,
+      9
+     ],
+     "predictions": 12,
+     "sameType": 11,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "validation"
+  },
+  {
+   "family": "rente",
+   "id": "rente-r0110-umwandlungsantrag",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      4,
+      7
+     ],
+     "endToEndRecall": [
+      2,
+      9
+     ],
+     "exactMatch": [
+      2,
+      4
+     ],
+     "falsePredictions": 1,
+     "fullyCorrect": 2,
+     "gtFields": 9,
+     "labelAccuracy": [
+      2,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      2,
+      4
+     ],
+     "precision": [
+      2,
+      5
+     ],
+     "predictions": 8,
+     "sameType": 7,
+     "unmatchedGt": 2
+    },
+    "mask_current": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      4,
+      9
+     ],
+     "exactMatch": [
+      4,
+      7
+     ],
+     "falsePredictions": 1,
+     "fullyCorrect": 4,
+     "gtFields": 9,
+     "labelAccuracy": [
+      4,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      4,
+      7
+     ],
+     "precision": [
+      4,
+      7
+     ],
+     "predictions": 8,
+     "sameType": 7,
+     "unmatchedGt": 2
+    },
+    "mask_guard": {
+     "coverage": [
+      7,
+      7
+     ],
+     "endToEndRecall": [
+      4,
+      9
+     ],
+     "exactMatch": [
+      4,
+      7
+     ],
+     "falsePredictions": 1,
+     "fullyCorrect": 4,
+     "gtFields": 9,
+     "labelAccuracy": [
+      4,
+      7
+     ],
+     "matched": 7,
+     "normalizedMatch": [
+      4,
+      7
+     ],
+     "precision": [
+      4,
+      8
+     ],
+     "predictions": 8,
+     "sameType": 7,
+     "unmatchedGt": 2
+    },
+    "merged_current": {
+     "coverage": [
+      7,
+      9
+     ],
+     "endToEndRecall": [
+      4,
+      9
+     ],
+     "exactMatch": [
+      4,
+      7
+     ],
+     "falsePredictions": 1,
+     "fullyCorrect": 4,
+     "gtFields": 9,
+     "labelAccuracy": [
+      4,
+      9
+     ],
+     "matched": 9,
+     "normalizedMatch": [
+      4,
+      7
+     ],
+     "precision": [
+      4,
+      7
+     ],
+     "predictions": 10,
+     "sameType": 9,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      9,
+      9
+     ],
+     "endToEndRecall": [
+      5,
+      9
+     ],
+     "exactMatch": [
+      4,
+      9
+     ],
+     "falsePredictions": 1,
+     "fullyCorrect": 5,
+     "gtFields": 9,
+     "labelAccuracy": [
+      5,
+      9
+     ],
+     "matched": 9,
+     "normalizedMatch": [
+      5,
+      9
+     ],
+     "precision": [
+      5,
+      10
+     ],
+     "predictions": 10,
+     "sameType": 9,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      9,
+      9
+     ],
+     "endToEndRecall": [
+      5,
+      9
+     ],
+     "exactMatch": [
+      4,
+      9
+     ],
+     "falsePredictions": 1,
+     "fullyCorrect": 5,
+     "gtFields": 9,
+     "labelAccuracy": [
+      5,
+      9
+     ],
+     "matched": 9,
+     "normalizedMatch": [
+      5,
+      9
+     ],
+     "precision": [
+      5,
+      10
+     ],
+     "predictions": 10,
+     "sameType": 9,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "validation"
+  },
+  {
+   "family": "rente",
+   "id": "rente-v0100-kontenklaerung",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      17,
+      20
+     ],
+     "endToEndRecall": [
+      8,
+      24
+     ],
+     "exactMatch": [
+      7,
+      17
+     ],
+     "falsePredictions": 1,
+     "fullyCorrect": 5,
+     "gtFields": 24,
+     "labelAccuracy": [
+      8,
+      20
+     ],
+     "matched": 20,
+     "normalizedMatch": [
+      8,
+      17
+     ],
+     "precision": [
+      8,
+      18
+     ],
+     "predictions": 21,
+     "sameType": 10,
+     "unmatchedGt": 4
+    },
+    "mask_current": {
+     "coverage": [
+      20,
+      20
+     ],
+     "endToEndRecall": [
+      14,
+      24
+     ],
+     "exactMatch": [
+      11,
+      20
+     ],
+     "falsePredictions": 1,
+     "fullyCorrect": 4,
+     "gtFields": 24,
+     "labelAccuracy": [
+      14,
+      20
+     ],
+     "matched": 20,
+     "normalizedMatch": [
+      14,
+      20
+     ],
+     "precision": [
+      14,
+      21
+     ],
+     "predictions": 21,
+     "sameType": 10,
+     "unmatchedGt": 4
+    },
+    "mask_guard": {
+     "coverage": [
+      20,
+      20
+     ],
+     "endToEndRecall": [
+      10,
+      24
+     ],
+     "exactMatch": [
+      9,
+      20
+     ],
+     "falsePredictions": 1,
+     "fullyCorrect": 6,
+     "gtFields": 24,
+     "labelAccuracy": [
+      10,
+      20
+     ],
+     "matched": 20,
+     "normalizedMatch": [
+      10,
+      20
+     ],
+     "precision": [
+      10,
+      21
+     ],
+     "predictions": 21,
+     "sameType": 10,
+     "unmatchedGt": 4
+    },
+    "merged_current": {
+     "coverage": [
+      20,
+      24
+     ],
+     "endToEndRecall": [
+      14,
+      24
+     ],
+     "exactMatch": [
+      11,
+      20
+     ],
+     "falsePredictions": 1,
+     "fullyCorrect": 4,
+     "gtFields": 24,
+     "labelAccuracy": [
+      14,
+      24
+     ],
+     "matched": 24,
+     "normalizedMatch": [
+      14,
+      20
+     ],
+     "precision": [
+      14,
+      21
+     ],
+     "predictions": 25,
+     "sameType": 14,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      24,
+      24
+     ],
+     "endToEndRecall": [
+      16,
+      24
+     ],
+     "exactMatch": [
+      12,
+      24
+     ],
+     "falsePredictions": 1,
+     "fullyCorrect": 6,
+     "gtFields": 24,
+     "labelAccuracy": [
+      16,
+      24
+     ],
+     "matched": 24,
+     "normalizedMatch": [
+      16,
+      24
+     ],
+     "precision": [
+      16,
+      25
+     ],
+     "predictions": 25,
+     "sameType": 14,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      24,
+      24
+     ],
+     "endToEndRecall": [
+      11,
+      24
+     ],
+     "exactMatch": [
+      9,
+      24
+     ],
+     "falsePredictions": 1,
+     "fullyCorrect": 7,
+     "gtFields": 24,
+     "labelAccuracy": [
+      11,
+      24
+     ],
+     "matched": 24,
+     "normalizedMatch": [
+      11,
+      24
+     ],
+     "precision": [
+      11,
+      25
+     ],
+     "predictions": 25,
+     "sameType": 14,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "validation"
+  },
+  {
+   "family": "wohngeld",
+   "id": "wohngeld-bayern-mietzuschuss",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      43,
+      44
+     ],
+     "endToEndRecall": [
+      23,
+      50
+     ],
+     "exactMatch": [
+      23,
+      43
+     ],
+     "falsePredictions": 4,
+     "fullyCorrect": 20,
+     "gtFields": 50,
+     "labelAccuracy": [
+      23,
+      44
+     ],
+     "matched": 44,
+     "normalizedMatch": [
+      23,
+      43
+     ],
+     "precision": [
+      23,
+      47
+     ],
+     "predictions": 48,
+     "sameType": 36,
+     "unmatchedGt": 6
+    },
+    "mask_current": {
+     "coverage": [
+      44,
+      44
+     ],
+     "endToEndRecall": [
+      34,
+      50
+     ],
+     "exactMatch": [
+      34,
+      44
+     ],
+     "falsePredictions": 4,
+     "fullyCorrect": 28,
+     "gtFields": 50,
+     "labelAccuracy": [
+      34,
+      44
+     ],
+     "matched": 44,
+     "normalizedMatch": [
+      34,
+      44
+     ],
+     "precision": [
+      34,
+      46
+     ],
+     "predictions": 48,
+     "sameType": 36,
+     "unmatchedGt": 6
+    },
+    "mask_guard": {
+     "coverage": [
+      44,
+      44
+     ],
+     "endToEndRecall": [
+      29,
+      50
+     ],
+     "exactMatch": [
+      29,
+      44
+     ],
+     "falsePredictions": 4,
+     "fullyCorrect": 24,
+     "gtFields": 50,
+     "labelAccuracy": [
+      29,
+      44
+     ],
+     "matched": 44,
+     "normalizedMatch": [
+      29,
+      44
+     ],
+     "precision": [
+      29,
+      48
+     ],
+     "predictions": 48,
+     "sameType": 36,
+     "unmatchedGt": 6
+    },
+    "merged_current": {
+     "coverage": [
+      44,
+      50
+     ],
+     "endToEndRecall": [
+      34,
+      50
+     ],
+     "exactMatch": [
+      34,
+      44
+     ],
+     "falsePredictions": 4,
+     "fullyCorrect": 28,
+     "gtFields": 50,
+     "labelAccuracy": [
+      34,
+      50
+     ],
+     "matched": 50,
+     "normalizedMatch": [
+      34,
+      44
+     ],
+     "precision": [
+      34,
+      46
+     ],
+     "predictions": 54,
+     "sameType": 42,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      50,
+      50
+     ],
+     "endToEndRecall": [
+      38,
+      50
+     ],
+     "exactMatch": [
+      38,
+      50
+     ],
+     "falsePredictions": 4,
+     "fullyCorrect": 32,
+     "gtFields": 50,
+     "labelAccuracy": [
+      38,
+      50
+     ],
+     "matched": 50,
+     "normalizedMatch": [
+      38,
+      50
+     ],
+     "precision": [
+      38,
+      54
+     ],
+     "predictions": 54,
+     "sameType": 42,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      50,
+      50
+     ],
+     "endToEndRecall": [
+      33,
+      50
+     ],
+     "exactMatch": [
+      33,
+      50
+     ],
+     "falsePredictions": 4,
+     "fullyCorrect": 28,
+     "gtFields": 50,
+     "labelAccuracy": [
+      33,
+      50
+     ],
+     "matched": 50,
+     "normalizedMatch": [
+      33,
+      50
+     ],
+     "precision": [
+      33,
+      54
+     ],
+     "predictions": 54,
+     "sameType": 42,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "validation"
+  },
+  {
+   "family": "wohngeld",
+   "id": "wohngeld-bayern-verdienstbescheinigung",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      20,
+      86
+     ],
+     "endToEndRecall": [
+      3,
+      93
+     ],
+     "exactMatch": [
+      2,
+      13
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 3,
+     "gtFields": 93,
+     "labelAccuracy": [
+      3,
+      65
+     ],
+     "matched": 86,
+     "normalizedMatch": [
+      3,
+      13
+     ],
+     "precision": [
+      3,
+      27
+     ],
+     "predictions": 93,
+     "sameType": 84,
+     "unmatchedGt": 7
+    },
+    "mask_current": {
+     "coverage": [
+      49,
+      86
+     ],
+     "endToEndRecall": [
+      8,
+      93
+     ],
+     "exactMatch": [
+      7,
+      39
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 6,
+     "gtFields": 93,
+     "labelAccuracy": [
+      8,
+      65
+     ],
+     "matched": 86,
+     "normalizedMatch": [
+      8,
+      39
+     ],
+     "precision": [
+      8,
+      55
+     ],
+     "predictions": 93,
+     "sameType": 84,
+     "unmatchedGt": 7
+    },
+    "mask_guard": {
+     "coverage": [
+      53,
+      86
+     ],
+     "endToEndRecall": [
+      5,
+      93
+     ],
+     "exactMatch": [
+      4,
+      40
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 5,
+     "gtFields": 93,
+     "labelAccuracy": [
+      5,
+      65
+     ],
+     "matched": 86,
+     "normalizedMatch": [
+      5,
+      40
+     ],
+     "precision": [
+      5,
+      60
+     ],
+     "predictions": 93,
+     "sameType": 84,
+     "unmatchedGt": 7
+    },
+    "merged_current": {
+     "coverage": [
+      49,
+      93
+     ],
+     "endToEndRecall": [
+      8,
+      93
+     ],
+     "exactMatch": [
+      7,
+      39
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 6,
+     "gtFields": 93,
+     "labelAccuracy": [
+      8,
+      71
+     ],
+     "matched": 93,
+     "normalizedMatch": [
+      8,
+      39
+     ],
+     "precision": [
+      8,
+      55
+     ],
+     "predictions": 100,
+     "sameType": 91,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      59,
+      93
+     ],
+     "endToEndRecall": [
+      9,
+      93
+     ],
+     "exactMatch": [
+      8,
+      46
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 7,
+     "gtFields": 93,
+     "labelAccuracy": [
+      9,
+      71
+     ],
+     "matched": 93,
+     "normalizedMatch": [
+      9,
+      46
+     ],
+     "precision": [
+      9,
+      66
+     ],
+     "predictions": 100,
+     "sameType": 91,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      59,
+      93
+     ],
+     "endToEndRecall": [
+      6,
+      93
+     ],
+     "exactMatch": [
+      5,
+      46
+     ],
+     "falsePredictions": 7,
+     "fullyCorrect": 6,
+     "gtFields": 93,
+     "labelAccuracy": [
+      6,
+      71
+     ],
+     "matched": 93,
+     "normalizedMatch": [
+      6,
+      46
+     ],
+     "precision": [
+      6,
+      66
+     ],
+     "predictions": 100,
+     "sameType": 91,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "validation"
+  },
+  {
+   "family": "wohngeld",
+   "id": "wohngeld-berlin-lastenzuschuss",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      29,
+      29
+     ],
+     "endToEndRecall": [
+      18,
+      39
+     ],
+     "exactMatch": [
+      18,
+      28
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 17,
+     "gtFields": 39,
+     "labelAccuracy": [
+      18,
+      28
+     ],
+     "matched": 29,
+     "normalizedMatch": [
+      18,
+      28
+     ],
+     "precision": [
+      18,
+      34
+     ],
+     "predictions": 34,
+     "sameType": 28,
+     "unmatchedGt": 10
+    },
+    "mask_current": {
+     "coverage": [
+      28,
+      29
+     ],
+     "endToEndRecall": [
+      24,
+      39
+     ],
+     "exactMatch": [
+      24,
+      28
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 23,
+     "gtFields": 39,
+     "labelAccuracy": [
+      24,
+      28
+     ],
+     "matched": 29,
+     "normalizedMatch": [
+      24,
+      28
+     ],
+     "precision": [
+      24,
+      32
+     ],
+     "predictions": 34,
+     "sameType": 28,
+     "unmatchedGt": 10
+    },
+    "mask_guard": {
+     "coverage": [
+      29,
+      29
+     ],
+     "endToEndRecall": [
+      23,
+      39
+     ],
+     "exactMatch": [
+      23,
+      28
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 22,
+     "gtFields": 39,
+     "labelAccuracy": [
+      23,
+      28
+     ],
+     "matched": 29,
+     "normalizedMatch": [
+      23,
+      28
+     ],
+     "precision": [
+      23,
+      34
+     ],
+     "predictions": 34,
+     "sameType": 28,
+     "unmatchedGt": 10
+    },
+    "merged_current": {
+     "coverage": [
+      28,
+      39
+     ],
+     "endToEndRecall": [
+      24,
+      39
+     ],
+     "exactMatch": [
+      24,
+      28
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 23,
+     "gtFields": 39,
+     "labelAccuracy": [
+      24,
+      38
+     ],
+     "matched": 39,
+     "normalizedMatch": [
+      24,
+      28
+     ],
+     "precision": [
+      24,
+      32
+     ],
+     "predictions": 44,
+     "sameType": 38,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      37,
+      39
+     ],
+     "endToEndRecall": [
+      27,
+      39
+     ],
+     "exactMatch": [
+      26,
+      36
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 26,
+     "gtFields": 39,
+     "labelAccuracy": [
+      27,
+      38
+     ],
+     "matched": 39,
+     "normalizedMatch": [
+      27,
+      36
+     ],
+     "precision": [
+      27,
+      42
+     ],
+     "predictions": 44,
+     "sameType": 38,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      37,
+      39
+     ],
+     "endToEndRecall": [
+      27,
+      39
+     ],
+     "exactMatch": [
+      26,
+      36
+     ],
+     "falsePredictions": 5,
+     "fullyCorrect": 26,
+     "gtFields": 39,
+     "labelAccuracy": [
+      27,
+      38
+     ],
+     "matched": 39,
+     "normalizedMatch": [
+      27,
+      36
+     ],
+     "precision": [
+      27,
+      42
+     ],
+     "predictions": 44,
+     "sameType": 38,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "validation"
+  },
+  {
+   "family": "wohngeld",
+   "id": "wohngeld-berlin-mietzuschuss",
+   "scenarios": {
+    "mask_all": {
+     "coverage": [
+      35,
+      35
+     ],
+     "endToEndRecall": [
+      20,
+      41
+     ],
+     "exactMatch": [
+      19,
+      35
+     ],
+     "falsePredictions": 9,
+     "fullyCorrect": 19,
+     "gtFields": 41,
+     "labelAccuracy": [
+      20,
+      35
+     ],
+     "matched": 35,
+     "normalizedMatch": [
+      20,
+      35
+     ],
+     "precision": [
+      20,
+      43
+     ],
+     "predictions": 44,
+     "sameType": 34,
+     "unmatchedGt": 6
+    },
+    "mask_current": {
+     "coverage": [
+      35,
+      35
+     ],
+     "endToEndRecall": [
+      31,
+      41
+     ],
+     "exactMatch": [
+      31,
+      35
+     ],
+     "falsePredictions": 9,
+     "fullyCorrect": 30,
+     "gtFields": 41,
+     "labelAccuracy": [
+      31,
+      35
+     ],
+     "matched": 35,
+     "normalizedMatch": [
+      31,
+      35
+     ],
+     "precision": [
+      31,
+      41
+     ],
+     "predictions": 44,
+     "sameType": 34,
+     "unmatchedGt": 6
+    },
+    "mask_guard": {
+     "coverage": [
+      35,
+      35
+     ],
+     "endToEndRecall": [
+      26,
+      41
+     ],
+     "exactMatch": [
+      26,
+      35
+     ],
+     "falsePredictions": 9,
+     "fullyCorrect": 25,
+     "gtFields": 41,
+     "labelAccuracy": [
+      26,
+      35
+     ],
+     "matched": 35,
+     "normalizedMatch": [
+      26,
+      35
+     ],
+     "precision": [
+      26,
+      43
+     ],
+     "predictions": 44,
+     "sameType": 34,
+     "unmatchedGt": 6
+    },
+    "merged_current": {
+     "coverage": [
+      35,
+      41
+     ],
+     "endToEndRecall": [
+      31,
+      41
+     ],
+     "exactMatch": [
+      31,
+      35
+     ],
+     "falsePredictions": 9,
+     "fullyCorrect": 30,
+     "gtFields": 41,
+     "labelAccuracy": [
+      31,
+      41
+     ],
+     "matched": 41,
+     "normalizedMatch": [
+      31,
+      35
+     ],
+     "precision": [
+      31,
+      41
+     ],
+     "predictions": 50,
+     "sameType": 40,
+     "unmatchedGt": 0
+    },
+    "merged_fill": {
+     "coverage": [
+      40,
+      41
+     ],
+     "endToEndRecall": [
+      34,
+      41
+     ],
+     "exactMatch": [
+      34,
+      40
+     ],
+     "falsePredictions": 9,
+     "fullyCorrect": 33,
+     "gtFields": 41,
+     "labelAccuracy": [
+      34,
+      41
+     ],
+     "matched": 41,
+     "normalizedMatch": [
+      34,
+      40
+     ],
+     "precision": [
+      34,
+      48
+     ],
+     "predictions": 50,
+     "sameType": 40,
+     "unmatchedGt": 0
+    },
+    "merged_guard": {
+     "coverage": [
+      40,
+      41
+     ],
+     "endToEndRecall": [
+      29,
+      41
+     ],
+     "exactMatch": [
+      29,
+      40
+     ],
+     "falsePredictions": 9,
+     "fullyCorrect": 28,
+     "gtFields": 41,
+     "labelAccuracy": [
+      29,
+      41
+     ],
+     "matched": 41,
+     "normalizedMatch": [
+      29,
+      40
+     ],
+     "precision": [
+      29,
+      48
+     ],
+     "predictions": 50,
+     "sameType": 40,
+     "unmatchedGt": 0
+    }
+   },
+   "split": "validation"
+  }
+ ],
+ "settings": {
+  "margin": 0.08,
+  "switchMin": 0.6
+ },
+ "total": {
+  "mask_all": {
+   "coverage": [
+    529,
+    637
+   ],
+   "detectionF1": [
+    637,
+    1246
+   ],
+   "detectionPrecision": [
+    637,
+    917
+   ],
+   "detectionRecall": [
+    637,
+    966
+   ],
+   "endToEndRecall": [
+    294,
+    966
+   ],
+   "exactMatch": [
+    282,
+    518
+   ],
+   "falsePredictions": 280,
+   "fullyCorrect": 242,
+   "gtFields": 966,
+   "labelAccuracy": [
+    294,
+    611
+   ],
+   "matched": 637,
+   "normalizedMatch": [
+    294,
+    518
+   ],
+   "precision": [
+    294,
+    757
+   ],
+   "predictions": 917,
+   "sameType": 542,
+   "sameTypePrecision": [
+    542,
+    917
+   ],
+   "sameTypeRecall": [
+    542,
+    966
+   ],
+   "unmatchedGt": 329
+  },
+  "mask_current": {
+   "coverage": [
+    586,
+    637
+   ],
+   "detectionF1": [
+    637,
+    1246
+   ],
+   "detectionPrecision": [
+    637,
+    917
+   ],
+   "detectionRecall": [
+    637,
+    966
+   ],
+   "endToEndRecall": [
+    427,
+    966
+   ],
+   "exactMatch": [
+    413,
+    574
+   ],
+   "falsePredictions": 280,
+   "fullyCorrect": 365,
+   "gtFields": 966,
+   "labelAccuracy": [
+    427,
+    611
+   ],
+   "matched": 637,
+   "normalizedMatch": [
+    427,
+    574
+   ],
+   "precision": [
+    427,
+    790
+   ],
+   "predictions": 917,
+   "sameType": 542,
+   "sameTypePrecision": [
+    542,
+    917
+   ],
+   "sameTypeRecall": [
+    542,
+    966
+   ],
+   "unmatchedGt": 329
+  },
+  "mask_guard": {
+   "coverage": [
+    602,
+    637
+   ],
+   "detectionF1": [
+    637,
+    1246
+   ],
+   "detectionPrecision": [
+    637,
+    917
+   ],
+   "detectionRecall": [
+    637,
+    966
+   ],
+   "endToEndRecall": [
+    366,
+    966
+   ],
+   "exactMatch": [
+    353,
+    584
+   ],
+   "falsePredictions": 280,
+   "fullyCorrect": 310,
+   "gtFields": 966,
+   "labelAccuracy": [
+    366,
+    611
+   ],
+   "matched": 637,
+   "normalizedMatch": [
+    366,
+    584
+   ],
+   "precision": [
+    366,
+    861
+   ],
+   "predictions": 917,
+   "sameType": 542,
+   "sameTypePrecision": [
+    542,
+    917
+   ],
+   "sameTypeRecall": [
+    542,
+    966
+   ],
+   "unmatchedGt": 329
+  },
+  "merged_current": {
+   "coverage": [
+    586,
+    961
+   ],
+   "detectionF1": [
+    961,
+    1246
+   ],
+   "detectionPrecision": [
+    961,
+    1241
+   ],
+   "detectionRecall": [
+    961,
+    966
+   ],
+   "endToEndRecall": [
+    427,
+    966
+   ],
+   "exactMatch": [
+    413,
+    574
+   ],
+   "falsePredictions": 280,
+   "fullyCorrect": 365,
+   "gtFields": 966,
+   "labelAccuracy": [
+    427,
+    932
+   ],
+   "matched": 961,
+   "normalizedMatch": [
+    427,
+    574
+   ],
+   "precision": [
+    427,
+    790
+   ],
+   "predictions": 1241,
+   "sameType": 866,
+   "sameTypePrecision": [
+    866,
+    1241
+   ],
+   "sameTypeRecall": [
+    866,
+    966
+   ],
+   "unmatchedGt": 5
+  },
+  "merged_fill": {
+   "coverage": [
+    869,
+    961
+   ],
+   "detectionF1": [
+    961,
+    1246
+   ],
+   "detectionPrecision": [
+    961,
+    1241
+   ],
+   "detectionRecall": [
+    961,
+    966
+   ],
+   "endToEndRecall": [
+    592,
+    966
+   ],
+   "exactMatch": [
+    557,
+    849
+   ],
+   "falsePredictions": 280,
+   "fullyCorrect": 529,
+   "gtFields": 966,
+   "labelAccuracy": [
+    592,
+    932
+   ],
+   "matched": 961,
+   "normalizedMatch": [
+    592,
+    849
+   ],
+   "precision": [
+    592,
+    1119
+   ],
+   "predictions": 1241,
+   "sameType": 866,
+   "sameTypePrecision": [
+    866,
+    1241
+   ],
+   "sameTypeRecall": [
+    866,
+    966
+   ],
+   "unmatchedGt": 5
+  },
+  "merged_guard": {
+   "coverage": [
+    869,
+    961
+   ],
+   "detectionF1": [
+    961,
+    1246
+   ],
+   "detectionPrecision": [
+    961,
+    1241
+   ],
+   "detectionRecall": [
+    961,
+    966
+   ],
+   "endToEndRecall": [
+    531,
+    966
+   ],
+   "exactMatch": [
+    497,
+    849
+   ],
+   "falsePredictions": 280,
+   "fullyCorrect": 475,
+   "gtFields": 966,
+   "labelAccuracy": [
+    531,
+    932
+   ],
+   "matched": 961,
+   "normalizedMatch": [
+    531,
+    849
+   ],
+   "precision": [
+    531,
+    1119
+   ],
+   "predictions": 1241,
+   "sameType": 866,
+   "sameTypePrecision": [
+    866,
+    1241
+   ],
+   "sameTypeRecall": [
+    866,
+    966
+   ],
+   "unmatchedGt": 5
+  }
+ }
+}

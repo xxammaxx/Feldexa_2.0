@@ -359,6 +359,9 @@ def relabel(fields, page, mode="guard", switch_min=0.60, margin=0.08):
             if current is None:
                 out[field["id"]] = option
                 continue
+            if mode == "fill":
+                out[field["id"]] = current
+                continue
             if norm_text(option) == norm_text(current):
                 out[field["id"]] = current
                 continue
@@ -371,7 +374,10 @@ def relabel(fields, page, mode="guard", switch_min=0.60, margin=0.08):
         current = field.get("label")
         best = assigned[index]
         if best is None:
-            out[field["id"]] = current if mode == "guard" else None
+            out[field["id"]] = current if mode in ("guard", "fill") else None
+            continue
+        if mode == "fill" and current is not None:
+            out[field["id"]] = current
             continue
         block = blocks[best["block"]]
         if mode == "all":
