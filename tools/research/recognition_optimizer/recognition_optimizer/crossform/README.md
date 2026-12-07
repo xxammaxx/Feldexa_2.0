@@ -58,8 +58,10 @@ unweighted means over forms and over families.
 Gaps are explicit counters:
 
 - field: unmatched GT fields, false predictions, field match rate;
-- label: label-required fields without a correct E2E label, matched fields
-  without a claim, matched fields with a wrong claim;
+- label: label-required fields without a correct E2E label; among matched
+  fields with a GT label, disjoint counts of no claim and wrong normalized
+  claim; separately matched label-required fields without any claim (coverage
+  denominator);
 - type: matched pairs with a wrong type.
 
 ## Regression gate

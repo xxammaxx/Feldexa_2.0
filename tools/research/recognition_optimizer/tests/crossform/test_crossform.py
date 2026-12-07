@@ -18,7 +18,10 @@ from recognition_optimizer.crossform.report import (
     render_comparison_md, render_evaluation_md, render_validation_md,
 )
 
-from ._fixtures import standard_artifact, write_predictions, suggestion
+from ._fixtures import (
+    field, standard_artifact, suggestion, write_gt_artifact,
+    write_predictions,
+)
 
 
 class CrossformEvaluationTest(unittest.TestCase):
@@ -56,7 +59,7 @@ class CrossformEvaluationTest(unittest.TestCase):
         self.assertEqual(b["labels"]["endToEndRecall"]["numerator"], 0)
         self.assertEqual(b["gaps"]["field"]["unmatchedGt"], 1)
         self.assertEqual(b["gaps"]["label"]["labelRequiredUncorrectedE2E"], 2)
-        self.assertEqual(b["gaps"]["label"]["matchedWrongClaim"], 1)
+        self.assertEqual(b["gaps"]["label"]["matchedWrongNormalizedClaim"], 1)
 
         c = forms["form-c"]
         self.assertEqual(c["types"]["correct"], 0)
@@ -82,7 +85,7 @@ class CrossformEvaluationTest(unittest.TestCase):
         self.assertEqual(alpha["labels"]["precision"]["denominator"], 5)
         self.assertEqual(alpha["fullyCorrect"]["count"], 2)
         self.assertEqual(alpha["gaps"]["field"]["falsePredictions"], 2)
-        self.assertEqual(alpha["gaps"]["label"]["matchedWrongClaim"], 1)
+        self.assertEqual(alpha["gaps"]["label"]["matchedWrongNormalizedClaim"], 1)
 
         beta = families["beta"]
         self.assertEqual(beta["types"]["correct"], 0)
@@ -114,6 +117,35 @@ class CrossformEvaluationTest(unittest.TestCase):
         self.assertEqual(worst["family"]["value"], 0.0)
         self.assertEqual(worst["form"]["id"], "form-b")
         self.assertEqual(worst["form"]["value"], 0.0)
+
+    def test_disjoint_label_gap_counts(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            gt_root = root / "gt"
+            pred_root = root / "pred"
+            write_gt_artifact(gt_root, [
+                ("form-d", "delta", "development", [
+                    field("d1", 10, 10, 100, 12, "text", "Ort"),
+                    field("d2", 10, 30, 100, 12, "text", "Datum"),
+                ]),
+            ])
+            write_predictions(pred_root, "form-d", "delta", "development", [
+                suggestion("d-p1", 10, 10, 100, 12, "text", None),
+                suggestion("d-p2", 10, 30, 100, 12, "text", "Falsch"),
+            ])
+            evaluation = evaluate(load_dataset(gt_root),
+                                  discover_predictions([pred_root]))
+            gap = evaluation["forms"]["form-d"]["gaps"]["label"]
+            self.assertEqual(gap["matchedLabeledWithoutClaim"], 1)
+            self.assertEqual(gap["matchedWrongNormalizedClaim"], 1)
+            self.assertEqual(gap["matchedLabeledGapTotal"], 2)
+            self.assertEqual(gap["matchedLabelRequiredWithoutClaim"], 1)
+            self.assertEqual(gap["matchedLabeledWithoutClaim"]
+                             + gap["matchedWrongNormalizedClaim"], 2)
+            self.assertEqual(
+                gap["matchedLabeledGapTotal"],
+                evaluation["forms"]["form-d"]["labels"]["accuracy"]["denominator"]
+                - evaluation["forms"]["form-d"]["labels"]["accuracy"]["numerator"])
 
     def test_metric_value_helper(self) -> None:
         self.assertEqual(metric_value(self.evaluation["forms"]["form-a"],

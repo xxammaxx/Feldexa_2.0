@@ -234,10 +234,30 @@ def block_from_counters(counters: Mapping[str, Any], *,
                 "matchRate": fraction(matched, gt_fields),
             },
             "label": {
+                # Label-accuracy gap: matched GT fields that carry a label.
+                # The two counts below are disjoint and sum to label_matched
+                # minus label_correct.
+                "matchedLabeledWithoutClaim": (counters["label_matched"]
+                                               - counters["normalized_verifiable"]),
+                "matchedWrongNormalizedClaim": (counters["normalized_verifiable"]
+                                                - counters["label_correct"]),
+                "matchedLabeledGapTotal": (counters["label_matched"]
+                                           - counters["label_correct"]),
+                # Coverage gap: matched label-required fields without any
+                # claim. A different denominator; it includes label-required
+                # fields whose GT label text is absent or ambiguous.
+                "matchedLabelRequiredWithoutClaim": (coverage_denominator
+                                                     - coverage_numerator),
                 "labelRequiredUncorrectedE2E": label_required - counters["e2e_correct"],
-                "matchedWithoutClaim": coverage_denominator - coverage_numerator,
-                "matchedWrongClaim": (counters["label_matched"]
-                                      - counters["label_correct"]),
+                "matchedLabeledWithoutClaimRate": fraction(
+                    counters["label_matched"] - counters["normalized_verifiable"],
+                    counters["label_matched"]),
+                "matchedWrongNormalizedClaimRate": fraction(
+                    counters["normalized_verifiable"] - counters["label_correct"],
+                    counters["label_matched"]),
+                "matchedLabeledGapRate": fraction(
+                    counters["label_matched"] - counters["label_correct"],
+                    counters["label_matched"]),
                 "e2eCorrectRate": e2e,
                 "coverageRate": fraction(coverage_numerator, coverage_denominator),
             },

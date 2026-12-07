@@ -124,24 +124,34 @@ def render_evaluation_md(evaluation: Mapping[str, Any], *, title: str) -> str:
             name, family.get("id"), family.get("value"),
             form.get("id"), form.get("value")))
     lines += ["", "## Field, label and type gaps", "",
-              "| Family | Unmatched GT | False predictions | Matched w/o claim | "
-              "Matched wrong claim | Wrong type |",
-              "|---|---:|---:|---:|---:|---:|"]
+              "The two labeled-gap columns are disjoint and sum to the "
+              "label-accuracy gap (matched GT fields with labels minus correct "
+              "normalized claims). The label-required column uses the coverage "
+              "denominator and is reported separately.", "",
+              "| Family | Unmatched GT | False predictions | Labeled no claim | "
+              "Wrong normalized claim | Labeled gap total | "
+              "Label-required no claim | Wrong type |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|"]
     for family in sorted(families):
         block = families[family]
         gaps = block["gaps"]
-        lines.append("| {} | {} | {} | {} | {} | {} |".format(
+        lines.append("| {} | {} | {} | {} | {} | {} | {} | {} |".format(
             family,
             gaps["field"]["unmatchedGt"],
             gaps["field"]["falsePredictions"],
-            gaps["label"]["matchedWithoutClaim"],
-            gaps["label"]["matchedWrongClaim"],
+            gaps["label"]["matchedLabeledWithoutClaim"],
+            gaps["label"]["matchedWrongNormalizedClaim"],
+            gaps["label"]["matchedLabeledGapTotal"],
+            gaps["label"]["matchedLabelRequiredWithoutClaim"],
             gaps["type"]["wrongType"],
         ))
     gaps = (evaluation.get("all") or {})["gaps"]
-    lines.append("| **All** | {} | {} | {} | {} | {} |".format(
+    lines.append("| **All** | {} | {} | {} | {} | {} | {} | {} |".format(
         gaps["field"]["unmatchedGt"], gaps["field"]["falsePredictions"],
-        gaps["label"]["matchedWithoutClaim"], gaps["label"]["matchedWrongClaim"],
+        gaps["label"]["matchedLabeledWithoutClaim"],
+        gaps["label"]["matchedWrongNormalizedClaim"],
+        gaps["label"]["matchedLabeledGapTotal"],
+        gaps["label"]["matchedLabelRequiredWithoutClaim"],
         gaps["type"]["wrongType"]))
     lines += ["", "## Per form", "",
               "| Form | Family | Split | Fields | Pred. | Matched | P | R | "

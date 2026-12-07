@@ -90,14 +90,16 @@ Primary ranking metric: `fullyCorrectRate` (matched + same type + normalized-cor
 
 ## Field, label and type gaps
 
-| Family | Unmatched GT | False predictions | Matched w/o claim | Matched wrong claim | Wrong type |
-|---|---:|---:|---:|---:|---:|
-| bafoeg | 571 | 154 | 4 | 91 | 2 |
-| buergergeld | 410 | 202 | 67 | 208 | 106 |
-| justiz | 311 | 197 | 44 | 261 | 84 |
-| rente | 495 | 46 | 1 | 404 | 44 |
-| wohngeld | 409 | 329 | 106 | 319 | 118 |
-| **All** | 2196 | 928 | 222 | 1283 | 354 |
+The two labeled-gap columns are disjoint and sum to the label-accuracy gap (matched GT fields with labels minus correct normalized claims). The label-required column uses the coverage denominator and is reported separately.
+
+| Family | Unmatched GT | False predictions | Labeled no claim | Wrong normalized claim | Labeled gap total | Label-required no claim | Wrong type |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| bafoeg | 571 | 154 | 4 | 87 | 91 | 4 | 2 |
+| buergergeld | 410 | 202 | 60 | 148 | 208 | 67 | 106 |
+| justiz | 311 | 197 | 38 | 223 | 261 | 44 | 84 |
+| rente | 495 | 46 | 1 | 403 | 404 | 1 | 44 |
+| wohngeld | 409 | 329 | 77 | 242 | 319 | 106 | 118 |
+| **All** | 2196 | 928 | 180 | 1103 | 1283 | 222 | 354 |
 
 ## Per form
 

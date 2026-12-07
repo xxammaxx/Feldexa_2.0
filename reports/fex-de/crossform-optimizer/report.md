@@ -126,20 +126,26 @@ detection recall.
 
 ## 5. Field, label and type gaps
 
-| Family | Unmatched GT | False predictions | Matched w/o claim | Matched wrong claim | Wrong type |
-|---|---:|---:|---:|---:|---:|
-| bafoeg | 571 | 154 | 4 | 91 | 2 |
-| buergergeld | 410 | 202 | 67 | 208 | 106 |
-| justiz | 311 | 197 | 44 | 261 | 84 |
-| rente | 495 | 46 | 1 | 404 | 44 |
-| wohngeld | 409 | 329 | 106 | 319 | 118 |
-| **All** | 2196 | 928 | 222 | 1283 | 354 |
+The two labeled-gap columns are disjoint and sum to the label-accuracy gap
+(matched GT fields with labels minus correct normalized claims). The
+label-required column uses the coverage denominator and is reported separately.
 
-Global gaps: 2196 GT fields are unmatched,
-928 predictions match no GT field,
-222 matched label-required fields carry no
-claim, 1283 matched fields with GT labels carry a
-wrong claim, and 354 matched pairs have a wrong type.
+| Family | Unmatched GT | False predictions | Labeled no claim | Wrong normalized claim | Labeled gap total | Label-required no claim | Wrong type |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| bafoeg | 571 | 154 | 4 | 87 | 91 | 4 | 2 |
+| buergergeld | 410 | 202 | 60 | 148 | 208 | 67 | 106 |
+| justiz | 311 | 197 | 38 | 223 | 261 | 44 | 84 |
+| rente | 495 | 46 | 1 | 403 | 404 | 1 | 44 |
+| wohngeld | 409 | 329 | 77 | 242 | 319 | 106 | 118 |
+| **All** | 2196 | 928 | 180 | 1103 | 1283 | 222 | 354 |
+
+Global gaps: 2196 GT fields are unmatched, 928 predictions match no GT field,
+180 matched fields with GT labels carry no claim, 1103 carry a wrong normalized
+claim, and 354 matched pairs have a wrong type. The 180 + 1103 = 1283 labeled
+gap equals the label-accuracy denominator 3080 minus its numerator 1797.
+The separate 222 count is matched label-required fields without any claim; it
+uses the coverage denominator and includes label-required fields whose GT label
+text is absent or ambiguous, so it is not added to the 1283.
 
 The largest gap per family locates the first cause to attack:
 
@@ -153,12 +159,11 @@ The largest gap per family locates the first cause to attack:
 
 Unmatched GT is the largest single gap in every family. It is the binding
 constraint in BAföG (571/822 = 0.6946 of GT fields) and Rente
-(495/1031 = 0.4801). In Bürgergeld and Justiz wrong label claims are the
-second-largest gap (208 and 261 fields); in Wohngeld false predictions are
-second (329) with wrong label claims close behind (319). Label association
-and normalization therefore still bound fully-correct output in those
-families. Type errors are secondary in BAföG (2/822) and larger in
-Bürgergeld (106/1230) and Wohngeld (118/1429).
+(495/1031 = 0.4801). In Justiz wrong normalized claims are the second-largest
+gap (223 against 311 unmatched). In Bürgergeld and Wohngeld false predictions
+are second (202 and 329) with wrong normalized claims third (148 and 242).
+Type errors are secondary in BAföG (2/822) and larger in Bürgergeld (106/1230)
+and Wohngeld (118/1429).
 
 ## 6. Validation against official output
 
@@ -216,7 +221,7 @@ regressions.
 ## 9. Tests
 
 `python -m unittest discover -s tests -p test_crossform.py -v`:
-15 tests pass. They cover metric computation, family and global aggregation,
+16 tests pass. They cover metric computation, family and global aggregation,
 macro averages, worst selection, gaps, identical comparison, label regression,
 missing form, GT hash mismatch, duplicate records, extra forms, Markdown
 determinism and validation mismatch reporting.
@@ -228,9 +233,9 @@ determinism and validation mismatch reporting.
 
 | File | SHA-256 |
 |---|---|
-| `baseline.json` | `a3c3c67c591a2cfba42563afe1d9b479085cf8c873a7e0b907746d296c0c429b` |
+| `baseline.json` | `30f71072eec0ea224036ebb09af85009dd727fe0b5192035e45e07ce4a04c75a` |
 | `validation.json` | `f3c52953aa68268124fcfbf13b27487b741d5c77821612ea42715852ae3d627c` |
 | `compare-self.json` | `9ee7180e22356a643ae123dbc8c22f0e7e42fa05e143315eb74e33f54d28a1a0` |
-| `baseline.md` | `da6d11ce4e34749d9fad0428641f2c9a668ac5b5b560753e3e6c610dfc2d5e2f` |
+| `baseline.md` | `7ed75765619b89de5fe24893a1a1be5f48907f44e414a1b54b357af5554bfab7` |
 | `validation.md` | `8529571e54a130cb51f4f33e9442d3942de0a05cf01e12e833bcc768cbf75c3e` |
 | `compare-self.md` | `eda76cc4598b3ff950a16547e53becdc2cb595d025a2be22b5e1d725ab26e7b8` |
