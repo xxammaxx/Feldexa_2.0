@@ -105,6 +105,13 @@ mask-only runs. They split into:
 | `other_label_diagonal_near` | 3 | 1 | 12 | 7 | 4 | 27 |
 | `other_label_above_mid` | 0 | 2 | 5 | 4 | 3 | 14 |
 | `other_label_above_near` | 0 | 0 | 3 | 5 | 0 | 8 |
+| `other_label_diagonal_mid` | 1 | 0 | 3 | 3 | 0 | 7 |
+| `other_label_below_far` | 0 | 0 | 0 | 0 | 3 | 3 |
+| `other_label_below_near` | 0 | 0 | 2 | 0 | 0 | 2 |
+| `other_label_left_near` | 0 | 0 | 1 | 0 | 1 | 2 |
+| `other_label_right_far` | 0 | 0 | 1 | 0 | 0 | 1 |
+| `other_label_left_far` | 0 | 0 | 1 | 0 | 0 | 1 |
+| `other_label_below_mid` | 0 | 0 | 0 | 0 | 1 | 1 |
 | `fragment_other_label` | 8 | 11 | 37 | 57 | 33 | 146 |
 | `single_token` | 21 | 1 | 5 | 47 | 21 | 95 |
 | `prose` | 7 | 11 | 4 | 5 | 5 | 32 |
@@ -120,7 +127,7 @@ claim; `prose` = >= 8-token claim.
 
 Dominant general causes:
 
-* **Sibling/column theft (298).** The field takes the caption of a different
+* **Sibling/column theft (299).** The field takes the caption of a different
   field: an option word of the next square (Rente 81 right-near), a far
   table cell (128 diagonal-far), or a header above a different column.
 * **Stacked or merged captions (211).** A multi-line caption is split, or the
