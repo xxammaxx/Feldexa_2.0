@@ -38,6 +38,8 @@ pre-processing experiments, text normalization and error diagnosis.
   bands, writing lines, open frames, multiline areas and shaded bands.
 - `diagnostics/` — error classification.
 - `benchmark/` — reproducible A/B/C/D comparison and reports.
+- `crossform/` — deterministic 38-form cross-form evaluator, frozen baseline,
+  per-form regression comparison and official field-metrics validation.
 
 ## Environment
 

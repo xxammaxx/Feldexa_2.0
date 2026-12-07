@@ -1,0 +1,27 @@
+{
+ "checked": {
+  "forms": 38,
+  "referenceMetricsFiles": 38,
+  "summaryFamilies": 5,
+  "summaryForms": 38,
+  "values": 1784
+ },
+ "kind": "fex-de-crossform-validation",
+ "mismatches": [],
+ "presentationDifferences": {
+  "noteFields": {
+   "count": 38,
+   "note": "reference carries a corpus conversion note; the evaluator states its metric definition once at top level."
+  },
+  "rateValuePrecision": {
+   "count": 313,
+   "note": "reference keeps full float precision; the frozen baseline stores six decimals. Exact fractions are compared."
+  },
+  "suiteIdConvention": {
+   "count": 38,
+   "note": "reference per-form files use suiteId fex-de-corpus-gt-<id>; the evaluator uses form ids."
+  }
+ },
+ "schemaVersion": 1,
+ "status": "PASS"
+}
