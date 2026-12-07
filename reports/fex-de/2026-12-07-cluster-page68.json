@@ -1,0 +1,5094 @@
+{
+ "schemaVersion": 1,
+ "task": "cluster-page68",
+ "date": "2026-12-07",
+ "baselineCommit": "3a8b4a0",
+ "branch": "fex-de-cluster68",
+ "noProductCode": true,
+ "inputs": {
+  "run": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/run-20261206-main-e2e-501/wohngeld-run.json",
+  "runSha256": "7ec733241116917b5b59d336c874b54cc88b4dbaae4ffe081b7c1ce9169c8377",
+  "gt": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/lab-fex-de-textmissing/field-gt-v3.json",
+  "gtSha256": "2411a3b775320a17eb5ef289fccef95cc6f37ad9a05ceb6edd7f93fa8fce0994",
+  "pdf": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/run-20261206-main-e2e-501/Wohngeldantrag.pdf",
+  "pdfSha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463",
+  "suite": "wohngeld-mz-2023",
+  "matching": "official one-to-one, same page, IoU >= 0.5, greedy by IoU desc then GT/prediction order",
+  "labelComparison": "normalized_equal (NFKC, umlaut folding, punctuation collapse, whitespace collapse)"
+ },
+ "officialMetrics": {
+  "matchedPairs": 365,
+  "unmatchedGt": 23,
+  "unmatchedPredictions": 6,
+  "gtFields": 388,
+  "predictions": 371,
+  "labeledMatched": 365,
+  "correct": 272,
+  "labelAccuracy": 0.745205,
+  "coverage": 0.967123,
+  "coverageNum": 353,
+  "coverageDen": 365,
+  "e2eRecall": 0.701031,
+  "e2eNum": 272,
+  "precision": 0.75766,
+  "f1": 0.728246,
+  "exactMatch": 0.764873,
+  "fullyCorrect": 225,
+  "fullyCorrectRate": 0.579897,
+  "falsePredictions": 6,
+  "typeAccuracy": 0.780822,
+  "typeCorrect": 285,
+  "ambiguousClaims": 4
+ },
+ "qualificationScorer": {
+  "suggestions": 371,
+  "labeled": 359,
+  "correct": 316,
+  "labelAccuracy": 0.8802228412256268,
+  "note": "T403 qualification scorer (tools/metrics/wohngeld_qualification.dart) uses a source-text association; it is not the official one-to-one IoU>=0.5 metric"
+ },
+ "reconciliation": {
+  "suggestionLevel": "371 suggestions, 359 labeled, 316 correct = 88.02% (qualification scorer)",
+  "official": "365 matched pairs, 353 labeled matched, 272 correct = 74.52% of 365; 77.06% of 353 labeled; coverage 353/365; e2e 272/388 = 70.10%",
+  "difference": "the qualification scorer counts a label as correct when its source text associates with a reference label; the official matcher requires a one-to-one IoU>=0.5 pair, so 44 label claims move out of the correct bucket (6 predictions stay unmatched, 23 GT fields unmatched)"
+ },
+ "clusters": {
+  "page4": {
+   "pageIndex": 3,
+   "documentPage": 4,
+   "label": "income table (12 rows x 3 columns)",
+   "gtFields": 80,
+   "matched": 80,
+   "correct": 55,
+   "wrong": 25,
+   "missing": 0,
+   "wrongByCause": {
+    "amountColumnUnit": 9,
+    "amountColumnUnreached": 3,
+    "incomeColumnRowOwner": 6,
+    "incomeColumnGuidanceExample": 4,
+    "incomeColumnParagraph": 2,
+    "optionPair": 1
+   },
+   "fixPotential": "25/25 wrong labels fixed by H1+H2+H3 in the lab model, 0 page-4 regressions"
+  },
+  "page6": {
+   "pageIndex": 5,
+   "documentPage": 6,
+   "label": "rent/cost table and repeated cost rows",
+   "gtFields": 40,
+   "matched": 26,
+   "correct": 21,
+   "wrong": 5,
+   "missing": 14,
+   "wrongByCause": {
+    "optionGlyphPrefix": 2,
+    "optionLineMerge": 1,
+    "instructionMerged": 1,
+    "instructionInsteadOfCaption": 1
+   },
+   "missingByCause": {
+    "narrowValueCell": 12,
+    "textNoPrototype": 1,
+    "sharedContextCaptionRecoverable": 2
+   },
+   "fixPotential": "4/5 wrong labels fixed by clean-text association (measured), 0 page-6 label regressions; 2/14 missing recoverable by the existing prototype"
+  },
+  "page8": {
+   "pageIndex": 7,
+   "documentPage": 8,
+   "label": "repeated signing blocks",
+   "gtFields": 6,
+   "matched": 4,
+   "correct": 4,
+   "wrong": 0,
+   "missing": 2,
+   "typeMismatch": 1,
+   "missingByCause": {
+    "oversizeMultilineBlock": 2
+   },
+   "fixPotential": "0/2 missing recoverable by the existing prototype; lab model regresses p08-text-001 -> do not apply there"
+  }
+ },
+ "perField": {
+  "3": [
+   {
+    "id": "p04-text-001",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Art der Einnahmen, z. B.",
+    "tableContext": "table-cell",
+    "group": "13-1-1",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 155.3,
+     "yPt": 249.29,
+     "widthPt": 134.91,
+     "heightPt": 28.92
+    },
+    "predictionId": "s_p3_0001",
+    "iou": 0.978,
+    "productLabel": "(Name, Vorname)",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "(Name, Vorname)",
+     "x": 62.04,
+     "y": 262.6,
+     "w": 63.72,
+     "h": 7.44,
+     "rel": "left",
+     "gap": 29.5,
+     "band": 0.0,
+     "lines": 1
+    },
+    "cause": "ROW_OWNER_CROSS_COLUMN",
+    "causeDetail": "same-row caption of the person column ((Name, Vorname), x62) taken for the income-type cell; column band overlap 0"
+   },
+   {
+    "id": "p04-numb-001",
+    "page": 3,
+    "type": "number",
+    "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+    "tableContext": "table-cell",
+    "group": "13-1-2",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 290.21,
+     "yPt": 249.29,
+     "widthPt": 85.1,
+     "heightPt": 28.92
+    },
+    "predictionId": "s_p3_0002",
+    "iou": 0.971,
+    "productLabel": "- in Euro -",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "- in Euro -",
+     "x": 314.33,
+     "y": 222.73,
+     "w": 37.5,
+     "h": 7.44,
+     "rel": "above",
+     "gap": 19.1,
+     "band": 1.0,
+     "lines": 1
+    },
+    "cause": "UNIT_ANNOTATION",
+    "causeDetail": "only the unit line \"- in Euro -\" of a 10-line shared column header, 19 pt above"
+   },
+   {
+    "id": "p04-chk-001",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "ja_13-1",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 394.51,
+     "yPt": 267.53,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0003",
+    "iou": 0.772,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-002",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "ja_13-1-1",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 443.71,
+     "yPt": 267.53,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0004",
+    "iou": 0.792,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-003",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "ja_13-1-1-1",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 507.58,
+     "yPt": 267.53,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0005",
+    "iou": 0.772,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-002",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Antragsteller(in)\n(Name, Vorname)",
+    "tableContext": "table-cell",
+    "group": "13_1_antragsteller",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 56.4,
+     "yPt": 249.29,
+     "widthPt": 98.9,
+     "heightPt": 57.72
+    },
+    "predictionId": "s_p3_0006",
+    "iou": 0.793,
+    "productLabel": "Antragsteller(in) (Name, Vorname)",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-003",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Art der Einnahmen, z. B.",
+    "tableContext": "table-cell",
+    "group": "13-1-3",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 155.3,
+     "yPt": 278.21,
+     "widthPt": 134.91,
+     "heightPt": 28.8
+    },
+    "predictionId": "s_p3_0007",
+    "iou": 0.967,
+    "productLabel": "Sachleistungen",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "- Sachleistungen",
+     "x": 160.94,
+     "y": 241.72,
+     "w": 61.66,
+     "h": 7.44,
+     "rel": "above",
+     "gap": 29.1,
+     "band": 1.0,
+     "lines": 1
+    },
+    "cause": "GUIDANCE_EXAMPLE",
+    "causeDetail": "bullet example '- Sachleistungen' printed under the column heading, 29 pt above the cell"
+   },
+   {
+    "id": "p04-numb-002",
+    "page": 3,
+    "type": "number",
+    "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+    "tableContext": "table-cell",
+    "group": "13-1-4",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 290.21,
+     "yPt": 278.21,
+     "widthPt": 85.1,
+     "heightPt": 28.8
+    },
+    "predictionId": "s_p3_0008",
+    "iou": 0.961,
+    "productLabel": "- in Euro -",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "- in Euro -",
+     "x": 314.33,
+     "y": 222.73,
+     "w": 37.5,
+     "h": 7.44,
+     "rel": "above",
+     "gap": 48.0,
+     "band": 1.0,
+     "lines": 1
+    },
+    "cause": "UNIT_ANNOTATION",
+    "causeDetail": "only the unit line \"- in Euro -\" of the shared header, 48 pt above"
+   },
+   {
+    "id": "p04-chk-004",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "ja_13-1",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 394.51,
+     "yPt": 280.49,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0009",
+    "iou": 0.754,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-005",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "ja_13-1-1",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 443.71,
+     "yPt": 280.49,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0010",
+    "iou": 0.772,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-006",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "ja_13-1-1-1",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 507.58,
+     "yPt": 280.49,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0011",
+    "iou": 0.754,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-004",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Art der Einnahmen, z. B.",
+    "tableContext": "table-cell",
+    "group": "13-2-1",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 155.3,
+     "yPt": 307.01,
+     "widthPt": 134.91,
+     "heightPt": 28.92
+    },
+    "predictionId": "s_p3_0012",
+    "iou": 0.968,
+    "productLabel": "Haushaltsmitglied",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "Haushaltsmitglied",
+     "x": 62.04,
+     "y": 310.96,
+     "w": 69.01,
+     "h": 7.44,
+     "rel": "left",
+     "gap": 24.3,
+     "band": 0.0,
+     "lines": 1
+    },
+    "cause": "ROW_OWNER_CROSS_COLUMN",
+    "causeDetail": "same-row caption of the person column (Haushaltsmitglied, x62) taken for the income-type cell; band overlap 0"
+   },
+   {
+    "id": "p04-numb-003",
+    "page": 3,
+    "type": "number",
+    "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+    "tableContext": "table-cell",
+    "group": "13-2-2",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 290.21,
+     "yPt": 307.01,
+     "widthPt": 85.1,
+     "heightPt": 28.92
+    },
+    "predictionId": "s_p3_0013",
+    "iou": 0.961,
+    "productLabel": "- in Euro -",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "- in Euro -",
+     "x": 314.33,
+     "y": 222.73,
+     "w": 37.5,
+     "h": 7.44,
+     "rel": "above",
+     "gap": 76.8,
+     "band": 1.0,
+     "lines": 1
+    },
+    "cause": "UNIT_ANNOTATION",
+    "causeDetail": "only the unit line \"- in Euro -\" of the shared header, 77 pt above"
+   },
+   {
+    "id": "p04-chk-007",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "ja_13-2",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 394.51,
+     "yPt": 325.61,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0015",
+    "iou": 0.754,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-008",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "ja_13-2-2",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 443.71,
+     "yPt": 325.61,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0016",
+    "iou": 0.772,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-009",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "ja_13-2-2-2",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 507.58,
+     "yPt": 325.61,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0017",
+    "iou": 0.754,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-005",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Haushaltsmitglied\n(Name, Vorname)",
+    "tableContext": "table-cell",
+    "group": "13-2 Haushaltsmitglied",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 56.4,
+     "yPt": 307.01,
+     "widthPt": 98.9,
+     "heightPt": 58.32
+    },
+    "predictionId": "s_p3_0014",
+    "iou": 0.788,
+    "productLabel": "Haushaltsmitglied (Name, Vorname)",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-006",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Art der Einnahmen, z. B.",
+    "tableContext": "table-cell",
+    "group": "13-2-3",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 155.3,
+     "yPt": 335.93,
+     "widthPt": 134.91,
+     "heightPt": 29.4
+    },
+    "predictionId": "s_p3_0018",
+    "iou": 0.974,
+    "productLabel": "Sachleistungen",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "- Sachleistungen",
+     "x": 160.94,
+     "y": 241.72,
+     "w": 61.66,
+     "h": 7.44,
+     "rel": "above",
+     "gap": 86.8,
+     "band": 1.0,
+     "lines": 1
+    },
+    "cause": "GUIDANCE_EXAMPLE",
+    "causeDetail": "bullet example '- Sachleistungen' printed under the column heading, 87 pt above the cell"
+   },
+   {
+    "id": "p04-numb-004",
+    "page": 3,
+    "type": "number",
+    "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+    "tableContext": "table-cell",
+    "group": "13-2-4",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 290.21,
+     "yPt": 335.93,
+     "widthPt": 85.1,
+     "heightPt": 29.4
+    },
+    "predictionId": "s_p3_0019",
+    "iou": 0.968,
+    "productLabel": "- in Euro -",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "- in Euro -",
+     "x": 314.33,
+     "y": 222.73,
+     "w": 37.5,
+     "h": 7.44,
+     "rel": "above",
+     "gap": 105.8,
+     "band": 1.0,
+     "lines": 1
+    },
+    "cause": "UNIT_ANNOTATION",
+    "causeDetail": "only the unit line \"- in Euro -\" of the shared header, 106 pt above"
+   },
+   {
+    "id": "p04-chk-010",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "ja_13-2",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 394.51,
+     "yPt": 338.57,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0020",
+    "iou": 0.754,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-011",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "ja_13-2-2",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 443.71,
+     "yPt": 338.57,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0021",
+    "iou": 0.772,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-012",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "ja_13-2-2-2",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 507.58,
+     "yPt": 338.57,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0022",
+    "iou": 0.754,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-007",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Art der Einnahmen, z. B.",
+    "tableContext": "table-cell",
+    "group": "13-3-1",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 155.3,
+     "yPt": 365.33,
+     "widthPt": 134.91,
+     "heightPt": 28.8
+    },
+    "predictionId": "s_p3_0023",
+    "iou": 0.967,
+    "productLabel": "Haushaltsmitglied",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "Haushaltsmitglied",
+     "x": 62.04,
+     "y": 369.28,
+     "w": 68.97,
+     "h": 7.44,
+     "rel": "left",
+     "gap": 24.3,
+     "band": 0.0,
+     "lines": 1
+    },
+    "cause": "ROW_OWNER_CROSS_COLUMN",
+    "causeDetail": "same-row caption of the person column (Haushaltsmitglied, x62) taken for the income-type cell"
+   },
+   {
+    "id": "p04-numb-005",
+    "page": 3,
+    "type": "number",
+    "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+    "tableContext": "table-cell",
+    "group": "13-3-2",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 290.21,
+     "yPt": 365.33,
+     "widthPt": 85.1,
+     "heightPt": 28.8
+    },
+    "predictionId": "s_p3_0024",
+    "iou": 0.961,
+    "productLabel": "- in Euro -",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "- in Euro -",
+     "x": 314.33,
+     "y": 222.73,
+     "w": 37.5,
+     "h": 7.44,
+     "rel": "above",
+     "gap": 135.2,
+     "band": 1.0,
+     "lines": 1
+    },
+    "cause": "UNIT_ANNOTATION",
+    "causeDetail": "only the unit line \"- in Euro -\" of the shared header, 135 pt above"
+   },
+   {
+    "id": "p04-chk-013",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "ja_13-3",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 394.51,
+     "yPt": 383.57,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0025",
+    "iou": 0.754,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-014",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "ja_13-3-3",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 443.71,
+     "yPt": 383.57,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0026",
+    "iou": 0.772,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-015",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "ja_13-3-3-3",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 507.58,
+     "yPt": 383.57,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0027",
+    "iou": 0.754,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-008",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Haushaltsmitglied\n(Name, Vorname)",
+    "tableContext": "table-cell",
+    "group": "13-3 Haushaltsmitglied",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 56.4,
+     "yPt": 365.33,
+     "widthPt": 98.9,
+     "heightPt": 57.74
+    },
+    "predictionId": "s_p3_0028",
+    "iou": 0.805,
+    "productLabel": "Haushaltsmitglied (Name, Vorname)",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-009",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Art der Einnahmen, z. B.",
+    "tableContext": "table-cell",
+    "group": "13-3-3",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 155.3,
+     "yPt": 394.13,
+     "widthPt": 134.91,
+     "heightPt": 28.94
+    },
+    "predictionId": "s_p3_0029",
+    "iou": 0.967,
+    "productLabel": "Sachleistungen",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "- Sachleistungen",
+     "x": 160.94,
+     "y": 241.72,
+     "w": 61.66,
+     "h": 7.44,
+     "rel": "above",
+     "gap": 145.0,
+     "band": 1.0,
+     "lines": 1
+    },
+    "cause": "GUIDANCE_EXAMPLE",
+    "causeDetail": "bullet example '- Sachleistungen' printed under the column heading, 145 pt above the cell"
+   },
+   {
+    "id": "p04-numb-006",
+    "page": 3,
+    "type": "number",
+    "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+    "tableContext": "table-cell",
+    "group": "13-3-4",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 290.21,
+     "yPt": 394.13,
+     "widthPt": 85.1,
+     "heightPt": 28.94
+    },
+    "predictionId": "s_p3_0030",
+    "iou": 0.961,
+    "productLabel": "- in Euro -",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "- in Euro -",
+     "x": 314.33,
+     "y": 222.73,
+     "w": 37.5,
+     "h": 7.44,
+     "rel": "above",
+     "gap": 164.0,
+     "band": 1.0,
+     "lines": 1
+    },
+    "cause": "UNIT_ANNOTATION",
+    "causeDetail": "only the unit line \"- in Euro -\" of the shared header, 164 pt above"
+   },
+   {
+    "id": "p04-chk-016",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "ja_13-3",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 394.51,
+     "yPt": 396.55,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0031",
+    "iou": 0.772,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-017",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "ja_13-3-3",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 443.71,
+     "yPt": 396.55,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0032",
+    "iou": 0.792,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-018",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "ja_13-3-3-3",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 507.58,
+     "yPt": 396.55,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0033",
+    "iou": 0.772,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-010",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Art der Einnahmen, z. B.",
+    "tableContext": "table-cell",
+    "group": "13-4-1",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 155.3,
+     "yPt": 423.07,
+     "widthPt": 134.91,
+     "heightPt": 28.8
+    },
+    "predictionId": "s_p3_0034",
+    "iou": 0.972,
+    "productLabel": "Haushaltsmitglied",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "Haushaltsmitglied",
+     "x": 62.04,
+     "y": 427.02,
+     "w": 68.97,
+     "h": 7.44,
+     "rel": "left",
+     "gap": 24.3,
+     "band": 0.0,
+     "lines": 1
+    },
+    "cause": "ROW_OWNER_CROSS_COLUMN",
+    "causeDetail": "earlier row's person-column caption (Haushaltsmitglied, x62) taken for the income-type cell"
+   },
+   {
+    "id": "p04-numb-007",
+    "page": 3,
+    "type": "number",
+    "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+    "tableContext": "table-cell",
+    "group": "13-4-2",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 290.21,
+     "yPt": 423.07,
+     "widthPt": 85.1,
+     "heightPt": 28.8
+    },
+    "predictionId": "s_p3_0035",
+    "iou": 0.965,
+    "productLabel": "- in Euro -",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "- in Euro -",
+     "x": 314.33,
+     "y": 222.73,
+     "w": 37.5,
+     "h": 7.44,
+     "rel": "above",
+     "gap": 192.9,
+     "band": 1.0,
+     "lines": 1
+    },
+    "cause": "UNIT_ANNOTATION",
+    "causeDetail": "only the unit line \"- in Euro -\" of the shared header, 193 pt above"
+   },
+   {
+    "id": "p04-chk-019",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "ja_13-4",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 394.51,
+     "yPt": 441.31,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0036",
+    "iou": 0.772,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-020",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "ja_13-4-4",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 443.71,
+     "yPt": 441.31,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0037",
+    "iou": 0.792,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-021",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "ja_13-4-4-4",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 507.58,
+     "yPt": 441.31,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0038",
+    "iou": 0.772,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-011",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Haushaltsmitglied\n(Name, Vorname)",
+    "tableContext": "table-cell",
+    "group": "13-4 Haushaltsmitglied",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 56.4,
+     "yPt": 423.07,
+     "widthPt": 98.9,
+     "heightPt": 57.72
+    },
+    "predictionId": "s_p3_0039",
+    "iou": 0.816,
+    "productLabel": "Haushaltsmitglied (Name, Vorname)",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-012",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Art der Einnahmen, z. B.",
+    "tableContext": "table-cell",
+    "group": "13-4-3",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 155.3,
+     "yPt": 451.87,
+     "widthPt": 134.91,
+     "heightPt": 28.92
+    },
+    "predictionId": "s_p3_0040",
+    "iou": 0.963,
+    "productLabel": "Sachleistungen",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "- Sachleistungen",
+     "x": 160.94,
+     "y": 241.72,
+     "w": 61.66,
+     "h": 7.44,
+     "rel": "above",
+     "gap": 202.7,
+     "band": 1.0,
+     "lines": 1
+    },
+    "cause": "GUIDANCE_EXAMPLE",
+    "causeDetail": "bullet example '- Sachleistungen' printed under the column heading, 203 pt above the cell"
+   },
+   {
+    "id": "p04-numb-008",
+    "page": 3,
+    "type": "number",
+    "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+    "tableContext": "table-cell",
+    "group": "13-4-4",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 290.21,
+     "yPt": 451.87,
+     "widthPt": 85.1,
+     "heightPt": 28.92
+    },
+    "predictionId": "s_p3_0041",
+    "iou": 0.957,
+    "productLabel": "- in Euro -",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "- in Euro -",
+     "x": 314.33,
+     "y": 222.73,
+     "w": 37.5,
+     "h": 7.44,
+     "rel": "above",
+     "gap": 221.7,
+     "band": 1.0,
+     "lines": 1
+    },
+    "cause": "UNIT_ANNOTATION",
+    "causeDetail": "only the unit line \"- in Euro -\" of the shared header, 222 pt above"
+   },
+   {
+    "id": "p04-chk-022",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "ja_13-4",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 394.51,
+     "yPt": 454.27,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0042",
+    "iou": 0.754,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-023",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "ja_13-4-4",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 443.71,
+     "yPt": 454.27,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0043",
+    "iou": 0.772,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-024",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "ja_13-4-4-4",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 507.58,
+     "yPt": 454.27,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0044",
+    "iou": 0.754,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-013",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Art der Einnahmen, z. B.",
+    "tableContext": "table-cell",
+    "group": "13-5-1",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 155.3,
+     "yPt": 480.79,
+     "widthPt": 134.91,
+     "heightPt": 28.8
+    },
+    "predictionId": "s_p3_0045",
+    "iou": 0.972,
+    "productLabel": "Haushaltsmitglied",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "Haushaltsmitglied",
+     "x": 62.04,
+     "y": 484.74,
+     "w": 68.97,
+     "h": 7.44,
+     "rel": "left",
+     "gap": 24.3,
+     "band": 0.0,
+     "lines": 1
+    },
+    "cause": "ROW_OWNER_CROSS_COLUMN",
+    "causeDetail": "earlier row's person-column caption (Haushaltsmitglied, x62) taken for the income-type cell"
+   },
+   {
+    "id": "p04-numb-009",
+    "page": 3,
+    "type": "number",
+    "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+    "tableContext": "table-cell",
+    "group": "13-5-2",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 290.21,
+     "yPt": 480.79,
+     "widthPt": 85.1,
+     "heightPt": 28.8
+    },
+    "predictionId": "s_p3_0046",
+    "iou": 0.965,
+    "productLabel": "- in Euro -",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "- in Euro -",
+     "x": 314.33,
+     "y": 222.73,
+     "w": 37.5,
+     "h": 7.44,
+     "rel": "above",
+     "gap": 250.6,
+     "band": 1.0,
+     "lines": 1
+    },
+    "cause": "UNIT_ANNOTATION",
+    "causeDetail": "only the unit line \"- in Euro -\" of the shared header, 251 pt above"
+   },
+   {
+    "id": "p04-chk-025",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "ja_13-5",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 394.51,
+     "yPt": 499.03,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0047",
+    "iou": 0.754,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-026",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "ja_13-5-5",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 443.71,
+     "yPt": 499.03,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0048",
+    "iou": 0.772,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-027",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "ja_13-5-5-5",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 507.58,
+     "yPt": 499.03,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0049",
+    "iou": 0.754,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-014",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Haushaltsmitglied\n(Name, Vorname)",
+    "tableContext": "table-cell",
+    "group": "13-5 Haushaltsmitglied",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 56.4,
+     "yPt": 480.79,
+     "widthPt": 98.9,
+     "heightPt": 57.72
+    },
+    "predictionId": "s_p3_0050",
+    "iou": 0.791,
+    "productLabel": "Haushaltsmitglied (Name, Vorname)",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-015",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Art der Einnahmen, z. B.",
+    "tableContext": "table-cell",
+    "group": "13-5-3",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 155.3,
+     "yPt": 509.59,
+     "widthPt": 134.91,
+     "heightPt": 28.92
+    },
+    "predictionId": "s_p3_0051",
+    "iou": 0.981,
+    "productLabel": "Haben Sie oder ein anderes Haushaltsmitglied innerhalb der letzten zwölf Monate eine Ab- findung, Entschädigung oder ähnliche Leistung erhalten?",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "Haben Sie oder ein anderes Haushaltsmitglied innerhalb der letzten zwölf Monate eine Ab- findung, Entschädigung oder ähnliche Leistung erhalten?",
+     "x": 61.92,
+     "y": 604.28,
+     "w": 385.83,
+     "h": 21.81,
+     "rel": "below",
+     "gap": 65.8,
+     "band": 1.0,
+     "lines": 2
+    },
+    "cause": "PARAGRAPH_ADJACENT",
+    "causeDetail": "question 14 paragraph in the same column band 66 pt below the cell"
+   },
+   {
+    "id": "p04-numb-010",
+    "page": 3,
+    "type": "number",
+    "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+    "tableContext": "table-cell",
+    "group": "13-5-4",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 290.21,
+     "yPt": 509.59,
+     "widthPt": 85.1,
+     "heightPt": 28.92
+    },
+    "predictionId": "s_p3_0052",
+    "iou": 0.974,
+    "productLabel": null,
+    "status": "wrong",
+    "cause": "COLUMN_HEADER_UNREACHED",
+    "causeDetail": "no label: shared header ends 337 pt above and lies outside the caption reach"
+   },
+   {
+    "id": "p04-chk-028",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "ja_13-5",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 394.51,
+     "yPt": 511.99,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0053",
+    "iou": 0.754,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-029",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "ja_13-5-5",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 443.71,
+     "yPt": 511.99,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0054",
+    "iou": 0.772,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-030",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "ja_13-5-5-5",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 507.58,
+     "yPt": 511.99,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0055",
+    "iou": 0.754,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-016",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Art der Einnahmen, z. B.",
+    "tableContext": "table-cell",
+    "group": "13-6-1",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 155.3,
+     "yPt": 538.51,
+     "widthPt": 134.91,
+     "heightPt": 28.83
+    },
+    "predictionId": "s_p3_0056",
+    "iou": 0.966,
+    "productLabel": "Haushaltsmitglied",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "Haushaltsmitglied",
+     "x": 62.04,
+     "y": 542.46,
+     "w": 68.97,
+     "h": 7.44,
+     "rel": "left",
+     "gap": 24.3,
+     "band": 0.0,
+     "lines": 1
+    },
+    "cause": "ROW_OWNER_CROSS_COLUMN",
+    "causeDetail": "person-column caption (Haushaltsmitglied, x62) taken for the income-type cell"
+   },
+   {
+    "id": "p04-numb-011",
+    "page": 3,
+    "type": "number",
+    "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+    "tableContext": "table-cell",
+    "group": "13-6-2",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 290.21,
+     "yPt": 538.51,
+     "widthPt": 85.1,
+     "heightPt": 28.83
+    },
+    "predictionId": "s_p3_0057",
+    "iou": 0.96,
+    "productLabel": null,
+    "status": "wrong",
+    "cause": "COLUMN_HEADER_UNREACHED",
+    "causeDetail": "no label: shared header ends 366 pt above and lies outside the caption reach"
+   },
+   {
+    "id": "p04-chk-031",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "ja_13-6",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 394.51,
+     "yPt": 557.02,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0058",
+    "iou": 0.754,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-032",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "ja_13-6-6",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 443.71,
+     "yPt": 557.02,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0059",
+    "iou": 0.772,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-033",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "ja_13-6-6-6",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 507.58,
+     "yPt": 557.02,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0060",
+    "iou": 0.754,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-017",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Haushaltsmitglied\n(Name, Vorname)",
+    "tableContext": "table-cell",
+    "group": "13-6 Haushaltsmitglied",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 56.4,
+     "yPt": 538.51,
+     "widthPt": 98.9,
+     "heightPt": 58.23
+    },
+    "predictionId": "s_p3_0061",
+    "iou": 0.822,
+    "productLabel": "Haushaltsmitglied (Name, Vorname)",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-018",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Art der Einnahmen, z. B.",
+    "tableContext": "table-cell",
+    "group": "13-6-3",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 155.3,
+     "yPt": 567.34,
+     "widthPt": 134.91,
+     "heightPt": 29.4
+    },
+    "predictionId": "s_p3_0062",
+    "iou": 0.972,
+    "productLabel": "Haben Sie oder ein anderes Haushaltsmitglied innerhalb der letzten zwölf Monate eine Ab- findung, Entschädigung oder ähnliche Leistung erhalten?",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "Haben Sie oder ein anderes Haushaltsmitglied innerhalb der letzten zwölf Monate eine Ab- findung, Entschädigung oder ähnliche Leistung erhalten?",
+     "x": 61.92,
+     "y": 604.28,
+     "w": 385.83,
+     "h": 21.81,
+     "rel": "below",
+     "gap": 7.5,
+     "band": 1.0,
+     "lines": 2
+    },
+    "cause": "PARAGRAPH_ADJACENT",
+    "causeDetail": "question 14 paragraph in the same column band 8 pt below the cell"
+   },
+   {
+    "id": "p04-numb-012",
+    "page": 3,
+    "type": "number",
+    "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+    "tableContext": "table-cell",
+    "group": "13-6-4",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 290.21,
+     "yPt": 567.34,
+     "widthPt": 85.1,
+     "heightPt": 29.4
+    },
+    "predictionId": "s_p3_0063",
+    "iou": 0.966,
+    "productLabel": null,
+    "status": "wrong",
+    "cause": "COLUMN_HEADER_UNREACHED",
+    "causeDetail": "no label: shared header ends 395 pt above and lies outside the caption reach"
+   },
+   {
+    "id": "p04-chk-034",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "ja_13-6",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 394.51,
+     "yPt": 569.98,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0064",
+    "iou": 0.754,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-035",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "ja_13-6-6",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 443.71,
+     "yPt": 569.98,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0065",
+    "iou": 0.772,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-036",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "ja_13-6-6-6",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 507.58,
+     "yPt": 569.98,
+     "widthPt": 5.76,
+     "heightPt": 5.76
+    },
+    "predictionId": "s_p3_0066",
+    "iou": 0.754,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-037",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "janein-14",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 459.43,
+     "yPt": 611.26,
+     "widthPt": 9.26,
+     "heightPt": 9.24
+    },
+    "predictionId": "s_p3_0067",
+    "iou": 0.882,
+    "productLabel": "nein",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "nein",
+     "x": 452.59,
+     "y": 570.38,
+     "w": 13.22,
+     "h": 6.44,
+     "rel": "above",
+     "gap": 34.4,
+     "band": 0.69,
+     "lines": 1
+    },
+    "cause": "OPTION_PAIR_MISMATCH",
+    "causeDetail": "left box of the ja/nein pair took the right box's word \"nein\"; printed \"ja\" at x472 was not used"
+   },
+   {
+    "id": "p04-chk-038",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "janein-14",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 511.3,
+     "yPt": 611.26,
+     "widthPt": 9.24,
+     "heightPt": 9.24
+    },
+    "predictionId": "s_p3_0068",
+    "iou": 0.846,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-019",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Wenn ja, wer? (Name, Vorname)",
+    "tableContext": "table-cell",
+    "group": "Wenn ja wer Name Vorname_14",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 56.4,
+     "yPt": 627.34,
+     "widthPt": 169.61,
+     "heightPt": 49.08
+    },
+    "predictionId": "s_p3_0070",
+    "iou": 0.96,
+    "productLabel": "Wenn ja, wer? (Name, Vorname)",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-020",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Welche Leistung?",
+    "tableContext": "table-cell",
+    "group": "Welche Leistung14",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 226.01,
+     "yPt": 627.34,
+     "widthPt": 134.66,
+     "heightPt": 49.08
+    },
+    "predictionId": "s_p3_0071",
+    "iou": 0.957,
+    "productLabel": "Welche Leistung?",
+    "status": "correct"
+   },
+   {
+    "id": "p04-date-001",
+    "page": 3,
+    "type": "date",
+    "gtLabel": "Wann?",
+    "tableContext": "table-cell",
+    "group": "Wann14",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 360.67,
+     "yPt": 627.34,
+     "widthPt": 92.16,
+     "heightPt": 49.08
+    },
+    "predictionId": "s_p3_0069",
+    "iou": 0.745,
+    "productLabel": "Wann?",
+    "status": "correct"
+   },
+   {
+    "id": "p04-numb-013",
+    "page": 3,
+    "type": "number",
+    "gtLabel": "Gesamtbetrag in Euro",
+    "tableContext": "table-cell",
+    "group": "Gesamtbetrag in Euro14",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 452.83,
+     "yPt": 627.34,
+     "widthPt": 94.59,
+     "heightPt": 49.08
+    },
+    "predictionId": "s_p3_0072",
+    "iou": 0.763,
+    "productLabel": "Gesamtbetrag in Euro",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-039",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "janein-14-1",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 459.43,
+     "yPt": 684.22,
+     "widthPt": 9.26,
+     "heightPt": 9.24
+    },
+    "predictionId": "s_p3_0073",
+    "iou": 0.869,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-040",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "janein-14-1",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 511.3,
+     "yPt": 684.22,
+     "widthPt": 9.24,
+     "heightPt": 9.24
+    },
+    "predictionId": "s_p3_0074",
+    "iou": 0.833,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-041",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "janein-15",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 459.43,
+     "yPt": 716.04,
+     "widthPt": 9.26,
+     "heightPt": 9.24
+    },
+    "predictionId": "s_p3_0075",
+    "iou": 0.869,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p04-chk-042",
+    "page": 3,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "janein-15",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 511.3,
+     "yPt": 716.04,
+     "widthPt": 9.24,
+     "heightPt": 9.24
+    },
+    "predictionId": "s_p3_0076",
+    "iou": 0.833,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-021",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Wenn ja, wer? (Name, Vorname)",
+    "tableContext": "table-cell",
+    "group": "Wenn ja wer Name Vorname_15",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 56.4,
+     "yPt": 732.72,
+     "widthPt": 169.61,
+     "heightPt": 49.08
+    },
+    "predictionId": "s_p3_0078",
+    "iou": 0.914,
+    "productLabel": "Wenn ja, wer? (Name, Vorname)",
+    "status": "correct"
+   },
+   {
+    "id": "p04-text-022",
+    "page": 3,
+    "type": "text",
+    "gtLabel": "Welche Leistung?",
+    "tableContext": "table-cell",
+    "group": "Welche Leistung_15",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 226.01,
+     "yPt": 732.72,
+     "widthPt": 134.66,
+     "heightPt": 49.08
+    },
+    "predictionId": "s_p3_0079",
+    "iou": 0.911,
+    "productLabel": "Welche Leistung?",
+    "status": "correct"
+   },
+   {
+    "id": "p04-date-002",
+    "page": 3,
+    "type": "date",
+    "gtLabel": "Wann?",
+    "tableContext": "table-cell",
+    "group": "Wann_15",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 360.67,
+     "yPt": 732.72,
+     "widthPt": 92.16,
+     "heightPt": 49.08
+    },
+    "predictionId": "s_p3_0077",
+    "iou": 0.781,
+    "productLabel": "Wann?",
+    "status": "correct"
+   },
+   {
+    "id": "p04-numb-014",
+    "page": 3,
+    "type": "number",
+    "gtLabel": "Gesamtbetrag in Euro",
+    "tableContext": "table-cell",
+    "group": "Gesamtbetrag in Euro_15",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 452.83,
+     "yPt": 732.72,
+     "widthPt": 94.59,
+     "heightPt": 49.08
+    },
+    "predictionId": "s_p3_0080",
+    "iou": 0.91,
+    "productLabel": "Gesamtbetrag in Euro",
+    "status": "correct"
+   }
+  ],
+  "5": [
+   {
+    "id": "p06-chk-001",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "Hauptmieter(in)",
+    "tableContext": "option-row",
+    "group": "Hauptmieterin22",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 63.0,
+     "yPt": 72.48,
+     "widthPt": 6.98,
+     "heightPt": 6.98
+    },
+    "predictionId": "s_p5_0001",
+    "iou": 0.817,
+    "productLabel": "Hauptmieter(in)",
+    "status": "correct"
+   },
+   {
+    "id": "p06-chk-002",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "Untermieter(in)",
+    "tableContext": "option-row",
+    "group": "Untermieterin",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 141.38,
+     "yPt": 72.48,
+     "widthPt": 6.96,
+     "heightPt": 6.98
+    },
+    "predictionId": "s_p5_0002",
+    "iou": 0.82,
+    "productLabel": "Untermieter(in)",
+    "status": "correct"
+   },
+   {
+    "id": "p06-chk-003",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "Heimbewohner(in)",
+    "tableContext": "option-row",
+    "group": "Heimbewohnerin",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 217.73,
+     "yPt": 72.48,
+     "widthPt": 6.96,
+     "heightPt": 6.98
+    },
+    "predictionId": "s_p5_0003",
+    "iou": 0.82,
+    "productLabel": "Heimbewohner(in)",
+    "status": "correct"
+   },
+   {
+    "id": "p06-chk-004",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "Bewohner(in) von Wohnraum im eigenen Mehrfamilienhaus (Haus mit mehr als zwei Wohnungen)",
+    "tableContext": "option-row",
+    "group": "Bewohnerin von Wohnraum im eigenen Mehrfamilienhaus Haus mit mehr als zwei Wohnungen",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 63.0,
+     "yPt": 85.7,
+     "widthPt": 6.98,
+     "heightPt": 6.96
+    },
+    "predictionId": "s_p5_0004",
+    "iou": 0.772,
+    "productLabel": "Bewohner(in) von Wohnraum im eigenen Mehrfamilienhaus (Haus mit mehr als zwei Wohnungen)",
+    "status": "correct"
+   },
+   {
+    "id": "p06-chk-005",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "sonstige(r) Nutzungsberechtigte(r) (z. B. Inhaber(in) einer Genossenschaftswohnung oder eines mietähnlichen Dauerwohnrechts)",
+    "tableContext": "option-row",
+    "group": "sonstiger Nutzungsberechtigter z B Inhaberin einer Genossenschaftswohnung oder eines mietähnlichen Dauerwohnrechts",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 63.0,
+     "yPt": 98.9,
+     "widthPt": 6.98,
+     "heightPt": 6.96
+    },
+    "predictionId": "s_p5_0005",
+    "iou": 0.772,
+    "productLabel": "O sonstige(r) Nutzungsberechtigte(r) (z. B. Inhaber(in) einer Genossenschaftswohnung oder eines mietähnlichen Dauervwohnrechts)",
+    "status": "wrong",
+    "cause": "OPTION_GLYPH_PREFIX",
+    "causeDetail": "option label carries a leading clipboard glyph \"O \" from OCR"
+   },
+   {
+    "id": "p06-mult-001",
+    "page": 5,
+    "type": "multiline",
+    "gtLabel": "(Name, Vorname, ggf. Geburtsname, Anschrift)",
+    "tableContext": "table-cell",
+    "group": "Name Vorname ggf Geburtsname Anschrift",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 56.4,
+     "yPt": 147.62,
+     "widthPt": 491.02,
+     "heightPt": 32.76
+    },
+    "predictionId": "s_p5_0006",
+    "iou": 0.764,
+    "productLabel": "Bitte legen Sie den Mietvertrag oder eine Mietbescheinigung vor. (Name, Vorname, ggf. Geburtsname, Anschrift)",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "Bitte legen Sie den Mietvertrag oder eine Mietbescheinigung vor. (Name, Vorname, ggf. Geburtsname, Anschrift) ",
+     "x": 41.4,
+     "y": 137.53,
+     "w": 249.92,
+     "h": 31.32,
+     "rel": "overlap",
+     "gap": 0,
+     "band": 0.94,
+     "lines": 3
+    },
+    "cause": "INSTRUCTION_MERGED",
+    "causeDetail": "instruction sentence \"Bitte legen Sie ... vor.\" merged with the parenthetical caption"
+   },
+   {
+    "id": "p06-chk-006",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "janein_23",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 474.34,
+     "yPt": 183.86,
+     "widthPt": 9.24,
+     "heightPt": 9.24
+    },
+    "predictionId": "s_p5_0007",
+    "iou": 0.846,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p06-chk-007",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "janein_23",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 509.86,
+     "yPt": 183.86,
+     "widthPt": 9.24,
+     "heightPt": 9.24
+    },
+    "predictionId": "s_p5_0008",
+    "iou": 0.809,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p06-numb-001",
+    "page": 5,
+    "type": "number",
+    "gtLabel": "Gesamtfläche des Wohnraums",
+    "tableContext": "unresolved",
+    "group": "Gesamtfläche des Wohnraums24",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 467.71,
+     "yPt": 207.26,
+     "widthPt": 79.71,
+     "heightPt": 31.23
+    },
+    "predictionId": "s_p5_0009",
+    "iou": 0.609,
+    "productLabel": "(Falls Sie in Untermiete wohnen, geben Sie bitte nur die Quadratmeter der Räume an, die Sie gemietet haben.)",
+    "status": "wrong",
+    "productLabelSource": {
+     "text": "(Falls Sie in Untermiete wohnen, geben Sie bitte nur die Quadratmeter der Räume an, die Sie gemietet haben.)",
+     "x": 61.92,
+     "y": 226.33,
+     "w": 393.71,
+     "h": 7.44,
+     "rel": "left",
+     "gap": 11.5,
+     "band": 0.0,
+     "lines": 1
+    },
+    "cause": "INSTRUCTION_INSTEAD_OF_CAPTION",
+    "causeDetail": "instruction \"(Falls Sie in Untermiete wohnen ...)\" 11 pt left chosen instead of the row caption \"Gesamtfläche des Wohnraums\" 260 pt left"
+   },
+   {
+    "id": "p06-numb-002",
+    "page": 5,
+    "type": "number",
+    "gtLabel": "Die Miete / das Nutzungsentgelt / der Mietwert beträgt einschließlich der Nebenkosten monatlich (sog. \"Warmmiete\")",
+    "tableContext": "unresolved",
+    "group": "Euro25",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 467.71,
+     "yPt": 249.29,
+     "widthPt": 79.71,
+     "heightPt": 59.16
+    },
+    "predictionId": null,
+    "productLabel": null,
+    "status": "missing",
+    "detection": {
+     "id": "p06-numb-002",
+     "page": 5,
+     "type": "number",
+     "gt": "Die Miete / das Nutzungsentgelt / der Mietwert beträgt einschließlich der Nebenkosten monatlich (sog. \"Warmmiete\")",
+     "bestIoU": 0.521,
+     "surface": "table_cell",
+     "cellHeightRatio": 0.807,
+     "gatePass": true,
+     "cause": "prototype_found",
+     "prototype": {
+      "x": 471.24,
+      "y": 259.56,
+      "w": 74.16,
+      "h": 46.8,
+      "kind": "text"
+     }
+    },
+    "cause": "SHARED_CONTEXT_CAPTION",
+    "causeDetail": "value cell detected by the prototype (IoU 0.52); label is the two-line question at the left row start"
+   },
+   {
+    "id": "p06-numb-003",
+    "page": 5,
+    "type": "number",
+    "gtLabel": "Kosten für Heizung und Warmwasser",
+    "tableContext": "table-cell",
+    "group": "EuroHeiz",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 446.47,
+     "yPt": 335.69,
+     "widthPt": 100.95,
+     "heightPt": 19.8
+    },
+    "predictionId": null,
+    "productLabel": null,
+    "status": "missing",
+    "detection": {
+     "id": "p06-numb-003",
+     "page": 5,
+     "type": "number",
+     "gt": "Kosten für Heizung und Warmwasser",
+     "bestIoU": 0.332,
+     "surface": "table_cell",
+     "cellHeightRatio": 0.412,
+     "gatePass": false,
+     "cause": "weak_geometry",
+     "prototype": {
+      "x": 450.0,
+      "y": 345.6,
+      "w": 95.4,
+      "h": 7.56,
+      "kind": "text"
+     }
+    },
+    "cause": "NARROW_VALUE_CELL",
+    "causeDetail": "narrow right-hand value cell, label printed once at the left option row, Euro unit inside; prototype IoU 0.33, blank-band gate 0.41"
+   },
+   {
+    "id": "p06-chk-008",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "Kosten für Heizung und Warmwasser",
+    "tableContext": "option-row",
+    "group": "Kosten_Heizung_Warmwasser",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 63.0,
+     "yPt": 341.69,
+     "widthPt": 8.06,
+     "heightPt": 8.04
+    },
+    "predictionId": "s_p5_0010",
+    "iou": 0.825,
+    "productLabel": "Kosten für Heizung und Warmwasser",
+    "status": "correct"
+   },
+   {
+    "id": "p06-numb-004",
+    "page": 5,
+    "type": "number",
+    "gtLabel": "Kosten der eigenständig gewerblichen Lieferung von Wärme und Warmwasser",
+    "tableContext": "table-cell",
+    "group": "Euro_eigenst",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 446.47,
+     "yPt": 355.49,
+     "widthPt": 100.95,
+     "heightPt": 19.8
+    },
+    "predictionId": null,
+    "productLabel": null,
+    "status": "missing",
+    "detection": {
+     "id": "p06-numb-004",
+     "page": 5,
+     "type": "number",
+     "gt": "Kosten der eigenständig gewerblichen Lieferung von Wärme und Warmwasser",
+     "bestIoU": 0.332,
+     "surface": "table_cell",
+     "cellHeightRatio": 0.412,
+     "gatePass": false,
+     "cause": "weak_geometry",
+     "prototype": {
+      "x": 450.0,
+      "y": 365.4,
+      "w": 95.4,
+      "h": 7.56,
+      "kind": "text"
+     }
+    },
+    "cause": "NARROW_VALUE_CELL",
+    "causeDetail": "narrow value cell, shared left row caption, Euro unit inside; prototype IoU 0.33, gate 0.41"
+   },
+   {
+    "id": "p06-chk-009",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "Kosten der eigenständig gewerblichen Lieferung von Wärme und Warmwasser",
+    "tableContext": "option-row",
+    "group": "Kosten der eigenständig gewerblichen Lieferung von Wärme und Warmwasser",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 63.0,
+     "yPt": 361.49,
+     "widthPt": 8.06,
+     "heightPt": 8.04
+    },
+    "predictionId": "s_p5_0011",
+    "iou": 0.825,
+    "productLabel": "Kosten der eigenständig gewerblichen Lieferung von Wärme und Warmwasser",
+    "status": "correct"
+   },
+   {
+    "id": "p06-numb-005",
+    "page": 5,
+    "type": "number",
+    "gtLabel": "Kosten der Haushaltsenergie (Strom-/Gasverbrauch für Haushaltsgeräte/Beleuchtung)",
+    "tableContext": "table-cell",
+    "group": "Euro_haushenerg",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 446.47,
+     "yPt": 375.29,
+     "widthPt": 100.95,
+     "heightPt": 21.38
+    },
+    "predictionId": null,
+    "productLabel": null,
+    "status": "missing",
+    "detection": {
+     "id": "p06-numb-005",
+     "page": 5,
+     "type": "number",
+     "gt": "Kosten der Haushaltsenergie (Strom-/Gasverbrauch für Haushaltsgeräte/Beleuchtung)",
+     "bestIoU": 0.375,
+     "surface": "table_cell",
+     "cellHeightRatio": 0.464,
+     "gatePass": false,
+     "cause": "weak_geometry",
+     "prototype": {
+      "x": 450.0,
+      "y": 385.2,
+      "w": 95.4,
+      "h": 9.36,
+      "kind": "text"
+     }
+    },
+    "cause": "NARROW_VALUE_CELL",
+    "causeDetail": "narrow value cell, shared left row caption, Euro unit inside; prototype IoU 0.38, gate 0.46"
+   },
+   {
+    "id": "p06-chk-010",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "Kosten der Haushaltsenergie (Strom-/Gasverbrauch für Haushaltsgeräte/Beleuchtung)",
+    "tableContext": "option-row",
+    "group": "Kosten der Haushaltsenergie StromGasverbrauch für HaushaltsgeräteBeleuchtung",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 63.0,
+     "yPt": 382.13,
+     "widthPt": 8.06,
+     "heightPt": 8.04
+    },
+    "predictionId": "s_p5_0012",
+    "iou": 0.797,
+    "productLabel": "Kosten der Haushaltsenergie (Strom-/Gasverbrauch für Haushaltsgeräte/Beleuchtung)",
+    "status": "correct"
+   },
+   {
+    "id": "p06-numb-006",
+    "page": 5,
+    "type": "number",
+    "gtLabel": "Garage/Stellplatz/Carport",
+    "tableContext": "table-cell",
+    "group": "Euro_garagen",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 446.47,
+     "yPt": 396.67,
+     "widthPt": 100.95,
+     "heightPt": 21.12
+    },
+    "predictionId": null,
+    "productLabel": null,
+    "status": "missing",
+    "detection": {
+     "id": "p06-numb-006",
+     "page": 5,
+     "type": "number",
+     "gt": "Garage/Stellplatz/Carport",
+     "bestIoU": 0.379,
+     "surface": "table_cell",
+     "cellHeightRatio": 0.464,
+     "gatePass": false,
+     "cause": "weak_geometry",
+     "prototype": {
+      "x": 450.0,
+      "y": 406.44,
+      "w": 95.4,
+      "h": 9.36,
+      "kind": "text"
+     }
+    },
+    "cause": "NARROW_VALUE_CELL",
+    "causeDetail": "narrow value cell, shared left row caption, Euro unit inside; prototype IoU 0.38, gate 0.46"
+   },
+   {
+    "id": "p06-chk-011",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "Garage/Stellplatz/Carport",
+    "tableContext": "option-row",
+    "group": "Garage-Stellplatz-Carport",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 63.0,
+     "yPt": 403.39,
+     "widthPt": 8.06,
+     "heightPt": 8.04
+    },
+    "predictionId": "s_p5_0013",
+    "iou": 0.783,
+    "productLabel": "Garage/Stellplatz/Carport",
+    "status": "correct"
+   },
+   {
+    "id": "p06-text-001",
+    "page": 5,
+    "type": "text",
+    "gtLabel": "sonstige Kosten (z. B. Servicepauschale):",
+    "tableContext": "unresolved",
+    "group": "Text_Sonstige_Kosten",
+    "containerSides": [
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 243.97,
+     "yPt": 417.79,
+     "widthPt": 202.5,
+     "heightPt": 20.69
+    },
+    "predictionId": null,
+    "productLabel": null,
+    "status": "missing",
+    "detection": {
+     "id": "p06-text-001",
+     "page": 5,
+     "type": "text",
+     "gt": "sonstige Kosten (z. B. Servicepauschale):",
+     "bestIoU": 0.0,
+     "surface": null,
+     "cellHeightRatio": null,
+     "gatePass": null,
+     "cause": "no_prototype",
+     "prototype": null
+    },
+    "cause": "NO_PROTOTYPE",
+    "causeDetail": "writing line right of the caption; prototype emits no candidate"
+   },
+   {
+    "id": "p06-numb-007",
+    "page": 5,
+    "type": "number",
+    "gtLabel": "sonstige Kosten (z. B. Servicepauschale):",
+    "tableContext": "table-cell",
+    "group": "Euro_Sonstige_Kosten",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 446.47,
+     "yPt": 417.79,
+     "widthPt": 100.95,
+     "heightPt": 20.69
+    },
+    "predictionId": null,
+    "productLabel": null,
+    "status": "missing",
+    "detection": {
+     "id": "p06-numb-007",
+     "page": 5,
+     "type": "number",
+     "gt": "sonstige Kosten (z. B. Servicepauschale):",
+     "bestIoU": 0.332,
+     "surface": "table_cell",
+     "cellHeightRatio": 0.407,
+     "gatePass": false,
+     "cause": "weak_geometry",
+     "prototype": {
+      "x": 450.0,
+      "y": 428.4,
+      "w": 95.4,
+      "h": 7.92,
+      "kind": "text"
+     }
+    },
+    "cause": "NARROW_VALUE_CELL",
+    "causeDetail": "narrow value cell, shared left row caption, Euro unit inside; prototype IoU 0.33, gate 0.41"
+   },
+   {
+    "id": "p06-chk-012",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "sonstige Kosten (z. B. Servicepauschale):",
+    "tableContext": "option-row",
+    "group": "Sonstige-Kosten",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 62.87,
+     "yPt": 423.01,
+     "widthPt": 8.06,
+     "heightPt": 8.04
+    },
+    "predictionId": "s_p5_0014",
+    "iou": 0.838,
+    "productLabel": "sonstige Kosten (z. B. Servicepauschale):",
+    "status": "correct"
+   },
+   {
+    "id": "p06-chk-013",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "janein_26",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 474.47,
+     "yPt": 460.97,
+     "widthPt": 9.24,
+     "heightPt": 9.24
+    },
+    "predictionId": "s_p5_0015",
+    "iou": 0.833,
+    "productLabel": "vereinbart?ja",
+    "status": "wrong",
+    "cause": "OPTION_LINE_MERGE",
+    "causeDetail": "OCR merged the question tail \"vereinbart?\" with the option word \"ja\""
+   },
+   {
+    "id": "p06-chk-014",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "janein_26",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 509.99,
+     "yPt": 460.97,
+     "widthPt": 9.24,
+     "heightPt": 9.24
+    },
+    "predictionId": "s_p5_0016",
+    "iou": 0.833,
+    "productLabel": "nein",
+    "status": "correct"
+   },
+   {
+    "id": "p06-text-002",
+    "page": 5,
+    "type": "text",
+    "gtLabel": "Wenn ja, für welchen Zeitraum?",
+    "tableContext": "table-cell",
+    "group": "Wenn ja für welchen Zeitraum26",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 54.97,
+     "yPt": 474.53,
+     "widthPt": 247.01,
+     "heightPt": 27.24
+    },
+    "predictionId": "s_p5_0017",
+    "iou": 0.786,
+    "productLabel": "Wenn ja, für welchen Zeitraum?",
+    "status": "correct"
+   },
+   {
+    "id": "p06-numb-008",
+    "page": 5,
+    "type": "number",
+    "gtLabel": "In welcher Höhe? (geminderte Kaltmiete in Euro)",
+    "tableContext": "unresolved",
+    "group": "In welcher Höhe geminderte Kaltmiete in Euro26",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 301.98,
+     "yPt": 474.53,
+     "widthPt": 243.89,
+     "heightPt": 27.24
+    },
+    "predictionId": "s_p5_0018",
+    "iou": 0.764,
+    "productLabel": "In welcher Höhe? (geminderte Kaltmiete in Euro)",
+    "status": "correct"
+   },
+   {
+    "id": "p06-numb-009",
+    "page": 5,
+    "type": "number",
+    "gtLabel": "ausschließlich beruflich oder gewerblich genutzt",
+    "tableContext": "table-cell",
+    "group": "m2_27_1",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 487.43,
+     "yPt": 547.13,
+     "widthPt": 58.44,
+     "heightPt": 19.68
+    },
+    "predictionId": null,
+    "productLabel": null,
+    "status": "missing",
+    "detection": {
+     "id": "p06-numb-009",
+     "page": 5,
+     "type": "number",
+     "gt": "ausschließlich beruflich oder gewerblich genutzt",
+     "bestIoU": 0.294,
+     "surface": "table_cell",
+     "cellHeightRatio": 0.373,
+     "gatePass": false,
+     "cause": "weak_geometry",
+     "prototype": {
+      "x": 490.68,
+      "y": 557.64,
+      "w": 52.92,
+      "h": 6.84,
+      "kind": "text"
+     }
+    },
+    "cause": "NARROW_VALUE_CELL",
+    "causeDetail": "small value cell (m2) beside a row option, shared left row caption; prototype IoU 0.29, gate 0.37"
+   },
+   {
+    "id": "p06-chk-015",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "ausschließlich beruflich oder gewerblich genutzt",
+    "tableContext": "option-row",
+    "group": "ausschließlich beruflich oder gewerblich genutzt",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 61.69,
+     "yPt": 552.65,
+     "widthPt": 8.06,
+     "heightPt": 8.04
+    },
+    "predictionId": "s_p5_0019",
+    "iou": 0.897,
+    "productLabel": "D ausschließlich beruflich oder gewerblich genutzt",
+    "status": "wrong",
+    "cause": "OPTION_GLYPH_PREFIX",
+    "causeDetail": "option label carries a leading clipboard glyph \"D \" from OCR"
+   },
+   {
+    "id": "p06-numb-010",
+    "page": 5,
+    "type": "number",
+    "gtLabel": "anderen Personen entgeltlich (bitte Untermietvertrag vorlegen) oder unentgeltlich überlassen",
+    "tableContext": "table-cell",
+    "group": "m2_27_2",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 487.43,
+     "yPt": 566.81,
+     "widthPt": 58.44,
+     "heightPt": 21.51
+    },
+    "predictionId": null,
+    "productLabel": null,
+    "status": "missing",
+    "detection": {
+     "id": "p06-numb-010",
+     "page": 5,
+     "type": "number",
+     "gt": "anderen Personen entgeltlich (bitte Untermietvertrag vorlegen) oder unentgeltlich überlassen",
+     "bestIoU": 0.283,
+     "surface": "table_cell",
+     "cellHeightRatio": 0.357,
+     "gatePass": false,
+     "cause": "weak_geometry",
+     "prototype": {
+      "x": 490.68,
+      "y": 578.88,
+      "w": 52.92,
+      "h": 7.2,
+      "kind": "text"
+     }
+    },
+    "cause": "NARROW_VALUE_CELL",
+    "causeDetail": "small value cell (m2), shared left row caption; prototype IoU 0.28, gate 0.36"
+   },
+   {
+    "id": "p06-chk-016",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "anderen Personen entgeltlich (bitte Untermietvertrag vorlegen) oder unentgeltlich überlassen",
+    "tableContext": "option-row",
+    "group": "anderen Personen entgeltlich bitte Untermietvertrag vorlegen oder unentgeltlich überlassen",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 61.69,
+     "yPt": 574.13,
+     "widthPt": 8.06,
+     "heightPt": 8.04
+    },
+    "predictionId": "s_p5_0020",
+    "iou": 0.838,
+    "productLabel": "anderen Personen entgeltlich (bitte Untermietvertrag vorlegen) oder unentgeltlich überlassen",
+    "status": "correct"
+   },
+   {
+    "id": "p06-numb-011",
+    "page": 5,
+    "type": "number",
+    "gtLabel": "von anderen Personen entgeltlich (bitte Vertrag vorlegen) oder unentgeltlich mitbewohnt",
+    "tableContext": "table-cell",
+    "group": "m 2_27_3",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 487.43,
+     "yPt": 588.32,
+     "widthPt": 58.44,
+     "heightPt": 21.0
+    },
+    "predictionId": null,
+    "productLabel": null,
+    "status": "missing",
+    "detection": {
+     "id": "p06-numb-011",
+     "page": 5,
+     "type": "number",
+     "gt": "von anderen Personen entgeltlich (bitte Vertrag vorlegen) oder unentgeltlich mitbewohnt",
+     "bestIoU": 0.291,
+     "surface": "table_cell",
+     "cellHeightRatio": 0.364,
+     "gatePass": false,
+     "cause": "weak_geometry",
+     "prototype": {
+      "x": 490.68,
+      "y": 600.12,
+      "w": 52.92,
+      "h": 7.2,
+      "kind": "text"
+     }
+    },
+    "cause": "NARROW_VALUE_CELL",
+    "causeDetail": "small value cell (m2), shared left row caption; prototype IoU 0.29, gate 0.36"
+   },
+   {
+    "id": "p06-chk-017",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "von anderen Personen entgeltlich (bitte Vertrag vorlegen) oder unentgeltlich mitbewohnt",
+    "tableContext": "option-row",
+    "group": "von anderen Personen entgeltlich bitte Vertrag vorlegen oder unentgeltlich mitbewohnt",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 61.69,
+     "yPt": 595.16,
+     "widthPt": 8.06,
+     "heightPt": 8.04
+    },
+    "predictionId": "s_p5_0021",
+    "iou": 0.882,
+    "productLabel": "von anderen Personen entgeltlich (bitte Vertrag vorlegen)) oder unentgeltlich mitbewohnt",
+    "status": "correct"
+   },
+   {
+    "id": "p06-text-003",
+    "page": 5,
+    "type": "number",
+    "gtLabel": "Wie hoch ist das monatliche Entgelt, das Sie für die Untervermietung oder das Mitbewohnen erhalten?",
+    "tableContext": "table-cell",
+    "group": "Monatliches_Entgelt aus Vermietung/Mitbewohnen27",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 466.16,
+     "yPt": 609.32,
+     "widthPt": 79.71,
+     "heightPt": 27.24
+    },
+    "predictionId": null,
+    "productLabel": null,
+    "status": "missing",
+    "detection": {
+     "id": "p06-text-003",
+     "page": 5,
+     "type": "number",
+     "gt": "Wie hoch ist das monatliche Entgelt, das Sie für die Untervermietung oder das Mitbewohnen erhalten?",
+     "bestIoU": 0.521,
+     "surface": "table_cell",
+     "cellHeightRatio": 0.639,
+     "gatePass": true,
+     "cause": "prototype_found",
+     "prototype": {
+      "x": 469.44,
+      "y": 617.76,
+      "w": 74.16,
+      "h": 16.56,
+      "kind": "text"
+     }
+    },
+    "cause": "SHARED_CONTEXT_CAPTION",
+    "causeDetail": "value cell recovered by the prototype (IoU 0.52, gate pass); label is the two-line question above"
+   },
+   {
+    "id": "p06-numb-012",
+    "page": 5,
+    "type": "number",
+    "gtLabel": "Kosten für Heizung und Warmwasser",
+    "tableContext": "table-cell",
+    "group": "Kosten_für_Heizung_Warmwassser_im_Entgelt_enthalten270",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 466.16,
+     "yPt": 658.4,
+     "widthPt": 79.71,
+     "heightPt": 21.84
+    },
+    "predictionId": null,
+    "productLabel": null,
+    "status": "missing",
+    "detection": {
+     "id": "p06-numb-012",
+     "page": 5,
+     "type": "number",
+     "gt": "Kosten für Heizung und Warmwasser",
+     "bestIoU": 0.456,
+     "surface": "table_cell",
+     "cellHeightRatio": 0.552,
+     "gatePass": true,
+     "cause": "weak_geometry",
+     "prototype": {
+      "x": 469.44,
+      "y": 666.72,
+      "w": 74.16,
+      "h": 11.52,
+      "kind": "text"
+     }
+    },
+    "cause": "NARROW_VALUE_CELL",
+    "causeDetail": "narrow value cell, shared left row caption, Euro unit inside; prototype IoU 0.46, gate 0.55"
+   },
+   {
+    "id": "p06-chk-018",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "Kosten für Heizung und Warmwasser",
+    "tableContext": "option-row",
+    "group": "Kosten-HeizenWarmwasser",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 61.21,
+     "yPt": 665.48,
+     "widthPt": 8.06,
+     "heightPt": 8.04
+    },
+    "predictionId": "s_p5_0022",
+    "iou": 0.811,
+    "productLabel": "Kosten für Heizung und Warmwasser",
+    "status": "correct"
+   },
+   {
+    "id": "p06-numb-013",
+    "page": 5,
+    "type": "number",
+    "gtLabel": "Kosten für Haushaltsenergie (Strom-/Gasverbrauch für Haushaltsgeräte/Beleuchtung)",
+    "tableContext": "table-cell",
+    "group": "Kosten_für_Haushaltsenergie_im_Entgelt_enthalten27",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 466.16,
+     "yPt": 680.24,
+     "widthPt": 79.71,
+     "heightPt": 20.76
+    },
+    "predictionId": null,
+    "productLabel": null,
+    "status": "missing",
+    "detection": {
+     "id": "p06-numb-013",
+     "page": 5,
+     "type": "number",
+     "gt": "Kosten für Haushaltsenergie (Strom-/Gasverbrauch für Haushaltsgeräte/Beleuchtung)",
+     "bestIoU": 0.424,
+     "surface": "table_cell",
+     "cellHeightRatio": 0.519,
+     "gatePass": false,
+     "cause": "weak_geometry",
+     "prototype": {
+      "x": 469.44,
+      "y": 688.68,
+      "w": 74.16,
+      "h": 10.08,
+      "kind": "text"
+     }
+    },
+    "cause": "NARROW_VALUE_CELL",
+    "causeDetail": "narrow value cell, shared left row caption, Euro unit inside; prototype IoU 0.42, gate 0.52"
+   },
+   {
+    "id": "p06-chk-019",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "Kosten für Haushaltsenergie (Strom-/Gasverbrauch für Haushaltsgeräte/Beleuchtung)",
+    "tableContext": "option-row",
+    "group": "Kosten für Haushaltsenergie StromGasverbrauch für HaushaltsgeräteBeleuchtung",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 61.21,
+     "yPt": 686.84,
+     "widthPt": 8.06,
+     "heightPt": 8.04
+    },
+    "predictionId": "s_p5_0023",
+    "iou": 0.811,
+    "productLabel": "Kosten für Haushaltsenergie (Strom-/Gasverbrauch für Haushaltsgeräte/Beleuchtung)",
+    "status": "correct"
+   },
+   {
+    "id": "p06-numb-014",
+    "page": 5,
+    "type": "number",
+    "gtLabel": "Garage/Stellplatz/Carport",
+    "tableContext": "table-cell",
+    "group": "Kosten_für_GarageStellplatzCarport27",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 466.16,
+     "yPt": 701.0,
+     "widthPt": 79.71,
+     "heightPt": 21.84
+    },
+    "predictionId": null,
+    "productLabel": null,
+    "status": "missing",
+    "detection": {
+     "id": "p06-numb-014",
+     "page": 5,
+     "type": "number",
+     "gt": "Garage/Stellplatz/Carport",
+     "bestIoU": 0.457,
+     "surface": "table_cell",
+     "cellHeightRatio": 0.561,
+     "gatePass": true,
+     "cause": "weak_geometry",
+     "prototype": {
+      "x": 469.44,
+      "y": 709.2,
+      "w": 74.16,
+      "h": 11.52,
+      "kind": "text"
+     }
+    },
+    "cause": "NARROW_VALUE_CELL",
+    "causeDetail": "narrow value cell, shared left row caption, Euro unit inside; prototype IoU 0.46, gate 0.56"
+   },
+   {
+    "id": "p06-chk-020",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "Garage/Stellplatz/Carport",
+    "tableContext": "option-row",
+    "group": "GarageStellplatzCarport27",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 61.21,
+     "yPt": 708.08,
+     "widthPt": 8.06,
+     "heightPt": 8.04
+    },
+    "predictionId": "s_p5_0024",
+    "iou": 0.853,
+    "productLabel": "Garage/Stellplatz/Carport",
+    "status": "correct"
+   },
+   {
+    "id": "p06-chk-021",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "ja",
+    "tableContext": "option-row",
+    "group": "janein_28",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 472.79,
+     "yPt": 742.9,
+     "widthPt": 9.24,
+     "heightPt": 9.24
+    },
+    "predictionId": "s_p5_0026",
+    "iou": 0.846,
+    "productLabel": "ja",
+    "status": "correct"
+   },
+   {
+    "id": "p06-chk-022",
+    "page": 5,
+    "type": "checkbox",
+    "gtLabel": "nein",
+    "tableContext": "option-row",
+    "group": "janein_28",
+    "containerSides": null,
+    "containerRect": {
+     "xPt": 508.31,
+     "yPt": 742.9,
+     "widthPt": 9.24,
+     "heightPt": 9.24
+    },
+    "predictionId": "s_p5_0027",
+    "iou": 0.871,
+    "productLabel": "nein",
+    "status": "correct"
+   }
+  ],
+  "7": [
+   {
+    "id": "p08-sign-001",
+    "page": 7,
+    "type": "signature",
+    "gtLabel": "Unterschrift der Antragstellerin/des Antragstellers",
+    "tableContext": null,
+    "group": "Erklärung_Unterschrift",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 313.01,
+     "yPt": 480.43,
+     "widthPt": 234.77,
+     "heightPt": 42.48
+    },
+    "predictionId": "s_p7_0001",
+    "iou": 0.693,
+    "productLabel": "Unterschrift der Antragstellerin/des Antragstellers",
+    "status": "correct"
+   },
+   {
+    "id": "p08-text-001",
+    "page": 7,
+    "type": "text",
+    "gtLabel": "Ort, Datum",
+    "tableContext": "table-cell",
+    "group": "Ort, Datum, Erklärung",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 56.52,
+     "yPt": 480.43,
+     "widthPt": 256.49,
+     "heightPt": 42.48
+    },
+    "predictionId": "s_p7_0002",
+    "iou": 0.532,
+    "productLabel": "Ort, Datum",
+    "status": "correct",
+    "note": "matched by s_p7_0002 (date) with the correct label \"Ort, Datum\"; reference type is text -> type mismatch, not a label error"
+   },
+   {
+    "id": "p08-sign-002",
+    "page": 7,
+    "type": "signature",
+    "gtLabel": "Unterschrift der Antragstellerin/des Antragstellers",
+    "tableContext": null,
+    "group": "Erklärung_Unterschrift",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 313.01,
+     "yPt": 592.18,
+     "widthPt": 234.77,
+     "heightPt": 58.08
+    },
+    "predictionId": "s_p7_0004",
+    "iou": 0.773,
+    "productLabel": "Unterschrift der Antragstellerin/des Antragstellers",
+    "status": "correct"
+   },
+   {
+    "id": "p08-text-002",
+    "page": 7,
+    "type": "text",
+    "gtLabel": "Ort, Datum",
+    "tableContext": "table-cell",
+    "group": "Ort, Datum, Änderung",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 56.52,
+     "yPt": 592.18,
+     "widthPt": 256.49,
+     "heightPt": 58.08
+    },
+    "predictionId": null,
+    "productLabel": null,
+    "status": "missing",
+    "detection": {
+     "id": "p08-text-002",
+     "page": 7,
+     "type": "text",
+     "gt": "Ort, Datum",
+     "bestIoU": 0.0,
+     "surface": null,
+     "cellHeightRatio": null,
+     "gatePass": null,
+     "cause": "no_prototype",
+     "prototype": null
+    },
+    "cause": "OVERSIZE_MULTILINE_BLOCK",
+    "causeDetail": "product multiline suggestion spans the block caption + Ort/Datum + writing line (IoU 0.35 with the reference writing field); prototype finds no candidate"
+   },
+   {
+    "id": "p08-sign-003",
+    "page": 7,
+    "type": "signature",
+    "gtLabel": "Unterschrift der Antragstellerin/des Antragstellers",
+    "tableContext": null,
+    "group": "Erklärung_Unterschrift",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 313.01,
+     "yPt": 697.42,
+     "widthPt": 235.49,
+     "heightPt": 58.1
+    },
+    "predictionId": "s_p7_0007",
+    "iou": 0.771,
+    "productLabel": "Unterschrift der Antragstellerin/des Antragstellers",
+    "status": "correct"
+   },
+   {
+    "id": "p08-text-003",
+    "page": 7,
+    "type": "text",
+    "gtLabel": "Ort, Datum",
+    "tableContext": "table-cell",
+    "group": "Ort, Datum, Hinweise",
+    "containerSides": [
+     "L",
+     "R",
+     "T",
+     "B"
+    ],
+    "containerRect": {
+     "xPt": 56.52,
+     "yPt": 697.42,
+     "widthPt": 256.49,
+     "heightPt": 58.1
+    },
+    "predictionId": null,
+    "productLabel": null,
+    "status": "missing",
+    "detection": {
+     "id": "p08-text-003",
+     "page": 7,
+     "type": "text",
+     "gt": "Ort, Datum",
+     "bestIoU": 0.0,
+     "surface": null,
+     "cellHeightRatio": null,
+     "gatePass": null,
+     "cause": "no_prototype",
+     "prototype": null
+    },
+    "cause": "OVERSIZE_MULTILINE_BLOCK",
+    "causeDetail": "product multiline suggestion spans the language declaration + Ort/Datum + writing line (IoU 0.36); prototype finds no candidate"
+   }
+  ]
+ },
+ "causeCounts": {
+  "ROW_OWNER_CROSS_COLUMN": 6,
+  "UNIT_ANNOTATION": 9,
+  "GUIDANCE_EXAMPLE": 4,
+  "PARAGRAPH_ADJACENT": 2,
+  "COLUMN_HEADER_UNREACHED": 3,
+  "OPTION_PAIR_MISMATCH": 1,
+  "OPTION_GLYPH_PREFIX": 2,
+  "INSTRUCTION_MERGED": 1,
+  "INSTRUCTION_INSTEAD_OF_CAPTION": 1,
+  "SHARED_CONTEXT_CAPTION": 2,
+  "NARROW_VALUE_CELL": 11,
+  "NO_PROTOTYPE": 1,
+  "OPTION_LINE_MERGE": 1,
+  "OVERSIZE_MULTILINE_BLOCK": 2
+ },
+ "hypotheses": [
+  {
+   "id": "H1",
+   "name": "caption-stack completion",
+   "description": "three general continuation rules: (a) a lowercase single-word compound tail continues the caption above, (b) a pure unit line (\"- in Euro -\") joins the caption block above, (c) a hyphen before closing punctuation (\"(Brutto-)\") continues on the next line",
+   "variant": "V1_header_stack",
+   "newFixesOverall": 11,
+   "newRegressionsOverall": 0,
+   "clusterEffect": {
+    "page4": "+12 amount-column labels (p04-numb-001..012), 0 page-4 regressions",
+    "page6": "+4 labels fixed by the resulting clean block set; 0 regressions after the all-lowercase/all-alpha guard",
+    "page8": "none"
+   },
+   "note": "the all-lowercase/all-alpha guard on rule (a) removed the earlier page-6 regression p06-chk-011"
+  },
+  {
+   "id": "H2",
+   "name": "guidance-list header region + abbreviation heading",
+   "description": "a bullet guidance list under a table heading belongs to the header region; bullet lists and unit-only lines cannot be column headers; a short caption ending in an abbreviation period (\"... z. B.\") is a heading",
+   "variant": "V2_guidance_header",
+   "newFixesOverall": 7,
+   "newRegressionsOverall": 0,
+   "clusterEffect": {
+    "page4": "+8 income-column labels standalone; +12 with H3 ownership; 0 page-4 regressions",
+    "page6": "none",
+    "page8": "none"
+   },
+   "note": "without H3, four income cells still take other blocks"
+  },
+  {
+   "id": "H3",
+   "name": "column-header ownership",
+   "description": "a field inside a detected ruled-table column header domain takes the header caption over a competing cross-band or guidance block",
+   "variant": "V4_stack_guidance_ownership (increment over V3)",
+   "newFixesOverall": 6,
+   "newRegressionsOverall": 1,
+   "clusterEffect": {
+    "page4": "+6 income-column labels; 25/25 page-4 errors fixed with H1+H2",
+    "page6": "none",
+    "page8": "none"
+   },
+   "note": "the one new regression is p07-text-003 (IBAN, page 7); guard: apply only inside ruled table columns"
+  },
+  {
+   "id": "H4",
+   "name": "instruction/paragraph guard",
+   "description": "a paragraph-shaped label cannot be the primary caption when a caption-shaped block is available",
+   "variant": "V5_plus_instruction",
+   "newFixesOverall": 0,
+   "newRegressionsOverall": 0,
+   "clusterEffect": {
+    "page4": "none (already claimed by the header)",
+    "page6": "none (the far-left caption is not an admissible candidate)",
+    "page8": "none"
+   },
+   "note": "no measurable effect on the clusters"
+  },
+  {
+   "id": "H5",
+   "name": "OCR option-line hygiene (product layer)",
+   "description": "use the printed option line instead of a glyph-prefixed / question-merged OCR line; split an instruction sentence from the following parenthetical caption",
+   "variant": "clean-text lab baseline V0 on page 6",
+   "newFixesOverall": 4,
+   "newRegressionsOverall": 0,
+   "clusterEffect": {
+    "page4": "n/a",
+    "page6": "+4 of 5 wrong labels (p06-chk-005, p06-mult-001, p06-chk-013, p06-chk-015)",
+    "page8": "n/a"
+   },
+   "note": "measured as the difference between the product OCR labels and the same association on the PDF text layer; it is a text-line hygiene measurement, not an association rule"
+  },
+  {
+   "id": "H6",
+   "name": "option-pair ownership",
+   "description": "the left box of a ja/nein pair owns the left printed option word",
+   "variant": "lab model baseline",
+   "newFixesOverall": 1,
+   "newRegressionsOverall": 0,
+   "clusterEffect": {
+    "page4": "+1 (p04-chk-037)",
+    "page6": "none",
+    "page8": "none"
+   },
+   "note": "the lab solver already uses the printed ja/nein words; the product took the neighbour word"
+  }
+ ],
+ "variantTable": [
+  {
+   "name": "V0_baseline",
+   "total": {
+    "matched": 365,
+    "product_correct": 272,
+    "variant_correct": 294,
+    "fixed": 34,
+    "regressed": 12,
+    "unresolved": 10
+   },
+   "pages": {
+    "0": {
+     "matched": 49,
+     "product_correct": 41,
+     "variant_correct": 47,
+     "fixed": 8,
+     "regressed": 2,
+     "fixedIds": [
+      "p01-chk-019",
+      "p01-chk-020",
+      "p01-chk-021",
+      "p01-chk-024",
+      "p01-chk-025",
+      "p01-chk-026",
+      "p01-chk-033",
+      "p01-chk-034"
+     ],
+     "regressedIds": [
+      "p01-text-002",
+      "p01-mult-005"
+     ]
+    },
+    "1": {
+     "matched": 85,
+     "product_correct": 51,
+     "variant_correct": 59,
+     "fixed": 10,
+     "regressed": 2,
+     "fixedIds": [
+      "p02-date-001",
+      "p02-chk-005",
+      "p02-chk-013",
+      "p02-chk-015",
+      "p02-chk-019",
+      "p02-chk-021",
+      "p02-chk-025",
+      "p02-chk-026",
+      "p02-chk-029",
+      "p02-chk-031"
+     ],
+     "regressedIds": [
+      "p02-text-006",
+      "p02-text-012"
+     ]
+    },
+    "2": {
+     "matched": 51,
+     "product_correct": 42,
+     "variant_correct": 50,
+     "fixed": 8,
+     "regressed": 0,
+     "fixedIds": [
+      "p03-chk-001",
+      "p03-chk-012",
+      "p03-chk-013",
+      "p03-chk-014",
+      "p03-chk-015",
+      "p03-chk-019",
+      "p03-chk-023",
+      "p03-chk-036"
+     ],
+     "regressedIds": []
+    },
+    "3": {
+     "matched": 80,
+     "product_correct": 55,
+     "variant_correct": 56,
+     "fixed": 1,
+     "regressed": 0,
+     "fixedIds": [
+      "p04-chk-037"
+     ],
+     "regressedIds": []
+    },
+    "4": {
+     "matched": 50,
+     "product_correct": 43,
+     "variant_correct": 39,
+     "fixed": 2,
+     "regressed": 6,
+     "fixedIds": [
+      "p05-chk-015",
+      "p05-chk-019"
+     ],
+     "regressedIds": [
+      "p05-numb-010",
+      "p05-text-006",
+      "p05-text-007",
+      "p05-text-008",
+      "p05-text-009",
+      "p05-mult-004"
+     ]
+    },
+    "5": {
+     "matched": 26,
+     "product_correct": 21,
+     "variant_correct": 25,
+     "fixed": 4,
+     "regressed": 0,
+     "fixedIds": [
+      "p06-chk-005",
+      "p06-mult-001",
+      "p06-chk-013",
+      "p06-chk-015"
+     ],
+     "regressedIds": []
+    },
+    "6": {
+     "matched": 20,
+     "product_correct": 15,
+     "variant_correct": 15,
+     "fixed": 1,
+     "regressed": 1,
+     "fixedIds": [
+      "p07-chk-006"
+     ],
+     "regressedIds": [
+      "p07-text-003"
+     ]
+    },
+    "7": {
+     "matched": 4,
+     "product_correct": 4,
+     "variant_correct": 3,
+     "fixed": 0,
+     "regressed": 1,
+     "fixedIds": [],
+     "regressedIds": [
+      "p08-text-001"
+     ]
+    }
+   }
+  },
+  {
+   "name": "V1_header_stack",
+   "total": {
+    "matched": 365,
+    "product_correct": 272,
+    "variant_correct": 305,
+    "fixed": 45,
+    "regressed": 12,
+    "unresolved": 10
+   },
+   "pages": {
+    "0": {
+     "matched": 49,
+     "product_correct": 41,
+     "variant_correct": 47,
+     "fixed": 8,
+     "regressed": 2,
+     "fixedIds": [
+      "p01-chk-019",
+      "p01-chk-020",
+      "p01-chk-021",
+      "p01-chk-024",
+      "p01-chk-025",
+      "p01-chk-026",
+      "p01-chk-033",
+      "p01-chk-034"
+     ],
+     "regressedIds": [
+      "p01-text-002",
+      "p01-mult-005"
+     ]
+    },
+    "1": {
+     "matched": 85,
+     "product_correct": 51,
+     "variant_correct": 59,
+     "fixed": 10,
+     "regressed": 2,
+     "fixedIds": [
+      "p02-date-001",
+      "p02-chk-005",
+      "p02-chk-013",
+      "p02-chk-015",
+      "p02-chk-019",
+      "p02-chk-021",
+      "p02-chk-025",
+      "p02-chk-026",
+      "p02-chk-029",
+      "p02-chk-031"
+     ],
+     "regressedIds": [
+      "p02-text-006",
+      "p02-text-012"
+     ]
+    },
+    "2": {
+     "matched": 51,
+     "product_correct": 42,
+     "variant_correct": 50,
+     "fixed": 8,
+     "regressed": 0,
+     "fixedIds": [
+      "p03-chk-001",
+      "p03-chk-012",
+      "p03-chk-013",
+      "p03-chk-014",
+      "p03-chk-015",
+      "p03-chk-019",
+      "p03-chk-023",
+      "p03-chk-036"
+     ],
+     "regressedIds": []
+    },
+    "3": {
+     "matched": 80,
+     "product_correct": 55,
+     "variant_correct": 67,
+     "fixed": 12,
+     "regressed": 0,
+     "fixedIds": [
+      "p04-numb-001",
+      "p04-numb-002",
+      "p04-numb-003",
+      "p04-numb-004",
+      "p04-numb-005",
+      "p04-numb-006",
+      "p04-numb-007",
+      "p04-numb-008",
+      "p04-numb-009",
+      "p04-numb-010",
+      "p04-numb-011",
+      "p04-chk-037"
+     ],
+     "regressedIds": []
+    },
+    "4": {
+     "matched": 50,
+     "product_correct": 43,
+     "variant_correct": 39,
+     "fixed": 2,
+     "regressed": 6,
+     "fixedIds": [
+      "p05-chk-015",
+      "p05-chk-019"
+     ],
+     "regressedIds": [
+      "p05-numb-010",
+      "p05-text-006",
+      "p05-text-007",
+      "p05-text-008",
+      "p05-text-009",
+      "p05-mult-004"
+     ]
+    },
+    "5": {
+     "matched": 26,
+     "product_correct": 21,
+     "variant_correct": 25,
+     "fixed": 4,
+     "regressed": 0,
+     "fixedIds": [
+      "p06-chk-005",
+      "p06-mult-001",
+      "p06-chk-013",
+      "p06-chk-015"
+     ],
+     "regressedIds": []
+    },
+    "6": {
+     "matched": 20,
+     "product_correct": 15,
+     "variant_correct": 15,
+     "fixed": 1,
+     "regressed": 1,
+     "fixedIds": [
+      "p07-chk-006"
+     ],
+     "regressedIds": [
+      "p07-text-003"
+     ]
+    },
+    "7": {
+     "matched": 4,
+     "product_correct": 4,
+     "variant_correct": 3,
+     "fixed": 0,
+     "regressed": 1,
+     "fixedIds": [],
+     "regressedIds": [
+      "p08-text-001"
+     ]
+    }
+   }
+  },
+  {
+   "name": "V2_guidance_header",
+   "total": {
+    "matched": 365,
+    "product_correct": 272,
+    "variant_correct": 301,
+    "fixed": 41,
+    "regressed": 12,
+    "unresolved": 16
+   },
+   "pages": {
+    "0": {
+     "matched": 49,
+     "product_correct": 41,
+     "variant_correct": 47,
+     "fixed": 8,
+     "regressed": 2,
+     "fixedIds": [
+      "p01-chk-019",
+      "p01-chk-020",
+      "p01-chk-021",
+      "p01-chk-024",
+      "p01-chk-025",
+      "p01-chk-026",
+      "p01-chk-033",
+      "p01-chk-034"
+     ],
+     "regressedIds": [
+      "p01-text-002",
+      "p01-mult-005"
+     ]
+    },
+    "1": {
+     "matched": 85,
+     "product_correct": 51,
+     "variant_correct": 59,
+     "fixed": 10,
+     "regressed": 2,
+     "fixedIds": [
+      "p02-date-001",
+      "p02-chk-005",
+      "p02-chk-013",
+      "p02-chk-015",
+      "p02-chk-019",
+      "p02-chk-021",
+      "p02-chk-025",
+      "p02-chk-026",
+      "p02-chk-029",
+      "p02-chk-031"
+     ],
+     "regressedIds": [
+      "p02-text-006",
+      "p02-text-012"
+     ]
+    },
+    "2": {
+     "matched": 51,
+     "product_correct": 42,
+     "variant_correct": 50,
+     "fixed": 8,
+     "regressed": 0,
+     "fixedIds": [
+      "p03-chk-001",
+      "p03-chk-012",
+      "p03-chk-013",
+      "p03-chk-014",
+      "p03-chk-015",
+      "p03-chk-019",
+      "p03-chk-023",
+      "p03-chk-036"
+     ],
+     "regressedIds": []
+    },
+    "3": {
+     "matched": 80,
+     "product_correct": 55,
+     "variant_correct": 63,
+     "fixed": 8,
+     "regressed": 0,
+     "fixedIds": [
+      "p04-text-001",
+      "p04-text-003",
+      "p04-text-004",
+      "p04-text-006",
+      "p04-text-007",
+      "p04-text-009",
+      "p04-text-010",
+      "p04-chk-037"
+     ],
+     "regressedIds": []
+    },
+    "4": {
+     "matched": 50,
+     "product_correct": 43,
+     "variant_correct": 39,
+     "fixed": 2,
+     "regressed": 6,
+     "fixedIds": [
+      "p05-chk-015",
+      "p05-chk-019"
+     ],
+     "regressedIds": [
+      "p05-numb-010",
+      "p05-text-006",
+      "p05-text-007",
+      "p05-text-008",
+      "p05-text-009",
+      "p05-mult-004"
+     ]
+    },
+    "5": {
+     "matched": 26,
+     "product_correct": 21,
+     "variant_correct": 25,
+     "fixed": 4,
+     "regressed": 0,
+     "fixedIds": [
+      "p06-chk-005",
+      "p06-mult-001",
+      "p06-chk-013",
+      "p06-chk-015"
+     ],
+     "regressedIds": []
+    },
+    "6": {
+     "matched": 20,
+     "product_correct": 15,
+     "variant_correct": 15,
+     "fixed": 1,
+     "regressed": 1,
+     "fixedIds": [
+      "p07-chk-006"
+     ],
+     "regressedIds": [
+      "p07-text-003"
+     ]
+    },
+    "7": {
+     "matched": 4,
+     "product_correct": 4,
+     "variant_correct": 3,
+     "fixed": 0,
+     "regressed": 1,
+     "fixedIds": [],
+     "regressedIds": [
+      "p08-text-001"
+     ]
+    }
+   }
+  },
+  {
+   "name": "V3_stack_guidance",
+   "total": {
+    "matched": 365,
+    "product_correct": 272,
+    "variant_correct": 312,
+    "fixed": 52,
+    "regressed": 12,
+    "unresolved": 15
+   },
+   "pages": {
+    "0": {
+     "matched": 49,
+     "product_correct": 41,
+     "variant_correct": 47,
+     "fixed": 8,
+     "regressed": 2,
+     "fixedIds": [
+      "p01-chk-019",
+      "p01-chk-020",
+      "p01-chk-021",
+      "p01-chk-024",
+      "p01-chk-025",
+      "p01-chk-026",
+      "p01-chk-033",
+      "p01-chk-034"
+     ],
+     "regressedIds": [
+      "p01-text-002",
+      "p01-mult-005"
+     ]
+    },
+    "1": {
+     "matched": 85,
+     "product_correct": 51,
+     "variant_correct": 59,
+     "fixed": 10,
+     "regressed": 2,
+     "fixedIds": [
+      "p02-date-001",
+      "p02-chk-005",
+      "p02-chk-013",
+      "p02-chk-015",
+      "p02-chk-019",
+      "p02-chk-021",
+      "p02-chk-025",
+      "p02-chk-026",
+      "p02-chk-029",
+      "p02-chk-031"
+     ],
+     "regressedIds": [
+      "p02-text-006",
+      "p02-text-012"
+     ]
+    },
+    "2": {
+     "matched": 51,
+     "product_correct": 42,
+     "variant_correct": 50,
+     "fixed": 8,
+     "regressed": 0,
+     "fixedIds": [
+      "p03-chk-001",
+      "p03-chk-012",
+      "p03-chk-013",
+      "p03-chk-014",
+      "p03-chk-015",
+      "p03-chk-019",
+      "p03-chk-023",
+      "p03-chk-036"
+     ],
+     "regressedIds": []
+    },
+    "3": {
+     "matched": 80,
+     "product_correct": 55,
+     "variant_correct": 74,
+     "fixed": 19,
+     "regressed": 0,
+     "fixedIds": [
+      "p04-text-001",
+      "p04-numb-001",
+      "p04-text-003",
+      "p04-numb-002",
+      "p04-text-004",
+      "p04-numb-003",
+      "p04-text-006",
+      "p04-numb-004",
+      "p04-text-007",
+      "p04-numb-005",
+      "p04-text-009",
+      "p04-numb-006",
+      "p04-text-010",
+      "p04-numb-007",
+      "p04-numb-008",
+      "p04-numb-009",
+      "p04-numb-010",
+      "p04-numb-011",
+      "p04-chk-037"
+     ],
+     "regressedIds": []
+    },
+    "4": {
+     "matched": 50,
+     "product_correct": 43,
+     "variant_correct": 39,
+     "fixed": 2,
+     "regressed": 6,
+     "fixedIds": [
+      "p05-chk-015",
+      "p05-chk-019"
+     ],
+     "regressedIds": [
+      "p05-numb-010",
+      "p05-text-006",
+      "p05-text-007",
+      "p05-text-008",
+      "p05-text-009",
+      "p05-mult-004"
+     ]
+    },
+    "5": {
+     "matched": 26,
+     "product_correct": 21,
+     "variant_correct": 25,
+     "fixed": 4,
+     "regressed": 0,
+     "fixedIds": [
+      "p06-chk-005",
+      "p06-mult-001",
+      "p06-chk-013",
+      "p06-chk-015"
+     ],
+     "regressedIds": []
+    },
+    "6": {
+     "matched": 20,
+     "product_correct": 15,
+     "variant_correct": 15,
+     "fixed": 1,
+     "regressed": 1,
+     "fixedIds": [
+      "p07-chk-006"
+     ],
+     "regressedIds": [
+      "p07-text-003"
+     ]
+    },
+    "7": {
+     "matched": 4,
+     "product_correct": 4,
+     "variant_correct": 3,
+     "fixed": 0,
+     "regressed": 1,
+     "fixedIds": [],
+     "regressedIds": [
+      "p08-text-001"
+     ]
+    }
+   }
+  },
+  {
+   "name": "V4_stack_guidance_ownership",
+   "total": {
+    "matched": 365,
+    "product_correct": 272,
+    "variant_correct": 318,
+    "fixed": 59,
+    "regressed": 13,
+    "unresolved": 8
+   },
+   "pages": {
+    "0": {
+     "matched": 49,
+     "product_correct": 41,
+     "variant_correct": 45,
+     "fixed": 8,
+     "regressed": 4,
+     "fixedIds": [
+      "p01-chk-019",
+      "p01-chk-020",
+      "p01-chk-021",
+      "p01-chk-024",
+      "p01-chk-025",
+      "p01-chk-026",
+      "p01-chk-033",
+      "p01-chk-034"
+     ],
+     "regressedIds": [
+      "p01-text-002",
+      "p01-text-007",
+      "p01-date-002",
+      "p01-mult-005"
+     ]
+    },
+    "1": {
+     "matched": 85,
+     "product_correct": 51,
+     "variant_correct": 59,
+     "fixed": 10,
+     "regressed": 2,
+     "fixedIds": [
+      "p02-date-001",
+      "p02-chk-005",
+      "p02-chk-013",
+      "p02-chk-015",
+      "p02-chk-019",
+      "p02-chk-021",
+      "p02-chk-025",
+      "p02-chk-026",
+      "p02-chk-029",
+      "p02-chk-031"
+     ],
+     "regressedIds": [
+      "p02-mult-004",
+      "p02-mult-005"
+     ]
+    },
+    "2": {
+     "matched": 51,
+     "product_correct": 42,
+     "variant_correct": 50,
+     "fixed": 8,
+     "regressed": 0,
+     "fixedIds": [
+      "p03-chk-001",
+      "p03-chk-012",
+      "p03-chk-013",
+      "p03-chk-014",
+      "p03-chk-015",
+      "p03-chk-019",
+      "p03-chk-023",
+      "p03-chk-036"
+     ],
+     "regressedIds": []
+    },
+    "3": {
+     "matched": 80,
+     "product_correct": 55,
+     "variant_correct": 80,
+     "fixed": 25,
+     "regressed": 0,
+     "fixedIds": [
+      "p04-text-001",
+      "p04-numb-001",
+      "p04-text-003",
+      "p04-numb-002",
+      "p04-text-004",
+      "p04-numb-003",
+      "p04-text-006",
+      "p04-numb-004",
+      "p04-text-007",
+      "p04-numb-005",
+      "p04-text-009",
+      "p04-numb-006",
+      "p04-text-010",
+      "p04-numb-007",
+      "p04-text-012",
+      "p04-numb-008",
+      "p04-text-013",
+      "p04-numb-009",
+      "p04-text-015",
+      "p04-numb-010",
+      "p04-text-016",
+      "p04-numb-011",
+      "p04-text-018",
+      "p04-numb-012",
+      "p04-chk-037"
+     ],
+     "regressedIds": []
+    },
+    "4": {
+     "matched": 50,
+     "product_correct": 43,
+     "variant_correct": 40,
+     "fixed": 2,
+     "regressed": 5,
+     "fixedIds": [
+      "p05-chk-015",
+      "p05-chk-019"
+     ],
+     "regressedIds": [
+      "p05-text-006",
+      "p05-text-007",
+      "p05-text-008",
+      "p05-text-009",
+      "p05-mult-004"
+     ]
+    },
+    "5": {
+     "matched": 26,
+     "product_correct": 21,
+     "variant_correct": 25,
+     "fixed": 4,
+     "regressed": 0,
+     "fixedIds": [
+      "p06-chk-005",
+      "p06-mult-001",
+      "p06-chk-013",
+      "p06-chk-015"
+     ],
+     "regressedIds": []
+    },
+    "6": {
+     "matched": 20,
+     "product_correct": 15,
+     "variant_correct": 16,
+     "fixed": 2,
+     "regressed": 1,
+     "fixedIds": [
+      "p07-chk-006",
+      "p07-mult-004"
+     ],
+     "regressedIds": [
+      "p07-text-003"
+     ]
+    },
+    "7": {
+     "matched": 4,
+     "product_correct": 4,
+     "variant_correct": 3,
+     "fixed": 0,
+     "regressed": 1,
+     "fixedIds": [],
+     "regressedIds": [
+      "p08-text-001"
+     ]
+    }
+   }
+  },
+  {
+   "name": "V5_plus_instruction",
+   "total": {
+    "matched": 365,
+    "product_correct": 272,
+    "variant_correct": 318,
+    "fixed": 59,
+    "regressed": 13,
+    "unresolved": 8
+   },
+   "pages": {
+    "0": {
+     "matched": 49,
+     "product_correct": 41,
+     "variant_correct": 45,
+     "fixed": 8,
+     "regressed": 4,
+     "fixedIds": [
+      "p01-chk-019",
+      "p01-chk-020",
+      "p01-chk-021",
+      "p01-chk-024",
+      "p01-chk-025",
+      "p01-chk-026",
+      "p01-chk-033",
+      "p01-chk-034"
+     ],
+     "regressedIds": [
+      "p01-text-002",
+      "p01-text-007",
+      "p01-date-002",
+      "p01-mult-005"
+     ]
+    },
+    "1": {
+     "matched": 85,
+     "product_correct": 51,
+     "variant_correct": 59,
+     "fixed": 10,
+     "regressed": 2,
+     "fixedIds": [
+      "p02-date-001",
+      "p02-chk-005",
+      "p02-chk-013",
+      "p02-chk-015",
+      "p02-chk-019",
+      "p02-chk-021",
+      "p02-chk-025",
+      "p02-chk-026",
+      "p02-chk-029",
+      "p02-chk-031"
+     ],
+     "regressedIds": [
+      "p02-mult-004",
+      "p02-mult-005"
+     ]
+    },
+    "2": {
+     "matched": 51,
+     "product_correct": 42,
+     "variant_correct": 50,
+     "fixed": 8,
+     "regressed": 0,
+     "fixedIds": [
+      "p03-chk-001",
+      "p03-chk-012",
+      "p03-chk-013",
+      "p03-chk-014",
+      "p03-chk-015",
+      "p03-chk-019",
+      "p03-chk-023",
+      "p03-chk-036"
+     ],
+     "regressedIds": []
+    },
+    "3": {
+     "matched": 80,
+     "product_correct": 55,
+     "variant_correct": 80,
+     "fixed": 25,
+     "regressed": 0,
+     "fixedIds": [
+      "p04-text-001",
+      "p04-numb-001",
+      "p04-text-003",
+      "p04-numb-002",
+      "p04-text-004",
+      "p04-numb-003",
+      "p04-text-006",
+      "p04-numb-004",
+      "p04-text-007",
+      "p04-numb-005",
+      "p04-text-009",
+      "p04-numb-006",
+      "p04-text-010",
+      "p04-numb-007",
+      "p04-text-012",
+      "p04-numb-008",
+      "p04-text-013",
+      "p04-numb-009",
+      "p04-text-015",
+      "p04-numb-010",
+      "p04-text-016",
+      "p04-numb-011",
+      "p04-text-018",
+      "p04-numb-012",
+      "p04-chk-037"
+     ],
+     "regressedIds": []
+    },
+    "4": {
+     "matched": 50,
+     "product_correct": 43,
+     "variant_correct": 40,
+     "fixed": 2,
+     "regressed": 5,
+     "fixedIds": [
+      "p05-chk-015",
+      "p05-chk-019"
+     ],
+     "regressedIds": [
+      "p05-text-006",
+      "p05-text-007",
+      "p05-text-008",
+      "p05-text-009",
+      "p05-mult-004"
+     ]
+    },
+    "5": {
+     "matched": 26,
+     "product_correct": 21,
+     "variant_correct": 25,
+     "fixed": 4,
+     "regressed": 0,
+     "fixedIds": [
+      "p06-chk-005",
+      "p06-mult-001",
+      "p06-chk-013",
+      "p06-chk-015"
+     ],
+     "regressedIds": []
+    },
+    "6": {
+     "matched": 20,
+     "product_correct": 15,
+     "variant_correct": 16,
+     "fixed": 2,
+     "regressed": 1,
+     "fixedIds": [
+      "p07-chk-006",
+      "p07-mult-004"
+     ],
+     "regressedIds": [
+      "p07-text-003"
+     ]
+    },
+    "7": {
+     "matched": 4,
+     "product_correct": 4,
+     "variant_correct": 3,
+     "fixed": 0,
+     "regressed": 1,
+     "fixedIds": [],
+     "regressedIds": [
+      "p08-text-001"
+     ]
+    }
+   }
+  },
+  {
+   "name": "V6_plus_option_hygiene",
+   "total": {
+    "matched": 365,
+    "product_correct": 272,
+    "variant_correct": 318,
+    "fixed": 59,
+    "regressed": 13,
+    "unresolved": 8
+   },
+   "pages": {
+    "0": {
+     "matched": 49,
+     "product_correct": 41,
+     "variant_correct": 45,
+     "fixed": 8,
+     "regressed": 4,
+     "fixedIds": [
+      "p01-chk-019",
+      "p01-chk-020",
+      "p01-chk-021",
+      "p01-chk-024",
+      "p01-chk-025",
+      "p01-chk-026",
+      "p01-chk-033",
+      "p01-chk-034"
+     ],
+     "regressedIds": [
+      "p01-text-002",
+      "p01-text-007",
+      "p01-date-002",
+      "p01-mult-005"
+     ]
+    },
+    "1": {
+     "matched": 85,
+     "product_correct": 51,
+     "variant_correct": 59,
+     "fixed": 10,
+     "regressed": 2,
+     "fixedIds": [
+      "p02-date-001",
+      "p02-chk-005",
+      "p02-chk-013",
+      "p02-chk-015",
+      "p02-chk-019",
+      "p02-chk-021",
+      "p02-chk-025",
+      "p02-chk-026",
+      "p02-chk-029",
+      "p02-chk-031"
+     ],
+     "regressedIds": [
+      "p02-mult-004",
+      "p02-mult-005"
+     ]
+    },
+    "2": {
+     "matched": 51,
+     "product_correct": 42,
+     "variant_correct": 50,
+     "fixed": 8,
+     "regressed": 0,
+     "fixedIds": [
+      "p03-chk-001",
+      "p03-chk-012",
+      "p03-chk-013",
+      "p03-chk-014",
+      "p03-chk-015",
+      "p03-chk-019",
+      "p03-chk-023",
+      "p03-chk-036"
+     ],
+     "regressedIds": []
+    },
+    "3": {
+     "matched": 80,
+     "product_correct": 55,
+     "variant_correct": 80,
+     "fixed": 25,
+     "regressed": 0,
+     "fixedIds": [
+      "p04-text-001",
+      "p04-numb-001",
+      "p04-text-003",
+      "p04-numb-002",
+      "p04-text-004",
+      "p04-numb-003",
+      "p04-text-006",
+      "p04-numb-004",
+      "p04-text-007",
+      "p04-numb-005",
+      "p04-text-009",
+      "p04-numb-006",
+      "p04-text-010",
+      "p04-numb-007",
+      "p04-text-012",
+      "p04-numb-008",
+      "p04-text-013",
+      "p04-numb-009",
+      "p04-text-015",
+      "p04-numb-010",
+      "p04-text-016",
+      "p04-numb-011",
+      "p04-text-018",
+      "p04-numb-012",
+      "p04-chk-037"
+     ],
+     "regressedIds": []
+    },
+    "4": {
+     "matched": 50,
+     "product_correct": 43,
+     "variant_correct": 40,
+     "fixed": 2,
+     "regressed": 5,
+     "fixedIds": [
+      "p05-chk-015",
+      "p05-chk-019"
+     ],
+     "regressedIds": [
+      "p05-text-006",
+      "p05-text-007",
+      "p05-text-008",
+      "p05-text-009",
+      "p05-mult-004"
+     ]
+    },
+    "5": {
+     "matched": 26,
+     "product_correct": 21,
+     "variant_correct": 25,
+     "fixed": 4,
+     "regressed": 0,
+     "fixedIds": [
+      "p06-chk-005",
+      "p06-mult-001",
+      "p06-chk-013",
+      "p06-chk-015"
+     ],
+     "regressedIds": []
+    },
+    "6": {
+     "matched": 20,
+     "product_correct": 15,
+     "variant_correct": 16,
+     "fixed": 2,
+     "regressed": 1,
+     "fixedIds": [
+      "p07-chk-006",
+      "p07-mult-004"
+     ],
+     "regressedIds": [
+      "p07-text-003"
+     ]
+    },
+    "7": {
+     "matched": 4,
+     "product_correct": 4,
+     "variant_correct": 3,
+     "fixed": 0,
+     "regressed": 1,
+     "fixedIds": [],
+     "regressedIds": [
+      "p08-text-001"
+     ]
+    }
+   }
+  }
+ ],
+ "detectionPotential": {
+  "prototype": "recognition_optimizer.geometry.raster detect_document_fields on the same 200 dpi fixture render; gate: table_cell blank-band ratio >= 0.55, multiline >= 0.50",
+  "missingClusterFields": 16,
+  "byCause": {
+   "prototype_found": 2,
+   "weak_geometry": 11,
+   "no_prototype": 3
+  },
+  "rows": [
+   {
+    "id": "p06-numb-002",
+    "page": 5,
+    "type": "number",
+    "gt": "Die Miete / das Nutzungsentgelt / der Mietwert beträgt einschließlich der Nebenkosten monatlich (sog. \"Warmmiete\")",
+    "bestIoU": 0.521,
+    "surface": "table_cell",
+    "cellHeightRatio": 0.807,
+    "gatePass": true,
+    "cause": "prototype_found",
+    "prototype": {
+     "x": 471.24,
+     "y": 259.56,
+     "w": 74.16,
+     "h": 46.8,
+     "kind": "text"
+    }
+   },
+   {
+    "id": "p06-numb-003",
+    "page": 5,
+    "type": "number",
+    "gt": "Kosten für Heizung und Warmwasser",
+    "bestIoU": 0.332,
+    "surface": "table_cell",
+    "cellHeightRatio": 0.412,
+    "gatePass": false,
+    "cause": "weak_geometry",
+    "prototype": {
+     "x": 450.0,
+     "y": 345.6,
+     "w": 95.4,
+     "h": 7.56,
+     "kind": "text"
+    }
+   },
+   {
+    "id": "p06-numb-004",
+    "page": 5,
+    "type": "number",
+    "gt": "Kosten der eigenständig gewerblichen Lieferung von Wärme und Warmwasser",
+    "bestIoU": 0.332,
+    "surface": "table_cell",
+    "cellHeightRatio": 0.412,
+    "gatePass": false,
+    "cause": "weak_geometry",
+    "prototype": {
+     "x": 450.0,
+     "y": 365.4,
+     "w": 95.4,
+     "h": 7.56,
+     "kind": "text"
+    }
+   },
+   {
+    "id": "p06-numb-005",
+    "page": 5,
+    "type": "number",
+    "gt": "Kosten der Haushaltsenergie (Strom-/Gasverbrauch für Haushaltsgeräte/Beleuchtung)",
+    "bestIoU": 0.375,
+    "surface": "table_cell",
+    "cellHeightRatio": 0.464,
+    "gatePass": false,
+    "cause": "weak_geometry",
+    "prototype": {
+     "x": 450.0,
+     "y": 385.2,
+     "w": 95.4,
+     "h": 9.36,
+     "kind": "text"
+    }
+   },
+   {
+    "id": "p06-numb-006",
+    "page": 5,
+    "type": "number",
+    "gt": "Garage/Stellplatz/Carport",
+    "bestIoU": 0.379,
+    "surface": "table_cell",
+    "cellHeightRatio": 0.464,
+    "gatePass": false,
+    "cause": "weak_geometry",
+    "prototype": {
+     "x": 450.0,
+     "y": 406.44,
+     "w": 95.4,
+     "h": 9.36,
+     "kind": "text"
+    }
+   },
+   {
+    "id": "p06-text-001",
+    "page": 5,
+    "type": "text",
+    "gt": "sonstige Kosten (z. B. Servicepauschale):",
+    "bestIoU": 0.0,
+    "surface": null,
+    "cellHeightRatio": null,
+    "gatePass": null,
+    "cause": "no_prototype",
+    "prototype": null
+   },
+   {
+    "id": "p06-numb-007",
+    "page": 5,
+    "type": "number",
+    "gt": "sonstige Kosten (z. B. Servicepauschale):",
+    "bestIoU": 0.332,
+    "surface": "table_cell",
+    "cellHeightRatio": 0.407,
+    "gatePass": false,
+    "cause": "weak_geometry",
+    "prototype": {
+     "x": 450.0,
+     "y": 428.4,
+     "w": 95.4,
+     "h": 7.92,
+     "kind": "text"
+    }
+   },
+   {
+    "id": "p06-numb-009",
+    "page": 5,
+    "type": "number",
+    "gt": "ausschließlich beruflich oder gewerblich genutzt",
+    "bestIoU": 0.294,
+    "surface": "table_cell",
+    "cellHeightRatio": 0.373,
+    "gatePass": false,
+    "cause": "weak_geometry",
+    "prototype": {
+     "x": 490.68,
+     "y": 557.64,
+     "w": 52.92,
+     "h": 6.84,
+     "kind": "text"
+    }
+   },
+   {
+    "id": "p06-numb-010",
+    "page": 5,
+    "type": "number",
+    "gt": "anderen Personen entgeltlich (bitte Untermietvertrag vorlegen) oder unentgeltlich überlassen",
+    "bestIoU": 0.283,
+    "surface": "table_cell",
+    "cellHeightRatio": 0.357,
+    "gatePass": false,
+    "cause": "weak_geometry",
+    "prototype": {
+     "x": 490.68,
+     "y": 578.88,
+     "w": 52.92,
+     "h": 7.2,
+     "kind": "text"
+    }
+   },
+   {
+    "id": "p06-numb-011",
+    "page": 5,
+    "type": "number",
+    "gt": "von anderen Personen entgeltlich (bitte Vertrag vorlegen) oder unentgeltlich mitbewohnt",
+    "bestIoU": 0.291,
+    "surface": "table_cell",
+    "cellHeightRatio": 0.364,
+    "gatePass": false,
+    "cause": "weak_geometry",
+    "prototype": {
+     "x": 490.68,
+     "y": 600.12,
+     "w": 52.92,
+     "h": 7.2,
+     "kind": "text"
+    }
+   },
+   {
+    "id": "p06-text-003",
+    "page": 5,
+    "type": "number",
+    "gt": "Wie hoch ist das monatliche Entgelt, das Sie für die Untervermietung oder das Mitbewohnen erhalten?",
+    "bestIoU": 0.521,
+    "surface": "table_cell",
+    "cellHeightRatio": 0.639,
+    "gatePass": true,
+    "cause": "prototype_found",
+    "prototype": {
+     "x": 469.44,
+     "y": 617.76,
+     "w": 74.16,
+     "h": 16.56,
+     "kind": "text"
+    }
+   },
+   {
+    "id": "p06-numb-012",
+    "page": 5,
+    "type": "number",
+    "gt": "Kosten für Heizung und Warmwasser",
+    "bestIoU": 0.456,
+    "surface": "table_cell",
+    "cellHeightRatio": 0.552,
+    "gatePass": true,
+    "cause": "weak_geometry",
+    "prototype": {
+     "x": 469.44,
+     "y": 666.72,
+     "w": 74.16,
+     "h": 11.52,
+     "kind": "text"
+    }
+   },
+   {
+    "id": "p06-numb-013",
+    "page": 5,
+    "type": "number",
+    "gt": "Kosten für Haushaltsenergie (Strom-/Gasverbrauch für Haushaltsgeräte/Beleuchtung)",
+    "bestIoU": 0.424,
+    "surface": "table_cell",
+    "cellHeightRatio": 0.519,
+    "gatePass": false,
+    "cause": "weak_geometry",
+    "prototype": {
+     "x": 469.44,
+     "y": 688.68,
+     "w": 74.16,
+     "h": 10.08,
+     "kind": "text"
+    }
+   },
+   {
+    "id": "p06-numb-014",
+    "page": 5,
+    "type": "number",
+    "gt": "Garage/Stellplatz/Carport",
+    "bestIoU": 0.457,
+    "surface": "table_cell",
+    "cellHeightRatio": 0.561,
+    "gatePass": true,
+    "cause": "weak_geometry",
+    "prototype": {
+     "x": 469.44,
+     "y": 709.2,
+     "w": 74.16,
+     "h": 11.52,
+     "kind": "text"
+    }
+   },
+   {
+    "id": "p08-text-002",
+    "page": 7,
+    "type": "text",
+    "gt": "Ort, Datum",
+    "bestIoU": 0.0,
+    "surface": null,
+    "cellHeightRatio": null,
+    "gatePass": null,
+    "cause": "no_prototype",
+    "prototype": null
+   },
+   {
+    "id": "p08-text-003",
+    "page": 7,
+    "type": "text",
+    "gt": "Ort, Datum",
+    "bestIoU": 0.0,
+    "surface": null,
+    "cellHeightRatio": null,
+    "gatePass": null,
+    "cause": "no_prototype",
+    "prototype": null
+   }
+  ]
+ },
+ "fixPlan": [
+  {
+   "priority": 1,
+   "rule": "caption-stack completion (H1: bracket-hyphen, long compound tail, unit line)",
+   "fields": [
+    "p04-numb-001",
+    "p04-numb-002",
+    "p04-numb-003",
+    "p04-numb-004",
+    "p04-numb-005",
+    "p04-numb-006",
+    "p04-numb-007",
+    "p04-numb-008",
+    "p04-numb-009",
+    "p04-numb-010",
+    "p04-numb-011",
+    "p04-numb-012"
+   ],
+   "measured": {
+    "fixed": 12,
+    "regressions": 0,
+    "scope": "page 4 amount column",
+    "variant": "V1_header_stack"
+   },
+   "guard": "unit join only for a pure unit line; single-word tail must be all lowercase/alphabetic"
+  },
+  {
+   "priority": 2,
+   "rule": "guidance-list header region + abbreviation heading + header ownership (H2+H3)",
+   "fields": [
+    "p04-text-001",
+    "p04-text-003",
+    "p04-text-004",
+    "p04-text-006",
+    "p04-text-007",
+    "p04-text-009",
+    "p04-text-010",
+    "p04-text-012",
+    "p04-text-013",
+    "p04-text-015",
+    "p04-text-016",
+    "p04-text-018"
+   ],
+   "measured": {
+    "fixed": 12,
+    "regressions": 0,
+    "scope": "page 4 income-type column",
+    "note": "8 fixed by H2 alone; 12 with H3 ownership"
+   },
+   "guard": "ownership only inside ruled table columns"
+  },
+  {
+   "priority": 3,
+   "rule": "OCR option-line hygiene (H5)",
+   "fields": [
+    "p06-chk-005",
+    "p06-chk-013",
+    "p06-chk-015",
+    "p06-mult-001"
+   ],
+   "measured": {
+    "fixed": 4,
+    "regressions": 0,
+    "scope": "page 6 wrong labels",
+    "basis": "clean PDF text baseline vs product OCR labels"
+   }
+  },
+  {
+   "priority": 4,
+   "rule": "option-pair ownership (H6)",
+   "fields": [
+    "p04-chk-037"
+   ],
+   "measured": {
+    "fixed": 1,
+    "regressions": 0,
+    "scope": "page 4 checkbox row"
+   }
+  },
+  {
+   "priority": 5,
+   "rule": "prototype recovery of reachable cells",
+   "fields": [
+    "p06-numb-002",
+    "p06-text-003"
+   ],
+   "measured": {
+    "recovered": 2,
+    "scope": "page 6 missing fields",
+    "condition": "prototype IoU 0.52, gate pass"
+   }
+  },
+  {
+   "priority": 6,
+   "rule": "narrow value-cell band split",
+   "fields": [
+    "p06-numb-003",
+    "p06-numb-004",
+    "p06-numb-005",
+    "p06-numb-006",
+    "p06-numb-007",
+    "p06-numb-009",
+    "p06-numb-010",
+    "p06-numb-011",
+    "p06-numb-012",
+    "p06-numb-013",
+    "p06-numb-014",
+    "p06-text-001"
+   ],
+   "measured": {
+    "recovered": 0,
+    "scope": "page 6 missing fields",
+    "prototypeIoU": "0.28-0.46",
+    "blankBandRatio": "0.36-0.56 vs gate 0.55"
+   }
+  },
+  {
+   "priority": 7,
+   "rule": "wide-row shared caption",
+   "fields": [
+    "p06-numb-001"
+   ],
+   "measured": {
+    "fixed": 0,
+    "scope": "page 6 wrong label",
+    "note": "needs a same-row far-left caption relation; the current model has no admissible candidate"
+   }
+  },
+  {
+   "priority": 8,
+   "rule": "signing-block split and type (page 8)",
+   "fields": [
+    "p08-text-002",
+    "p08-text-003",
+    "p08-text-001"
+   ],
+   "measured": {
+    "recovered": 0,
+    "typeFix": 1,
+    "scope": "page 8",
+    "note": "oversized multiline suggestion spans caption + Ort/Datum + writing line; prototype finds no candidate; p08-text-001 is a date/text type mismatch with a correct label"
+   }
+  }
+ ],
+ "graphModule": {
+  "used": false,
+  "reason": "the errors are column/row caption ownership and detection gates; no cross-field inference beyond the existing capacitated assignment is justified"
+ },
+ "risks": [
+  "Do not port the lab solver wholesale: V4 regresses 13 fields against the product, including p08-text-001 (Ort, Datum) -> None on page 8.",
+  "H3 ownership must be restricted to ruled table columns; without that guard it can override legitimate same-column captions.",
+  "H1 rule (a) needs the all-lowercase/all-alphabetic guard; without it p06-chk-011 (Garage/Stellplatz/Carport) regresses.",
+  "Detection recoveries are lab-only; the product detector/filter gates are unchanged."
+ ],
+ "commands": [
+  "runtime: run-tscn02hu/tmp/venv311-fex09c/bin/python (rapidfuzz, numpy, scipy, opencv)",
+  "variants: reports/fex-de/2026-12-07-cluster-page68-lab.py <run.json> <field-gt-v3.json> <Wohngeldantrag.pdf> <out.json>",
+  "detection: reports/fex-de/2026-12-07-cluster-page68-detect.py <run.json> <field-gt-v3.json> <Wohngeldantrag.pdf> <out.json> <raster_dir>"
+ ]
+}
