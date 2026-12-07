@@ -1,0 +1,492 @@
+{
+ "schemaVersion": 1,
+ "task": "label-combine",
+ "source": "reports/fex-de/2026-12-07-label-combine-lab.py",
+ "thresholds": {
+  "ruleC": {
+   "levenshtein": "<= max(2, 12% of longer normalised string)",
+   "leadingGlyph": "strip one leading alphanumeric then compare",
+   "nearestLinePt": 25,
+   "checkboxNearestPt": 5,
+   "optionWords": 8,
+   "optionTextPt": 90,
+   "captionStackLines": 2
+  },
+  "ruleB": {
+   "minDomainFields": 3,
+   "xBandTolerancePt": 2.0,
+   "rowPitchPt": [
+    3,
+    45
+   ],
+   "headerWidthMaxPageFraction": 0.4,
+   "bandOverlapMin": 0.55,
+   "maxHeaderGapPt": 400
+  },
+  "ruleD": {
+   "precedence": [
+    "checkbox",
+    "signature",
+    "existing_date",
+    "date_head",
+    "measurement_amount",
+    "unit_context",
+    "free_text",
+    "text"
+   ],
+   "strongGate": 0.05
+  }
+ },
+ "ruleC": {
+  "cases": [
+   {
+    "id": "C1-leading-glyph-inflection",
+    "fn": "ocr_variant",
+    "input": [
+     "UStudent/in oder Auszubildender",
+     "Student/in oder Auszubildende/r"
+    ],
+    "expect": true
+   },
+   {
+    "id": "C1-leading-glyph-J",
+    "fn": "ocr_variant",
+    "input": [
+     "Jaus sonstigen Gründen nicht erwerbstäig",
+     "aus sonstigen Gründen nicht erwerbstätig"
+    ],
+    "expect": true
+   },
+   {
+    "id": "C1-abbreviation-dots",
+    "fn": "ocr_variant",
+    "input": [
+     "kA.",
+     "k.A."
+    ],
+    "expect": true
+   },
+   {
+    "id": "C1-merged-option",
+    "fn": "ocr_variant",
+    "input": [
+     "Dia",
+     "ja"
+    ],
+    "expect": true
+   },
+   {
+    "id": "C1-roman-numeral",
+    "fn": "ocr_variant",
+    "input": [
+     "Ausbildungsgeld (SGB II)",
+     "Ausbildungsgeld (SGB III)"
+    ],
+    "expect": true
+   },
+   {
+    "id": "C1-doubled-paren",
+    "fn": "ocr_variant",
+    "input": [
+     "von anderen Personen entgeltlich (bitte Vertrag vorlegen)) oder unentgeltlich mitbewohnt",
+     "von anderen Personen entgeltlich (bitte Vertrag vorlegen) oder unentgeltlich mitbewohnt"
+    ],
+    "expect": true
+   },
+   {
+    "id": "C1-red-foreign-caption",
+    "fn": "ocr_variant",
+    "input": [
+     "Geschlecht",
+     "k.A."
+    ],
+    "expect": false
+   },
+   {
+    "id": "C1-red-unit",
+    "fn": "ocr_variant",
+    "input": [
+     "(Falls Sie in Untermiete wohnen, geben Sie bitte nur die Quadratmeter der Räume an.)",
+     "m 2"
+    ],
+    "expect": false
+   },
+   {
+    "id": "C5-short-option-question-red",
+    "fn": "short_option",
+    "input": [
+     "2 Haben Sie in den letzten zwölf Monaten bereits Wohngeld beantragt oder erhalten?"
+    ],
+    "expect": false
+   },
+   {
+    "id": "C5-short-option-fragment-red",
+    "fn": "short_option",
+    "input": [
+     "Leistungen der Kinder- und Jugend-"
+    ],
+    "expect": false
+   },
+   {
+    "id": "C5-short-option-ja",
+    "fn": "short_option",
+    "input": [
+     "ja"
+    ],
+    "expect": true
+   }
+  ]
+ },
+ "ruleB": {
+  "cases": [
+   {
+    "id": "B1-unit-stack",
+    "lines": [
+     "Höhe der (Brutto-)",
+     "Einnahmen bzw.",
+     "- in Euro -"
+    ],
+    "boxes": [
+     [
+      100,
+      100,
+      220,
+      120
+     ],
+     [
+      100,
+      130,
+      220,
+      150
+     ],
+     [
+      100,
+      160,
+      220,
+      180
+     ]
+    ],
+    "pageWidth": 595.32,
+    "expect": "unit_stack"
+   },
+   {
+    "id": "B2-abbreviation-heading",
+    "lines": [
+     "Art der Einnahmen, z. B."
+    ],
+    "boxes": [
+     [
+      100,
+      100,
+      220,
+      120
+     ],
+     [
+      100,
+      130,
+      220,
+      150
+     ],
+     [
+      100,
+      160,
+      220,
+      180
+     ]
+    ],
+    "pageWidth": 595.32,
+    "expect": "abbr_guidance"
+   },
+   {
+    "id": "B-red-two-cells",
+    "lines": [
+     "Höhe der (Brutto-)",
+     "- in Euro -"
+    ],
+    "boxes": [
+     [
+      100,
+      100,
+      220,
+      120
+     ],
+     [
+      100,
+      130,
+      220,
+      150
+     ]
+    ],
+    "pageWidth": 595.32,
+    "expect": null
+   },
+   {
+    "id": "B-red-misaligned",
+    "lines": [
+     "Höhe der (Brutto-)",
+     "- in Euro -"
+    ],
+    "boxes": [
+     [
+      100,
+      100,
+      220,
+      120
+     ],
+     [
+      130,
+      130,
+      250,
+      150
+     ],
+     [
+      100,
+      160,
+      220,
+      180
+     ]
+    ],
+    "pageWidth": 595.32,
+    "expect": null
+   },
+   {
+    "id": "B-red-pitch",
+    "lines": [
+     "Höhe der (Brutto-)",
+     "- in Euro -"
+    ],
+    "boxes": [
+     [
+      100,
+      100,
+      220,
+      120
+     ],
+     [
+      100,
+      130,
+      220,
+      150
+     ],
+     [
+      100,
+      200,
+      220,
+      220
+     ]
+    ],
+    "pageWidth": 595.32,
+    "expect": null
+   },
+   {
+    "id": "B-red-option-token",
+    "lines": [
+     "k.A."
+    ],
+    "boxes": [
+     [
+      100,
+      100,
+      220,
+      120
+     ],
+     [
+      100,
+      130,
+      220,
+      150
+     ],
+     [
+      100,
+      160,
+      220,
+      180
+     ]
+    ],
+    "pageWidth": 595.32,
+    "expect": null
+   },
+   {
+    "id": "B-red-section-wide",
+    "lines": [
+     "Einnahmen/Einkünfte"
+    ],
+    "boxes": [
+     [
+      50,
+      100,
+      520,
+      120
+     ],
+     [
+      50,
+      130,
+      520,
+      150
+     ],
+     [
+      50,
+      160,
+      520,
+      180
+     ]
+    ],
+    "pageWidth": 595.32,
+    "expect": null
+   }
+  ]
+ },
+ "ruleD": {
+  "cases": [
+   {
+    "id": "D-measurement",
+    "label": "Gesamtfläche des Wohnraums",
+    "productType": "number",
+    "expect": "number"
+   },
+   {
+    "id": "D-quantity",
+    "label": "Schwerbehinderung (Grad der Behinderung)",
+    "productType": "text",
+    "expect": "number"
+   },
+   {
+    "id": "D-role-blocks-date",
+    "label": "Name, Vorname, Geburtsdatum",
+    "productType": "text",
+    "expect": "text"
+   },
+   {
+    "id": "D-place-blocks-date",
+    "label": "Ort, Datum",
+    "productType": "text",
+    "expect": "text"
+   },
+   {
+    "id": "D-date-question",
+    "label": "Ab wann?",
+    "productType": "text",
+    "expect": "date"
+   },
+   {
+    "id": "D-signature",
+    "label": "Unterschrift",
+    "productType": "multiline",
+    "expect": "signature"
+   },
+   {
+    "id": "D-checkbox",
+    "label": "ja",
+    "productType": "checkbox",
+    "expect": "checkbox"
+   },
+   {
+    "id": "D-never-demote-date",
+    "label": "Name, Vorname, Geburtsdatum",
+    "productType": "date",
+    "expect": "date"
+   },
+   {
+    "id": "D-plain-text",
+    "label": "Wohngeldnummer (bitte eintragen soweit bekannt):",
+    "productType": "text",
+    "expect": "text"
+   },
+   {
+    "id": "D-red-garage",
+    "label": "Garage/Stellplatz/Carport",
+    "productType": "text",
+    "expect": "text"
+   },
+   {
+    "id": "D-red-followup",
+    "label": "Wenn ja, welche Transferleistung?",
+    "productType": "text",
+    "expect": "multiline"
+   }
+  ]
+ },
+ "guards": {
+  "cases": [
+   {
+    "id": "G-C-matched-not-repaired",
+    "kind": "ruleC_status",
+    "status": "matched",
+    "label": "ja",
+    "expect": false
+   },
+   {
+    "id": "G-C-mismatched-repaired",
+    "kind": "ruleC_status",
+    "status": "mismatched",
+    "label": "Dia",
+    "expect": true
+   }
+  ]
+ },
+ "pinnedRun": {
+  "baseline": {
+   "gtCorrect": 272,
+   "gtDenominator": 365,
+   "qualificationMatched": 316,
+   "qualificationLabeled": 359
+  },
+  "rules": {
+   "A_sibling_strict": {
+    "gtCorrect": 279,
+    "gtFixes": 7,
+    "gtLosses": 0,
+    "qualificationRegressions": 0
+   },
+   "A_sibling_semantic": {
+    "gtCorrect": 282,
+    "gtFixes": 10,
+    "gtLosses": 0,
+    "qualificationRegressions": 3
+   },
+   "B_table_strict": {
+    "gtCorrect": 285,
+    "gtFixes": 13,
+    "gtLosses": 0,
+    "qualificationRegressions": 0
+   },
+   "B_table_full": {
+    "gtCorrect": 296,
+    "gtFixes": 24,
+    "gtLosses": 0,
+    "qualificationRegressions": 11
+   },
+   "C_clean_text": {
+    "gtCorrect": 288,
+    "gtFixes": 16,
+    "gtLosses": 0,
+    "qualificationRegressions": 0
+   }
+  },
+  "combinedStrict": {
+   "gtCorrect": 306,
+   "gtFixes": 34,
+   "gtLosses": 0,
+   "qualificationMatched": 334,
+   "qualificationLabeled": 362,
+   "qualificationRegressions": 0,
+   "typeCorrect": 356,
+   "typeHarms": 1,
+   "strongMismatches": 6,
+   "strong": 161
+  },
+  "combinedSemantic": {
+   "gtCorrect": 309,
+   "gtFixes": 37,
+   "gtLosses": 0,
+   "qualificationMatched": 331,
+   "qualificationLabeled": 362,
+   "qualificationRegressions": 3,
+   "typeCorrect": 356,
+   "typeHarms": 1,
+   "strongMismatches": 3,
+   "strong": 158
+  },
+  "ruleBAdditionsMinDomain": 3
+ }
+}
