@@ -48,7 +48,7 @@ final class LabelObservation {
     required this.ocrConfidence,
     Iterable<LabelWord> words = const <LabelWord>[],
   }) : rawText = text,
-       text = normalizeLabelText(text),
+       text = normalizeOcrLabelHygiene(normalizeLabelText(text)),
        words = List<LabelWord>.unmodifiable(words) {
     if (!ocrConfidence.isFinite || ocrConfidence < 0 || ocrConfidence > 1) {
       throw ArgumentError('label confidence must be finite and within 0 ... 1');
@@ -181,10 +181,79 @@ String normalizeLabelText(String rawText) {
     return rawText;
   }
   if (_isKnownOptionPrefix(remainder) ||
-      (spacing.isNotEmpty && _isPlausibleMixedCaseLabel(remainder))) {
+      _isControlledOptionVariant(remainder) ||
+      (spacing.isNotEmpty &&
+          (_isPlausibleMixedCaseLabel(remainder) ||
+              _isLowercaseWord(remainder))) ||
+      (spacing.isEmpty && _isDelimitedMixedCaseLabel(remainder))) {
     return remainder;
   }
   return rawText;
+}
+
+/// Controlled option variants (`ia`, `ija`, `jja`) that the typing stage maps
+/// to `ja`; a leading checkbox glyph before one of them is still field ink.
+bool _isControlledOptionVariant(String value) {
+  return RegExp(
+    r'^(ia|ija|jja|i ja|j a)$',
+    caseSensitive: false,
+  ).hasMatch(value.trim());
+}
+
+bool _isLowercaseWord(String value) {
+  final String text = value.trimLeft();
+  if (text.length < 3 || !RegExp(r'^[a-zäöüß]').hasMatch(text)) {
+    return false;
+  }
+  return !_isProtected(text);
+}
+
+/// Whether a fused glyph is followed by a mixed-case label with a delimiter
+/// in its first token (`Student/in`, `sonstige(r)`), not an acronym such as
+/// `IBAN-Nummer` or a normal word such as `Datum`.
+bool _isDelimitedMixedCaseLabel(String value) {
+  final String text = value.trim();
+  if (!RegExp(r'^[A-ZÄÖÜ]').hasMatch(text) ||
+      !RegExp(r'[a-zäöüß]').hasMatch(text)) {
+    return false;
+  }
+  final String first = text.split(RegExp(r'\s+')).first;
+  if (!RegExp(r'[/()]').hasMatch(first)) {
+    return false;
+  }
+  return !_isProtected(text);
+}
+
+/// General OCR label hygiene on top of [normalizeLabelText].
+///
+/// It repairs option-word and punctuation forms that the fused-glyph pass
+/// cannot see: the closed `k.A.` spelling, a fused `D`/`I` before `ia`
+/// (`Dia`, `Ija`), an option word merged after question punctuation
+/// (`vereinbart?ja`), and duplicated closing parentheses from an OCR merge.
+/// It never guesses a different option and never changes internal words.
+String normalizeOcrLabelHygiene(String text) {
+  String value = text.trim();
+  if (value.isEmpty) {
+    return value;
+  }
+  if (RegExp(r'^k\.?\s*a\.?$', caseSensitive: false).hasMatch(value)) {
+    return 'k.A.';
+  }
+  final RegExpMatch? merged = RegExp(
+    r'[?;:,]\s*(ja|nein)$',
+    caseSensitive: false,
+  ).firstMatch(value);
+  if (merged != null && value.length > merged.group(0)!.length) {
+    value = merged.group(1)!;
+  }
+  // An OCR merge can leave more closing than opening parentheses. Remove only
+  // the surplus so a balanced pair stays untouched.
+  final int open = value.split('(').length - 1;
+  final int close = value.split(')').length - 1;
+  if (close > open) {
+    value = value.replaceAll('))', ')');
+  }
+  return value;
 }
 
 /// Removes one printed checkbox glyph fused to the front of an option word.

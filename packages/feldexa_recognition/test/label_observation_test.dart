@@ -101,6 +101,54 @@ void main() {
     }
   });
 
+  group('general OCR label hygiene', () {
+    const Map<String, String> cases = <String, String>{
+      'UStudent/in oder Auszubildender': 'Student/in oder Auszubildender',
+      'Jaus sonstigen Gründen nicht erwerbstäig':
+          'aus sonstigen Gründen nicht erwerbstäig',
+      'O sonstige(r) Nutzungsberechtigte(r)':
+          'sonstige(r) Nutzungsberechtigte(r)',
+      'D ausschließlich beruflich oder gewerblich genutzt':
+          'ausschließlich beruflich oder gewerblich genutzt',
+      'kA.': 'k.A.',
+      'kA': 'k.A.',
+      'Dia': 'ia',
+      'Ija': 'ja',
+      'Jja': 'ja',
+      'vereinbart?ja': 'ja',
+      'von anderen Personen entgeltlich (bitte Vertrag vorlegen)) oder '
+              'unentgeltlich mitbewohnt':
+          'von anderen Personen entgeltlich (bitte Vertrag vorlegen) oder '
+          'unentgeltlich mitbewohnt',
+    };
+    for (final MapEntry<String, String> entry in cases.entries) {
+      test('${entry.key} -> ${entry.value}', () {
+        expect(_observation(entry.key).text, entry.value);
+      });
+    }
+
+    for (final String text in <String>[
+      'Datum',
+      'Umsatz',
+      'IBAN-Nummer',
+      'Ort',
+      'Der',
+      'Die',
+      'In',
+      'O 5',
+      'Oben',
+      'Oder',
+      'Unterkunft',
+      'Jahr',
+      'ia',
+      'ija',
+    ]) {
+      test('keeps $text', () {
+        expect(_observation(text).text, text);
+      });
+    }
+  });
+
   test('the observation keeps the raw OCR spelling beside the clean label', () {
     final LabelObservation observation = _observation('O ja');
     expect(observation.rawText, 'O ja');
