@@ -1,0 +1,560 @@
+{
+  "metricsSchemaVersion": 1,
+  "suiteId": "t403-wohngeld-print-v3-full",
+  "gt": {
+    "schemaVersion": 1,
+    "suiteId": "t403-wohngeld-print-v3-full",
+    "document": {
+      "family": "wohngeld",
+      "split": "validation",
+      "sourceSha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463",
+      "fixtureSha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463",
+      "note": "T403 independent print-edition reference v1.2.0; no product labels or geometry"
+    },
+    "provenance": {
+      "kind": "vector",
+      "note": "fixture text layer and vector geometry; sibling-edition AcroForm used only as field-inventory seed"
+    },
+    "pageCount": 8,
+    "fieldCount": 388,
+    "labelRequiredCount": 388,
+    "verification": {
+      "verified": 388,
+      "unverified": 0
+    },
+    "adaptedFrom": null
+  },
+  "predictions": {
+    "count": 371,
+    "labeled": 359,
+    "pages": 8
+  },
+  "matching": {
+    "iouThreshold": 0.5,
+    "gtFields": 388,
+    "predictions": 371,
+    "matchedPairs": 365,
+    "unmatchedGt": 23,
+    "unmatchedPredictions": 6,
+    "duplicateAssociations": {
+      "gtFieldsWithMultiplePredictions": 0,
+      "predictionsMatchingMultipleFields": 0,
+      "gtMultiplicity": [],
+      "predictionMultiplicity": []
+    }
+  },
+  "labels": {
+    "accuracy": {
+      "value": 0.7452054794520548,
+      "numerator": 272,
+      "denominator": 365
+    },
+    "coverage": {
+      "value": 0.9671232876712329,
+      "numerator": 353,
+      "denominator": 365
+    },
+    "endToEndRecall": {
+      "value": 0.7010309278350515,
+      "numerator": 272,
+      "denominator": 388
+    },
+    "precision": {
+      "value": 0.7576601671309192,
+      "numerator": 272,
+      "denominator": 359
+    },
+    "f1": 0.7282463186077643,
+    "exactMatch": {
+      "value": 0.7648725212464589,
+      "numerator": 270,
+      "denominator": 353
+    },
+    "normalizedMatch": {
+      "value": 0.7705382436260623,
+      "numerator": 272,
+      "denominator": 353
+    },
+    "ambiguousClaims": {
+      "count": 38,
+      "groups": [
+        {
+          "pageIndex": 0,
+          "rowGroup": "auto:p0:g3",
+          "label": "erhoehung der",
+          "fieldIds": [
+            "p01-chk-003",
+            "p01-chk-005"
+          ]
+        },
+        {
+          "pageIndex": 0,
+          "rowGroup": "auto:p0:g36",
+          "label": "2 haben sie in den letzten zwoelf monaten bereits wohngeld beantragt oder erhalten",
+          "fieldIds": [
+            "p01-chk-025",
+            "p01-chk-026"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g127",
+          "label": "name vorname geburtsdatum",
+          "fieldIds": [
+            "p02-text-037",
+            "p02-text-038"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g129",
+          "label": "name vorname anschrift",
+          "fieldIds": [
+            "p02-mult-004",
+            "p02-mult-005"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g131",
+          "label": "anderer eltern pflegeelternteil",
+          "fieldIds": [
+            "p02-text-039",
+            "p02-text-040"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g131",
+          "label": "antragsteller in",
+          "fieldIds": [
+            "p02-numb-001",
+            "p02-numb-002"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g61",
+          "label": "geburtsdatum geburtsort",
+          "fieldIds": [
+            "p02-date-002",
+            "p02-text-012"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g72",
+          "label": "divers",
+          "fieldIds": [
+            "p02-text-017",
+            "p02-chk-012"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g72",
+          "label": "geburtsdatum geburtsort",
+          "fieldIds": [
+            "p02-date-003",
+            "p02-text-018"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g83",
+          "label": "divers",
+          "fieldIds": [
+            "p02-text-019",
+            "p02-chk-016"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g83",
+          "label": "geburtsdatum geburtsort",
+          "fieldIds": [
+            "p02-date-004",
+            "p02-text-024"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g94",
+          "label": "divers",
+          "fieldIds": [
+            "p02-text-029",
+            "p02-chk-020"
+          ]
+        },
+        {
+          "pageIndex": 3,
+          "rowGroup": "auto:p3:g186",
+          "label": "ja",
+          "fieldIds": [
+            "p04-chk-001",
+            "p04-chk-002",
+            "p04-chk-003"
+          ]
+        },
+        {
+          "pageIndex": 3,
+          "rowGroup": "auto:p3:g191",
+          "label": "nein",
+          "fieldIds": [
+            "p04-chk-004",
+            "p04-chk-005",
+            "p04-chk-006"
+          ]
+        },
+        {
+          "pageIndex": 3,
+          "rowGroup": "auto:p3:g197",
+          "label": "ja",
+          "fieldIds": [
+            "p04-chk-007",
+            "p04-chk-008",
+            "p04-chk-009"
+          ]
+        },
+        {
+          "pageIndex": 3,
+          "rowGroup": "auto:p3:g202",
+          "label": "nein",
+          "fieldIds": [
+            "p04-chk-010",
+            "p04-chk-011",
+            "p04-chk-012"
+          ]
+        },
+        {
+          "pageIndex": 3,
+          "rowGroup": "auto:p3:g208",
+          "label": "ja",
+          "fieldIds": [
+            "p04-chk-013",
+            "p04-chk-014",
+            "p04-chk-015"
+          ]
+        },
+        {
+          "pageIndex": 3,
+          "rowGroup": "auto:p3:g213",
+          "label": "nein",
+          "fieldIds": [
+            "p04-chk-016",
+            "p04-chk-017",
+            "p04-chk-018"
+          ]
+        },
+        {
+          "pageIndex": 3,
+          "rowGroup": "auto:p3:g219",
+          "label": "ja",
+          "fieldIds": [
+            "p04-chk-019",
+            "p04-chk-020",
+            "p04-chk-021"
+          ]
+        },
+        {
+          "pageIndex": 3,
+          "rowGroup": "auto:p3:g224",
+          "label": "nein",
+          "fieldIds": [
+            "p04-chk-022",
+            "p04-chk-023",
+            "p04-chk-024"
+          ]
+        },
+        {
+          "pageIndex": 3,
+          "rowGroup": "auto:p3:g230",
+          "label": "ja",
+          "fieldIds": [
+            "p04-chk-025",
+            "p04-chk-026",
+            "p04-chk-027"
+          ]
+        },
+        {
+          "pageIndex": 3,
+          "rowGroup": "auto:p3:g235",
+          "label": "nein",
+          "fieldIds": [
+            "p04-chk-028",
+            "p04-chk-029",
+            "p04-chk-030"
+          ]
+        },
+        {
+          "pageIndex": 3,
+          "rowGroup": "auto:p3:g241",
+          "label": "ja",
+          "fieldIds": [
+            "p04-chk-031",
+            "p04-chk-032",
+            "p04-chk-033"
+          ]
+        },
+        {
+          "pageIndex": 3,
+          "rowGroup": "auto:p3:g246",
+          "label": "nein",
+          "fieldIds": [
+            "p04-chk-034",
+            "p04-chk-035",
+            "p04-chk-036"
+          ]
+        },
+        {
+          "pageIndex": 3,
+          "rowGroup": "auto:p3:g252",
+          "label": "nein",
+          "fieldIds": [
+            "p04-chk-037",
+            "p04-chk-038"
+          ]
+        },
+        {
+          "pageIndex": 6,
+          "rowGroup": "auto:p6:g369",
+          "label": "d fuer einen anderen wohnraum bitte anschrift angeben",
+          "fieldIds": [
+            "p07-mult-002",
+            "p07-chk-006"
+          ]
+        }
+      ]
+    }
+  },
+  "detection": {
+    "iouThreshold": 0.5,
+    "typeAgnostic": {
+      "tp": 365,
+      "fp": 6,
+      "fn": 23,
+      "precision": {
+        "value": 0.9838274932614556,
+        "numerator": 365,
+        "denominator": 371
+      },
+      "recall": {
+        "value": 0.9407216494845361,
+        "numerator": 365,
+        "denominator": 388
+      },
+      "f1": 0.9617918313570487
+    },
+    "sameType": {
+      "tp": 285,
+      "fp": 86,
+      "fn": 103,
+      "precision": {
+        "value": 0.7681940700808625,
+        "numerator": 285,
+        "denominator": 371
+      },
+      "recall": {
+        "value": 0.7345360824742269,
+        "numerator": 285,
+        "denominator": 388
+      },
+      "f1": 0.7509881422924901
+    }
+  },
+  "geometry": {
+    "matchedPairs": 365,
+    "iou": {
+      "samples": 365,
+      "mean": 0.8561825348752115,
+      "median": 0.8499101838078578
+    },
+    "dx": {
+      "samples": 365,
+      "mean": 0.34721917808219827,
+      "median": 0.11499999999999488
+    },
+    "dy": {
+      "samples": 365,
+      "mean": 0.5499726027397256,
+      "median": 0.12749999999999773
+    },
+    "cornerDistance": {
+      "samples": 365,
+      "mean": 1.853696316940141,
+      "median": 0.7033135858206955
+    },
+    "widthDeviation": {
+      "samples": 365,
+      "mean": 1.5925205479452054,
+      "median": 0.7599999999999909
+    },
+    "heightDeviation": {
+      "samples": 365,
+      "mean": 1.3920547945205501,
+      "median": 0.7599999999999909
+    }
+  },
+  "types": {
+    "matchedPairs": 365,
+    "correct": 285,
+    "accuracy": {
+      "value": 0.7808219178082192,
+      "numerator": 285,
+      "denominator": 365
+    },
+    "confusionMatrix": [
+      {
+        "gtType": "text",
+        "predictedType": "text",
+        "count": 49
+      },
+      {
+        "gtType": "text",
+        "predictedType": "date",
+        "count": 6
+      },
+      {
+        "gtType": "text",
+        "predictedType": "multiline",
+        "count": 46
+      },
+      {
+        "gtType": "number",
+        "predictedType": "text",
+        "count": 9
+      },
+      {
+        "gtType": "number",
+        "predictedType": "number",
+        "count": 9
+      },
+      {
+        "gtType": "number",
+        "predictedType": "multiline",
+        "count": 9
+      },
+      {
+        "gtType": "date",
+        "predictedType": "text",
+        "count": 3
+      },
+      {
+        "gtType": "date",
+        "predictedType": "date",
+        "count": 11
+      },
+      {
+        "gtType": "checkbox",
+        "predictedType": "checkbox",
+        "count": 202
+      },
+      {
+        "gtType": "multiline",
+        "predictedType": "text",
+        "count": 5
+      },
+      {
+        "gtType": "multiline",
+        "predictedType": "date",
+        "count": 2
+      },
+      {
+        "gtType": "multiline",
+        "predictedType": "multiline",
+        "count": 11
+      },
+      {
+        "gtType": "signature",
+        "predictedType": "signature",
+        "count": 3
+      }
+    ]
+  },
+  "counts": {
+    "gtFields": 388,
+    "gtLabelRequired": 388,
+    "gtMissing": {
+      "count": 23,
+      "rate": {
+        "value": 0.059278350515463915,
+        "numerator": 23,
+        "denominator": 388
+      }
+    },
+    "gtMissingLabelRequired": {
+      "count": 23,
+      "rate": {
+        "value": 0.059278350515463915,
+        "numerator": 23,
+        "denominator": 388
+      }
+    },
+    "falsePredictions": {
+      "count": 6,
+      "rate": {
+        "value": 0.016172506738544475,
+        "numerator": 6,
+        "denominator": 371
+      }
+    },
+    "ambiguousLabelClaims": {
+      "count": 38,
+      "rate": {
+        "value": 0.10764872521246459,
+        "numerator": 38,
+        "denominator": 353
+      }
+    },
+    "fullyCorrect": {
+      "count": 225,
+      "denominator": 388,
+      "rate": {
+        "value": 0.5798969072164949,
+        "numerator": 225,
+        "denominator": 388
+      }
+    }
+  },
+  "ocr": {
+    "status": "RUN",
+    "missingInput": null,
+    "lines": {
+      "gt": 87,
+      "ocr": 70
+    },
+    "cer": {
+      "value": 0.012345679012345678,
+      "edits": 32,
+      "denominator": 2592
+    },
+    "wer": {
+      "value": 0.07536231884057971,
+      "edits": 26,
+      "denominator": 345
+    },
+    "pairing": {
+      "gtLines": 87,
+      "ocrLines": 70,
+      "matched": 62,
+      "split": 0,
+      "merged": 8,
+      "mixed": 0,
+      "gapGtLines": 6,
+      "extraOcrLines": 0
+    }
+  },
+  "transition": {
+    "status": "NOT_RUN",
+    "missingInput": "--baseline",
+    "baselinePredictions": null,
+    "baselineMatched": null,
+    "unmatched": {
+      "count": null,
+      "denominator": null
+    },
+    "universe": null,
+    "fields": [],
+    "cells": {}
+  }
+}

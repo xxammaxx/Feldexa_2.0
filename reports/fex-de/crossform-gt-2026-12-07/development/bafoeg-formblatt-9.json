@@ -1,0 +1,4547 @@
+{
+  "counts": {
+    "byPage": [
+      {
+        "fields": 29,
+        "pageIndex": 0,
+        "widgets": 29
+      },
+      {
+        "fields": 14,
+        "pageIndex": 1,
+        "widgets": 14
+      }
+    ],
+    "excluded": {
+      "calculation-helper": 0,
+      "hidden": 0,
+      "out-of-page": 0,
+      "pushbutton": 0,
+      "screen-only": 0,
+      "zero-size": 0
+    },
+    "labelAmbiguous": 5,
+    "labelAssigned": 42,
+    "labelRequired": 43,
+    "labelVerification": {
+      "ambiguous": 5,
+      "none": 1,
+      "text-confirmed": 37
+    },
+    "paperFieldCount": 43,
+    "types": {
+      "checkbox": 4,
+      "multiline": 9,
+      "radio": 12,
+      "text": 18
+    },
+    "verification": {
+      "unverified": 0,
+      "vector-only": 0,
+      "widget-rect+text-confirmed": 7,
+      "widget-rect+vector-confirmed": 36
+    },
+    "widgetCount": 43
+  },
+  "excludedWidgets": [],
+  "fields": [
+    {
+      "fieldName": "Förderungsnummer",
+      "group": "Förderungsnummer",
+      "id": "p01-text-001",
+      "label": "Förderungsnummer",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 4.11,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.58,
+            "widthPt": 52.68,
+            "xPt": 161.09,
+            "yPt": 30.6
+          },
+          "relation": "above",
+          "score": 0.89,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.58,
+                "widthPt": 52.68,
+                "xPt": 161.09,
+                "yPt": 30.6
+              },
+              "text": "Förderungsnummer"
+            }
+          ],
+          "text": "Förderungsnummer"
+        },
+        {
+          "distancePt": 11.5,
+          "lineIndex": 0,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 18.77,
+            "widthPt": 383.57,
+            "xPt": 56.69,
+            "yPt": 73.22
+          },
+          "relation": "below",
+          "score": 0.18,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 18.77,
+                "widthPt": 383.57,
+                "xPt": 56.69,
+                "yPt": 73.22
+              },
+              "text": "09 – Folgeantrag auf Ausbildungsförderung"
+            }
+          ],
+          "text": "09 – Folgeantrag auf Ausbildungsförderung"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 21.42,
+        "widthPt": 280.04,
+        "xPt": 156.72,
+        "yPt": 40.3
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Förderungsnummer",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "401 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.99,
+        "distancePt": 6.51,
+        "iou": 0.62,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 33.79,
+          "widthPt": 280.4,
+          "xPt": 156.73,
+          "yPt": 27.61
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Name",
+      "group": "Name",
+      "id": "p01-text-002",
+      "label": "Name",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 16.0,
+            "xPt": 60.38,
+            "yPt": 337.08
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 16.0,
+                "xPt": 60.38,
+                "yPt": 337.08
+              },
+              "text": "Name"
+            }
+          ],
+          "text": "Name"
+        },
+        {
+          "distancePt": 19.82,
+          "lineIndex": 7,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.15,
+            "widthPt": 166.86,
+            "xPt": 56.69,
+            "yPt": 312.06
+          },
+          "relation": "group-header",
+          "score": 0.43,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.15,
+                "widthPt": 166.86,
+                "xPt": 56.69,
+                "yPt": 312.06
+              },
+              "text": "ANGABEN ZU MEINER PERSON"
+            }
+          ],
+          "text": "ANGABEN ZU MEINER PERSON"
+        },
+        {
+          "distancePt": 63.75,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 37.52,
+            "widthPt": 382.06,
+            "xPt": 56.69,
+            "yPt": 238.77
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 382.05,
+                "xPt": 56.69,
+                "yPt": 238.77
+              },
+              "text": "Sie sind nach § 60 Erstes Buch Sozialgesetzbuch (SGB I) verpflichtet, alle Tatsachen anzugeben, die für die"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 382.06,
+                "xPt": 56.69,
+                "yPt": 258.77
+              },
+              "text": "Ihre Angaben sind gemäß den Vorschriften des Bundesausbildungsförderungsgesetzes (BAföG) für die"
+            },
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 150.77,
+                "xPt": 56.69,
+                "yPt": 268.84
+              },
+              "text": "Entscheidung über den Antrag notwendig."
+            }
+          ],
+          "text": "Sie sind nach § 60 Erstes Buch Sozialgesetzbuch (SGB I) verpflichtet, alle Tatsachen anzugeben, die für die\nIhre Angaben sind gemäß den Vorschriften des Bundesausbildungsförderungsgesetzes (BAföG) für die\nEntscheidung über den Antrag notwendig."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 184.14,
+        "xPt": 56.89,
+        "yPt": 340.03
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Name",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "402 0 R",
+        "parentObject": "409 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 3.28,
+        "iou": 0.7,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 184.25,
+          "xPt": 56.69,
+          "yPt": 333.32
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Vorname",
+      "group": "Vorname",
+      "id": "p01-text-003",
+      "label": "Vorname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 24.01,
+            "xPt": 253.13,
+            "yPt": 337.08
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 24.01,
+                "xPt": 253.13,
+                "yPt": 337.08
+              },
+              "text": "Vorname"
+            }
+          ],
+          "text": "Vorname"
+        },
+        {
+          "distancePt": 50.04,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 382.05,
+            "xPt": 56.69,
+            "yPt": 282.49
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 382.05,
+                "xPt": 56.69,
+                "yPt": 282.49
+              },
+              "text": "Hinweise zu Ihren datenschutzrechtlichen Informationsrechten nach Art. 13 Datenschutz-Grundverordnung"
+            }
+          ],
+          "text": "Hinweise zu Ihren datenschutzrechtlichen Informationsrechten nach Art. 13 Datenschutz-Grundverordnung"
+        },
+        {
+          "distancePt": 40.04,
+          "lineIndex": 31,
+          "overlap": 0.72,
+          "rect": {
+            "heightPt": 17.5,
+            "widthPt": 382.05,
+            "xPt": 56.69,
+            "yPt": 282.49
+          },
+          "relation": "group-header",
+          "score": 0.23,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 382.05,
+                "xPt": 56.69,
+                "yPt": 282.49
+              },
+              "text": "Hinweise zu Ihren datenschutzrechtlichen Informationsrechten nach Art. 13 Datenschutz-Grundverordnung"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 328.16,
+                "xPt": 56.69,
+                "yPt": 292.48
+              },
+              "text": "(DSGVO) erhalten Sie beim Amt für Ausbildungsförderung oder unter www.bafög.de/hinweis."
+            }
+          ],
+          "text": "Hinweise zu Ihren datenschutzrechtlichen Informationsrechten nach Art. 13 Datenschutz-Grundverordnung\n(DSGVO) erhalten Sie beim Amt für Ausbildungsförderung oder unter www.bafög.de/hinweis."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 186.69,
+        "xPt": 249.71,
+        "yPt": 340.03
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Vorname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "403 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 3.28,
+        "iou": 0.7,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 187.09,
+          "xPt": 249.45,
+          "yPt": 333.32
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Geburtsdatum",
+      "group": "Geburtsdatum",
+      "id": "p01-text-004",
+      "label": "Geburtsdatum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 38.02,
+            "xPt": 60.38,
+            "yPt": 365.36
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 38.02,
+                "xPt": 60.38,
+                "yPt": 365.36
+              },
+              "text": "Geburtsdatum"
+            }
+          ],
+          "text": "Geburtsdatum"
+        },
+        {
+          "distancePt": 27.68,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 16.0,
+            "xPt": 60.38,
+            "yPt": 337.08
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 16.0,
+                "xPt": 60.38,
+                "yPt": 337.08
+              },
+              "text": "Name"
+            }
+          ],
+          "text": "Name"
+        },
+        {
+          "distancePt": 48.92,
+          "lineIndex": 7,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.15,
+            "widthPt": 166.86,
+            "xPt": 56.69,
+            "yPt": 312.06
+          },
+          "relation": "group-header",
+          "score": 0.28,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.15,
+                "widthPt": 166.86,
+                "xPt": 56.69,
+                "yPt": 312.06
+              },
+              "text": "ANGABEN ZU MEINER PERSON"
+            }
+          ],
+          "text": "ANGABEN ZU MEINER PERSON"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 90.8,
+        "xPt": 56.89,
+        "yPt": 369.13
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Geburtsdatum",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "404 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.96,
+        "distancePt": 4.03,
+        "iou": 0.65,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 90.71,
+          "xPt": 56.69,
+          "yPt": 361.67
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Geburtsort",
+      "group": "Geburtsort",
+      "id": "p01-text-005",
+      "label": "Geburtsort",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.35,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 28.34,
+            "xPt": 253.13,
+            "yPt": 365.36
+          },
+          "relation": "group-header",
+          "score": 0.69,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 28.34,
+                "xPt": 253.13,
+                "yPt": 365.36
+              },
+              "text": "Geburtsort"
+            }
+          ],
+          "text": "Geburtsort"
+        },
+        {
+          "distancePt": 28.7,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 24.01,
+            "xPt": 253.13,
+            "yPt": 337.08
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 24.01,
+                "xPt": 253.13,
+                "yPt": 337.08
+              },
+              "text": "Vorname"
+            }
+          ],
+          "text": "Vorname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 186.69,
+        "xPt": 249.71,
+        "yPt": 370.15
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Geburtsort",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "405 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.9,
+        "distancePt": 5.05,
+        "iou": 0.58,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 187.09,
+          "xPt": 249.45,
+          "yPt": 361.67
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Telefon",
+      "group": "Telefon",
+      "id": "p01-text-006",
+      "label": "Telefon",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.15,
+          "lineIndex": 9,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 19.34,
+            "xPt": 60.38,
+            "yPt": 394.31
+          },
+          "relation": "group-header",
+          "score": 0.66,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 19.34,
+                "xPt": 60.38,
+                "yPt": 394.31
+              },
+              "text": "Telefon"
+            }
+          ],
+          "text": "Telefon"
+        },
+        {
+          "distancePt": 80.69,
+          "lineIndex": 7,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.15,
+            "widthPt": 166.86,
+            "xPt": 56.69,
+            "yPt": 312.06
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.15,
+                "widthPt": 166.86,
+                "xPt": 56.69,
+                "yPt": 312.06
+              },
+              "text": "ANGABEN ZU MEINER PERSON"
+            }
+          ],
+          "text": "ANGABEN ZU MEINER PERSON"
+        },
+        {
+          "distancePt": 100.91,
+          "lineIndex": 31,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 17.5,
+            "widthPt": 382.05,
+            "xPt": 56.69,
+            "yPt": 282.49
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 382.05,
+                "xPt": 56.69,
+                "yPt": 282.49
+              },
+              "text": "Hinweise zu Ihren datenschutzrechtlichen Informationsrechten nach Art. 13 Datenschutz-Grundverordnung"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 328.16,
+                "xPt": 56.69,
+                "yPt": 292.48
+              },
+              "text": "(DSGVO) erhalten Sie beim Amt für Ausbildungsförderung oder unter www.bafög.de/hinweis."
+            }
+          ],
+          "text": "Hinweise zu Ihren datenschutzrechtlichen Informationsrechten nach Art. 13 Datenschutz-Grundverordnung\n(DSGVO) erhalten Sie beim Amt für Ausbildungsförderung oder unter www.bafög.de/hinweis."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 12.21,
+        "widthPt": 379.85,
+        "xPt": 56.89,
+        "yPt": 400.9
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Telefon",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "406 0 R",
+        "parentObject": "520 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.97,
+        "distancePt": 5.65,
+        "iou": 0.51,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 379.85,
+          "xPt": 56.69,
+          "yPt": 390.02
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "E-Mail",
+      "group": "E-Mail",
+      "id": "p01-text-007",
+      "label": "E-Mail",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.31,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 17.0,
+            "xPt": 60.38,
+            "yPt": 422.17
+          },
+          "relation": "group-header",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 17.0,
+                "xPt": 60.38,
+                "yPt": 422.17
+              },
+              "text": "E-Mail"
+            }
+          ],
+          "text": "E-Mail"
+        },
+        {
+          "distancePt": 60.04,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 38.02,
+            "xPt": 60.38,
+            "yPt": 365.36
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 38.02,
+                "xPt": 60.38,
+                "yPt": 365.36
+              },
+              "text": "Geburtsdatum"
+            }
+          ],
+          "text": "Geburtsdatum"
+        },
+        {
+          "distancePt": 60.04,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 28.34,
+            "xPt": 253.13,
+            "yPt": 365.36
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 28.34,
+                "xPt": 253.13,
+                "yPt": 365.36
+              },
+              "text": "Geburtsort"
+            }
+          ],
+          "text": "Geburtsort"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 12.21,
+        "widthPt": 379.85,
+        "xPt": 56.89,
+        "yPt": 429.84
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "E-Mail",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "415 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Ausbildungsstätte",
+      "group": "Ausbildungsstätte",
+      "id": "p01-text-008",
+      "label": "Ausbildungsstätte und Ausbildungsort",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 40,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.58,
+            "widthPt": 101.73,
+            "xPt": 60.38,
+            "yPt": 495.95
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.58,
+                "widthPt": 101.73,
+                "xPt": 60.38,
+                "yPt": 495.95
+              },
+              "text": "Ausbildungsstätte und Ausbildungsort"
+            }
+          ],
+          "text": "Ausbildungsstätte und Ausbildungsort"
+        },
+        {
+          "distancePt": 13.89,
+          "lineIndex": 41,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 213.46,
+            "xPt": 56.69,
+            "yPt": 478.04
+          },
+          "relation": "group-header",
+          "score": 0.49,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 213.46,
+                "xPt": 56.69,
+                "yPt": 478.04
+              },
+              "text": "Ich beantrage Ausbildungsförderung für den Besuch der/des"
+            }
+          ],
+          "text": "Ich beantrage Ausbildungsförderung für den Besuch der/des"
+        },
+        {
+          "distancePt": 72.91,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 17.0,
+            "xPt": 60.38,
+            "yPt": 422.17
+          },
+          "relation": "group-header",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 17.0,
+                "xPt": 60.38,
+                "yPt": 422.17
+              },
+              "text": "E-Mail"
+            }
+          ],
+          "text": "E-Mail"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 379.51,
+        "xPt": 56.66,
+        "yPt": 499.44
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Ausbildungsstätte",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "416 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.98,
+        "distancePt": 3.8,
+        "iou": 0.67,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 379.85,
+          "xPt": 56.69,
+          "yPt": 492.21
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Klasse/Fachrichtung",
+      "group": "Klasse/Fachrichtung",
+      "id": "p01-text-009",
+      "label": "Klasse/Fachrichtung",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 39,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 54.35,
+            "xPt": 60.38,
+            "yPt": 524.25
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 54.35,
+                "xPt": 60.38,
+                "yPt": 524.25
+              },
+              "text": "Klasse/Fachrichtung"
+            }
+          ],
+          "text": "Klasse/Fachrichtung"
+        },
+        {
+          "distancePt": 63.76,
+          "lineIndex": 38,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.14,
+            "widthPt": 71.51,
+            "xPt": 56.69,
+            "yPt": 456.07
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.14,
+                "widthPt": 71.51,
+                "xPt": 56.69,
+                "yPt": 456.07
+              },
+              "text": "AUSBILDUNG"
+            }
+          ],
+          "text": "AUSBILDUNG"
+        },
+        {
+          "distancePt": 26.45,
+          "lineIndex": 40,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.58,
+            "widthPt": 101.73,
+            "xPt": 60.38,
+            "yPt": 495.95
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.58,
+                "widthPt": 101.73,
+                "xPt": 60.38,
+                "yPt": 495.95
+              },
+              "text": "Ausbildungsstätte und Ausbildungsort"
+            }
+          ],
+          "text": "Ausbildungsstätte und Ausbildungsort"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 184.14,
+        "xPt": 56.67,
+        "yPt": 527.98
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Klasse/Fachrichtung",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "417 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.97,
+        "distancePt": 3.99,
+        "iou": 0.66,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 184.25,
+          "xPt": 56.69,
+          "yPt": 520.56
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "angestrebter Abschluss",
+      "group": "angestrebter Abschluss",
+      "id": "p01-text-010",
+      "label": "angestrebter Abschluss",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 52,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.56,
+            "widthPt": 62.36,
+            "xPt": 253.13,
+            "yPt": 524.32
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.56,
+                "widthPt": 62.36,
+                "xPt": 253.13,
+                "yPt": 524.32
+              },
+              "text": "angestrebter Abschluss"
+            }
+          ],
+          "text": "angestrebter Abschluss"
+        },
+        {
+          "distancePt": 158.18,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 28.34,
+            "xPt": 253.13,
+            "yPt": 365.36
+          },
+          "relation": "group-header",
+          "score": 0.31,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 28.34,
+                "xPt": 253.13,
+                "yPt": 365.36
+              },
+              "text": "Geburtsort"
+            }
+          ],
+          "text": "Geburtsort"
+        },
+        {
+          "distancePt": 186.53,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 24.01,
+            "xPt": 253.13,
+            "yPt": 337.08
+          },
+          "relation": "group-header",
+          "score": 0.28,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 24.01,
+                "xPt": 253.13,
+                "yPt": 337.08
+              },
+              "text": "Vorname"
+            }
+          ],
+          "text": "Vorname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 184.8,
+        "xPt": 249.65,
+        "yPt": 527.98
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "angestrebter Abschluss",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "418 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.96,
+        "distancePt": 4.01,
+        "iou": 0.65,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 184.25,
+          "xPt": 249.45,
+          "yPt": 520.56
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "von",
+      "group": "von",
+      "id": "p01-text-011",
+      "label": "von",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 53,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 3.25,
+            "widthPt": 9.67,
+            "xPt": 253.13,
+            "yPt": 555.48
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 3.25,
+                "widthPt": 9.67,
+                "xPt": 253.13,
+                "yPt": 555.48
+              },
+              "text": "von"
+            }
+          ],
+          "text": "von"
+        },
+        {
+          "distancePt": 28.19,
+          "lineIndex": 52,
+          "overlap": 0.94,
+          "rect": {
+            "heightPt": 5.56,
+            "widthPt": 62.36,
+            "xPt": 253.13,
+            "yPt": 524.32
+          },
+          "relation": "group-header",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.56,
+                "widthPt": 62.36,
+                "xPt": 253.13,
+                "yPt": 524.32
+              },
+              "text": "angestrebter Abschluss"
+            }
+          ],
+          "text": "angestrebter Abschluss"
+        },
+        {
+          "distancePt": 188.27,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 28.34,
+            "xPt": 253.13,
+            "yPt": 365.36
+          },
+          "relation": "group-header",
+          "score": 0.28,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 28.34,
+                "xPt": 253.13,
+                "yPt": 365.36
+              },
+              "text": "Geburtsort"
+            }
+          ],
+          "text": "Geburtsort"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 59.21,
+        "xPt": 249.56,
+        "yPt": 558.07
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "von",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "419 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.96,
+        "distancePt": 4.03,
+        "iou": 0.65,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 59.53,
+          "xPt": 249.45,
+          "yPt": 550.61
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "bis",
+      "group": "bis",
+      "id": "p01-text-012",
+      "label": "bis",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 54,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 7.67,
+            "xPt": 327.54,
+            "yPt": 554.37
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 7.67,
+                "xPt": 327.54,
+                "yPt": 554.37
+              },
+              "text": "bis"
+            }
+          ],
+          "text": "bis"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 58.15,
+        "xPt": 324.05,
+        "yPt": 558.07
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "bis",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "420 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.95,
+        "distancePt": 4.04,
+        "iou": 0.65,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 57.83,
+          "xPt": 323.86,
+          "yPt": 550.61
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Vollzeitausbildung",
+      "group": "Vollzeitausbildung",
+      "id": "p01-radio-001",
+      "label": "ja",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 5.99,
+          "lineIndex": 43,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 6.22,
+            "xPt": 266.46,
+            "yPt": 580.9
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 6.22,
+                "xPt": 266.46,
+                "yPt": 580.9
+              },
+              "text": "ja"
+            }
+          ],
+          "text": "ja"
+        },
+        {
+          "distancePt": 19.02,
+          "lineIndex": 53,
+          "overlap": 0.76,
+          "rect": {
+            "heightPt": 3.25,
+            "widthPt": 9.67,
+            "xPt": 253.13,
+            "yPt": 555.48
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 3.25,
+                "widthPt": 9.67,
+                "xPt": 253.13,
+                "yPt": 555.48
+              },
+              "text": "von"
+            }
+          ],
+          "text": "von"
+        },
+        {
+          "distancePt": 47.87,
+          "lineIndex": 52,
+          "overlap": 0.65,
+          "rect": {
+            "heightPt": 5.56,
+            "widthPt": 62.36,
+            "xPt": 253.13,
+            "yPt": 524.32
+          },
+          "relation": "group-header",
+          "score": 0.18,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.56,
+                "widthPt": 62.36,
+                "xPt": 253.13,
+                "yPt": 524.32
+              },
+              "text": "angestrebter Abschluss"
+            }
+          ],
+          "text": "angestrebter Abschluss"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 249.13,
+        "yPt": 577.75
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Vollzeitausbildung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "703 0 R",
+        "parentObject": "704 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 249.13,
+          "yPt": 577.75
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Vollzeitausbildung",
+      "group": "Vollzeitausbildung",
+      "id": "p01-radio-002",
+      "label": "nein",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 5.74,
+          "lineIndex": 44,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 15.12,
+            "xPt": 306.14,
+            "yPt": 580.9
+          },
+          "relation": "right",
+          "score": 0.52,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 15.12,
+                "xPt": 306.14,
+                "yPt": 580.9
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        },
+        {
+          "distancePt": 47.87,
+          "lineIndex": 52,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.56,
+            "widthPt": 62.36,
+            "xPt": 253.13,
+            "yPt": 524.32
+          },
+          "relation": "group-header",
+          "score": 0.28,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.56,
+                "widthPt": 62.36,
+                "xPt": 253.13,
+                "yPt": 524.32
+              },
+              "text": "angestrebter Abschluss"
+            }
+          ],
+          "text": "angestrebter Abschluss"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 289.06,
+        "yPt": 577.75
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Vollzeitausbildung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "705 0 R",
+        "parentObject": "704 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 289.06,
+          "yPt": 577.75
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Wohnsitz geändert",
+      "group": "Wohnsitz geändert",
+      "id": "p01-radio-003",
+      "label": "nein",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 5.99,
+          "lineIndex": 56,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 15.12,
+            "xPt": 266.46,
+            "yPt": 622.56
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 15.12,
+                "xPt": 266.46,
+                "yPt": 622.56
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        },
+        {
+          "distancePt": 60.91,
+          "lineIndex": 53,
+          "overlap": 0.76,
+          "rect": {
+            "heightPt": 3.25,
+            "widthPt": 9.67,
+            "xPt": 253.13,
+            "yPt": 555.48
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 3.25,
+                "widthPt": 9.67,
+                "xPt": 253.13,
+                "yPt": 555.48
+              },
+              "text": "von"
+            }
+          ],
+          "text": "von"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 249.13,
+        "yPt": 619.64
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Wohnsitz geändert",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "696 0 R",
+        "parentObject": "697 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 249.13,
+          "yPt": 619.64
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Wohnsitz geändert",
+      "group": "Wohnsitz geändert",
+      "id": "p01-radio-004",
+      "label": "ja, er lautet jetzt",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 5.74,
+          "lineIndex": 57,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 56.47,
+            "xPt": 306.14,
+            "yPt": 622.56
+          },
+          "relation": "right",
+          "score": 0.52,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 56.47,
+                "xPt": 306.14,
+                "yPt": 622.56
+              },
+              "text": "ja, er lautet jetzt"
+            }
+          ],
+          "text": "ja, er lautet jetzt"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 289.06,
+        "yPt": 619.64
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Wohnsitz geändert",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "698 0 R",
+        "parentObject": "697 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 289.06,
+          "yPt": 619.64
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Anschrift geändert während Ausbildung",
+      "group": "Anschrift geändert während Ausbildung",
+      "id": "p01-radio-005",
+      "label": "nein",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 5.99,
+          "lineIndex": 60,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 15.12,
+            "xPt": 266.46,
+            "yPt": 643.56
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 15.12,
+                "xPt": 266.46,
+                "yPt": 643.56
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        },
+        {
+          "distancePt": 8.24,
+          "lineIndex": 58,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 184.2,
+            "xPt": 56.69,
+            "yPt": 642.75
+          },
+          "relation": "left",
+          "score": 0.47,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 184.2,
+                "xPt": 56.69,
+                "yPt": 642.75
+              },
+              "text": "Meine Anschrift während der Ausbildung hat sich"
+            }
+          ],
+          "text": "Meine Anschrift während der Ausbildung hat sich"
+        },
+        {
+          "distancePt": 81.77,
+          "lineIndex": 53,
+          "overlap": 0.76,
+          "rect": {
+            "heightPt": 3.25,
+            "widthPt": 9.67,
+            "xPt": 253.13,
+            "yPt": 555.48
+          },
+          "relation": "group-header",
+          "score": 0.3,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 3.25,
+                "widthPt": 9.67,
+                "xPt": 253.13,
+                "yPt": 555.48
+              },
+              "text": "von"
+            }
+          ],
+          "text": "von"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 249.13,
+        "yPt": 640.5
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Anschrift geändert während Ausbildung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "686 0 R",
+        "parentObject": "695 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 249.13,
+          "yPt": 640.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Anschrift geändert während Ausbildung",
+      "group": "Anschrift geändert während Ausbildung",
+      "id": "p01-radio-006",
+      "label": "ja, sie lautet jetzt",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 5.74,
+          "lineIndex": 61,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 59.58,
+            "xPt": 306.14,
+            "yPt": 643.56
+          },
+          "relation": "right",
+          "score": 0.52,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 59.58,
+                "xPt": 306.14,
+                "yPt": 643.56
+              },
+              "text": "ja, sie lautet jetzt"
+            }
+          ],
+          "text": "ja, sie lautet jetzt"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 289.06,
+        "yPt": 640.5
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Anschrift geändert während Ausbildung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "685 0 R",
+        "parentObject": "695 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 289.06,
+          "yPt": 640.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Wohnsitz Straße",
+      "group": "Wohnsitz Straße",
+      "id": "p01-text-013",
+      "label": "Straße",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 62,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 18.01,
+            "xPt": 60.38,
+            "yPt": 671.3
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 18.01,
+                "xPt": 60.38,
+                "yPt": 671.3
+              },
+              "text": "Straße"
+            }
+          ],
+          "text": "Straße"
+        },
+        {
+          "distancePt": 14.43,
+          "lineIndex": 59,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 31.58,
+            "xPt": 56.69,
+            "yPt": 652.42
+          },
+          "relation": "group-header",
+          "score": 0.48,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 31.58,
+                "xPt": 56.69,
+                "yPt": 652.42
+              },
+              "text": "geändert"
+            }
+          ],
+          "text": "geändert"
+        },
+        {
+          "distancePt": 44.54,
+          "lineIndex": 35,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 151.04,
+            "xPt": 56.69,
+            "yPt": 622.31
+          },
+          "relation": "above",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 151.04,
+                "xPt": 56.69,
+                "yPt": 622.31
+              },
+              "text": "Mein ständiger Wohnsitz hat sich geändert"
+            }
+          ],
+          "text": "Mein ständiger Wohnsitz hat sich geändert"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 205.2,
+        "xPt": 56.63,
+        "yPt": 674.29
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Wohnsitz Straße",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "427 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 3.25,
+        "iou": 0.7,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 205.51,
+          "xPt": 56.69,
+          "yPt": 667.62
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Wohnsitz Adresszusatz",
+      "group": "Wohnsitz Adresszusatz",
+      "id": "p01-text-014",
+      "label": "Adresszusatz",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 64,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 36.01,
+            "xPt": 322.58,
+            "yPt": 671.38
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 36.01,
+                "xPt": 322.58,
+                "yPt": 671.38
+              },
+              "text": "Adresszusatz"
+            }
+          ],
+          "text": "Adresszusatz"
+        },
+        {
+          "distancePt": 115.56,
+          "lineIndex": 54,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 7.67,
+            "xPt": 327.54,
+            "yPt": 554.37
+          },
+          "relation": "group-header",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 7.67,
+                "xPt": 327.54,
+                "yPt": 554.37
+              },
+              "text": "bis"
+            }
+          ],
+          "text": "bis"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 116.3,
+        "xPt": 319.14,
+        "yPt": 674.29
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Wohnsitz Adresszusatz",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "429 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 3.25,
+        "iou": 0.69,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 116.22,
+          "xPt": 318.9,
+          "yPt": 667.62
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Wohnsitz Hausnummer",
+      "group": "Wohnsitz Hausnummer",
+      "id": "p01-text-015",
+      "label": "Hausnummer",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 63,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 36.01,
+            "xPt": 265.89,
+            "yPt": 671.38
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 36.01,
+                "xPt": 265.89,
+                "yPt": 671.38
+              },
+              "text": "Hausnummer"
+            }
+          ],
+          "text": "Hausnummer"
+        },
+        {
+          "distancePt": 144.92,
+          "lineIndex": 52,
+          "overlap": 0.94,
+          "rect": {
+            "heightPt": 5.56,
+            "widthPt": 62.36,
+            "xPt": 253.13,
+            "yPt": 524.32
+          },
+          "relation": "group-header",
+          "score": 0.3,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.56,
+                "widthPt": 62.36,
+                "xPt": 253.13,
+                "yPt": 524.32
+              },
+              "text": "angestrebter Abschluss"
+            }
+          ],
+          "text": "angestrebter Abschluss"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.3,
+        "widthPt": 57.2,
+        "xPt": 261.62,
+        "yPt": 674.8
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Wohnsitz Hausnummer",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "428 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.99,
+        "distancePt": 3.51,
+        "iou": 0.67,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 56.7,
+          "xPt": 262.2,
+          "yPt": 667.62
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Wohnsitz Ort",
+      "group": "Wohnsitz Ort",
+      "id": "p01-text-016",
+      "label": "Ort",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 34,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 10.0,
+            "xPt": 151.34,
+            "yPt": 701.63
+          },
+          "relation": "above",
+          "score": 1.0,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 10.0,
+                "xPt": 151.34,
+                "yPt": 701.63
+              },
+              "text": "Ort"
+            }
+          ],
+          "text": "Ort"
+        },
+        {
+          "distancePt": 29.23,
+          "lineIndex": 64,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 36.01,
+            "xPt": 322.58,
+            "yPt": 671.38
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 36.01,
+                "xPt": 322.58,
+                "yPt": 671.38
+              },
+              "text": "Adresszusatz"
+            }
+          ],
+          "text": "Adresszusatz"
+        },
+        {
+          "distancePt": 29.23,
+          "lineIndex": 63,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 36.01,
+            "xPt": 265.89,
+            "yPt": 671.38
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 36.01,
+                "xPt": 265.89,
+                "yPt": 671.38
+              },
+              "text": "Hausnummer"
+            }
+          ],
+          "text": "Hausnummer"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 16.83,
+        "widthPt": 288.71,
+        "xPt": 147.71,
+        "yPt": 704.97
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Wohnsitz Ort",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "432 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.98,
+        "distancePt": 3.25,
+        "iou": 0.72,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 288.43,
+          "xPt": 147.65,
+          "yPt": 698.8
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Wohnsitz Land",
+      "group": "Wohnsitz Land",
+      "id": "p01-text-017",
+      "label": "Land",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 81,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 15.01,
+            "xPt": 60.38,
+            "yPt": 701.75
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 15.01,
+                "xPt": 60.38,
+                "yPt": 701.75
+              },
+              "text": "Land"
+            }
+          ],
+          "text": "Land"
+        },
+        {
+          "distancePt": 30.25,
+          "lineIndex": 62,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 18.01,
+            "xPt": 60.38,
+            "yPt": 671.3
+          },
+          "relation": "group-header",
+          "score": 0.36,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 18.01,
+                "xPt": 60.38,
+                "yPt": 671.3
+              },
+              "text": "Straße"
+            }
+          ],
+          "text": "Straße"
+        },
+        {
+          "distancePt": 46.13,
+          "lineIndex": 59,
+          "overlap": 0.99,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 31.58,
+            "xPt": 56.69,
+            "yPt": 652.42
+          },
+          "relation": "group-header",
+          "score": 0.28,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 31.58,
+                "xPt": 56.69,
+                "yPt": 652.42
+              },
+              "text": "geändert"
+            }
+          ],
+          "text": "geändert"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 33.67,
+        "xPt": 57.13,
+        "yPt": 705.99
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Wohnsitz Land",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "430 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Wohnsitz PLZ",
+      "group": "Wohnsitz PLZ",
+      "id": "p01-text-018",
+      "label": "Postleitzahl",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.06,
+          "lineIndex": 82,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 30.68,
+            "xPt": 94.43,
+            "yPt": 701.56
+          },
+          "relation": "above",
+          "score": 1.0,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 30.68,
+                "xPt": 94.43,
+                "yPt": 701.56
+              },
+              "text": "Postleitzahl"
+            }
+          ],
+          "text": "Postleitzahl"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 57.13,
+        "xPt": 90.29,
+        "yPt": 705.99
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Wohnsitz PLZ",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "431 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "häusliche Gemeinschaft",
+      "group": "häusliche Gemeinschaft",
+      "id": "p01-radio-007",
+      "label": "ja",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.95,
+          "lineIndex": 76,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 6.22,
+            "xPt": 349.51,
+            "yPt": 745.96
+          },
+          "relation": "right",
+          "score": 0.6,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 6.22,
+                "xPt": 349.51,
+                "yPt": 745.96
+              },
+              "text": "ja"
+            }
+          ],
+          "text": "ja"
+        },
+        {
+          "distancePt": 18.76,
+          "lineIndex": 72,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 258.77,
+            "xPt": 56.69,
+            "yPt": 746.86
+          },
+          "relation": "left",
+          "score": 0.28,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 258.77,
+                "xPt": 56.69,
+                "yPt": 746.86
+              },
+              "text": "beantrage, mit meinen Eltern/einem Elternteil in häuslicher Gemeinschaft"
+            }
+          ],
+          "text": "beantrage, mit meinen Eltern/einem Elternteil in häuslicher Gemeinschaft"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 334.22,
+        "yPt": 743.05
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "häusliche Gemeinschaft",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "678 0 R",
+        "parentObject": "684 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 334.22,
+          "yPt": 743.05
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "häusliche Gemeinschaft",
+      "group": "häusliche Gemeinschaft",
+      "id": "p01-radio-008",
+      "label": "nein",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.75,
+          "lineIndex": 78,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 15.12,
+            "xPt": 385.24,
+            "yPt": 745.96
+          },
+          "relation": "right",
+          "score": 0.61,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 15.12,
+                "xPt": 385.24,
+                "yPt": 745.96
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 370.15,
+        "yPt": 743.05
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "häusliche Gemeinschaft",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "679 0 R",
+        "parentObject": "684 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.33,
+          "xPt": 370.15,
+          "yPt": 743.05
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Wohnraum Eigentum",
+      "group": "Wohnraum Eigentum",
+      "id": "p01-radio-009",
+      "label": "ja",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.95,
+          "lineIndex": 77,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 6.22,
+            "xPt": 349.51,
+            "yPt": 768.26
+          },
+          "relation": "right",
+          "score": 0.6,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 6.22,
+                "xPt": 349.51,
+                "yPt": 768.26
+              },
+              "text": "ja"
+            }
+          ],
+          "text": "ja"
+        },
+        {
+          "distancePt": 16.04,
+          "lineIndex": 74,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 261.49,
+            "xPt": 56.69,
+            "yPt": 765.47
+          },
+          "relation": "left",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 261.49,
+                "xPt": 56.69,
+                "yPt": 765.47
+              },
+              "text": "Wenn nein: Mein Wohnraum steht im Eigentum/Miteigentum meiner  Eltern/"
+            }
+          ],
+          "text": "Wenn nein: Mein Wohnraum steht im Eigentum/Miteigentum meiner  Eltern/"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 334.22,
+        "yPt": 765.63
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Wohnraum Eigentum",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "604 0 R",
+        "parentObject": "634 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 334.22,
+          "yPt": 765.63
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Wohnraum Eigentum",
+      "group": "Wohnraum Eigentum",
+      "id": "p01-radio-010",
+      "label": "nein",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.75,
+          "lineIndex": 79,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 15.12,
+            "xPt": 385.24,
+            "yPt": 768.26
+          },
+          "relation": "right",
+          "score": 0.61,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 15.12,
+                "xPt": 385.24,
+                "yPt": 768.26
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 370.15,
+        "yPt": 765.63
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Wohnraum Eigentum",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "605 0 R",
+        "parentObject": "634 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.33,
+          "xPt": 370.15,
+          "yPt": 765.63
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Bescheid an geänderte Anschrift",
+      "group": "Bescheid an geänderte Anschrift",
+      "id": "p01-check-001",
+      "label": "Der Bescheid sowie sonstige Schreiben sollen an die geänderte Anschrift übermittelt werden.",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 3.03,
+          "lineIndex": 73,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 329.51,
+            "xPt": 70.87,
+            "yPt": 792.42
+          },
+          "relation": "right",
+          "score": 0.65,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 329.51,
+                "xPt": 70.87,
+                "yPt": 792.42
+              },
+              "text": "Der Bescheid sowie sonstige Schreiben sollen an die geänderte Anschrift übermittelt werden."
+            }
+          ],
+          "text": "Der Bescheid sowie sonstige Schreiben sollen an die geänderte Anschrift übermittelt werden."
+        },
+        {
+          "distancePt": 8.44,
+          "lineIndex": 75,
+          "overlap": 0.99,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 56.46,
+            "xPt": 56.69,
+            "yPt": 775.17
+          },
+          "relation": "above",
+          "score": 0.78,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 56.46,
+                "xPt": 56.69,
+                "yPt": 775.17
+              },
+              "text": "eines Elternteils"
+            }
+          ],
+          "text": "eines Elternteils"
+        },
+        {
+          "distancePt": 16.45,
+          "lineIndex": 74,
+          "overlap": 0.99,
+          "rect": {
+            "heightPt": 35.72,
+            "widthPt": 264.06,
+            "xPt": 56.69,
+            "yPt": 737.26
+          },
+          "relation": "above",
+          "score": 0.65,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 264.06,
+                "xPt": 56.69,
+                "yPt": 737.26
+              },
+              "text": "Ich wohne während der Ausbildung, für die ich hier Ausbildungsförderung"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 258.77,
+                "xPt": 56.69,
+                "yPt": 746.86
+              },
+              "text": "beantrage, mit meinen Eltern/einem Elternteil in häuslicher Gemeinschaft"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 261.49,
+                "xPt": 56.69,
+                "yPt": 765.47
+              },
+              "text": "Wenn nein: Mein Wohnraum steht im Eigentum/Miteigentum meiner  Eltern/"
+            }
+          ],
+          "text": "Ich wohne während der Ausbildung, für die ich hier Ausbildungsförderung\nbeantrage, mit meinen Eltern/einem Elternteil in häuslicher Gemeinschaft\nWenn nein: Mein Wohnraum steht im Eigentum/Miteigentum meiner  Eltern/"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 56.53,
+        "yPt": 789.43
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Bescheid an geänderte Anschrift",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "563 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.72,
+          "widthPt": 11.31,
+          "xPt": 56.53,
+          "yPt": 789.43
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "auszubildende Person",
+      "group": "auszubildende Person",
+      "id": "p02-text-001",
+      "label": "auszubildende Person",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 59.36,
+            "xPt": 61.09,
+            "yPt": 31.18
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 59.36,
+                "xPt": 61.09,
+                "yPt": 31.18
+              },
+              "text": "auszubildende Person"
+            }
+          ],
+          "text": "auszubildende Person"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 336.66,
+        "xPt": 56.62,
+        "yPt": 34.2
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "auszubildende Person",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "438 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.96,
+        "distancePt": 4.07,
+        "iou": 0.65,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 337.33,
+          "xPt": 56.69,
+          "yPt": 26.72
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Versicherung geändert",
+      "group": "Versicherung geändert",
+      "id": "p02-radio-001",
+      "label": "nein",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 4.13,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 15.12,
+            "xPt": 280.05,
+            "yPt": 88.68
+          },
+          "relation": "right",
+          "score": 0.59,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 15.12,
+                "xPt": 280.05,
+                "yPt": 88.68
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        },
+        {
+          "distancePt": 15.47,
+          "lineIndex": 1,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.14,
+            "widthPt": 301.31,
+            "xPt": 56.69,
+            "yPt": 62.36
+          },
+          "relation": "group-header",
+          "score": 0.47,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.14,
+                "widthPt": 301.31,
+                "xPt": 56.69,
+                "yPt": 62.36
+              },
+              "text": "ANGABEN ZUR KRANKEN- UND PFLEGEVERSICHERUNG"
+            }
+          ],
+          "text": "ANGABEN ZUR KRANKEN- UND PFLEGEVERSICHERUNG"
+        },
+        {
+          "distancePt": 11.6,
+          "lineIndex": 83,
+          "overlap": 0.64,
+          "rect": {
+            "heightPt": 7.99,
+            "widthPt": 77.69,
+            "xPt": 268.71,
+            "yPt": 108.92
+          },
+          "relation": "below",
+          "score": 0.12,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.99,
+                "widthPt": 77.69,
+                "xPt": 268.71,
+                "yPt": 108.92
+              },
+              "text": "Steueridentifikationsnummer"
+            }
+          ],
+          "text": "Steueridentifikationsnummer"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 264.58,
+        "yPt": 85.98
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Versicherung geändert",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "532 0 R",
+        "parentObject": "534 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 264.58,
+          "yPt": 85.98
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Versicherung geändert",
+      "group": "Versicherung geändert",
+      "id": "p02-radio-002",
+      "label": "ja, ich bin jetzt",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.1,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 52.91,
+            "xPt": 323.13,
+            "yPt": 88.68
+          },
+          "relation": "right",
+          "score": 0.65,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 52.91,
+                "xPt": 323.13,
+                "yPt": 88.68
+              },
+              "text": "ja, ich bin jetzt"
+            }
+          ],
+          "text": "ja, ich bin jetzt"
+        },
+        {
+          "distancePt": 15.47,
+          "lineIndex": 1,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.14,
+            "widthPt": 301.31,
+            "xPt": 56.69,
+            "yPt": 62.36
+          },
+          "relation": "group-header",
+          "score": 0.47,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.14,
+                "widthPt": 301.31,
+                "xPt": 56.69,
+                "yPt": 62.36
+              },
+              "text": "ANGABEN ZUR KRANKEN- UND PFLEGEVERSICHERUNG"
+            }
+          ],
+          "text": "ANGABEN ZUR KRANKEN- UND PFLEGEVERSICHERUNG"
+        },
+        {
+          "distancePt": 11.6,
+          "lineIndex": 83,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.99,
+            "widthPt": 77.69,
+            "xPt": 268.71,
+            "yPt": 108.92
+          },
+          "relation": "below",
+          "score": 0.18,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.99,
+                "widthPt": 77.69,
+                "xPt": 268.71,
+                "yPt": 108.92
+              },
+              "text": "Steueridentifikationsnummer"
+            }
+          ],
+          "text": "Steueridentifikationsnummer"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 308.69,
+        "yPt": 85.98
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Versicherung geändert",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "533 0 R",
+        "parentObject": "534 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 308.69,
+          "yPt": 85.98
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Versicherungsverhältnis",
+      "group": "Versicherungsverhältnis",
+      "id": "p02-text-002",
+      "label": "Versicherungsverhältnis",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.58,
+            "widthPt": 63.69,
+            "xPt": 60.38,
+            "yPt": 110.03
+          },
+          "relation": "above",
+          "score": 1.0,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.58,
+                "widthPt": 63.69,
+                "xPt": 60.38,
+                "yPt": 110.03
+              },
+              "text": "Versicherungsverhältnis"
+            }
+          ],
+          "text": "Versicherungsverhältnis"
+        },
+        {
+          "distancePt": 11.8,
+          "lineIndex": 3,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 17.11,
+            "widthPt": 186.47,
+            "xPt": 56.69,
+            "yPt": 84.33
+          },
+          "relation": "above",
+          "score": 0.73,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 186.47,
+                "xPt": 56.69,
+                "yPt": 84.33
+              },
+              "text": "Meine Kranken- und Pflegeversicherung hat sich"
+            },
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 167.18,
+                "xPt": 56.69,
+                "yPt": 93.99
+              },
+              "text": "seit dem letzten Bewilligungszeitraum geändert"
+            }
+          ],
+          "text": "Meine Kranken- und Pflegeversicherung hat sich\nseit dem letzten Bewilligungszeitraum geändert"
+        },
+        {
+          "distancePt": 21.4,
+          "lineIndex": 2,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 186.47,
+            "xPt": 56.69,
+            "yPt": 84.33
+          },
+          "relation": "above",
+          "score": 0.6,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 186.47,
+                "xPt": 56.69,
+                "yPt": 84.33
+              },
+              "text": "Meine Kranken- und Pflegeversicherung hat sich"
+            }
+          ],
+          "text": "Meine Kranken- und Pflegeversicherung hat sich"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 199.45,
+        "xPt": 56.8,
+        "yPt": 113.24
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Versicherungsverhältnis",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "441 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 3.51,
+        "iou": 0.69,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 200.13,
+          "xPt": 56.69,
+          "yPt": 106.3
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Steueridentifikationsnummer",
+      "group": "Steueridentifikationsnummer",
+      "id": "p02-text-003",
+      "label": null,
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "none",
+      "labels": [
+        {
+          "distancePt": 42.73,
+          "lineIndex": 1,
+          "overlap": 0.54,
+          "rect": {
+            "heightPt": 8.14,
+            "widthPt": 301.31,
+            "xPt": 56.69,
+            "yPt": 62.36
+          },
+          "relation": "group-header",
+          "score": 0.16,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.14,
+                "widthPt": 301.31,
+                "xPt": 56.69,
+                "yPt": 62.36
+              },
+              "text": "ANGABEN ZUR KRANKEN- UND PFLEGEVERSICHERUNG"
+            }
+          ],
+          "text": "ANGABEN ZUR KRANKEN- UND PFLEGEVERSICHERUNG"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 172.41,
+        "xPt": 264.74,
+        "yPt": 113.24
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Steueridentifikationsnummer",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "442 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.99,
+        "distancePt": 3.51,
+        "iou": 0.69,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 171.5,
+          "xPt": 265.02,
+          "yPt": 106.3
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Familienstand seit",
+      "group": "Familienstand seit",
+      "id": "p02-text-004",
+      "label": "seit",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 9.34,
+            "xPt": 348.8,
+            "yPt": 168.17
+          },
+          "relation": "above",
+          "score": 1.0,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 9.34,
+                "xPt": 348.8,
+                "yPt": 168.17
+              },
+              "text": "seit"
+            }
+          ],
+          "text": "seit"
+        },
+        {
+          "distancePt": 14.92,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 65.43,
+            "xPt": 264.47,
+            "yPt": 169.62
+          },
+          "relation": "left",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 65.43,
+                "xPt": 264.47,
+                "yPt": 169.62
+              },
+              "text": "Neuer Familienstand"
+            }
+          ],
+          "text": "Neuer Familienstand"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 91.82,
+        "xPt": 344.82,
+        "yPt": 171.39
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Familienstand seit",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "444 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.98,
+        "distancePt": 3.55,
+        "iou": 0.68,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 90.71,
+          "xPt": 345.12,
+          "yPt": 164.41
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Familienstand",
+      "group": "Familienstand",
+      "id": "p02-text-005",
+      "label": "Neuer Familienstand",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 65.43,
+            "xPt": 264.47,
+            "yPt": 169.62
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 65.43,
+                "xPt": 264.47,
+                "yPt": 169.62
+              },
+              "text": "Neuer Familienstand"
+            }
+          ],
+          "text": "Neuer Familienstand"
+        },
+        {
+          "distancePt": 56.52,
+          "lineIndex": 83,
+          "overlap": 0.89,
+          "rect": {
+            "heightPt": 7.99,
+            "widthPt": 77.69,
+            "xPt": 268.71,
+            "yPt": 108.92
+          },
+          "relation": "above",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.99,
+                "widthPt": 77.69,
+                "xPt": 268.71,
+                "yPt": 108.92
+              },
+              "text": "Steueridentifikationsnummer"
+            }
+          ],
+          "text": "Steueridentifikationsnummer"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.77,
+        "widthPt": 74.09,
+        "xPt": 260.69,
+        "yPt": 173.43
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Familienstand",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "443 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.99,
+        "distancePt": 4.57,
+        "iou": 0.6,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 73.7,
+          "xPt": 260.79,
+          "yPt": 164.41
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "eigene Kinder ja",
+      "group": "eigene Kinder ja",
+      "id": "p02-check-001",
+      "label": "ja",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 4.51,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 8.45,
+            "xPt": 280.05,
+            "yPt": 221.08
+          },
+          "relation": "right",
+          "score": 0.58,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 8.45,
+                "xPt": 280.05,
+                "yPt": 221.08
+              },
+              "text": "ja"
+            }
+          ],
+          "text": "ja"
+        },
+        {
+          "distancePt": 45.35,
+          "lineIndex": 22,
+          "overlap": 0.98,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 65.43,
+            "xPt": 264.47,
+            "yPt": 169.62
+          },
+          "relation": "group-header",
+          "score": 0.28,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 65.43,
+                "xPt": 264.47,
+                "yPt": 169.62
+              },
+              "text": "Neuer Familienstand"
+            }
+          ],
+          "text": "Neuer Familienstand"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 264.23,
+        "yPt": 219.34
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "eigene Kinder ja",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "445 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.31,
+          "xPt": 264.23,
+          "yPt": 219.34
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Einkommen Versicherung",
+      "group": "Einkommen Versicherung",
+      "id": "p02-check-002",
+      "label": "Ich versichere, dass sich mein Einkommen in den jeweiligen Einkommensarten gegenüber meinen",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 2.43,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 367.86,
+            "xPt": 70.87,
+            "yPt": 267.23
+          },
+          "relation": "right",
+          "score": 0.69,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 367.86,
+                "xPt": 70.87,
+                "yPt": 267.23
+              },
+              "text": "Ich versichere, dass sich mein Einkommen in den jeweiligen Einkommensarten gegenüber meinen"
+            }
+          ],
+          "text": "Ich versichere, dass sich mein Einkommen in den jeweiligen Einkommensarten gegenüber meinen"
+        },
+        {
+          "distancePt": 13.71,
+          "lineIndex": 7,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.15,
+            "widthPt": 192.52,
+            "xPt": 56.69,
+            "yPt": 245.19
+          },
+          "relation": "above",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.15,
+                "widthPt": 192.52,
+                "xPt": 56.69,
+                "yPt": 245.19
+              },
+              "text": "ANGABEN ZU MEINEM EINKOMMEN"
+            }
+          ],
+          "text": "ANGABEN ZU MEINEM EINKOMMEN"
+        },
+        {
+          "distancePt": 37.94,
+          "lineIndex": 34,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 86.72,
+            "xPt": 56.69,
+            "yPt": 221.7
+          },
+          "relation": "above",
+          "score": 0.46,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 86.72,
+                "xPt": 56.69,
+                "yPt": 221.7
+              },
+              "text": "Ich habe eigene Kinder"
+            }
+          ],
+          "text": "Ich habe eigene Kinder"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 57.13,
+        "yPt": 267.05
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Einkommen Versicherung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "446 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.31,
+          "xPt": 57.13,
+          "yPt": 267.05
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Vermögen Versicherung",
+      "group": "Vermögen Versicherung",
+      "id": "p02-check-003",
+      "label": "Ich versichere. dass sich mein Vermögen gegenüber meinen Angaben für den vorangegangenen Bewilli­\ngungszeitraum zum Zeitpunkt der jetzigen Antragstellung nicht verändert hat oder trotz Veränderung den",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 2.43,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 17.11,
+            "widthPt": 367.89,
+            "xPt": 70.87,
+            "yPt": 352.45
+          },
+          "relation": "right",
+          "score": 0.69,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 365.67,
+                "xPt": 70.87,
+                "yPt": 352.45
+              },
+              "text": "Ich versichere. dass sich mein Vermögen gegenüber meinen Angaben für den vorangegangenen Bewilli­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 367.89,
+                "xPt": 70.87,
+                "yPt": 362.11
+              },
+              "text": "gungszeitraum zum Zeitpunkt der jetzigen Antragstellung nicht verändert hat oder trotz Veränderung den"
+            }
+          ],
+          "text": "Ich versichere. dass sich mein Vermögen gegenüber meinen Angaben für den vorangegangenen Bewilli­\ngungszeitraum zum Zeitpunkt der jetzigen Antragstellung nicht verändert hat oder trotz Veränderung den"
+        },
+        {
+          "distancePt": 14.7,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.59,
+            "widthPt": 201.46,
+            "xPt": 56.69,
+            "yPt": 328.79
+          },
+          "relation": "above",
+          "score": 0.69,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.59,
+                "widthPt": 201.46,
+                "xPt": 56.69,
+                "yPt": 328.79
+              },
+              "text": "ANGABEN ZU MEINEM VERMÖGEN"
+            }
+          ],
+          "text": "ANGABEN ZU MEINEM VERMÖGEN"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 57.13,
+        "yPt": 353.08
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Vermögen Versicherung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "447 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.31,
+          "xPt": 57.13,
+          "yPt": 353.08
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Datum Unterschrift auszubildende Person",
+      "group": "Datum Unterschrift auszubildende Person",
+      "id": "p02-text-006",
+      "label": "Datum, Unterschrift/Namensangabe durch die auszubildende Person",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 4.18,
+          "lineIndex": 55,
+          "overlap": 0.97,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 183.08,
+            "xPt": 61.09,
+            "yPt": 675.07
+          },
+          "relation": "group-header",
+          "score": 0.6,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 183.08,
+                "xPt": 61.09,
+                "yPt": 675.07
+              },
+              "text": "Datum, Unterschrift/Namensangabe durch die auszubildende Person"
+            }
+          ],
+          "text": "Datum, Unterschrift/Namensangabe durch die auszubildende Person"
+        },
+        {
+          "distancePt": 20.45,
+          "lineIndex": 54,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.56,
+            "widthPt": 474.88,
+            "xPt": 56.69,
+            "yPt": 655.87
+          },
+          "relation": "group-header",
+          "score": 0.43,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.56,
+                "widthPt": 474.88,
+                "xPt": 56.69,
+                "yPt": 655.87
+              },
+              "text": "Ich versichere, dass meine Angaben richtig und vollständig sind und im amtlichen Formblatt keine Änderungen vorgenommen wurden."
+            }
+          ],
+          "text": "Ich versichere, dass meine Angaben richtig und vollständig sind und im amtlichen Formblatt keine Änderungen vorgenommen wurden."
+        },
+        {
+          "distancePt": 34.28,
+          "lineIndex": 53,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 246.34,
+            "xPt": 56.69,
+            "yPt": 643.15
+          },
+          "relation": "group-header",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 246.34,
+                "xPt": 56.69,
+                "yPt": 643.15
+              },
+              "text": "Ich bestätige, dass ich diese Hinweise zur Kenntnis genommen habe."
+            }
+          ],
+          "text": "Ich bestätige, dass ich diese Hinweise zur Kenntnis genommen habe."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.87,
+        "widthPt": 79.57,
+        "xPt": 58.32,
+        "yPt": 684.88
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Datum Unterschrift auszubildende Person",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "448 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Unterschrift/Namensgabe auszubildende Person",
+      "group": "Unterschrift/Namensgabe auszubildende Person",
+      "id": "p02-text-007",
+      "label": "(bei Minderjährigen)*",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.07,
+          "lineIndex": 57,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 55.68,
+            "xPt": 316.2,
+            "yPt": 682.27
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 55.68,
+                "xPt": 316.2,
+                "yPt": 682.27
+              },
+              "text": "(bei Minderjährigen)*"
+            }
+          ],
+          "text": "(bei Minderjährigen)*"
+        },
+        {
+          "distancePt": 20.45,
+          "lineIndex": 54,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.56,
+            "widthPt": 474.88,
+            "xPt": 56.69,
+            "yPt": 655.87
+          },
+          "relation": "group-header",
+          "score": 0.43,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.56,
+                "widthPt": 474.88,
+                "xPt": 56.69,
+                "yPt": 655.87
+              },
+              "text": "Ich versichere, dass meine Angaben richtig und vollständig sind und im amtlichen Formblatt keine Änderungen vorgenommen wurden."
+            }
+          ],
+          "text": "Ich versichere, dass meine Angaben richtig und vollständig sind und im amtlichen Formblatt keine Änderungen vorgenommen wurden."
+        },
+        {
+          "distancePt": 4.18,
+          "lineIndex": 55,
+          "overlap": 0.6,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 183.08,
+            "xPt": 61.09,
+            "yPt": 675.07
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 183.08,
+                "xPt": 61.09,
+                "yPt": 675.07
+              },
+              "text": "Datum, Unterschrift/Namensangabe durch die auszubildende Person"
+            }
+          ],
+          "text": "Datum, Unterschrift/Namensangabe durch die auszubildende Person"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.87,
+        "widthPt": 165.17,
+        "xPt": 144.96,
+        "yPt": 684.88
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Unterschrift/Namensgabe auszubildende Person",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "450 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Datum Unterschrift Vertreter",
+      "group": "Datum Unterschrift Vertreter",
+      "id": "p02-text-008",
+      "label": "Datum, Unterschrift/Namensangabe der gesetzlichen Vertreterin/des gesetzlichen Vertreters",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 4.18,
+          "lineIndex": 56,
+          "overlap": 0.97,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 246.12,
+            "xPt": 316.2,
+            "yPt": 675.07
+          },
+          "relation": "group-header",
+          "score": 0.6,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 246.12,
+                "xPt": 316.2,
+                "yPt": 675.07
+              },
+              "text": "Datum, Unterschrift/Namensangabe der gesetzlichen Vertreterin/des gesetzlichen Vertreters"
+            }
+          ],
+          "text": "Datum, Unterschrift/Namensangabe der gesetzlichen Vertreterin/des gesetzlichen Vertreters"
+        },
+        {
+          "distancePt": 20.45,
+          "lineIndex": 54,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.56,
+            "widthPt": 474.88,
+            "xPt": 56.69,
+            "yPt": 655.87
+          },
+          "relation": "group-header",
+          "score": 0.43,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.56,
+                "widthPt": 474.88,
+                "xPt": 56.69,
+                "yPt": 655.87
+              },
+              "text": "Ich versichere, dass meine Angaben richtig und vollständig sind und im amtlichen Formblatt keine Änderungen vorgenommen wurden."
+            }
+          ],
+          "text": "Ich versichere, dass meine Angaben richtig und vollständig sind und im amtlichen Formblatt keine Änderungen vorgenommen wurden."
+        },
+        {
+          "distancePt": 45.28,
+          "lineIndex": 52,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 456.23,
+            "xPt": 56.69,
+            "yPt": 632.09
+          },
+          "relation": "group-header",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 456.23,
+                "xPt": 56.69,
+                "yPt": 632.09
+              },
+              "text": "Die Hinweise zum Datenschutz sind beim Amt für Ausbildungsförderung erhältlich oder unter www.bafög.de/hinweis einzusehen."
+            }
+          ],
+          "text": "Die Hinweise zum Datenschutz sind beim Amt für Ausbildungsförderung erhältlich oder unter www.bafög.de/hinweis einzusehen."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.87,
+        "widthPt": 79.58,
+        "xPt": 313.88,
+        "yPt": 684.88
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Datum Unterschrift Vertreter",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "449 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Unterschrift/Namensgabe gesetzliche Vertreter/in",
+      "group": "Unterschrift/Namensgabe gesetzliche Vertreter/in",
+      "id": "p02-text-009",
+      "label": "Datum, Unterschrift/Namensangabe der gesetzlichen Vertreterin/des gesetzlichen Vertreters",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 4.18,
+          "lineIndex": 56,
+          "overlap": 0.98,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 246.12,
+            "xPt": 316.2,
+            "yPt": 675.07
+          },
+          "relation": "group-header",
+          "score": 0.61,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 246.12,
+                "xPt": 316.2,
+                "yPt": 675.07
+              },
+              "text": "Datum, Unterschrift/Namensangabe der gesetzlichen Vertreterin/des gesetzlichen Vertreters"
+            }
+          ],
+          "text": "Datum, Unterschrift/Namensangabe der gesetzlichen Vertreterin/des gesetzlichen Vertreters"
+        },
+        {
+          "distancePt": 20.45,
+          "lineIndex": 54,
+          "overlap": 0.79,
+          "rect": {
+            "heightPt": 8.56,
+            "widthPt": 474.88,
+            "xPt": 56.69,
+            "yPt": 655.87
+          },
+          "relation": "group-header",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.56,
+                "widthPt": 474.88,
+                "xPt": 56.69,
+                "yPt": 655.87
+              },
+              "text": "Ich versichere, dass meine Angaben richtig und vollständig sind und im amtlichen Formblatt keine Änderungen vorgenommen wurden."
+            }
+          ],
+          "text": "Ich versichere, dass meine Angaben richtig und vollständig sind und im amtlichen Formblatt keine Änderungen vorgenommen wurden."
+        },
+        {
+          "distancePt": 5.76,
+          "lineIndex": 58,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 511.29,
+            "xPt": 56.69,
+            "yPt": 709.51
+          },
+          "relation": "below",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 511.29,
+                "xPt": 56.69,
+                "yPt": 709.51
+              },
+              "text": "*  Nur erforderlich bei Auszubildenden unter 15 Jahren (immer) und bei minderjährigen Auszubildenden über 15 Jahren, die eine Höhere Fachschule, Akademie oder Hochschule besuchen oder"
+            }
+          ],
+          "text": "*  Nur erforderlich bei Auszubildenden unter 15 Jahren (immer) und bei minderjährigen Auszubildenden über 15 Jahren, die eine Höhere Fachschule, Akademie oder Hochschule besuchen oder"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.87,
+        "widthPt": 166.35,
+        "xPt": 399.34,
+        "yPt": 684.88
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Unterschrift/Namensgabe gesetzliche Vertreter/in",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "451 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    }
+  ],
+  "form": {
+    "containsPersonalData": false,
+    "corpusVersion": "fex-de-0.1-pilot-2026-12-03",
+    "family": "bafoeg",
+    "holdoutSealed": false,
+    "id": "bafoeg-formblatt-9",
+    "localPath": "bafoeg/bafoeg-formblatt-9.pdf",
+    "manifestSchemaVersion": "1.1.0",
+    "pageCount": 2,
+    "pageSize": {
+      "heightPt": 841.89,
+      "widthPt": 595.28
+    },
+    "rotation": 0,
+    "sha256": "1c39b12a1769493676efb37790ea56922c0b455c69bb5c511ceb2fe3bfe366f3",
+    "split": "development",
+    "title": "BAföG Formblatt 09 – Folgeantrag"
+  },
+  "kind": "fex-de-field-ground-truth",
+  "metricsCompatibility": {
+    "excludedWidgetPolicy": "non-paper widgets are listed in excludedWidgets with a reason and are never scored",
+    "fieldCore": "id,type,pageIndex,rect,label,labelRequired,labelVerification map directly onto tools/metrics field GT fields",
+    "labelRequiredMeaning": "true for every accepted paper field; labelVerification=none marks a missing/unproven label instead of guessing, independent of the widget-geometry verification",
+    "rect": "tools/corpus/manifest.schema.json#/$defs/rect (xPt,yPt,widthPt,heightPt, display points, top-left)",
+    "typeExtension": "radio,choice are extra types; pushbutton widgets are excluded, never fields"
+  },
+  "pages": [
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 0,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 113,
+      "vectorRectCount": 185,
+      "widthPt": 595.28,
+      "writingLineCount": 0
+    },
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 1,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 99,
+      "vectorRectCount": 26,
+      "widthPt": 595.28,
+      "writingLineCount": 0
+    }
+  ],
+  "schemaVersion": "1.1.0",
+  "source": {
+    "coordinateSpace": "page-display-points-top-left",
+    "determinismScope": {
+      "byteIdenticalRuns": 2,
+      "host": "Linux x86_64",
+      "note": "Byte determinism is verified only on this host with these tool versions; sorted keys, fixed rounding and no timestamps remove run-to-run variance. Other hosts or tool versions are not claimed.",
+      "pythonVersion": "3.14.8",
+      "toolVersions": [
+        {
+          "name": "qpdf",
+          "version": "qpdf version 12.4.2"
+        },
+        {
+          "name": "mutool",
+          "version": "mutool version 1.28.5"
+        },
+        {
+          "name": "pdfinfo",
+          "version": "26.10.0"
+        }
+      ]
+    },
+    "evidence": [
+      "acroform-qpdf-json",
+      "acroform-widget-rect-qpdf-show-object",
+      "mupdf-stext-char-quads",
+      "mupdf-trace-rectangles",
+      "mupdf-trace-writing-lines",
+      "pdfinfo-page-geometry"
+    ],
+    "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
+    "extractorVersion": "1.2.0",
+    "generatedWithoutNetwork": true,
+    "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
+    "sourceBinding": {
+      "acroFormFieldCount": 43,
+      "bindingNote": "This GT is valid only for the exact source PDF edition above. Applying it to another sha256 requires a documented correspondence entry; filename, template lineage or family similarity is not sufficient.",
+      "correspondence": [],
+      "kind": "exact-source-pdf-sha256",
+      "paperFieldCount": 43,
+      "sourcePdfLocalPath": "bafoeg/bafoeg-formblatt-9.pdf",
+      "sourcePdfSha256": "1c39b12a1769493676efb37790ea56922c0b455c69bb5c511ceb2fe3bfe366f3"
+    },
+    "tools": [
+      {
+        "name": "qpdf",
+        "version": "qpdf version 12.4.2"
+      },
+      {
+        "name": "mutool",
+        "version": "mutool version 1.28.5"
+      },
+      {
+        "name": "pdfinfo",
+        "version": "26.10.0"
+      }
+    ]
+  }
+}

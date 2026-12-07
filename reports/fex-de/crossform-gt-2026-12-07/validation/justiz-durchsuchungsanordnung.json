@@ -1,0 +1,3785 @@
+{
+  "counts": {
+    "byPage": [
+      {
+        "fields": 9,
+        "pageIndex": 0,
+        "widgets": 9
+      },
+      {
+        "fields": 23,
+        "pageIndex": 1,
+        "widgets": 23
+      },
+      {
+        "fields": 0,
+        "pageIndex": 2,
+        "widgets": 0
+      }
+    ],
+    "excluded": {
+      "calculation-helper": 5,
+      "hidden": 8,
+      "out-of-page": 0,
+      "pushbutton": 0,
+      "screen-only": 0,
+      "zero-size": 0
+    },
+    "labelAmbiguous": 13,
+    "labelAssigned": 27,
+    "labelRequired": 32,
+    "labelVerification": {
+      "ambiguous": 13,
+      "none": 5,
+      "text-confirmed": 14
+    },
+    "paperFieldCount": 32,
+    "types": {
+      "checkbox": 12,
+      "text": 20
+    },
+    "verification": {
+      "unverified": 5,
+      "vector-only": 0,
+      "widget-rect+text-confirmed": 7,
+      "widget-rect+vector-confirmed": 20
+    },
+    "widgetCount": 45
+  },
+  "excludedWidgets": [
+    {
+      "annotationFlags": 4,
+      "details": "calculation action without fill semantics",
+      "excludeReason": "calculation-helper",
+      "fieldFlags": 0,
+      "fieldName": "Anschrift_Amtsgericht_Straße_Hausnummer",
+      "object": "421 0 R",
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 225.72,
+        "xPt": 63.62,
+        "yPt": 210.77
+      },
+      "type": "text"
+    },
+    {
+      "annotationFlags": 4,
+      "details": "calculation action without fill semantics",
+      "excludeReason": "calculation-helper",
+      "fieldFlags": 0,
+      "fieldName": "Anschrift_Amtsgericht_PLZ_Ort",
+      "object": "422 0 R",
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 225.72,
+        "xPt": 63.62,
+        "yPt": 234.0
+      },
+      "type": "text"
+    },
+    {
+      "annotationFlags": 6,
+      "details": "annotation /F Hidden bit set",
+      "excludeReason": "hidden",
+      "fieldFlags": 8392704,
+      "fieldName": "Unterlagen_Weitere_Text_1",
+      "object": "428 0 R",
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 63.68,
+        "widthPt": 207.92,
+        "xPt": 327.73,
+        "yPt": 187.07
+      },
+      "type": "text"
+    },
+    {
+      "annotationFlags": 6,
+      "details": "annotation /F Hidden bit set",
+      "excludeReason": "hidden",
+      "fieldFlags": 8392704,
+      "fieldName": "Anhoerung_Schuldner_Ausnahme_Begruendung_Text",
+      "object": "430 0 R",
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 162.56,
+        "widthPt": 215.73,
+        "xPt": 322.41,
+        "yPt": 562.35
+      },
+      "type": "text"
+    },
+    {
+      "annotationFlags": 6,
+      "details": "annotation /F Hidden bit set",
+      "excludeReason": "hidden",
+      "fieldFlags": 1,
+      "fieldName": "Hilfe_Datum_1",
+      "object": "432 0 R",
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 23.83,
+        "widthPt": 71.74,
+        "xPt": 226.0,
+        "yPt": 757.95
+      },
+      "type": "text"
+    },
+    {
+      "annotationFlags": 4,
+      "details": "calculation action without fill semantics",
+      "excludeReason": "calculation-helper",
+      "fieldFlags": 1,
+      "fieldName": "Uebernahme_Anschrift_Amtsgericht_PLZ_Ort",
+      "object": "37 0 R",
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 14.56,
+        "widthPt": 259.34,
+        "xPt": 177.83,
+        "yPt": 80.71
+      },
+      "type": "text"
+    },
+    {
+      "annotationFlags": 4,
+      "details": "calculation action without fill semantics",
+      "excludeReason": "calculation-helper",
+      "fieldFlags": 1,
+      "fieldName": "Uebernahme_Anschrift_Amtsgericht_Straße_Hausnummer",
+      "object": "39 0 R",
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 14.56,
+        "widthPt": 259.34,
+        "xPt": 177.38,
+        "yPt": 62.22
+      },
+      "type": "text"
+    },
+    {
+      "annotationFlags": 6,
+      "details": "annotation /F Hidden bit set",
+      "excludeReason": "hidden",
+      "fieldFlags": 0,
+      "fieldName": "Vollstreckungstitel_Teilforderung_Betrag",
+      "object": "63 0 R",
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.6,
+        "widthPt": 244.2,
+        "xPt": 287.22,
+        "yPt": 625.12
+      },
+      "type": "text"
+    },
+    {
+      "annotationFlags": 6,
+      "details": "annotation /F Hidden bit set",
+      "excludeReason": "hidden",
+      "fieldFlags": 0,
+      "fieldName": "Vollstreckungstitel_Gesamtforderung_Betrag",
+      "object": "64 0 R",
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.6,
+        "widthPt": 244.2,
+        "xPt": 287.22,
+        "yPt": 607.18
+      },
+      "type": "text"
+    },
+    {
+      "annotationFlags": 4,
+      "details": "calculation action without fill semantics",
+      "excludeReason": "calculation-helper",
+      "fieldFlags": 1,
+      "fieldName": "Uebernahme_Feld1_Amtsgericht_Bezeichnung",
+      "object": "67 0 R",
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 14.56,
+        "widthPt": 259.34,
+        "xPt": 177.38,
+        "yPt": 43.73
+      },
+      "type": "text"
+    },
+    {
+      "annotationFlags": 6,
+      "details": "annotation /F Hidden bit set",
+      "excludeReason": "hidden",
+      "fieldFlags": 8388608,
+      "fieldName": "Durchsuchung_Arbeit_Betrieb_Geschaeft_Anschrift",
+      "object": "76 0 R",
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.87,
+        "widthPt": 443.55,
+        "xPt": 88.99,
+        "yPt": 753.83
+      },
+      "type": "text"
+    },
+    {
+      "annotationFlags": 6,
+      "details": "annotation /F Hidden bit set",
+      "excludeReason": "hidden",
+      "fieldFlags": 0,
+      "fieldName": "Vollstreckungstitel_Restforderung_Betrag",
+      "object": "77 0 R",
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.6,
+        "widthPt": 244.2,
+        "xPt": 287.22,
+        "yPt": 643.07
+      },
+      "type": "text"
+    },
+    {
+      "annotationFlags": 6,
+      "details": "annotation /F Hidden bit set",
+      "excludeReason": "hidden",
+      "fieldFlags": 8388608,
+      "fieldName": "Durchsuchung_Privatwohnung_Anschrift",
+      "object": "78 0 R",
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.87,
+        "widthPt": 443.55,
+        "xPt": 88.99,
+        "yPt": 717.15
+      },
+      "type": "text"
+    }
+  ],
+  "fields": [
+    {
+      "fieldName": "Antrag_Schuldtitel",
+      "group": "Antrag_Schuldtitel",
+      "id": "p01-check-001",
+      "label": "den Angaben",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 5.39,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.26,
+            "widthPt": 58.94,
+            "xPt": 309.3,
+            "yPt": 92.22
+          },
+          "relation": "group-header",
+          "score": 0.6,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.26,
+                "widthPt": 58.94,
+                "xPt": 309.3,
+                "yPt": 92.22
+              },
+              "text": "den Angaben"
+            }
+          ],
+          "text": "den Angaben"
+        },
+        {
+          "distancePt": 35.02,
+          "lineIndex": 3,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 23.33,
+            "widthPt": 192.57,
+            "xPt": 309.31,
+            "yPt": 48.52
+          },
+          "relation": "above",
+          "score": 0.48,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.32,
+                "widthPt": 192.57,
+                "xPt": 309.31,
+                "yPt": 48.52
+              },
+              "text": "Antrag auf Erlass einer richterlichen"
+            },
+            {
+              "rect": {
+                "heightPt": 10.19,
+                "widthPt": 141.17,
+                "xPt": 309.31,
+                "yPt": 61.66
+              },
+              "text": "Durchsuchungsanordnung"
+            }
+          ],
+          "text": "Antrag auf Erlass einer richterlichen\nDurchsuchungsanordnung"
+        },
+        {
+          "distancePt": 17.68,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 40.67,
+            "widthPt": 211.26,
+            "xPt": 309.31,
+            "yPt": 48.52
+          },
+          "relation": "group-header",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.32,
+                "widthPt": 192.57,
+                "xPt": 309.31,
+                "yPt": 48.52
+              },
+              "text": "Antrag auf Erlass einer richterlichen"
+            },
+            {
+              "rect": {
+                "heightPt": 10.19,
+                "widthPt": 141.17,
+                "xPt": 309.31,
+                "yPt": 61.66
+              },
+              "text": "Durchsuchungsanordnung"
+            },
+            {
+              "rect": {
+                "heightPt": 10.19,
+                "widthPt": 211.26,
+                "xPt": 309.31,
+                "yPt": 79.0
+              },
+              "text": "Es wird beantragt, auf Grund der nachfolgen"
+            }
+          ],
+          "text": "Antrag auf Erlass einer richterlichen\nDurchsuchungsanordnung\nEs wird beantragt, auf Grund der nachfolgen"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 10.01,
+        "widthPt": 10.05,
+        "xPt": 312.74,
+        "yPt": 106.87
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Antrag_Schuldtitel",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "423 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Unterlagen_Vollstreckungsprotokoll",
+      "group": "Unterlagen_Vollstreckungsprotokoll",
+      "id": "p01-check-002",
+      "label": "Vollstreckungsprotokoll / -e",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.94,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 121.07,
+            "xPt": 323.73,
+            "yPt": 145.94
+          },
+          "relation": "right",
+          "score": 0.81,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 121.07,
+                "xPt": 323.73,
+                "yPt": 145.94
+              },
+              "text": "Vollstreckungsprotokoll / -e"
+            }
+          ],
+          "text": "Vollstreckungsprotokoll / -e"
+        },
+        {
+          "distancePt": 26.82,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 38.74,
+            "widthPt": 211.27,
+            "xPt": 309.3,
+            "yPt": 79.0
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.19,
+                "widthPt": 211.26,
+                "xPt": 309.31,
+                "yPt": 79.0
+              },
+              "text": "Es wird beantragt, auf Grund der nachfolgen"
+            },
+            {
+              "rect": {
+                "heightPt": 9.26,
+                "widthPt": 58.94,
+                "xPt": 309.3,
+                "yPt": 92.22
+              },
+              "text": "den Angaben"
+            },
+            {
+              "rect": {
+                "heightPt": 10.0,
+                "widthPt": 151.13,
+                "xPt": 312.14,
+                "yPt": 107.74
+              },
+              "text": "� des anliegenden Schuldtitels /"
+            }
+          ],
+          "text": "Es wird beantragt, auf Grund der nachfolgen\nden Angaben\n� des anliegenden Schuldtitels /"
+        },
+        {
+          "distancePt": 43.07,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.26,
+            "widthPt": 58.94,
+            "xPt": 309.3,
+            "yPt": 92.22
+          },
+          "relation": "group-header",
+          "score": 0.3,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.26,
+                "widthPt": 58.94,
+                "xPt": 309.3,
+                "yPt": 92.22
+              },
+              "text": "den Angaben"
+            }
+          ],
+          "text": "den Angaben"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 10.01,
+        "widthPt": 10.05,
+        "xPt": 312.74,
+        "yPt": 144.55
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Unterlagen_Vollstreckungsprotokoll",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "424 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Bezeichnung_Amtsgericht",
+      "group": "Bezeichnung_Amtsgericht",
+      "id": "p01-text-001",
+      "label": "Amtsgericht",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 6.55,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 10.19,
+            "widthPt": 64.17,
+            "xPt": 63.78,
+            "yPt": 156.04
+          },
+          "relation": "left",
+          "score": 0.52,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.19,
+                "widthPt": 64.17,
+                "xPt": 63.78,
+                "yPt": 156.04
+              },
+              "text": "Amtsgericht"
+            }
+          ],
+          "text": "Amtsgericht"
+        },
+        {
+          "distancePt": 44.3,
+          "lineIndex": 1,
+          "overlap": 0.94,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 96.48,
+            "xPt": 128.92,
+            "yPt": 100.63
+          },
+          "relation": "above",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 96.48,
+                "xPt": 128.92,
+                "yPt": 100.63
+              },
+              "text": "Raum für Eingangsstempel"
+            }
+          ],
+          "text": "Raum für Eingangsstempel"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 13.9,
+        "widthPt": 155.64,
+        "xPt": 134.5,
+        "yPt": 152.44
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Bezeichnung_Amtsgericht",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "420 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 6.51,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.5,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 156.26,
+          "xPt": 134.29,
+          "yPt": 165.9
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Mitteilung_Vollstreckungsorgan",
+      "group": "Mitteilung_Vollstreckungsorgan",
+      "id": "p01-check-003",
+      "label": "Mitteilung /-en des Vollstreckungsorgans",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 183.42,
+            "xPt": 323.72,
+            "yPt": 160.77
+          },
+          "relation": "right",
+          "score": 0.81,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 183.42,
+                "xPt": 323.72,
+                "yPt": 160.77
+              },
+              "text": "Mitteilung /-en des Vollstreckungsorgans"
+            }
+          ],
+          "text": "Mitteilung /-en des Vollstreckungsorgans"
+        },
+        {
+          "distancePt": 41.49,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 38.74,
+            "widthPt": 211.27,
+            "xPt": 309.3,
+            "yPt": 79.0
+          },
+          "relation": "group-header",
+          "score": 0.3,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.19,
+                "widthPt": 211.26,
+                "xPt": 309.31,
+                "yPt": 79.0
+              },
+              "text": "Es wird beantragt, auf Grund der nachfolgen"
+            },
+            {
+              "rect": {
+                "heightPt": 9.26,
+                "widthPt": 58.94,
+                "xPt": 309.3,
+                "yPt": 92.22
+              },
+              "text": "den Angaben"
+            },
+            {
+              "rect": {
+                "heightPt": 10.0,
+                "widthPt": 151.13,
+                "xPt": 312.14,
+                "yPt": 107.74
+              },
+              "text": "� des anliegenden Schuldtitels /"
+            }
+          ],
+          "text": "Es wird beantragt, auf Grund der nachfolgen\nden Angaben\n� des anliegenden Schuldtitels /"
+        },
+        {
+          "distancePt": 57.74,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.26,
+            "widthPt": 58.94,
+            "xPt": 309.3,
+            "yPt": 92.22
+          },
+          "relation": "group-header",
+          "score": 0.25,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.26,
+                "widthPt": 58.94,
+                "xPt": 309.3,
+                "yPt": 92.22
+              },
+              "text": "den Angaben"
+            }
+          ],
+          "text": "den Angaben"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 10.02,
+        "widthPt": 10.05,
+        "xPt": 312.74,
+        "yPt": 159.22
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Mitteilung_Vollstreckungsorgan",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "425 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Akten_Vollstreckungsorgan",
+      "group": "Akten_Vollstreckungsorgan",
+      "id": "p01-check-004",
+      "label": "Akten des Vollstreckungsorgans",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.26,
+            "widthPt": 147.71,
+            "xPt": 323.72,
+            "yPt": 175.73
+          },
+          "relation": "right",
+          "score": 0.81,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.26,
+                "widthPt": 147.71,
+                "xPt": 323.72,
+                "yPt": 175.73
+              },
+              "text": "Akten des Vollstreckungsorgans"
+            }
+          ],
+          "text": "Akten des Vollstreckungsorgans"
+        },
+        {
+          "distancePt": 56.32,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 38.74,
+            "widthPt": 211.27,
+            "xPt": 309.3,
+            "yPt": 79.0
+          },
+          "relation": "group-header",
+          "score": 0.25,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.19,
+                "widthPt": 211.26,
+                "xPt": 309.31,
+                "yPt": 79.0
+              },
+              "text": "Es wird beantragt, auf Grund der nachfolgen"
+            },
+            {
+              "rect": {
+                "heightPt": 9.26,
+                "widthPt": 58.94,
+                "xPt": 309.3,
+                "yPt": 92.22
+              },
+              "text": "den Angaben"
+            },
+            {
+              "rect": {
+                "heightPt": 10.0,
+                "widthPt": 151.13,
+                "xPt": 312.14,
+                "yPt": 107.74
+              },
+              "text": "� des anliegenden Schuldtitels /"
+            }
+          ],
+          "text": "Es wird beantragt, auf Grund der nachfolgen\nden Angaben\n� des anliegenden Schuldtitels /"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 10.01,
+        "widthPt": 10.05,
+        "xPt": 312.74,
+        "yPt": 174.05
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Akten_Vollstreckungsorgan",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "426 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Unterlagen_Weitere",
+      "group": "Unterlagen_Weitere",
+      "id": "p01-check-005",
+      "label": null,
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "none",
+      "labels": [],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 10.01,
+        "widthPt": 10.05,
+        "xPt": 312.77,
+        "yPt": 192.48
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Unterlagen_Weitere",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "427 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "unverified"
+    },
+    {
+      "fieldName": "Anhoerung_Schuldner",
+      "group": "Anhoerung_Schuldner",
+      "id": "p01-check-006",
+      "label": "vorherigen Anhörung des Schuldners aus Sicht des\nAntragstellers ausnahmsweise abgesehen werden\nmuss, ist eine Begründung erforderlich.",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.67,
+          "lineIndex": 35,
+          "overlap": 0.93,
+          "rect": {
+            "heightPt": 34.38,
+            "widthPt": 231.9,
+            "xPt": 309.31,
+            "yPt": 374.22
+          },
+          "relation": "above",
+          "score": 0.84,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 230.9,
+                "xPt": 309.31,
+                "yPt": 374.22
+              },
+              "text": "vorherigen Anhörung des Schuldners aus Sicht des"
+            },
+            {
+              "rect": {
+                "heightPt": 9.26,
+                "widthPt": 231.9,
+                "xPt": 309.31,
+                "yPt": 386.84
+              },
+              "text": "Antragstellers ausnahmsweise abgesehen werden"
+            },
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 173.96,
+                "xPt": 309.31,
+                "yPt": 399.22
+              },
+              "text": "muss, ist eine Begründung erforderlich."
+            }
+          ],
+          "text": "vorherigen Anhörung des Schuldners aus Sicht des\nAntragstellers ausnahmsweise abgesehen werden\nmuss, ist eine Begründung erforderlich."
+        },
+        {
+          "distancePt": 16.17,
+          "lineIndex": 34,
+          "overlap": 0.93,
+          "rect": {
+            "heightPt": 34.31,
+            "widthPt": 231.9,
+            "xPt": 309.31,
+            "yPt": 361.79
+          },
+          "relation": "above",
+          "score": 0.62,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.31,
+                "widthPt": 231.9,
+                "xPt": 309.31,
+                "yPt": 361.79
+              },
+              "text": "chungsanordnung angehört werden. Falls von einer"
+            },
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 230.9,
+                "xPt": 309.31,
+                "yPt": 374.22
+              },
+              "text": "vorherigen Anhörung des Schuldners aus Sicht des"
+            },
+            {
+              "rect": {
+                "heightPt": 9.26,
+                "widthPt": 231.9,
+                "xPt": 309.31,
+                "yPt": 386.84
+              },
+              "text": "Antragstellers ausnahmsweise abgesehen werden"
+            }
+          ],
+          "text": "chungsanordnung angehört werden. Falls von einer\nvorherigen Anhörung des Schuldners aus Sicht des\nAntragstellers ausnahmsweise abgesehen werden"
+        },
+        {
+          "distancePt": 28.67,
+          "lineIndex": 33,
+          "overlap": 0.93,
+          "rect": {
+            "heightPt": 34.31,
+            "widthPt": 231.9,
+            "xPt": 309.31,
+            "yPt": 349.29
+          },
+          "relation": "above",
+          "score": 0.49,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.31,
+                "widthPt": 197.83,
+                "xPt": 309.31,
+                "yPt": 349.29
+              },
+              "text": "muss grundsätzlich vor Erlass einer Durchsu"
+            },
+            {
+              "rect": {
+                "heightPt": 9.31,
+                "widthPt": 231.9,
+                "xPt": 309.31,
+                "yPt": 361.79
+              },
+              "text": "chungsanordnung angehört werden. Falls von einer"
+            },
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 230.9,
+                "xPt": 309.31,
+                "yPt": 374.22
+              },
+              "text": "vorherigen Anhörung des Schuldners aus Sicht des"
+            }
+          ],
+          "text": "muss grundsätzlich vor Erlass einer Durchsu\nchungsanordnung angehört werden. Falls von einer\nvorherigen Anhörung des Schuldners aus Sicht des"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 10.45,
+        "widthPt": 10.05,
+        "xPt": 308.65,
+        "yPt": 412.27
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Anhoerung_Schuldner",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "429 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Weiterleitung_Gerichtsvollzieher",
+      "group": "Weiterleitung_Gerichtsvollzieher",
+      "id": "p01-check-007",
+      "label": null,
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "none",
+      "labels": [],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 10.45,
+        "widthPt": 10.36,
+        "xPt": 312.65,
+        "yPt": 729.64
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Weiterleitung_Gerichtsvollzieher",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "431 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "unverified"
+    },
+    {
+      "fieldName": "Datum_Antrag",
+      "group": "Datum_Antrag",
+      "id": "p01-text-002",
+      "label": "� Um direkte Weiterleitung an den zuständigen",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 22.47,
+          "lineIndex": 53,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 10.4,
+            "widthPt": 219.14,
+            "xPt": 312.14,
+            "yPt": 730.7
+          },
+          "relation": "above",
+          "score": 0.59,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.4,
+                "widthPt": 219.14,
+                "xPt": 312.14,
+                "yPt": 730.7
+              },
+              "text": "� Um direkte Weiterleitung an den zuständigen"
+            }
+          ],
+          "text": "� Um direkte Weiterleitung an den zuständigen"
+        },
+        {
+          "distancePt": 10.87,
+          "lineIndex": 54,
+          "overlap": 0.72,
+          "rect": {
+            "heightPt": 21.99,
+            "widthPt": 219.14,
+            "xPt": 312.14,
+            "yPt": 730.7
+          },
+          "relation": "above",
+          "score": 0.54,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.4,
+                "widthPt": 219.14,
+                "xPt": 312.14,
+                "yPt": 730.7
+              },
+              "text": "� Um direkte Weiterleitung an den zuständigen"
+            },
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 142.27,
+                "xPt": 329.15,
+                "yPt": 743.31
+              },
+              "text": "Gerichtsvollzieher wird gebeten."
+            }
+          ],
+          "text": "� Um direkte Weiterleitung an den zuständigen\nGerichtsvollzieher wird gebeten."
+        },
+        {
+          "distancePt": 18.2,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.31,
+            "widthPt": 230.52,
+            "xPt": 63.74,
+            "yPt": 766.19
+          },
+          "relation": "left",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.31,
+                "widthPt": 230.52,
+                "xPt": 63.74,
+                "yPt": 766.19
+              },
+              "text": "gungsmöglichkeit in diesem Formular nicht besteht,"
+            }
+          ],
+          "text": "gungsmöglichkeit in diesem Formular nicht besteht,"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 26.76,
+        "widthPt": 60.04,
+        "xPt": 312.46,
+        "yPt": 763.57
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Datum_Antrag",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "435 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 80.2,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.75,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 240.94,
+          "xPt": 301.89,
+          "yPt": 784.14
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Glaeubiger_Name",
+      "group": "Glaeubiger_Name",
+      "id": "p02-text-001",
+      "label": "(Durchsuchungsermächtigung)\nin der Zwangsvollstreckungssache",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 18.49,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 24.93,
+            "widthPt": 182.79,
+            "xPt": 209.29,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.44,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            },
+            {
+              "rect": {
+                "heightPt": 10.19,
+                "widthPt": 182.79,
+                "xPt": 209.29,
+                "yPt": 161.24
+              },
+              "text": "in der Zwangsvollstreckungssache"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)\nin der Zwangsvollstreckungssache"
+        },
+        {
+          "distancePt": 34.04,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 136.71,
+            "xPt": 232.31,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)"
+        },
+        {
+          "distancePt": 51.31,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.63,
+            "widthPt": 80.17,
+            "xPt": 260.59,
+            "yPt": 128.98
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.63,
+                "widthPt": 80.17,
+                "xPt": 260.59,
+                "yPt": 128.98
+              },
+              "text": "BESCHLUSS"
+            }
+          ],
+          "text": "BESCHLUSS"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.68,
+        "widthPt": 261.57,
+        "xPt": 176.97,
+        "yPt": 189.92
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Glaeubiger_Name",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "73 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 5.92,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.5,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 257.96,
+          "xPt": 178.58,
+          "yPt": 202.68
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Glaeubiger_Anschrift_Strasse_Hausnummer",
+      "group": "Glaeubiger_Anschrift_Strasse_Hausnummer",
+      "id": "p02-text-002",
+      "label": "BESCHLUSS",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 69.4,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.63,
+            "widthPt": 80.17,
+            "xPt": 260.59,
+            "yPt": 128.98
+          },
+          "relation": "group-header",
+          "score": 0.41,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.63,
+                "widthPt": 80.17,
+                "xPt": 260.59,
+                "yPt": 128.98
+              },
+              "text": "BESCHLUSS"
+            }
+          ],
+          "text": "BESCHLUSS"
+        },
+        {
+          "distancePt": 36.58,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 24.93,
+            "widthPt": 182.79,
+            "xPt": 209.29,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            },
+            {
+              "rect": {
+                "heightPt": 10.19,
+                "widthPt": 182.79,
+                "xPt": 209.29,
+                "yPt": 161.24
+              },
+              "text": "in der Zwangsvollstreckungssache"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)\nin der Zwangsvollstreckungssache"
+        },
+        {
+          "distancePt": 52.13,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 136.71,
+            "xPt": 232.31,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.68,
+        "widthPt": 261.57,
+        "xPt": 176.97,
+        "yPt": 208.01
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Glaeubiger_Anschrift_Strasse_Hausnummer",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "49 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 6.25,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.5,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 257.96,
+          "xPt": 178.58,
+          "yPt": 221.1
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Glaeubiger_Anschrift_PLZ_Ort",
+      "group": "Glaeubiger_Anschrift_PLZ_Ort",
+      "id": "p02-text-003",
+      "label": "(Durchsuchungsermächtigung)",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 70.23,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 136.71,
+            "xPt": 232.31,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.41,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)"
+        },
+        {
+          "distancePt": 87.5,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.63,
+            "widthPt": 80.17,
+            "xPt": 260.59,
+            "yPt": 128.98
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.63,
+                "widthPt": 80.17,
+                "xPt": 260.59,
+                "yPt": 128.98
+              },
+              "text": "BESCHLUSS"
+            }
+          ],
+          "text": "BESCHLUSS"
+        },
+        {
+          "distancePt": 54.68,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 24.93,
+            "widthPt": 182.79,
+            "xPt": 209.29,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            },
+            {
+              "rect": {
+                "heightPt": 10.19,
+                "widthPt": 182.79,
+                "xPt": 209.29,
+                "yPt": 161.24
+              },
+              "text": "in der Zwangsvollstreckungssache"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)\nin der Zwangsvollstreckungssache"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.68,
+        "widthPt": 261.57,
+        "xPt": 176.97,
+        "yPt": 226.11
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Glaeubiger_Anschrift_PLZ_Ort",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "35 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 6.58,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.5,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 257.96,
+          "xPt": 178.58,
+          "yPt": 239.53
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Glaeubiger_Vertreter_Name",
+      "group": "Glaeubiger_Vertreter_Name",
+      "id": "p02-text-004",
+      "label": "(Durchsuchungsermächtigung)\nin der Zwangsvollstreckungssache",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 77.63,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 24.93,
+            "widthPt": 182.79,
+            "xPt": 209.29,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            },
+            {
+              "rect": {
+                "heightPt": 10.19,
+                "widthPt": 182.79,
+                "xPt": 209.29,
+                "yPt": 161.24
+              },
+              "text": "in der Zwangsvollstreckungssache"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)\nin der Zwangsvollstreckungssache"
+        },
+        {
+          "distancePt": 93.18,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 136.71,
+            "xPt": 232.31,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)"
+        },
+        {
+          "distancePt": 110.45,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.63,
+            "widthPt": 80.17,
+            "xPt": 260.59,
+            "yPt": 128.98
+          },
+          "relation": "group-header",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.63,
+                "widthPt": 80.17,
+                "xPt": 260.59,
+                "yPt": 128.98
+              },
+              "text": "BESCHLUSS"
+            }
+          ],
+          "text": "BESCHLUSS"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.68,
+        "widthPt": 261.57,
+        "xPt": 176.97,
+        "yPt": 249.06
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Glaeubiger_Vertreter_Name",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "40 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 6.3,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.5,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 257.96,
+          "xPt": 178.58,
+          "yPt": 262.2
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Glaeubiger_Vertreter_Anschrift_Strasse__Hausnummer",
+      "group": "Glaeubiger_Vertreter_Anschrift_Strasse__Hausnummer",
+      "id": "p02-text-005",
+      "label": "(Durchsuchungsermächtigung)\nin der Zwangsvollstreckungssache",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 96.1,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 24.93,
+            "widthPt": 182.79,
+            "xPt": 209.29,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            },
+            {
+              "rect": {
+                "heightPt": 10.19,
+                "widthPt": 182.79,
+                "xPt": 209.29,
+                "yPt": 161.24
+              },
+              "text": "in der Zwangsvollstreckungssache"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)\nin der Zwangsvollstreckungssache"
+        },
+        {
+          "distancePt": 111.65,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 136.71,
+            "xPt": 232.31,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)"
+        },
+        {
+          "distancePt": 128.92,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.63,
+            "widthPt": 80.17,
+            "xPt": 260.59,
+            "yPt": 128.98
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.63,
+                "widthPt": 80.17,
+                "xPt": 260.59,
+                "yPt": 128.98
+              },
+              "text": "BESCHLUSS"
+            }
+          ],
+          "text": "BESCHLUSS"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.68,
+        "widthPt": 261.57,
+        "xPt": 176.97,
+        "yPt": 267.53
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Glaeubiger_Vertreter_Anschrift_Strasse__Hausnummer",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "34 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 6.26,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.5,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 257.96,
+          "xPt": 178.58,
+          "yPt": 280.63
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Glaeubiger_Vertreter_Anschrift_PLZ_Ort",
+      "group": "Glaeubiger_Vertreter_Anschrift_PLZ_Ort",
+      "id": "p02-text-006",
+      "label": "(Durchsuchungsermächtigung)\nin der Zwangsvollstreckungssache",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 114.57,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 24.93,
+            "widthPt": 182.79,
+            "xPt": 209.29,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            },
+            {
+              "rect": {
+                "heightPt": 10.19,
+                "widthPt": 182.79,
+                "xPt": 209.29,
+                "yPt": 161.24
+              },
+              "text": "in der Zwangsvollstreckungssache"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)\nin der Zwangsvollstreckungssache"
+        },
+        {
+          "distancePt": 130.12,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 136.71,
+            "xPt": 232.31,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)"
+        },
+        {
+          "distancePt": 147.39,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.63,
+            "widthPt": 80.17,
+            "xPt": 260.59,
+            "yPt": 128.98
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.63,
+                "widthPt": 80.17,
+                "xPt": 260.59,
+                "yPt": 128.98
+              },
+              "text": "BESCHLUSS"
+            }
+          ],
+          "text": "BESCHLUSS"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.68,
+        "widthPt": 261.57,
+        "xPt": 176.97,
+        "yPt": 286.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Glaeubiger_Vertreter_Anschrift_PLZ_Ort",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "61 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 6.22,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.5,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 257.96,
+          "xPt": 178.58,
+          "yPt": 299.06
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Glaeubiger_Vertreter_Aktenzeichen",
+      "group": "Glaeubiger_Vertreter_Aktenzeichen",
+      "id": "p02-text-007",
+      "label": "Aktenzeichen des Gläubigervertreters",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 5.16,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 167.29,
+            "xPt": 68.28,
+            "yPt": 310.88
+          },
+          "relation": "left",
+          "score": 0.58,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 167.29,
+                "xPt": 68.28,
+                "yPt": 310.88
+              },
+              "text": "Aktenzeichen des Gläubigervertreters"
+            }
+          ],
+          "text": "Aktenzeichen des Gläubigervertreters"
+        },
+        {
+          "distancePt": 169.24,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.63,
+            "widthPt": 80.17,
+            "xPt": 260.59,
+            "yPt": 128.98
+          },
+          "relation": "group-header",
+          "score": 0.3,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.63,
+                "widthPt": 80.17,
+                "xPt": 260.59,
+                "yPt": 128.98
+              },
+              "text": "BESCHLUSS"
+            }
+          ],
+          "text": "BESCHLUSS"
+        },
+        {
+          "distancePt": 151.97,
+          "lineIndex": 5,
+          "overlap": 0.94,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 136.71,
+            "xPt": 232.31,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.68,
+        "widthPt": 197.82,
+        "xPt": 240.73,
+        "yPt": 307.85
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Glaeubiger_Vertreter_Aktenzeichen",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "70 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 9.44,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.5,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 197.48,
+          "xPt": 239.06,
+          "yPt": 323.95
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Schuldner_Name",
+      "group": "Schuldner_Name",
+      "id": "p02-text-008",
+      "label": "gegen",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 16.64,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.15,
+            "widthPt": 32.39,
+            "xPt": 284.48,
+            "yPt": 338.58
+          },
+          "relation": "group-header",
+          "score": 0.46,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.15,
+                "widthPt": 32.39,
+                "xPt": 284.48,
+                "yPt": 338.58
+              },
+              "text": "gegen"
+            }
+          ],
+          "text": "gegen"
+        },
+        {
+          "distancePt": 191.94,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 24.93,
+            "widthPt": 182.79,
+            "xPt": 209.29,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.28,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            },
+            {
+              "rect": {
+                "heightPt": 10.19,
+                "widthPt": 182.79,
+                "xPt": 209.29,
+                "yPt": 161.24
+              },
+              "text": "in der Zwangsvollstreckungssache"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)\nin der Zwangsvollstreckungssache"
+        },
+        {
+          "distancePt": 207.49,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 136.71,
+            "xPt": 232.31,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.68,
+        "widthPt": 261.57,
+        "xPt": 176.97,
+        "yPt": 363.37
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Schuldner_Name",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "47 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 5.97,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.5,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 257.96,
+          "xPt": 178.58,
+          "yPt": 376.18
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Schuldner_Anschrift_Strasse",
+      "group": "Schuldner_Anschrift_Strasse",
+      "id": "p02-text-009",
+      "label": "gegen",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 35.13,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.15,
+            "widthPt": 32.39,
+            "xPt": 284.48,
+            "yPt": 338.58
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.15,
+                "widthPt": 32.39,
+                "xPt": 284.48,
+                "yPt": 338.58
+              },
+              "text": "gegen"
+            }
+          ],
+          "text": "gegen"
+        },
+        {
+          "distancePt": 210.43,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 24.93,
+            "widthPt": 182.79,
+            "xPt": 209.29,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            },
+            {
+              "rect": {
+                "heightPt": 10.19,
+                "widthPt": 182.79,
+                "xPt": 209.29,
+                "yPt": 161.24
+              },
+              "text": "in der Zwangsvollstreckungssache"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)\nin der Zwangsvollstreckungssache"
+        },
+        {
+          "distancePt": 225.98,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 136.71,
+            "xPt": 232.31,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.68,
+        "widthPt": 261.57,
+        "xPt": 176.97,
+        "yPt": 381.86
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Schuldner_Anschrift_Strasse",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "68 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 5.91,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.5,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 257.96,
+          "xPt": 178.58,
+          "yPt": 394.61
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Schuldner_Anschrift_PLZ_Ort",
+      "group": "Schuldner_Anschrift_PLZ_Ort",
+      "id": "p02-text-010",
+      "label": "(Durchsuchungsermächtigung)\nin der Zwangsvollstreckungssache",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 228.92,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 24.93,
+            "widthPt": 182.79,
+            "xPt": 209.29,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            },
+            {
+              "rect": {
+                "heightPt": 10.19,
+                "widthPt": 182.79,
+                "xPt": 209.29,
+                "yPt": 161.24
+              },
+              "text": "in der Zwangsvollstreckungssache"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)\nin der Zwangsvollstreckungssache"
+        },
+        {
+          "distancePt": 53.62,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.15,
+            "widthPt": 32.39,
+            "xPt": 284.48,
+            "yPt": 338.58
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.15,
+                "widthPt": 32.39,
+                "xPt": 284.48,
+                "yPt": 338.58
+              },
+              "text": "gegen"
+            }
+          ],
+          "text": "gegen"
+        },
+        {
+          "distancePt": 244.47,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.38,
+            "widthPt": 136.71,
+            "xPt": 232.31,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.25,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.68,
+        "widthPt": 261.57,
+        "xPt": 176.97,
+        "yPt": 400.35
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Schuldner_Anschrift_PLZ_Ort",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "43 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 5.84,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.5,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 257.96,
+          "xPt": 178.58,
+          "yPt": 413.03
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Schuldner_Vertreter_Name",
+      "group": "Schuldner_Vertreter_Name",
+      "id": "p02-text-011",
+      "label": "gegen",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 75.91,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.15,
+            "widthPt": 32.39,
+            "xPt": 284.48,
+            "yPt": 338.58
+          },
+          "relation": "group-header",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.15,
+                "widthPt": 32.39,
+                "xPt": 284.48,
+                "yPt": 338.58
+              },
+              "text": "gegen"
+            }
+          ],
+          "text": "gegen"
+        },
+        {
+          "distancePt": 251.21,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 24.93,
+            "widthPt": 182.79,
+            "xPt": 209.29,
+            "yPt": 146.5
+          },
+          "relation": "group-header",
+          "score": 0.24,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 136.71,
+                "xPt": 232.31,
+                "yPt": 146.5
+              },
+              "text": "(Durchsuchungsermächtigung)"
+            },
+            {
+              "rect": {
+                "heightPt": 10.19,
+                "widthPt": 182.79,
+                "xPt": 209.29,
+                "yPt": 161.24
+              },
+              "text": "in der Zwangsvollstreckungssache"
+            }
+          ],
+          "text": "(Durchsuchungsermächtigung)\nin der Zwangsvollstreckungssache"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.68,
+        "widthPt": 261.57,
+        "xPt": 176.97,
+        "yPt": 422.64
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Schuldner_Vertreter_Name",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "57 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 5.77,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.5,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 257.96,
+          "xPt": 178.58,
+          "yPt": 435.25
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Schuldner_Vertreter_Anschrift_Strasse_Hausnummer",
+      "group": "Schuldner_Vertreter_Anschrift_Strasse_Hausnummer",
+      "id": "p02-text-012",
+      "label": "gegen",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 94.43,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.15,
+            "widthPt": 32.39,
+            "xPt": 284.48,
+            "yPt": 338.58
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.15,
+                "widthPt": 32.39,
+                "xPt": 284.48,
+                "yPt": 338.58
+              },
+              "text": "gegen"
+            }
+          ],
+          "text": "gegen"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.68,
+        "widthPt": 261.57,
+        "xPt": 176.97,
+        "yPt": 441.16
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Schuldner_Vertreter_Anschrift_Strasse_Hausnummer",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "36 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 5.67,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.5,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 257.96,
+          "xPt": 178.58,
+          "yPt": 453.67
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Schuldner_Vertreter_Anschrift_PLZ_Ort",
+      "group": "Schuldner_Vertreter_Anschrift_PLZ_Ort",
+      "id": "p02-text-013",
+      "label": "gegen",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 112.95,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.15,
+            "widthPt": 32.39,
+            "xPt": 284.48,
+            "yPt": 338.58
+          },
+          "relation": "group-header",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.15,
+                "widthPt": 32.39,
+                "xPt": 284.48,
+                "yPt": 338.58
+              },
+              "text": "gegen"
+            }
+          ],
+          "text": "gegen"
+        },
+        {
+          "distancePt": 10.44,
+          "lineIndex": 18,
+          "overlap": 0.35,
+          "rect": {
+            "heightPt": 7.4,
+            "widthPt": 168.96,
+            "xPt": 67.51,
+            "yPt": 483.8
+          },
+          "relation": "below",
+          "score": 0.07,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.4,
+                "widthPt": 168.96,
+                "xPt": 67.51,
+                "yPt": 483.8
+              },
+              "text": "Aktenzeichen des Schuldnervertreters"
+            }
+          ],
+          "text": "Aktenzeichen des Schuldnervertreters"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.68,
+        "widthPt": 261.57,
+        "xPt": 176.97,
+        "yPt": 459.68
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Schuldner_Vertreter_Anschrift_PLZ_Ort",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "48 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 5.58,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.5,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 257.96,
+          "xPt": 178.58,
+          "yPt": 472.1
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Schuldner_Vertreter_Aktenzeichen",
+      "group": "Schuldner_Vertreter_Aktenzeichen",
+      "id": "p02-text-014",
+      "label": "Aktenzeichen des Schuldnervertreters",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 4.26,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.4,
+            "widthPt": 168.96,
+            "xPt": 67.51,
+            "yPt": 483.8
+          },
+          "relation": "left",
+          "score": 0.62,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.4,
+                "widthPt": 168.96,
+                "xPt": 67.51,
+                "yPt": 483.8
+              },
+              "text": "Aktenzeichen des Schuldnervertreters"
+            }
+          ],
+          "text": "Aktenzeichen des Schuldnervertreters"
+        },
+        {
+          "distancePt": 134.02,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.15,
+            "widthPt": 32.39,
+            "xPt": 284.48,
+            "yPt": 338.58
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.15,
+                "widthPt": 32.39,
+                "xPt": 284.48,
+                "yPt": 338.58
+              },
+              "text": "gegen"
+            }
+          ],
+          "text": "gegen"
+        },
+        {
+          "distancePt": 11.55,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 10.32,
+            "widthPt": 423.91,
+            "xPt": 69.95,
+            "yPt": 505.98
+          },
+          "relation": "below",
+          "score": 0.18,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.32,
+                "widthPt": 423.91,
+                "xPt": 69.95,
+                "yPt": 505.98
+              },
+              "text": "Auf Antrag des Gläubigers wird auf Grund des Vollstreckungstitels / der Vollstreckungstitel"
+            }
+          ],
+          "text": "Auf Antrag des Gläubigers wird auf Grund des Vollstreckungstitels / der Vollstreckungstitel"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.68,
+        "widthPt": 197.82,
+        "xPt": 240.73,
+        "yPt": 480.75
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Schuldner_Vertreter_Aktenzeichen",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "38 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 9.21,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.5,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 197.48,
+          "xPt": 239.06,
+          "yPt": 496.61
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Vollstreckungstitel_Aufzaehlung_1",
+      "group": "Vollstreckungstitel_Aufzaehlung_1",
+      "id": "p02-text-015",
+      "label": "Aktenzeichen des Schuldnervertreters\nAuf Antrag des Gläubigers wird auf Grund des Vollstreckungstitels / der Vollstreckungstitel\n(den oder die Titel bitte nach Art, Gericht  / Notar, Datum, Geschäftszeichen etc. bezeichnen)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.36,
+          "lineIndex": 20,
+          "overlap": 0.99,
+          "rect": {
+            "heightPt": 44.79,
+            "widthPt": 426.35,
+            "xPt": 67.51,
+            "yPt": 483.8
+          },
+          "relation": "group-header",
+          "score": 0.65,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.4,
+                "widthPt": 168.96,
+                "xPt": 67.51,
+                "yPt": 483.8
+              },
+              "text": "Aktenzeichen des Schuldnervertreters"
+            },
+            {
+              "rect": {
+                "heightPt": 10.32,
+                "widthPt": 423.91,
+                "xPt": 69.95,
+                "yPt": 505.98
+              },
+              "text": "Auf Antrag des Gläubigers wird auf Grund des Vollstreckungstitels / der Vollstreckungstitel"
+            },
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 405.61,
+                "xPt": 69.95,
+                "yPt": 519.21
+              },
+              "text": "(den oder die Titel bitte nach Art, Gericht  / Notar, Datum, Geschäftszeichen etc. bezeichnen)"
+            }
+          ],
+          "text": "Aktenzeichen des Schuldnervertreters\nAuf Antrag des Gläubigers wird auf Grund des Vollstreckungstitels / der Vollstreckungstitel\n(den oder die Titel bitte nach Art, Gericht  / Notar, Datum, Geschäftszeichen etc. bezeichnen)"
+        },
+        {
+          "distancePt": 14.65,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 32.5,
+            "widthPt": 426.35,
+            "xPt": 67.51,
+            "yPt": 483.8
+          },
+          "relation": "group-header",
+          "score": 0.48,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.4,
+                "widthPt": 168.96,
+                "xPt": 67.51,
+                "yPt": 483.8
+              },
+              "text": "Aktenzeichen des Schuldnervertreters"
+            },
+            {
+              "rect": {
+                "heightPt": 10.32,
+                "widthPt": 423.91,
+                "xPt": 69.95,
+                "yPt": 505.98
+              },
+              "text": "Auf Antrag des Gläubigers wird auf Grund des Vollstreckungstitels / der Vollstreckungstitel"
+            }
+          ],
+          "text": "Aktenzeichen des Schuldnervertreters\nAuf Antrag des Gläubigers wird auf Grund des Vollstreckungstitels / der Vollstreckungstitel"
+        },
+        {
+          "distancePt": 91.95,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.15,
+            "widthPt": 72.14,
+            "xPt": 456.07,
+            "yPt": 430.86
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.15,
+                "widthPt": 72.14,
+                "xPt": 456.07,
+                "yPt": 430.86
+              },
+              "text": "– Schuldner –"
+            }
+          ],
+          "text": "– Schuldner –"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.87,
+        "widthPt": 459.39,
+        "xPt": 72.04,
+        "yPt": 530.96
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Vollstreckungstitel_Aufzaehlung_1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "46 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 6.86,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.5,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 457.8,
+          "xPt": 72.28,
+          "yPt": 547.23
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Vollstreckungstitel_Aufzaehlung_2",
+      "group": "Vollstreckungstitel_Aufzaehlung_2",
+      "id": "p02-text-016",
+      "label": "Aktenzeichen des Schuldnervertreters\nAuf Antrag des Gläubigers wird auf Grund des Vollstreckungstitels / der Vollstreckungstitel\n(den oder die Titel bitte nach Art, Gericht  / Notar, Datum, Geschäftszeichen etc. bezeichnen)",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 20.42,
+          "lineIndex": 20,
+          "overlap": 0.99,
+          "rect": {
+            "heightPt": 44.79,
+            "widthPt": 426.35,
+            "xPt": 67.51,
+            "yPt": 483.8
+          },
+          "relation": "group-header",
+          "score": 0.43,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.4,
+                "widthPt": 168.96,
+                "xPt": 67.51,
+                "yPt": 483.8
+              },
+              "text": "Aktenzeichen des Schuldnervertreters"
+            },
+            {
+              "rect": {
+                "heightPt": 10.32,
+                "widthPt": 423.91,
+                "xPt": 69.95,
+                "yPt": 505.98
+              },
+              "text": "Auf Antrag des Gläubigers wird auf Grund des Vollstreckungstitels / der Vollstreckungstitel"
+            },
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 405.61,
+                "xPt": 69.95,
+                "yPt": 519.21
+              },
+              "text": "(den oder die Titel bitte nach Art, Gericht  / Notar, Datum, Geschäftszeichen etc. bezeichnen)"
+            }
+          ],
+          "text": "Aktenzeichen des Schuldnervertreters\nAuf Antrag des Gläubigers wird auf Grund des Vollstreckungstitels / der Vollstreckungstitel\n(den oder die Titel bitte nach Art, Gericht  / Notar, Datum, Geschäftszeichen etc. bezeichnen)"
+        },
+        {
+          "distancePt": 110.01,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.15,
+            "widthPt": 72.14,
+            "xPt": 456.07,
+            "yPt": 430.86
+          },
+          "relation": "group-header",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.15,
+                "widthPt": 72.14,
+                "xPt": 456.07,
+                "yPt": 430.86
+              },
+              "text": "– Schuldner –"
+            }
+          ],
+          "text": "– Schuldner –"
+        },
+        {
+          "distancePt": 32.71,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 32.5,
+            "widthPt": 426.35,
+            "xPt": 67.51,
+            "yPt": 483.8
+          },
+          "relation": "group-header",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.4,
+                "widthPt": 168.96,
+                "xPt": 67.51,
+                "yPt": 483.8
+              },
+              "text": "Aktenzeichen des Schuldnervertreters"
+            },
+            {
+              "rect": {
+                "heightPt": 10.32,
+                "widthPt": 423.91,
+                "xPt": 69.95,
+                "yPt": 505.98
+              },
+              "text": "Auf Antrag des Gläubigers wird auf Grund des Vollstreckungstitels / der Vollstreckungstitel"
+            }
+          ],
+          "text": "Aktenzeichen des Schuldnervertreters\nAuf Antrag des Gläubigers wird auf Grund des Vollstreckungstitels / der Vollstreckungstitel"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.87,
+        "widthPt": 459.39,
+        "xPt": 72.04,
+        "yPt": 549.02
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Vollstreckungstitel_Aufzaehlung_2",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "60 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 7.22,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.5,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 457.8,
+          "xPt": 72.28,
+          "yPt": 565.65
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Vollstreckungstitel_Aufzaehlung_3",
+      "group": "Vollstreckungstitel_Aufzaehlung_3",
+      "id": "p02-text-017",
+      "label": "Aktenzeichen des Schuldnervertreters",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 75.87,
+          "lineIndex": 18,
+          "overlap": 0.97,
+          "rect": {
+            "heightPt": 7.4,
+            "widthPt": 168.96,
+            "xPt": 67.51,
+            "yPt": 483.8
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.4,
+                "widthPt": 168.96,
+                "xPt": 67.51,
+                "yPt": 483.8
+              },
+              "text": "Aktenzeichen des Schuldnervertreters"
+            }
+          ],
+          "text": "Aktenzeichen des Schuldnervertreters"
+        },
+        {
+          "distancePt": 128.06,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.15,
+            "widthPt": 72.14,
+            "xPt": 456.07,
+            "yPt": 430.86
+          },
+          "relation": "group-header",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.15,
+                "widthPt": 72.14,
+                "xPt": 456.07,
+                "yPt": 430.86
+              },
+              "text": "– Schuldner –"
+            }
+          ],
+          "text": "– Schuldner –"
+        },
+        {
+          "distancePt": 38.47,
+          "lineIndex": 20,
+          "overlap": 0.99,
+          "rect": {
+            "heightPt": 44.79,
+            "widthPt": 426.35,
+            "xPt": 67.51,
+            "yPt": 483.8
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.4,
+                "widthPt": 168.96,
+                "xPt": 67.51,
+                "yPt": 483.8
+              },
+              "text": "Aktenzeichen des Schuldnervertreters"
+            },
+            {
+              "rect": {
+                "heightPt": 10.32,
+                "widthPt": 423.91,
+                "xPt": 69.95,
+                "yPt": 505.98
+              },
+              "text": "Auf Antrag des Gläubigers wird auf Grund des Vollstreckungstitels / der Vollstreckungstitel"
+            },
+            {
+              "rect": {
+                "heightPt": 9.38,
+                "widthPt": 405.61,
+                "xPt": 69.95,
+                "yPt": 519.21
+              },
+              "text": "(den oder die Titel bitte nach Art, Gericht  / Notar, Datum, Geschäftszeichen etc. bezeichnen)"
+            }
+          ],
+          "text": "Aktenzeichen des Schuldnervertreters\nAuf Antrag des Gläubigers wird auf Grund des Vollstreckungstitels / der Vollstreckungstitel\n(den oder die Titel bitte nach Art, Gericht  / Notar, Datum, Geschäftszeichen etc. bezeichnen)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.87,
+        "widthPt": 459.39,
+        "xPt": 72.04,
+        "yPt": 567.07
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Vollstreckungstitel_Aufzaehlung_3",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "42 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 7.6,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.5,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 457.8,
+          "xPt": 72.28,
+          "yPt": 584.08
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Vollstreckungstitel_Aufzaehlung_4",
+      "group": "Vollstreckungstitel_Aufzaehlung_4",
+      "id": "p02-text-018",
+      "label": "Aktenzeichen des Schuldnervertreters\nAuf Antrag des Gläubigers wird auf Grund des Vollstreckungstitels / der Vollstreckungstitel",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 68.82,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 32.5,
+            "widthPt": 426.35,
+            "xPt": 67.51,
+            "yPt": 483.8
+          },
+          "relation": "group-header",
+          "score": 0.41,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.4,
+                "widthPt": 168.96,
+                "xPt": 67.51,
+                "yPt": 483.8
+              },
+              "text": "Aktenzeichen des Schuldnervertreters"
+            },
+            {
+              "rect": {
+                "heightPt": 10.32,
+                "widthPt": 423.91,
+                "xPt": 69.95,
+                "yPt": 505.98
+              },
+              "text": "Auf Antrag des Gläubigers wird auf Grund des Vollstreckungstitels / der Vollstreckungstitel"
+            }
+          ],
+          "text": "Aktenzeichen des Schuldnervertreters\nAuf Antrag des Gläubigers wird auf Grund des Vollstreckungstitels / der Vollstreckungstitel"
+        },
+        {
+          "distancePt": 93.93,
+          "lineIndex": 18,
+          "overlap": 0.97,
+          "rect": {
+            "heightPt": 7.4,
+            "widthPt": 168.96,
+            "xPt": 67.51,
+            "yPt": 483.8
+          },
+          "relation": "group-header",
+          "score": 0.36,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.4,
+                "widthPt": 168.96,
+                "xPt": 67.51,
+                "yPt": 483.8
+              },
+              "text": "Aktenzeichen des Schuldnervertreters"
+            }
+          ],
+          "text": "Aktenzeichen des Schuldnervertreters"
+        },
+        {
+          "distancePt": 146.12,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.15,
+            "widthPt": 72.14,
+            "xPt": 456.07,
+            "yPt": 430.86
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.15,
+                "widthPt": 72.14,
+                "xPt": 456.07,
+                "yPt": 430.86
+              },
+              "text": "– Schuldner –"
+            }
+          ],
+          "text": "– Schuldner –"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.87,
+        "widthPt": 459.39,
+        "xPt": 72.04,
+        "yPt": 585.13
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Vollstreckungstitel_Aufzaehlung_4",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "62 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 7.95,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.5,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 457.8,
+          "xPt": 72.28,
+          "yPt": 602.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Vollstreckungstitel_Gesamtforderung",
+      "group": "Vollstreckungstitel_Gesamtforderung",
+      "id": "p02-check-001",
+      "label": null,
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "none",
+      "labels": [],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 8.91,
+        "widthPt": 9.36,
+        "xPt": 73.99,
+        "yPt": 613.31
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Vollstreckungstitel_Gesamtforderung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "41 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "unverified"
+    },
+    {
+      "fieldName": "Vollstreckungstitel_Teilforderung",
+      "group": "Vollstreckungstitel_Teilforderung",
+      "id": "p02-check-002",
+      "label": null,
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "none",
+      "labels": [],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 8.91,
+        "widthPt": 9.36,
+        "xPt": 73.99,
+        "yPt": 630.89
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Vollstreckungstitel_Teilforderung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "71 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "unverified"
+    },
+    {
+      "fieldName": "Vollstreckungstitel_Restforderung",
+      "group": "Vollstreckungstitel_Restforderung",
+      "id": "p02-check-003",
+      "label": null,
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "none",
+      "labels": [],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 8.91,
+        "widthPt": 9.36,
+        "xPt": 73.99,
+        "yPt": 648.61
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Vollstreckungstitel_Restforderung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "55 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "unverified"
+    },
+    {
+      "fieldName": "Durchsuchung_Privatwohnung",
+      "group": "Durchsuchung_Privatwohnung",
+      "id": "p02-check-004",
+      "label": "der zuständige Gerichtsvollzieher ermächtigt, zum Zweck der Zwangsvollstreckung die",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 24.64,
+          "lineIndex": 27,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 10.32,
+            "widthPt": 457.86,
+            "xPt": 69.95,
+            "yPt": 673.23
+          },
+          "relation": "above",
+          "score": 0.56,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.32,
+                "widthPt": 457.86,
+                "xPt": 69.95,
+                "yPt": 673.23
+              },
+              "text": "der zuständige Gerichtsvollzieher ermächtigt, zum Zweck der Zwangsvollstreckung die"
+            }
+          ],
+          "text": "der zuständige Gerichtsvollzieher ermächtigt, zum Zweck der Zwangsvollstreckung die"
+        },
+        {
+          "distancePt": 11.64,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 10.19,
+            "widthPt": 77.62,
+            "xPt": 69.95,
+            "yPt": 686.36
+          },
+          "relation": "group-header",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.19,
+                "widthPt": 77.62,
+                "xPt": 69.95,
+                "yPt": 686.36
+              },
+              "text": "Durchsuchung"
+            }
+          ],
+          "text": "Durchsuchung"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 8.91,
+        "widthPt": 9.36,
+        "xPt": 73.96,
+        "yPt": 708.19
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Durchsuchung_Privatwohnung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "74 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Durchsuchung_Arbeit_Firma",
+      "group": "Durchsuchung_Arbeit_Firma",
+      "id": "p02-check-005",
+      "label": "Durchsuchung",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 48.49,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 10.19,
+            "widthPt": 77.62,
+            "xPt": 69.95,
+            "yPt": 686.36
+          },
+          "relation": "group-header",
+          "score": 0.28,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.19,
+                "widthPt": 77.62,
+                "xPt": 69.95,
+                "yPt": 686.36
+              },
+              "text": "Durchsuchung"
+            }
+          ],
+          "text": "Durchsuchung"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 8.91,
+        "widthPt": 9.36,
+        "xPt": 73.96,
+        "yPt": 745.04
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Durchsuchung_Arbeit_Firma",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "75 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    }
+  ],
+  "form": {
+    "containsPersonalData": false,
+    "corpusVersion": "fex-de-0.1-pilot-2026-12-03",
+    "family": "justiz",
+    "holdoutSealed": false,
+    "id": "justiz-durchsuchungsanordnung",
+    "localPath": "justiz/justiz-durchsuchungsanordnung.pdf",
+    "manifestSchemaVersion": "1.1.0",
+    "pageCount": 3,
+    "pageSize": {
+      "heightPt": 841.89,
+      "widthPt": 595.28
+    },
+    "rotation": 0,
+    "sha256": "55bd486d7e33294d24f5bcffc5ee0fa2ca4ab76402758d6b052d1e2fa1851f5b",
+    "split": "validation",
+    "title": "Antrag auf Erlass einer richterlichen Durchsuchungsanordnung nach § 758a ZPO"
+  },
+  "kind": "fex-de-field-ground-truth",
+  "metricsCompatibility": {
+    "excludedWidgetPolicy": "non-paper widgets are listed in excludedWidgets with a reason and are never scored",
+    "fieldCore": "id,type,pageIndex,rect,label,labelRequired,labelVerification map directly onto tools/metrics field GT fields",
+    "labelRequiredMeaning": "true for every accepted paper field; labelVerification=none marks a missing/unproven label instead of guessing, independent of the widget-geometry verification",
+    "rect": "tools/corpus/manifest.schema.json#/$defs/rect (xPt,yPt,widthPt,heightPt, display points, top-left)",
+    "typeExtension": "radio,choice are extra types; pushbutton widgets are excluded, never fields"
+  },
+  "pages": [
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 0,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 57,
+      "vectorRectCount": 1,
+      "widthPt": 595.28,
+      "writingLineCount": 18
+    },
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 1,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 29,
+      "vectorRectCount": 1,
+      "widthPt": 595.28,
+      "writingLineCount": 73
+    },
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 2,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 15,
+      "vectorRectCount": 1,
+      "widthPt": 595.28,
+      "writingLineCount": 32
+    }
+  ],
+  "schemaVersion": "1.1.0",
+  "source": {
+    "coordinateSpace": "page-display-points-top-left",
+    "determinismScope": {
+      "byteIdenticalRuns": 2,
+      "host": "Linux x86_64",
+      "note": "Byte determinism is verified only on this host with these tool versions; sorted keys, fixed rounding and no timestamps remove run-to-run variance. Other hosts or tool versions are not claimed.",
+      "pythonVersion": "3.14.8",
+      "toolVersions": [
+        {
+          "name": "qpdf",
+          "version": "qpdf version 12.4.2"
+        },
+        {
+          "name": "mutool",
+          "version": "mutool version 1.28.5"
+        },
+        {
+          "name": "pdfinfo",
+          "version": "26.10.0"
+        }
+      ]
+    },
+    "evidence": [
+      "acroform-qpdf-json",
+      "acroform-widget-rect-qpdf-show-object",
+      "mupdf-stext-char-quads",
+      "mupdf-trace-rectangles",
+      "mupdf-trace-writing-lines",
+      "pdfinfo-page-geometry"
+    ],
+    "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
+    "extractorVersion": "1.2.0",
+    "generatedWithoutNetwork": true,
+    "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
+    "sourceBinding": {
+      "acroFormFieldCount": 45,
+      "bindingNote": "This GT is valid only for the exact source PDF edition above. Applying it to another sha256 requires a documented correspondence entry; filename, template lineage or family similarity is not sufficient.",
+      "correspondence": [],
+      "kind": "exact-source-pdf-sha256",
+      "paperFieldCount": 32,
+      "sourcePdfLocalPath": "justiz/justiz-durchsuchungsanordnung.pdf",
+      "sourcePdfSha256": "55bd486d7e33294d24f5bcffc5ee0fa2ca4ab76402758d6b052d1e2fa1851f5b"
+    },
+    "tools": [
+      {
+        "name": "qpdf",
+        "version": "qpdf version 12.4.2"
+      },
+      {
+        "name": "mutool",
+        "version": "mutool version 1.28.5"
+      },
+      {
+        "name": "pdfinfo",
+        "version": "26.10.0"
+      }
+    ]
+  }
+}

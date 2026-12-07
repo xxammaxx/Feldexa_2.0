@@ -1,0 +1,6065 @@
+{
+  "counts": {
+    "byPage": [
+      {
+        "fields": 5,
+        "pageIndex": 0,
+        "widgets": 5
+      },
+      {
+        "fields": 26,
+        "pageIndex": 1,
+        "widgets": 26
+      },
+      {
+        "fields": 24,
+        "pageIndex": 2,
+        "widgets": 24
+      },
+      {
+        "fields": 0,
+        "pageIndex": 3,
+        "widgets": 0
+      }
+    ],
+    "excluded": {
+      "calculation-helper": 0,
+      "hidden": 0,
+      "out-of-page": 0,
+      "pushbutton": 0,
+      "screen-only": 0,
+      "zero-size": 0
+    },
+    "labelAmbiguous": 13,
+    "labelAssigned": 55,
+    "labelRequired": 55,
+    "labelVerification": {
+      "ambiguous": 13,
+      "none": 0,
+      "text-confirmed": 42
+    },
+    "paperFieldCount": 55,
+    "types": {
+      "checkbox": 23,
+      "multiline": 15,
+      "text": 17
+    },
+    "verification": {
+      "unverified": 0,
+      "vector-only": 0,
+      "widget-rect+text-confirmed": 5,
+      "widget-rect+vector-confirmed": 50
+    },
+    "widgetCount": 55
+  },
+  "excludedWidgets": [],
+  "fields": [
+    {
+      "fieldName": "Förderungsnummer (nur falls vorhanden)",
+      "group": "Förderungsnummer (nur falls vorhanden)",
+      "id": "p01-text-001",
+      "label": "Förderungsnummer (nur falls vorhanden)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.22,
+          "lineIndex": 2,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 109.37,
+            "xPt": 160.38,
+            "yPt": 30.56
+          },
+          "relation": "above",
+          "score": 0.96,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 109.37,
+                "xPt": 160.38,
+                "yPt": 30.56
+              },
+              "text": "Förderungsnummer (nur falls vorhanden)"
+            }
+          ],
+          "text": "Förderungsnummer (nur falls vorhanden)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 24.12,
+        "widthPt": 280.24,
+        "xPt": 156.27,
+        "yPt": 37.41
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Förderungsnummer (nur falls vorhanden)",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "439 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.99,
+        "distancePt": 4.97,
+        "iou": 0.71,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 33.79,
+          "widthPt": 280.4,
+          "xPt": 156.02,
+          "yPt": 27.61
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Name Zeile 1",
+      "group": "Name Zeile 1",
+      "id": "p01-text-002",
+      "label": "Name",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.15,
+          "lineIndex": 65,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 16.0,
+            "xPt": 60.38,
+            "yPt": 688.12
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 16.0,
+                "xPt": 60.38,
+                "yPt": 688.12
+              },
+              "text": "Name"
+            }
+          ],
+          "text": "Name"
+        },
+        {
+          "distancePt": 67.46,
+          "lineIndex": 52,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 29.78,
+            "xPt": 56.69,
+            "yPt": 618.74
+          },
+          "relation": "group-header",
+          "score": 0.41,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 29.78,
+                "xPt": 56.69,
+                "yPt": 618.74
+              },
+              "text": "möglich."
+            }
+          ],
+          "text": "möglich."
+        },
+        {
+          "distancePt": 25.8,
+          "lineIndex": 64,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.15,
+            "widthPt": 166.86,
+            "xPt": 56.69,
+            "yPt": 659.7
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.15,
+                "widthPt": 166.86,
+                "xPt": 56.69,
+                "yPt": 659.7
+              },
+              "text": "ANGABEN ZU MEINER PERSON"
+            }
+          ],
+          "text": "ANGABEN ZU MEINER PERSON"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 13.92,
+        "widthPt": 184.86,
+        "xPt": 56.29,
+        "yPt": 693.64
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Name Zeile 1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "440 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.96,
+        "distancePt": 4.9,
+        "iou": 0.58,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 184.25,
+          "xPt": 56.69,
+          "yPt": 684.36
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Vorname Zeile 1",
+      "group": "Vorname Zeile 1",
+      "id": "p01-text-003",
+      "label": "Vorname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.15,
+          "lineIndex": 66,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 24.01,
+            "xPt": 253.13,
+            "yPt": 688.12
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 24.01,
+                "xPt": 253.13,
+                "yPt": 688.12
+              },
+              "text": "Vorname"
+            }
+          ],
+          "text": "Vorname"
+        },
+        {
+          "distancePt": 8.83,
+          "lineIndex": 67,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 28.34,
+            "xPt": 253.13,
+            "yPt": 716.39
+          },
+          "relation": "below",
+          "score": 0.21,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 28.34,
+                "xPt": 253.13,
+                "yPt": 716.39
+              },
+              "text": "Geburtsort"
+            }
+          ],
+          "text": "Geburtsort"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 13.92,
+        "widthPt": 187.91,
+        "xPt": 249.16,
+        "yPt": 693.64
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Vorname Zeile 1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "441 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.96,
+        "distancePt": 4.9,
+        "iou": 0.58,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 187.09,
+          "xPt": 249.45,
+          "yPt": 684.36
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Geburtsort",
+      "group": "Geburtsort",
+      "id": "p01-text-004",
+      "label": "Geburtsort",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.45,
+          "lineIndex": 67,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 28.34,
+            "xPt": 253.13,
+            "yPt": 716.39
+          },
+          "relation": "above",
+          "score": 0.96,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 28.34,
+                "xPt": 253.13,
+                "yPt": 716.39
+              },
+              "text": "Geburtsort"
+            }
+          ],
+          "text": "Geburtsort"
+        },
+        {
+          "distancePt": 29.8,
+          "lineIndex": 66,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 24.01,
+            "xPt": 253.13,
+            "yPt": 688.12
+          },
+          "relation": "group-header",
+          "score": 0.36,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 24.01,
+                "xPt": 253.13,
+                "yPt": 688.12
+              },
+              "text": "Vorname"
+            }
+          ],
+          "text": "Vorname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 13.92,
+        "widthPt": 187.15,
+        "xPt": 249.6,
+        "yPt": 722.29
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Geburtsort",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "443 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.94,
+        "distancePt": 5.2,
+        "iou": 0.56,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 187.09,
+          "xPt": 249.45,
+          "yPt": 712.71
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Geburtsdatum",
+      "group": "Geburtsdatum",
+      "id": "p01-text-005",
+      "label": "Geburtsdatum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.55,
+          "lineIndex": 68,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 38.02,
+            "xPt": 60.38,
+            "yPt": 716.39
+          },
+          "relation": "above",
+          "score": 0.95,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 38.02,
+                "xPt": 60.38,
+                "yPt": 716.39
+              },
+              "text": "Geburtsdatum"
+            }
+          ],
+          "text": "Geburtsdatum"
+        },
+        {
+          "distancePt": 96.21,
+          "lineIndex": 52,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 29.78,
+            "xPt": 56.69,
+            "yPt": 618.74
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 29.78,
+                "xPt": 56.69,
+                "yPt": 618.74
+              },
+              "text": "möglich."
+            }
+          ],
+          "text": "möglich."
+        },
+        {
+          "distancePt": 29.9,
+          "lineIndex": 65,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 16.0,
+            "xPt": 60.38,
+            "yPt": 688.12
+          },
+          "relation": "group-header",
+          "score": 0.36,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 16.0,
+                "xPt": 60.38,
+                "yPt": 688.12
+              },
+              "text": "Name"
+            }
+          ],
+          "text": "Name"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 13.4,
+        "widthPt": 91.47,
+        "xPt": 56.42,
+        "yPt": 722.39
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Geburtsdatum",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "442 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.96,
+        "distancePt": 5.04,
+        "iou": 0.56,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 90.71,
+          "xPt": 56.69,
+          "yPt": 712.71
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "auszubildende Person 1",
+      "group": "auszubildende Person 1",
+      "id": "p02-text-001",
+      "label": "auszubildende Person",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 43,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 59.36,
+            "xPt": 61.8,
+            "yPt": 31.18
+          },
+          "relation": "above",
+          "score": 1.0,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 59.36,
+                "xPt": 61.8,
+                "yPt": 31.18
+              },
+              "text": "auszubildende Person"
+            }
+          ],
+          "text": "auszubildende Person"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.44,
+        "widthPt": 378.14,
+        "xPt": 57.6,
+        "yPt": 35.04
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "auszubildende Person 1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "437 0 R",
+        "parentObject": "564 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 3.71,
+        "iou": 0.59,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 378.43,
+          "xPt": 57.4,
+          "yPt": 26.72
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Monat/Jahr Zeile 3",
+      "group": "Monat/Jahr Zeile 3",
+      "id": "p02-text-002",
+      "label": "Monat/Jahr",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.48,
+          "lineIndex": 72,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 30.01,
+            "xPt": 216.5,
+            "yPt": 104.88
+          },
+          "relation": "group-header",
+          "score": 0.67,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 30.01,
+                "xPt": 216.5,
+                "yPt": 104.88
+              },
+              "text": "Monat/Jahr"
+            }
+          ],
+          "text": "Monat/Jahr"
+        },
+        {
+          "distancePt": 15.0,
+          "lineIndex": 37,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 340.24,
+            "xPt": 56.7,
+            "yPt": 88.29
+          },
+          "relation": "group-header",
+          "score": 0.48,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 340.24,
+                "xPt": 56.7,
+                "yPt": 88.29
+              },
+              "text": "Ich beantrage eine Verlängerung der Förderungsdauer nach Ablauf der Förderungshöchstdauer."
+            }
+          ],
+          "text": "Ich beantrage eine Verlängerung der Förderungsdauer nach Ablauf der Förderungshöchstdauer."
+        },
+        {
+          "distancePt": 40.29,
+          "lineIndex": 0,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.14,
+            "widthPt": 242.64,
+            "xPt": 56.69,
+            "yPt": 62.36
+          },
+          "relation": "above",
+          "score": 0.44,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.14,
+                "widthPt": 242.64,
+                "xPt": 56.69,
+                "yPt": 62.36
+              },
+              "text": "ANGABEN ZUR ANSPRUCHSBERECHTIGUNG"
+            }
+          ],
+          "text": "ANGABEN ZUR ANSPRUCHSBERECHTIGUNG"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 19.64,
+        "widthPt": 72.26,
+        "xPt": 213.34,
+        "yPt": 110.8
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Monat/Jahr Zeile 3",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "449 0 R",
+        "parentObject": "561 0 R",
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.99,
+        "distancePt": 4.4,
+        "iou": 0.69,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 28.34,
+          "widthPt": 71.97,
+          "xPt": 213.66,
+          "yPt": 102.05
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "A. Verlängerung der Förderungsdauer mit Begründung",
+      "group": null,
+      "id": "p02-check-001",
+      "label": "Ich werde mein Studium voraussichtlich im",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 31.61,
+          "lineIndex": 38,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.92,
+            "widthPt": 153.52,
+            "xPt": 56.7,
+            "yPt": 103.74
+          },
+          "relation": "above",
+          "score": 0.5,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.92,
+                "widthPt": 153.52,
+                "xPt": 56.7,
+                "yPt": 103.74
+              },
+              "text": "Ich werde mein Studium voraussichtlich im"
+            }
+          ],
+          "text": "Ich werde mein Studium voraussichtlich im"
+        },
+        {
+          "distancePt": 45.47,
+          "lineIndex": 37,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 340.24,
+            "xPt": 56.7,
+            "yPt": 88.29
+          },
+          "relation": "group-header",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 340.24,
+                "xPt": 56.7,
+                "yPt": 88.29
+              },
+              "text": "Ich beantrage eine Verlängerung der Förderungsdauer nach Ablauf der Förderungshöchstdauer."
+            }
+          ],
+          "text": "Ich beantrage eine Verlängerung der Förderungsdauer nach Ablauf der Förderungshöchstdauer."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 56.84,
+        "yPt": 141.27
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "A. Verlängerung der Förderungsdauer mit Begründung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "450 0 R",
+        "parentObject": "516 0 R",
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.01,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.3,
+          "xPt": 56.84,
+          "yPt": 141.27
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Krankheit/Erkrankung",
+      "group": "Krankheit/Erkrankung",
+      "id": "p02-check-002",
+      "label": "A. Verlängerung der Förderungsdauer mit Begründung\nhöchstdauer aufgrund/infolge",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 7.93,
+          "lineIndex": 36,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 26.26,
+            "widthPt": 208.66,
+            "xPt": 76.54,
+            "yPt": 142.44
+          },
+          "relation": "group-header",
+          "score": 0.56,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 208.48,
+                "xPt": 76.72,
+                "yPt": 142.44
+              },
+              "text": "A. Verlängerung der Förderungsdauer mit Begründung"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 103.62,
+                "xPt": 76.54,
+                "yPt": 161.19
+              },
+              "text": "höchstdauer aufgrund/infolge"
+            }
+          ],
+          "text": "A. Verlängerung der Förderungsdauer mit Begründung\nhöchstdauer aufgrund/infolge"
+        },
+        {
+          "distancePt": 17.53,
+          "lineIndex": 35,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 26.26,
+            "widthPt": 340.16,
+            "xPt": 76.54,
+            "yPt": 142.44
+          },
+          "relation": "group-header",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 208.48,
+                "xPt": 76.72,
+                "yPt": 142.44
+              },
+              "text": "A. Verlängerung der Förderungsdauer mit Begründung"
+            },
+            {
+              "rect": {
+                "heightPt": 8.56,
+                "widthPt": 340.16,
+                "xPt": 76.54,
+                "yPt": 150.53
+              },
+              "text": "Ich beantrage eine Verlängerung der Förderungsdauer wegen Überschreitung der Förderungs­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 103.62,
+                "xPt": 76.54,
+                "yPt": 161.19
+              },
+              "text": "höchstdauer aufgrund/infolge"
+            }
+          ],
+          "text": "A. Verlängerung der Förderungsdauer mit Begründung\nIch beantrage eine Verlängerung der Förderungsdauer wegen Überschreitung der Förderungs­\nhöchstdauer aufgrund/infolge"
+        },
+        {
+          "distancePt": 26.67,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 208.48,
+            "xPt": 76.72,
+            "yPt": 142.44
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 208.48,
+                "xPt": 76.72,
+                "yPt": 142.44
+              },
+              "text": "A. Verlängerung der Förderungsdauer mit Begründung"
+            }
+          ],
+          "text": "A. Verlängerung der Förderungsdauer mit Begründung"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 77.13,
+        "yPt": 176.62
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Krankheit/Erkrankung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "451 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.3,
+          "xPt": 77.13,
+          "yPt": 176.62
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Schwangerschaft",
+      "group": "Schwangerschaft",
+      "id": "p02-check-003",
+      "label": "A. Verlängerung der Förderungsdauer mit Begründung\nhöchstdauer aufgrund/infolge",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 37.22,
+          "lineIndex": 36,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 26.26,
+            "widthPt": 208.66,
+            "xPt": 76.54,
+            "yPt": 142.44
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 208.48,
+                "xPt": 76.72,
+                "yPt": 142.44
+              },
+              "text": "A. Verlängerung der Förderungsdauer mit Begründung"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 103.62,
+                "xPt": 76.54,
+                "yPt": 161.19
+              },
+              "text": "höchstdauer aufgrund/infolge"
+            }
+          ],
+          "text": "A. Verlängerung der Förderungsdauer mit Begründung\nhöchstdauer aufgrund/infolge"
+        },
+        {
+          "distancePt": 46.82,
+          "lineIndex": 35,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 26.26,
+            "widthPt": 340.16,
+            "xPt": 76.54,
+            "yPt": 142.44
+          },
+          "relation": "group-header",
+          "score": 0.28,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 208.48,
+                "xPt": 76.72,
+                "yPt": 142.44
+              },
+              "text": "A. Verlängerung der Förderungsdauer mit Begründung"
+            },
+            {
+              "rect": {
+                "heightPt": 8.56,
+                "widthPt": 340.16,
+                "xPt": 76.54,
+                "yPt": 150.53
+              },
+              "text": "Ich beantrage eine Verlängerung der Förderungsdauer wegen Überschreitung der Förderungs­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 103.62,
+                "xPt": 76.54,
+                "yPt": 161.19
+              },
+              "text": "höchstdauer aufgrund/infolge"
+            }
+          ],
+          "text": "A. Verlängerung der Förderungsdauer mit Begründung\nIch beantrage eine Verlängerung der Förderungsdauer wegen Überschreitung der Förderungs­\nhöchstdauer aufgrund/infolge"
+        },
+        {
+          "distancePt": 55.96,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 208.48,
+            "xPt": 76.72,
+            "yPt": 142.44
+          },
+          "relation": "group-header",
+          "score": 0.25,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 208.48,
+                "xPt": 76.72,
+                "yPt": 142.44
+              },
+              "text": "A. Verlängerung der Förderungsdauer mit Begründung"
+            }
+          ],
+          "text": "A. Verlängerung der Förderungsdauer mit Begründung"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 77.13,
+        "yPt": 205.91
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Schwangerschaft",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "452 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.3,
+          "xPt": 77.13,
+          "yPt": 205.91
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Pflege und Erziehung eines Kindes bis zu 14 Jahren",
+      "group": "Pflege und Erziehung eines Kindes bis zu 14 Jahren",
+      "id": "p02-check-004",
+      "label": "Pflege und Erziehung eines Kindes bis zu 14 Jahren",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 8.15,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 185.43,
+            "xPt": 96.59,
+            "yPt": 238.54
+          },
+          "relation": "right",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 185.43,
+                "xPt": 96.59,
+                "yPt": 238.54
+              },
+              "text": "Pflege und Erziehung eines Kindes bis zu 14 Jahren"
+            }
+          ],
+          "text": "Pflege und Erziehung eines Kindes bis zu 14 Jahren"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 77.13,
+        "yPt": 235.69
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Pflege und Erziehung eines Kindes bis zu 14 Jahren",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "453 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.3,
+          "xPt": 77.13,
+          "yPt": 235.69
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "in häuslicher Umgebung erfolgender Pflege eines mindestens in Pflegegrad 3 eingeordneten nahen Angehörigen",
+      "group": "in häuslicher Umgebung erfolgender Pflege eines mindestens in Pflegegrad 3 eingeordneten nahen Angehörigen",
+      "id": "p02-check-005",
+      "label": "in häuslicher Umgebung erfolgender Pflege eines mindestens in Pflegegrad 3 eingeordneten",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 8.15,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 329.94,
+            "xPt": 96.59,
+            "yPt": 269.09
+          },
+          "relation": "right",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 329.94,
+                "xPt": 96.59,
+                "yPt": 269.09
+              },
+              "text": "in häuslicher Umgebung erfolgender Pflege eines mindestens in Pflegegrad 3 eingeordneten"
+            }
+          ],
+          "text": "in häuslicher Umgebung erfolgender Pflege eines mindestens in Pflegegrad 3 eingeordneten"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 77.13,
+        "yPt": 266.78
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "in häuslicher Umgebung erfolgender Pflege eines mindestens in Pflegegrad 3 eingeordneten nahen Angehörigen",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "454 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.3,
+          "xPt": 77.13,
+          "yPt": 266.78
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Beginn Zeile 9",
+      "group": "Beginn Zeile 9",
+      "id": "p02-text-003",
+      "label": "Beginn",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.61,
+          "lineIndex": 71,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.56,
+            "widthPt": 18.68,
+            "xPt": 99.57,
+            "yPt": 292.27
+          },
+          "relation": "group-header",
+          "score": 0.69,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.56,
+                "widthPt": 18.68,
+                "xPt": 99.57,
+                "yPt": 292.27
+              },
+              "text": "Beginn"
+            }
+          ],
+          "text": "Beginn"
+        },
+        {
+          "distancePt": 12.23,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 71.61,
+            "xPt": 96.59,
+            "yPt": 278.75
+          },
+          "relation": "group-header",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 71.61,
+                "xPt": 96.59,
+                "yPt": 278.75
+              },
+              "text": "nahen Angehörigen"
+            }
+          ],
+          "text": "nahen Angehörigen"
+        },
+        {
+          "distancePt": 21.83,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 329.94,
+            "xPt": 96.59,
+            "yPt": 269.09
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 329.94,
+                "xPt": 96.59,
+                "yPt": 269.09
+              },
+              "text": "in häuslicher Umgebung erfolgender Pflege eines mindestens in Pflegegrad 3 eingeordneten"
+            }
+          ],
+          "text": "in häuslicher Umgebung erfolgender Pflege eines mindestens in Pflegegrad 3 eingeordneten"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 19.64,
+        "widthPt": 72.26,
+        "xPt": 96.61,
+        "yPt": 298.43
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Beginn Zeile 9",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "535 0 R",
+        "parentObject": "558 0 R",
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.98,
+        "distancePt": 4.72,
+        "iou": 0.67,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 28.35,
+          "widthPt": 71.97,
+          "xPt": 96.73,
+          "yPt": 289.36
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "(voraussichtliches) Ende Zeile 9",
+      "group": "(voraussichtliches) Ende Zeile 9",
+      "id": "p02-text-004",
+      "label": "(voraussichtliches) Ende",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.61,
+          "lineIndex": 66,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 65.35,
+            "xPt": 192.28,
+            "yPt": 292.19
+          },
+          "relation": "group-header",
+          "score": 0.69,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 65.35,
+                "xPt": 192.28,
+                "yPt": 292.19
+              },
+              "text": "(voraussichtliches) Ende"
+            }
+          ],
+          "text": "(voraussichtliches) Ende"
+        },
+        {
+          "distancePt": 21.83,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 329.94,
+            "xPt": 96.59,
+            "yPt": 269.09
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 329.94,
+                "xPt": 96.59,
+                "yPt": 269.09
+              },
+              "text": "in häuslicher Umgebung erfolgender Pflege eines mindestens in Pflegegrad 3 eingeordneten"
+            }
+          ],
+          "text": "in häuslicher Umgebung erfolgender Pflege eines mindestens in Pflegegrad 3 eingeordneten"
+        },
+        {
+          "distancePt": 189.11,
+          "lineIndex": 72,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 30.01,
+            "xPt": 216.5,
+            "yPt": 104.88
+          },
+          "relation": "group-header",
+          "score": 0.28,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 30.01,
+                "xPt": 216.5,
+                "yPt": 104.88
+              },
+              "text": "Monat/Jahr"
+            }
+          ],
+          "text": "Monat/Jahr"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 19.64,
+        "widthPt": 72.26,
+        "xPt": 189.56,
+        "yPt": 298.43
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "(voraussichtliches) Ende Zeile 9",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "536 0 R",
+        "parentObject": "555 0 R",
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.98,
+        "distancePt": 4.72,
+        "iou": 0.67,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 28.35,
+          "widthPt": 71.97,
+          "xPt": 189.44,
+          "yPt": 289.36
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "(durchschnittlicher) Umfang in Stunden je Woche Zeile 9",
+      "group": "(durchschnittlicher) Umfang in Stunden je Woche Zeile 9",
+      "id": "p02-text-005",
+      "label": "(durchschnittlicher) Umfang in Stunden je Woche",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 6.57,
+          "lineIndex": 69,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 130.28,
+            "xPt": 285.24,
+            "yPt": 292.19
+          },
+          "relation": "group-header",
+          "score": 0.58,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 130.28,
+                "xPt": 285.24,
+                "yPt": 292.19
+              },
+              "text": "(durchschnittlicher) Umfang in Stunden je Woche"
+            }
+          ],
+          "text": "(durchschnittlicher) Umfang in Stunden je Woche"
+        },
+        {
+          "distancePt": 27.79,
+          "lineIndex": 21,
+          "overlap": 0.93,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 329.94,
+            "xPt": 96.59,
+            "yPt": 269.09
+          },
+          "relation": "group-header",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 329.94,
+                "xPt": 96.59,
+                "yPt": 269.09
+              },
+              "text": "in häuslicher Umgebung erfolgender Pflege eines mindestens in Pflegegrad 3 eingeordneten"
+            }
+          ],
+          "text": "in häuslicher Umgebung erfolgender Pflege eines mindestens in Pflegegrad 3 eingeordneten"
+        },
+        {
+          "distancePt": 194.73,
+          "lineIndex": 39,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.92,
+            "widthPt": 45.35,
+            "xPt": 291.31,
+            "yPt": 103.74
+          },
+          "relation": "group-header",
+          "score": 0.28,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.92,
+                "widthPt": 45.35,
+                "xPt": 291.31,
+                "yPt": 103.74
+              },
+              "text": "abschließen."
+            }
+          ],
+          "text": "abschließen."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.44,
+        "widthPt": 154.07,
+        "xPt": 282.55,
+        "yPt": 304.39
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "(durchschnittlicher) Umfang in Stunden je Woche Zeile 9",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "537 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Behinderung",
+      "group": "Behinderung",
+      "id": "p02-check-006",
+      "label": "Behinderung",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 8.15,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 45.36,
+            "xPt": 96.59,
+            "yPt": 330.05
+          },
+          "relation": "right",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 45.36,
+                "xPt": 96.59,
+                "yPt": 330.05
+              },
+              "text": "Behinderung"
+            }
+          ],
+          "text": "Behinderung"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 77.13,
+        "yPt": 327.0
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Behinderung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "455 0 R",
+        "parentObject": "495 0 R",
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.3,
+          "xPt": 77.13,
+          "yPt": 327.0
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Mitwirkung als gewähltes Mitglied in gesetzlich oder satzungsmäßig vorgesehenen Gremien und Organen",
+      "group": "Mitwirkung als gewähltes Mitglied in gesetzlich oder satzungsmäßig vorgesehenen Gremien und Organen",
+      "id": "p02-check-007",
+      "label": "Mitwirkung als gewähltes Mitglied in gesetzlich oder satzungsmäßig vorgesehenen Gremien und",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 8.15,
+          "lineIndex": 29,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 342.37,
+            "xPt": 96.59,
+            "yPt": 356.96
+          },
+          "relation": "right",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 342.37,
+                "xPt": 96.59,
+                "yPt": 356.96
+              },
+              "text": "Mitwirkung als gewähltes Mitglied in gesetzlich oder satzungsmäßig vorgesehenen Gremien und"
+            }
+          ],
+          "text": "Mitwirkung als gewähltes Mitglied in gesetzlich oder satzungsmäßig vorgesehenen Gremien und"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 77.13,
+        "yPt": 355.64
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Mitwirkung als gewähltes Mitglied in gesetzlich oder satzungsmäßig vorgesehenen Gremien und Organen",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "456 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.3,
+          "xPt": 77.13,
+          "yPt": 355.64
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Beginn Zeile 12",
+      "group": "Beginn Zeile 12",
+      "id": "p02-text-006",
+      "label": "Beginn",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.5,
+          "lineIndex": 73,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.56,
+            "widthPt": 18.68,
+            "xPt": 99.57,
+            "yPt": 390.35
+          },
+          "relation": "group-header",
+          "score": 0.69,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.56,
+                "widthPt": 18.68,
+                "xPt": 99.57,
+                "yPt": 390.35
+              },
+              "text": "Beginn"
+            }
+          ],
+          "text": "Beginn"
+        },
+        {
+          "distancePt": 14.32,
+          "lineIndex": 31,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 15.53,
+            "widthPt": 340.16,
+            "xPt": 96.59,
+            "yPt": 366.56
+          },
+          "relation": "group-header",
+          "score": 0.48,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 340.16,
+                "xPt": 96.59,
+                "yPt": 366.56
+              },
+              "text": "Organen der Hochschulen/Akademien, der dortigen Selbstverwaltung der Studierenden, der Stu­"
+            },
+            {
+              "rect": {
+                "heightPt": 5.86,
+                "widthPt": 113.39,
+                "xPt": 96.59,
+                "yPt": 376.23
+              },
+              "text": "dierendenwerke und der Länder"
+            }
+          ],
+          "text": "Organen der Hochschulen/Akademien, der dortigen Selbstverwaltung der Studierenden, der Stu­\ndierendenwerke und der Länder"
+        },
+        {
+          "distancePt": 22.33,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 25.13,
+            "widthPt": 342.37,
+            "xPt": 96.59,
+            "yPt": 356.96
+          },
+          "relation": "group-header",
+          "score": 0.41,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 342.37,
+                "xPt": 96.59,
+                "yPt": 356.96
+              },
+              "text": "Mitwirkung als gewähltes Mitglied in gesetzlich oder satzungsmäßig vorgesehenen Gremien und"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 340.16,
+                "xPt": 96.59,
+                "yPt": 366.56
+              },
+              "text": "Organen der Hochschulen/Akademien, der dortigen Selbstverwaltung der Studierenden, der Stu­"
+            },
+            {
+              "rect": {
+                "heightPt": 5.86,
+                "widthPt": 113.39,
+                "xPt": 96.59,
+                "yPt": 376.23
+              },
+              "text": "dierendenwerke und der Länder"
+            }
+          ],
+          "text": "Mitwirkung als gewähltes Mitglied in gesetzlich oder satzungsmäßig vorgesehenen Gremien und\nOrganen der Hochschulen/Akademien, der dortigen Selbstverwaltung der Studierenden, der Stu­\ndierendenwerke und der Länder"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 19.64,
+        "widthPt": 72.26,
+        "xPt": 96.61,
+        "yPt": 396.4
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Beginn Zeile 12",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "538 0 R",
+        "parentObject": "554 0 R",
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.98,
+        "distancePt": 4.61,
+        "iou": 0.68,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 28.34,
+          "widthPt": 71.97,
+          "xPt": 96.73,
+          "yPt": 387.44
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "(voraussichtliches) Ende Zeile 12",
+      "group": "(voraussichtliches) Ende Zeile 12",
+      "id": "p02-text-007",
+      "label": "(voraussichtliches) Ende",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.5,
+          "lineIndex": 67,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 65.35,
+            "xPt": 192.28,
+            "yPt": 390.27
+          },
+          "relation": "group-header",
+          "score": 0.69,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 65.35,
+                "xPt": 192.28,
+                "yPt": 390.27
+              },
+              "text": "(voraussichtliches) Ende"
+            }
+          ],
+          "text": "(voraussichtliches) Ende"
+        },
+        {
+          "distancePt": 22.33,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 25.13,
+            "widthPt": 342.37,
+            "xPt": 96.59,
+            "yPt": 356.96
+          },
+          "relation": "group-header",
+          "score": 0.41,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 342.37,
+                "xPt": 96.59,
+                "yPt": 356.96
+              },
+              "text": "Mitwirkung als gewähltes Mitglied in gesetzlich oder satzungsmäßig vorgesehenen Gremien und"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 340.16,
+                "xPt": 96.59,
+                "yPt": 366.56
+              },
+              "text": "Organen der Hochschulen/Akademien, der dortigen Selbstverwaltung der Studierenden, der Stu­"
+            },
+            {
+              "rect": {
+                "heightPt": 5.86,
+                "widthPt": 113.39,
+                "xPt": 96.59,
+                "yPt": 376.23
+              },
+              "text": "dierendenwerke und der Länder"
+            }
+          ],
+          "text": "Mitwirkung als gewähltes Mitglied in gesetzlich oder satzungsmäßig vorgesehenen Gremien und\nOrganen der Hochschulen/Akademien, der dortigen Selbstverwaltung der Studierenden, der Stu­\ndierendenwerke und der Länder"
+        },
+        {
+          "distancePt": 98.58,
+          "lineIndex": 66,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 65.35,
+            "xPt": 192.28,
+            "yPt": 292.19
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 65.35,
+                "xPt": 192.28,
+                "yPt": 292.19
+              },
+              "text": "(voraussichtliches) Ende"
+            }
+          ],
+          "text": "(voraussichtliches) Ende"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 19.64,
+        "widthPt": 72.26,
+        "xPt": 189.56,
+        "yPt": 396.4
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "(voraussichtliches) Ende Zeile 12",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "539 0 R",
+        "parentObject": "553 0 R",
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.98,
+        "distancePt": 4.62,
+        "iou": 0.67,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 28.34,
+          "widthPt": 71.97,
+          "xPt": 189.44,
+          "yPt": 387.44
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "(durchschnittlicher) Umfang in Stunden je Woche Zeile 12",
+      "group": "(durchschnittlicher) Umfang in Stunden je Woche Zeile 12",
+      "id": "p02-text-008",
+      "label": "(durchschnittlicher) Umfang in Stunden je Woche",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 6.45,
+          "lineIndex": 70,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 130.28,
+            "xPt": 285.24,
+            "yPt": 390.27
+          },
+          "relation": "group-header",
+          "score": 0.58,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 130.28,
+                "xPt": 285.24,
+                "yPt": 390.27
+              },
+              "text": "(durchschnittlicher) Umfang in Stunden je Woche"
+            }
+          ],
+          "text": "(durchschnittlicher) Umfang in Stunden je Woche"
+        },
+        {
+          "distancePt": 28.28,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 25.13,
+            "widthPt": 342.37,
+            "xPt": 96.59,
+            "yPt": 356.96
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 342.37,
+                "xPt": 96.59,
+                "yPt": 356.96
+              },
+              "text": "Mitwirkung als gewähltes Mitglied in gesetzlich oder satzungsmäßig vorgesehenen Gremien und"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 340.16,
+                "xPt": 96.59,
+                "yPt": 366.56
+              },
+              "text": "Organen der Hochschulen/Akademien, der dortigen Selbstverwaltung der Studierenden, der Stu­"
+            },
+            {
+              "rect": {
+                "heightPt": 5.86,
+                "widthPt": 113.39,
+                "xPt": 96.59,
+                "yPt": 376.23
+              },
+              "text": "dierendenwerke und der Länder"
+            }
+          ],
+          "text": "Mitwirkung als gewähltes Mitglied in gesetzlich oder satzungsmäßig vorgesehenen Gremien und\nOrganen der Hochschulen/Akademien, der dortigen Selbstverwaltung der Studierenden, der Stu­\ndierendenwerke und der Länder"
+        },
+        {
+          "distancePt": 104.53,
+          "lineIndex": 69,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 130.28,
+            "xPt": 285.24,
+            "yPt": 292.19
+          },
+          "relation": "group-header",
+          "score": 0.36,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 130.28,
+                "xPt": 285.24,
+                "yPt": 292.19
+              },
+              "text": "(durchschnittlicher) Umfang in Stunden je Woche"
+            }
+          ],
+          "text": "(durchschnittlicher) Umfang in Stunden je Woche"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.44,
+        "widthPt": 154.07,
+        "xPt": 282.55,
+        "yPt": 402.35
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "(durchschnittlicher) Umfang in Stunden je Woche Zeile 12",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "540 0 R",
+        "parentObject": "552 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "erstmaligen Nichtbestehens der Abschlussprüfung",
+      "group": "erstmaligen Nichtbestehens der Abschlussprüfung",
+      "id": "p02-check-008",
+      "label": "erstmaligen Nichtbestehens der Abschlussprüfung",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 8.15,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 180.1,
+            "xPt": 96.59,
+            "yPt": 429.87
+          },
+          "relation": "right",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 180.1,
+                "xPt": 96.59,
+                "yPt": 429.87
+              },
+              "text": "erstmaligen Nichtbestehens der Abschlussprüfung"
+            }
+          ],
+          "text": "erstmaligen Nichtbestehens der Abschlussprüfung"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 77.13,
+        "yPt": 426.16
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "erstmaligen Nichtbestehens der Abschlussprüfung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "457 0 R",
+        "parentObject": "486 0 R",
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.3,
+          "xPt": 77.13,
+          "yPt": 426.16
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Ausbildungsverzögerung/-hindernissen aus dem Verantwortungsbereich der Ausbildungsstätte …",
+      "group": "Ausbildungsverzögerung/-hindernissen aus dem Verantwortungsbereich der Ausbildungsstätte …",
+      "id": "p02-check-009",
+      "label": "Ausbildungsverzögerung/-hindernissen aus dem Verantwortungsbereich der Ausbildungsstätte",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 8.15,
+          "lineIndex": 32,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 342.36,
+            "xPt": 96.59,
+            "yPt": 460.28
+          },
+          "relation": "right",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 342.36,
+                "xPt": 96.59,
+                "yPt": 460.28
+              },
+              "text": "Ausbildungsverzögerung/-hindernissen aus dem Verantwortungsbereich der Ausbildungsstätte"
+            }
+          ],
+          "text": "Ausbildungsverzögerung/-hindernissen aus dem Verantwortungsbereich der Ausbildungsstätte"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 77.13,
+        "yPt": 457.91
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Ausbildungsverzögerung/-hindernissen aus dem Verantwortungsbereich der Ausbildungsstätte …",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "458 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.3,
+          "xPt": 77.13,
+          "yPt": 457.91
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "eines sonstigen schwerwiegenden Grundes",
+      "group": "eines sonstigen schwerwiegenden Grundes",
+      "id": "p02-check-010",
+      "label": "eines sonstigen schwerwiegenden Grundes",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 8.15,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 156.96,
+            "xPt": 96.59,
+            "yPt": 495.43
+          },
+          "relation": "right",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 156.96,
+                "xPt": 96.59,
+                "yPt": 495.43
+              },
+              "text": "eines sonstigen schwerwiegenden Grundes"
+            }
+          ],
+          "text": "eines sonstigen schwerwiegenden Grundes"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 77.13,
+        "yPt": 493.25
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "eines sonstigen schwerwiegenden Grundes",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "459 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.01,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.72,
+          "widthPt": 11.3,
+          "xPt": 77.13,
+          "yPt": 493.25
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Bezeichnung",
+      "group": "Bezeichnung",
+      "id": "p02-text-009",
+      "label": "Bezeichnung",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 75,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.56,
+            "widthPt": 34.69,
+            "xPt": 100.28,
+            "yPt": 510.25
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.56,
+                "widthPt": 34.69,
+                "xPt": 100.28,
+                "yPt": 510.25
+              },
+              "text": "Bezeichnung"
+            }
+          ],
+          "text": "Bezeichnung"
+        },
+        {
+          "distancePt": 12.87,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 33.06,
+            "widthPt": 340.16,
+            "xPt": 96.59,
+            "yPt": 469.88
+          },
+          "relation": "group-header",
+          "score": 0.5,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 340.16,
+                "xPt": 96.59,
+                "yPt": 469.88
+              },
+              "text": "(z. B. verspätete Zulassung zum Studium oder zu ausbildungs- und prüfungsnotwendigen Lehr­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 196.99,
+                "xPt": 96.59,
+                "yPt": 479.48
+              },
+              "text": "veranstaltungen, Verzögerungen im Prüfungsverfahren)"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 156.96,
+                "xPt": 96.59,
+                "yPt": 495.43
+              },
+              "text": "eines sonstigen schwerwiegenden Grundes"
+            }
+          ],
+          "text": "(z. B. verspätete Zulassung zum Studium oder zu ausbildungs- und prüfungsnotwendigen Lehr­\nveranstaltungen, Verzögerungen im Prüfungsverfahren)\neines sonstigen schwerwiegenden Grundes"
+        },
+        {
+          "distancePt": 78.43,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 180.1,
+            "xPt": 96.59,
+            "yPt": 429.87
+          },
+          "relation": "group-header",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 180.1,
+                "xPt": 96.59,
+                "yPt": 429.87
+              },
+              "text": "erstmaligen Nichtbestehens der Abschlussprüfung"
+            }
+          ],
+          "text": "erstmaligen Nichtbestehens der Abschlussprüfung"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.44,
+        "widthPt": 340.4,
+        "xPt": 96.22,
+        "yPt": 515.81
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Bezeichnung",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "541 0 R",
+        "parentObject": "551 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.99,
+        "distancePt": 4.71,
+        "iou": 0.59,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 340.16,
+          "xPt": 96.59,
+          "yPt": 506.49
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Folgende Prüfungsleistungen fehlen mir am Ende der Förderungshöchstdauer",
+      "group": "Folgende Prüfungsleistungen fehlen mir am Ende der Förderungshöchstdauer",
+      "id": "p02-check-011",
+      "label": "Folgende Prüfungsleistungen fehlen mir am Ende der Förderungshöchstdauer:",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 8.15,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 278.8,
+            "xPt": 96.59,
+            "yPt": 541.49
+          },
+          "relation": "right",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 278.8,
+                "xPt": 96.59,
+                "yPt": 541.49
+              },
+              "text": "Folgende Prüfungsleistungen fehlen mir am Ende der Förderungshöchstdauer:"
+            }
+          ],
+          "text": "Folgende Prüfungsleistungen fehlen mir am Ende der Förderungshöchstdauer:"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 77.13,
+        "yPt": 538.42
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Folgende Prüfungsleistungen fehlen mir am Ende der Förderungshöchstdauer",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "460 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.3,
+          "xPt": 77.13,
+          "yPt": 538.42
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Bezeichnung/ggf. Anzahl fehlender ECTS Zeile 18",
+      "group": "Bezeichnung/ggf",
+      "id": "p02-text-010",
+      "label": "Bezeichnung/ggf. Anzahl fehlender ECTS",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.14,
+          "lineIndex": 76,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 110.4,
+            "xPt": 100.28,
+            "yPt": 556.95
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 110.4,
+                "xPt": 100.28,
+                "yPt": 556.95
+              },
+              "text": "Bezeichnung/ggf. Anzahl fehlender ECTS"
+            }
+          ],
+          "text": "Bezeichnung/ggf. Anzahl fehlender ECTS"
+        },
+        {
+          "distancePt": 13.72,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 278.8,
+            "xPt": 96.59,
+            "yPt": 541.49
+          },
+          "relation": "group-header",
+          "score": 0.49,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 278.8,
+                "xPt": 96.59,
+                "yPt": 541.49
+              },
+              "text": "Folgende Prüfungsleistungen fehlen mir am Ende der Förderungshöchstdauer:"
+            }
+          ],
+          "text": "Folgende Prüfungsleistungen fehlen mir am Ende der Förderungshöchstdauer:"
+        },
+        {
+          "distancePt": 75.73,
+          "lineIndex": 34,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 26.71,
+            "widthPt": 342.36,
+            "xPt": 96.59,
+            "yPt": 460.28
+          },
+          "relation": "group-header",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 342.36,
+                "xPt": 96.59,
+                "yPt": 460.28
+              },
+              "text": "Ausbildungsverzögerung/-hindernissen aus dem Verantwortungsbereich der Ausbildungsstätte"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 340.16,
+                "xPt": 96.59,
+                "yPt": 469.88
+              },
+              "text": "(z. B. verspätete Zulassung zum Studium oder zu ausbildungs- und prüfungsnotwendigen Lehr­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 196.99,
+                "xPt": 96.59,
+                "yPt": 479.48
+              },
+              "text": "veranstaltungen, Verzögerungen im Prüfungsverfahren)"
+            }
+          ],
+          "text": "Ausbildungsverzögerung/-hindernissen aus dem Verantwortungsbereich der Ausbildungsstätte\n(z. B. verspätete Zulassung zum Studium oder zu ausbildungs- und prüfungsnotwendigen Lehr­\nveranstaltungen, Verzögerungen im Prüfungsverfahren)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.44,
+        "widthPt": 340.4,
+        "xPt": 96.22,
+        "yPt": 562.72
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Bezeichnung/ggf. Anzahl fehlender ECTS Zeile 18",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "542 0 R",
+        "parentObject": "550 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.98,
+        "distancePt": 4.85,
+        "iou": 0.58,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 340.16,
+          "xPt": 96.59,
+          "yPt": 553.26
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Bezeichnung/ggf. Anzahl fehlender ECTS Zeile 19",
+      "group": "Bezeichnung/ggf",
+      "id": "p02-text-011",
+      "label": "Bezeichnung",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 71.78,
+          "lineIndex": 75,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.56,
+            "widthPt": 34.69,
+            "xPt": 100.28,
+            "yPt": 510.25
+          },
+          "relation": "group-header",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.56,
+                "widthPt": 34.69,
+                "xPt": 100.28,
+                "yPt": 510.25
+              },
+              "text": "Bezeichnung"
+            }
+          ],
+          "text": "Bezeichnung"
+        },
+        {
+          "distancePt": 84.65,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 33.06,
+            "widthPt": 340.16,
+            "xPt": 96.59,
+            "yPt": 469.88
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 340.16,
+                "xPt": 96.59,
+                "yPt": 469.88
+              },
+              "text": "(z. B. verspätete Zulassung zum Studium oder zu ausbildungs- und prüfungsnotwendigen Lehr­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 196.99,
+                "xPt": 96.59,
+                "yPt": 479.48
+              },
+              "text": "veranstaltungen, Verzögerungen im Prüfungsverfahren)"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 156.96,
+                "xPt": 96.59,
+                "yPt": 495.43
+              },
+              "text": "eines sonstigen schwerwiegenden Grundes"
+            }
+          ],
+          "text": "(z. B. verspätete Zulassung zum Studium oder zu ausbildungs- und prüfungsnotwendigen Lehr­\nveranstaltungen, Verzögerungen im Prüfungsverfahren)\neines sonstigen schwerwiegenden Grundes"
+        },
+        {
+          "distancePt": 25.01,
+          "lineIndex": 76,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 110.4,
+            "xPt": 100.28,
+            "yPt": 556.95
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 110.4,
+                "xPt": 100.28,
+                "yPt": 556.95
+              },
+              "text": "Bezeichnung/ggf. Anzahl fehlender ECTS"
+            }
+          ],
+          "text": "Bezeichnung/ggf. Anzahl fehlender ECTS"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.44,
+        "widthPt": 340.4,
+        "xPt": 96.22,
+        "yPt": 587.59
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Bezeichnung/ggf. Anzahl fehlender ECTS Zeile 19",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "543 0 R",
+        "parentObject": "550 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.99,
+        "distancePt": 4.71,
+        "iou": 0.59,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 340.16,
+          "xPt": 96.59,
+          "yPt": 578.27
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "B. \u0007Verlängerung der Förderungsdauer ohne Begründung (Flexibilitätssemester)",
+      "group": null,
+      "id": "p02-check-012",
+      "label": "B.  Verlängerung der Förderungsdauer ohne Begründung (Flexibilitätssemester)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 8.56,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 302.29,
+            "xPt": 76.54,
+            "yPt": 626.74
+          },
+          "relation": "right",
+          "score": 0.43,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 302.29,
+                "xPt": 76.54,
+                "yPt": 626.74
+              },
+              "text": "B.  Verlängerung der Förderungsdauer ohne Begründung (Flexibilitätssemester)"
+            }
+          ],
+          "text": "B.  Verlängerung der Förderungsdauer ohne Begründung (Flexibilitätssemester)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 56.67,
+        "yPt": 625.31
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "B. \u0007Verlängerung der Förderungsdauer ohne Begründung (Flexibilitätssemester)",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "461 0 R",
+        "parentObject": "469 0 R",
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.31,
+          "xPt": 56.67,
+          "yPt": 625.31
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "C. \u0007Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss",
+      "group": null,
+      "id": "p02-check-013",
+      "label": "C.  Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 8.56,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 266.29,
+            "xPt": 76.54,
+            "yPt": 678.9
+          },
+          "relation": "right",
+          "score": 0.43,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 266.29,
+                "xPt": 76.54,
+                "yPt": 678.9
+              },
+              "text": "C.  Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss"
+            }
+          ],
+          "text": "C.  Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 56.67,
+        "yPt": 677.18
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "C. \u0007Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "462 0 R",
+        "parentObject": "634 0 R",
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.31,
+          "xPt": 56.67,
+          "yPt": 677.18
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Beginn Zeile 22",
+      "group": "Beginn Zeile 22",
+      "id": "p02-text-012",
+      "label": "Beginn",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.9,
+          "lineIndex": 74,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.56,
+            "widthPt": 18.68,
+            "xPt": 99.57,
+            "yPt": 715.25
+          },
+          "relation": "above",
+          "score": 0.97,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.56,
+                "widthPt": 18.68,
+                "xPt": 99.57,
+                "yPt": 715.25
+              },
+              "text": "Beginn"
+            }
+          ],
+          "text": "Beginn"
+        },
+        {
+          "distancePt": 13.52,
+          "lineIndex": 26,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 29.29,
+            "widthPt": 308.6,
+            "xPt": 76.54,
+            "yPt": 678.9
+          },
+          "relation": "group-header",
+          "score": 0.49,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 266.29,
+                "xPt": 76.54,
+                "yPt": 678.9
+              },
+              "text": "C.  Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 308.6,
+                "xPt": 76.54,
+                "yPt": 691.08
+              },
+              "text": "Ich beantrage eine Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 195.2,
+                "xPt": 76.54,
+                "yPt": 700.68
+              },
+              "text": "(zinsloses Staatsdarlehen als Volldarlehen) für die Zeit"
+            }
+          ],
+          "text": "C.  Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss\nIch beantrage eine Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss\n(zinsloses Staatsdarlehen als Volldarlehen) für die Zeit"
+        },
+        {
+          "distancePt": 23.12,
+          "lineIndex": 25,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 19.69,
+            "widthPt": 308.6,
+            "xPt": 76.54,
+            "yPt": 678.9
+          },
+          "relation": "group-header",
+          "score": 0.41,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 266.29,
+                "xPt": 76.54,
+                "yPt": 678.9
+              },
+              "text": "C.  Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 308.6,
+                "xPt": 76.54,
+                "yPt": 691.08
+              },
+              "text": "Ich beantrage eine Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss"
+            }
+          ],
+          "text": "C.  Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss\nIch beantrage eine Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 19.64,
+        "widthPt": 72.26,
+        "xPt": 96.61,
+        "yPt": 721.71
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Beginn Zeile 22",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "544 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.96,
+        "distancePt": 5.01,
+        "iou": 0.65,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 28.34,
+          "widthPt": 71.97,
+          "xPt": 96.73,
+          "yPt": 712.35
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "(voraussichtliches) Ende Zeile 22",
+      "group": "(voraussichtliches) Ende Zeile 22",
+      "id": "p02-text-013",
+      "label": "(voraussichtliches) Ende",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.9,
+          "lineIndex": 68,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 65.35,
+            "xPt": 192.28,
+            "yPt": 715.18
+          },
+          "relation": "above",
+          "score": 0.97,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 65.35,
+                "xPt": 192.28,
+                "yPt": 715.18
+              },
+              "text": "(voraussichtliches) Ende"
+            }
+          ],
+          "text": "(voraussichtliches) Ende"
+        },
+        {
+          "distancePt": 13.52,
+          "lineIndex": 26,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 29.29,
+            "widthPt": 308.6,
+            "xPt": 76.54,
+            "yPt": 678.9
+          },
+          "relation": "group-header",
+          "score": 0.49,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 266.29,
+                "xPt": 76.54,
+                "yPt": 678.9
+              },
+              "text": "C.  Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 308.6,
+                "xPt": 76.54,
+                "yPt": 691.08
+              },
+              "text": "Ich beantrage eine Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 195.2,
+                "xPt": 76.54,
+                "yPt": 700.68
+              },
+              "text": "(zinsloses Staatsdarlehen als Volldarlehen) für die Zeit"
+            }
+          ],
+          "text": "C.  Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss\nIch beantrage eine Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss\n(zinsloses Staatsdarlehen als Volldarlehen) für die Zeit"
+        },
+        {
+          "distancePt": 23.12,
+          "lineIndex": 25,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 19.69,
+            "widthPt": 308.6,
+            "xPt": 76.54,
+            "yPt": 678.9
+          },
+          "relation": "group-header",
+          "score": 0.41,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 266.29,
+                "xPt": 76.54,
+                "yPt": 678.9
+              },
+              "text": "C.  Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 308.6,
+                "xPt": 76.54,
+                "yPt": 691.08
+              },
+              "text": "Ich beantrage eine Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss"
+            }
+          ],
+          "text": "C.  Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss\nIch beantrage eine Verlängerung der Förderungsdauer als Hilfe zum Studienabschluss"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 19.64,
+        "widthPt": 72.26,
+        "xPt": 189.78,
+        "yPt": 721.71
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "(voraussichtliches) Ende Zeile 22",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "545 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.96,
+        "distancePt": 5.03,
+        "iou": 0.65,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 28.34,
+          "widthPt": 71.97,
+          "xPt": 189.44,
+          "yPt": 712.35
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "auszubildende Person 1",
+      "group": "auszubildende Person 1",
+      "id": "p03-text-001",
+      "label": "auszubildende Person",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 49,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 59.36,
+            "xPt": 61.8,
+            "yPt": 31.18
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 59.36,
+                "xPt": 61.8,
+                "yPt": 31.18
+              },
+              "text": "auszubildende Person"
+            }
+          ],
+          "text": "auszubildende Person"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 13.44,
+        "widthPt": 378.14,
+        "xPt": 57.6,
+        "yPt": 35.37
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "auszubildende Person 1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "577 0 R",
+        "parentObject": "564 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 4.04,
+        "iou": 0.59,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 378.43,
+          "xPt": 57.4,
+          "yPt": 26.72
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Datum",
+      "group": "Datum",
+      "id": "p03-text-002",
+      "label": "Datum, Unterschrift/Namensangabe der auszubildenden Person",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.27,
+          "lineIndex": 45,
+          "overlap": 0.95,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 170.41,
+            "xPt": 61.8,
+            "yPt": 152.79
+          },
+          "relation": "above",
+          "score": 0.94,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 170.41,
+                "xPt": 61.8,
+                "yPt": 152.79
+              },
+              "text": "Datum, Unterschrift/Namensangabe der auszubildenden Person"
+            }
+          ],
+          "text": "Datum, Unterschrift/Namensangabe der auszubildenden Person"
+        },
+        {
+          "distancePt": 18.27,
+          "lineIndex": 41,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 97.38,
+            "xPt": 56.69,
+            "yPt": 133.01
+          },
+          "relation": "above",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 97.38,
+                "xPt": 56.69,
+                "yPt": 133.01
+              },
+              "text": "gen vorgenommen wurden."
+            }
+          ],
+          "text": "gen vorgenommen wurden."
+        },
+        {
+          "distancePt": 45.03,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 27.77,
+            "widthPt": 382.07,
+            "xPt": 56.69,
+            "yPt": 85.89
+          },
+          "relation": "above",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.56,
+                "widthPt": 382.04,
+                "xPt": 56.69,
+                "yPt": 85.89
+              },
+              "text": "Mir ist bekannt, dass falsche oder unvollständige Angaben oder die Unterlassung von Änderungsanzeigen"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 382.07,
+                "xPt": 56.69,
+                "yPt": 96.54
+              },
+              "text": "strafrechtlich verfolgt oder als Ordnungswidrigkeit mit einer Geldbuße geahndet werden können und dass zu"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 179.19,
+                "xPt": 56.69,
+                "yPt": 106.15
+              },
+              "text": "Unrecht gezahlte Beträge zurückgefordert werden."
+            }
+          ],
+          "text": "Mir ist bekannt, dass falsche oder unvollständige Angaben oder die Unterlassung von Änderungsanzeigen\nstrafrechtlich verfolgt oder als Ordnungswidrigkeit mit einer Geldbuße geahndet werden können und dass zu\nUnrecht gezahlte Beträge zurückgefordert werden."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 23.64,
+        "widthPt": 84.23,
+        "xPt": 57.68,
+        "yPt": 158.69
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Datum",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "578 0 R",
+        "parentObject": "644 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Unterschrift/Namensgabe",
+      "group": "Unterschrift/Namensgabe",
+      "id": "p03-text-003",
+      "label": "Ich versichere, dass meine Angaben richtig und vollständig sind und im amtlichen Formblatt keine Änderun­\ngen vorgenommen wurden.",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 27.87,
+          "lineIndex": 40,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 18.17,
+            "widthPt": 379.84,
+            "xPt": 56.69,
+            "yPt": 122.25
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.56,
+                "widthPt": 379.84,
+                "xPt": 56.69,
+                "yPt": 122.25
+              },
+              "text": "Ich versichere, dass meine Angaben richtig und vollständig sind und im amtlichen Formblatt keine Änderun­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 97.38,
+                "xPt": 56.69,
+                "yPt": 133.01
+              },
+              "text": "gen vorgenommen wurden."
+            }
+          ],
+          "text": "Ich versichere, dass meine Angaben richtig und vollständig sind und im amtlichen Formblatt keine Änderun­\ngen vorgenommen wurden."
+        },
+        {
+          "distancePt": 54.63,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 18.16,
+            "widthPt": 382.07,
+            "xPt": 56.69,
+            "yPt": 85.89
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.56,
+                "widthPt": 382.04,
+                "xPt": 56.69,
+                "yPt": 85.89
+              },
+              "text": "Mir ist bekannt, dass falsche oder unvollständige Angaben oder die Unterlassung von Änderungsanzeigen"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 382.07,
+                "xPt": 56.69,
+                "yPt": 96.54
+              },
+              "text": "strafrechtlich verfolgt oder als Ordnungswidrigkeit mit einer Geldbuße geahndet werden können und dass zu"
+            }
+          ],
+          "text": "Mir ist bekannt, dass falsche oder unvollständige Angaben oder die Unterlassung von Änderungsanzeigen\nstrafrechtlich verfolgt oder als Ordnungswidrigkeit mit einer Geldbuße geahndet werden können und dass zu"
+        },
+        {
+          "distancePt": 6.14,
+          "lineIndex": 5,
+          "overlap": 0.85,
+          "rect": {
+            "heightPt": 9.59,
+            "widthPt": 335.92,
+            "xPt": 56.69,
+            "yPt": 188.47
+          },
+          "relation": "below",
+          "score": 0.22,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.59,
+                "widthPt": 335.92,
+                "xPt": 56.69,
+                "yPt": 188.47
+              },
+              "text": "BESCHEINIGUNG DER PRÜFUNGSSTELLE/BESTÄTIGUNG DER"
+            }
+          ],
+          "text": "BESCHEINIGUNG DER PRÜFUNGSSTELLE/BESTÄTIGUNG DER"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 23.64,
+        "widthPt": 288.34,
+        "xPt": 147.13,
+        "yPt": 158.69
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Unterschrift/Namensgabe",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "579 0 R",
+        "parentObject": "643 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.98,
+        "distancePt": 45.0,
+        "iou": 0.52,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 33.53,
+          "widthPt": 378.43,
+          "xPt": 57.4,
+          "yPt": 148.39
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Studiengang",
+      "group": "Studiengang",
+      "id": "p03-text-004",
+      "label": "Studiengang",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 50,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 33.69,
+            "xPt": 91.98,
+            "yPt": 227.48
+          },
+          "relation": "above",
+          "score": 1.0,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 33.69,
+                "xPt": 91.98,
+                "yPt": 227.48
+              },
+              "text": "Studiengang"
+            }
+          ],
+          "text": "Studiengang"
+        },
+        {
+          "distancePt": 34.66,
+          "lineIndex": 5,
+          "overlap": 0.91,
+          "rect": {
+            "heightPt": 9.59,
+            "widthPt": 335.92,
+            "xPt": 56.69,
+            "yPt": 188.47
+          },
+          "relation": "above",
+          "score": 0.43,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.59,
+                "widthPt": 335.92,
+                "xPt": 56.69,
+                "yPt": 188.47
+              },
+              "text": "BESCHEINIGUNG DER PRÜFUNGSSTELLE/BESTÄTIGUNG DER"
+            }
+          ],
+          "text": "BESCHEINIGUNG DER PRÜFUNGSSTELLE/BESTÄTIGUNG DER"
+        },
+        {
+          "distancePt": 23.66,
+          "lineIndex": 6,
+          "overlap": 0.74,
+          "rect": {
+            "heightPt": 20.59,
+            "widthPt": 335.92,
+            "xPt": 56.69,
+            "yPt": 188.47
+          },
+          "relation": "above",
+          "score": 0.43,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.59,
+                "widthPt": 335.92,
+                "xPt": 56.69,
+                "yPt": 188.47
+              },
+              "text": "BESCHEINIGUNG DER PRÜFUNGSSTELLE/BESTÄTIGUNG DER"
+            },
+            {
+              "rect": {
+                "heightPt": 9.59,
+                "widthPt": 123.14,
+                "xPt": 56.69,
+                "yPt": 199.47
+              },
+              "text": "AUSBILDUNGSSTÄTTE"
+            }
+          ],
+          "text": "BESCHEINIGUNG DER PRÜFUNGSSTELLE/BESTÄTIGUNG DER\nAUSBILDUNGSSTÄTTE"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 13.44,
+        "widthPt": 348.36,
+        "xPt": 88.36,
+        "yPt": 232.72
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Studiengang",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "580 0 R",
+        "parentObject": "632 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 4.31,
+        "iou": 0.59,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 348.66,
+          "xPt": 88.3,
+          "yPt": 223.8
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Bachelor",
+      "group": "Bachelor",
+      "id": "p03-check-001",
+      "label": "Bachelor",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.75,
+          "lineIndex": 59,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 33.79,
+            "xPt": 280.2,
+            "yPt": 295.03
+          },
+          "relation": "right",
+          "score": 0.61,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 33.79,
+                "xPt": 280.2,
+                "yPt": 295.03
+              },
+              "text": "Bachelor"
+            }
+          ],
+          "text": "Bachelor"
+        },
+        {
+          "distancePt": 18.58,
+          "lineIndex": 0,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 189.87,
+            "xPt": 56.69,
+            "yPt": 294.87
+          },
+          "relation": "left",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 189.87,
+                "xPt": 56.69,
+                "yPt": 294.87
+              },
+              "text": "Es wird bestätigt, dass das angestrebte Abschlussziel"
+            }
+          ],
+          "text": "Es wird bestätigt, dass das angestrebte Abschlussziel"
+        },
+        {
+          "distancePt": 15.21,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 21.32,
+            "widthPt": 250.05,
+            "xPt": 56.69,
+            "yPt": 255.12
+          },
+          "relation": "group-header",
+          "score": 0.47,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.32,
+                "widthPt": 200.6,
+                "xPt": 56.69,
+                "yPt": 255.12
+              },
+              "text": "I.  Studiengänge ohne Abschlussprüfung"
+            },
+            {
+              "rect": {
+                "heightPt": 10.32,
+                "widthPt": 240.88,
+                "xPt": 65.86,
+                "yPt": 266.12
+              },
+              "text": "(in der Regel Bachelor- und Masterstudiengänge)"
+            }
+          ],
+          "text": "I.  Studiengänge ohne Abschlussprüfung\n(in der Regel Bachelor- und Masterstudiengänge)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 265.14,
+        "yPt": 291.65
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Bachelor",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "584 0 R",
+        "parentObject": "624 0 R",
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.72,
+          "widthPt": 11.31,
+          "xPt": 265.14,
+          "yPt": 291.65
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Master",
+      "group": "Master",
+      "id": "p03-check-002",
+      "label": "Master",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.93,
+          "lineIndex": 61,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 24.45,
+            "xPt": 341.57,
+            "yPt": 294.75
+          },
+          "relation": "right",
+          "score": 0.66,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 24.45,
+                "xPt": 341.57,
+                "yPt": 294.75
+              },
+              "text": "Master"
+            }
+          ],
+          "text": "Master"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 327.33,
+        "yPt": 291.65
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Master",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "585 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.72,
+          "widthPt": 11.31,
+          "xPt": 327.33,
+          "yPt": 291.65
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Sonstiges",
+      "group": "Sonstiges",
+      "id": "p03-check-003",
+      "label": "Sonstiges",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.57,
+          "lineIndex": 60,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 35.13,
+            "xPt": 398.97,
+            "yPt": 294.65
+          },
+          "relation": "right",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 35.13,
+                "xPt": 398.97,
+                "yPt": 294.65
+              },
+              "text": "Sonstiges"
+            }
+          ],
+          "text": "Sonstiges"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 385.09,
+        "yPt": 291.65
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Sonstiges",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "586 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.72,
+          "widthPt": 11.31,
+          "xPt": 385.09,
+          "yPt": 291.65
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Monat/Jahr Zeile 26",
+      "group": "Monat/Jahr Zeile 26",
+      "id": "p03-text-005",
+      "label": "Monat/Jahr",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 0.99,
+          "lineIndex": 62,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 30.01,
+            "xPt": 129.13,
+            "yPt": 309.26
+          },
+          "relation": "above",
+          "score": 0.97,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 30.01,
+                "xPt": 129.13,
+                "yPt": 309.26
+              },
+              "text": "Monat/Jahr"
+            }
+          ],
+          "text": "Monat/Jahr"
+        },
+        {
+          "distancePt": 1.7,
+          "lineIndex": 1,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 67.57,
+            "xPt": 56.69,
+            "yPt": 314.1
+          },
+          "relation": "left",
+          "score": 0.78,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 67.57,
+                "xPt": 56.69,
+                "yPt": 314.1
+              },
+              "text": "voraussichtlich im"
+            }
+          ],
+          "text": "voraussichtlich im"
+        },
+        {
+          "distancePt": 12.38,
+          "lineIndex": 0,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 189.87,
+            "xPt": 56.69,
+            "yPt": 294.87
+          },
+          "relation": "above",
+          "score": 0.72,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 189.87,
+                "xPt": 56.69,
+                "yPt": 294.87
+              },
+              "text": "Es wird bestätigt, dass das angestrebte Abschlussziel"
+            }
+          ],
+          "text": "Es wird bestätigt, dass das angestrebte Abschlussziel"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 19.64,
+        "widthPt": 72.26,
+        "xPt": 125.96,
+        "yPt": 314.69
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Monat/Jahr Zeile 26",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "581 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 3.92,
+        "iou": 0.69,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 28.35,
+          "widthPt": 71.97,
+          "xPt": 126.3,
+          "yPt": 306.42
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "ja Zeile 27",
+      "group": "ja Zeile 27",
+      "id": "p03-check-004",
+      "label": "ja",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.37,
+          "lineIndex": 68,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 6.22,
+            "xPt": 427.32,
+            "yPt": 352.59
+          },
+          "relation": "right",
+          "score": 0.5,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 6.22,
+                "xPt": 427.32,
+                "yPt": 352.59
+              },
+              "text": "ja"
+            }
+          ],
+          "text": "ja"
+        },
+        {
+          "distancePt": 1.15,
+          "lineIndex": 42,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 379.34,
+            "xPt": 56.69,
+            "yPt": 341.74
+          },
+          "relation": "above",
+          "score": 0.97,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 379.34,
+                "xPt": 56.69,
+                "yPt": 341.74
+              },
+              "text": "Die noch zu erbringenden Studienleistungen können innerhalb von längstens zwölf Monaten ab dem Datum"
+            }
+          ],
+          "text": "Die noch zu erbringenden Studienleistungen können innerhalb von längstens zwölf Monaten ab dem Datum"
+        },
+        {
+          "distancePt": 48.24,
+          "lineIndex": 60,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 35.13,
+            "xPt": 398.97,
+            "yPt": 294.65
+          },
+          "relation": "above",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 35.13,
+                "xPt": 398.97,
+                "yPt": 294.65
+              },
+              "text": "Sonstiges"
+            }
+          ],
+          "text": "Sonstiges"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 409.64,
+        "yPt": 350.4
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "ja Zeile 27",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "587 0 R",
+        "parentObject": "611 0 R",
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.3,
+          "xPt": 409.64,
+          "yPt": 350.4
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Monat/Jahr Zeile 28",
+      "group": "Monat/Jahr Zeile 28",
+      "id": "p03-text-006",
+      "label": "Die Ausbildung wird voraussichtlich im",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 2.79,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 137.82,
+            "xPt": 56.69,
+            "yPt": 411.4
+          },
+          "relation": "left",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 137.82,
+                "xPt": 56.69,
+                "yPt": 411.4
+              },
+              "text": "Die Ausbildung wird voraussichtlich im"
+            }
+          ],
+          "text": "Die Ausbildung wird voraussichtlich im"
+        },
+        {
+          "distancePt": 1.74,
+          "lineIndex": 63,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 30.01,
+            "xPt": 200.0,
+            "yPt": 407.34
+          },
+          "relation": "group-header",
+          "score": 0.66,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 30.01,
+                "xPt": 200.0,
+                "yPt": 407.34
+              },
+              "text": "Monat/Jahr"
+            }
+          ],
+          "text": "Monat/Jahr"
+        },
+        {
+          "distancePt": 3.83,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 59.59,
+            "xPt": 273.39,
+            "yPt": 411.4
+          },
+          "relation": "right",
+          "score": 0.61,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 59.59,
+                "xPt": 273.39,
+                "yPt": 411.4
+              },
+              "text": "beendet werden."
+            }
+          ],
+          "text": "beendet werden."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 19.64,
+        "widthPt": 72.26,
+        "xPt": 197.3,
+        "yPt": 413.52
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Monat/Jahr Zeile 28",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "582 0 R",
+        "parentObject": "631 0 R",
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.98,
+        "distancePt": 4.67,
+        "iou": 0.67,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 28.35,
+          "widthPt": 71.96,
+          "xPt": 197.17,
+          "yPt": 404.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Monat/Jahr Zeile 29",
+      "group": "Monat/Jahr Zeile 29",
+      "id": "p03-text-007",
+      "label": "Es wird bestätigt, dass eine Zulassung zur Abschlussprüfung im",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 2.83,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 228.1,
+            "xPt": 56.69,
+            "yPt": 440.11
+          },
+          "relation": "left",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 228.1,
+                "xPt": 56.69,
+                "yPt": 440.11
+              },
+              "text": "Es wird bestätigt, dass eine Zulassung zur Abschlussprüfung im"
+            }
+          ],
+          "text": "Es wird bestätigt, dass eine Zulassung zur Abschlussprüfung im"
+        },
+        {
+          "distancePt": 1.53,
+          "lineIndex": 66,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 30.01,
+            "xPt": 290.55,
+            "yPt": 436.68
+          },
+          "relation": "group-header",
+          "score": 0.67,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 30.01,
+                "xPt": 290.55,
+                "yPt": 436.68
+              },
+              "text": "Monat/Jahr"
+            }
+          ],
+          "text": "Monat/Jahr"
+        },
+        {
+          "distancePt": 4.05,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 31.13,
+            "xPt": 363.94,
+            "yPt": 440.11
+          },
+          "relation": "right",
+          "score": 0.6,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 31.13,
+                "xPt": 363.94,
+                "yPt": 440.11
+              },
+              "text": "erfolgte."
+            }
+          ],
+          "text": "erfolgte."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 19.64,
+        "widthPt": 72.26,
+        "xPt": 287.63,
+        "yPt": 442.65
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Monat/Jahr Zeile 29",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "583 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.99,
+        "distancePt": 4.46,
+        "iou": 0.68,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 28.35,
+          "widthPt": 71.97,
+          "xPt": 287.72,
+          "yPt": 433.84
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "ja Zeile 30",
+      "group": "ja Zeile 30",
+      "id": "p03-check-005",
+      "label": "ja",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 5.66,
+          "lineIndex": 69,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 6.22,
+            "xPt": 426.61,
+            "yPt": 479.86
+          },
+          "relation": "right",
+          "score": 0.53,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 6.22,
+                "xPt": 426.61,
+                "yPt": 479.86
+              },
+              "text": "ja"
+            }
+          ],
+          "text": "ja"
+        },
+        {
+          "distancePt": 1.29,
+          "lineIndex": 23,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 17.1,
+            "widthPt": 379.84,
+            "xPt": 56.69,
+            "yPt": 468.91
+          },
+          "relation": "above",
+          "score": 0.96,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 379.84,
+                "xPt": 56.69,
+                "yPt": 468.91
+              },
+              "text": "Die Ausbildung kann innerhalb von längstens zwölf Monaten ab dem Datum der Ausstellung dieser Beschei­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 112.5,
+                "xPt": 56.69,
+                "yPt": 478.6
+              },
+              "text": "nigung abgeschlossen werden."
+            }
+          ],
+          "text": "Die Ausbildung kann innerhalb von längstens zwölf Monaten ab dem Datum der Ausstellung dieser Beschei­\nnigung abgeschlossen werden."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 409.64,
+        "yPt": 477.71
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "ja Zeile 30",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "588 0 R",
+        "parentObject": "606 0 R",
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.3,
+          "xPt": 409.64,
+          "yPt": 477.71
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Monat/Jahr Zeile 31",
+      "group": "Monat/Jahr Zeile 31",
+      "id": "p03-text-008",
+      "label": "Die Ausbildung wird voraussichtlich im",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 2.79,
+          "lineIndex": 25,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 137.82,
+            "xPt": 56.69,
+            "yPt": 536.74
+          },
+          "relation": "left",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 137.82,
+                "xPt": 56.69,
+                "yPt": 536.74
+              },
+              "text": "Die Ausbildung wird voraussichtlich im"
+            }
+          ],
+          "text": "Die Ausbildung wird voraussichtlich im"
+        },
+        {
+          "distancePt": 1.37,
+          "lineIndex": 64,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 30.01,
+            "xPt": 200.0,
+            "yPt": 533.39
+          },
+          "relation": "group-header",
+          "score": 0.67,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 30.01,
+                "xPt": 200.0,
+                "yPt": 533.39
+              },
+              "text": "Monat/Jahr"
+            }
+          ],
+          "text": "Monat/Jahr"
+        },
+        {
+          "distancePt": 3.83,
+          "lineIndex": 26,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 59.59,
+            "xPt": 273.39,
+            "yPt": 536.74
+          },
+          "relation": "right",
+          "score": 0.61,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 59.59,
+                "xPt": 273.39,
+                "yPt": 536.74
+              },
+              "text": "beendet werden."
+            }
+          ],
+          "text": "beendet werden."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 19.64,
+        "widthPt": 72.26,
+        "xPt": 197.3,
+        "yPt": 539.2
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Monat/Jahr Zeile 31",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "589 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.99,
+        "distancePt": 4.3,
+        "iou": 0.69,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 28.35,
+          "widthPt": 71.96,
+          "xPt": 197.17,
+          "yPt": 530.55
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "die Diplomarbeit am",
+      "group": "die Diplomarbeit am",
+      "id": "p03-check-006",
+      "label": "die Diplomarbeit am",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 5.88,
+          "lineIndex": 29,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.32,
+            "widthPt": 79.46,
+            "xPt": 73.7,
+            "yPt": 579.6
+          },
+          "relation": "right",
+          "score": 0.52,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.32,
+                "widthPt": 79.46,
+                "xPt": 73.7,
+                "yPt": 579.6
+              },
+              "text": "die Diplomarbeit am"
+            }
+          ],
+          "text": "die Diplomarbeit am"
+        },
+        {
+          "distancePt": 8.19,
+          "lineIndex": 27,
+          "overlap": 0.98,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 82.26,
+            "xPt": 56.69,
+            "yPt": 560.9
+          },
+          "relation": "group-header",
+          "score": 0.55,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 82.26,
+                "xPt": 56.69,
+                "yPt": 560.9
+              },
+              "text": "Es wird bestätigt, dass"
+            }
+          ],
+          "text": "Es wird bestätigt, dass"
+        },
+        {
+          "distancePt": 32.39,
+          "lineIndex": 25,
+          "overlap": 0.98,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 137.82,
+            "xPt": 56.69,
+            "yPt": 536.74
+          },
+          "relation": "group-header",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 137.82,
+                "xPt": 56.69,
+                "yPt": 536.74
+              },
+              "text": "Die Ausbildung wird voraussichtlich im"
+            }
+          ],
+          "text": "Die Ausbildung wird voraussichtlich im"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 56.51,
+        "yPt": 576.54
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "die Diplomarbeit am",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "652 0 R",
+        "parentObject": "664 0 R",
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.01,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.31,
+          "xPt": 56.51,
+          "yPt": 576.55
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Monat/Jahr Zeile 32",
+      "group": "Monat/Jahr Zeile 32",
+      "id": "p03-text-009",
+      "label": "ausgegeben wurde",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 72.49,
+            "xPt": 223.07,
+            "yPt": 579.6
+          },
+          "relation": "right",
+          "score": 0.9,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 72.49,
+                "xPt": 223.07,
+                "yPt": 579.6
+              },
+              "text": "ausgegeben wurde"
+            }
+          ],
+          "text": "ausgegeben wurde"
+        },
+        {
+          "distancePt": 1.44,
+          "lineIndex": 67,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 30.01,
+            "xPt": 153.78,
+            "yPt": 571.94
+          },
+          "relation": "group-header",
+          "score": 0.67,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 30.01,
+                "xPt": 153.78,
+                "yPt": 571.94
+              },
+              "text": "Monat/Jahr"
+            }
+          ],
+          "text": "Monat/Jahr"
+        },
+        {
+          "distancePt": 58.87,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 21.32,
+            "widthPt": 326.53,
+            "xPt": 56.69,
+            "yPt": 497.62
+          },
+          "relation": "group-header",
+          "score": 0.25,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.32,
+                "widthPt": 326.53,
+                "xPt": 56.69,
+                "yPt": 497.62
+              },
+              "text": "III.  Studiengänge ohne förmliche Zulassung zur Abschlussprüfung"
+            },
+            {
+              "rect": {
+                "heightPt": 10.32,
+                "widthPt": 240.25,
+                "xPt": 71.97,
+                "yPt": 508.62
+              },
+              "text": "(in der Regel Diplom- und Magisterstudiengänge)"
+            }
+          ],
+          "text": "III.  Studiengänge ohne förmliche Zulassung zur Abschlussprüfung\n(in der Regel Diplom- und Magisterstudiengänge)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 19.64,
+        "widthPt": 72.26,
+        "xPt": 150.83,
+        "yPt": 577.82
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Monat/Jahr Zeile 32",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "590 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 4.37,
+        "iou": 0.69,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 28.35,
+          "widthPt": 71.97,
+          "xPt": 150.94,
+          "yPt": 569.1
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Prüfungstermine bereits festgelegt",
+      "group": "Prüfungstermine bereits festgelegt",
+      "id": "p03-check-007",
+      "label": "Prüfungstermine bereits festgelegt wurden",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 5.88,
+          "lineIndex": 32,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 150.29,
+            "xPt": 73.7,
+            "yPt": 606.68
+          },
+          "relation": "right",
+          "score": 0.52,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 150.29,
+                "xPt": 73.7,
+                "yPt": 606.68
+              },
+              "text": "Prüfungstermine bereits festgelegt wurden"
+            }
+          ],
+          "text": "Prüfungstermine bereits festgelegt wurden"
+        },
+        {
+          "distancePt": 36.01,
+          "lineIndex": 27,
+          "overlap": 0.98,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 82.26,
+            "xPt": 56.69,
+            "yPt": 560.9
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 82.26,
+                "xPt": 56.69,
+                "yPt": 560.9
+              },
+              "text": "Es wird bestätigt, dass"
+            }
+          ],
+          "text": "Es wird bestätigt, dass"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 56.51,
+        "yPt": 604.36
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Prüfungstermine bereits festgelegt",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "653 0 R",
+        "parentObject": "659 0 R",
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.31,
+          "xPt": 56.51,
+          "yPt": 604.36
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "nach der geltenden Prüfungsordnung mit dem Bestehen des Vordiploms",
+      "group": "nach der geltenden Prüfungsordnung mit dem Bestehen des Vordiploms",
+      "id": "p03-check-008",
+      "label": "nach der geltenden Prüfungsordnung mit dem Bestehen des Vordiploms am",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 5.88,
+          "lineIndex": 34,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 273.5,
+            "xPt": 73.7,
+            "yPt": 621.95
+          },
+          "relation": "right",
+          "score": 0.52,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 273.5,
+                "xPt": 73.7,
+                "yPt": 621.95
+              },
+              "text": "nach der geltenden Prüfungsordnung mit dem Bestehen des Vordiploms am"
+            }
+          ],
+          "text": "nach der geltenden Prüfungsordnung mit dem Bestehen des Vordiploms am"
+        },
+        {
+          "distancePt": 52.38,
+          "lineIndex": 27,
+          "overlap": 0.98,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 82.26,
+            "xPt": 56.69,
+            "yPt": 560.9
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 82.26,
+                "xPt": 56.69,
+                "yPt": 560.9
+              },
+              "text": "Es wird bestätigt, dass"
+            }
+          ],
+          "text": "Es wird bestätigt, dass"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 56.51,
+        "yPt": 620.73
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "nach der geltenden Prüfungsordnung mit dem Bestehen des Vordiploms",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "654 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.31,
+          "xPt": 56.51,
+          "yPt": 620.73
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Monat/Jahr Zeile 34",
+      "group": "Monat/Jahr Zeile 34",
+      "id": "p03-text-010",
+      "label": "Monat/Jahr",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.5,
+          "lineIndex": 65,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 30.01,
+            "xPt": 355.61,
+            "yPt": 615.4
+          },
+          "relation": "group-header",
+          "score": 0.67,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 30.01,
+                "xPt": 355.61,
+                "yPt": 615.4
+              },
+              "text": "Monat/Jahr"
+            }
+          ],
+          "text": "Monat/Jahr"
+        },
+        {
+          "distancePt": 173.72,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 31.13,
+            "xPt": 363.94,
+            "yPt": 440.11
+          },
+          "relation": "group-header",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 31.13,
+                "xPt": 363.94,
+                "yPt": 440.11
+              },
+              "text": "erfolgte."
+            }
+          ],
+          "text": "erfolgte."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 19.64,
+        "widthPt": 72.26,
+        "xPt": 352.76,
+        "yPt": 621.34
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Monat/Jahr Zeile 34",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "591 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.99,
+        "distancePt": 4.42,
+        "iou": 0.69,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 28.34,
+          "widthPt": 71.97,
+          "xPt": 352.77,
+          "yPt": 612.57
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "ja Zeile 35",
+      "group": "ja Zeile 35",
+      "id": "p03-check-009",
+      "label": "ja",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 5.66,
+          "lineIndex": 70,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 6.22,
+            "xPt": 426.61,
+            "yPt": 664.54
+          },
+          "relation": "right",
+          "score": 0.53,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 6.22,
+                "xPt": 426.61,
+                "yPt": 664.54
+              },
+              "text": "ja"
+            }
+          ],
+          "text": "ja"
+        },
+        {
+          "distancePt": 2.18,
+          "lineIndex": 38,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 29.54,
+            "widthPt": 364.69,
+            "xPt": 73.7,
+            "yPt": 631.55
+          },
+          "relation": "group-header",
+          "score": 0.66,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 160.98,
+                "xPt": 73.7,
+                "yPt": 631.55
+              },
+              "text": "die Zulassung zur Abschlussprüfung vorliegt"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 135.59,
+                "xPt": 73.7,
+                "yPt": 641.15
+              },
+              "text": "(sog. gleitendes Prüfungsverfahren )"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 364.69,
+                "xPt": 73.7,
+                "yPt": 653.58
+              },
+              "text": "Alle wesentlichen Studienleistungen, die nach der Prüfungsordnung notwendige Voraussetzung für die"
+            }
+          ],
+          "text": "die Zulassung zur Abschlussprüfung vorliegt\n(sog. gleitendes Prüfungsverfahren )\nAlle wesentlichen Studienleistungen, die nach der Prüfungsordnung notwendige Voraussetzung für die"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 409.64,
+        "yPt": 663.27
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "ja Zeile 35",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "592 0 R",
+        "parentObject": "599 0 R",
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.3,
+          "xPt": 409.64,
+          "yPt": 663.27
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Begründung",
+      "group": "Begründung",
+      "id": "p03-text-011",
+      "label": "Begründung",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 51,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.58,
+            "widthPt": 32.69,
+            "xPt": 78.52,
+            "yPt": 681.78
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.58,
+                "widthPt": 32.69,
+                "xPt": 78.52,
+                "yPt": 681.78
+              },
+              "text": "Begründung"
+            }
+          ],
+          "text": "Begründung"
+        },
+        {
+          "distancePt": 15.95,
+          "lineIndex": 39,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 29.54,
+            "widthPt": 364.69,
+            "xPt": 73.7,
+            "yPt": 641.15
+          },
+          "relation": "above",
+          "score": 0.66,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 135.59,
+                "xPt": 73.7,
+                "yPt": 641.15
+              },
+              "text": "(sog. gleitendes Prüfungsverfahren )"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 364.69,
+                "xPt": 73.7,
+                "yPt": 653.58
+              },
+              "text": "Alle wesentlichen Studienleistungen, die nach der Prüfungsordnung notwendige Voraussetzung für die"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 186.78,
+                "xPt": 73.7,
+                "yPt": 663.18
+              },
+              "text": "Teilnahme an der Abschlussprüfung sind, liegen vor."
+            }
+          ],
+          "text": "(sog. gleitendes Prüfungsverfahren )\nAlle wesentlichen Studienleistungen, die nach der Prüfungsordnung notwendige Voraussetzung für die\nTeilnahme an der Abschlussprüfung sind, liegen vor."
+        },
+        {
+          "distancePt": 37.99,
+          "lineIndex": 36,
+          "overlap": 0.99,
+          "rect": {
+            "heightPt": 17.11,
+            "widthPt": 160.98,
+            "xPt": 73.7,
+            "yPt": 631.55
+          },
+          "relation": "above",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 160.98,
+                "xPt": 73.7,
+                "yPt": 631.55
+              },
+              "text": "die Zulassung zur Abschlussprüfung vorliegt"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 135.59,
+                "xPt": 73.7,
+                "yPt": 641.15
+              },
+              "text": "(sog. gleitendes Prüfungsverfahren )"
+            }
+          ],
+          "text": "die Zulassung zur Abschlussprüfung vorliegt\n(sog. gleitendes Prüfungsverfahren )"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 13.44,
+        "widthPt": 360.47,
+        "xPt": 74.62,
+        "yPt": 686.64
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Begründung",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "594 0 R",
+        "parentObject": "642 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.98,
+        "distancePt": 4.4,
+        "iou": 0.6,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 21.82,
+          "widthPt": 360.0,
+          "xPt": 74.83,
+          "yPt": 678.05
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "ja Zeile 37",
+      "group": "ja Zeile 37",
+      "id": "p03-check-010",
+      "label": "ja",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 5.66,
+          "lineIndex": 71,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 6.22,
+            "xPt": 426.61,
+            "yPt": 717.83
+          },
+          "relation": "right",
+          "score": 0.53,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 6.22,
+                "xPt": 426.61,
+                "yPt": 717.83
+              },
+              "text": "ja"
+            }
+          ],
+          "text": "ja"
+        },
+        {
+          "distancePt": 10.11,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 342.84,
+            "xPt": 56.69,
+            "yPt": 715.43
+          },
+          "relation": "left",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 342.84,
+                "xPt": 56.69,
+                "yPt": 715.43
+              },
+              "text": "längstens zwölf Monaten ab dem Datum der Ausstellung dieser Bescheinigung erbracht werden."
+            }
+          ],
+          "text": "längstens zwölf Monaten ab dem Datum der Ausstellung dieser Bescheinigung erbracht werden."
+        },
+        {
+          "distancePt": 2.62,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 382.06,
+            "xPt": 56.69,
+            "yPt": 705.83
+          },
+          "relation": "group-header",
+          "score": 0.65,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 382.06,
+                "xPt": 56.69,
+                "yPt": 705.83
+              },
+              "text": "Die noch zu erbringenden Studienleistungen einschließlich der Abschlussprüfung können innerhalb von"
+            }
+          ],
+          "text": "Die noch zu erbringenden Studienleistungen einschließlich der Abschlussprüfung können innerhalb von"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 409.64,
+        "yPt": 715.96
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "ja Zeile 37",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "593 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.3,
+          "xPt": 409.64,
+          "yPt": 715.96
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Abschnitt",
+      "group": "Abschnitt",
+      "id": "p03-text-012",
+      "label": "I–III",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.74,
+          "lineIndex": 72,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.29,
+            "widthPt": 12.04,
+            "xPt": 366.69,
+            "yPt": 762.77
+          },
+          "relation": "above",
+          "score": 0.98,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.29,
+                "widthPt": 12.04,
+                "xPt": 366.69,
+                "yPt": 762.77
+              },
+              "text": "I–III"
+            }
+          ],
+          "text": "I–III"
+        },
+        {
+          "distancePt": 54.47,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 382.06,
+            "xPt": 56.69,
+            "yPt": 705.83
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 382.06,
+                "xPt": 56.69,
+                "yPt": 705.83
+              },
+              "text": "Die noch zu erbringenden Studienleistungen einschließlich der Abschlussprüfung können innerhalb von"
+            }
+          ],
+          "text": "Die noch zu erbringenden Studienleistungen einschließlich der Abschlussprüfung können innerhalb von"
+        },
+        {
+          "distancePt": 147.97,
+          "lineIndex": 65,
+          "overlap": 0.74,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 30.01,
+            "xPt": 355.61,
+            "yPt": 615.4
+          },
+          "relation": "group-header",
+          "score": 0.24,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 30.01,
+                "xPt": 355.61,
+                "yPt": 615.4
+              },
+              "text": "Monat/Jahr"
+            }
+          ],
+          "text": "Monat/Jahr"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 13.44,
+        "widthPt": 73.12,
+        "xPt": 363.27,
+        "yPt": 767.81
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Abschnitt",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "641 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.97,
+        "distancePt": 4.78,
+        "iou": 0.58,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 71.97,
+          "xPt": 363.86,
+          "yPt": 758.41
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Datum Zeile 39",
+      "group": "Datum Zeile 39",
+      "id": "p03-text-013",
+      "label": "Datum, Unterschrift/Namensangabe der seitens der Prüfungsstelle/Ausbildungs­stätte\nbescheinigenden/bestätigenden Person",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.83,
+          "lineIndex": 74,
+          "overlap": 0.96,
+          "rect": {
+            "heightPt": 12.83,
+            "widthPt": 229.13,
+            "xPt": 61.79,
+            "yPt": 778.96
+          },
+          "relation": "above",
+          "score": 0.94,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 229.12,
+                "xPt": 61.8,
+                "yPt": 778.96
+              },
+              "text": "Datum, Unterschrift/Namensangabe der seitens der Prüfungsstelle/Ausbildungs­stätte"
+            },
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 105.4,
+                "xPt": 61.79,
+                "yPt": 786.16
+              },
+              "text": "bescheinigenden/bestätigenden Person"
+            }
+          ],
+          "text": "Datum, Unterschrift/Namensangabe der seitens der Prüfungsstelle/Ausbildungs­stätte\nbescheinigenden/bestätigenden Person"
+        },
+        {
+          "distancePt": 8.03,
+          "lineIndex": 73,
+          "overlap": 0.96,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 229.12,
+            "xPt": 61.8,
+            "yPt": 778.96
+          },
+          "relation": "group-header",
+          "score": 0.54,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 229.12,
+                "xPt": 61.8,
+                "yPt": 778.96
+              },
+              "text": "Datum, Unterschrift/Namensangabe der seitens der Prüfungsstelle/Ausbildungs­stätte"
+            }
+          ],
+          "text": "Datum, Unterschrift/Namensangabe der seitens der Prüfungsstelle/Ausbildungs­stätte"
+        },
+        {
+          "distancePt": 48.41,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.59,
+            "widthPt": 171.15,
+            "xPt": 56.69,
+            "yPt": 734.61
+          },
+          "relation": "above",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.59,
+                "widthPt": 171.15,
+                "xPt": 56.69,
+                "yPt": 734.61
+              },
+              "text": "ABSCHLIESSENDE ERKLÄRUNG"
+            }
+          ],
+          "text": "ABSCHLIESSENDE ERKLÄRUNG"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 19.39,
+        "widthPt": 84.23,
+        "xPt": 58.36,
+        "yPt": 792.62
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Datum Zeile 39",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "639 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Unterschrift/Namensgabe Zeile 39",
+      "group": "Unterschrift/Namensgabe Zeile 39",
+      "id": "p03-text-014",
+      "label": "Datum, Unterschrift/Namensangabe der seitens der Prüfungsstelle/Ausbildungs­stätte",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 9.01,
+          "lineIndex": 73,
+          "overlap": 0.75,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 229.12,
+            "xPt": 61.8,
+            "yPt": 778.96
+          },
+          "relation": "group-header",
+          "score": 0.41,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 229.12,
+                "xPt": 61.8,
+                "yPt": 778.96
+              },
+              "text": "Datum, Unterschrift/Namensangabe der seitens der Prüfungsstelle/Ausbildungs­stätte"
+            }
+          ],
+          "text": "Datum, Unterschrift/Namensangabe der seitens der Prüfungsstelle/Ausbildungs­stätte"
+        },
+        {
+          "distancePt": 206.59,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 72.49,
+            "xPt": 223.07,
+            "yPt": 579.6
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 72.49,
+                "xPt": 223.07,
+                "yPt": 579.6
+              },
+              "text": "ausgegeben wurde"
+            }
+          ],
+          "text": "ausgegeben wurde"
+        },
+        {
+          "distancePt": 27.82,
+          "lineIndex": 16,
+          "overlap": 0.69,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 222.78,
+            "xPt": 56.69,
+            "yPt": 758.33
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 222.78,
+                "xPt": 56.69,
+                "yPt": 758.33
+              },
+              "text": "Es wird bestätigt, dass die Angaben richtig und vollständig sind."
+            }
+          ],
+          "text": "Es wird bestätigt, dass die Angaben richtig und vollständig sind."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 18.4,
+        "widthPt": 191.14,
+        "xPt": 147.81,
+        "yPt": 793.6
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Unterschrift/Namensgabe Zeile 39",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "640 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    }
+  ],
+  "form": {
+    "containsPersonalData": false,
+    "corpusVersion": "fex-de-0.1-pilot-2026-12-03",
+    "family": "bafoeg",
+    "holdoutSealed": false,
+    "id": "bafoeg-formblatt-10",
+    "localPath": "bafoeg/bafoeg-formblatt-10.pdf",
+    "manifestSchemaVersion": "1.1.0",
+    "pageCount": 4,
+    "pageSize": {
+      "heightPt": 841.89,
+      "widthPt": 595.28
+    },
+    "rotation": 0,
+    "sha256": "b72e9bdd96c426e79a02c4da60de742d0bfa0de041ffe2b141db4db97f9dd3f9",
+    "split": "development",
+    "title": "BAföG Formblatt 10 – Verlängerungsantrag"
+  },
+  "kind": "fex-de-field-ground-truth",
+  "metricsCompatibility": {
+    "excludedWidgetPolicy": "non-paper widgets are listed in excludedWidgets with a reason and are never scored",
+    "fieldCore": "id,type,pageIndex,rect,label,labelRequired,labelVerification map directly onto tools/metrics field GT fields",
+    "labelRequiredMeaning": "true for every accepted paper field; labelVerification=none marks a missing/unproven label instead of guessing, independent of the widget-geometry verification",
+    "rect": "tools/corpus/manifest.schema.json#/$defs/rect (xPt,yPt,widthPt,heightPt, display points, top-left)",
+    "typeExtension": "radio,choice are extra types; pushbutton widgets are excluded, never fields"
+  },
+  "pages": [
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 0,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 72,
+      "vectorRectCount": 135,
+      "widthPt": 595.28,
+      "writingLineCount": 0
+    },
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 1,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 98,
+      "vectorRectCount": 54,
+      "widthPt": 595.28,
+      "writingLineCount": 0
+    },
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 2,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 90,
+      "vectorRectCount": 47,
+      "widthPt": 595.28,
+      "writingLineCount": 0
+    },
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 3,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 53,
+      "vectorRectCount": 2,
+      "widthPt": 595.28,
+      "writingLineCount": 0
+    }
+  ],
+  "schemaVersion": "1.1.0",
+  "source": {
+    "coordinateSpace": "page-display-points-top-left",
+    "determinismScope": {
+      "byteIdenticalRuns": 2,
+      "host": "Linux x86_64",
+      "note": "Byte determinism is verified only on this host with these tool versions; sorted keys, fixed rounding and no timestamps remove run-to-run variance. Other hosts or tool versions are not claimed.",
+      "pythonVersion": "3.14.8",
+      "toolVersions": [
+        {
+          "name": "qpdf",
+          "version": "qpdf version 12.4.2"
+        },
+        {
+          "name": "mutool",
+          "version": "mutool version 1.28.5"
+        },
+        {
+          "name": "pdfinfo",
+          "version": "26.10.0"
+        }
+      ]
+    },
+    "evidence": [
+      "acroform-qpdf-json",
+      "acroform-widget-rect-qpdf-show-object",
+      "mupdf-stext-char-quads",
+      "mupdf-trace-rectangles",
+      "mupdf-trace-writing-lines",
+      "pdfinfo-page-geometry"
+    ],
+    "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
+    "extractorVersion": "1.2.0",
+    "generatedWithoutNetwork": true,
+    "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
+    "sourceBinding": {
+      "acroFormFieldCount": 55,
+      "bindingNote": "This GT is valid only for the exact source PDF edition above. Applying it to another sha256 requires a documented correspondence entry; filename, template lineage or family similarity is not sufficient.",
+      "correspondence": [],
+      "kind": "exact-source-pdf-sha256",
+      "paperFieldCount": 55,
+      "sourcePdfLocalPath": "bafoeg/bafoeg-formblatt-10.pdf",
+      "sourcePdfSha256": "b72e9bdd96c426e79a02c4da60de742d0bfa0de041ffe2b141db4db97f9dd3f9"
+    },
+    "tools": [
+      {
+        "name": "qpdf",
+        "version": "qpdf version 12.4.2"
+      },
+      {
+        "name": "mutool",
+        "version": "mutool version 1.28.5"
+      },
+      {
+        "name": "pdfinfo",
+        "version": "26.10.0"
+      }
+    ]
+  }
+}

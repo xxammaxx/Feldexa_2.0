@@ -1,0 +1,2465 @@
+{
+  "counts": {
+    "byPage": [
+      {
+        "fields": 9,
+        "pageIndex": 0,
+        "widgets": 9
+      },
+      {
+        "fields": 10,
+        "pageIndex": 1,
+        "widgets": 10
+      }
+    ],
+    "excluded": {
+      "calculation-helper": 0,
+      "hidden": 0,
+      "out-of-page": 0,
+      "pushbutton": 0,
+      "screen-only": 0,
+      "zero-size": 0
+    },
+    "labelAmbiguous": 9,
+    "labelAssigned": 19,
+    "labelRequired": 19,
+    "labelVerification": {
+      "ambiguous": 9,
+      "none": 0,
+      "text-confirmed": 10
+    },
+    "paperFieldCount": 19,
+    "types": {
+      "radio": 10,
+      "text": 9
+    },
+    "verification": {
+      "unverified": 0,
+      "vector-only": 0,
+      "widget-rect+text-confirmed": 10,
+      "widget-rect+vector-confirmed": 9
+    },
+    "widgetCount": 19
+  },
+  "excludedWidgets": [],
+  "fields": [
+    {
+      "fieldName": "txtfPersonVorname",
+      "group": "txtfPersonVorname",
+      "id": "p01-text-001",
+      "label": "1 Vorname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 392.57
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 392.57
+              },
+              "text": "1 Vorname"
+            }
+          ],
+          "text": "1 Vorname"
+        },
+        {
+          "distancePt": 14.88,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.37,
+            "widthPt": 335.7,
+            "xPt": 57.0,
+            "yPt": 372.75
+          },
+          "relation": "group-header",
+          "score": 0.48,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.37,
+                "widthPt": 335.7,
+                "xPt": 57.0,
+                "yPt": 372.75
+              },
+              "text": "A. Persönliche Daten der antragstellenden Person"
+            }
+          ],
+          "text": "A. Persönliche Daten der antragstellenden Person"
+        },
+        {
+          "distancePt": 208.12,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 105.55,
+            "xPt": 57.0,
+            "yPt": 185.25
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 105.55,
+                "xPt": 57.0,
+                "yPt": 185.25
+              },
+              "text": "Anlage Sozialversicherung"
+            }
+          ],
+          "text": "Anlage Sozialversicherung"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 402.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfPersonVorname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "256 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 402.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfPersonNachname",
+      "group": "txtfPersonNachname",
+      "id": "p01-text-002",
+      "label": "2 Nachname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 392.25
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 392.25
+              },
+              "text": "2 Nachname"
+            }
+          ],
+          "text": "2 Nachname"
+        },
+        {
+          "distancePt": 233.53,
+          "lineIndex": 3,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 35.06,
+            "widthPt": 60.91,
+            "xPt": 491.09,
+            "yPt": 133.41
+          },
+          "relation": "group-header",
+          "score": 0.25,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 35.06,
+                "widthPt": 60.91,
+                "xPt": 491.09,
+                "yPt": 133.41
+              },
+              "text": "SV"
+            }
+          ],
+          "text": "SV"
+        },
+        {
+          "distancePt": 7.78,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 218.22,
+            "xPt": 309.0,
+            "yPt": 427.78
+          },
+          "relation": "below",
+          "score": 0.23,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 218.22,
+                "xPt": 309.0,
+                "yPt": 427.78
+              },
+              "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+            }
+          ],
+          "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 402.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfPersonNachname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "254 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 402.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "datePersonGebDatum",
+      "group": "datePersonGebDatum",
+      "id": "p01-text-003",
+      "label": "3 Geburtsdatum (TT.MM.JJJJ)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.11,
+            "xPt": 57.0,
+            "yPt": 427.78
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.11,
+                "xPt": 57.0,
+                "yPt": 427.78
+              },
+              "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+        },
+        {
+          "distancePt": 38.91,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 392.57
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 392.57
+              },
+              "text": "1 Vorname"
+            }
+          ],
+          "text": "1 Vorname"
+        },
+        {
+          "distancePt": 50.88,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.37,
+            "widthPt": 335.7,
+            "xPt": 57.0,
+            "yPt": 372.75
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.37,
+                "widthPt": 335.7,
+                "xPt": 57.0,
+                "yPt": 372.75
+              },
+              "text": "A. Persönliche Daten der antragstellenden Person"
+            }
+          ],
+          "text": "A. Persönliche Daten der antragstellenden Person"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 438.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "datePersonGebDatum",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "252 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 438.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfBGNr",
+      "group": "txtfBGNr",
+      "id": "p01-text-004",
+      "label": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 218.22,
+            "xPt": 309.0,
+            "yPt": 427.78
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 218.22,
+                "xPt": 309.0,
+                "yPt": 427.78
+              },
+              "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+            }
+          ],
+          "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+        },
+        {
+          "distancePt": 38.91,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 392.25
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 392.25
+              },
+              "text": "2 Nachname"
+            }
+          ],
+          "text": "2 Nachname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 438.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfBGNr",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "250 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 438.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfBGVorname",
+      "group": "txtfBGVorname",
+      "id": "p01-text-005",
+      "label": "5 Vorname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.49,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 491.6
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.49,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 491.6
+              },
+              "text": "5 Vorname"
+            }
+          ],
+          "text": "5 Vorname"
+        },
+        {
+          "distancePt": 14.88,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.52,
+            "widthPt": 463.77,
+            "xPt": 57.0,
+            "yPt": 471.6
+          },
+          "relation": "group-header",
+          "score": 0.48,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.52,
+                "widthPt": 463.77,
+                "xPt": 57.0,
+                "yPt": 471.6
+              },
+              "text": "B. Persönliche Daten der Person, für die diese Anlage ausgefüllt wird"
+            }
+          ],
+          "text": "B. Persönliche Daten der Person, für die diese Anlage ausgefüllt wird"
+        },
+        {
+          "distancePt": 63.93,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.11,
+            "xPt": 57.0,
+            "yPt": 427.78
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.11,
+                "xPt": 57.0,
+                "yPt": 427.78
+              },
+              "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 501.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfBGVorname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "248 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 501.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfBGNachname",
+      "group": "txtfBGNachname",
+      "id": "p01-text-006",
+      "label": "6 Nachname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 491.25
+          },
+          "relation": "above",
+          "score": 0.92,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 491.25
+              },
+              "text": "6 Nachname"
+            }
+          ],
+          "text": "6 Nachname"
+        },
+        {
+          "distancePt": 63.93,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 218.22,
+            "xPt": 309.0,
+            "yPt": 427.78
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 218.22,
+                "xPt": 309.0,
+                "yPt": 427.78
+              },
+              "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+            }
+          ],
+          "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+        },
+        {
+          "distancePt": 14.88,
+          "lineIndex": 16,
+          "overlap": 0.87,
+          "rect": {
+            "heightPt": 14.52,
+            "widthPt": 463.77,
+            "xPt": 57.0,
+            "yPt": 471.6
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.52,
+                "widthPt": 463.77,
+                "xPt": 57.0,
+                "yPt": 471.6
+              },
+              "text": "B. Persönliche Daten der Person, für die diese Anlage ausgefüllt wird"
+            }
+          ],
+          "text": "B. Persönliche Daten der Person, für die diese Anlage ausgefüllt wird"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 501.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfBGNachname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "246 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 501.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "dateBGGebDatum",
+      "group": "dateBGGebDatum",
+      "id": "p01-text-007",
+      "label": "7 Geburtsdatum (TT.MM.JJJJ)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.3,
+            "xPt": 57.0,
+            "yPt": 526.78
+          },
+          "relation": "above",
+          "score": 0.97,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.3,
+                "xPt": 57.0,
+                "yPt": 526.78
+              },
+              "text": "7 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "7 Geburtsdatum (TT.MM.JJJJ)"
+        },
+        {
+          "distancePt": 99.93,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.11,
+            "xPt": 57.0,
+            "yPt": 427.78
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.11,
+                "xPt": 57.0,
+                "yPt": 427.78
+              },
+              "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+        },
+        {
+          "distancePt": 137.91,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 392.57
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 392.57
+              },
+              "text": "1 Vorname"
+            }
+          ],
+          "text": "1 Vorname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 537.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateBGGebDatum",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "244 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 537.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "rbtnPKV",
+      "group": "rbtnPKV",
+      "id": "p01-radio-001",
+      "label": "Ja",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 32,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.49,
+            "widthPt": 9.86,
+            "xPt": 75.0,
+            "yPt": 731.6
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.49,
+                "widthPt": 9.86,
+                "xPt": 75.0,
+                "yPt": 731.6
+              },
+              "text": "Ja"
+            }
+          ],
+          "text": "Ja"
+        },
+        {
+          "distancePt": 3.77,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 27.05,
+            "widthPt": 276.57,
+            "xPt": 57.0,
+            "yPt": 697.78
+          },
+          "relation": "group-header",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 171.92,
+                "xPt": 57.0,
+                "yPt": 697.78
+              },
+              "text": "(Hinweis Kranken- und Pflegeversicherung)"
+            },
+            {
+              "rect": {
+                "heightPt": 8.58,
+                "widthPt": 276.57,
+                "xPt": 57.0,
+                "yPt": 716.25
+              },
+              "text": "8 Ist die Person derzeit oder war sie zuletzt privat krankenversichert?"
+            }
+          ],
+          "text": "(Hinweis Kranken- und Pflegeversicherung)\n8 Ist die Person derzeit oder war sie zuletzt privat krankenversichert?"
+        },
+        {
+          "distancePt": 21.53,
+          "lineIndex": 29,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 44.91,
+            "widthPt": 482.95,
+            "xPt": 57.0,
+            "yPt": 662.16
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 481.25,
+                "xPt": 57.0,
+                "yPt": 662.16
+              },
+              "text": "dem SGB II grundsätzlich eine Versicherungspflicht in der gesetzlichen Kranken- und Pflegeversicherung. Bitte wählen Sie"
+            },
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 482.95,
+                "xPt": 57.0,
+                "yPt": 674.25
+              },
+              "text": "in diesem Fall eine gesetzliche Krankenkasse und legen bitte innerhalb von zwei Wochen, am besten zeitgleich mit Ihrem"
+            },
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 171.92,
+                "xPt": 57.0,
+                "yPt": 697.78
+              },
+              "text": "(Hinweis Kranken- und Pflegeversicherung)"
+            }
+          ],
+          "text": "dem SGB II grundsätzlich eine Versicherungspflicht in der gesetzlichen Kranken- und Pflegeversicherung. Bitte wählen Sie\nin diesem Fall eine gesetzliche Krankenkasse und legen bitte innerhalb von zwei Wochen, am besten zeitgleich mit Ihrem\n(Hinweis Kranken- und Pflegeversicherung)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 728.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnPKV",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "242 0 R",
+        "parentObject": "240 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnPKV",
+      "group": "rbtnPKV",
+      "id": "p01-radio-002",
+      "label": "Nein",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 34,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 18.34,
+            "xPt": 75.0,
+            "yPt": 749.51
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 18.34,
+                "xPt": 75.0,
+                "yPt": 749.51
+              },
+              "text": "Nein"
+            }
+          ],
+          "text": "Nein"
+        },
+        {
+          "distancePt": 21.77,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 27.05,
+            "widthPt": 276.57,
+            "xPt": 57.0,
+            "yPt": 697.78
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 171.92,
+                "xPt": 57.0,
+                "yPt": 697.78
+              },
+              "text": "(Hinweis Kranken- und Pflegeversicherung)"
+            },
+            {
+              "rect": {
+                "heightPt": 8.58,
+                "widthPt": 276.57,
+                "xPt": 57.0,
+                "yPt": 716.25
+              },
+              "text": "8 Ist die Person derzeit oder war sie zuletzt privat krankenversichert?"
+            }
+          ],
+          "text": "(Hinweis Kranken- und Pflegeversicherung)\n8 Ist die Person derzeit oder war sie zuletzt privat krankenversichert?"
+        },
+        {
+          "distancePt": 39.53,
+          "lineIndex": 29,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 44.91,
+            "widthPt": 482.95,
+            "xPt": 57.0,
+            "yPt": 662.16
+          },
+          "relation": "group-header",
+          "score": 0.31,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 481.25,
+                "xPt": 57.0,
+                "yPt": 662.16
+              },
+              "text": "dem SGB II grundsätzlich eine Versicherungspflicht in der gesetzlichen Kranken- und Pflegeversicherung. Bitte wählen Sie"
+            },
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 482.95,
+                "xPt": 57.0,
+                "yPt": 674.25
+              },
+              "text": "in diesem Fall eine gesetzliche Krankenkasse und legen bitte innerhalb von zwei Wochen, am besten zeitgleich mit Ihrem"
+            },
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 171.92,
+                "xPt": 57.0,
+                "yPt": 697.78
+              },
+              "text": "(Hinweis Kranken- und Pflegeversicherung)"
+            }
+          ],
+          "text": "dem SGB II grundsätzlich eine Versicherungspflicht in der gesetzlichen Kranken- und Pflegeversicherung. Bitte wählen Sie\nin diesem Fall eine gesetzliche Krankenkasse und legen bitte innerhalb von zwei Wochen, am besten zeitgleich mit Ihrem\n(Hinweis Kranken- und Pflegeversicherung)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 746.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnPKV",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "238 0 R",
+        "parentObject": "240 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnSelbstaendig",
+      "group": "rbtnSelbstaendig",
+      "id": "p02-radio-001",
+      "label": "Ja",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.49,
+            "widthPt": 9.86,
+            "xPt": 75.0,
+            "yPt": 92.6
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.49,
+                "widthPt": 9.86,
+                "xPt": 75.0,
+                "yPt": 92.6
+              },
+              "text": "Ja"
+            }
+          ],
+          "text": "Ja"
+        },
+        {
+          "distancePt": 3.72,
+          "lineIndex": 2,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 307.5,
+            "xPt": 57.0,
+            "yPt": 77.16
+          },
+          "relation": "group-header",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 307.5,
+                "xPt": 57.0,
+                "yPt": 77.16
+              },
+              "text": "9 Ist die Person derzeit oder war sie zuletzt hauptberuflich selbständig tätig?"
+            }
+          ],
+          "text": "9 Ist die Person derzeit oder war sie zuletzt hauptberuflich selbständig tätig?"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 89.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnSelbstaendig",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "176 0 R",
+        "parentObject": "174 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnSelbstaendig",
+      "group": "rbtnSelbstaendig",
+      "id": "p02-radio-002",
+      "label": "Nein",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 18.34,
+            "xPt": 75.0,
+            "yPt": 110.51
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 18.34,
+                "xPt": 75.0,
+                "yPt": 110.51
+              },
+              "text": "Nein"
+            }
+          ],
+          "text": "Nein"
+        },
+        {
+          "distancePt": 21.72,
+          "lineIndex": 2,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 307.5,
+            "xPt": 57.0,
+            "yPt": 77.16
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 307.5,
+                "xPt": 57.0,
+                "yPt": 77.16
+              },
+              "text": "9 Ist die Person derzeit oder war sie zuletzt hauptberuflich selbständig tätig?"
+            }
+          ],
+          "text": "9 Ist die Person derzeit oder war sie zuletzt hauptberuflich selbständig tätig?"
+        },
+        {
+          "distancePt": 8.56,
+          "lineIndex": 7,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.93,
+            "widthPt": 449.6,
+            "xPt": 57.0,
+            "yPt": 128.16
+          },
+          "relation": "below",
+          "score": 0.22,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 449.6,
+                "xPt": 57.0,
+                "yPt": 128.16
+              },
+              "text": "10 Ist die Person oder war sie zuletzt nach beamtenrechtlichen Vorschriften oder Grundsätzen im Krankheitsfall"
+            }
+          ],
+          "text": "10 Ist die Person oder war sie zuletzt nach beamtenrechtlichen Vorschriften oder Grundsätzen im Krankheitsfall"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 107.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnSelbstaendig",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "172 0 R",
+        "parentObject": "174 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnBeihilfe",
+      "group": "rbtnBeihilfe",
+      "id": "p02-radio-003",
+      "label": "Ja",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.49,
+            "widthPt": 9.86,
+            "xPt": 75.0,
+            "yPt": 167.6
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.49,
+                "widthPt": 9.86,
+                "xPt": 75.0,
+                "yPt": 167.6
+              },
+              "text": "Ja"
+            }
+          ],
+          "text": "Ja"
+        },
+        {
+          "distancePt": 3.54,
+          "lineIndex": 9,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 32.91,
+            "widthPt": 470.71,
+            "xPt": 57.0,
+            "yPt": 128.16
+          },
+          "relation": "group-header",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 449.6,
+                "xPt": 57.0,
+                "yPt": 128.16
+              },
+              "text": "10 Ist die Person oder war sie zuletzt nach beamtenrechtlichen Vorschriften oder Grundsätzen im Krankheitsfall"
+            },
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 470.71,
+                "xPt": 57.0,
+                "yPt": 139.78
+              },
+              "text": "abgesichert beziehungsweise beihilfeberechtigt (zum Beispiel Beamtinnen und Beamte, Soldatinnen und Soldaten auf"
+            },
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 205.92,
+                "xPt": 57.0,
+                "yPt": 151.78
+              },
+              "text": "Zeit sowie Berufssoldatinnen und Berufssoldaten)?"
+            }
+          ],
+          "text": "10 Ist die Person oder war sie zuletzt nach beamtenrechtlichen Vorschriften oder Grundsätzen im Krankheitsfall\nabgesichert beziehungsweise beihilfeberechtigt (zum Beispiel Beamtinnen und Beamte, Soldatinnen und Soldaten auf\nZeit sowie Berufssoldatinnen und Berufssoldaten)?"
+        },
+        {
+          "distancePt": 15.54,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 38.56,
+            "widthPt": 470.71,
+            "xPt": 57.0,
+            "yPt": 110.51
+          },
+          "relation": "group-header",
+          "score": 0.47,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 18.34,
+                "xPt": 75.0,
+                "yPt": 110.51
+              },
+              "text": "Nein"
+            },
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 449.6,
+                "xPt": 57.0,
+                "yPt": 128.16
+              },
+              "text": "10 Ist die Person oder war sie zuletzt nach beamtenrechtlichen Vorschriften oder Grundsätzen im Krankheitsfall"
+            },
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 470.71,
+                "xPt": 57.0,
+                "yPt": 139.78
+              },
+              "text": "abgesichert beziehungsweise beihilfeberechtigt (zum Beispiel Beamtinnen und Beamte, Soldatinnen und Soldaten auf"
+            }
+          ],
+          "text": "Nein\n10 Ist die Person oder war sie zuletzt nach beamtenrechtlichen Vorschriften oder Grundsätzen im Krankheitsfall\nabgesichert beziehungsweise beihilfeberechtigt (zum Beispiel Beamtinnen und Beamte, Soldatinnen und Soldaten auf"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 164.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnBeihilfe",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "170 0 R",
+        "parentObject": "168 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnBeihilfe",
+      "group": "rbtnBeihilfe",
+      "id": "p02-radio-004",
+      "label": "Nein",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 18.34,
+            "xPt": 75.0,
+            "yPt": 185.51
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 18.34,
+                "xPt": 75.0,
+                "yPt": 185.51
+              },
+              "text": "Nein"
+            }
+          ],
+          "text": "Nein"
+        },
+        {
+          "distancePt": 21.54,
+          "lineIndex": 9,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 32.91,
+            "widthPt": 470.71,
+            "xPt": 57.0,
+            "yPt": 128.16
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 449.6,
+                "xPt": 57.0,
+                "yPt": 128.16
+              },
+              "text": "10 Ist die Person oder war sie zuletzt nach beamtenrechtlichen Vorschriften oder Grundsätzen im Krankheitsfall"
+            },
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 470.71,
+                "xPt": 57.0,
+                "yPt": 139.78
+              },
+              "text": "abgesichert beziehungsweise beihilfeberechtigt (zum Beispiel Beamtinnen und Beamte, Soldatinnen und Soldaten auf"
+            },
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 205.92,
+                "xPt": 57.0,
+                "yPt": 151.78
+              },
+              "text": "Zeit sowie Berufssoldatinnen und Berufssoldaten)?"
+            }
+          ],
+          "text": "10 Ist die Person oder war sie zuletzt nach beamtenrechtlichen Vorschriften oder Grundsätzen im Krankheitsfall\nabgesichert beziehungsweise beihilfeberechtigt (zum Beispiel Beamtinnen und Beamte, Soldatinnen und Soldaten auf\nZeit sowie Berufssoldatinnen und Berufssoldaten)?"
+        },
+        {
+          "distancePt": 33.54,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 38.56,
+            "widthPt": 470.71,
+            "xPt": 57.0,
+            "yPt": 110.51
+          },
+          "relation": "group-header",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 18.34,
+                "xPt": 75.0,
+                "yPt": 110.51
+              },
+              "text": "Nein"
+            },
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 449.6,
+                "xPt": 57.0,
+                "yPt": 128.16
+              },
+              "text": "10 Ist die Person oder war sie zuletzt nach beamtenrechtlichen Vorschriften oder Grundsätzen im Krankheitsfall"
+            },
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 470.71,
+                "xPt": 57.0,
+                "yPt": 139.78
+              },
+              "text": "abgesichert beziehungsweise beihilfeberechtigt (zum Beispiel Beamtinnen und Beamte, Soldatinnen und Soldaten auf"
+            }
+          ],
+          "text": "Nein\n10 Ist die Person oder war sie zuletzt nach beamtenrechtlichen Vorschriften oder Grundsätzen im Krankheitsfall\nabgesichert beziehungsweise beihilfeberechtigt (zum Beispiel Beamtinnen und Beamte, Soldatinnen und Soldaten auf"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 182.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnBeihilfe",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "166 0 R",
+        "parentObject": "168 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnVersFrei",
+      "group": "rbtnVersFrei",
+      "id": "p02-radio-005",
+      "label": "Ja",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.49,
+            "widthPt": 9.86,
+            "xPt": 75.0,
+            "yPt": 254.6
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.49,
+                "widthPt": 9.86,
+                "xPt": 75.0,
+                "yPt": 254.6
+              },
+              "text": "Ja"
+            }
+          ],
+          "text": "Ja"
+        },
+        {
+          "distancePt": 3.73,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 32.72,
+            "widthPt": 462.88,
+            "xPt": 57.0,
+            "yPt": 215.15
+          },
+          "relation": "group-header",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 445.08,
+                "xPt": 57.0,
+                "yPt": 215.15
+              },
+              "text": "letzten fünf Jahren vor Antragstellung nicht gesetzlich versichert und war sie für mindestens zweieinhalb Jahre"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 462.88,
+                "xPt": 57.0,
+                "yPt": 227.15
+              },
+              "text": "versicherungsfrei oder von der Versicherungspflicht befreit oder nicht versicherungspflichtig wegen der Ausübung"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 188.6,
+                "xPt": 57.0,
+                "yPt": 239.15
+              },
+              "text": "einer hauptberuflichen selbständigen Tätigkeit?"
+            }
+          ],
+          "text": "letzten fünf Jahren vor Antragstellung nicht gesetzlich versichert und war sie für mindestens zweieinhalb Jahre\nversicherungsfrei oder von der Versicherungspflicht befreit oder nicht versicherungspflichtig wegen der Ausübung\neiner hauptberuflichen selbständigen Tätigkeit?"
+        },
+        {
+          "distancePt": 15.73,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 32.71,
+            "widthPt": 462.88,
+            "xPt": 57.0,
+            "yPt": 203.16
+          },
+          "relation": "group-header",
+          "score": 0.47,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.76,
+                "widthPt": 435.35,
+                "xPt": 57.0,
+                "yPt": 203.16
+              },
+              "text": "11 Hat die Person das 55. Lebensjahr vollendet, beantworten Sie bitte folgende Frage: War die Person in den"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 445.08,
+                "xPt": 57.0,
+                "yPt": 215.15
+              },
+              "text": "letzten fünf Jahren vor Antragstellung nicht gesetzlich versichert und war sie für mindestens zweieinhalb Jahre"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 462.88,
+                "xPt": 57.0,
+                "yPt": 227.15
+              },
+              "text": "versicherungsfrei oder von der Versicherungspflicht befreit oder nicht versicherungspflichtig wegen der Ausübung"
+            }
+          ],
+          "text": "11 Hat die Person das 55. Lebensjahr vollendet, beantworten Sie bitte folgende Frage: War die Person in den\nletzten fünf Jahren vor Antragstellung nicht gesetzlich versichert und war sie für mindestens zweieinhalb Jahre\nversicherungsfrei oder von der Versicherungspflicht befreit oder nicht versicherungspflichtig wegen der Ausübung"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 251.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnVersFrei",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "164 0 R",
+        "parentObject": "162 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnVersFrei",
+      "group": "rbtnVersFrei",
+      "id": "p02-radio-006",
+      "label": "Nein",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 18.34,
+            "xPt": 75.0,
+            "yPt": 272.51
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 18.34,
+                "xPt": 75.0,
+                "yPt": 272.51
+              },
+              "text": "Nein"
+            }
+          ],
+          "text": "Nein"
+        },
+        {
+          "distancePt": 21.73,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 32.72,
+            "widthPt": 462.88,
+            "xPt": 57.0,
+            "yPt": 215.15
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 445.08,
+                "xPt": 57.0,
+                "yPt": 215.15
+              },
+              "text": "letzten fünf Jahren vor Antragstellung nicht gesetzlich versichert und war sie für mindestens zweieinhalb Jahre"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 462.88,
+                "xPt": 57.0,
+                "yPt": 227.15
+              },
+              "text": "versicherungsfrei oder von der Versicherungspflicht befreit oder nicht versicherungspflichtig wegen der Ausübung"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 188.6,
+                "xPt": 57.0,
+                "yPt": 239.15
+              },
+              "text": "einer hauptberuflichen selbständigen Tätigkeit?"
+            }
+          ],
+          "text": "letzten fünf Jahren vor Antragstellung nicht gesetzlich versichert und war sie für mindestens zweieinhalb Jahre\nversicherungsfrei oder von der Versicherungspflicht befreit oder nicht versicherungspflichtig wegen der Ausübung\neiner hauptberuflichen selbständigen Tätigkeit?"
+        },
+        {
+          "distancePt": 33.73,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 32.71,
+            "widthPt": 462.88,
+            "xPt": 57.0,
+            "yPt": 203.16
+          },
+          "relation": "group-header",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.76,
+                "widthPt": 435.35,
+                "xPt": 57.0,
+                "yPt": 203.16
+              },
+              "text": "11 Hat die Person das 55. Lebensjahr vollendet, beantworten Sie bitte folgende Frage: War die Person in den"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 445.08,
+                "xPt": 57.0,
+                "yPt": 215.15
+              },
+              "text": "letzten fünf Jahren vor Antragstellung nicht gesetzlich versichert und war sie für mindestens zweieinhalb Jahre"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 462.88,
+                "xPt": 57.0,
+                "yPt": 227.15
+              },
+              "text": "versicherungsfrei oder von der Versicherungspflicht befreit oder nicht versicherungspflichtig wegen der Ausübung"
+            }
+          ],
+          "text": "11 Hat die Person das 55. Lebensjahr vollendet, beantworten Sie bitte folgende Frage: War die Person in den\nletzten fünf Jahren vor Antragstellung nicht gesetzlich versichert und war sie für mindestens zweieinhalb Jahre\nversicherungsfrei oder von der Versicherungspflicht befreit oder nicht versicherungspflichtig wegen der Ausübung"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 269.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnVersFrei",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "160 0 R",
+        "parentObject": "162 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnKVPVZuschuss",
+      "group": "rbtnKVPVZuschuss",
+      "id": "p02-radio-007",
+      "label": "Ja (bitte fügen Sie den aktuellen Bescheid über die monatlichen Beiträge sowie bei privater Versicherung",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 25,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 418.36,
+            "xPt": 75.0,
+            "yPt": 331.78
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 418.36,
+                "xPt": 75.0,
+                "yPt": 331.78
+              },
+              "text": "Ja (bitte fügen Sie den aktuellen Bescheid über die monatlichen Beiträge sowie bei privater Versicherung"
+            }
+          ],
+          "text": "Ja (bitte fügen Sie den aktuellen Bescheid über die monatlichen Beiträge sowie bei privater Versicherung"
+        },
+        {
+          "distancePt": 3.72,
+          "lineIndex": 23,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 399.21,
+            "xPt": 57.0,
+            "yPt": 317.16
+          },
+          "relation": "group-header",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 399.21,
+                "xPt": 57.0,
+                "yPt": 317.16
+              },
+              "text": "12 Möchten Sie einen Zuschuss zu den Beiträgen zur Kranken- und Pflegeversicherung beantragen?"
+            }
+          ],
+          "text": "12 Möchten Sie einen Zuschuss zu den Beiträgen zur Kranken- und Pflegeversicherung beantragen?"
+        },
+        {
+          "distancePt": 17.48,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.52,
+            "widthPt": 337.94,
+            "xPt": 57.0,
+            "yPt": 297.6
+          },
+          "relation": "group-header",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.52,
+                "widthPt": 337.94,
+                "xPt": 57.0,
+                "yPt": 297.6
+              },
+              "text": "D. Zuschuss zur Kranken- und Pflegeversicherung"
+            }
+          ],
+          "text": "D. Zuschuss zur Kranken- und Pflegeversicherung"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 329.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnKVPVZuschuss",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "158 0 R",
+        "parentObject": "156 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnKVPVZuschuss",
+      "group": "rbtnKVPVZuschuss",
+      "id": "p02-radio-008",
+      "label": "Nein",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 18.34,
+            "xPt": 75.0,
+            "yPt": 362.51
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 18.34,
+                "xPt": 75.0,
+                "yPt": 362.51
+              },
+              "text": "Nein"
+            }
+          ],
+          "text": "Nein"
+        },
+        {
+          "distancePt": 33.72,
+          "lineIndex": 23,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 399.21,
+            "xPt": 57.0,
+            "yPt": 317.16
+          },
+          "relation": "group-header",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 399.21,
+                "xPt": 57.0,
+                "yPt": 317.16
+              },
+              "text": "12 Möchten Sie einen Zuschuss zu den Beiträgen zur Kranken- und Pflegeversicherung beantragen?"
+            }
+          ],
+          "text": "12 Möchten Sie einen Zuschuss zu den Beiträgen zur Kranken- und Pflegeversicherung beantragen?"
+        },
+        {
+          "distancePt": 47.48,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.52,
+            "widthPt": 337.94,
+            "xPt": 57.0,
+            "yPt": 297.6
+          },
+          "relation": "group-header",
+          "score": 0.28,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.52,
+                "widthPt": 337.94,
+                "xPt": 57.0,
+                "yPt": 297.6
+              },
+              "text": "D. Zuschuss zur Kranken- und Pflegeversicherung"
+            }
+          ],
+          "text": "D. Zuschuss zur Kranken- und Pflegeversicherung"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 359.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnKVPVZuschuss",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "154 0 R",
+        "parentObject": "156 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "dateUnterschriftPerson",
+      "group": "dateUnterschriftPerson",
+      "id": "p02-text-001",
+      "label": "13 Datum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.92,
+          "lineIndex": 42,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 41.77,
+            "xPt": 57.0,
+            "yPt": 593.51
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 41.77,
+                "xPt": 57.0,
+                "yPt": 593.51
+              },
+              "text": "13 Datum"
+            }
+          ],
+          "text": "13 Datum"
+        },
+        {
+          "distancePt": 31.13,
+          "lineIndex": 41,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 356.39,
+            "xPt": 57.0,
+            "yPt": 563.24
+          },
+          "relation": "above",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 356.39,
+                "xPt": 57.0,
+                "yPt": 563.24
+              },
+              "text": "Ich habe die oben genannten Merkblätter gelesen und bestätige, deren Inhalt zu kennen."
+            }
+          ],
+          "text": "Ich habe die oben genannten Merkblätter gelesen und bestätige, deren Inhalt zu kennen."
+        },
+        {
+          "distancePt": 43.13,
+          "lineIndex": 40,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.62,
+            "widthPt": 183.33,
+            "xPt": 57.0,
+            "yPt": 551.24
+          },
+          "relation": "above",
+          "score": 0.43,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.62,
+                "widthPt": 183.33,
+                "xPt": 57.0,
+                "yPt": 551.24
+              },
+              "text": "Ich bestätige, dass die Angaben richtig sind."
+            }
+          ],
+          "text": "Ich bestätige, dass die Angaben richtig sind."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 57.0,
+        "yPt": 603.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateUnterschriftPerson",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "152 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 57.5,
+          "yPt": 603.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "dateUnterschriftBetreuer",
+      "group": "dateUnterschriftBetreuer",
+      "id": "p02-text-002",
+      "label": "15 Datum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 45,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 41.77,
+            "xPt": 57.0,
+            "yPt": 650.57
+          },
+          "relation": "above",
+          "score": 0.92,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 41.77,
+                "xPt": 57.0,
+                "yPt": 650.57
+              },
+              "text": "15 Datum"
+            }
+          ],
+          "text": "15 Datum"
+        },
+        {
+          "distancePt": 170.88,
+          "lineIndex": 35,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.12,
+            "widthPt": 63.12,
+            "xPt": 57.0,
+            "yPt": 479.99
+          },
+          "relation": "group-header",
+          "score": 0.3,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.12,
+                "widthPt": 63.12,
+                "xPt": 57.0,
+                "yPt": 479.99
+              },
+              "text": "Merkblätter"
+            }
+          ],
+          "text": "Merkblätter"
+        },
+        {
+          "distancePt": 59.92,
+          "lineIndex": 42,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 41.77,
+            "xPt": 57.0,
+            "yPt": 593.51
+          },
+          "relation": "group-header",
+          "score": 0.24,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 41.77,
+                "xPt": 57.0,
+                "yPt": 593.51
+              },
+              "text": "13 Datum"
+            }
+          ],
+          "text": "13 Datum"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 57.0,
+        "yPt": 660.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateUnterschriftBetreuer",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "150 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 57.5,
+          "yPt": 660.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    }
+  ],
+  "form": {
+    "containsPersonalData": false,
+    "corpusVersion": "fex-de-0.1-pilot-2026-12-03",
+    "family": "buergergeld",
+    "holdoutSealed": false,
+    "id": "buergergeld-anlage-sv",
+    "localPath": "buergergeld/buergergeld-anlage-sv.pdf",
+    "manifestSchemaVersion": "1.1.0",
+    "pageCount": 2,
+    "pageSize": {
+      "heightPt": 841.89,
+      "widthPt": 595.28
+    },
+    "rotation": 0,
+    "sha256": "c24b142bf60865018067a018413dbfbc39a0a009de1a48891bb3ef57364dd7ab",
+    "split": "development",
+    "title": "Anlage SV – Sozialversicherung"
+  },
+  "kind": "fex-de-field-ground-truth",
+  "metricsCompatibility": {
+    "excludedWidgetPolicy": "non-paper widgets are listed in excludedWidgets with a reason and are never scored",
+    "fieldCore": "id,type,pageIndex,rect,label,labelRequired,labelVerification map directly onto tools/metrics field GT fields",
+    "labelRequiredMeaning": "true for every accepted paper field; labelVerification=none marks a missing/unproven label instead of guessing, independent of the widget-geometry verification",
+    "rect": "tools/corpus/manifest.schema.json#/$defs/rect (xPt,yPt,widthPt,heightPt, display points, top-left)",
+    "typeExtension": "radio,choice are extra types; pushbutton widgets are excluded, never fields"
+  },
+  "pages": [
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 0,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 33,
+      "vectorRectCount": 8,
+      "widthPt": 595.28,
+      "writingLineCount": 3
+    },
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 1,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 39,
+      "vectorRectCount": 2,
+      "widthPt": 595.28,
+      "writingLineCount": 1
+    }
+  ],
+  "schemaVersion": "1.1.0",
+  "source": {
+    "coordinateSpace": "page-display-points-top-left",
+    "determinismScope": {
+      "byteIdenticalRuns": 2,
+      "host": "Linux x86_64",
+      "note": "Byte determinism is verified only on this host with these tool versions; sorted keys, fixed rounding and no timestamps remove run-to-run variance. Other hosts or tool versions are not claimed.",
+      "pythonVersion": "3.14.8",
+      "toolVersions": [
+        {
+          "name": "qpdf",
+          "version": "qpdf version 12.4.2"
+        },
+        {
+          "name": "mutool",
+          "version": "mutool version 1.28.5"
+        },
+        {
+          "name": "pdfinfo",
+          "version": "26.10.0"
+        }
+      ]
+    },
+    "evidence": [
+      "acroform-qpdf-json",
+      "acroform-widget-rect-qpdf-show-object",
+      "mupdf-stext-char-quads",
+      "mupdf-trace-rectangles",
+      "mupdf-trace-writing-lines",
+      "pdfinfo-page-geometry"
+    ],
+    "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
+    "extractorVersion": "1.2.0",
+    "generatedWithoutNetwork": true,
+    "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
+    "sourceBinding": {
+      "acroFormFieldCount": 19,
+      "bindingNote": "This GT is valid only for the exact source PDF edition above. Applying it to another sha256 requires a documented correspondence entry; filename, template lineage or family similarity is not sufficient.",
+      "correspondence": [],
+      "kind": "exact-source-pdf-sha256",
+      "paperFieldCount": 19,
+      "sourcePdfLocalPath": "buergergeld/buergergeld-anlage-sv.pdf",
+      "sourcePdfSha256": "c24b142bf60865018067a018413dbfbc39a0a009de1a48891bb3ef57364dd7ab"
+    },
+    "tools": [
+      {
+        "name": "qpdf",
+        "version": "qpdf version 12.4.2"
+      },
+      {
+        "name": "mutool",
+        "version": "mutool version 1.28.5"
+      },
+      {
+        "name": "pdfinfo",
+        "version": "26.10.0"
+      }
+    ]
+  }
+}

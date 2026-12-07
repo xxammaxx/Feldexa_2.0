@@ -1,0 +1,287 @@
+{
+  "metricsSchemaVersion": 1,
+  "suiteId": "fex-de-corpus-gt-rente-r0100-versichertenrente",
+  "gt": {
+    "schemaVersion": 1,
+    "suiteId": "fex-de-corpus-gt-rente-r0100-versichertenrente",
+    "document": {
+      "family": "rente",
+      "split": "validation",
+      "sourceSha256": "3e5862da461db4faa2505a15931bae9ceaa89dd6f059fd1168122a342eec53cd",
+      "note": "converted from FEX-DE corpus GT 1.1.0; no product predictions"
+    },
+    "provenance": {
+      "kind": "vector",
+      "note": "AcroForm widgets + vector/text verification"
+    },
+    "pageCount": 22,
+    "fieldCount": 495,
+    "labelRequiredCount": 495,
+    "verification": {
+      "verified": 495,
+      "unverified": 0
+    },
+    "adaptedFrom": null
+  },
+  "predictions": {
+    "count": 260,
+    "labeled": 252,
+    "pages": 22
+  },
+  "matching": {
+    "iouThreshold": 0.5,
+    "gtFields": 495,
+    "predictions": 260,
+    "matchedPairs": 235,
+    "unmatchedGt": 260,
+    "unmatchedPredictions": 25,
+    "duplicateAssociations": {
+      "gtFieldsWithMultiplePredictions": 0,
+      "predictionsMatchingMultipleFields": 0,
+      "gtMultiplicity": [],
+      "predictionMultiplicity": []
+    }
+  },
+  "labels": {
+    "accuracy": {
+      "value": 0.251063829787234,
+      "numerator": 59,
+      "denominator": 235
+    },
+    "coverage": {
+      "value": 0.9957446808510638,
+      "numerator": 234,
+      "denominator": 235
+    },
+    "endToEndRecall": {
+      "value": 0.1191919191919192,
+      "numerator": 59,
+      "denominator": 495
+    },
+    "precision": {
+      "value": 0.23412698412698413,
+      "numerator": 59,
+      "denominator": 252
+    },
+    "f1": 0.15796519410977244,
+    "exactMatch": {
+      "value": 0.23931623931623933,
+      "numerator": 56,
+      "denominator": 234
+    },
+    "normalizedMatch": {
+      "value": 0.25213675213675213,
+      "numerator": 59,
+      "denominator": 234
+    },
+    "ambiguousClaims": {
+      "count": 4,
+      "groups": [
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g22",
+          "label": "vorsatzworte zum namen beispiel von van de titel beispiel prof dr med",
+          "fieldIds": [
+            "p02-text-008",
+            "p02-text-009"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g39",
+          "label": "postleitzahl",
+          "fieldIds": [
+            "p02-text-020",
+            "p02-text-021"
+          ]
+        },
+        {
+          "pageIndex": 2,
+          "rowGroup": "auto:p2:g66",
+          "label": "postleitzahl",
+          "fieldIds": [
+            "p03-text-015",
+            "p03-text-016"
+          ]
+        },
+        {
+          "pageIndex": 3,
+          "rowGroup": "auto:p3:g79",
+          "label": "postleitzahl",
+          "fieldIds": [
+            "p04-text-008",
+            "p04-text-009"
+          ]
+        }
+      ]
+    }
+  },
+  "detection": {
+    "iouThreshold": 0.5,
+    "typeAgnostic": {
+      "tp": 235,
+      "fp": 25,
+      "fn": 260,
+      "precision": {
+        "value": 0.9038461538461539,
+        "numerator": 235,
+        "denominator": 260
+      },
+      "recall": {
+        "value": 0.47474747474747475,
+        "numerator": 235,
+        "denominator": 495
+      },
+      "f1": 0.6225165562913907
+    },
+    "sameType": {
+      "tp": 225,
+      "fp": 35,
+      "fn": 270,
+      "precision": {
+        "value": 0.8653846153846154,
+        "numerator": 225,
+        "denominator": 260
+      },
+      "recall": {
+        "value": 0.45454545454545453,
+        "numerator": 225,
+        "denominator": 495
+      },
+      "f1": 0.5960264900662251
+    }
+  },
+  "geometry": {
+    "matchedPairs": 235,
+    "iou": {
+      "samples": 235,
+      "mean": 0.8796415103312869,
+      "median": 0.9297338926428388
+    },
+    "dx": {
+      "samples": 235,
+      "mean": 0.13511702127659703,
+      "median": 0.09999999999999432
+    },
+    "dy": {
+      "samples": 235,
+      "mean": 0.9416914893617031,
+      "median": 0.14749999999997954
+    },
+    "cornerDistance": {
+      "samples": 235,
+      "mean": 1.7858186669293252,
+      "median": 0.5267114959823831
+    },
+    "widthDeviation": {
+      "samples": 235,
+      "mean": 0.9665744680851096,
+      "median": 0.4099999999999966
+    },
+    "heightDeviation": {
+      "samples": 235,
+      "mean": 1.2645319148936178,
+      "median": 0.3849999999999909
+    }
+  },
+  "types": {
+    "matchedPairs": 235,
+    "correct": 225,
+    "accuracy": {
+      "value": 0.9574468085106383,
+      "numerator": 225,
+      "denominator": 235
+    },
+    "confusionMatrix": [
+      {
+        "gtType": "text",
+        "predictedType": "text",
+        "count": 28
+      },
+      {
+        "gtType": "text",
+        "predictedType": "multiline",
+        "count": 7
+      },
+      {
+        "gtType": "checkbox",
+        "predictedType": "checkbox",
+        "count": 197
+      },
+      {
+        "gtType": "multiline",
+        "predictedType": "text",
+        "count": 3
+      }
+    ]
+  },
+  "counts": {
+    "gtFields": 495,
+    "gtLabelRequired": 495,
+    "gtMissing": {
+      "count": 260,
+      "rate": {
+        "value": 0.5252525252525253,
+        "numerator": 260,
+        "denominator": 495
+      }
+    },
+    "gtMissingLabelRequired": {
+      "count": 260,
+      "rate": {
+        "value": 0.5252525252525253,
+        "numerator": 260,
+        "denominator": 495
+      }
+    },
+    "falsePredictions": {
+      "count": 25,
+      "rate": {
+        "value": 0.09615384615384616,
+        "numerator": 25,
+        "denominator": 260
+      }
+    },
+    "ambiguousLabelClaims": {
+      "count": 4,
+      "rate": {
+        "value": 0.017094017094017096,
+        "numerator": 4,
+        "denominator": 234
+      }
+    },
+    "fullyCorrect": {
+      "count": 50,
+      "denominator": 495,
+      "rate": {
+        "value": 0.10101010101010101,
+        "numerator": 50,
+        "denominator": 495
+      }
+    }
+  },
+  "ocr": {
+    "status": "NOT_RUN",
+    "missingInput": "gt.textLines",
+    "lines": {
+      "gt": 0,
+      "ocr": 0
+    },
+    "cer": null,
+    "wer": null,
+    "pairing": null
+  },
+  "transition": {
+    "status": "NOT_RUN",
+    "missingInput": "--baseline",
+    "baselinePredictions": null,
+    "baselineMatched": null,
+    "unmatched": {
+      "count": null,
+      "denominator": null
+    },
+    "universe": null,
+    "fields": [],
+    "cells": {}
+  }
+}

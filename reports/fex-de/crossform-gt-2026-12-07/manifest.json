@@ -1,0 +1,2645 @@
+{
+  "containsPersonalData": false,
+  "coordinateSpace": "page-display-points-top-left",
+  "extractorVersion": "1.2.0",
+  "forms": [
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 37,
+            "pageIndex": 0,
+            "widgets": 37
+          },
+          {
+            "fields": 52,
+            "pageIndex": 1,
+            "widgets": 52
+          },
+          {
+            "fields": 22,
+            "pageIndex": 2,
+            "widgets": 22
+          },
+          {
+            "fields": 31,
+            "pageIndex": 3,
+            "widgets": 31
+          },
+          {
+            "fields": 81,
+            "pageIndex": 4,
+            "widgets": 81
+          },
+          {
+            "fields": 12,
+            "pageIndex": 5,
+            "widgets": 12
+          },
+          {
+            "fields": 0,
+            "pageIndex": 6,
+            "widgets": 0
+          },
+          {
+            "fields": 0,
+            "pageIndex": 7,
+            "widgets": 0
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 43,
+        "labelAssigned": 188,
+        "labelRequired": 235,
+        "labelVerification": {
+          "ambiguous": 43,
+          "none": 47,
+          "text-confirmed": 145
+        },
+        "paperFieldCount": 235,
+        "types": {
+          "checkbox": 16,
+          "multiline": 32,
+          "radio": 33,
+          "text": 154
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 21,
+          "widget-rect+vector-confirmed": 214
+        },
+        "widgetCount": 235
+      },
+      "family": "bafoeg",
+      "id": "bafoeg-formblatt-1",
+      "pageCount": 8,
+      "path": "development/bafoeg-formblatt-1.json",
+      "sha256": "db226f6a2357bb2095246a5291f9e91b67286775378bdfa0d4e0c008d3b8ffcf",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 5,
+            "pageIndex": 0,
+            "widgets": 5
+          },
+          {
+            "fields": 26,
+            "pageIndex": 1,
+            "widgets": 26
+          },
+          {
+            "fields": 24,
+            "pageIndex": 2,
+            "widgets": 24
+          },
+          {
+            "fields": 0,
+            "pageIndex": 3,
+            "widgets": 0
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 13,
+        "labelAssigned": 55,
+        "labelRequired": 55,
+        "labelVerification": {
+          "ambiguous": 13,
+          "none": 0,
+          "text-confirmed": 42
+        },
+        "paperFieldCount": 55,
+        "types": {
+          "checkbox": 23,
+          "multiline": 15,
+          "text": 17
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 5,
+          "widget-rect+vector-confirmed": 50
+        },
+        "widgetCount": 55
+      },
+      "family": "bafoeg",
+      "id": "bafoeg-formblatt-10",
+      "pageCount": 4,
+      "path": "development/bafoeg-formblatt-10.json",
+      "sha256": "b72e9bdd96c426e79a02c4da60de742d0bfa0de041ffe2b141db4db97f9dd3f9",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 46,
+            "pageIndex": 0,
+            "widgets": 46
+          },
+          {
+            "fields": 44,
+            "pageIndex": 1,
+            "widgets": 44
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 14,
+        "labelAssigned": 87,
+        "labelRequired": 90,
+        "labelVerification": {
+          "ambiguous": 14,
+          "none": 3,
+          "text-confirmed": 73
+        },
+        "paperFieldCount": 90,
+        "types": {
+          "checkbox": 16,
+          "multiline": 18,
+          "radio": 20,
+          "text": 36
+        },
+        "verification": {
+          "unverified": 1,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 3,
+          "widget-rect+vector-confirmed": 86
+        },
+        "widgetCount": 90
+      },
+      "family": "bafoeg",
+      "id": "bafoeg-formblatt-2",
+      "pageCount": 2,
+      "path": "development/bafoeg-formblatt-2.json",
+      "sha256": "e6257c4d5db19684c5d5a1b988873ae74f2856e3383313a9f14521cfa8726814",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 34,
+            "pageIndex": 0,
+            "widgets": 34
+          },
+          {
+            "fields": 42,
+            "pageIndex": 1,
+            "widgets": 42
+          },
+          {
+            "fields": 40,
+            "pageIndex": 2,
+            "widgets": 40
+          },
+          {
+            "fields": 11,
+            "pageIndex": 3,
+            "widgets": 11
+          },
+          {
+            "fields": 0,
+            "pageIndex": 4,
+            "widgets": 0
+          },
+          {
+            "fields": 0,
+            "pageIndex": 5,
+            "widgets": 0
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 20,
+        "labelAssigned": 127,
+        "labelRequired": 127,
+        "labelVerification": {
+          "ambiguous": 20,
+          "none": 0,
+          "text-confirmed": 107
+        },
+        "paperFieldCount": 127,
+        "types": {
+          "checkbox": 18,
+          "multiline": 19,
+          "radio": 18,
+          "text": 72
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 8,
+          "widget-rect+vector-confirmed": 119
+        },
+        "widgetCount": 127
+      },
+      "family": "bafoeg",
+      "id": "bafoeg-formblatt-3",
+      "pageCount": 6,
+      "path": "development/bafoeg-formblatt-3.json",
+      "sha256": "2f15c8d2827bfa0ef84efb6d603eb3da8a6b3e9b1c19310503257344c736d4bf",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 33,
+            "pageIndex": 0,
+            "widgets": 33
+          },
+          {
+            "fields": 17,
+            "pageIndex": 1,
+            "widgets": 17
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 5,
+        "labelAssigned": 50,
+        "labelRequired": 50,
+        "labelVerification": {
+          "ambiguous": 5,
+          "none": 0,
+          "text-confirmed": 45
+        },
+        "paperFieldCount": 50,
+        "types": {
+          "checkbox": 3,
+          "multiline": 6,
+          "radio": 6,
+          "text": 35
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 4,
+          "widget-rect+vector-confirmed": 46
+        },
+        "widgetCount": 50
+      },
+      "family": "bafoeg",
+      "id": "bafoeg-formblatt-4",
+      "pageCount": 2,
+      "path": "development/bafoeg-formblatt-4.json",
+      "sha256": "6220f2d8be768cbe561b889bc397153847a1ab14442d94cd0a55067ad858d882",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 21,
+            "pageIndex": 0,
+            "widgets": 21
+          },
+          {
+            "fields": 0,
+            "pageIndex": 1,
+            "widgets": 0
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 4,
+        "labelAssigned": 21,
+        "labelRequired": 21,
+        "labelVerification": {
+          "ambiguous": 4,
+          "none": 0,
+          "text-confirmed": 17
+        },
+        "paperFieldCount": 21,
+        "types": {
+          "multiline": 3,
+          "radio": 2,
+          "text": 16
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 2,
+          "widget-rect+vector-confirmed": 19
+        },
+        "widgetCount": 21
+      },
+      "family": "bafoeg",
+      "id": "bafoeg-formblatt-5",
+      "pageCount": 2,
+      "path": "development/bafoeg-formblatt-5.json",
+      "sha256": "3b78c31836a41c50dbf4b006dd1f1d377d616ea70621d26b5b231d2bbba2919d",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 35,
+            "pageIndex": 0,
+            "widgets": 35
+          },
+          {
+            "fields": 32,
+            "pageIndex": 1,
+            "widgets": 32
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 15,
+        "labelAssigned": 67,
+        "labelRequired": 67,
+        "labelVerification": {
+          "ambiguous": 15,
+          "none": 0,
+          "text-confirmed": 52
+        },
+        "paperFieldCount": 67,
+        "types": {
+          "checkbox": 1,
+          "multiline": 17,
+          "radio": 14,
+          "text": 35
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 5,
+          "widget-rect+vector-confirmed": 62
+        },
+        "widgetCount": 67
+      },
+      "family": "bafoeg",
+      "id": "bafoeg-formblatt-6",
+      "pageCount": 2,
+      "path": "development/bafoeg-formblatt-6.json",
+      "sha256": "a94fdfcb9fd30027046d7549c99bdd5603b0aa54e4bfb34e7935b54bdc4d350f",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 13,
+            "pageIndex": 0,
+            "widgets": 13
+          },
+          {
+            "fields": 27,
+            "pageIndex": 1,
+            "widgets": 27
+          },
+          {
+            "fields": 39,
+            "pageIndex": 2,
+            "widgets": 39
+          },
+          {
+            "fields": 4,
+            "pageIndex": 3,
+            "widgets": 4
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 10,
+        "labelAssigned": 83,
+        "labelRequired": 83,
+        "labelVerification": {
+          "ambiguous": 10,
+          "none": 0,
+          "text-confirmed": 73
+        },
+        "paperFieldCount": 83,
+        "types": {
+          "checkbox": 7,
+          "multiline": 13,
+          "text": 63
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 6,
+          "widget-rect+vector-confirmed": 77
+        },
+        "widgetCount": 83
+      },
+      "family": "bafoeg",
+      "id": "bafoeg-formblatt-7",
+      "pageCount": 4,
+      "path": "development/bafoeg-formblatt-7.json",
+      "sha256": "3967b9d16da57b0758397b60bfa23c6363d62fa8d13a88b29cf7c9a3eb1c0c38",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 29,
+            "pageIndex": 0,
+            "widgets": 29
+          },
+          {
+            "fields": 22,
+            "pageIndex": 1,
+            "widgets": 22
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 4,
+        "labelAssigned": 51,
+        "labelRequired": 51,
+        "labelVerification": {
+          "ambiguous": 4,
+          "none": 0,
+          "text-confirmed": 47
+        },
+        "paperFieldCount": 51,
+        "types": {
+          "checkbox": 7,
+          "multiline": 9,
+          "radio": 16,
+          "text": 19
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 2,
+          "widget-rect+vector-confirmed": 49
+        },
+        "widgetCount": 51
+      },
+      "family": "bafoeg",
+      "id": "bafoeg-formblatt-8",
+      "pageCount": 2,
+      "path": "development/bafoeg-formblatt-8.json",
+      "sha256": "ea8fb284da55f57d085c7455c20ccd78caa4158607095323d087195ba0c2f319",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 29,
+            "pageIndex": 0,
+            "widgets": 29
+          },
+          {
+            "fields": 14,
+            "pageIndex": 1,
+            "widgets": 14
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 5,
+        "labelAssigned": 42,
+        "labelRequired": 43,
+        "labelVerification": {
+          "ambiguous": 5,
+          "none": 1,
+          "text-confirmed": 37
+        },
+        "paperFieldCount": 43,
+        "types": {
+          "checkbox": 4,
+          "multiline": 9,
+          "radio": 12,
+          "text": 18
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 7,
+          "widget-rect+vector-confirmed": 36
+        },
+        "widgetCount": 43
+      },
+      "family": "bafoeg",
+      "id": "bafoeg-formblatt-9",
+      "pageCount": 2,
+      "path": "development/bafoeg-formblatt-9.json",
+      "sha256": "1c39b12a1769493676efb37790ea56922c0b455c69bb5c511ceb2fe3bfe366f3",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 18,
+            "pageIndex": 0,
+            "widgets": 18
+          },
+          {
+            "fields": 9,
+            "pageIndex": 1,
+            "widgets": 9
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 5,
+        "labelAssigned": 25,
+        "labelRequired": 27,
+        "labelVerification": {
+          "ambiguous": 5,
+          "none": 2,
+          "text-confirmed": 20
+        },
+        "paperFieldCount": 27,
+        "types": {
+          "checkbox": 5,
+          "radio": 4,
+          "text": 18
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 9,
+          "widget-rect+vector-confirmed": 18
+        },
+        "widgetCount": 27
+      },
+      "family": "buergergeld",
+      "id": "buergergeld-anlage-bb",
+      "pageCount": 2,
+      "path": "development/buergergeld-anlage-bb.json",
+      "sha256": "7f113da78445bc9ef48cf5d0853c3aea474b169ae6aad436cc8f4edcdc6c4cc1",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 9,
+            "pageIndex": 0,
+            "widgets": 9
+          },
+          {
+            "fields": 32,
+            "pageIndex": 1,
+            "widgets": 32
+          },
+          {
+            "fields": 24,
+            "pageIndex": 2,
+            "widgets": 24
+          },
+          {
+            "fields": 12,
+            "pageIndex": 3,
+            "widgets": 12
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 29,
+        "labelAssigned": 77,
+        "labelRequired": 77,
+        "labelVerification": {
+          "ambiguous": 29,
+          "none": 0,
+          "text-confirmed": 48
+        },
+        "paperFieldCount": 77,
+        "types": {
+          "checkbox": 32,
+          "radio": 18,
+          "text": 27
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 50,
+          "widget-rect+vector-confirmed": 27
+        },
+        "widgetCount": 77
+      },
+      "family": "buergergeld",
+      "id": "buergergeld-anlage-ek",
+      "pageCount": 4,
+      "path": "development/buergergeld-anlage-ek.json",
+      "sha256": "78218d99991efbfa03f75c39560e1acbbd5d8d1e1288a1f10e56e7d379a3155d",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 15,
+            "pageIndex": 0,
+            "widgets": 15
+          },
+          {
+            "fields": 11,
+            "pageIndex": 1,
+            "widgets": 11
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 8,
+        "labelAssigned": 26,
+        "labelRequired": 26,
+        "labelVerification": {
+          "ambiguous": 8,
+          "none": 0,
+          "text-confirmed": 18
+        },
+        "paperFieldCount": 26,
+        "types": {
+          "radio": 8,
+          "text": 18
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 8,
+          "widget-rect+vector-confirmed": 18
+        },
+        "widgetCount": 26
+      },
+      "family": "buergergeld",
+      "id": "buergergeld-anlage-hg",
+      "pageCount": 2,
+      "path": "development/buergergeld-anlage-hg.json",
+      "sha256": "40f602a40f07d86d9e46a3c2e73af633d6f22e876063183efe210035d7e3fbf8",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 16,
+            "pageIndex": 0,
+            "widgets": 16
+          },
+          {
+            "fields": 38,
+            "pageIndex": 1,
+            "widgets": 38
+          },
+          {
+            "fields": 26,
+            "pageIndex": 2,
+            "widgets": 26
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 25,
+        "labelAssigned": 75,
+        "labelRequired": 80,
+        "labelVerification": {
+          "ambiguous": 25,
+          "none": 5,
+          "text-confirmed": 50
+        },
+        "paperFieldCount": 80,
+        "types": {
+          "checkbox": 38,
+          "radio": 6,
+          "text": 36
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 44,
+          "widget-rect+vector-confirmed": 36
+        },
+        "widgetCount": 80
+      },
+      "family": "buergergeld",
+      "id": "buergergeld-anlage-kdu",
+      "pageCount": 3,
+      "path": "development/buergergeld-anlage-kdu.json",
+      "sha256": "c451fabb6f3110d6a2640c1fd380d203d93f9b226d2f588f3bf4ab276c90ee20",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 22,
+            "pageIndex": 0,
+            "widgets": 22
+          },
+          {
+            "fields": 22,
+            "pageIndex": 1,
+            "widgets": 22
+          },
+          {
+            "fields": 19,
+            "pageIndex": 2,
+            "widgets": 19
+          },
+          {
+            "fields": 17,
+            "pageIndex": 3,
+            "widgets": 17
+          },
+          {
+            "fields": 2,
+            "pageIndex": 4,
+            "widgets": 2
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 42,
+        "labelAssigned": 82,
+        "labelRequired": 82,
+        "labelVerification": {
+          "ambiguous": 42,
+          "none": 0,
+          "text-confirmed": 40
+        },
+        "paperFieldCount": 82,
+        "types": {
+          "checkbox": 11,
+          "radio": 38,
+          "text": 33
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 49,
+          "widget-rect+vector-confirmed": 33
+        },
+        "widgetCount": 82
+      },
+      "family": "buergergeld",
+      "id": "buergergeld-anlage-ki",
+      "pageCount": 5,
+      "path": "development/buergergeld-anlage-ki.json",
+      "sha256": "6c7f97165fca5f8461b974e9e4b52d100dc82ab5450edd2a32edc104c2772f07",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 11,
+            "pageIndex": 0,
+            "widgets": 11
+          },
+          {
+            "fields": 11,
+            "pageIndex": 1,
+            "widgets": 11
+          },
+          {
+            "fields": 19,
+            "pageIndex": 2,
+            "widgets": 19
+          },
+          {
+            "fields": 0,
+            "pageIndex": 3,
+            "widgets": 0
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 9,
+        "labelAssigned": 40,
+        "labelRequired": 41,
+        "labelVerification": {
+          "ambiguous": 9,
+          "none": 1,
+          "text-confirmed": 31
+        },
+        "paperFieldCount": 41,
+        "types": {
+          "checkbox": 8,
+          "radio": 6,
+          "text": 27
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 14,
+          "widget-rect+vector-confirmed": 27
+        },
+        "widgetCount": 41
+      },
+      "family": "buergergeld",
+      "id": "buergergeld-anlage-meb",
+      "pageCount": 4,
+      "path": "development/buergergeld-anlage-meb.json",
+      "sha256": "99f63a4bc79ed28634455eb012ab831c6dcb5ebf957afd585ca3d730378c3937",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 7,
+            "pageIndex": 0,
+            "widgets": 7
+          },
+          {
+            "fields": 20,
+            "pageIndex": 1,
+            "widgets": 20
+          },
+          {
+            "fields": 6,
+            "pageIndex": 2,
+            "widgets": 6
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 1,
+        "labelAssigned": 33,
+        "labelRequired": 33,
+        "labelVerification": {
+          "ambiguous": 1,
+          "none": 0,
+          "text-confirmed": 32
+        },
+        "paperFieldCount": 33,
+        "types": {
+          "checkbox": 3,
+          "text": 30
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 3,
+          "widget-rect+vector-confirmed": 30
+        },
+        "widgetCount": 33
+      },
+      "family": "buergergeld",
+      "id": "buergergeld-anlage-se",
+      "pageCount": 3,
+      "path": "development/buergergeld-anlage-se.json",
+      "sha256": "621c1240f1776efe43bdfa8edc3152c1c4973232733ee5a2964857480224f6db",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 9,
+            "pageIndex": 0,
+            "widgets": 9
+          },
+          {
+            "fields": 10,
+            "pageIndex": 1,
+            "widgets": 10
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 9,
+        "labelAssigned": 19,
+        "labelRequired": 19,
+        "labelVerification": {
+          "ambiguous": 9,
+          "none": 0,
+          "text-confirmed": 10
+        },
+        "paperFieldCount": 19,
+        "types": {
+          "radio": 10,
+          "text": 9
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 10,
+          "widget-rect+vector-confirmed": 9
+        },
+        "widgetCount": 19
+      },
+      "family": "buergergeld",
+      "id": "buergergeld-anlage-sv",
+      "pageCount": 2,
+      "path": "development/buergergeld-anlage-sv.json",
+      "sha256": "c24b142bf60865018067a018413dbfbc39a0a009de1a48891bb3ef57364dd7ab",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 14,
+            "pageIndex": 0,
+            "widgets": 14
+          },
+          {
+            "fields": 29,
+            "pageIndex": 1,
+            "widgets": 29
+          },
+          {
+            "fields": 16,
+            "pageIndex": 2,
+            "widgets": 16
+          },
+          {
+            "fields": 42,
+            "pageIndex": 3,
+            "widgets": 42
+          },
+          {
+            "fields": 31,
+            "pageIndex": 4,
+            "widgets": 31
+          },
+          {
+            "fields": 33,
+            "pageIndex": 5,
+            "widgets": 33
+          },
+          {
+            "fields": 2,
+            "pageIndex": 6,
+            "widgets": 2
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 38,
+        "labelAssigned": 166,
+        "labelRequired": 167,
+        "labelVerification": {
+          "ambiguous": 38,
+          "none": 1,
+          "text-confirmed": 128
+        },
+        "paperFieldCount": 167,
+        "types": {
+          "checkbox": 37,
+          "radio": 20,
+          "text": 110
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 57,
+          "widget-rect+vector-confirmed": 110
+        },
+        "widgetCount": 167
+      },
+      "family": "buergergeld",
+      "id": "buergergeld-anlage-uf",
+      "pageCount": 7,
+      "path": "development/buergergeld-anlage-uf.json",
+      "sha256": "0a68d2af8621cc514ef24472821e394edf21bc1e1c9befe9fd9c9d2794cd261c",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 14,
+            "pageIndex": 0,
+            "widgets": 14
+          },
+          {
+            "fields": 22,
+            "pageIndex": 1,
+            "widgets": 22
+          },
+          {
+            "fields": 8,
+            "pageIndex": 2,
+            "widgets": 8
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 10,
+        "labelAssigned": 44,
+        "labelRequired": 44,
+        "labelVerification": {
+          "ambiguous": 10,
+          "none": 0,
+          "text-confirmed": 34
+        },
+        "paperFieldCount": 44,
+        "types": {
+          "checkbox": 7,
+          "radio": 6,
+          "text": 31
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 13,
+          "widget-rect+vector-confirmed": 31
+        },
+        "widgetCount": 44
+      },
+      "family": "buergergeld",
+      "id": "buergergeld-anlage-uh1",
+      "pageCount": 3,
+      "path": "development/buergergeld-anlage-uh1.json",
+      "sha256": "3bc7d4141d154fc4d3b1b3966bb2e88387c68e9198be08d89007fe16c398feb0",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 11,
+            "pageIndex": 0,
+            "widgets": 11
+          },
+          {
+            "fields": 25,
+            "pageIndex": 1,
+            "widgets": 25
+          },
+          {
+            "fields": 8,
+            "pageIndex": 2,
+            "widgets": 8
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 11,
+        "labelAssigned": 44,
+        "labelRequired": 44,
+        "labelVerification": {
+          "ambiguous": 11,
+          "none": 0,
+          "text-confirmed": 33
+        },
+        "paperFieldCount": 44,
+        "types": {
+          "checkbox": 10,
+          "radio": 6,
+          "text": 28
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 16,
+          "widget-rect+vector-confirmed": 28
+        },
+        "widgetCount": 44
+      },
+      "family": "buergergeld",
+      "id": "buergergeld-anlage-uh2",
+      "pageCount": 3,
+      "path": "development/buergergeld-anlage-uh2.json",
+      "sha256": "94c26600242f8f52820a7b920a6aaac2e0344f909f8c1d3a19cb12550c026b87",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 14,
+            "pageIndex": 0,
+            "widgets": 14
+          },
+          {
+            "fields": 28,
+            "pageIndex": 1,
+            "widgets": 28
+          },
+          {
+            "fields": 20,
+            "pageIndex": 2,
+            "widgets": 20
+          },
+          {
+            "fields": 16,
+            "pageIndex": 3,
+            "widgets": 16
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 28,
+        "labelAssigned": 78,
+        "labelRequired": 78,
+        "labelVerification": {
+          "ambiguous": 28,
+          "none": 0,
+          "text-confirmed": 50
+        },
+        "paperFieldCount": 78,
+        "types": {
+          "checkbox": 10,
+          "radio": 24,
+          "text": 44
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 34,
+          "widget-rect+vector-confirmed": 44
+        },
+        "widgetCount": 78
+      },
+      "family": "buergergeld",
+      "id": "buergergeld-anlage-uh3",
+      "pageCount": 4,
+      "path": "development/buergergeld-anlage-uh3.json",
+      "sha256": "73b0d29ad99cf64da52ed917e8aead4c4827e903d202dc43736310985a1c5bab",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 13,
+            "pageIndex": 0,
+            "widgets": 13
+          },
+          {
+            "fields": 7,
+            "pageIndex": 1,
+            "widgets": 7
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 10,
+        "labelAssigned": 20,
+        "labelRequired": 20,
+        "labelVerification": {
+          "ambiguous": 10,
+          "none": 0,
+          "text-confirmed": 10
+        },
+        "paperFieldCount": 20,
+        "types": {
+          "radio": 10,
+          "text": 10
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 10,
+          "widget-rect+vector-confirmed": 10
+        },
+        "widgetCount": 20
+      },
+      "family": "buergergeld",
+      "id": "buergergeld-anlage-ve",
+      "pageCount": 2,
+      "path": "development/buergergeld-anlage-ve.json",
+      "sha256": "acd507c0efa4e563f26f79f3602c7adccaa10641f0fcf0f07124ce8648964b10",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 14,
+            "pageIndex": 0,
+            "widgets": 14
+          },
+          {
+            "fields": 53,
+            "pageIndex": 1,
+            "widgets": 53
+          },
+          {
+            "fields": 58,
+            "pageIndex": 2,
+            "widgets": 58
+          },
+          {
+            "fields": 51,
+            "pageIndex": 3,
+            "widgets": 51
+          },
+          {
+            "fields": 34,
+            "pageIndex": 4,
+            "widgets": 34
+          },
+          {
+            "fields": 2,
+            "pageIndex": 5,
+            "widgets": 2
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 104,
+        "labelAssigned": 211,
+        "labelRequired": 212,
+        "labelVerification": {
+          "ambiguous": 104,
+          "none": 1,
+          "text-confirmed": 107
+        },
+        "paperFieldCount": 212,
+        "types": {
+          "radio": 32,
+          "text": 180
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 32,
+          "widget-rect+vector-confirmed": 180
+        },
+        "widgetCount": 212
+      },
+      "family": "buergergeld",
+      "id": "buergergeld-anlage-vm",
+      "pageCount": 6,
+      "path": "development/buergergeld-anlage-vm.json",
+      "sha256": "dd0f8cebc3049d4567ccb43b48e1f0634dee949697c4c01e5a2325a261382a49",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 20,
+            "pageIndex": 0,
+            "widgets": 20
+          },
+          {
+            "fields": 24,
+            "pageIndex": 1,
+            "widgets": 24
+          },
+          {
+            "fields": 27,
+            "pageIndex": 2,
+            "widgets": 27
+          },
+          {
+            "fields": 21,
+            "pageIndex": 3,
+            "widgets": 21
+          },
+          {
+            "fields": 29,
+            "pageIndex": 4,
+            "widgets": 29
+          },
+          {
+            "fields": 10,
+            "pageIndex": 5,
+            "widgets": 10
+          },
+          {
+            "fields": 2,
+            "pageIndex": 6,
+            "widgets": 2
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 67,
+        "labelAssigned": 132,
+        "labelRequired": 133,
+        "labelVerification": {
+          "ambiguous": 67,
+          "none": 1,
+          "text-confirmed": 65
+        },
+        "paperFieldCount": 133,
+        "types": {
+          "checkbox": 28,
+          "radio": 58,
+          "text": 47
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 86,
+          "widget-rect+vector-confirmed": 47
+        },
+        "widgetCount": 133
+      },
+      "family": "buergergeld",
+      "id": "buergergeld-anlage-wep",
+      "pageCount": 7,
+      "path": "development/buergergeld-anlage-wep.json",
+      "sha256": "de9e9b6249d8827888dbd6bc712cd923002978c8fa069e02c736b0f40bc203c2",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 20,
+            "pageIndex": 0,
+            "widgets": 20
+          },
+          {
+            "fields": 19,
+            "pageIndex": 1,
+            "widgets": 19
+          },
+          {
+            "fields": 25,
+            "pageIndex": 2,
+            "widgets": 25
+          },
+          {
+            "fields": 27,
+            "pageIndex": 3,
+            "widgets": 27
+          },
+          {
+            "fields": 30,
+            "pageIndex": 4,
+            "widgets": 30
+          },
+          {
+            "fields": 19,
+            "pageIndex": 5,
+            "widgets": 19
+          },
+          {
+            "fields": 5,
+            "pageIndex": 6,
+            "widgets": 5
+          },
+          {
+            "fields": 2,
+            "pageIndex": 7,
+            "widgets": 2
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 71,
+        "labelAssigned": 146,
+        "labelRequired": 147,
+        "labelVerification": {
+          "ambiguous": 71,
+          "none": 1,
+          "text-confirmed": 75
+        },
+        "paperFieldCount": 147,
+        "types": {
+          "checkbox": 31,
+          "radio": 62,
+          "text": 54
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 93,
+          "widget-rect+vector-confirmed": 54
+        },
+        "widgetCount": 147
+      },
+      "family": "buergergeld",
+      "id": "buergergeld-hauptantrag",
+      "pageCount": 8,
+      "path": "development/buergergeld-hauptantrag.json",
+      "sha256": "ca83914379b236b229de91f6d02a5995cc8db2e8270cbee82be5c4a414b5d99a",
+      "split": "development"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 48,
+            "pageIndex": 0,
+            "widgets": 48
+          },
+          {
+            "fields": 58,
+            "pageIndex": 1,
+            "widgets": 58
+          },
+          {
+            "fields": 15,
+            "pageIndex": 2,
+            "widgets": 15
+          },
+          {
+            "fields": 0,
+            "pageIndex": 3,
+            "widgets": 0
+          },
+          {
+            "fields": 0,
+            "pageIndex": 4,
+            "widgets": 0
+          },
+          {
+            "fields": 0,
+            "pageIndex": 5,
+            "widgets": 0
+          },
+          {
+            "fields": 0,
+            "pageIndex": 6,
+            "widgets": 0
+          },
+          {
+            "fields": 0,
+            "pageIndex": 7,
+            "widgets": 0
+          },
+          {
+            "fields": 0,
+            "pageIndex": 8,
+            "widgets": 0
+          },
+          {
+            "fields": 0,
+            "pageIndex": 9,
+            "widgets": 0
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 47,
+        "labelAssigned": 120,
+        "labelRequired": 121,
+        "labelVerification": {
+          "ambiguous": 47,
+          "none": 1,
+          "text-confirmed": 73
+        },
+        "paperFieldCount": 121,
+        "types": {
+          "checkbox": 39,
+          "multiline": 4,
+          "text": 78
+        },
+        "verification": {
+          "unverified": 1,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 78,
+          "widget-rect+vector-confirmed": 42
+        },
+        "widgetCount": 121
+      },
+      "family": "justiz",
+      "id": "justiz-beratungshilfe",
+      "pageCount": 10,
+      "path": "validation/justiz-beratungshilfe.json",
+      "sha256": "887ac79ed78a70c84a81bfb14626519472f0f46bc7864bebdec098af27d3a798",
+      "split": "validation"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 9,
+            "pageIndex": 0,
+            "widgets": 9
+          },
+          {
+            "fields": 23,
+            "pageIndex": 1,
+            "widgets": 23
+          },
+          {
+            "fields": 0,
+            "pageIndex": 2,
+            "widgets": 0
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 5,
+          "hidden": 8,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 13,
+        "labelAssigned": 27,
+        "labelRequired": 32,
+        "labelVerification": {
+          "ambiguous": 13,
+          "none": 5,
+          "text-confirmed": 14
+        },
+        "paperFieldCount": 32,
+        "types": {
+          "checkbox": 12,
+          "text": 20
+        },
+        "verification": {
+          "unverified": 5,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 7,
+          "widget-rect+vector-confirmed": 20
+        },
+        "widgetCount": 45
+      },
+      "family": "justiz",
+      "id": "justiz-durchsuchungsanordnung",
+      "pageCount": 3,
+      "path": "validation/justiz-durchsuchungsanordnung.json",
+      "sha256": "55bd486d7e33294d24f5bcffc5ee0fa2ca4ab76402758d6b052d1e2fa1851f5b",
+      "split": "validation"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 33,
+            "pageIndex": 0,
+            "widgets": 33
+          },
+          {
+            "fields": 15,
+            "pageIndex": 1,
+            "widgets": 15
+          },
+          {
+            "fields": 0,
+            "pageIndex": 2,
+            "widgets": 0
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 11,
+        "labelAssigned": 48,
+        "labelRequired": 48,
+        "labelVerification": {
+          "ambiguous": 11,
+          "none": 0,
+          "text-confirmed": 37
+        },
+        "paperFieldCount": 48,
+        "types": {
+          "checkbox": 5,
+          "text": 43
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 27,
+          "widget-rect+vector-confirmed": 21
+        },
+        "widgetCount": 48
+      },
+      "family": "justiz",
+      "id": "justiz-mahnbescheid-nur",
+      "pageCount": 3,
+      "path": "validation/justiz-mahnbescheid-nur.json",
+      "sha256": "e8d9bf4c51590c1204145254f00f030f8f49e13f6a833c4349984670b26515ee",
+      "split": "validation"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 60,
+            "pageIndex": 0,
+            "widgets": 60
+          },
+          {
+            "fields": 112,
+            "pageIndex": 1,
+            "widgets": 112
+          },
+          {
+            "fields": 60,
+            "pageIndex": 2,
+            "widgets": 60
+          },
+          {
+            "fields": 54,
+            "pageIndex": 3,
+            "widgets": 54
+          },
+          {
+            "fields": 0,
+            "pageIndex": 4,
+            "widgets": 0
+          },
+          {
+            "fields": 0,
+            "pageIndex": 5,
+            "widgets": 0
+          },
+          {
+            "fields": 0,
+            "pageIndex": 6,
+            "widgets": 0
+          },
+          {
+            "fields": 0,
+            "pageIndex": 7,
+            "widgets": 0
+          },
+          {
+            "fields": 0,
+            "pageIndex": 8,
+            "widgets": 0
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 106,
+        "labelAssigned": 286,
+        "labelRequired": 286,
+        "labelVerification": {
+          "ambiguous": 106,
+          "none": 0,
+          "text-confirmed": 180
+        },
+        "paperFieldCount": 286,
+        "types": {
+          "checkbox": 84,
+          "signature": 2,
+          "text": 200
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 2,
+          "widget-rect+vector-confirmed": 284
+        },
+        "widgetCount": 286
+      },
+      "family": "justiz",
+      "id": "justiz-pkh-erklaerung",
+      "pageCount": 9,
+      "path": "validation/justiz-pkh-erklaerung.json",
+      "sha256": "685e67ba335229b3be3060fe0c41b8fb9e8307dd6c8b807e41289b7e972d57fe",
+      "split": "validation"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 40,
+            "pageIndex": 0,
+            "widgets": 40
+          },
+          {
+            "fields": 62,
+            "pageIndex": 1,
+            "widgets": 62
+          },
+          {
+            "fields": 77,
+            "pageIndex": 2,
+            "widgets": 77
+          },
+          {
+            "fields": 50,
+            "pageIndex": 3,
+            "widgets": 50
+          },
+          {
+            "fields": 42,
+            "pageIndex": 4,
+            "widgets": 42
+          },
+          {
+            "fields": 42,
+            "pageIndex": 5,
+            "widgets": 42
+          },
+          {
+            "fields": 37,
+            "pageIndex": 6,
+            "widgets": 37
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 74,
+        "labelAssigned": 318,
+        "labelRequired": 350,
+        "labelVerification": {
+          "ambiguous": 74,
+          "none": 32,
+          "text-confirmed": 244
+        },
+        "paperFieldCount": 350,
+        "types": {
+          "checkbox": 156,
+          "text": 194
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 10,
+          "widget-rect+vector-confirmed": 340
+        },
+        "widgetCount": 350
+      },
+      "family": "justiz",
+      "id": "justiz-vollstreckungsauftrag-gv",
+      "pageCount": 7,
+      "path": "validation/justiz-vollstreckungsauftrag-gv.json",
+      "sha256": "80f481580175d47f808f8ec9ad25c0cc4d81660fb4b6ea8f6035b66139899668",
+      "split": "validation"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 11,
+            "pageIndex": 0,
+            "widgets": 11
+          },
+          {
+            "fields": 33,
+            "pageIndex": 1,
+            "widgets": 33
+          },
+          {
+            "fields": 27,
+            "pageIndex": 2,
+            "widgets": 27
+          },
+          {
+            "fields": 20,
+            "pageIndex": 3,
+            "widgets": 20
+          },
+          {
+            "fields": 37,
+            "pageIndex": 4,
+            "widgets": 37
+          },
+          {
+            "fields": 24,
+            "pageIndex": 5,
+            "widgets": 24
+          },
+          {
+            "fields": 21,
+            "pageIndex": 6,
+            "widgets": 21
+          },
+          {
+            "fields": 33,
+            "pageIndex": 7,
+            "widgets": 33
+          },
+          {
+            "fields": 17,
+            "pageIndex": 8,
+            "widgets": 17
+          },
+          {
+            "fields": 24,
+            "pageIndex": 9,
+            "widgets": 24
+          },
+          {
+            "fields": 26,
+            "pageIndex": 10,
+            "widgets": 26
+          },
+          {
+            "fields": 26,
+            "pageIndex": 11,
+            "widgets": 26
+          },
+          {
+            "fields": 26,
+            "pageIndex": 12,
+            "widgets": 26
+          },
+          {
+            "fields": 27,
+            "pageIndex": 13,
+            "widgets": 27
+          },
+          {
+            "fields": 26,
+            "pageIndex": 14,
+            "widgets": 26
+          },
+          {
+            "fields": 26,
+            "pageIndex": 15,
+            "widgets": 26
+          },
+          {
+            "fields": 24,
+            "pageIndex": 16,
+            "widgets": 24
+          },
+          {
+            "fields": 22,
+            "pageIndex": 17,
+            "widgets": 22
+          },
+          {
+            "fields": 21,
+            "pageIndex": 18,
+            "widgets": 21
+          },
+          {
+            "fields": 7,
+            "pageIndex": 19,
+            "widgets": 7
+          },
+          {
+            "fields": 3,
+            "pageIndex": 20,
+            "widgets": 3
+          },
+          {
+            "fields": 14,
+            "pageIndex": 21,
+            "widgets": 14
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 206,
+        "labelAssigned": 495,
+        "labelRequired": 495,
+        "labelVerification": {
+          "ambiguous": 206,
+          "none": 0,
+          "text-confirmed": 289
+        },
+        "paperFieldCount": 495,
+        "types": {
+          "checkbox": 217,
+          "multiline": 148,
+          "text": 130
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 17,
+          "widget-rect+vector-confirmed": 478
+        },
+        "widgetCount": 495
+      },
+      "family": "rente",
+      "id": "rente-r0100-versichertenrente",
+      "pageCount": 22,
+      "path": "validation/rente-r0100-versichertenrente.json",
+      "sha256": "3e5862da461db4faa2505a15931bae9ceaa89dd6f059fd1168122a342eec53cd",
+      "split": "validation"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 9,
+            "pageIndex": 0,
+            "widgets": 9
+          },
+          {
+            "fields": 29,
+            "pageIndex": 1,
+            "widgets": 29
+          },
+          {
+            "fields": 31,
+            "pageIndex": 2,
+            "widgets": 31
+          },
+          {
+            "fields": 29,
+            "pageIndex": 3,
+            "widgets": 29
+          },
+          {
+            "fields": 20,
+            "pageIndex": 4,
+            "widgets": 20
+          },
+          {
+            "fields": 20,
+            "pageIndex": 5,
+            "widgets": 20
+          },
+          {
+            "fields": 24,
+            "pageIndex": 6,
+            "widgets": 24
+          },
+          {
+            "fields": 26,
+            "pageIndex": 7,
+            "widgets": 26
+          },
+          {
+            "fields": 22,
+            "pageIndex": 8,
+            "widgets": 22
+          },
+          {
+            "fields": 21,
+            "pageIndex": 9,
+            "widgets": 21
+          },
+          {
+            "fields": 28,
+            "pageIndex": 10,
+            "widgets": 28
+          },
+          {
+            "fields": 22,
+            "pageIndex": 11,
+            "widgets": 22
+          },
+          {
+            "fields": 24,
+            "pageIndex": 12,
+            "widgets": 24
+          },
+          {
+            "fields": 26,
+            "pageIndex": 13,
+            "widgets": 26
+          },
+          {
+            "fields": 23,
+            "pageIndex": 14,
+            "widgets": 23
+          },
+          {
+            "fields": 16,
+            "pageIndex": 15,
+            "widgets": 16
+          },
+          {
+            "fields": 3,
+            "pageIndex": 16,
+            "widgets": 3
+          },
+          {
+            "fields": 7,
+            "pageIndex": 17,
+            "widgets": 7
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 160,
+        "labelAssigned": 380,
+        "labelRequired": 380,
+        "labelVerification": {
+          "ambiguous": 160,
+          "none": 0,
+          "text-confirmed": 220
+        },
+        "paperFieldCount": 380,
+        "types": {
+          "checkbox": 172,
+          "multiline": 116,
+          "text": 92
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 11,
+          "widget-rect+vector-confirmed": 369
+        },
+        "widgetCount": 380
+      },
+      "family": "rente",
+      "id": "rente-r0110-umwandlungsantrag",
+      "pageCount": 18,
+      "path": "validation/rente-r0110-umwandlungsantrag.json",
+      "sha256": "c0ace6a8d5ee75c37ff5da6aedd3b7692d13b7e0bec76eb2d66b837e21e9c6a9",
+      "split": "validation"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 24,
+            "pageIndex": 0,
+            "widgets": 24
+          },
+          {
+            "fields": 32,
+            "pageIndex": 1,
+            "widgets": 32
+          },
+          {
+            "fields": 30,
+            "pageIndex": 2,
+            "widgets": 30
+          },
+          {
+            "fields": 26,
+            "pageIndex": 3,
+            "widgets": 26
+          },
+          {
+            "fields": 29,
+            "pageIndex": 4,
+            "widgets": 29
+          },
+          {
+            "fields": 15,
+            "pageIndex": 5,
+            "widgets": 15
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 76,
+        "labelAssigned": 156,
+        "labelRequired": 156,
+        "labelVerification": {
+          "ambiguous": 76,
+          "none": 0,
+          "text-confirmed": 80
+        },
+        "paperFieldCount": 156,
+        "types": {
+          "checkbox": 62,
+          "multiline": 31,
+          "text": 63
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 68,
+          "widget-rect+vector-confirmed": 88
+        },
+        "widgetCount": 156
+      },
+      "family": "rente",
+      "id": "rente-v0100-kontenklaerung",
+      "pageCount": 6,
+      "path": "validation/rente-v0100-kontenklaerung.json",
+      "sha256": "dc44df1b5c26ef63912c6d7e1798ef4842984a5420fcfe8d580d2715a03086af",
+      "split": "validation"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 50,
+            "pageIndex": 0,
+            "widgets": 50
+          },
+          {
+            "fields": 85,
+            "pageIndex": 1,
+            "widgets": 85
+          },
+          {
+            "fields": 51,
+            "pageIndex": 2,
+            "widgets": 51
+          },
+          {
+            "fields": 80,
+            "pageIndex": 3,
+            "widgets": 80
+          },
+          {
+            "fields": 55,
+            "pageIndex": 4,
+            "widgets": 55
+          },
+          {
+            "fields": 40,
+            "pageIndex": 5,
+            "widgets": 40
+          },
+          {
+            "fields": 21,
+            "pageIndex": 6,
+            "widgets": 21
+          },
+          {
+            "fields": 3,
+            "pageIndex": 7,
+            "widgets": 3
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 2,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 94,
+        "labelAssigned": 371,
+        "labelRequired": 385,
+        "labelVerification": {
+          "ambiguous": 94,
+          "none": 14,
+          "text-confirmed": 277
+        },
+        "paperFieldCount": 385,
+        "types": {
+          "checkbox": 188,
+          "multiline": 2,
+          "radio": 14,
+          "text": 181
+        },
+        "verification": {
+          "unverified": 14,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 156,
+          "widget-rect+vector-confirmed": 215
+        },
+        "widgetCount": 387
+      },
+      "family": "wohngeld",
+      "id": "wohngeld-bayern-mietzuschuss",
+      "pageCount": 8,
+      "path": "validation/wohngeld-bayern-mietzuschuss.json",
+      "sha256": "35a760c0c3b4a6ab5b97e6e1a93310b01e0400c21c23af45f243e24c6970cfb2",
+      "split": "validation"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 93,
+            "pageIndex": 0,
+            "widgets": 93
+          },
+          {
+            "fields": 40,
+            "pageIndex": 1,
+            "widgets": 40
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 5,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 1,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 47,
+        "labelAssigned": 109,
+        "labelRequired": 133,
+        "labelVerification": {
+          "ambiguous": 47,
+          "none": 24,
+          "text-confirmed": 62
+        },
+        "paperFieldCount": 133,
+        "types": {
+          "checkbox": 27,
+          "text": 106
+        },
+        "verification": {
+          "unverified": 24,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 90,
+          "widget-rect+vector-confirmed": 19
+        },
+        "widgetCount": 139
+      },
+      "family": "wohngeld",
+      "id": "wohngeld-bayern-verdienstbescheinigung",
+      "pageCount": 2,
+      "path": "validation/wohngeld-bayern-verdienstbescheinigung.json",
+      "sha256": "e3a6fa4016c9a90103f8341c92f13a025bdbf4f308b0aa484f0e67bacb10e2d1",
+      "split": "validation"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 39,
+            "pageIndex": 0,
+            "widgets": 39
+          },
+          {
+            "fields": 43,
+            "pageIndex": 1,
+            "widgets": 43
+          },
+          {
+            "fields": 29,
+            "pageIndex": 2,
+            "widgets": 29
+          },
+          {
+            "fields": 24,
+            "pageIndex": 3,
+            "widgets": 24
+          },
+          {
+            "fields": 20,
+            "pageIndex": 4,
+            "widgets": 20
+          },
+          {
+            "fields": 51,
+            "pageIndex": 5,
+            "widgets": 51
+          },
+          {
+            "fields": 42,
+            "pageIndex": 6,
+            "widgets": 42
+          },
+          {
+            "fields": 32,
+            "pageIndex": 7,
+            "widgets": 32
+          },
+          {
+            "fields": 30,
+            "pageIndex": 8,
+            "widgets": 30
+          },
+          {
+            "fields": 25,
+            "pageIndex": 9,
+            "widgets": 25
+          },
+          {
+            "fields": 28,
+            "pageIndex": 10,
+            "widgets": 28
+          },
+          {
+            "fields": 33,
+            "pageIndex": 11,
+            "widgets": 33
+          },
+          {
+            "fields": 40,
+            "pageIndex": 12,
+            "widgets": 40
+          },
+          {
+            "fields": 41,
+            "pageIndex": 13,
+            "widgets": 41
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 132,
+        "labelAssigned": 442,
+        "labelRequired": 477,
+        "labelVerification": {
+          "ambiguous": 132,
+          "none": 35,
+          "text-confirmed": 310
+        },
+        "paperFieldCount": 477,
+        "types": {
+          "checkbox": 145,
+          "text": 332
+        },
+        "verification": {
+          "unverified": 20,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 274,
+          "widget-rect+vector-confirmed": 183
+        },
+        "widgetCount": 477
+      },
+      "family": "wohngeld",
+      "id": "wohngeld-berlin-lastenzuschuss",
+      "pageCount": 14,
+      "path": "validation/wohngeld-berlin-lastenzuschuss.json",
+      "sha256": "4f578e74a30974f657e1227a98b1b509c7c4897e0ad4ccf01e6a866d7477e6c8",
+      "split": "validation"
+    },
+    {
+      "counts": {
+        "byPage": [
+          {
+            "fields": 41,
+            "pageIndex": 0,
+            "widgets": 41
+          },
+          {
+            "fields": 45,
+            "pageIndex": 1,
+            "widgets": 45
+          },
+          {
+            "fields": 36,
+            "pageIndex": 2,
+            "widgets": 36
+          },
+          {
+            "fields": 24,
+            "pageIndex": 3,
+            "widgets": 24
+          },
+          {
+            "fields": 34,
+            "pageIndex": 4,
+            "widgets": 34
+          },
+          {
+            "fields": 60,
+            "pageIndex": 5,
+            "widgets": 60
+          },
+          {
+            "fields": 36,
+            "pageIndex": 6,
+            "widgets": 36
+          },
+          {
+            "fields": 33,
+            "pageIndex": 7,
+            "widgets": 33
+          },
+          {
+            "fields": 26,
+            "pageIndex": 8,
+            "widgets": 26
+          },
+          {
+            "fields": 47,
+            "pageIndex": 9,
+            "widgets": 47
+          },
+          {
+            "fields": 52,
+            "pageIndex": 10,
+            "widgets": 52
+          }
+        ],
+        "excluded": {
+          "calculation-helper": 0,
+          "hidden": 0,
+          "out-of-page": 0,
+          "pushbutton": 0,
+          "screen-only": 0,
+          "zero-size": 0
+        },
+        "labelAmbiguous": 137,
+        "labelAssigned": 433,
+        "labelRequired": 434,
+        "labelVerification": {
+          "ambiguous": 137,
+          "none": 1,
+          "text-confirmed": 296
+        },
+        "paperFieldCount": 434,
+        "types": {
+          "checkbox": 139,
+          "text": 295
+        },
+        "verification": {
+          "unverified": 0,
+          "vector-only": 0,
+          "widget-rect+text-confirmed": 257,
+          "widget-rect+vector-confirmed": 177
+        },
+        "widgetCount": 434
+      },
+      "family": "wohngeld",
+      "id": "wohngeld-berlin-mietzuschuss",
+      "pageCount": 11,
+      "path": "validation/wohngeld-berlin-mietzuschuss.json",
+      "sha256": "ff73f6d22575079b4c6091433b52e5baebbad1f52e50f94ffe87935adfdba744",
+      "split": "validation"
+    }
+  ],
+  "kind": "fex-de-gt-artifact-manifest",
+  "schemaVersion": "1.2.0",
+  "splitPathPolicy": "each document must live under a directory equal to form.split; the only exception is the Wohngeld reference lane wohngeld/ for wohngeld-bayern-mietzuschuss",
+  "totals": {
+    "bySplit": {
+      "development": 26,
+      "validation": 12
+    },
+    "fields": 5349,
+    "forms": 38,
+    "labelAssigned": 5174,
+    "labelVerification": {
+      "ambiguous": 1703,
+      "none": 175,
+      "text-confirmed": 3471
+    },
+    "verification": {
+      "unverified": 65,
+      "vector-only": 0,
+      "widget-rect+text-confirmed": 1588,
+      "widget-rect+vector-confirmed": 3696
+    }
+  }
+}

@@ -1,0 +1,1600 @@
+{
+ "schemaVersion": 1,
+ "kind": "fex-de-crossform-gt-coverage",
+ "generatedAt": "2026-12-07",
+ "baseCommit": "3a8b4a0",
+ "corpus": {
+  "version": "fex-de-0.1-pilot-2026-12-03",
+  "manifestSha256": "b088f9db02af50280ad3869fbdff995cadd14e1568a6b7be6ebb14692b6a89f5",
+  "rootEnv": "FEX_DE_CORPUS_DIR",
+  "freezeStatus": "frozen-pending-rights-clearance",
+  "rightsStatus": "pending-owner-confirmation for every family; license not-stated; legalBasis amtliches Werk §5 UrhG (assessment, not legal advice). GT commits geometry and labels only, never PDF bytes or personal data."
+ },
+ "artifact": {
+  "path": "reports/fex-de/crossform-gt-2026-12-07",
+  "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
+  "extractorVersion": "1.2.0",
+  "schemaVersion": "1.1.0",
+  "coordinateSpace": "page-display-points-top-left",
+  "tools": [
+   {
+    "name": "qpdf",
+    "version": "qpdf version 12.4.2"
+   },
+   {
+    "name": "mutool",
+    "version": "mutool version 1.28.5"
+   },
+   {
+    "name": "pdfinfo",
+    "version": "26.10.0"
+   }
+  ],
+  "manifestSha256": "3de3bbca4667ec179e5db37277fa141750e83fd218a2339d4d903cd0685d124f",
+  "forms": 38,
+  "fields": 5349,
+  "bySplit": {
+   "development": 26,
+   "validation": 12
+  }
+ },
+ "families": {
+  "wohngeld": {
+   "corpusForms": 4,
+   "gtForms": 4,
+   "corpusPages": 35,
+   "gtPages": 35,
+   "corpusAcroFormFields": 1437,
+   "gtFields": 1429,
+   "split": [
+    "validation"
+   ],
+   "priorGtForms": 1,
+   "formsWithoutGt": []
+  },
+  "buergergeld": {
+   "corpusForms": 16,
+   "gtForms": 16,
+   "corpusPages": 65,
+   "gtPages": 65,
+   "corpusAcroFormFields": 1230,
+   "gtFields": 1230,
+   "split": [
+    "development"
+   ],
+   "priorGtForms": 1,
+   "formsWithoutGt": []
+  },
+  "bafoeg": {
+   "corpusForms": 10,
+   "gtForms": 10,
+   "corpusPages": 34,
+   "gtPages": 34,
+   "corpusAcroFormFields": 822,
+   "gtFields": 822,
+   "split": [
+    "development"
+   ],
+   "priorGtForms": 1,
+   "formsWithoutGt": []
+  },
+  "rente": {
+   "corpusForms": 3,
+   "gtForms": 3,
+   "corpusPages": 46,
+   "gtPages": 46,
+   "corpusAcroFormFields": 1031,
+   "gtFields": 1031,
+   "split": [
+    "validation"
+   ],
+   "priorGtForms": 1,
+   "formsWithoutGt": []
+  },
+  "justiz": {
+   "corpusForms": 6,
+   "gtForms": 5,
+   "corpusPages": 64,
+   "gtPages": 32,
+   "corpusAcroFormFields": 850,
+   "gtFields": 837,
+   "split": [
+    "validation"
+   ],
+   "priorGtForms": 0,
+   "formsWithoutGt": [
+    "justiz-insolvenzantrag"
+   ]
+  }
+ },
+ "forms": [
+  {
+   "id": "bafoeg-formblatt-1",
+   "family": "bafoeg",
+   "split": "development",
+   "title": "BAföG Formblatt 01 – Antrag auf Ausbildungsförderung",
+   "sourcePdfSha256": "db226f6a2357bb2095246a5291f9e91b67286775378bdfa0d4e0c008d3b8ffcf",
+   "gtSha256": "430a39d8b275265bacc6bcfc67c8e330499d88c197e3f02124be6e770abd1a65",
+   "pageCount": 8,
+   "fields": 235,
+   "widgetCount": 235,
+   "types": {
+    "checkbox": 16,
+    "multiline": 32,
+    "radio": 33,
+    "text": 154
+   },
+   "labelVerification": {
+    "ambiguous": 43,
+    "none": 47,
+    "text-confirmed": 145
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 21,
+    "widget-rect+vector-confirmed": 214
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/bafoeg-formblatt-1.json",
+   "priorIndependentGt": true,
+   "priorArtifactPath": "development/bafoeg-formblatt-1.json",
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "bafoeg-formblatt-10",
+   "family": "bafoeg",
+   "split": "development",
+   "title": "BAföG Formblatt 10 – Verlängerungsantrag",
+   "sourcePdfSha256": "b72e9bdd96c426e79a02c4da60de742d0bfa0de041ffe2b141db4db97f9dd3f9",
+   "gtSha256": "e52e7e8ad46288399f243c21403949a23fe60c84de9e6d9f9314a93ec58f5ebb",
+   "pageCount": 4,
+   "fields": 55,
+   "widgetCount": 55,
+   "types": {
+    "checkbox": 23,
+    "multiline": 15,
+    "text": 17
+   },
+   "labelVerification": {
+    "ambiguous": 13,
+    "none": 0,
+    "text-confirmed": 42
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 5,
+    "widget-rect+vector-confirmed": 50
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/bafoeg-formblatt-10.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "bafoeg-formblatt-2",
+   "family": "bafoeg",
+   "split": "development",
+   "title": "BAföG Formblatt 02 – Bescheinigung nach § 9 BAföG",
+   "sourcePdfSha256": "e6257c4d5db19684c5d5a1b988873ae74f2856e3383313a9f14521cfa8726814",
+   "gtSha256": "8cc5f8d56166488be4e435b3bc530e0829e17f274e21850e0a709ea18141eaa2",
+   "pageCount": 2,
+   "fields": 90,
+   "widgetCount": 90,
+   "types": {
+    "checkbox": 16,
+    "multiline": 18,
+    "radio": 20,
+    "text": 36
+   },
+   "labelVerification": {
+    "ambiguous": 14,
+    "none": 3,
+    "text-confirmed": 73
+   },
+   "verification": {
+    "unverified": 1,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 3,
+    "widget-rect+vector-confirmed": 86
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/bafoeg-formblatt-2.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "bafoeg-formblatt-3",
+   "family": "bafoeg",
+   "split": "development",
+   "title": "BAföG Formblatt 03 – Einkommenserklärung",
+   "sourcePdfSha256": "2f15c8d2827bfa0ef84efb6d603eb3da8a6b3e9b1c19310503257344c736d4bf",
+   "gtSha256": "838d3bd0c640831a99b0b132ee39c0a439728f5c52fdc8b06bba01233196d1c7",
+   "pageCount": 6,
+   "fields": 127,
+   "widgetCount": 127,
+   "types": {
+    "checkbox": 18,
+    "multiline": 19,
+    "radio": 18,
+    "text": 72
+   },
+   "labelVerification": {
+    "ambiguous": 20,
+    "none": 0,
+    "text-confirmed": 107
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 8,
+    "widget-rect+vector-confirmed": 119
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/bafoeg-formblatt-3.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "bafoeg-formblatt-4",
+   "family": "bafoeg",
+   "split": "development",
+   "title": "BAföG Formblatt 04 – Kinder der antragstellenden Person",
+   "sourcePdfSha256": "6220f2d8be768cbe561b889bc397153847a1ab14442d94cd0a55067ad858d882",
+   "gtSha256": "e316bfe8b4409b1974739226cdd792539960e4b2cbf49884ec30d4024ee4a0a6",
+   "pageCount": 2,
+   "fields": 50,
+   "widgetCount": 50,
+   "types": {
+    "checkbox": 3,
+    "multiline": 6,
+    "radio": 6,
+    "text": 35
+   },
+   "labelVerification": {
+    "ambiguous": 5,
+    "none": 0,
+    "text-confirmed": 45
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 4,
+    "widget-rect+vector-confirmed": 46
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/bafoeg-formblatt-4.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "bafoeg-formblatt-5",
+   "family": "bafoeg",
+   "split": "development",
+   "title": "BAföG Formblatt 05 – Leistungsbescheinigung",
+   "sourcePdfSha256": "3b78c31836a41c50dbf4b006dd1f1d377d616ea70621d26b5b231d2bbba2919d",
+   "gtSha256": "6363ac57cbf1b8e902856a51652df870a7959e610e87580de014c5e0bac1804b",
+   "pageCount": 2,
+   "fields": 21,
+   "widgetCount": 21,
+   "types": {
+    "multiline": 3,
+    "radio": 2,
+    "text": 16
+   },
+   "labelVerification": {
+    "ambiguous": 4,
+    "none": 0,
+    "text-confirmed": 17
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 2,
+    "widget-rect+vector-confirmed": 19
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/bafoeg-formblatt-5.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "bafoeg-formblatt-6",
+   "family": "bafoeg",
+   "split": "development",
+   "title": "BAföG Formblatt 06 – Ausbildungsstätte",
+   "sourcePdfSha256": "a94fdfcb9fd30027046d7549c99bdd5603b0aa54e4bfb34e7935b54bdc4d350f",
+   "gtSha256": "533c409e3b65b038677b29e8bcede139bffe25fa2dffdea2ccec47440afdd4ff",
+   "pageCount": 2,
+   "fields": 67,
+   "widgetCount": 67,
+   "types": {
+    "checkbox": 1,
+    "multiline": 17,
+    "radio": 14,
+    "text": 35
+   },
+   "labelVerification": {
+    "ambiguous": 15,
+    "none": 0,
+    "text-confirmed": 52
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 5,
+    "widget-rect+vector-confirmed": 62
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/bafoeg-formblatt-6.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "bafoeg-formblatt-7",
+   "family": "bafoeg",
+   "split": "development",
+   "title": "BAföG Formblatt 07 – Aktualisierung des Einkommens",
+   "sourcePdfSha256": "3967b9d16da57b0758397b60bfa23c6363d62fa8d13a88b29cf7c9a3eb1c0c38",
+   "gtSha256": "bc1658b8c8da5d9c5e107e214cf034497f6fdeebb7c1bd0f2cfa8cb7b4a6f15b",
+   "pageCount": 4,
+   "fields": 83,
+   "widgetCount": 83,
+   "types": {
+    "checkbox": 7,
+    "multiline": 13,
+    "text": 63
+   },
+   "labelVerification": {
+    "ambiguous": 10,
+    "none": 0,
+    "text-confirmed": 73
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 6,
+    "widget-rect+vector-confirmed": 77
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/bafoeg-formblatt-7.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "bafoeg-formblatt-8",
+   "family": "bafoeg",
+   "split": "development",
+   "title": "BAföG Formblatt 08 – Antrag auf Vorausleistung",
+   "sourcePdfSha256": "ea8fb284da55f57d085c7455c20ccd78caa4158607095323d087195ba0c2f319",
+   "gtSha256": "a52c2a44e729068a0626125528c4119335384a144c9a06ed5533c578bffcde0e",
+   "pageCount": 2,
+   "fields": 51,
+   "widgetCount": 51,
+   "types": {
+    "checkbox": 7,
+    "multiline": 9,
+    "radio": 16,
+    "text": 19
+   },
+   "labelVerification": {
+    "ambiguous": 4,
+    "none": 0,
+    "text-confirmed": 47
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 2,
+    "widget-rect+vector-confirmed": 49
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/bafoeg-formblatt-8.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "bafoeg-formblatt-9",
+   "family": "bafoeg",
+   "split": "development",
+   "title": "BAföG Formblatt 09 – Folgeantrag",
+   "sourcePdfSha256": "1c39b12a1769493676efb37790ea56922c0b455c69bb5c511ceb2fe3bfe366f3",
+   "gtSha256": "49a2718d0bdd69e8fa68bdf369d2eec3676034b60c3fb3b8f24cb7912a246bbb",
+   "pageCount": 2,
+   "fields": 43,
+   "widgetCount": 43,
+   "types": {
+    "checkbox": 4,
+    "multiline": 9,
+    "radio": 12,
+    "text": 18
+   },
+   "labelVerification": {
+    "ambiguous": 5,
+    "none": 1,
+    "text-confirmed": 37
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 7,
+    "widget-rect+vector-confirmed": 36
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/bafoeg-formblatt-9.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "buergergeld-anlage-bb",
+   "family": "buergergeld",
+   "split": "development",
+   "title": "Anlage BB – besonderer Bedarf",
+   "sourcePdfSha256": "7f113da78445bc9ef48cf5d0853c3aea474b169ae6aad436cc8f4edcdc6c4cc1",
+   "gtSha256": "ca8f40040cbacbbc8e27045ff79491db8828c0a189462395f425106ba1683fb1",
+   "pageCount": 2,
+   "fields": 27,
+   "widgetCount": 27,
+   "types": {
+    "checkbox": 5,
+    "radio": 4,
+    "text": 18
+   },
+   "labelVerification": {
+    "ambiguous": 5,
+    "none": 2,
+    "text-confirmed": 20
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 9,
+    "widget-rect+vector-confirmed": 18
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/buergergeld-anlage-bb.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "buergergeld-anlage-ek",
+   "family": "buergergeld",
+   "split": "development",
+   "title": "Anlage EK – Einkommen",
+   "sourcePdfSha256": "78218d99991efbfa03f75c39560e1acbbd5d8d1e1288a1f10e56e7d379a3155d",
+   "gtSha256": "6766ab2063ab249289bd0cf41474a0a7f3ce9e00a7001dcf7ccbf7dc8b7f0793",
+   "pageCount": 4,
+   "fields": 77,
+   "widgetCount": 77,
+   "types": {
+    "checkbox": 32,
+    "radio": 18,
+    "text": 27
+   },
+   "labelVerification": {
+    "ambiguous": 29,
+    "none": 0,
+    "text-confirmed": 48
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 50,
+    "widget-rect+vector-confirmed": 27
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/buergergeld-anlage-ek.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "buergergeld-anlage-hg",
+   "family": "buergergeld",
+   "split": "development",
+   "title": "Anlage HG – Haushaltsgemeinschaft",
+   "sourcePdfSha256": "40f602a40f07d86d9e46a3c2e73af633d6f22e876063183efe210035d7e3fbf8",
+   "gtSha256": "1e333a3b0947865594e9ccfd57be7a71190f845829f7535648de6af71af6308c",
+   "pageCount": 2,
+   "fields": 26,
+   "widgetCount": 26,
+   "types": {
+    "radio": 8,
+    "text": 18
+   },
+   "labelVerification": {
+    "ambiguous": 8,
+    "none": 0,
+    "text-confirmed": 18
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 8,
+    "widget-rect+vector-confirmed": 18
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/buergergeld-anlage-hg.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "buergergeld-anlage-kdu",
+   "family": "buergergeld",
+   "split": "development",
+   "title": "Anlage KDU – Unterkunft/Heizung",
+   "sourcePdfSha256": "c451fabb6f3110d6a2640c1fd380d203d93f9b226d2f588f3bf4ab276c90ee20",
+   "gtSha256": "6730dfbafa904fc0122a345c520dc925c0258545c4c2640d252dc09241dff297",
+   "pageCount": 3,
+   "fields": 80,
+   "widgetCount": 80,
+   "types": {
+    "checkbox": 38,
+    "radio": 6,
+    "text": 36
+   },
+   "labelVerification": {
+    "ambiguous": 25,
+    "none": 5,
+    "text-confirmed": 50
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 44,
+    "widget-rect+vector-confirmed": 36
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/buergergeld-anlage-kdu.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "buergergeld-anlage-ki",
+   "family": "buergergeld",
+   "split": "development",
+   "title": "Anlage KI – Kind unter 15",
+   "sourcePdfSha256": "6c7f97165fca5f8461b974e9e4b52d100dc82ab5450edd2a32edc104c2772f07",
+   "gtSha256": "cbd913376f457932f2da179f7b78f6e69c1bae0a058181dce8bb2dd161eae7a7",
+   "pageCount": 5,
+   "fields": 82,
+   "widgetCount": 82,
+   "types": {
+    "checkbox": 11,
+    "radio": 38,
+    "text": 33
+   },
+   "labelVerification": {
+    "ambiguous": 42,
+    "none": 0,
+    "text-confirmed": 40
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 49,
+    "widget-rect+vector-confirmed": 33
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/buergergeld-anlage-ki.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "buergergeld-anlage-meb",
+   "family": "buergergeld",
+   "split": "development",
+   "title": "Anlage MEB – Mehrbedarf",
+   "sourcePdfSha256": "99f63a4bc79ed28634455eb012ab831c6dcb5ebf957afd585ca3d730378c3937",
+   "gtSha256": "781f45a34afbc61b4ccc6fd4f358338a2915aedcadebcac09bc0f46ff30a09dc",
+   "pageCount": 4,
+   "fields": 41,
+   "widgetCount": 41,
+   "types": {
+    "checkbox": 8,
+    "radio": 6,
+    "text": 27
+   },
+   "labelVerification": {
+    "ambiguous": 9,
+    "none": 1,
+    "text-confirmed": 31
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 14,
+    "widget-rect+vector-confirmed": 27
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/buergergeld-anlage-meb.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "buergergeld-anlage-se",
+   "family": "buergergeld",
+   "split": "development",
+   "title": "Anlage SE – Schweigepflichtentbindung",
+   "sourcePdfSha256": "621c1240f1776efe43bdfa8edc3152c1c4973232733ee5a2964857480224f6db",
+   "gtSha256": "8c5fa37ebd99a25c34eca421c2bda519a8e4c987a5ced49fffdc751cab73ee35",
+   "pageCount": 3,
+   "fields": 33,
+   "widgetCount": 33,
+   "types": {
+    "checkbox": 3,
+    "text": 30
+   },
+   "labelVerification": {
+    "ambiguous": 1,
+    "none": 0,
+    "text-confirmed": 32
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 3,
+    "widget-rect+vector-confirmed": 30
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/buergergeld-anlage-se.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "buergergeld-anlage-sv",
+   "family": "buergergeld",
+   "split": "development",
+   "title": "Anlage SV – Sozialversicherung",
+   "sourcePdfSha256": "c24b142bf60865018067a018413dbfbc39a0a009de1a48891bb3ef57364dd7ab",
+   "gtSha256": "5c2a135f9c14adb15fbd0d6168f19a6488796574d3c928ac8f8c0be2e3b97ccb",
+   "pageCount": 2,
+   "fields": 19,
+   "widgetCount": 19,
+   "types": {
+    "radio": 10,
+    "text": 9
+   },
+   "labelVerification": {
+    "ambiguous": 9,
+    "none": 0,
+    "text-confirmed": 10
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 10,
+    "widget-rect+vector-confirmed": 9
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/buergergeld-anlage-sv.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "buergergeld-anlage-uf",
+   "family": "buergergeld",
+   "split": "development",
+   "title": "Anlage UF – Unfallfragebogen",
+   "sourcePdfSha256": "0a68d2af8621cc514ef24472821e394edf21bc1e1c9befe9fd9c9d2794cd261c",
+   "gtSha256": "9798b7718e018fbdb1c8f8e039f9a35b512f06027b2e464516828a1e9eec7c66",
+   "pageCount": 7,
+   "fields": 167,
+   "widgetCount": 167,
+   "types": {
+    "checkbox": 37,
+    "radio": 20,
+    "text": 110
+   },
+   "labelVerification": {
+    "ambiguous": 38,
+    "none": 1,
+    "text-confirmed": 128
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 57,
+    "widget-rect+vector-confirmed": 110
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/buergergeld-anlage-uf.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "buergergeld-anlage-uh1",
+   "family": "buergergeld",
+   "split": "development",
+   "title": "Anlage UH1 – Trennungsunterhalt",
+   "sourcePdfSha256": "3bc7d4141d154fc4d3b1b3966bb2e88387c68e9198be08d89007fe16c398feb0",
+   "gtSha256": "98c449ccd7f1a8c4985e1fe184267dc0f65251890841ffab15b33ba7727b4afa",
+   "pageCount": 3,
+   "fields": 44,
+   "widgetCount": 44,
+   "types": {
+    "checkbox": 7,
+    "radio": 6,
+    "text": 31
+   },
+   "labelVerification": {
+    "ambiguous": 10,
+    "none": 0,
+    "text-confirmed": 34
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 13,
+    "widget-rect+vector-confirmed": 31
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/buergergeld-anlage-uh1.json",
+   "priorIndependentGt": true,
+   "priorArtifactPath": "development/buergergeld-anlage-uh1.json",
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "buergergeld-anlage-uh2",
+   "family": "buergergeld",
+   "split": "development",
+   "title": "Anlage UH2 – Unterhalt",
+   "sourcePdfSha256": "94c26600242f8f52820a7b920a6aaac2e0344f909f8c1d3a19cb12550c026b87",
+   "gtSha256": "095c63142801dd03aaac7d5d65317f6b310171acffbd3bac925874cb0808c09f",
+   "pageCount": 3,
+   "fields": 44,
+   "widgetCount": 44,
+   "types": {
+    "checkbox": 10,
+    "radio": 6,
+    "text": 28
+   },
+   "labelVerification": {
+    "ambiguous": 11,
+    "none": 0,
+    "text-confirmed": 33
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 16,
+    "widget-rect+vector-confirmed": 28
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/buergergeld-anlage-uh2.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "buergergeld-anlage-uh3",
+   "family": "buergergeld",
+   "split": "development",
+   "title": "Anlage UH3 – Kindesunterhalt",
+   "sourcePdfSha256": "73b0d29ad99cf64da52ed917e8aead4c4827e903d202dc43736310985a1c5bab",
+   "gtSha256": "60371855d8bb8e897bd2d88794850a329e3e97b376c03246bf4e001aa5c6076e",
+   "pageCount": 4,
+   "fields": 78,
+   "widgetCount": 78,
+   "types": {
+    "checkbox": 10,
+    "radio": 24,
+    "text": 44
+   },
+   "labelVerification": {
+    "ambiguous": 28,
+    "none": 0,
+    "text-confirmed": 50
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 34,
+    "widget-rect+vector-confirmed": 44
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/buergergeld-anlage-uh3.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "buergergeld-anlage-ve",
+   "family": "buergergeld",
+   "split": "development",
+   "title": "Anlage VE – Verantwortungs-/Einstehensgemeinschaft",
+   "sourcePdfSha256": "acd507c0efa4e563f26f79f3602c7adccaa10641f0fcf0f07124ce8648964b10",
+   "gtSha256": "6e9ae730ca1703419415dbdb213ab2fbe8b36e54b9f931e72126c7c6b8a7a5f3",
+   "pageCount": 2,
+   "fields": 20,
+   "widgetCount": 20,
+   "types": {
+    "radio": 10,
+    "text": 10
+   },
+   "labelVerification": {
+    "ambiguous": 10,
+    "none": 0,
+    "text-confirmed": 10
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 10,
+    "widget-rect+vector-confirmed": 10
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/buergergeld-anlage-ve.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "buergergeld-anlage-vm",
+   "family": "buergergeld",
+   "split": "development",
+   "title": "Anlage VM – Vermögen",
+   "sourcePdfSha256": "dd0f8cebc3049d4567ccb43b48e1f0634dee949697c4c01e5a2325a261382a49",
+   "gtSha256": "c5299d58d4d983e755bd9cfbccd0e2d7a41e5403ac34ec84b7d39ccd4c63f92a",
+   "pageCount": 6,
+   "fields": 212,
+   "widgetCount": 212,
+   "types": {
+    "radio": 32,
+    "text": 180
+   },
+   "labelVerification": {
+    "ambiguous": 104,
+    "none": 1,
+    "text-confirmed": 107
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 32,
+    "widget-rect+vector-confirmed": 180
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/buergergeld-anlage-vm.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "buergergeld-anlage-wep",
+   "family": "buergergeld",
+   "split": "development",
+   "title": "Anlage WEP – weitere Person ab 15",
+   "sourcePdfSha256": "de9e9b6249d8827888dbd6bc712cd923002978c8fa069e02c736b0f40bc203c2",
+   "gtSha256": "eea533bcfabbebff6c1d67be7201590cdbde7478d6705819e560a6f5ff29c1c6",
+   "pageCount": 7,
+   "fields": 133,
+   "widgetCount": 133,
+   "types": {
+    "checkbox": 28,
+    "radio": 58,
+    "text": 47
+   },
+   "labelVerification": {
+    "ambiguous": 67,
+    "none": 1,
+    "text-confirmed": 65
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 86,
+    "widget-rect+vector-confirmed": 47
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/buergergeld-anlage-wep.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "buergergeld-hauptantrag",
+   "family": "buergergeld",
+   "split": "development",
+   "title": "Hauptantrag (HA)",
+   "sourcePdfSha256": "ca83914379b236b229de91f6d02a5995cc8db2e8270cbee82be5c4a414b5d99a",
+   "gtSha256": "ac37f532f913d645469b8a5e57d8c0879daa842d9b424fadb14807cbd8a85588",
+   "pageCount": 8,
+   "fields": 147,
+   "widgetCount": 147,
+   "types": {
+    "checkbox": 31,
+    "radio": 62,
+    "text": 54
+   },
+   "labelVerification": {
+    "ambiguous": 71,
+    "none": 1,
+    "text-confirmed": 75
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 93,
+    "widget-rect+vector-confirmed": 54
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "development/buergergeld-hauptantrag.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "justiz-beratungshilfe",
+   "family": "justiz",
+   "split": "validation",
+   "title": "Antrag auf Bewilligung von Beratungshilfe",
+   "sourcePdfSha256": "887ac79ed78a70c84a81bfb14626519472f0f46bc7864bebdec098af27d3a798",
+   "gtSha256": "484d4d5faf8fb322ebbcb10c02540bb0992a4067948936292ee412974ad2d2f7",
+   "pageCount": 10,
+   "fields": 121,
+   "widgetCount": 121,
+   "types": {
+    "checkbox": 39,
+    "multiline": 4,
+    "text": 78
+   },
+   "labelVerification": {
+    "ambiguous": 47,
+    "none": 1,
+    "text-confirmed": 73
+   },
+   "verification": {
+    "unverified": 1,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 78,
+    "widget-rect+vector-confirmed": 42
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "validation/justiz-beratungshilfe.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "justiz-durchsuchungsanordnung",
+   "family": "justiz",
+   "split": "validation",
+   "title": "Antrag auf Erlass einer richterlichen Durchsuchungsanordnung nach § 758a ZPO",
+   "sourcePdfSha256": "55bd486d7e33294d24f5bcffc5ee0fa2ca4ab76402758d6b052d1e2fa1851f5b",
+   "gtSha256": "feea4c554c98b4b65da5497ebcfb56525716e8dfe0b033d13eb447e1532f8d11",
+   "pageCount": 3,
+   "fields": 32,
+   "widgetCount": 45,
+   "types": {
+    "checkbox": 12,
+    "text": 20
+   },
+   "labelVerification": {
+    "ambiguous": 13,
+    "none": 5,
+    "text-confirmed": 14
+   },
+   "verification": {
+    "unverified": 5,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 7,
+    "widget-rect+vector-confirmed": 20
+   },
+   "excluded": {
+    "calculation-helper": 5,
+    "hidden": 8,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "validation/justiz-durchsuchungsanordnung.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "justiz-mahnbescheid-nur",
+   "family": "justiz",
+   "split": "validation",
+   "title": "Antrag auf Erlass eines Mahnbescheids (Arbeitsgericht, RP-Nur-Mahnbescheid)",
+   "sourcePdfSha256": "e8d9bf4c51590c1204145254f00f030f8f49e13f6a833c4349984670b26515ee",
+   "gtSha256": "311ac9c99e586403bcbc1317703dd84cb8c639d6267afe2bb865eccff9e2a209",
+   "pageCount": 3,
+   "fields": 48,
+   "widgetCount": 48,
+   "types": {
+    "checkbox": 5,
+    "text": 43
+   },
+   "labelVerification": {
+    "ambiguous": 11,
+    "none": 0,
+    "text-confirmed": 37
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 27,
+    "widget-rect+vector-confirmed": 21
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "validation/justiz-mahnbescheid-nur.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "justiz-pkh-erklaerung",
+   "family": "justiz",
+   "split": "validation",
+   "title": "Erklärung über die persönlichen und wirtschaftlichen Verhältnisse bei Prozess-/Verfahrenskostenhilfe",
+   "sourcePdfSha256": "685e67ba335229b3be3060fe0c41b8fb9e8307dd6c8b807e41289b7e972d57fe",
+   "gtSha256": "3206d1aefa835d0b4a6a8fd4e9edf176c4d694d918a3ed816d0e992133c1ce0e",
+   "pageCount": 9,
+   "fields": 286,
+   "widgetCount": 286,
+   "types": {
+    "checkbox": 84,
+    "signature": 2,
+    "text": 200
+   },
+   "labelVerification": {
+    "ambiguous": 106,
+    "none": 0,
+    "text-confirmed": 180
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 2,
+    "widget-rect+vector-confirmed": 284
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "validation/justiz-pkh-erklaerung.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "justiz-vollstreckungsauftrag-gv",
+   "family": "justiz",
+   "split": "validation",
+   "title": "Vollstreckungsauftrag an die Gerichtsvollzieherin/den Gerichtsvollzieher (GV6)",
+   "sourcePdfSha256": "80f481580175d47f808f8ec9ad25c0cc4d81660fb4b6ea8f6035b66139899668",
+   "gtSha256": "a02677591d79241d8c4ba0b3c8b843fc66a7fe4a5fdb6550a282109a20151e5e",
+   "pageCount": 7,
+   "fields": 350,
+   "widgetCount": 350,
+   "types": {
+    "checkbox": 156,
+    "text": 194
+   },
+   "labelVerification": {
+    "ambiguous": 74,
+    "none": 32,
+    "text-confirmed": 244
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 10,
+    "widget-rect+vector-confirmed": 340
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "validation/justiz-vollstreckungsauftrag-gv.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "rente-r0100-versichertenrente",
+   "family": "rente",
+   "split": "validation",
+   "title": "Antrag auf Versichertenrente (R0100)",
+   "sourcePdfSha256": "3e5862da461db4faa2505a15931bae9ceaa89dd6f059fd1168122a342eec53cd",
+   "gtSha256": "f1acddbe93a35f8c1a9f94729d9aec76cb0324830b5abd82b376c6d5ff11ab22",
+   "pageCount": 22,
+   "fields": 495,
+   "widgetCount": 495,
+   "types": {
+    "checkbox": 217,
+    "multiline": 148,
+    "text": 130
+   },
+   "labelVerification": {
+    "ambiguous": 206,
+    "none": 0,
+    "text-confirmed": 289
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 17,
+    "widget-rect+vector-confirmed": 478
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "validation/rente-r0100-versichertenrente.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "rente-r0110-umwandlungsantrag",
+   "family": "rente",
+   "split": "validation",
+   "title": "Verkürzter Antrag auf Versichertenrente / Umwandlungsantrag (R0110)",
+   "sourcePdfSha256": "c0ace6a8d5ee75c37ff5da6aedd3b7692d13b7e0bec76eb2d66b837e21e9c6a9",
+   "gtSha256": "dbbc534d1c5e29a97554971e250ceae05de94a834d5d9e468b2409ed42ee7669",
+   "pageCount": 18,
+   "fields": 380,
+   "widgetCount": 380,
+   "types": {
+    "checkbox": 172,
+    "multiline": 116,
+    "text": 92
+   },
+   "labelVerification": {
+    "ambiguous": 160,
+    "none": 0,
+    "text-confirmed": 220
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 11,
+    "widget-rect+vector-confirmed": 369
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "validation/rente-r0110-umwandlungsantrag.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "rente-v0100-kontenklaerung",
+   "family": "rente",
+   "split": "validation",
+   "title": "Antrag auf Kontenklärung (V0100)",
+   "sourcePdfSha256": "dc44df1b5c26ef63912c6d7e1798ef4842984a5420fcfe8d580d2715a03086af",
+   "gtSha256": "e6c6ae334ee5104220ac8a9ecf941d431a23ac112d5018f3b235a7349d75451d",
+   "pageCount": 6,
+   "fields": 156,
+   "widgetCount": 156,
+   "types": {
+    "checkbox": 62,
+    "multiline": 31,
+    "text": 63
+   },
+   "labelVerification": {
+    "ambiguous": 76,
+    "none": 0,
+    "text-confirmed": 80
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 68,
+    "widget-rect+vector-confirmed": 88
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "validation/rente-v0100-kontenklaerung.json",
+   "priorIndependentGt": true,
+   "priorArtifactPath": "validation/rente-v0100-kontenklaerung.json",
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "wohngeld-bayern-mietzuschuss",
+   "family": "wohngeld",
+   "split": "validation",
+   "title": "Antrag auf Wohngeld – Mietzuschuss (Bayern)",
+   "sourcePdfSha256": "35a760c0c3b4a6ab5b97e6e1a93310b01e0400c21c23af45f243e24c6970cfb2",
+   "gtSha256": "24967b4617de3b03e8d54b61b8942ea95c98f7334b6946d17199a36d332718ee",
+   "pageCount": 8,
+   "fields": 385,
+   "widgetCount": 387,
+   "types": {
+    "checkbox": 188,
+    "multiline": 2,
+    "radio": 14,
+    "text": 181
+   },
+   "labelVerification": {
+    "ambiguous": 94,
+    "none": 14,
+    "text-confirmed": 277
+   },
+   "verification": {
+    "unverified": 14,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 156,
+    "widget-rect+vector-confirmed": 215
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 2,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "validation/wohngeld-bayern-mietzuschuss.json",
+   "priorIndependentGt": true,
+   "priorArtifactPath": "wohngeld/wohngeld-bayern-mietzuschuss.json",
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "wohngeld-bayern-verdienstbescheinigung",
+   "family": "wohngeld",
+   "split": "validation",
+   "title": "Verdienstbescheinigung (Wohngeld, Bayern)",
+   "sourcePdfSha256": "e3a6fa4016c9a90103f8341c92f13a025bdbf4f308b0aa484f0e67bacb10e2d1",
+   "gtSha256": "a2ef8613ae8782f774294b54027f914035d3e5987cc5189fa85ccd9ae27bdbbd",
+   "pageCount": 2,
+   "fields": 133,
+   "widgetCount": 139,
+   "types": {
+    "checkbox": 27,
+    "text": 106
+   },
+   "labelVerification": {
+    "ambiguous": 47,
+    "none": 24,
+    "text-confirmed": 62
+   },
+   "verification": {
+    "unverified": 24,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 90,
+    "widget-rect+vector-confirmed": 19
+   },
+   "excluded": {
+    "calculation-helper": 5,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 1,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "validation/wohngeld-bayern-verdienstbescheinigung.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "wohngeld-berlin-lastenzuschuss",
+   "family": "wohngeld",
+   "split": "validation",
+   "title": "Wohngeldantrag für den Lastenzuschuss (Berlin, WoGG)",
+   "sourcePdfSha256": "4f578e74a30974f657e1227a98b1b509c7c4897e0ad4ccf01e6a866d7477e6c8",
+   "gtSha256": "57cbeafba38153f2843e69f0482da1139a487bb4db9a134e84ff963bfeb079d9",
+   "pageCount": 14,
+   "fields": 477,
+   "widgetCount": 477,
+   "types": {
+    "checkbox": 145,
+    "text": 332
+   },
+   "labelVerification": {
+    "ambiguous": 132,
+    "none": 35,
+    "text-confirmed": 310
+   },
+   "verification": {
+    "unverified": 20,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 274,
+    "widget-rect+vector-confirmed": 183
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "validation/wohngeld-berlin-lastenzuschuss.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  },
+  {
+   "id": "wohngeld-berlin-mietzuschuss",
+   "family": "wohngeld",
+   "split": "validation",
+   "title": "Wohngeldantrag für den Mietzuschuss (Berlin, WoGG)",
+   "sourcePdfSha256": "ff73f6d22575079b4c6091433b52e5baebbad1f52e50f94ffe87935adfdba744",
+   "gtSha256": "e5eefe660d6bf7a86e858e2a0d528887d550fb66baf78e421bc9f421ed8a65b9",
+   "pageCount": 11,
+   "fields": 434,
+   "widgetCount": 434,
+   "types": {
+    "checkbox": 139,
+    "text": 295
+   },
+   "labelVerification": {
+    "ambiguous": 137,
+    "none": 1,
+    "text-confirmed": 296
+   },
+   "verification": {
+    "unverified": 0,
+    "vector-only": 0,
+    "widget-rect+text-confirmed": 257,
+    "widget-rect+vector-confirmed": 177
+   },
+   "excluded": {
+    "calculation-helper": 0,
+    "hidden": 0,
+    "out-of-page": 0,
+    "pushbutton": 0,
+    "screen-only": 0,
+    "zero-size": 0
+   },
+   "path": "validation/wohngeld-berlin-mietzuschuss.json",
+   "priorIndependentGt": false,
+   "priorArtifactPath": null,
+   "rightsStatus": "pending-owner-confirmation"
+  }
+ ],
+ "formsWithoutGt": [
+  {
+   "id": "justiz-insolvenzantrag",
+   "family": "justiz",
+   "split": "validation",
+   "pageCount": 32,
+   "reason": "Static PDF (no AcroForm). The extractor's print-only fallback emits printed tick-box squares only; it found none on this form, so the output would be an empty field set. No text/writing-line GT is emitted by the current extractor. Not scored."
+  }
+ ]
+}

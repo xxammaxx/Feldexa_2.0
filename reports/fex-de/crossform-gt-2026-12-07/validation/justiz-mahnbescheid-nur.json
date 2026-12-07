@@ -1,0 +1,5350 @@
+{
+  "counts": {
+    "byPage": [
+      {
+        "fields": 33,
+        "pageIndex": 0,
+        "widgets": 33
+      },
+      {
+        "fields": 15,
+        "pageIndex": 1,
+        "widgets": 15
+      },
+      {
+        "fields": 0,
+        "pageIndex": 2,
+        "widgets": 0
+      }
+    ],
+    "excluded": {
+      "calculation-helper": 0,
+      "hidden": 0,
+      "out-of-page": 0,
+      "pushbutton": 0,
+      "screen-only": 0,
+      "zero-size": 0
+    },
+    "labelAmbiguous": 11,
+    "labelAssigned": 48,
+    "labelRequired": 48,
+    "labelVerification": {
+      "ambiguous": 11,
+      "none": 0,
+      "text-confirmed": 37
+    },
+    "paperFieldCount": 48,
+    "types": {
+      "checkbox": 5,
+      "text": 43
+    },
+    "verification": {
+      "unverified": 0,
+      "vector-only": 0,
+      "widget-rect+text-confirmed": 27,
+      "widget-rect+vector-confirmed": 21
+    },
+    "widgetCount": 48
+  },
+  "excludedWidgets": [],
+  "fields": [
+    {
+      "fieldName": "PLZ-Gericht1",
+      "group": "PLZ-Gericht1",
+      "id": "p01-text-001",
+      "label": "PLZ, Ort",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 4.8,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.89,
+            "widthPt": 21.04,
+            "xPt": 50.93,
+            "yPt": 31.51
+          },
+          "relation": "left",
+          "score": 0.59,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.89,
+                "widthPt": 21.04,
+                "xPt": 50.93,
+                "yPt": 31.51
+              },
+              "text": "PLZ, Ort"
+            }
+          ],
+          "text": "PLZ, Ort"
+        },
+        {
+          "distancePt": 2.63,
+          "lineIndex": 16,
+          "overlap": 0.58,
+          "rect": {
+            "heightPt": 10.13,
+            "widthPt": 75.21,
+            "xPt": 45.07,
+            "yPt": 16.43
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.13,
+                "widthPt": 75.21,
+                "xPt": 45.07,
+                "yPt": 16.43
+              },
+              "text": "Arbeitsgericht"
+            }
+          ],
+          "text": "Arbeitsgericht"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 16.44,
+        "widthPt": 155.83,
+        "xPt": 76.77,
+        "yPt": 29.19
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "PLZ-Gericht1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "82 0 R",
+        "parentObject": "24 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "PLZ, Ort-Gericht1",
+      "group": "PLZ, Ort-Gericht1",
+      "id": "p01-text-002",
+      "label": "PLZ, Ort",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 5.07,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.89,
+            "widthPt": 21.04,
+            "xPt": 50.93,
+            "yPt": 31.51
+          },
+          "relation": "left",
+          "score": 0.58,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.89,
+                "widthPt": 21.04,
+                "xPt": 50.93,
+                "yPt": 31.51
+              },
+              "text": "PLZ, Ort"
+            }
+          ],
+          "text": "PLZ, Ort"
+        },
+        {
+          "distancePt": 2.63,
+          "lineIndex": 16,
+          "overlap": 0.57,
+          "rect": {
+            "heightPt": 10.13,
+            "widthPt": 75.21,
+            "xPt": 45.07,
+            "yPt": 16.43
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.13,
+                "widthPt": 75.21,
+                "xPt": 45.07,
+                "yPt": 16.43
+              },
+              "text": "Arbeitsgericht"
+            }
+          ],
+          "text": "Arbeitsgericht"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 16.44,
+        "widthPt": 155.83,
+        "xPt": 77.04,
+        "yPt": 29.19
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "PLZ, Ort-Gericht1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "102 0 R",
+        "parentObject": "30 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "PLZ-Gericht1",
+      "group": "PLZ-Gericht1",
+      "id": "p01-text-003",
+      "label": "PLZ, Ort",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 4.8,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.89,
+            "widthPt": 21.04,
+            "xPt": 50.93,
+            "yPt": 31.51
+          },
+          "relation": "left",
+          "score": 0.59,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.89,
+                "widthPt": 21.04,
+                "xPt": 50.93,
+                "yPt": 31.51
+              },
+              "text": "PLZ, Ort"
+            }
+          ],
+          "text": "PLZ, Ort"
+        },
+        {
+          "distancePt": 2.9,
+          "lineIndex": 16,
+          "overlap": 0.58,
+          "rect": {
+            "heightPt": 10.13,
+            "widthPt": 75.21,
+            "xPt": 45.07,
+            "yPt": 16.43
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.13,
+                "widthPt": 75.21,
+                "xPt": 45.07,
+                "yPt": 16.43
+              },
+              "text": "Arbeitsgericht"
+            }
+          ],
+          "text": "Arbeitsgericht"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 16.44,
+        "widthPt": 155.83,
+        "xPt": 76.77,
+        "yPt": 29.46
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "PLZ-Gericht1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "81 0 R",
+        "parentObject": "24 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Aktenzeichen Gericht1",
+      "group": "Aktenzeichen Gericht1",
+      "id": "p01-text-004",
+      "label": "Geschäftsnummer des Arbeitsgerichts\nBei Schreiben an das Gericht stets angeben",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 11.53,
+            "widthPt": 116.25,
+            "xPt": 258.6,
+            "yPt": 19.94
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.24,
+                "widthPt": 95.36,
+                "xPt": 258.6,
+                "yPt": 19.94
+              },
+              "text": "Geschäftsnummer des Arbeitsgerichts"
+            },
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 116.25,
+                "xPt": 258.6,
+                "yPt": 26.31
+              },
+              "text": "Bei Schreiben an das Gericht stets angeben"
+            }
+          ],
+          "text": "Geschäftsnummer des Arbeitsgerichts\nBei Schreiben an das Gericht stets angeben"
+        },
+        {
+          "distancePt": 5.43,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.24,
+            "widthPt": 95.36,
+            "xPt": 258.6,
+            "yPt": 19.94
+          },
+          "relation": "group-header",
+          "score": 0.6,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.24,
+                "widthPt": 95.36,
+                "xPt": 258.6,
+                "yPt": 19.94
+              },
+              "text": "Geschäftsnummer des Arbeitsgerichts"
+            }
+          ],
+          "text": "Geschäftsnummer des Arbeitsgerichts"
+        },
+        {
+          "distancePt": 11.01,
+          "lineIndex": 67,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.09,
+            "widthPt": 85.78,
+            "xPt": 257.81,
+            "yPt": 58.07
+          },
+          "relation": "below",
+          "score": 0.19,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.09,
+                "widthPt": 85.78,
+                "xPt": 257.81,
+                "yPt": 58.07
+              },
+              "text": "Die dunklen Felder bitte freilassen."
+            }
+          ],
+          "text": "Die dunklen Felder bitte freilassen."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 16.44,
+        "widthPt": 125.52,
+        "xPt": 258.15,
+        "yPt": 30.62
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Aktenzeichen Gericht1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "85 0 R",
+        "parentObject": "25 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 5.23,
+        "iou": 0.57,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 28.73,
+          "widthPt": 126.17,
+          "xPt": 257.81,
+          "yPt": 19.25
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Aktenzeichen Gericht1",
+      "group": "Aktenzeichen Gericht1",
+      "id": "p01-text-005",
+      "label": "Geschäftsnummer des Arbeitsgerichts\nBei Schreiben an das Gericht stets angeben",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 11.53,
+            "widthPt": 116.25,
+            "xPt": 258.6,
+            "yPt": 19.94
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.24,
+                "widthPt": 95.36,
+                "xPt": 258.6,
+                "yPt": 19.94
+              },
+              "text": "Geschäftsnummer des Arbeitsgerichts"
+            },
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 116.25,
+                "xPt": 258.6,
+                "yPt": 26.31
+              },
+              "text": "Bei Schreiben an das Gericht stets angeben"
+            }
+          ],
+          "text": "Geschäftsnummer des Arbeitsgerichts\nBei Schreiben an das Gericht stets angeben"
+        },
+        {
+          "distancePt": 5.43,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.24,
+            "widthPt": 95.36,
+            "xPt": 258.6,
+            "yPt": 19.94
+          },
+          "relation": "group-header",
+          "score": 0.6,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.24,
+                "widthPt": 95.36,
+                "xPt": 258.6,
+                "yPt": 19.94
+              },
+              "text": "Geschäftsnummer des Arbeitsgerichts"
+            }
+          ],
+          "text": "Geschäftsnummer des Arbeitsgerichts"
+        },
+        {
+          "distancePt": 11.01,
+          "lineIndex": 67,
+          "overlap": 0.99,
+          "rect": {
+            "heightPt": 4.09,
+            "widthPt": 85.78,
+            "xPt": 257.81,
+            "yPt": 58.07
+          },
+          "relation": "below",
+          "score": 0.19,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.09,
+                "widthPt": 85.78,
+                "xPt": 257.81,
+                "yPt": 58.07
+              },
+              "text": "Die dunklen Felder bitte freilassen."
+            }
+          ],
+          "text": "Die dunklen Felder bitte freilassen."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 16.44,
+        "widthPt": 125.52,
+        "xPt": 258.43,
+        "yPt": 30.62
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Aktenzeichen Gericht1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "86 0 R",
+        "parentObject": "25 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 5.23,
+        "iou": 0.57,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 28.73,
+          "widthPt": 126.17,
+          "xPt": 257.81,
+          "yPt": 19.25
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Aktenzeichen Gericht1",
+      "group": "Aktenzeichen Gericht1",
+      "id": "p01-text-006",
+      "label": "Geschäftsnummer des Arbeitsgerichts\nBei Schreiben an das Gericht stets angeben",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 11.53,
+            "widthPt": 116.25,
+            "xPt": 258.6,
+            "yPt": 19.94
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.24,
+                "widthPt": 95.36,
+                "xPt": 258.6,
+                "yPt": 19.94
+              },
+              "text": "Geschäftsnummer des Arbeitsgerichts"
+            },
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 116.25,
+                "xPt": 258.6,
+                "yPt": 26.31
+              },
+              "text": "Bei Schreiben an das Gericht stets angeben"
+            }
+          ],
+          "text": "Geschäftsnummer des Arbeitsgerichts\nBei Schreiben an das Gericht stets angeben"
+        },
+        {
+          "distancePt": 5.7,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.24,
+            "widthPt": 95.36,
+            "xPt": 258.6,
+            "yPt": 19.94
+          },
+          "relation": "group-header",
+          "score": 0.59,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.24,
+                "widthPt": 95.36,
+                "xPt": 258.6,
+                "yPt": 19.94
+              },
+              "text": "Geschäftsnummer des Arbeitsgerichts"
+            }
+          ],
+          "text": "Geschäftsnummer des Arbeitsgerichts"
+        },
+        {
+          "distancePt": 10.74,
+          "lineIndex": 67,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.09,
+            "widthPt": 85.78,
+            "xPt": 257.81,
+            "yPt": 58.07
+          },
+          "relation": "below",
+          "score": 0.19,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.09,
+                "widthPt": 85.78,
+                "xPt": 257.81,
+                "yPt": 58.07
+              },
+              "text": "Die dunklen Felder bitte freilassen."
+            }
+          ],
+          "text": "Die dunklen Felder bitte freilassen."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 16.44,
+        "widthPt": 125.52,
+        "xPt": 258.15,
+        "yPt": 30.89
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Aktenzeichen Gericht1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "83 0 R",
+        "parentObject": "25 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 5.5,
+        "iou": 0.57,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 28.73,
+          "widthPt": 126.17,
+          "xPt": 257.81,
+          "yPt": 19.25
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Name Antragsteller; gesetzlicher Vertreter1",
+      "group": "Name Antragsteller; gesetzlicher Vertreter1",
+      "id": "p01-text-007",
+      "label": "Antragsgegner/Antragsgegnerin; gesetzl. Vertr.",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.24,
+          "lineIndex": 20,
+          "overlap": 0.99,
+          "rect": {
+            "heightPt": 6.64,
+            "widthPt": 143.42,
+            "xPt": 51.33,
+            "yPt": 64.55
+          },
+          "relation": "group-header",
+          "score": 0.67,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.64,
+                "widthPt": 143.42,
+                "xPt": 51.33,
+                "yPt": 64.55
+              },
+              "text": "Antragsgegner/Antragsgegnerin; gesetzl. Vertr."
+            }
+          ],
+          "text": "Antragsgegner/Antragsgegnerin; gesetzl. Vertr."
+        },
+        {
+          "distancePt": 36.03,
+          "lineIndex": 19,
+          "overlap": 0.93,
+          "rect": {
+            "heightPt": 4.89,
+            "widthPt": 21.04,
+            "xPt": 50.93,
+            "yPt": 31.51
+          },
+          "relation": "group-header",
+          "score": 0.31,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.89,
+                "widthPt": 21.04,
+                "xPt": 50.93,
+                "yPt": 31.51
+              },
+              "text": "PLZ, Ort"
+            }
+          ],
+          "text": "PLZ, Ort"
+        },
+        {
+          "distancePt": 4.61,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.17,
+            "widthPt": 7.83,
+            "xPt": 86.03,
+            "yPt": 145.44
+          },
+          "relation": "below",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.17,
+                "widthPt": 7.83,
+                "xPt": 86.03,
+                "yPt": 145.44
+              },
+              "text": "Ort"
+            }
+          ],
+          "text": "Ort"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 68.4,
+        "widthPt": 172.54,
+        "xPt": 52.3,
+        "yPt": 72.43
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "Name Antragsteller; gesetzlicher Vertreter1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "89 0 R",
+        "parentObject": "26 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 2.51,
+        "iou": 0.69,
+        "kind": "stroke-rect",
+        "lineWidth": 0.4,
+        "rect": {
+          "heightPt": 89.74,
+          "widthPt": 191.15,
+          "xPt": 45.27,
+          "yPt": 62.83
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Name Antragsteller; gesetzlicher Vertreter1",
+      "group": "Name Antragsteller; gesetzlicher Vertreter1",
+      "id": "p01-text-008",
+      "label": "Antragsgegner/Antragsgegnerin; gesetzl. Vertr.",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.24,
+          "lineIndex": 20,
+          "overlap": 0.99,
+          "rect": {
+            "heightPt": 6.64,
+            "widthPt": 143.42,
+            "xPt": 51.33,
+            "yPt": 64.55
+          },
+          "relation": "group-header",
+          "score": 0.66,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.64,
+                "widthPt": 143.42,
+                "xPt": 51.33,
+                "yPt": 64.55
+              },
+              "text": "Antragsgegner/Antragsgegnerin; gesetzl. Vertr."
+            }
+          ],
+          "text": "Antragsgegner/Antragsgegnerin; gesetzl. Vertr."
+        },
+        {
+          "distancePt": 4.61,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.17,
+            "widthPt": 7.83,
+            "xPt": 86.03,
+            "yPt": 145.44
+          },
+          "relation": "below",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.17,
+                "widthPt": 7.83,
+                "xPt": 86.03,
+                "yPt": 145.44
+              },
+              "text": "Ort"
+            }
+          ],
+          "text": "Ort"
+        },
+        {
+          "distancePt": 36.03,
+          "lineIndex": 19,
+          "overlap": 0.88,
+          "rect": {
+            "heightPt": 4.89,
+            "widthPt": 21.04,
+            "xPt": 50.93,
+            "yPt": 31.51
+          },
+          "relation": "group-header",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.89,
+                "widthPt": 21.04,
+                "xPt": 50.93,
+                "yPt": 31.51
+              },
+              "text": "PLZ, Ort"
+            }
+          ],
+          "text": "PLZ, Ort"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 68.4,
+        "widthPt": 172.54,
+        "xPt": 53.36,
+        "yPt": 72.43
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "Name Antragsteller; gesetzlicher Vertreter1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "90 0 R",
+        "parentObject": "26 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 1.62,
+        "iou": 0.69,
+        "kind": "stroke-rect",
+        "lineWidth": 0.4,
+        "rect": {
+          "heightPt": 89.74,
+          "widthPt": 191.15,
+          "xPt": 45.27,
+          "yPt": 62.83
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Name Antragsteller; gesetzlicher Vertreter1",
+      "group": "Name Antragsteller; gesetzlicher Vertreter1",
+      "id": "p01-text-009",
+      "label": "Antragsgegner/Antragsgegnerin; gesetzl. Vertr.",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.51,
+          "lineIndex": 20,
+          "overlap": 0.99,
+          "rect": {
+            "heightPt": 6.64,
+            "widthPt": 143.42,
+            "xPt": 51.33,
+            "yPt": 64.55
+          },
+          "relation": "group-header",
+          "score": 0.66,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.64,
+                "widthPt": 143.42,
+                "xPt": 51.33,
+                "yPt": 64.55
+              },
+              "text": "Antragsgegner/Antragsgegnerin; gesetzl. Vertr."
+            }
+          ],
+          "text": "Antragsgegner/Antragsgegnerin; gesetzl. Vertr."
+        },
+        {
+          "distancePt": 36.3,
+          "lineIndex": 19,
+          "overlap": 0.93,
+          "rect": {
+            "heightPt": 4.89,
+            "widthPt": 21.04,
+            "xPt": 50.93,
+            "yPt": 31.51
+          },
+          "relation": "group-header",
+          "score": 0.31,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.89,
+                "widthPt": 21.04,
+                "xPt": 50.93,
+                "yPt": 31.51
+              },
+              "text": "PLZ, Ort"
+            }
+          ],
+          "text": "PLZ, Ort"
+        },
+        {
+          "distancePt": 4.34,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.17,
+            "widthPt": 7.83,
+            "xPt": 86.03,
+            "yPt": 145.44
+          },
+          "relation": "below",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.17,
+                "widthPt": 7.83,
+                "xPt": 86.03,
+                "yPt": 145.44
+              },
+              "text": "Ort"
+            }
+          ],
+          "text": "Ort"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 68.4,
+        "widthPt": 172.54,
+        "xPt": 52.3,
+        "yPt": 72.7
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "Name Antragsteller; gesetzlicher Vertreter1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "87 0 R",
+        "parentObject": "26 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 2.41,
+        "iou": 0.69,
+        "kind": "stroke-rect",
+        "lineWidth": 0.4,
+        "rect": {
+          "heightPt": 89.74,
+          "widthPt": 191.15,
+          "xPt": 45.27,
+          "yPt": 62.83
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Datum des Mahnbescheids1",
+      "group": "Datum des Mahnbescheids1",
+      "id": "p01-text-010",
+      "label": "Geschäftszeichen des Antragstellers/der Antragstellerin:",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 4.21,
+          "lineIndex": 1,
+          "overlap": 0.97,
+          "rect": {
+            "heightPt": 4.49,
+            "widthPt": 119.42,
+            "xPt": 319.12,
+            "yPt": 185.74
+          },
+          "relation": "below",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.49,
+                "widthPt": 119.42,
+                "xPt": 319.12,
+                "yPt": 185.74
+              },
+              "text": "Geschäftszeichen des Antragstellers/der Antragstellerin:"
+            }
+          ],
+          "text": "Geschäftszeichen des Antragstellers/der Antragstellerin:"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 65.88,
+        "xPt": 317.28,
+        "yPt": 163.53
+      },
+      "source": {
+        "fieldFlags": 1,
+        "fieldName": "Datum des Mahnbescheids1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "55 0 R",
+        "parentObject": "16 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.04,
+        "iou": 0.94,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 18.76,
+          "widthPt": 67.21,
+          "xPt": 316.6,
+          "yPt": 163.11
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Datum des Mahnbescheids1",
+      "group": "Datum des Mahnbescheids1",
+      "id": "p01-text-011",
+      "label": "Geschäftszeichen des Antragstellers/der Antragstellerin:",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 4.21,
+          "lineIndex": 1,
+          "overlap": 0.98,
+          "rect": {
+            "heightPt": 4.49,
+            "widthPt": 119.42,
+            "xPt": 319.12,
+            "yPt": 185.74
+          },
+          "relation": "below",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.49,
+                "widthPt": 119.42,
+                "xPt": 319.12,
+                "yPt": 185.74
+              },
+              "text": "Geschäftszeichen des Antragstellers/der Antragstellerin:"
+            }
+          ],
+          "text": "Geschäftszeichen des Antragstellers/der Antragstellerin:"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 65.88,
+        "xPt": 317.55,
+        "yPt": 163.53
+      },
+      "source": {
+        "fieldFlags": 1,
+        "fieldName": "Datum des Mahnbescheids1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "56 0 R",
+        "parentObject": "16 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.29,
+        "iou": 0.94,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 18.76,
+          "widthPt": 67.21,
+          "xPt": 316.6,
+          "yPt": 163.11
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Datum des Mahnbescheids1",
+      "group": "Datum des Mahnbescheids1",
+      "id": "p01-text-012",
+      "label": "Geschäftszeichen des Antragstellers/der Antragstellerin:",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.94,
+          "lineIndex": 1,
+          "overlap": 0.97,
+          "rect": {
+            "heightPt": 4.49,
+            "widthPt": 119.42,
+            "xPt": 319.12,
+            "yPt": 185.74
+          },
+          "relation": "below",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.49,
+                "widthPt": 119.42,
+                "xPt": 319.12,
+                "yPt": 185.74
+              },
+              "text": "Geschäftszeichen des Antragstellers/der Antragstellerin:"
+            }
+          ],
+          "text": "Geschäftszeichen des Antragstellers/der Antragstellerin:"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 65.88,
+        "xPt": 317.28,
+        "yPt": 163.8
+      },
+      "source": {
+        "fieldFlags": 1,
+        "fieldName": "Datum des Mahnbescheids1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "53 0 R",
+        "parentObject": "16 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.31,
+        "iou": 0.94,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 18.76,
+          "widthPt": 67.21,
+          "xPt": 316.6,
+          "yPt": 163.11
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "AntragstellerAntragstellerin gesetzl Vertr Prozessbevollm Bankverbindung1",
+      "group": "AntragstellerAntragstellerin gesetzl Vertr Prozessbevollm Bankverbindung1",
+      "id": "p01-text-013",
+      "label": "Antragsteller/Antragstellerin; gesetzl. Vertr., Prozessbevollm.; Bankverbindung",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 0,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.9,
+            "widthPt": 194.67,
+            "xPt": 51.33,
+            "yPt": 184.57
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.9,
+                "widthPt": 194.67,
+                "xPt": 51.33,
+                "yPt": 184.57
+              },
+              "text": "Antragsteller/Antragstellerin; gesetzl. Vertr., Prozessbevollm.; Bankverbindung"
+            }
+          ],
+          "text": "Antragsteller/Antragstellerin; gesetzl. Vertr., Prozessbevollm.; Bankverbindung"
+        },
+        {
+          "distancePt": 11.26,
+          "lineIndex": 39,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 11.58,
+            "widthPt": 111.28,
+            "xPt": 176.25,
+            "yPt": 166.46
+          },
+          "relation": "group-header",
+          "score": 0.52,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 11.58,
+                "widthPt": 111.28,
+                "xPt": 176.25,
+                "yPt": 166.46
+              },
+              "text": "Mahnbescheid"
+            }
+          ],
+          "text": "Mahnbescheid"
+        },
+        {
+          "distancePt": 118.1,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.64,
+            "widthPt": 143.42,
+            "xPt": 51.33,
+            "yPt": 64.55
+          },
+          "relation": "group-header",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.64,
+                "widthPt": 143.42,
+                "xPt": 51.33,
+                "yPt": 64.55
+              },
+              "text": "Antragsgegner/Antragsgegnerin; gesetzl. Vertr."
+            }
+          ],
+          "text": "Antragsgegner/Antragsgegnerin; gesetzl. Vertr."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 49.56,
+        "widthPt": 270.83,
+        "xPt": 48.2,
+        "yPt": 189.29
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "AntragstellerAntragstellerin gesetzl Vertr Prozessbevollm Bankverbindung1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "50 0 R",
+        "parentObject": "15 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "AntragstellerAntragstellerin gesetzl Vertr Prozessbevollm Bankverbindung1",
+      "group": "AntragstellerAntragstellerin gesetzl Vertr Prozessbevollm Bankverbindung1",
+      "id": "p01-text-014",
+      "label": "Antragsteller/Antragstellerin; gesetzl. Vertr., Prozessbevollm.; Bankverbindung",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 0,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.9,
+            "widthPt": 194.67,
+            "xPt": 51.33,
+            "yPt": 184.57
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.9,
+                "widthPt": 194.67,
+                "xPt": 51.33,
+                "yPt": 184.57
+              },
+              "text": "Antragsteller/Antragstellerin; gesetzl. Vertr., Prozessbevollm.; Bankverbindung"
+            }
+          ],
+          "text": "Antragsteller/Antragstellerin; gesetzl. Vertr., Prozessbevollm.; Bankverbindung"
+        },
+        {
+          "distancePt": 11.26,
+          "lineIndex": 39,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 11.58,
+            "widthPt": 111.28,
+            "xPt": 176.25,
+            "yPt": 166.46
+          },
+          "relation": "group-header",
+          "score": 0.52,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 11.58,
+                "widthPt": 111.28,
+                "xPt": 176.25,
+                "yPt": 166.46
+              },
+              "text": "Mahnbescheid"
+            }
+          ],
+          "text": "Mahnbescheid"
+        },
+        {
+          "distancePt": 118.1,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.64,
+            "widthPt": 143.42,
+            "xPt": 51.33,
+            "yPt": 64.55
+          },
+          "relation": "group-header",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.64,
+                "widthPt": 143.42,
+                "xPt": 51.33,
+                "yPt": 64.55
+              },
+              "text": "Antragsgegner/Antragsgegnerin; gesetzl. Vertr."
+            }
+          ],
+          "text": "Antragsgegner/Antragsgegnerin; gesetzl. Vertr."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 49.56,
+        "widthPt": 270.83,
+        "xPt": 48.47,
+        "yPt": 189.29
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "AntragstellerAntragstellerin gesetzl Vertr Prozessbevollm Bankverbindung1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "51 0 R",
+        "parentObject": "15 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "AntragstellerAntragstellerin gesetzl Vertr Prozessbevollm Bankverbindung1",
+      "group": "AntragstellerAntragstellerin gesetzl Vertr Prozessbevollm Bankverbindung1",
+      "id": "p01-text-015",
+      "label": "Antragsteller/Antragstellerin; gesetzl. Vertr., Prozessbevollm.; Bankverbindung",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 0,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.9,
+            "widthPt": 194.67,
+            "xPt": 51.33,
+            "yPt": 184.57
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.9,
+                "widthPt": 194.67,
+                "xPt": 51.33,
+                "yPt": 184.57
+              },
+              "text": "Antragsteller/Antragstellerin; gesetzl. Vertr., Prozessbevollm.; Bankverbindung"
+            }
+          ],
+          "text": "Antragsteller/Antragstellerin; gesetzl. Vertr., Prozessbevollm.; Bankverbindung"
+        },
+        {
+          "distancePt": 11.54,
+          "lineIndex": 39,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 11.58,
+            "widthPt": 111.28,
+            "xPt": 176.25,
+            "yPt": 166.46
+          },
+          "relation": "group-header",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 11.58,
+                "widthPt": 111.28,
+                "xPt": 176.25,
+                "yPt": 166.46
+              },
+              "text": "Mahnbescheid"
+            }
+          ],
+          "text": "Mahnbescheid"
+        },
+        {
+          "distancePt": 118.38,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.64,
+            "widthPt": 143.42,
+            "xPt": 51.33,
+            "yPt": 64.55
+          },
+          "relation": "group-header",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.64,
+                "widthPt": 143.42,
+                "xPt": 51.33,
+                "yPt": 64.55
+              },
+              "text": "Antragsgegner/Antragsgegnerin; gesetzl. Vertr."
+            }
+          ],
+          "text": "Antragsgegner/Antragsgegnerin; gesetzl. Vertr."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 49.56,
+        "widthPt": 270.83,
+        "xPt": 48.2,
+        "yPt": 189.57
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "AntragstellerAntragstellerin gesetzl Vertr Prozessbevollm Bankverbindung1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "48 0 R",
+        "parentObject": "15 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "AZ AST",
+      "group": "AZ AST",
+      "id": "p01-text-016",
+      "label": "Geschäftszeichen des Antragstellers/der Antragstellerin:",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.43,
+          "lineIndex": 1,
+          "overlap": 0.99,
+          "rect": {
+            "heightPt": 4.49,
+            "widthPt": 119.42,
+            "xPt": 319.12,
+            "yPt": 185.74
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.49,
+                "widthPt": 119.42,
+                "xPt": 319.12,
+                "yPt": 185.74
+              },
+              "text": "Geschäftszeichen des Antragstellers/der Antragstellerin:"
+            }
+          ],
+          "text": "Geschäftszeichen des Antragstellers/der Antragstellerin:"
+        },
+        {
+          "distancePt": 16.53,
+          "lineIndex": 61,
+          "overlap": 0.92,
+          "rect": {
+            "heightPt": 3.9,
+            "widthPt": 65.73,
+            "xPt": 394.37,
+            "yPt": 170.23
+          },
+          "relation": "group-header",
+          "score": 0.43,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 3.9,
+                "widthPt": 65.73,
+                "xPt": 394.37,
+                "yPt": 170.23
+              },
+              "text": "Datum des Mahnbescheids"
+            }
+          ],
+          "text": "Datum des Mahnbescheids"
+        },
+        {
+          "distancePt": 15.06,
+          "lineIndex": 63,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.17,
+            "widthPt": 56.05,
+            "xPt": 371.83,
+            "yPt": 252.82
+          },
+          "relation": "below",
+          "score": 0.16,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.17,
+                "widthPt": 56.05,
+                "xPt": 371.83,
+                "yPt": 252.82
+              },
+              "text": "als Gesamtschuldner"
+            }
+          ],
+          "text": "als Gesamtschuldner"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 47.1,
+        "widthPt": 134.31,
+        "xPt": 320.85,
+        "yPt": 190.66
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "AZ AST",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "57 0 R",
+        "parentObject": "17 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "AZ AST",
+      "group": "AZ AST",
+      "id": "p01-text-017",
+      "label": "Geschäftszeichen des Antragstellers/der Antragstellerin:",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.43,
+          "lineIndex": 1,
+          "overlap": 0.98,
+          "rect": {
+            "heightPt": 4.49,
+            "widthPt": 119.42,
+            "xPt": 319.12,
+            "yPt": 185.74
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.49,
+                "widthPt": 119.42,
+                "xPt": 319.12,
+                "yPt": 185.74
+              },
+              "text": "Geschäftszeichen des Antragstellers/der Antragstellerin:"
+            }
+          ],
+          "text": "Geschäftszeichen des Antragstellers/der Antragstellerin:"
+        },
+        {
+          "distancePt": 16.53,
+          "lineIndex": 61,
+          "overlap": 0.93,
+          "rect": {
+            "heightPt": 3.9,
+            "widthPt": 65.73,
+            "xPt": 394.37,
+            "yPt": 170.23
+          },
+          "relation": "group-header",
+          "score": 0.43,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 3.9,
+                "widthPt": 65.73,
+                "xPt": 394.37,
+                "yPt": 170.23
+              },
+              "text": "Datum des Mahnbescheids"
+            }
+          ],
+          "text": "Datum des Mahnbescheids"
+        },
+        {
+          "distancePt": 15.06,
+          "lineIndex": 63,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.17,
+            "widthPt": 56.05,
+            "xPt": 371.83,
+            "yPt": 252.82
+          },
+          "relation": "below",
+          "score": 0.16,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.17,
+                "widthPt": 56.05,
+                "xPt": 371.83,
+                "yPt": 252.82
+              },
+              "text": "als Gesamtschuldner"
+            }
+          ],
+          "text": "als Gesamtschuldner"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 47.1,
+        "widthPt": 134.31,
+        "xPt": 321.51,
+        "yPt": 190.66
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "AZ AST",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "59 0 R",
+        "parentObject": "17 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Gesamtschuldner",
+      "group": "Gesamtschuldner",
+      "id": "p01-text-018",
+      "label": "als Gesamtschuldner",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.67,
+          "lineIndex": 63,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.17,
+            "widthPt": 56.05,
+            "xPt": 371.83,
+            "yPt": 252.82
+          },
+          "relation": "right",
+          "score": 0.62,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.17,
+                "widthPt": 56.05,
+                "xPt": 371.83,
+                "yPt": 252.82
+              },
+              "text": "als Gesamtschuldner"
+            }
+          ],
+          "text": "als Gesamtschuldner"
+        },
+        {
+          "distancePt": 0.78,
+          "lineIndex": 2,
+          "overlap": 0.62,
+          "rect": {
+            "heightPt": 5.16,
+            "widthPt": 44.51,
+            "xPt": 51.33,
+            "yPt": 241.89
+          },
+          "relation": "group-header",
+          "score": 0.43,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 44.51,
+                "xPt": 51.33,
+                "yPt": 241.89
+              },
+              "text": "macht gegen Sie"
+            }
+          ],
+          "text": "macht gegen Sie"
+        },
+        {
+          "distancePt": 69.8,
+          "lineIndex": 39,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 11.58,
+            "widthPt": 111.28,
+            "xPt": 176.25,
+            "yPt": 166.46
+          },
+          "relation": "group-header",
+          "score": 0.41,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 11.58,
+                "widthPt": 111.28,
+                "xPt": 176.25,
+                "yPt": 166.46
+              },
+              "text": "Mahnbescheid"
+            }
+          ],
+          "text": "Mahnbescheid"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 10.41,
+        "widthPt": 300.05,
+        "xPt": 68.11,
+        "yPt": 247.83
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "Gesamtschuldner",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "108 0 R",
+        "parentObject": "33 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "macht gegen Sie1",
+      "group": "macht gegen Sie1",
+      "id": "p01-check-001",
+      "label": "und",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.94,
+          "lineIndex": 62,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.05,
+            "widthPt": 10.0,
+            "xPt": 56.34,
+            "yPt": 252.92
+          },
+          "relation": "right",
+          "score": 0.81,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.05,
+                "widthPt": 10.0,
+                "xPt": 56.34,
+                "yPt": 252.92
+              },
+              "text": "und"
+            }
+          ],
+          "text": "und"
+        },
+        {
+          "distancePt": 236.53,
+          "lineIndex": 38,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 10.4,
+            "widthPt": 62.37,
+            "xPt": 45.07,
+            "yPt": 2.91
+          },
+          "relation": "group-header",
+          "score": 0.25,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.15,
+                "widthPt": 62.37,
+                "xPt": 45.07,
+                "yPt": 2.91
+              },
+              "text": "Der Antrag wird gerichtet"
+            },
+            {
+              "rect": {
+                "heightPt": 4.04,
+                "widthPt": 16.71,
+                "xPt": 45.07,
+                "yPt": 9.27
+              },
+              "text": "an das"
+            }
+          ],
+          "text": "Der Antrag wird gerichtet\nan das"
+        },
+        {
+          "distancePt": 2.79,
+          "lineIndex": 2,
+          "overlap": 0.39,
+          "rect": {
+            "heightPt": 5.16,
+            "widthPt": 44.51,
+            "xPt": 51.33,
+            "yPt": 241.89
+          },
+          "relation": "group-header",
+          "score": 0.25,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 44.51,
+                "xPt": 51.33,
+                "yPt": 241.89
+              },
+              "text": "macht gegen Sie"
+            }
+          ],
+          "text": "macht gegen Sie"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 9.54,
+        "widthPt": 10.35,
+        "xPt": 45.05,
+        "yPt": 249.84
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "macht gegen Sie1",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "60 0 R",
+        "parentObject": "18 0 R",
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.01,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 9.54,
+          "widthPt": 10.36,
+          "xPt": 45.05,
+          "yPt": 249.84
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "macht gegen Sie1",
+      "group": "macht gegen Sie1",
+      "id": "p01-check-002",
+      "label": "und",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.66,
+          "lineIndex": 62,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.05,
+            "widthPt": 10.0,
+            "xPt": 56.34,
+            "yPt": 252.92
+          },
+          "relation": "right",
+          "score": 0.83,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.05,
+                "widthPt": 10.0,
+                "xPt": 56.34,
+                "yPt": 252.92
+              },
+              "text": "und"
+            }
+          ],
+          "text": "und"
+        },
+        {
+          "distancePt": 2.79,
+          "lineIndex": 2,
+          "overlap": 0.42,
+          "rect": {
+            "heightPt": 5.16,
+            "widthPt": 44.51,
+            "xPt": 51.33,
+            "yPt": 241.89
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 44.51,
+                "xPt": 51.33,
+                "yPt": 241.89
+              },
+              "text": "macht gegen Sie"
+            }
+          ],
+          "text": "macht gegen Sie"
+        },
+        {
+          "distancePt": 236.53,
+          "lineIndex": 38,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 10.4,
+            "widthPt": 62.37,
+            "xPt": 45.07,
+            "yPt": 2.91
+          },
+          "relation": "group-header",
+          "score": 0.25,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.15,
+                "widthPt": 62.37,
+                "xPt": 45.07,
+                "yPt": 2.91
+              },
+              "text": "Der Antrag wird gerichtet"
+            },
+            {
+              "rect": {
+                "heightPt": 4.04,
+                "widthPt": 16.71,
+                "xPt": 45.07,
+                "yPt": 9.27
+              },
+              "text": "an das"
+            }
+          ],
+          "text": "Der Antrag wird gerichtet\nan das"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 9.54,
+        "widthPt": 10.35,
+        "xPt": 45.33,
+        "yPt": 249.84
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "macht gegen Sie1",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "62 0 R",
+        "parentObject": "18 0 R",
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 9.54,
+          "widthPt": 10.35,
+          "xPt": 45.33,
+          "yPt": 249.84
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Anspruch1",
+      "group": "Anspruch1",
+      "id": "p01-text-019",
+      "label": "folgenden Anspruch geltend (genaue Bezeichnung, insbes. mit Zeitangabe, brutto oder netto):",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 3,
+          "overlap": 0.98,
+          "rect": {
+            "heightPt": 5.07,
+            "widthPt": 214.8,
+            "xPt": 51.33,
+            "yPt": 262.05
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.07,
+                "widthPt": 214.8,
+                "xPt": 51.33,
+                "yPt": 262.05
+              },
+              "text": "folgenden Anspruch geltend (genaue Bezeichnung, insbes. mit Zeitangabe, brutto oder netto):"
+            }
+          ],
+          "text": "folgenden Anspruch geltend (genaue Bezeichnung, insbes. mit Zeitangabe, brutto oder netto):"
+        },
+        {
+          "distancePt": 9.57,
+          "lineIndex": 63,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.17,
+            "widthPt": 56.05,
+            "xPt": 371.83,
+            "yPt": 252.82
+          },
+          "relation": "group-header",
+          "score": 0.54,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.17,
+                "widthPt": 56.05,
+                "xPt": 371.83,
+                "yPt": 252.82
+              },
+              "text": "als Gesamtschuldner"
+            }
+          ],
+          "text": "als Gesamtschuldner"
+        },
+        {
+          "distancePt": 76.33,
+          "lineIndex": 1,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.49,
+            "widthPt": 119.42,
+            "xPt": 319.12,
+            "yPt": 185.74
+          },
+          "relation": "group-header",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.49,
+                "widthPt": 119.42,
+                "xPt": 319.12,
+                "yPt": 185.74
+              },
+              "text": "Geschäftszeichen des Antragstellers/der Antragstellerin:"
+            }
+          ],
+          "text": "Geschäftszeichen des Antragstellers/der Antragstellerin:"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 41.64,
+        "widthPt": 386.33,
+        "xPt": 56.26,
+        "yPt": 266.56
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "Anspruch1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "63 0 R",
+        "parentObject": "19 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Anspruch1",
+      "group": "Anspruch1",
+      "id": "p01-text-020",
+      "label": "folgenden Anspruch geltend (genaue Bezeichnung, insbes. mit Zeitangabe, brutto oder netto):",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 3,
+          "overlap": 0.98,
+          "rect": {
+            "heightPt": 5.07,
+            "widthPt": 214.8,
+            "xPt": 51.33,
+            "yPt": 262.05
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.07,
+                "widthPt": 214.8,
+                "xPt": 51.33,
+                "yPt": 262.05
+              },
+              "text": "folgenden Anspruch geltend (genaue Bezeichnung, insbes. mit Zeitangabe, brutto oder netto):"
+            }
+          ],
+          "text": "folgenden Anspruch geltend (genaue Bezeichnung, insbes. mit Zeitangabe, brutto oder netto):"
+        },
+        {
+          "distancePt": 9.57,
+          "lineIndex": 63,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.17,
+            "widthPt": 56.05,
+            "xPt": 371.83,
+            "yPt": 252.82
+          },
+          "relation": "group-header",
+          "score": 0.54,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.17,
+                "widthPt": 56.05,
+                "xPt": 371.83,
+                "yPt": 252.82
+              },
+              "text": "als Gesamtschuldner"
+            }
+          ],
+          "text": "als Gesamtschuldner"
+        },
+        {
+          "distancePt": 76.33,
+          "lineIndex": 1,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.49,
+            "widthPt": 119.42,
+            "xPt": 319.12,
+            "yPt": 185.74
+          },
+          "relation": "group-header",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.49,
+                "widthPt": 119.42,
+                "xPt": 319.12,
+                "yPt": 185.74
+              },
+              "text": "Geschäftszeichen des Antragstellers/der Antragstellerin:"
+            }
+          ],
+          "text": "Geschäftszeichen des Antragstellers/der Antragstellerin:"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 41.64,
+        "widthPt": 386.33,
+        "xPt": 56.54,
+        "yPt": 266.56
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "Anspruch1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "65 0 R",
+        "parentObject": "19 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Hauptforderung1",
+      "group": "Hauptforderung1",
+      "id": "p01-text-021",
+      "label": "EUR",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 7,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.65,
+            "widthPt": 12.83,
+            "xPt": 152.07,
+            "yPt": 328.86
+          },
+          "relation": "right",
+          "score": 0.9,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.65,
+                "widthPt": 12.83,
+                "xPt": 152.07,
+                "yPt": 328.86
+              },
+              "text": "EUR"
+            }
+          ],
+          "text": "EUR"
+        },
+        {
+          "distancePt": 6.06,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.16,
+            "widthPt": 398.37,
+            "xPt": 51.33,
+            "yPt": 310.12
+          },
+          "relation": "group-header",
+          "score": 0.59,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 398.37,
+                "xPt": 51.33,
+                "yPt": 310.12
+              },
+              "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+            }
+          ],
+          "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+        },
+        {
+          "distancePt": 5.18,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.45,
+            "widthPt": 33.75,
+            "xPt": 51.33,
+            "yPt": 319.53
+          },
+          "relation": "left",
+          "score": 0.58,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.45,
+                "widthPt": 33.75,
+                "xPt": 51.33,
+                "yPt": 319.53
+              },
+              "text": "Hauptforderung"
+            }
+          ],
+          "text": "Hauptforderung"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 13.06,
+        "widthPt": 61.94,
+        "xPt": 90.26,
+        "yPt": 321.34
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Hauptforderung1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "68 0 R",
+        "parentObject": "20 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Zinsen und Begründung1",
+      "group": "Zinsen und Begründung1",
+      "id": "p01-text-022",
+      "label": "Zinsen, Bezeichnung der Nebenforderung",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.91,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.45,
+            "widthPt": 88.96,
+            "xPt": 173.93,
+            "yPt": 319.53
+          },
+          "relation": "above",
+          "score": 0.97,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.45,
+                "widthPt": 88.96,
+                "xPt": 173.93,
+                "yPt": 319.53
+              },
+              "text": "Zinsen, Bezeichnung der Nebenforderung"
+            }
+          ],
+          "text": "Zinsen, Bezeichnung der Nebenforderung"
+        },
+        {
+          "distancePt": 9.61,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.16,
+            "widthPt": 398.37,
+            "xPt": 51.33,
+            "yPt": 310.12
+          },
+          "relation": "group-header",
+          "score": 0.54,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 398.37,
+                "xPt": 51.33,
+                "yPt": 310.12
+              },
+              "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+            }
+          ],
+          "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+        },
+        {
+          "distancePt": 9.2,
+          "lineIndex": 7,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.65,
+            "widthPt": 12.83,
+            "xPt": 152.07,
+            "yPt": 328.86
+          },
+          "relation": "left",
+          "score": 0.44,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.65,
+                "widthPt": 12.83,
+                "xPt": 152.07,
+                "yPt": 328.86
+              },
+              "text": "EUR"
+            }
+          ],
+          "text": "EUR"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 47.65,
+        "widthPt": 270.02,
+        "xPt": 174.11,
+        "yPt": 324.89
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "Zinsen und Begründung1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "78 0 R",
+        "parentObject": "23 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Nebenforderung1",
+      "group": "Nebenforderung1",
+      "id": "p01-text-023",
+      "label": "EUR",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.41,
+          "lineIndex": 9,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.65,
+            "widthPt": 12.83,
+            "xPt": 152.07,
+            "yPt": 347.81
+          },
+          "relation": "right",
+          "score": 0.86,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.65,
+                "widthPt": 12.83,
+                "xPt": 152.07,
+                "yPt": 347.81
+              },
+              "text": "EUR"
+            }
+          ],
+          "text": "EUR"
+        },
+        {
+          "distancePt": 3.58,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.45,
+            "widthPt": 34.81,
+            "xPt": 51.33,
+            "yPt": 338.7
+          },
+          "relation": "left",
+          "score": 0.66,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.45,
+                "widthPt": 34.81,
+                "xPt": 51.33,
+                "yPt": 338.7
+              },
+              "text": "Nebenforderung"
+            }
+          ],
+          "text": "Nebenforderung"
+        },
+        {
+          "distancePt": 25.51,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.16,
+            "widthPt": 398.37,
+            "xPt": 51.33,
+            "yPt": 310.12
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 398.37,
+                "xPt": 51.33,
+                "yPt": 310.12
+              },
+              "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+            }
+          ],
+          "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 13.06,
+        "widthPt": 61.94,
+        "xPt": 89.72,
+        "yPt": 340.79
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Nebenforderung1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "72 0 R",
+        "parentObject": "21 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Auslagen1",
+      "group": "Auslagen1",
+      "id": "p01-text-024",
+      "label": "EUR",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.96,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.65,
+            "widthPt": 12.83,
+            "xPt": 152.07,
+            "yPt": 366.55
+          },
+          "relation": "right",
+          "score": 0.8,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.65,
+                "widthPt": 12.83,
+                "xPt": 152.07,
+                "yPt": 366.55
+              },
+              "text": "EUR"
+            }
+          ],
+          "text": "EUR"
+        },
+        {
+          "distancePt": 46.26,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.16,
+            "widthPt": 398.37,
+            "xPt": 51.33,
+            "yPt": 310.12
+          },
+          "relation": "group-header",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 398.37,
+                "xPt": 51.33,
+                "yPt": 310.12
+              },
+              "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+            }
+          ],
+          "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.69,
+        "widthPt": 56.75,
+        "xPt": 94.36,
+        "yPt": 361.54
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Auslagen1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "76 0 R",
+        "parentObject": "22 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Gesamtbetrag1",
+      "group": "Gesamtbetrag1",
+      "id": "p01-text-025",
+      "label": "Gesamtbetrag",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 0.01,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.64,
+            "widthPt": 48.76,
+            "xPt": 51.33,
+            "yPt": 374.94
+          },
+          "relation": "left",
+          "score": 0.95,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.64,
+                "widthPt": 48.76,
+                "xPt": 51.33,
+                "yPt": 374.94
+              },
+              "text": "Gesamtbetrag"
+            }
+          ],
+          "text": "Gesamtbetrag"
+        },
+        {
+          "distancePt": 0.91,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.65,
+            "widthPt": 13.43,
+            "xPt": 151.48,
+            "yPt": 384.37
+          },
+          "relation": "right",
+          "score": 0.81,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.65,
+                "widthPt": 13.43,
+                "xPt": 151.48,
+                "yPt": 384.37
+              },
+              "text": "EUR"
+            }
+          ],
+          "text": "EUR"
+        },
+        {
+          "distancePt": 11.72,
+          "lineIndex": 40,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.64,
+            "widthPt": 324.35,
+            "xPt": 45.07,
+            "yPt": 402.36
+          },
+          "relation": "below",
+          "score": 0.18,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.64,
+                "widthPt": 324.35,
+                "xPt": 45.07,
+                "yPt": 402.36
+              },
+              "text": "Das Gericht hat n i c h t geprüft, ob dem Antragsteller/der Antragstellerin der Anspruch zusteht."
+            }
+          ],
+          "text": "Das Gericht hat n i c h t geprüft, ob dem Antragsteller/der Antragstellerin der Anspruch zusteht."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 13.33,
+        "widthPt": 50.47,
+        "xPt": 100.1,
+        "yPt": 377.31
+      },
+      "source": {
+        "fieldFlags": 1,
+        "fieldName": "Gesamtbetrag1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "44 0 R",
+        "parentObject": "9 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Ort und Datum2",
+      "group": "Ort und Datum2",
+      "id": "p01-text-026",
+      "label": "Ort, Datum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.33,
+          "lineIndex": 31,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.19,
+            "widthPt": 23.51,
+            "xPt": 288.46,
+            "yPt": 509.8
+          },
+          "relation": "group-header",
+          "score": 0.69,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.19,
+                "widthPt": 23.51,
+                "xPt": 288.46,
+                "yPt": 509.8
+              },
+              "text": "Ort, Datum"
+            }
+          ],
+          "text": "Ort, Datum"
+        },
+        {
+          "distancePt": 4.3,
+          "lineIndex": 32,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 11.89,
+            "widthPt": 112.73,
+            "xPt": 292.79,
+            "yPt": 530.98
+          },
+          "relation": "below",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.93,
+                "widthPt": 112.73,
+                "xPt": 292.79,
+                "yPt": 530.98
+              },
+              "text": "Es wird beantragt, aufgrund der vorste-"
+            },
+            {
+              "rect": {
+                "heightPt": 5.88,
+                "widthPt": 112.73,
+                "xPt": 292.79,
+                "yPt": 536.99
+              },
+              "text": "henden Angaben einen Mahnbescheid"
+            }
+          ],
+          "text": "Es wird beantragt, aufgrund der vorste-\nhenden Angaben einen Mahnbescheid"
+        },
+        {
+          "distancePt": 19.73,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 10.13,
+            "widthPt": 35.66,
+            "xPt": 232.49,
+            "yPt": 509.94
+          },
+          "relation": "left",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.13,
+                "widthPt": 35.66,
+                "xPt": 232.49,
+                "yPt": 509.94
+              },
+              "text": "Antrag"
+            }
+          ],
+          "text": "Antrag"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 12.36,
+        "widthPt": 173.4,
+        "xPt": 287.88,
+        "yPt": 514.32
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Ort und Datum2",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "27 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 6.36,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.4,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 174.2,
+          "xPt": 287.33,
+          "yPt": 526.86
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Anschrift Antragst./gesetzl. Vertr./Prozessbevollm",
+      "group": null,
+      "id": "p01-text-027",
+      "label": "Anschrift Antragst./gesetzl. Vertr./Prozessbevollm.",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 6.71,
+          "lineIndex": 46,
+          "overlap": 0.97,
+          "rect": {
+            "heightPt": 4.98,
+            "widthPt": 129.6,
+            "xPt": 45.07,
+            "yPt": 526.76
+          },
+          "relation": "above",
+          "score": 0.81,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.98,
+                "widthPt": 129.6,
+                "xPt": 45.07,
+                "yPt": 526.76
+              },
+              "text": "Anschrift Antragst./gesetzl. Vertr./Prozessbevollm."
+            }
+          ],
+          "text": "Anschrift Antragst./gesetzl. Vertr./Prozessbevollm."
+        },
+        {
+          "distancePt": 32.83,
+          "lineIndex": 71,
+          "overlap": 0.99,
+          "rect": {
+            "heightPt": 4.49,
+            "widthPt": 64.66,
+            "xPt": 47.44,
+            "yPt": 501.13
+          },
+          "relation": "above",
+          "score": 0.49,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.49,
+                "widthPt": 64.66,
+                "xPt": 47.44,
+                "yPt": 501.13
+              },
+              "text": "Rechtspfleger/Rechtspflegerin"
+            }
+          ],
+          "text": "Rechtspfleger/Rechtspflegerin"
+        },
+        {
+          "distancePt": 149.43,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.65,
+            "widthPt": 13.43,
+            "xPt": 151.48,
+            "yPt": 384.37
+          },
+          "relation": "group-header",
+          "score": 0.31,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.65,
+                "widthPt": 13.43,
+                "xPt": 151.48,
+                "yPt": 384.37
+              },
+              "text": "EUR"
+            }
+          ],
+          "text": "EUR"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 81.91,
+        "widthPt": 174.21,
+        "xPt": 48.33,
+        "yPt": 538.45
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "Anschrift Antragst./gesetzl. Vertr./Prozessbevollm",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "252 0 R",
+        "parentObject": "254 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Kontrollkästchen3",
+      "group": "Kontrollkästchen3",
+      "id": "p01-check-003",
+      "label": "Es wird beantragt, aufgrund der vorste-\nhenden Angaben einen Mahnbescheid\nzu erlassen.",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.25,
+          "lineIndex": 34,
+          "overlap": 0.73,
+          "rect": {
+            "heightPt": 16.59,
+            "widthPt": 112.73,
+            "xPt": 292.79,
+            "yPt": 530.98
+          },
+          "relation": "group-header",
+          "score": 0.43,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.93,
+                "widthPt": 112.73,
+                "xPt": 292.79,
+                "yPt": 530.98
+              },
+              "text": "Es wird beantragt, aufgrund der vorste-"
+            },
+            {
+              "rect": {
+                "heightPt": 5.88,
+                "widthPt": 112.73,
+                "xPt": 292.79,
+                "yPt": 536.99
+              },
+              "text": "henden Angaben einen Mahnbescheid"
+            },
+            {
+              "rect": {
+                "heightPt": 4.62,
+                "widthPt": 33.8,
+                "xPt": 292.79,
+                "yPt": 542.95
+              },
+              "text": "zu erlassen."
+            }
+          ],
+          "text": "Es wird beantragt, aufgrund der vorste-\nhenden Angaben einen Mahnbescheid\nzu erlassen."
+        },
+        {
+          "distancePt": 10.95,
+          "lineIndex": 33,
+          "overlap": 0.73,
+          "rect": {
+            "heightPt": 11.89,
+            "widthPt": 112.73,
+            "xPt": 292.79,
+            "yPt": 530.98
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.93,
+                "widthPt": 112.73,
+                "xPt": 292.79,
+                "yPt": 530.98
+              },
+              "text": "Es wird beantragt, aufgrund der vorste-"
+            },
+            {
+              "rect": {
+                "heightPt": 5.88,
+                "widthPt": 112.73,
+                "xPt": 292.79,
+                "yPt": 536.99
+              },
+              "text": "henden Angaben einen Mahnbescheid"
+            }
+          ],
+          "text": "Es wird beantragt, aufgrund der vorste-\nhenden Angaben einen Mahnbescheid"
+        },
+        {
+          "distancePt": 16.91,
+          "lineIndex": 32,
+          "overlap": 0.73,
+          "rect": {
+            "heightPt": 11.89,
+            "widthPt": 112.73,
+            "xPt": 292.79,
+            "yPt": 530.98
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.93,
+                "widthPt": 112.73,
+                "xPt": 292.79,
+                "yPt": 530.98
+              },
+              "text": "Es wird beantragt, aufgrund der vorste-"
+            },
+            {
+              "rect": {
+                "heightPt": 5.88,
+                "widthPt": 112.73,
+                "xPt": 292.79,
+                "yPt": 536.99
+              },
+              "text": "henden Angaben einen Mahnbescheid"
+            }
+          ],
+          "text": "Es wird beantragt, aufgrund der vorste-\nhenden Angaben einen Mahnbescheid"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 9.81,
+        "widthPt": 11.17,
+        "xPt": 289.73,
+        "yPt": 553.82
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Kontrollkästchen3",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "28 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 9.81,
+          "widthPt": 11.18,
+          "xPt": 289.73,
+          "yPt": 553.82
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Kontrollkästchen4",
+      "group": "Kontrollkästchen4",
+      "id": "p01-check-004",
+      "label": "Ordnungsgemäße Bevollmächtigung wird",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 7.96,
+          "lineIndex": 25,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.49,
+            "widthPt": 88.26,
+            "xPt": 309.13,
+            "yPt": 570.91
+          },
+          "relation": "right",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.49,
+                "widthPt": 88.26,
+                "xPt": 309.13,
+                "yPt": 570.91
+              },
+              "text": "Ordnungsgemäße Bevollmächtigung wird"
+            }
+          ],
+          "text": "Ordnungsgemäße Bevollmächtigung wird"
+        },
+        {
+          "distancePt": 7.96,
+          "lineIndex": 26,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 3.46,
+            "widthPt": 22.17,
+            "xPt": 309.13,
+            "yPt": 576.56
+          },
+          "relation": "right",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 3.46,
+                "widthPt": 22.17,
+                "xPt": 309.13,
+                "yPt": 576.56
+              },
+              "text": "versichert."
+            }
+          ],
+          "text": "versichert."
+        },
+        {
+          "distancePt": 25.12,
+          "lineIndex": 34,
+          "overlap": 0.75,
+          "rect": {
+            "heightPt": 16.59,
+            "widthPt": 112.73,
+            "xPt": 292.79,
+            "yPt": 530.98
+          },
+          "relation": "group-header",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.93,
+                "widthPt": 112.73,
+                "xPt": 292.79,
+                "yPt": 530.98
+              },
+              "text": "Es wird beantragt, aufgrund der vorste-"
+            },
+            {
+              "rect": {
+                "heightPt": 5.88,
+                "widthPt": 112.73,
+                "xPt": 292.79,
+                "yPt": 536.99
+              },
+              "text": "henden Angaben einen Mahnbescheid"
+            },
+            {
+              "rect": {
+                "heightPt": 4.62,
+                "widthPt": 33.8,
+                "xPt": 292.79,
+                "yPt": 542.95
+              },
+              "text": "zu erlassen."
+            }
+          ],
+          "text": "Es wird beantragt, aufgrund der vorste-\nhenden Angaben einen Mahnbescheid\nzu erlassen."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 9.81,
+        "widthPt": 11.17,
+        "xPt": 290.0,
+        "yPt": 572.69
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Kontrollkästchen4",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "29 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 9.81,
+          "widthPt": 11.17,
+          "xPt": 290.0,
+          "yPt": 572.69
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Anzahl",
+      "group": "Anzahl",
+      "id": "p01-text-028",
+      "label": "Anzahl der Vorducke:",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.17,
+          "lineIndex": 70,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 3.46,
+            "widthPt": 45.58,
+            "xPt": 308.91,
+            "yPt": 605.91
+          },
+          "relation": "left",
+          "score": 0.83,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 3.46,
+                "widthPt": 45.58,
+                "xPt": 308.91,
+                "yPt": 605.91
+              },
+              "text": "Anzahl der Vorducke:"
+            }
+          ],
+          "text": "Anzahl der Vorducke:"
+        },
+        {
+          "distancePt": 6.31,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.63,
+            "widthPt": 99.3,
+            "xPt": 309.13,
+            "yPt": 584.82
+          },
+          "relation": "group-header",
+          "score": 0.58,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.45,
+                "widthPt": 99.3,
+                "xPt": 309.13,
+                "yPt": 584.82
+              },
+              "text": "Hier die Zahl der ausgefüllten Vordrucke ange-"
+            },
+            {
+              "rect": {
+                "heightPt": 4.45,
+                "widthPt": 96.83,
+                "xPt": 309.13,
+                "yPt": 590.38
+              },
+              "text": "ben, falls sich der Antrag gegen mehrere Per-"
+            },
+            {
+              "rect": {
+                "heightPt": 3.46,
+                "widthPt": 29.07,
+                "xPt": 309.13,
+                "yPt": 595.99
+              },
+              "text": "sonen richtet."
+            }
+          ],
+          "text": "Hier die Zahl der ausgefüllten Vordrucke ange-\nben, falls sich der Antrag gegen mehrere Per-\nsonen richtet."
+        },
+        {
+          "distancePt": 11.88,
+          "lineIndex": 27,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.63,
+            "widthPt": 99.3,
+            "xPt": 309.13,
+            "yPt": 584.82
+          },
+          "relation": "group-header",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.45,
+                "widthPt": 99.3,
+                "xPt": 309.13,
+                "yPt": 584.82
+              },
+              "text": "Hier die Zahl der ausgefüllten Vordrucke ange-"
+            },
+            {
+              "rect": {
+                "heightPt": 4.45,
+                "widthPt": 96.83,
+                "xPt": 309.13,
+                "yPt": 590.38
+              },
+              "text": "ben, falls sich der Antrag gegen mehrere Per-"
+            },
+            {
+              "rect": {
+                "heightPt": 3.46,
+                "widthPt": 29.07,
+                "xPt": 309.13,
+                "yPt": 595.99
+              },
+              "text": "sonen richtet."
+            }
+          ],
+          "text": "Hier die Zahl der ausgefüllten Vordrucke ange-\nben, falls sich der Antrag gegen mehrere Per-\nsonen richtet."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 12.36,
+        "widthPt": 50.02,
+        "xPt": 355.66,
+        "yPt": 601.14
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Anzahl",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "32 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 33.61,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.4,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 119.38,
+          "xPt": 288.22,
+          "yPt": 614.82
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Unterschrift",
+      "group": "Unterschrift",
+      "id": "p01-text-029",
+      "label": "Anzahl der Vorducke:",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 13.76,
+          "lineIndex": 70,
+          "overlap": 0.91,
+          "rect": {
+            "heightPt": 3.46,
+            "widthPt": 45.58,
+            "xPt": 308.91,
+            "yPt": 605.91
+          },
+          "relation": "above",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 3.46,
+                "widthPt": 45.58,
+                "xPt": 308.91,
+                "yPt": 605.91
+              },
+              "text": "Anzahl der Vorducke:"
+            }
+          ],
+          "text": "Anzahl der Vorducke:"
+        },
+        {
+          "distancePt": 23.69,
+          "lineIndex": 29,
+          "overlap": 0.87,
+          "rect": {
+            "heightPt": 14.63,
+            "widthPt": 99.3,
+            "xPt": 309.13,
+            "yPt": 584.82
+          },
+          "relation": "above",
+          "score": 0.5,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.45,
+                "widthPt": 99.3,
+                "xPt": 309.13,
+                "yPt": 584.82
+              },
+              "text": "Hier die Zahl der ausgefüllten Vordrucke ange-"
+            },
+            {
+              "rect": {
+                "heightPt": 4.45,
+                "widthPt": 96.83,
+                "xPt": 309.13,
+                "yPt": 590.38
+              },
+              "text": "ben, falls sich der Antrag gegen mehrere Per-"
+            },
+            {
+              "rect": {
+                "heightPt": 3.46,
+                "widthPt": 29.07,
+                "xPt": 309.13,
+                "yPt": 595.99
+              },
+              "text": "sonen richtet."
+            }
+          ],
+          "text": "Hier die Zahl der ausgefüllten Vordrucke ange-\nben, falls sich der Antrag gegen mehrere Per-\nsonen richtet."
+        },
+        {
+          "distancePt": 66.83,
+          "lineIndex": 23,
+          "overlap": 0.96,
+          "rect": {
+            "heightPt": 4.35,
+            "widthPt": 90.81,
+            "xPt": 309.43,
+            "yPt": 551.96
+          },
+          "relation": "group-header",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.35,
+                "widthPt": 90.81,
+                "xPt": 309.43,
+                "yPt": 551.96
+              },
+              "text": "Im Falle des Widerspruchs wird Termin zur"
+            }
+          ],
+          "text": "Im Falle des Widerspruchs wird Termin zur"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.59,
+        "widthPt": 149.8,
+        "xPt": 312.8,
+        "yPt": 623.14
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "Unterschrift",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "31 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 8.98,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.4,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 152.78,
+          "xPt": 308.74,
+          "yPt": 639.54
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "PLZ, Ort-Gericht1",
+      "group": "PLZ, Ort-Gericht1",
+      "id": "p02-text-001",
+      "label": "PLZ, Ort",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 5.36,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.89,
+            "widthPt": 21.04,
+            "xPt": 50.93,
+            "yPt": 20.94
+          },
+          "relation": "left",
+          "score": 0.57,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.89,
+                "widthPt": 21.04,
+                "xPt": 50.93,
+                "yPt": 20.94
+              },
+              "text": "PLZ, Ort"
+            }
+          ],
+          "text": "PLZ, Ort"
+        },
+        {
+          "distancePt": 3.4,
+          "lineIndex": 20,
+          "overlap": 0.57,
+          "rect": {
+            "heightPt": 10.13,
+            "widthPt": 75.21,
+            "xPt": 45.07,
+            "yPt": 5.85
+          },
+          "relation": "group-header",
+          "score": 0.36,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.13,
+                "widthPt": 75.21,
+                "xPt": 45.07,
+                "yPt": 5.85
+              },
+              "text": "Arbeitsgericht"
+            }
+          ],
+          "text": "Arbeitsgericht"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 16.44,
+        "widthPt": 155.83,
+        "xPt": 77.33,
+        "yPt": 19.38
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "PLZ, Ort-Gericht1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "103 0 R",
+        "parentObject": "30 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 17.42,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.4,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 191.55,
+          "xPt": 45.07,
+          "yPt": 37.4
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Aktenzeichen Gericht1",
+      "group": "Aktenzeichen Gericht1",
+      "id": "p02-text-002",
+      "label": "Geschäftsnummer des Arbeitsgerichts\nBei Schreiben an das Gericht stets angeben",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 1.02,
+          "lineIndex": 35,
+          "overlap": 0.98,
+          "rect": {
+            "heightPt": 11.52,
+            "widthPt": 116.24,
+            "xPt": 257.81,
+            "yPt": 9.13
+          },
+          "relation": "group-header",
+          "score": 0.67,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.24,
+                "widthPt": 95.36,
+                "xPt": 257.81,
+                "yPt": 9.13
+              },
+              "text": "Geschäftsnummer des Arbeitsgerichts"
+            },
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 116.24,
+                "xPt": 257.81,
+                "yPt": 15.49
+              },
+              "text": "Bei Schreiben an das Gericht stets angeben"
+            }
+          ],
+          "text": "Geschäftsnummer des Arbeitsgerichts\nBei Schreiben an das Gericht stets angeben"
+        },
+        {
+          "distancePt": 7.3,
+          "lineIndex": 34,
+          "overlap": 0.98,
+          "rect": {
+            "heightPt": 5.24,
+            "widthPt": 95.36,
+            "xPt": 257.81,
+            "yPt": 9.13
+          },
+          "relation": "group-header",
+          "score": 0.56,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.24,
+                "widthPt": 95.36,
+                "xPt": 257.81,
+                "yPt": 9.13
+              },
+              "text": "Geschäftsnummer des Arbeitsgerichts"
+            }
+          ],
+          "text": "Geschäftsnummer des Arbeitsgerichts"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 16.44,
+        "widthPt": 125.52,
+        "xPt": 259.99,
+        "yPt": 21.68
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Aktenzeichen Gericht1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "84 0 R",
+        "parentObject": "25 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 7.82,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.4,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 125.05,
+          "xPt": 258.01,
+          "yPt": 37.4
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Name Antragsteller; gesetzlicher Vertreter1",
+      "group": "Name Antragsteller; gesetzlicher Vertreter1",
+      "id": "p02-text-003",
+      "label": "PLZ, Ort",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 32.53,
+          "lineIndex": 21,
+          "overlap": 0.79,
+          "rect": {
+            "heightPt": 4.89,
+            "widthPt": 21.04,
+            "xPt": 50.93,
+            "yPt": 20.94
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.89,
+                "widthPt": 21.04,
+                "xPt": 50.93,
+                "yPt": 20.94
+              },
+              "text": "PLZ, Ort"
+            }
+          ],
+          "text": "PLZ, Ort"
+        },
+        {
+          "distancePt": 42.38,
+          "lineIndex": 20,
+          "overlap": 0.86,
+          "rect": {
+            "heightPt": 10.13,
+            "widthPt": 75.21,
+            "xPt": 45.07,
+            "yPt": 5.85
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 10.13,
+                "widthPt": 75.21,
+                "xPt": 45.07,
+                "yPt": 5.85
+              },
+              "text": "Arbeitsgericht"
+            }
+          ],
+          "text": "Arbeitsgericht"
+        },
+        {
+          "distancePt": 38.49,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.9,
+            "widthPt": 195.51,
+            "xPt": 51.33,
+            "yPt": 173.99
+          },
+          "relation": "below",
+          "score": 0.08,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.9,
+                "widthPt": 195.51,
+                "xPt": 51.33,
+                "yPt": 173.99
+              },
+              "text": "Antragsteller/Antragstellerin; gesetzl. Vertr.; Prozessbevollm.; Bankverbindung"
+            }
+          ],
+          "text": "Antragsteller/Antragstellerin; gesetzl. Vertr.; Prozessbevollm.; Bankverbindung"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 77.14,
+        "widthPt": 172.54,
+        "xPt": 55.44,
+        "yPt": 58.36
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "Name Antragsteller; gesetzlicher Vertreter1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "88 0 R",
+        "parentObject": "26 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Datum des Mahnbescheids1",
+      "group": "Datum des Mahnbescheids1",
+      "id": "p02-text-004",
+      "label": "Geschäftszeichen des Antragstellers/der Antragstellerin:",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 4.52,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.49,
+            "widthPt": 119.42,
+            "xPt": 318.15,
+            "yPt": 175.16
+          },
+          "relation": "below",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.49,
+                "widthPt": 119.42,
+                "xPt": 318.15,
+                "yPt": 175.16
+              },
+              "text": "Geschäftszeichen des Antragstellers/der Antragstellerin:"
+            }
+          ],
+          "text": "Geschäftszeichen des Antragstellers/der Antragstellerin:"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 65.88,
+        "xPt": 317.93,
+        "yPt": 152.64
+      },
+      "source": {
+        "fieldFlags": 1,
+        "fieldName": "Datum des Mahnbescheids1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "54 0 R",
+        "parentObject": "16 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.0,
+        "distancePt": 9.1,
+        "iou": 0.0,
+        "kind": "writing-line",
+        "lineWidth": 0.4,
+        "rect": {
+          "heightPt": 0.0,
+          "widthPt": 67.6,
+          "xPt": 316.4,
+          "yPt": 152.56
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "AZ AST",
+      "group": "AZ AST",
+      "id": "p02-text-005",
+      "label": "Geschäftszeichen des Antragstellers/der Antragstellerin:",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 5,
+          "overlap": 0.99,
+          "rect": {
+            "heightPt": 4.49,
+            "widthPt": 119.42,
+            "xPt": 318.15,
+            "yPt": 175.16
+          },
+          "relation": "group-header",
+          "score": 0.69,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.49,
+                "widthPt": 119.42,
+                "xPt": 318.15,
+                "yPt": 175.16
+              },
+              "text": "Geschäftszeichen des Antragstellers/der Antragstellerin:"
+            }
+          ],
+          "text": "Geschäftszeichen des Antragstellers/der Antragstellerin:"
+        },
+        {
+          "distancePt": 15.93,
+          "lineIndex": 31,
+          "overlap": 0.91,
+          "rect": {
+            "heightPt": 3.9,
+            "widthPt": 65.73,
+            "xPt": 394.37,
+            "yPt": 159.65
+          },
+          "relation": "above",
+          "score": 0.61,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 3.9,
+                "widthPt": 65.73,
+                "xPt": 394.37,
+                "yPt": 159.65
+              },
+              "text": "Datum des Mahnbescheids"
+            }
+          ],
+          "text": "Datum des Mahnbescheids"
+        },
+        {
+          "distancePt": 15.66,
+          "lineIndex": 37,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.17,
+            "widthPt": 56.05,
+            "xPt": 371.83,
+            "yPt": 242.24
+          },
+          "relation": "below",
+          "score": 0.15,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.17,
+                "widthPt": 56.05,
+                "xPt": 371.83,
+                "yPt": 242.24
+              },
+              "text": "als Gesamtschuldner"
+            }
+          ],
+          "text": "als Gesamtschuldner"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 47.1,
+        "widthPt": 134.31,
+        "xPt": 319.87,
+        "yPt": 179.48
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "AZ AST",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "58 0 R",
+        "parentObject": "17 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "AntragstellerAntragstellerin gesetzl Vertr Prozessbevollm Bankverbindung1",
+      "group": "AntragstellerAntragstellerin gesetzl Vertr Prozessbevollm Bankverbindung1",
+      "id": "p02-text-006",
+      "label": "Antragsteller/Antragstellerin; gesetzl. Vertr.; Prozessbevollm.; Bankverbindung",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.39,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.9,
+            "widthPt": 195.51,
+            "xPt": 51.33,
+            "yPt": 173.99
+          },
+          "relation": "group-header",
+          "score": 0.69,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.9,
+                "widthPt": 195.51,
+                "xPt": 51.33,
+                "yPt": 173.99
+              },
+              "text": "Antragsteller/Antragstellerin; gesetzl. Vertr.; Prozessbevollm.; Bankverbindung"
+            }
+          ],
+          "text": "Antragsteller/Antragstellerin; gesetzl. Vertr.; Prozessbevollm.; Bankverbindung"
+        },
+        {
+          "distancePt": 12.82,
+          "lineIndex": 24,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 11.58,
+            "widthPt": 111.28,
+            "xPt": 176.25,
+            "yPt": 155.89
+          },
+          "relation": "group-header",
+          "score": 0.5,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 11.58,
+                "widthPt": 111.28,
+                "xPt": 176.25,
+                "yPt": 155.89
+              },
+              "text": "Mahnbescheid"
+            }
+          ],
+          "text": "Mahnbescheid"
+        },
+        {
+          "distancePt": 3.1,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.16,
+            "widthPt": 44.51,
+            "xPt": 51.33,
+            "yPt": 231.3
+          },
+          "relation": "below",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 44.51,
+                "xPt": 51.33,
+                "yPt": 231.3
+              },
+              "text": "macht gegen Sie"
+            }
+          ],
+          "text": "macht gegen Sie"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 47.92,
+        "widthPt": 268.92,
+        "xPt": 47.8,
+        "yPt": 180.28
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "AntragstellerAntragstellerin gesetzl Vertr Prozessbevollm Bankverbindung1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "49 0 R",
+        "parentObject": "15 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Gesamtschuldner",
+      "group": "Gesamtschuldner",
+      "id": "p02-text-007",
+      "label": "als Gesamtschuldner",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.55,
+          "lineIndex": 37,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.17,
+            "widthPt": 56.05,
+            "xPt": 371.83,
+            "yPt": 242.24
+          },
+          "relation": "right",
+          "score": 0.62,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.17,
+                "widthPt": 56.05,
+                "xPt": 371.83,
+                "yPt": 242.24
+              },
+              "text": "als Gesamtschuldner"
+            }
+          ],
+          "text": "als Gesamtschuldner"
+        },
+        {
+          "distancePt": 0.78,
+          "lineIndex": 6,
+          "overlap": 0.62,
+          "rect": {
+            "heightPt": 5.16,
+            "widthPt": 44.51,
+            "xPt": 51.33,
+            "yPt": 231.3
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 44.51,
+                "xPt": 51.33,
+                "yPt": 231.3
+              },
+              "text": "macht gegen Sie"
+            }
+          ],
+          "text": "macht gegen Sie"
+        },
+        {
+          "distancePt": 69.79,
+          "lineIndex": 24,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 11.58,
+            "widthPt": 111.28,
+            "xPt": 176.25,
+            "yPt": 155.89
+          },
+          "relation": "group-header",
+          "score": 0.41,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 11.58,
+                "widthPt": 111.28,
+                "xPt": 176.25,
+                "yPt": 155.89
+              },
+              "text": "Mahnbescheid"
+            }
+          ],
+          "text": "Mahnbescheid"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 10.41,
+        "widthPt": 300.05,
+        "xPt": 68.23,
+        "yPt": 237.25
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "Gesamtschuldner",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "109 0 R",
+        "parentObject": "33 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "macht gegen Sie1",
+      "group": "macht gegen Sie1",
+      "id": "p02-check-001",
+      "label": "und",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 36,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.05,
+            "widthPt": 10.0,
+            "xPt": 56.34,
+            "yPt": 242.34
+          },
+          "relation": "right",
+          "score": 0.81,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.05,
+                "widthPt": 10.0,
+                "xPt": 56.34,
+                "yPt": 242.34
+              },
+              "text": "und"
+            }
+          ],
+          "text": "und"
+        },
+        {
+          "distancePt": 2.05,
+          "lineIndex": 6,
+          "overlap": 0.39,
+          "rect": {
+            "heightPt": 5.16,
+            "widthPt": 44.51,
+            "xPt": 51.33,
+            "yPt": 231.3
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 44.51,
+                "xPt": 51.33,
+                "yPt": 231.3
+              },
+              "text": "macht gegen Sie"
+            }
+          ],
+          "text": "macht gegen Sie"
+        },
+        {
+          "distancePt": 3.41,
+          "lineIndex": 7,
+          "overlap": 0.39,
+          "rect": {
+            "heightPt": 5.07,
+            "widthPt": 214.8,
+            "xPt": 51.33,
+            "yPt": 251.47
+          },
+          "relation": "below",
+          "score": 0.12,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.07,
+                "widthPt": 214.8,
+                "xPt": 51.33,
+                "yPt": 251.47
+              },
+              "text": "folgenden Anspruch geltend (genaue Bezeichnung, insbes. mit Zeitangabe, brutto oder netto):"
+            }
+          ],
+          "text": "folgenden Anspruch geltend (genaue Bezeichnung, insbes. mit Zeitangabe, brutto oder netto):"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 9.54,
+        "widthPt": 10.35,
+        "xPt": 45.06,
+        "yPt": 238.52
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "macht gegen Sie1",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "61 0 R",
+        "parentObject": "18 0 R",
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.01,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 9.54,
+          "widthPt": 10.36,
+          "xPt": 45.06,
+          "yPt": 238.52
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Anspruch1",
+      "group": "Anspruch1",
+      "id": "p02-text-008",
+      "label": "folgenden Anspruch geltend (genaue Bezeichnung, insbes. mit Zeitangabe, brutto oder netto):",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.33,
+          "lineIndex": 7,
+          "overlap": 0.97,
+          "rect": {
+            "heightPt": 5.07,
+            "widthPt": 214.8,
+            "xPt": 51.33,
+            "yPt": 251.47
+          },
+          "relation": "group-header",
+          "score": 0.67,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.07,
+                "widthPt": 214.8,
+                "xPt": 51.33,
+                "yPt": 251.47
+              },
+              "text": "folgenden Anspruch geltend (genaue Bezeichnung, insbes. mit Zeitangabe, brutto oder netto):"
+            }
+          ],
+          "text": "folgenden Anspruch geltend (genaue Bezeichnung, insbes. mit Zeitangabe, brutto oder netto):"
+        },
+        {
+          "distancePt": 10.46,
+          "lineIndex": 37,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.17,
+            "widthPt": 56.05,
+            "xPt": 371.83,
+            "yPt": 242.24
+          },
+          "relation": "group-header",
+          "score": 0.53,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.17,
+                "widthPt": 56.05,
+                "xPt": 371.83,
+                "yPt": 242.24
+              },
+              "text": "als Gesamtschuldner"
+            }
+          ],
+          "text": "als Gesamtschuldner"
+        },
+        {
+          "distancePt": 0.58,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.16,
+            "widthPt": 398.37,
+            "xPt": 51.33,
+            "yPt": 299.09
+          },
+          "relation": "below",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 398.37,
+                "xPt": 51.33,
+                "yPt": 299.09
+              },
+              "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+            }
+          ],
+          "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 41.64,
+        "widthPt": 386.33,
+        "xPt": 57.77,
+        "yPt": 256.87
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "Anspruch1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "64 0 R",
+        "parentObject": "19 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 2.51,
+        "iou": 0.18,
+        "kind": "stroke-rect",
+        "lineWidth": 0.4,
+        "rect": {
+          "heightPt": 210.3,
+          "widthPt": 416.06,
+          "xPt": 45.27,
+          "yPt": 171.69
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Hauptforderung1",
+      "group": "Hauptforderung1",
+      "id": "p02-text-009",
+      "label": "EUR",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 1.23,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.65,
+            "widthPt": 12.83,
+            "xPt": 152.07,
+            "yPt": 317.62
+          },
+          "relation": "right",
+          "score": 0.78,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.65,
+                "widthPt": 12.83,
+                "xPt": 152.07,
+                "yPt": 317.62
+              },
+              "text": "EUR"
+            }
+          ],
+          "text": "EUR"
+        },
+        {
+          "distancePt": 3.82,
+          "lineIndex": 9,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.45,
+            "widthPt": 33.75,
+            "xPt": 51.33,
+            "yPt": 308.29
+          },
+          "relation": "left",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.45,
+                "widthPt": 33.75,
+                "xPt": 51.33,
+                "yPt": 308.29
+              },
+              "text": "Hauptforderung"
+            }
+          ],
+          "text": "Hauptforderung"
+        },
+        {
+          "distancePt": 6.12,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.16,
+            "widthPt": 398.37,
+            "xPt": 51.33,
+            "yPt": 299.09
+          },
+          "relation": "group-header",
+          "score": 0.59,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 398.37,
+                "xPt": 51.33,
+                "yPt": 299.09
+              },
+              "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+            }
+          ],
+          "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.06,
+        "widthPt": 61.94,
+        "xPt": 88.9,
+        "yPt": 310.37
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Hauptforderung1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "69 0 R",
+        "parentObject": "20 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Zinsen und Begründung1",
+      "group": "Zinsen und Begründung1",
+      "id": "p02-text-010",
+      "label": "Zinsen, Bezeichnung der Nebenforderung",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.12,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.45,
+            "widthPt": 88.96,
+            "xPt": 173.93,
+            "yPt": 308.29
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.45,
+                "widthPt": 88.96,
+                "xPt": 173.93,
+                "yPt": 308.29
+              },
+              "text": "Zinsen, Bezeichnung der Nebenforderung"
+            }
+          ],
+          "text": "Zinsen, Bezeichnung der Nebenforderung"
+        },
+        {
+          "distancePt": 8.6,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.16,
+            "widthPt": 398.37,
+            "xPt": 51.33,
+            "yPt": 299.09
+          },
+          "relation": "group-header",
+          "score": 0.55,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 398.37,
+                "xPt": 51.33,
+                "yPt": 299.09
+              },
+              "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+            }
+          ],
+          "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+        },
+        {
+          "distancePt": 8.63,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.65,
+            "widthPt": 12.83,
+            "xPt": 152.07,
+            "yPt": 317.62
+          },
+          "relation": "left",
+          "score": 0.46,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.65,
+                "widthPt": 12.83,
+                "xPt": 152.07,
+                "yPt": 317.62
+              },
+              "text": "EUR"
+            }
+          ],
+          "text": "EUR"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 47.65,
+        "widthPt": 270.02,
+        "xPt": 173.54,
+        "yPt": 312.85
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "Zinsen und Begründung1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "79 0 R",
+        "parentObject": "23 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Zinsen und Begründung1",
+      "group": "Zinsen und Begründung1",
+      "id": "p02-text-011",
+      "label": "Zinsen, Bezeichnung der Nebenforderung",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.12,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.45,
+            "widthPt": 88.96,
+            "xPt": 173.93,
+            "yPt": 308.29
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.45,
+                "widthPt": 88.96,
+                "xPt": 173.93,
+                "yPt": 308.29
+              },
+              "text": "Zinsen, Bezeichnung der Nebenforderung"
+            }
+          ],
+          "text": "Zinsen, Bezeichnung der Nebenforderung"
+        },
+        {
+          "distancePt": 8.6,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.16,
+            "widthPt": 398.37,
+            "xPt": 51.33,
+            "yPt": 299.09
+          },
+          "relation": "group-header",
+          "score": 0.55,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 398.37,
+                "xPt": 51.33,
+                "yPt": 299.09
+              },
+              "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+            }
+          ],
+          "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+        },
+        {
+          "distancePt": 8.9,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.65,
+            "widthPt": 12.83,
+            "xPt": 152.07,
+            "yPt": 317.62
+          },
+          "relation": "left",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.65,
+                "widthPt": 12.83,
+                "xPt": 152.07,
+                "yPt": 317.62
+              },
+              "text": "EUR"
+            }
+          ],
+          "text": "EUR"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 47.65,
+        "widthPt": 270.02,
+        "xPt": 173.81,
+        "yPt": 312.85
+      },
+      "source": {
+        "fieldFlags": 4096,
+        "fieldName": "Zinsen und Begründung1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "80 0 R",
+        "parentObject": "23 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Nebenforderung1",
+      "group": "Nebenforderung1",
+      "id": "p02-text-012",
+      "label": "EUR",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 1.77,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.65,
+            "widthPt": 12.83,
+            "xPt": 152.07,
+            "yPt": 336.91
+          },
+          "relation": "right",
+          "score": 0.74,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.65,
+                "widthPt": 12.83,
+                "xPt": 152.07,
+                "yPt": 336.91
+              },
+              "text": "EUR"
+            }
+          ],
+          "text": "EUR"
+        },
+        {
+          "distancePt": 2.22,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.45,
+            "widthPt": 34.81,
+            "xPt": 51.33,
+            "yPt": 327.8
+          },
+          "relation": "left",
+          "score": 0.74,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.45,
+                "widthPt": 34.81,
+                "xPt": 51.33,
+                "yPt": 327.8
+              },
+              "text": "Nebenforderung"
+            }
+          ],
+          "text": "Nebenforderung"
+        },
+        {
+          "distancePt": 25.57,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.16,
+            "widthPt": 398.37,
+            "xPt": 51.33,
+            "yPt": 299.09
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 398.37,
+                "xPt": 51.33,
+                "yPt": 299.09
+              },
+              "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+            }
+          ],
+          "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.06,
+        "widthPt": 61.94,
+        "xPt": 88.36,
+        "yPt": 329.82
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Nebenforderung1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "73 0 R",
+        "parentObject": "21 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Auslagen1",
+      "group": "Auslagen1",
+      "id": "p02-text-013",
+      "label": "EUR",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.32,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.65,
+            "widthPt": 12.83,
+            "xPt": 152.07,
+            "yPt": 355.64
+          },
+          "relation": "right",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.65,
+                "widthPt": 12.83,
+                "xPt": 152.07,
+                "yPt": 355.64
+              },
+              "text": "EUR"
+            }
+          ],
+          "text": "EUR"
+        },
+        {
+          "distancePt": 46.32,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.16,
+            "widthPt": 398.37,
+            "xPt": 51.33,
+            "yPt": 299.09
+          },
+          "relation": "group-header",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.16,
+                "widthPt": 398.37,
+                "xPt": 51.33,
+                "yPt": 299.09
+              },
+              "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+            }
+          ],
+          "text": "Die Antragstellerin/der Antragsteller erklärt, dass der Anspruch nicht von einer Gegenleistung abhängt oder die Gegenleistung bereits erbracht wurde."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.69,
+        "widthPt": 56.75,
+        "xPt": 93.0,
+        "yPt": 350.57
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Auslagen1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "77 0 R",
+        "parentObject": "22 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Gesamtbetrag1",
+      "group": "Gesamtbetrag1",
+      "id": "p02-text-014",
+      "label": "EUR",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.66,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.65,
+            "widthPt": 13.43,
+            "xPt": 151.48,
+            "yPt": 373.24
+          },
+          "relation": "right",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.65,
+                "widthPt": 13.43,
+                "xPt": 151.48,
+                "yPt": 373.24
+              },
+              "text": "EUR"
+            }
+          ],
+          "text": "EUR"
+        },
+        {
+          "distancePt": 11.33,
+          "lineIndex": 25,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.64,
+            "widthPt": 329.56,
+            "xPt": 45.07,
+            "yPt": 391.78
+          },
+          "relation": "below",
+          "score": 0.19,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.64,
+                "widthPt": 329.56,
+                "xPt": 45.07,
+                "yPt": 391.78
+              },
+              "text": "Das Gericht hat  n i c h t  geprüft, ob dem Antragsteller/der Antragstellerin der Anspruch zusteht."
+            }
+          ],
+          "text": "Das Gericht hat  n i c h t  geprüft, ob dem Antragsteller/der Antragstellerin der Anspruch zusteht."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 13.33,
+        "widthPt": 50.47,
+        "xPt": 98.35,
+        "yPt": 367.12
+      },
+      "source": {
+        "fieldFlags": 1,
+        "fieldName": "Gesamtbetrag1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "45 0 R",
+        "parentObject": "9 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    }
+  ],
+  "form": {
+    "containsPersonalData": false,
+    "corpusVersion": "fex-de-0.1-pilot-2026-12-03",
+    "family": "justiz",
+    "holdoutSealed": false,
+    "id": "justiz-mahnbescheid-nur",
+    "localPath": "justiz/justiz-mahnbescheid-nur.pdf",
+    "manifestSchemaVersion": "1.1.0",
+    "pageCount": 3,
+    "pageSize": {
+      "heightPt": 654.0,
+      "widthPt": 465.0
+    },
+    "rotation": 0,
+    "sha256": "e8d9bf4c51590c1204145254f00f030f8f49e13f6a833c4349984670b26515ee",
+    "split": "validation",
+    "title": "Antrag auf Erlass eines Mahnbescheids (Arbeitsgericht, RP-Nur-Mahnbescheid)"
+  },
+  "kind": "fex-de-field-ground-truth",
+  "metricsCompatibility": {
+    "excludedWidgetPolicy": "non-paper widgets are listed in excludedWidgets with a reason and are never scored",
+    "fieldCore": "id,type,pageIndex,rect,label,labelRequired,labelVerification map directly onto tools/metrics field GT fields",
+    "labelRequiredMeaning": "true for every accepted paper field; labelVerification=none marks a missing/unproven label instead of guessing, independent of the widget-geometry verification",
+    "rect": "tools/corpus/manifest.schema.json#/$defs/rect (xPt,yPt,widthPt,heightPt, display points, top-left)",
+    "typeExtension": "radio,choice are extra types; pushbutton widgets are excluded, never fields"
+  },
+  "pages": [
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        465.0,
+        654.0
+      ],
+      "heightPt": 654.0,
+      "index": 0,
+      "mediaBox": [
+        0.0,
+        0.0,
+        465.0,
+        654.0
+      ],
+      "rotation": 0,
+      "textRunCount": 73,
+      "vectorRectCount": 15,
+      "widthPt": 465.0,
+      "writingLineCount": 9
+    },
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        465.0,
+        643.0
+      ],
+      "heightPt": 643.0,
+      "index": 1,
+      "mediaBox": [
+        0.0,
+        0.0,
+        465.0,
+        643.0
+      ],
+      "rotation": 0,
+      "textRunCount": 39,
+      "vectorRectCount": 6,
+      "widthPt": 465.0,
+      "writingLineCount": 5
+    },
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        465.0,
+        584.0
+      ],
+      "heightPt": 584.0,
+      "index": 2,
+      "mediaBox": [
+        0.0,
+        0.0,
+        465.0,
+        584.0
+      ],
+      "rotation": 0,
+      "textRunCount": 77,
+      "vectorRectCount": 0,
+      "widthPt": 465.0,
+      "writingLineCount": 0
+    }
+  ],
+  "schemaVersion": "1.1.0",
+  "source": {
+    "coordinateSpace": "page-display-points-top-left",
+    "determinismScope": {
+      "byteIdenticalRuns": 2,
+      "host": "Linux x86_64",
+      "note": "Byte determinism is verified only on this host with these tool versions; sorted keys, fixed rounding and no timestamps remove run-to-run variance. Other hosts or tool versions are not claimed.",
+      "pythonVersion": "3.14.8",
+      "toolVersions": [
+        {
+          "name": "qpdf",
+          "version": "qpdf version 12.4.2"
+        },
+        {
+          "name": "mutool",
+          "version": "mutool version 1.28.5"
+        },
+        {
+          "name": "pdfinfo",
+          "version": "26.10.0"
+        }
+      ]
+    },
+    "evidence": [
+      "acroform-qpdf-json",
+      "acroform-widget-rect-qpdf-show-object",
+      "mupdf-stext-char-quads",
+      "mupdf-trace-rectangles",
+      "mupdf-trace-writing-lines",
+      "pdfinfo-page-geometry"
+    ],
+    "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
+    "extractorVersion": "1.2.0",
+    "generatedWithoutNetwork": true,
+    "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
+    "sourceBinding": {
+      "acroFormFieldCount": 48,
+      "bindingNote": "This GT is valid only for the exact source PDF edition above. Applying it to another sha256 requires a documented correspondence entry; filename, template lineage or family similarity is not sufficient.",
+      "correspondence": [],
+      "kind": "exact-source-pdf-sha256",
+      "paperFieldCount": 48,
+      "sourcePdfLocalPath": "justiz/justiz-mahnbescheid-nur.pdf",
+      "sourcePdfSha256": "e8d9bf4c51590c1204145254f00f030f8f49e13f6a833c4349984670b26515ee"
+    },
+    "tools": [
+      {
+        "name": "qpdf",
+        "version": "qpdf version 12.4.2"
+      },
+      {
+        "name": "mutool",
+        "version": "mutool version 1.28.5"
+      },
+      {
+        "name": "pdfinfo",
+        "version": "26.10.0"
+      }
+    ]
+  }
+}

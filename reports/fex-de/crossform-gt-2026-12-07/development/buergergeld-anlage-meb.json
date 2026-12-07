@@ -1,0 +1,4678 @@
+{
+  "counts": {
+    "byPage": [
+      {
+        "fields": 11,
+        "pageIndex": 0,
+        "widgets": 11
+      },
+      {
+        "fields": 11,
+        "pageIndex": 1,
+        "widgets": 11
+      },
+      {
+        "fields": 19,
+        "pageIndex": 2,
+        "widgets": 19
+      },
+      {
+        "fields": 0,
+        "pageIndex": 3,
+        "widgets": 0
+      }
+    ],
+    "excluded": {
+      "calculation-helper": 0,
+      "hidden": 0,
+      "out-of-page": 0,
+      "pushbutton": 0,
+      "screen-only": 0,
+      "zero-size": 0
+    },
+    "labelAmbiguous": 9,
+    "labelAssigned": 40,
+    "labelRequired": 41,
+    "labelVerification": {
+      "ambiguous": 9,
+      "none": 1,
+      "text-confirmed": 31
+    },
+    "paperFieldCount": 41,
+    "types": {
+      "checkbox": 8,
+      "radio": 6,
+      "text": 27
+    },
+    "verification": {
+      "unverified": 0,
+      "vector-only": 0,
+      "widget-rect+text-confirmed": 14,
+      "widget-rect+vector-confirmed": 27
+    },
+    "widgetCount": 41
+  },
+  "excludedWidgets": [],
+  "fields": [
+    {
+      "fieldName": "txtfAnlPersonVorname",
+      "group": "txtfAnlPersonVorname",
+      "id": "p01-text-001",
+      "label": "1 Vorname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 299.57
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 299.57
+              },
+              "text": "1 Vorname"
+            }
+          ],
+          "text": "1 Vorname"
+        },
+        {
+          "distancePt": 14.88,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.37,
+            "widthPt": 335.86,
+            "xPt": 57.0,
+            "yPt": 279.75
+          },
+          "relation": "group-header",
+          "score": 0.48,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.37,
+                "widthPt": 335.86,
+                "xPt": 57.0,
+                "yPt": 279.75
+              },
+              "text": "A. Persönliche Daten der antragstellenden Person"
+            }
+          ],
+          "text": "A. Persönliche Daten der antragstellenden Person"
+        },
+        {
+          "distancePt": 58.09,
+          "lineIndex": 38,
+          "overlap": 0.93,
+          "rect": {
+            "heightPt": 20.76,
+            "widthPt": 345.9,
+            "xPt": 75.0,
+            "yPt": 230.15
+          },
+          "relation": "above",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 311.25,
+                "xPt": 75.0,
+                "yPt": 230.15
+              },
+              "text": "Hinweise finden Sie online unter: www.arbeitsagentur.de/link/antragshinweise"
+            },
+            {
+              "rect": {
+                "heightPt": 8.76,
+                "widthPt": 345.9,
+                "xPt": 75.0,
+                "yPt": 242.15
+              },
+              "text": "Informationen zu wichtigen Themen und Fragen finden Sie unter: www.jobcenter.digital"
+            }
+          ],
+          "text": "Hinweise finden Sie online unter: www.arbeitsagentur.de/link/antragshinweise\nInformationen zu wichtigen Themen und Fragen finden Sie unter: www.jobcenter.digital"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 309.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfAnlPersonVorname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "470 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 309.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfAnlPersonNachname",
+      "group": "txtfAnlPersonNachname",
+      "id": "p01-text-002",
+      "label": "2 Nachname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 7,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 299.25
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 299.25
+              },
+              "text": "2 Nachname"
+            }
+          ],
+          "text": "2 Nachname"
+        },
+        {
+          "distancePt": 177.0,
+          "lineIndex": 3,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 34.13,
+            "widthPt": 99.65,
+            "xPt": 452.34,
+            "yPt": 97.88
+          },
+          "relation": "group-header",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 34.13,
+                "widthPt": 99.65,
+                "xPt": 452.34,
+                "yPt": 97.88
+              },
+              "text": "MEB"
+            }
+          ],
+          "text": "MEB"
+        },
+        {
+          "distancePt": 7.78,
+          "lineIndex": 9,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 218.48,
+            "xPt": 309.0,
+            "yPt": 334.78
+          },
+          "relation": "below",
+          "score": 0.23,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 218.48,
+                "xPt": 309.0,
+                "yPt": 334.78
+              },
+              "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+            }
+          ],
+          "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 309.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfAnlPersonNachname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "468 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 309.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "dateAnlPersonGebDatum",
+      "group": "dateAnlPersonGebDatum",
+      "id": "p01-text-003",
+      "label": "3 Geburtsdatum (TT.MM.JJJJ)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.3,
+            "xPt": 57.0,
+            "yPt": 334.78
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.3,
+                "xPt": 57.0,
+                "yPt": 334.78
+              },
+              "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+        },
+        {
+          "distancePt": 38.91,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 299.57
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 299.57
+              },
+              "text": "1 Vorname"
+            }
+          ],
+          "text": "1 Vorname"
+        },
+        {
+          "distancePt": 50.88,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.37,
+            "widthPt": 335.86,
+            "xPt": 57.0,
+            "yPt": 279.75
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.37,
+                "widthPt": 335.86,
+                "xPt": 57.0,
+                "yPt": 279.75
+              },
+              "text": "A. Persönliche Daten der antragstellenden Person"
+            }
+          ],
+          "text": "A. Persönliche Daten der antragstellenden Person"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 345.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateAnlPersonGebDatum",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "466 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 345.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfAnlBGNr",
+      "group": "txtfAnlBGNr",
+      "id": "p01-text-004",
+      "label": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 9,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 218.48,
+            "xPt": 309.0,
+            "yPt": 334.78
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 218.48,
+                "xPt": 309.0,
+                "yPt": 334.78
+              },
+              "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+            }
+          ],
+          "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+        },
+        {
+          "distancePt": 38.91,
+          "lineIndex": 7,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 299.25
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 299.25
+              },
+              "text": "2 Nachname"
+            }
+          ],
+          "text": "2 Nachname"
+        },
+        {
+          "distancePt": 213.0,
+          "lineIndex": 3,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 34.13,
+            "widthPt": 99.65,
+            "xPt": 452.34,
+            "yPt": 97.88
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 34.13,
+                "widthPt": 99.65,
+                "xPt": 452.34,
+                "yPt": 97.88
+              },
+              "text": "MEB"
+            }
+          ],
+          "text": "MEB"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 345.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfAnlBGNr",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "464 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 345.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfAnlBGVorname",
+      "group": "txtfAnlBGVorname",
+      "id": "p01-text-005",
+      "label": "5 Vorname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.49,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 392.6
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.49,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 392.6
+              },
+              "text": "5 Vorname"
+            }
+          ],
+          "text": "5 Vorname"
+        },
+        {
+          "distancePt": 14.88,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.52,
+            "widthPt": 463.42,
+            "xPt": 57.0,
+            "yPt": 372.6
+          },
+          "relation": "group-header",
+          "score": 0.48,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.52,
+                "widthPt": 463.42,
+                "xPt": 57.0,
+                "yPt": 372.6
+              },
+              "text": "B. Persönliche Daten der Person, für die diese Anlage ausgefüllt wird"
+            }
+          ],
+          "text": "B. Persönliche Daten der Person, für die diese Anlage ausgefüllt wird"
+        },
+        {
+          "distancePt": 95.91,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 299.57
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 299.57
+              },
+              "text": "1 Vorname"
+            }
+          ],
+          "text": "1 Vorname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 402.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfAnlBGVorname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "462 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 402.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfAnlBGNachname",
+      "group": "txtfAnlBGNachname",
+      "id": "p01-text-006",
+      "label": "6 Nachname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 392.25
+          },
+          "relation": "above",
+          "score": 0.92,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 392.25
+              },
+              "text": "6 Nachname"
+            }
+          ],
+          "text": "6 Nachname"
+        },
+        {
+          "distancePt": 14.88,
+          "lineIndex": 10,
+          "overlap": 0.87,
+          "rect": {
+            "heightPt": 14.52,
+            "widthPt": 463.42,
+            "xPt": 57.0,
+            "yPt": 372.6
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.52,
+                "widthPt": 463.42,
+                "xPt": 57.0,
+                "yPt": 372.6
+              },
+              "text": "B. Persönliche Daten der Person, für die diese Anlage ausgefüllt wird"
+            }
+          ],
+          "text": "B. Persönliche Daten der Person, für die diese Anlage ausgefüllt wird"
+        },
+        {
+          "distancePt": 95.91,
+          "lineIndex": 7,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 299.25
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 299.25
+              },
+              "text": "2 Nachname"
+            }
+          ],
+          "text": "2 Nachname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 402.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfAnlBGNachname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "460 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 402.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "dateAnlBGGebDatum",
+      "group": "dateAnlBGGebDatum",
+      "id": "p01-text-007",
+      "label": "7 Geburtsdatum (TT.MM.JJJJ)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.3,
+            "xPt": 57.0,
+            "yPt": 427.78
+          },
+          "relation": "above",
+          "score": 0.97,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.3,
+                "xPt": 57.0,
+                "yPt": 427.78
+              },
+              "text": "7 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "7 Geburtsdatum (TT.MM.JJJJ)"
+        },
+        {
+          "distancePt": 93.93,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.3,
+            "xPt": 57.0,
+            "yPt": 334.78
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.3,
+                "xPt": 57.0,
+                "yPt": 334.78
+              },
+              "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+        },
+        {
+          "distancePt": 131.91,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 299.57
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 299.57
+              },
+              "text": "1 Vorname"
+            }
+          ],
+          "text": "1 Vorname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 438.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateAnlBGGebDatum",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "458 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 438.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "chbxAnlBGMehrbedarfErstmalig",
+      "group": "chbxAnlBGMehrbedarfErstmalig",
+      "id": "p01-check-001",
+      "label": "Erstmalig",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 40.2,
+            "xPt": 75.0,
+            "yPt": 512.25
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 40.2,
+                "xPt": 75.0,
+                "yPt": 512.25
+              },
+              "text": "Erstmalig"
+            }
+          ],
+          "text": "Erstmalig"
+        },
+        {
+          "distancePt": 3.54,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 20.91,
+            "widthPt": 471.78,
+            "xPt": 57.0,
+            "yPt": 485.16
+          },
+          "relation": "group-header",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 471.78,
+                "xPt": 57.0,
+                "yPt": 485.16
+              },
+              "text": "8 Wird für die unter Abschnitt B angegebene Person erstmalig oder erneut ein Mehrbedarf für eine kostenaufwändige"
+            },
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 179.88,
+                "xPt": 57.0,
+                "yPt": 496.78
+              },
+              "text": "Ernährung beantragt? (Hinweis Mehrbedarfe)"
+            }
+          ],
+          "text": "8 Wird für die unter Abschnitt B angegebene Person erstmalig oder erneut ein Mehrbedarf für eine kostenaufwändige\nErnährung beantragt? (Hinweis Mehrbedarfe)"
+        },
+        {
+          "distancePt": 15.72,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 471.78,
+            "xPt": 57.0,
+            "yPt": 485.16
+          },
+          "relation": "group-header",
+          "score": 0.47,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 471.78,
+                "xPt": 57.0,
+                "yPt": 485.16
+              },
+              "text": "8 Wird für die unter Abschnitt B angegebene Person erstmalig oder erneut ein Mehrbedarf für eine kostenaufwändige"
+            }
+          ],
+          "text": "8 Wird für die unter Abschnitt B angegebene Person erstmalig oder erneut ein Mehrbedarf für eine kostenaufwändige"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 509.6
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "chbxAnlBGMehrbedarfErstmalig",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "456 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "chbxAnlBGMehrbedarfErneut",
+      "group": "chbxAnlBGMehrbedarfErneut",
+      "id": "p01-check-002",
+      "label": "Erneut",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.49,
+            "widthPt": 25.8,
+            "xPt": 75.0,
+            "yPt": 530.6
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.49,
+                "widthPt": 25.8,
+                "xPt": 75.0,
+                "yPt": 530.6
+              },
+              "text": "Erneut"
+            }
+          ],
+          "text": "Erneut"
+        },
+        {
+          "distancePt": 21.54,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 20.91,
+            "widthPt": 471.78,
+            "xPt": 57.0,
+            "yPt": 485.16
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 471.78,
+                "xPt": 57.0,
+                "yPt": 485.16
+              },
+              "text": "8 Wird für die unter Abschnitt B angegebene Person erstmalig oder erneut ein Mehrbedarf für eine kostenaufwändige"
+            },
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 179.88,
+                "xPt": 57.0,
+                "yPt": 496.78
+              },
+              "text": "Ernährung beantragt? (Hinweis Mehrbedarfe)"
+            }
+          ],
+          "text": "8 Wird für die unter Abschnitt B angegebene Person erstmalig oder erneut ein Mehrbedarf für eine kostenaufwändige\nErnährung beantragt? (Hinweis Mehrbedarfe)"
+        },
+        {
+          "distancePt": 33.72,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 471.78,
+            "xPt": 57.0,
+            "yPt": 485.16
+          },
+          "relation": "group-header",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 471.78,
+                "xPt": 57.0,
+                "yPt": 485.16
+              },
+              "text": "8 Wird für die unter Abschnitt B angegebene Person erstmalig oder erneut ein Mehrbedarf für eine kostenaufwändige"
+            }
+          ],
+          "text": "8 Wird für die unter Abschnitt B angegebene Person erstmalig oder erneut ein Mehrbedarf für eine kostenaufwändige"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 527.6
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "chbxAnlBGMehrbedarfErneut",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "454 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "dateAnlUnterschriftPerson",
+      "group": "dateAnlUnterschriftPerson",
+      "id": "p01-text-008",
+      "label": "9 Datum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.92,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 36.71,
+            "xPt": 57.0,
+            "yPt": 674.51
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 36.71,
+                "xPt": 57.0,
+                "yPt": 674.51
+              },
+              "text": "9 Datum"
+            }
+          ],
+          "text": "9 Datum"
+        },
+        {
+          "distancePt": 31.13,
+          "lineIndex": 27,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.62,
+            "widthPt": 178.87,
+            "xPt": 57.0,
+            "yPt": 644.25
+          },
+          "relation": "above",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.62,
+                "widthPt": 178.87,
+                "xPt": 57.0,
+                "yPt": 644.25
+              },
+              "text": "Ich bestätige, dass die Angaben richtig sind."
+            }
+          ],
+          "text": "Ich bestätige, dass die Angaben richtig sind."
+        },
+        {
+          "distancePt": 49.13,
+          "lineIndex": 26,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 20.71,
+            "widthPt": 378.21,
+            "xPt": 57.0,
+            "yPt": 614.16
+          },
+          "relation": "above",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 378.21,
+                "xPt": 57.0,
+                "yPt": 614.16
+              },
+              "text": "Näheres zum Datenschutz finden Sie im Internet unter: www.arbeitsagentur.de/datenerhebung"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 341.14,
+                "xPt": 57.0,
+                "yPt": 626.15
+              },
+              "text": "Falls Sie hierzu Fragen haben, melden Sie sich bei dem für Sie zuständigen Jobcenter."
+            }
+          ],
+          "text": "Näheres zum Datenschutz finden Sie im Internet unter: www.arbeitsagentur.de/datenerhebung\nFalls Sie hierzu Fragen haben, melden Sie sich bei dem für Sie zuständigen Jobcenter."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 57.0,
+        "yPt": 684.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateAnlUnterschriftPerson",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "452 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 57.5,
+          "yPt": 684.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "dateAnlUnterschriftBetreuer",
+      "group": "dateAnlUnterschriftBetreuer",
+      "id": "p01-text-009",
+      "label": "11 Datum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 31,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 41.77,
+            "xPt": 57.0,
+            "yPt": 731.57
+          },
+          "relation": "above",
+          "score": 0.92,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 41.77,
+                "xPt": 57.0,
+                "yPt": 731.57
+              },
+              "text": "11 Datum"
+            }
+          ],
+          "text": "11 Datum"
+        },
+        {
+          "distancePt": 59.92,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 36.71,
+            "xPt": 57.0,
+            "yPt": 674.51
+          },
+          "relation": "group-header",
+          "score": 0.24,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 36.71,
+                "xPt": 57.0,
+                "yPt": 674.51
+              },
+              "text": "9 Datum"
+            }
+          ],
+          "text": "9 Datum"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 57.0,
+        "yPt": 741.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateAnlUnterschriftBetreuer",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "450 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 57.5,
+          "yPt": 741.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfAeBPatVorname",
+      "group": "txtfAeBPatVorname",
+      "id": "p02-text-001",
+      "label": "1 Vorname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 446.57
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 446.57
+              },
+              "text": "1 Vorname"
+            }
+          ],
+          "text": "1 Vorname"
+        },
+        {
+          "distancePt": 15.5,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 11.5,
+            "widthPt": 201.98,
+            "xPt": 57.0,
+            "yPt": 429.0
+          },
+          "relation": "group-header",
+          "score": 0.47,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 11.5,
+                "widthPt": 201.98,
+                "xPt": 57.0,
+                "yPt": 429.0
+              },
+              "text": "Angaben zur Patientin/zum Patienten"
+            }
+          ],
+          "text": "Angaben zur Patientin/zum Patienten"
+        },
+        {
+          "distancePt": 96.94,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 33.29,
+            "widthPt": 473.68,
+            "xPt": 57.0,
+            "yPt": 325.77
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 473.68,
+                "xPt": 57.0,
+                "yPt": 325.77
+              },
+              "text": "relevanten medizinischen Unterlagen in Bezug auf die bescheinigte(n) Erkrankung(en) und die medizinisch notwendige"
+            },
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 455.69,
+                "xPt": 57.0,
+                "yPt": 337.78
+              },
+              "text": "Kostform (zum Beispiel Arztbriefe, Krankenhaus-Entlassungsberichte, Reha-Entlassungsberichte, Laborausdrucke,"
+            },
+            {
+              "rect": {
+                "heightPt": 9.93,
+                "widthPt": 163.99,
+                "xPt": 57.0,
+                "yPt": 349.13
+              },
+              "text": "sonstige Befundberichte und Ähnliches)."
+            }
+          ],
+          "text": "relevanten medizinischen Unterlagen in Bezug auf die bescheinigte(n) Erkrankung(en) und die medizinisch notwendige\nKostform (zum Beispiel Arztbriefe, Krankenhaus-Entlassungsberichte, Reha-Entlassungsberichte, Laborausdrucke,\nsonstige Befundberichte und Ähnliches)."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 456.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfAeBPatVorname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "374 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 456.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfAeBPatNachname",
+      "group": "txtfAeBPatNachname",
+      "id": "p02-text-002",
+      "label": "2 Nachname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 446.25
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 446.25
+              },
+              "text": "2 Nachname"
+            }
+          ],
+          "text": "2 Nachname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 456.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfAeBPatNachname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "372 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 456.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "dateAeBPatGebDatum",
+      "group": "dateAeBPatGebDatum",
+      "id": "p02-text-003",
+      "label": "3 Geburtsdatum (TT.MM.JJJJ)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.3,
+            "xPt": 57.0,
+            "yPt": 481.78
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.3,
+                "xPt": 57.0,
+                "yPt": 481.78
+              },
+              "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+        },
+        {
+          "distancePt": 85.14,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 64.92,
+            "xPt": 57.0,
+            "yPt": 398.23
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 64.92,
+                "xPt": 57.0,
+                "yPt": 398.23
+              },
+              "text": "Unterzeichnung."
+            }
+          ],
+          "text": "Unterzeichnung."
+        },
+        {
+          "distancePt": 132.94,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 33.29,
+            "widthPt": 473.68,
+            "xPt": 57.0,
+            "yPt": 325.77
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 473.68,
+                "xPt": 57.0,
+                "yPt": 325.77
+              },
+              "text": "relevanten medizinischen Unterlagen in Bezug auf die bescheinigte(n) Erkrankung(en) und die medizinisch notwendige"
+            },
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 455.69,
+                "xPt": 57.0,
+                "yPt": 337.78
+              },
+              "text": "Kostform (zum Beispiel Arztbriefe, Krankenhaus-Entlassungsberichte, Reha-Entlassungsberichte, Laborausdrucke,"
+            },
+            {
+              "rect": {
+                "heightPt": 9.93,
+                "widthPt": 163.99,
+                "xPt": 57.0,
+                "yPt": 349.13
+              },
+              "text": "sonstige Befundberichte und Ähnliches)."
+            }
+          ],
+          "text": "relevanten medizinischen Unterlagen in Bezug auf die bescheinigte(n) Erkrankung(en) und die medizinisch notwendige\nKostform (zum Beispiel Arztbriefe, Krankenhaus-Entlassungsberichte, Reha-Entlassungsberichte, Laborausdrucke,\nsonstige Befundberichte und Ähnliches)."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 492.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateAeBPatGebDatum",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "370 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 492.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfAeBArztAnrede",
+      "group": "txtfAeBArztAnrede",
+      "id": "p02-text-004",
+      "label": "4 Anrede/Titel",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.45,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.3,
+            "widthPt": 59.72,
+            "xPt": 57.0,
+            "yPt": 551.25
+          },
+          "relation": "group-header",
+          "score": 0.65,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.3,
+                "widthPt": 59.72,
+                "xPt": 57.0,
+                "yPt": 551.25
+              },
+              "text": "4 Anrede/Titel"
+            }
+          ],
+          "text": "4 Anrede/Titel"
+        },
+        {
+          "distancePt": 15.5,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 13.05,
+            "widthPt": 156.85,
+            "xPt": 57.0,
+            "yPt": 532.44
+          },
+          "relation": "group-header",
+          "score": 0.47,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 13.05,
+                "widthPt": 156.85,
+                "xPt": 57.0,
+                "yPt": 532.44
+              },
+              "text": "Angaben zur Ärztin/zum Arzt"
+            }
+          ],
+          "text": "Angaben zur Ärztin/zum Arzt"
+        },
+        {
+          "distancePt": 107.91,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 446.57
+          },
+          "relation": "group-header",
+          "score": 0.36,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 446.57
+              },
+              "text": "1 Vorname"
+            }
+          ],
+          "text": "1 Vorname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 57.0,
+        "yPt": 561.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfAeBArztAnrede",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "368 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 57.5,
+          "yPt": 561.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfAeBArztVorname",
+      "group": "txtfAeBArztVorname",
+      "id": "p02-text-005",
+      "label": "5 Vorname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.49,
+            "widthPt": 46.35,
+            "xPt": 141.0,
+            "yPt": 551.6
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.49,
+                "widthPt": 46.35,
+                "xPt": 141.0,
+                "yPt": 551.6
+              },
+              "text": "5 Vorname"
+            }
+          ],
+          "text": "5 Vorname"
+        },
+        {
+          "distancePt": 8.51,
+          "lineIndex": 24,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 64.57,
+            "xPt": 225.0,
+            "yPt": 587.51
+          },
+          "relation": "below",
+          "score": 0.22,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 64.57,
+                "xPt": 225.0,
+                "yPt": 587.51
+              },
+              "text": "8 Hausnummer"
+            }
+          ],
+          "text": "8 Hausnummer"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 159.0,
+        "xPt": 141.0,
+        "yPt": 561.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfAeBArztVorname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "366 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 158.0,
+          "xPt": 141.5,
+          "yPt": 561.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfAeBArztNachname",
+      "group": "txtfAeBArztNachname",
+      "id": "p02-text-006",
+      "label": "6 Nachname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 551.25
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 551.25
+              },
+              "text": "6 Nachname"
+            }
+          ],
+          "text": "6 Nachname"
+        },
+        {
+          "distancePt": 107.91,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 446.25
+          },
+          "relation": "group-header",
+          "score": 0.36,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 446.25
+              },
+              "text": "2 Nachname"
+            }
+          ],
+          "text": "2 Nachname"
+        },
+        {
+          "distancePt": 8.51,
+          "lineIndex": 26,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 27.58,
+            "xPt": 393.0,
+            "yPt": 587.51
+          },
+          "relation": "below",
+          "score": 0.22,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 27.58,
+                "xPt": 393.0,
+                "yPt": 587.51
+              },
+              "text": "10 Ort"
+            }
+          ],
+          "text": "10 Ort"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 561.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfAeBArztNachname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "364 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 561.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfAeBArztStr",
+      "group": "txtfAeBArztStr",
+      "id": "p02-text-007",
+      "label": "7 Straße",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 23,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.92,
+            "widthPt": 36.3,
+            "xPt": 57.0,
+            "yPt": 587.17
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.92,
+                "widthPt": 36.3,
+                "xPt": 57.0,
+                "yPt": 587.17
+              },
+              "text": "7 Straße"
+            }
+          ],
+          "text": "7 Straße"
+        },
+        {
+          "distancePt": 105.93,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.3,
+            "xPt": 57.0,
+            "yPt": 481.78
+          },
+          "relation": "group-header",
+          "score": 0.36,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.3,
+                "xPt": 57.0,
+                "yPt": 481.78
+              },
+              "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+        },
+        {
+          "distancePt": 143.91,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 446.57
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 446.57
+              },
+              "text": "1 Vorname"
+            }
+          ],
+          "text": "1 Vorname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 159.0,
+        "xPt": 57.0,
+        "yPt": 597.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfAeBArztStr",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "362 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 158.0,
+          "xPt": 57.5,
+          "yPt": 597.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfAeBArztHausNr",
+      "group": "txtfAeBArztHausNr",
+      "id": "p02-text-008",
+      "label": "8 Hausnummer",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 24,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 64.57,
+            "xPt": 225.0,
+            "yPt": 587.51
+          },
+          "relation": "above",
+          "score": 0.92,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 64.57,
+                "xPt": 225.0,
+                "yPt": 587.51
+              },
+              "text": "8 Hausnummer"
+            }
+          ],
+          "text": "8 Hausnummer"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 225.0,
+        "yPt": 597.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfAeBArztHausNr",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "360 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 225.5,
+          "yPt": 597.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfAeBArztPlz",
+      "group": "txtfAeBArztPlz",
+      "id": "p02-text-009",
+      "label": "9 Postleitzahl",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 25,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 57.05,
+            "xPt": 309.0,
+            "yPt": 587.25
+          },
+          "relation": "above",
+          "score": 0.92,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 57.05,
+                "xPt": 309.0,
+                "yPt": 587.25
+              },
+              "text": "9 Postleitzahl"
+            }
+          ],
+          "text": "9 Postleitzahl"
+        },
+        {
+          "distancePt": 143.91,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 446.25
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 446.25
+              },
+              "text": "2 Nachname"
+            }
+          ],
+          "text": "2 Nachname"
+        },
+        {
+          "distancePt": 38.91,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 551.25
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 551.25
+              },
+              "text": "6 Nachname"
+            }
+          ],
+          "text": "6 Nachname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 309.0,
+        "yPt": 597.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfAeBArztPlz",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "358 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 309.5,
+          "yPt": 597.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfAeBArztOrt",
+      "group": "txtfAeBArztOrt",
+      "id": "p02-text-010",
+      "label": "10 Ort",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 26,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 27.58,
+            "xPt": 393.0,
+            "yPt": 587.51
+          },
+          "relation": "above",
+          "score": 0.92,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 27.58,
+                "xPt": 393.0,
+                "yPt": 587.51
+              },
+              "text": "10 Ort"
+            }
+          ],
+          "text": "10 Ort"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 159.0,
+        "xPt": 393.0,
+        "yPt": 597.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfAeBArztOrt",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "356 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 158.0,
+          "xPt": 393.5,
+          "yPt": 597.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "dateAeBUnterschriftPatient",
+      "group": "dateAeBUnterschriftPatient",
+      "id": "p02-text-011",
+      "label": "11 Datum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 41.77,
+            "xPt": 57.0,
+            "yPt": 656.57
+          },
+          "relation": "above",
+          "score": 0.92,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 41.77,
+                "xPt": 57.0,
+                "yPt": 656.57
+              },
+              "text": "11 Datum"
+            }
+          ],
+          "text": "11 Datum"
+        },
+        {
+          "distancePt": 17.27,
+          "lineIndex": 27,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.86,
+            "widthPt": 215.37,
+            "xPt": 57.0,
+            "yPt": 638.88
+          },
+          "relation": "above",
+          "score": 0.65,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.86,
+                "widthPt": 215.37,
+                "xPt": 57.0,
+                "yPt": 638.88
+              },
+              "text": "Unterschrift der Patientin/des Patienten"
+            }
+          ],
+          "text": "Unterschrift der Patientin/des Patienten"
+        },
+        {
+          "distancePt": 71.91,
+          "lineIndex": 23,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.92,
+            "widthPt": 36.3,
+            "xPt": 57.0,
+            "yPt": 587.17
+          },
+          "relation": "group-header",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.92,
+                "widthPt": 36.3,
+                "xPt": 57.0,
+                "yPt": 587.17
+              },
+              "text": "7 Straße"
+            }
+          ],
+          "text": "7 Straße"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 57.0,
+        "yPt": 666.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateAeBUnterschriftPatient",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "354 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 57.5,
+          "yPt": 666.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "chbxAeBZoeliakie",
+      "group": "chbxAeBZoeliakie",
+      "id": "p03-check-001",
+      "label": "Zöliakie",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 31.22,
+            "xPt": 75.0,
+            "yPt": 125.25
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 31.22,
+                "xPt": 75.0,
+                "yPt": 125.25
+              },
+              "text": "Zöliakie"
+            }
+          ],
+          "text": "Zöliakie"
+        },
+        {
+          "distancePt": 5.51,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.93,
+            "widthPt": 220.4,
+            "xPt": 57.0,
+            "yPt": 110.16
+          },
+          "relation": "group-header",
+          "score": 0.6,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 220.4,
+                "xPt": 57.0,
+                "yPt": 110.16
+              },
+              "text": "13 Bitte kreuzen Sie das zutreffende Krankheitsbild an."
+            }
+          ],
+          "text": "13 Bitte kreuzen Sie das zutreffende Krankheitsbild an."
+        },
+        {
+          "distancePt": 20.05,
+          "lineIndex": 3,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.41,
+            "widthPt": 343.47,
+            "xPt": 57.0,
+            "yPt": 94.14
+          },
+          "relation": "group-header",
+          "score": 0.43,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.41,
+                "widthPt": 343.47,
+                "xPt": 57.0,
+                "yPt": 94.14
+              },
+              "text": "Dieser Abschnitt ist von der behandelnden Ärztin/dem behandelnden Arzt auszufüllen."
+            }
+          ],
+          "text": "Dieser Abschnitt ist von der behandelnden Ärztin/dem behandelnden Arzt auszufüllen."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 122.6
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "chbxAeBZoeliakie",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "296 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "chbxAeBMukoviszidose",
+      "group": "chbxAeBMukoviszidose",
+      "id": "p03-check-002",
+      "label": "Mukoviszidose",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 59.9,
+            "xPt": 75.0,
+            "yPt": 143.25
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 59.9,
+                "xPt": 75.0,
+                "yPt": 143.25
+              },
+              "text": "Mukoviszidose"
+            }
+          ],
+          "text": "Mukoviszidose"
+        },
+        {
+          "distancePt": 23.51,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.93,
+            "widthPt": 220.4,
+            "xPt": 57.0,
+            "yPt": 110.16
+          },
+          "relation": "group-header",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 220.4,
+                "xPt": 57.0,
+                "yPt": 110.16
+              },
+              "text": "13 Bitte kreuzen Sie das zutreffende Krankheitsbild an."
+            }
+          ],
+          "text": "13 Bitte kreuzen Sie das zutreffende Krankheitsbild an."
+        },
+        {
+          "distancePt": 38.05,
+          "lineIndex": 3,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.41,
+            "widthPt": 343.47,
+            "xPt": 57.0,
+            "yPt": 94.14
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.41,
+                "widthPt": 343.47,
+                "xPt": 57.0,
+                "yPt": 94.14
+              },
+              "text": "Dieser Abschnitt ist von der behandelnden Ärztin/dem behandelnden Arzt auszufüllen."
+            }
+          ],
+          "text": "Dieser Abschnitt ist von der behandelnden Ärztin/dem behandelnden Arzt auszufüllen."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 140.6
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "chbxAeBMukoviszidose",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "294 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "chbxAeBNiereninsuff",
+      "group": "chbxAeBNiereninsuff",
+      "id": "p03-check-003",
+      "label": "Terminale Niereninsuffizienz mit Dialysetherapie",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.76,
+            "widthPt": 192.86,
+            "xPt": 75.0,
+            "yPt": 161.16
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.76,
+                "widthPt": 192.86,
+                "xPt": 75.0,
+                "yPt": 161.16
+              },
+              "text": "Terminale Niereninsuffizienz mit Dialysetherapie"
+            }
+          ],
+          "text": "Terminale Niereninsuffizienz mit Dialysetherapie"
+        },
+        {
+          "distancePt": 41.51,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.93,
+            "widthPt": 220.4,
+            "xPt": 57.0,
+            "yPt": 110.16
+          },
+          "relation": "group-header",
+          "score": 0.3,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 220.4,
+                "xPt": 57.0,
+                "yPt": 110.16
+              },
+              "text": "13 Bitte kreuzen Sie das zutreffende Krankheitsbild an."
+            }
+          ],
+          "text": "13 Bitte kreuzen Sie das zutreffende Krankheitsbild an."
+        },
+        {
+          "distancePt": 56.05,
+          "lineIndex": 3,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.41,
+            "widthPt": 343.47,
+            "xPt": 57.0,
+            "yPt": 94.14
+          },
+          "relation": "group-header",
+          "score": 0.25,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.41,
+                "widthPt": 343.47,
+                "xPt": 57.0,
+                "yPt": 94.14
+              },
+              "text": "Dieser Abschnitt ist von der behandelnden Ärztin/dem behandelnden Arzt auszufüllen."
+            }
+          ],
+          "text": "Dieser Abschnitt ist von der behandelnden Ärztin/dem behandelnden Arzt auszufüllen."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 158.6
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "chbxAeBNiereninsuff",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "292 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "chbxAeBSchluckstoerung",
+      "group": "chbxAeBSchluckstoerung",
+      "id": "p03-check-004",
+      "label": "Schluckstörung, bei welcher aus ärztlicher Sicht der Einsatz sogenannter Andickungspulver empfohlen wird",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 427.02,
+            "xPt": 75.0,
+            "yPt": 179.16
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 427.02,
+                "xPt": 75.0,
+                "yPt": 179.16
+              },
+              "text": "Schluckstörung, bei welcher aus ärztlicher Sicht der Einsatz sogenannter Andickungspulver empfohlen wird"
+            }
+          ],
+          "text": "Schluckstörung, bei welcher aus ärztlicher Sicht der Einsatz sogenannter Andickungspulver empfohlen wird"
+        },
+        {
+          "distancePt": 59.51,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.93,
+            "widthPt": 220.4,
+            "xPt": 57.0,
+            "yPt": 110.16
+          },
+          "relation": "group-header",
+          "score": 0.24,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 220.4,
+                "xPt": 57.0,
+                "yPt": 110.16
+              },
+              "text": "13 Bitte kreuzen Sie das zutreffende Krankheitsbild an."
+            }
+          ],
+          "text": "13 Bitte kreuzen Sie das zutreffende Krankheitsbild an."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 176.6
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "chbxAeBSchluckstoerung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "290 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "txtfAeBErkrankungArt",
+      "group": "txtfAeBErkrankungArt",
+      "id": "p03-text-001",
+      "label": null,
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "none",
+      "labels": [],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 267.0,
+        "xPt": 285.0,
+        "yPt": 192.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfAeBErkrankungArt",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "286 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 266.0,
+          "xPt": 285.5,
+          "yPt": 192.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "chbxAeBSonstigeErkr",
+      "group": "chbxAeBSonstigeErkr",
+      "id": "p03-check-005",
+      "label": "Sonstige Erkrankung",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 82.3,
+            "xPt": 75.0,
+            "yPt": 197.25
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 82.3,
+                "xPt": 75.0,
+                "yPt": 197.25
+              },
+              "text": "Sonstige Erkrankung"
+            }
+          ],
+          "text": "Sonstige Erkrankung"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 194.6
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "chbxAeBSonstigeErkr",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "288 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "txtfAeBKostform",
+      "group": "txtfAeBKostform",
+      "id": "p03-text-002",
+      "label": "Erforderliche Kostform",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 11.14,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.93,
+            "widthPt": 90.86,
+            "xPt": 183.0,
+            "yPt": 221.16
+          },
+          "relation": "left",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 90.86,
+                "xPt": 183.0,
+                "yPt": 221.16
+              },
+              "text": "Erforderliche Kostform"
+            }
+          ],
+          "text": "Erforderliche Kostform"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 267.0,
+        "xPt": 285.0,
+        "yPt": 216.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfAeBKostform",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "284 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 266.0,
+          "xPt": 285.5,
+          "yPt": 216.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "chbxAeBMangelernaehrung",
+      "group": "chbxAeBMangelernaehrung",
+      "id": "p03-check-006",
+      "label": "Krankheitsassoziierte Mangelernährung",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 158.95,
+            "xPt": 75.0,
+            "yPt": 242.25
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 158.95,
+                "xPt": 75.0,
+                "yPt": 242.25
+              },
+              "text": "Krankheitsassoziierte Mangelernährung"
+            }
+          ],
+          "text": "Krankheitsassoziierte Mangelernährung"
+        },
+        {
+          "distancePt": 8.56,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 436.28,
+            "xPt": 57.0,
+            "yPt": 260.16
+          },
+          "relation": "below",
+          "score": 0.22,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 436.28,
+                "xPt": 57.0,
+                "yPt": 260.16
+              },
+              "text": "Im Falle einer krankheitsassoziierten Mangelernährung beantworten Sie bitte die folgenden Fragen 14 und 15"
+            }
+          ],
+          "text": "Im Falle einer krankheitsassoziierten Mangelernährung beantworten Sie bitte die folgenden Fragen 14 und 15"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 239.6
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "chbxAeBMangelernaehrung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "282 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnAeBKriterienErfuellt",
+      "group": "rbtnAeBKriterienErfuellt",
+      "id": "p03-radio-001",
+      "label": "Ja",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 24,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.49,
+            "widthPt": 9.86,
+            "xPt": 75.0,
+            "yPt": 314.6
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.49,
+                "widthPt": 9.86,
+                "xPt": 75.0,
+                "yPt": 314.6
+              },
+              "text": "Ja"
+            }
+          ],
+          "text": "Ja"
+        },
+        {
+          "distancePt": 3.53,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 20.91,
+            "widthPt": 357.09,
+            "xPt": 57.0,
+            "yPt": 287.16
+          },
+          "relation": "group-header",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 357.09,
+                "xPt": 57.0,
+                "yPt": 287.16
+              },
+              "text": "14 Sind bei erwachsenen Personen die Kriterien für die Diagnose einer Mangelernährung"
+            },
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 325.34,
+                "xPt": 57.0,
+                "yPt": 298.78
+              },
+              "text": "(mindestens jeweils ein Kriterium phänotypischer und ätiologischer Natur) erfüllt?"
+            }
+          ],
+          "text": "14 Sind bei erwachsenen Personen die Kriterien für die Diagnose einer Mangelernährung\n(mindestens jeweils ein Kriterium phänotypischer und ätiologischer Natur) erfüllt?"
+        },
+        {
+          "distancePt": 15.72,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 357.09,
+            "xPt": 57.0,
+            "yPt": 287.16
+          },
+          "relation": "group-header",
+          "score": 0.47,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 357.09,
+                "xPt": 57.0,
+                "yPt": 287.16
+              },
+              "text": "14 Sind bei erwachsenen Personen die Kriterien für die Diagnose einer Mangelernährung"
+            }
+          ],
+          "text": "14 Sind bei erwachsenen Personen die Kriterien für die Diagnose einer Mangelernährung"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 311.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnAeBKriterienErfuellt",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "280 0 R",
+        "parentObject": "278 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnAeBKriterienErfuellt",
+      "group": "rbtnAeBKriterienErfuellt",
+      "id": "p03-radio-002",
+      "label": "Nein",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 26,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 18.34,
+            "xPt": 75.0,
+            "yPt": 332.51
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 18.34,
+                "xPt": 75.0,
+                "yPt": 332.51
+              },
+              "text": "Nein"
+            }
+          ],
+          "text": "Nein"
+        },
+        {
+          "distancePt": 21.53,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 20.91,
+            "widthPt": 357.09,
+            "xPt": 57.0,
+            "yPt": 287.16
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 357.09,
+                "xPt": 57.0,
+                "yPt": 287.16
+              },
+              "text": "14 Sind bei erwachsenen Personen die Kriterien für die Diagnose einer Mangelernährung"
+            },
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 325.34,
+                "xPt": 57.0,
+                "yPt": 298.78
+              },
+              "text": "(mindestens jeweils ein Kriterium phänotypischer und ätiologischer Natur) erfüllt?"
+            }
+          ],
+          "text": "14 Sind bei erwachsenen Personen die Kriterien für die Diagnose einer Mangelernährung\n(mindestens jeweils ein Kriterium phänotypischer und ätiologischer Natur) erfüllt?"
+        },
+        {
+          "distancePt": 33.72,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 357.09,
+            "xPt": 57.0,
+            "yPt": 287.16
+          },
+          "relation": "group-header",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 357.09,
+                "xPt": 57.0,
+                "yPt": 287.16
+              },
+              "text": "14 Sind bei erwachsenen Personen die Kriterien für die Diagnose einer Mangelernährung"
+            }
+          ],
+          "text": "14 Sind bei erwachsenen Personen die Kriterien für die Diagnose einer Mangelernährung"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 329.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnAeBKriterienErfuellt",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "276 0 R",
+        "parentObject": "278 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnAeBErhoehterBedarf",
+      "group": "rbtnAeBErhoehterBedarf",
+      "id": "p03-radio-003",
+      "label": "Ja",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.49,
+            "widthPt": 9.86,
+            "xPt": 75.0,
+            "yPt": 377.6
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.49,
+                "widthPt": 9.86,
+                "xPt": 75.0,
+                "yPt": 377.6
+              },
+              "text": "Ja"
+            }
+          ],
+          "text": "Ja"
+        },
+        {
+          "distancePt": 3.53,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 38.56,
+            "widthPt": 461.11,
+            "xPt": 57.0,
+            "yPt": 332.51
+          },
+          "relation": "group-header",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 18.34,
+                "xPt": 75.0,
+                "yPt": 332.51
+              },
+              "text": "Nein"
+            },
+            {
+              "rect": {
+                "heightPt": 8.76,
+                "widthPt": 461.11,
+                "xPt": 57.0,
+                "yPt": 350.16
+              },
+              "text": "15 Liegt bei minderjährigen Personen ein erhöhter Ernährungsbedarf anhand des individuellen Entwicklungsstands"
+            },
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 245.58,
+                "xPt": 57.0,
+                "yPt": 361.78
+              },
+              "text": "(zum Beispiel Perzentilkurven Kromeyer-Hauschild 2001) vor?"
+            }
+          ],
+          "text": "Nein\n15 Liegt bei minderjährigen Personen ein erhöhter Ernährungsbedarf anhand des individuellen Entwicklungsstands\n(zum Beispiel Perzentilkurven Kromeyer-Hauschild 2001) vor?"
+        },
+        {
+          "distancePt": 15.68,
+          "lineIndex": 27,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 44.32,
+            "widthPt": 461.11,
+            "xPt": 57.0,
+            "yPt": 314.6
+          },
+          "relation": "group-header",
+          "score": 0.47,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.49,
+                "widthPt": 9.86,
+                "xPt": 75.0,
+                "yPt": 314.6
+              },
+              "text": "Ja"
+            },
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 18.34,
+                "xPt": 75.0,
+                "yPt": 332.51
+              },
+              "text": "Nein"
+            },
+            {
+              "rect": {
+                "heightPt": 8.76,
+                "widthPt": 461.11,
+                "xPt": 57.0,
+                "yPt": 350.16
+              },
+              "text": "15 Liegt bei minderjährigen Personen ein erhöhter Ernährungsbedarf anhand des individuellen Entwicklungsstands"
+            }
+          ],
+          "text": "Ja\nNein\n15 Liegt bei minderjährigen Personen ein erhöhter Ernährungsbedarf anhand des individuellen Entwicklungsstands"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 374.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnAeBErhoehterBedarf",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "274 0 R",
+        "parentObject": "272 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnAeBErhoehterBedarf",
+      "group": "rbtnAeBErhoehterBedarf",
+      "id": "p03-radio-004",
+      "label": "Nein",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 32,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 18.34,
+            "xPt": 75.0,
+            "yPt": 395.51
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 18.34,
+                "xPt": 75.0,
+                "yPt": 395.51
+              },
+              "text": "Nein"
+            }
+          ],
+          "text": "Nein"
+        },
+        {
+          "distancePt": 21.53,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 38.56,
+            "widthPt": 461.11,
+            "xPt": 57.0,
+            "yPt": 332.51
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 18.34,
+                "xPt": 75.0,
+                "yPt": 332.51
+              },
+              "text": "Nein"
+            },
+            {
+              "rect": {
+                "heightPt": 8.76,
+                "widthPt": 461.11,
+                "xPt": 57.0,
+                "yPt": 350.16
+              },
+              "text": "15 Liegt bei minderjährigen Personen ein erhöhter Ernährungsbedarf anhand des individuellen Entwicklungsstands"
+            },
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 245.58,
+                "xPt": 57.0,
+                "yPt": 361.78
+              },
+              "text": "(zum Beispiel Perzentilkurven Kromeyer-Hauschild 2001) vor?"
+            }
+          ],
+          "text": "Nein\n15 Liegt bei minderjährigen Personen ein erhöhter Ernährungsbedarf anhand des individuellen Entwicklungsstands\n(zum Beispiel Perzentilkurven Kromeyer-Hauschild 2001) vor?"
+        },
+        {
+          "distancePt": 33.68,
+          "lineIndex": 27,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 44.32,
+            "widthPt": 461.11,
+            "xPt": 57.0,
+            "yPt": 314.6
+          },
+          "relation": "group-header",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.49,
+                "widthPt": 9.86,
+                "xPt": 75.0,
+                "yPt": 314.6
+              },
+              "text": "Ja"
+            },
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 18.34,
+                "xPt": 75.0,
+                "yPt": 332.51
+              },
+              "text": "Nein"
+            },
+            {
+              "rect": {
+                "heightPt": 8.76,
+                "widthPt": 461.11,
+                "xPt": 57.0,
+                "yPt": 350.16
+              },
+              "text": "15 Liegt bei minderjährigen Personen ein erhöhter Ernährungsbedarf anhand des individuellen Entwicklungsstands"
+            }
+          ],
+          "text": "Ja\nNein\n15 Liegt bei minderjährigen Personen ein erhöhter Ernährungsbedarf anhand des individuellen Entwicklungsstands"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 392.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnAeBErhoehterBedarf",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "270 0 R",
+        "parentObject": "272 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "dateAeBVerordnungVon",
+      "group": "dateAeBVerordnungVon",
+      "id": "p03-text-003",
+      "label": "16 Die Krankenkost ist erforderlich und wird von mir für folgenden Zeitraum ärztlich verordnet.",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 4.12,
+          "lineIndex": 33,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 376.78,
+            "xPt": 57.0,
+            "yPt": 413.16
+          },
+          "relation": "group-header",
+          "score": 0.62,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 376.78,
+                "xPt": 57.0,
+                "yPt": 413.16
+              },
+              "text": "16 Die Krankenkost ist erforderlich und wird von mir für folgenden Zeitraum ärztlich verordnet."
+            }
+          ],
+          "text": "16 Die Krankenkost ist erforderlich und wird von mir für folgenden Zeitraum ärztlich verordnet."
+        },
+        {
+          "distancePt": 8.05,
+          "lineIndex": 34,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 75.95,
+            "xPt": 57.0,
+            "yPt": 430.78
+          },
+          "relation": "left",
+          "score": 0.47,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 75.95,
+                "xPt": 57.0,
+                "yPt": 430.78
+              },
+              "text": "vom (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "vom (TT.MM.JJJJ)"
+        },
+        {
+          "distancePt": 54.93,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 20.91,
+            "widthPt": 461.11,
+            "xPt": 57.0,
+            "yPt": 350.16
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.76,
+                "widthPt": 461.11,
+                "xPt": 57.0,
+                "yPt": 350.16
+              },
+              "text": "15 Liegt bei minderjährigen Personen ein erhöhter Ernährungsbedarf anhand des individuellen Entwicklungsstands"
+            },
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 245.58,
+                "xPt": 57.0,
+                "yPt": 361.78
+              },
+              "text": "(zum Beispiel Perzentilkurven Kromeyer-Hauschild 2001) vor?"
+            }
+          ],
+          "text": "15 Liegt bei minderjährigen Personen ein erhöhter Ernährungsbedarf anhand des individuellen Entwicklungsstands\n(zum Beispiel Perzentilkurven Kromeyer-Hauschild 2001) vor?"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 141.0,
+        "yPt": 426.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateAeBVerordnungVon",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "268 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 141.5,
+          "yPt": 426.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "dateAeBVerordnungBis",
+      "group": "dateAeBVerordnungBis",
+      "id": "p03-text-004",
+      "label": "16 Die Krankenkost ist erforderlich und wird von mir für folgenden Zeitraum ärztlich verordnet.",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 4.12,
+          "lineIndex": 33,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 376.78,
+            "xPt": 57.0,
+            "yPt": 413.16
+          },
+          "relation": "group-header",
+          "score": 0.62,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 376.78,
+                "xPt": 57.0,
+                "yPt": 413.16
+              },
+              "text": "16 Die Krankenkost ist erforderlich und wird von mir für folgenden Zeitraum ärztlich verordnet."
+            }
+          ],
+          "text": "16 Die Krankenkost ist erforderlich und wird von mir für folgenden Zeitraum ärztlich verordnet."
+        },
+        {
+          "distancePt": 13.48,
+          "lineIndex": 35,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 70.52,
+            "xPt": 225.0,
+            "yPt": 430.78
+          },
+          "relation": "left",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 70.52,
+                "xPt": 225.0,
+                "yPt": 430.78
+              },
+              "text": "bis (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "bis (TT.MM.JJJJ)"
+        },
+        {
+          "distancePt": 8.25,
+          "lineIndex": 36,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 414.84,
+            "xPt": 57.0,
+            "yPt": 452.25
+          },
+          "relation": "below",
+          "score": 0.22,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 414.84,
+                "xPt": 57.0,
+                "yPt": 452.25
+              },
+              "text": "17 Sollte der verordnete Zeitraum mehr als 12 Monate betragen, so geben Sie bitte eine Begründung an."
+            }
+          ],
+          "text": "17 Sollte der verordnete Zeitraum mehr als 12 Monate betragen, so geben Sie bitte eine Begründung an."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 309.0,
+        "yPt": 426.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateAeBVerordnungBis",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "266 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 309.5,
+          "yPt": 426.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfAeBGruendeVerordnung",
+      "group": "txtfAeBGruendeVerordnung",
+      "id": "p03-text-005",
+      "label": "vom (TT.MM.JJJJ)\n17 Sollte der verordnete Zeitraum mehr als 12 Monate betragen, so geben Sie bitte eine Begründung an.",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.12,
+          "lineIndex": 36,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 30.1,
+            "widthPt": 414.84,
+            "xPt": 57.0,
+            "yPt": 430.78
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 75.95,
+                "xPt": 57.0,
+                "yPt": 430.78
+              },
+              "text": "vom (TT.MM.JJJJ)"
+            },
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 414.84,
+                "xPt": 57.0,
+                "yPt": 452.25
+              },
+              "text": "17 Sollte der verordnete Zeitraum mehr als 12 Monate betragen, so geben Sie bitte eine Begründung an."
+            }
+          ],
+          "text": "vom (TT.MM.JJJJ)\n17 Sollte der verordnete Zeitraum mehr als 12 Monate betragen, so geben Sie bitte eine Begründung an."
+        },
+        {
+          "distancePt": 21.93,
+          "lineIndex": 35,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 70.52,
+            "xPt": 225.0,
+            "yPt": 430.78
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 70.52,
+                "xPt": 225.0,
+                "yPt": 430.78
+              },
+              "text": "bis (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "bis (TT.MM.JJJJ)"
+        },
+        {
+          "distancePt": 21.93,
+          "lineIndex": 34,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 75.95,
+            "xPt": 57.0,
+            "yPt": 430.78
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 75.95,
+                "xPt": 57.0,
+                "yPt": 430.78
+              },
+              "text": "vom (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "vom (TT.MM.JJJJ)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 48.0,
+        "widthPt": 495.0,
+        "xPt": 57.0,
+        "yPt": 462.0
+      },
+      "source": {
+        "fieldFlags": 8392704,
+        "fieldName": "txtfAeBGruendeVerordnung",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "264 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.98,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 47.0,
+          "widthPt": 494.0,
+          "xPt": 57.5,
+          "yPt": 462.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "rbtnAeBNachuntersuchung",
+      "group": "rbtnAeBNachuntersuchung",
+      "id": "p03-radio-005",
+      "label": "Ja",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 39,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.49,
+            "widthPt": 9.86,
+            "xPt": 75.0,
+            "yPt": 533.6
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.49,
+                "widthPt": 9.86,
+                "xPt": 75.0,
+                "yPt": 533.6
+              },
+              "text": "Ja"
+            }
+          ],
+          "text": "Ja"
+        },
+        {
+          "distancePt": 3.72,
+          "lineIndex": 37,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 174.86,
+            "xPt": 57.0,
+            "yPt": 518.16
+          },
+          "relation": "group-header",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 174.86,
+                "xPt": 57.0,
+                "yPt": 518.16
+              },
+              "text": "18 Ist eine Nachuntersuchung erforderlich?"
+            }
+          ],
+          "text": "18 Ist eine Nachuntersuchung erforderlich?"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 530.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnAeBNachuntersuchung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "262 0 R",
+        "parentObject": "260 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnAeBNachuntersuchung",
+      "group": "rbtnAeBNachuntersuchung",
+      "id": "p03-radio-006",
+      "label": "Nein",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 41,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 18.34,
+            "xPt": 75.0,
+            "yPt": 551.51
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 18.34,
+                "xPt": 75.0,
+                "yPt": 551.51
+              },
+              "text": "Nein"
+            }
+          ],
+          "text": "Nein"
+        },
+        {
+          "distancePt": 21.72,
+          "lineIndex": 37,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 174.86,
+            "xPt": 57.0,
+            "yPt": 518.16
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 174.86,
+                "xPt": 57.0,
+                "yPt": 518.16
+              },
+              "text": "18 Ist eine Nachuntersuchung erforderlich?"
+            }
+          ],
+          "text": "18 Ist eine Nachuntersuchung erforderlich?"
+        },
+        {
+          "distancePt": 8.56,
+          "lineIndex": 42,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 394.95,
+            "xPt": 57.0,
+            "yPt": 569.16
+          },
+          "relation": "below",
+          "score": 0.22,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 394.95,
+                "xPt": 57.0,
+                "yPt": 569.16
+              },
+              "text": "19 Bitte geben Sie die Gründe an, falls eine Nachuntersuchung aus Ihrer Sicht nicht erforderlich ist."
+            }
+          ],
+          "text": "19 Bitte geben Sie die Gründe an, falls eine Nachuntersuchung aus Ihrer Sicht nicht erforderlich ist."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 548.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnAeBNachuntersuchung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "258 0 R",
+        "parentObject": "260 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "txtfAeBGruendeNachuntersuchung",
+      "group": "txtfAeBGruendeNachuntersuchung",
+      "id": "p03-text-006",
+      "label": "19 Bitte geben Sie die Gründe an, falls eine Nachuntersuchung aus Ihrer Sicht nicht erforderlich ist.",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.12,
+          "lineIndex": 42,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 394.95,
+            "xPt": 57.0,
+            "yPt": 569.16
+          },
+          "relation": "above",
+          "score": 0.97,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 394.95,
+                "xPt": 57.0,
+                "yPt": 569.16
+              },
+              "text": "19 Bitte geben Sie die Gründe an, falls eine Nachuntersuchung aus Ihrer Sicht nicht erforderlich ist."
+            }
+          ],
+          "text": "19 Bitte geben Sie die Gründe an, falls eine Nachuntersuchung aus Ihrer Sicht nicht erforderlich ist."
+        },
+        {
+          "distancePt": 118.12,
+          "lineIndex": 36,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 30.1,
+            "widthPt": 414.84,
+            "xPt": 57.0,
+            "yPt": 430.78
+          },
+          "relation": "group-header",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 75.95,
+                "xPt": 57.0,
+                "yPt": 430.78
+              },
+              "text": "vom (TT.MM.JJJJ)"
+            },
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 414.84,
+                "xPt": 57.0,
+                "yPt": 452.25
+              },
+              "text": "17 Sollte der verordnete Zeitraum mehr als 12 Monate betragen, so geben Sie bitte eine Begründung an."
+            }
+          ],
+          "text": "vom (TT.MM.JJJJ)\n17 Sollte der verordnete Zeitraum mehr als 12 Monate betragen, so geben Sie bitte eine Begründung an."
+        },
+        {
+          "distancePt": 138.93,
+          "lineIndex": 35,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 70.52,
+            "xPt": 225.0,
+            "yPt": 430.78
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 70.52,
+                "xPt": 225.0,
+                "yPt": 430.78
+              },
+              "text": "bis (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "bis (TT.MM.JJJJ)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 48.0,
+        "widthPt": 495.0,
+        "xPt": 57.0,
+        "yPt": 579.0
+      },
+      "source": {
+        "fieldFlags": 8392704,
+        "fieldName": "txtfAeBGruendeNachuntersuchung",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "256 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.98,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 47.0,
+          "widthPt": 494.0,
+          "xPt": 57.5,
+          "yPt": 579.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "dateAeBUnterschriftArzt",
+      "group": "dateAeBUnterschriftArzt",
+      "id": "p03-text-007",
+      "label": "20 Datum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 44,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 41.77,
+            "xPt": 57.0,
+            "yPt": 668.51
+          },
+          "relation": "above",
+          "score": 0.92,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 41.77,
+                "xPt": 57.0,
+                "yPt": 668.51
+              },
+              "text": "20 Datum"
+            }
+          ],
+          "text": "20 Datum"
+        },
+        {
+          "distancePt": 17.27,
+          "lineIndex": 43,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 11.29,
+            "widthPt": 182.88,
+            "xPt": 57.0,
+            "yPt": 649.44
+          },
+          "relation": "above",
+          "score": 0.65,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 11.29,
+                "widthPt": 182.88,
+                "xPt": 57.0,
+                "yPt": 649.44
+              },
+              "text": "Unterschrift der Ärztin/des Arztes"
+            }
+          ],
+          "text": "Unterschrift der Ärztin/des Arztes"
+        },
+        {
+          "distancePt": 237.93,
+          "lineIndex": 34,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 75.95,
+            "xPt": 57.0,
+            "yPt": 430.78
+          },
+          "relation": "group-header",
+          "score": 0.25,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 75.95,
+                "xPt": 57.0,
+                "yPt": 430.78
+              },
+              "text": "vom (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "vom (TT.MM.JJJJ)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 57.0,
+        "yPt": 678.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateAeBUnterschriftArzt",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "254 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 57.5,
+          "yPt": 678.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    }
+  ],
+  "form": {
+    "containsPersonalData": false,
+    "corpusVersion": "fex-de-0.1-pilot-2026-12-03",
+    "family": "buergergeld",
+    "holdoutSealed": false,
+    "id": "buergergeld-anlage-meb",
+    "localPath": "buergergeld/buergergeld-anlage-meb.pdf",
+    "manifestSchemaVersion": "1.1.0",
+    "pageCount": 4,
+    "pageSize": {
+      "heightPt": 841.89,
+      "widthPt": 595.28
+    },
+    "rotation": 0,
+    "sha256": "99f63a4bc79ed28634455eb012ab831c6dcb5ebf957afd585ca3d730378c3937",
+    "split": "development",
+    "title": "Anlage MEB – Mehrbedarf"
+  },
+  "kind": "fex-de-field-ground-truth",
+  "metricsCompatibility": {
+    "excludedWidgetPolicy": "non-paper widgets are listed in excludedWidgets with a reason and are never scored",
+    "fieldCore": "id,type,pageIndex,rect,label,labelRequired,labelVerification map directly onto tools/metrics field GT fields",
+    "labelRequiredMeaning": "true for every accepted paper field; labelVerification=none marks a missing/unproven label instead of guessing, independent of the widget-geometry verification",
+    "rect": "tools/corpus/manifest.schema.json#/$defs/rect (xPt,yPt,widthPt,heightPt, display points, top-left)",
+    "typeExtension": "radio,choice are extra types; pushbutton widgets are excluded, never fields"
+  },
+  "pages": [
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 0,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 37,
+      "vectorRectCount": 10,
+      "widthPt": 595.28,
+      "writingLineCount": 4
+    },
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 1,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 31,
+      "vectorRectCount": 12,
+      "widthPt": 595.28,
+      "writingLineCount": 1
+    },
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 2,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 34,
+      "vectorRectCount": 7,
+      "widthPt": 595.28,
+      "writingLineCount": 0
+    },
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 3,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 51,
+      "vectorRectCount": 0,
+      "widthPt": 595.28,
+      "writingLineCount": 1
+    }
+  ],
+  "schemaVersion": "1.1.0",
+  "source": {
+    "coordinateSpace": "page-display-points-top-left",
+    "determinismScope": {
+      "byteIdenticalRuns": 2,
+      "host": "Linux x86_64",
+      "note": "Byte determinism is verified only on this host with these tool versions; sorted keys, fixed rounding and no timestamps remove run-to-run variance. Other hosts or tool versions are not claimed.",
+      "pythonVersion": "3.14.8",
+      "toolVersions": [
+        {
+          "name": "qpdf",
+          "version": "qpdf version 12.4.2"
+        },
+        {
+          "name": "mutool",
+          "version": "mutool version 1.28.5"
+        },
+        {
+          "name": "pdfinfo",
+          "version": "26.10.0"
+        }
+      ]
+    },
+    "evidence": [
+      "acroform-qpdf-json",
+      "acroform-widget-rect-qpdf-show-object",
+      "mupdf-stext-char-quads",
+      "mupdf-trace-rectangles",
+      "mupdf-trace-writing-lines",
+      "pdfinfo-page-geometry"
+    ],
+    "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
+    "extractorVersion": "1.2.0",
+    "generatedWithoutNetwork": true,
+    "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
+    "sourceBinding": {
+      "acroFormFieldCount": 41,
+      "bindingNote": "This GT is valid only for the exact source PDF edition above. Applying it to another sha256 requires a documented correspondence entry; filename, template lineage or family similarity is not sufficient.",
+      "correspondence": [],
+      "kind": "exact-source-pdf-sha256",
+      "paperFieldCount": 41,
+      "sourcePdfLocalPath": "buergergeld/buergergeld-anlage-meb.pdf",
+      "sourcePdfSha256": "99f63a4bc79ed28634455eb012ab831c6dcb5ebf957afd585ca3d730378c3937"
+    },
+    "tools": [
+      {
+        "name": "qpdf",
+        "version": "qpdf version 12.4.2"
+      },
+      {
+        "name": "mutool",
+        "version": "mutool version 1.28.5"
+      },
+      {
+        "name": "pdfinfo",
+        "version": "26.10.0"
+      }
+    ]
+  }
+}

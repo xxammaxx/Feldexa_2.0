@@ -1,0 +1,281 @@
+{
+  "metricsSchemaVersion": 1,
+  "suiteId": "fex-de-corpus-gt-justiz-mahnbescheid-nur",
+  "gt": {
+    "schemaVersion": 1,
+    "suiteId": "fex-de-corpus-gt-justiz-mahnbescheid-nur",
+    "document": {
+      "family": "justiz",
+      "split": "validation",
+      "sourceSha256": "e8d9bf4c51590c1204145254f00f030f8f49e13f6a833c4349984670b26515ee",
+      "note": "converted from FEX-DE corpus GT 1.1.0; no product predictions"
+    },
+    "provenance": {
+      "kind": "vector",
+      "note": "AcroForm widgets + vector/text verification"
+    },
+    "pageCount": 3,
+    "fieldCount": 48,
+    "labelRequiredCount": 48,
+    "verification": {
+      "verified": 48,
+      "unverified": 0
+    },
+    "adaptedFrom": null
+  },
+  "predictions": {
+    "count": 56,
+    "labeled": 29,
+    "pages": 3
+  },
+  "matching": {
+    "iouThreshold": 0.5,
+    "gtFields": 48,
+    "predictions": 56,
+    "matchedPairs": 11,
+    "unmatchedGt": 37,
+    "unmatchedPredictions": 45,
+    "duplicateAssociations": {
+      "gtFieldsWithMultiplePredictions": 0,
+      "predictionsMatchingMultipleFields": 4,
+      "gtMultiplicity": [],
+      "predictionMultiplicity": [
+        {
+          "predictionId": "s_p0_0001",
+          "gtIds": [
+            "p01-text-007",
+            "p01-text-008",
+            "p01-text-009"
+          ]
+        },
+        {
+          "predictionId": "s_p0_0002",
+          "gtIds": [
+            "p01-text-010",
+            "p01-text-011",
+            "p01-text-012"
+          ]
+        },
+        {
+          "predictionId": "s_p0_0011",
+          "gtIds": [
+            "p01-check-001",
+            "p01-check-002"
+          ]
+        },
+        {
+          "predictionId": "s_p1_0012",
+          "gtIds": [
+            "p02-text-010",
+            "p02-text-011"
+          ]
+        }
+      ]
+    }
+  },
+  "labels": {
+    "accuracy": {
+      "value": 0.45454545454545453,
+      "numerator": 5,
+      "denominator": 11
+    },
+    "coverage": {
+      "value": 0.9090909090909091,
+      "numerator": 10,
+      "denominator": 11
+    },
+    "endToEndRecall": {
+      "value": 0.10416666666666667,
+      "numerator": 5,
+      "denominator": 48
+    },
+    "precision": {
+      "value": 0.1724137931034483,
+      "numerator": 5,
+      "denominator": 29
+    },
+    "f1": 0.12987012987012989,
+    "exactMatch": {
+      "value": 0.5,
+      "numerator": 5,
+      "denominator": 10
+    },
+    "normalizedMatch": {
+      "value": 0.5,
+      "numerator": 5,
+      "denominator": 10
+    },
+    "ambiguousClaims": {
+      "count": 0,
+      "groups": []
+    }
+  },
+  "detection": {
+    "iouThreshold": 0.5,
+    "typeAgnostic": {
+      "tp": 11,
+      "fp": 45,
+      "fn": 37,
+      "precision": {
+        "value": 0.19642857142857142,
+        "numerator": 11,
+        "denominator": 56
+      },
+      "recall": {
+        "value": 0.22916666666666666,
+        "numerator": 11,
+        "denominator": 48
+      },
+      "f1": 0.21153846153846154
+    },
+    "sameType": {
+      "tp": 7,
+      "fp": 49,
+      "fn": 41,
+      "precision": {
+        "value": 0.125,
+        "numerator": 7,
+        "denominator": 56
+      },
+      "recall": {
+        "value": 0.14583333333333334,
+        "numerator": 7,
+        "denominator": 48
+      },
+      "f1": 0.1346153846153846
+    }
+  },
+  "geometry": {
+    "matchedPairs": 11,
+    "iou": {
+      "samples": 11,
+      "mean": 0.7634022312555694,
+      "median": 0.6570679983244794
+    },
+    "dx": {
+      "samples": 11,
+      "mean": 7.840454545454555,
+      "median": 0.6825000000000045
+    },
+    "dy": {
+      "samples": 11,
+      "mean": 0.7340909090909041,
+      "median": 0.17250000000001364
+    },
+    "cornerDistance": {
+      "samples": 11,
+      "mean": 18.292272951799347,
+      "median": 1.681323883134954
+    },
+    "widthDeviation": {
+      "samples": 11,
+      "mean": 19.58363636363637,
+      "median": 2.170000000000016
+    },
+    "heightDeviation": {
+      "samples": 11,
+      "mean": 2.3263636363636238,
+      "median": 1.914999999999992
+    }
+  },
+  "types": {
+    "matchedPairs": 11,
+    "correct": 7,
+    "accuracy": {
+      "value": 0.6363636363636364,
+      "numerator": 7,
+      "denominator": 11
+    },
+    "confusionMatrix": [
+      {
+        "gtType": "text",
+        "predictedType": "text",
+        "count": 3
+      },
+      {
+        "gtType": "text",
+        "predictedType": "number",
+        "count": 1
+      },
+      {
+        "gtType": "text",
+        "predictedType": "multiline",
+        "count": 3
+      },
+      {
+        "gtType": "checkbox",
+        "predictedType": "checkbox",
+        "count": 4
+      }
+    ]
+  },
+  "counts": {
+    "gtFields": 48,
+    "gtLabelRequired": 48,
+    "gtMissing": {
+      "count": 37,
+      "rate": {
+        "value": 0.7708333333333334,
+        "numerator": 37,
+        "denominator": 48
+      }
+    },
+    "gtMissingLabelRequired": {
+      "count": 37,
+      "rate": {
+        "value": 0.7708333333333334,
+        "numerator": 37,
+        "denominator": 48
+      }
+    },
+    "falsePredictions": {
+      "count": 45,
+      "rate": {
+        "value": 0.8035714285714286,
+        "numerator": 45,
+        "denominator": 56
+      }
+    },
+    "ambiguousLabelClaims": {
+      "count": 0,
+      "rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 10
+      }
+    },
+    "fullyCorrect": {
+      "count": 1,
+      "denominator": 48,
+      "rate": {
+        "value": 0.020833333333333332,
+        "numerator": 1,
+        "denominator": 48
+      }
+    }
+  },
+  "ocr": {
+    "status": "NOT_RUN",
+    "missingInput": "gt.textLines",
+    "lines": {
+      "gt": 0,
+      "ocr": 0
+    },
+    "cer": null,
+    "wer": null,
+    "pairing": null
+  },
+  "transition": {
+    "status": "NOT_RUN",
+    "missingInput": "--baseline",
+    "baselinePredictions": null,
+    "baselineMatched": null,
+    "unmatched": {
+      "count": null,
+      "denominator": null
+    },
+    "universe": null,
+    "fields": [],
+    "cells": {}
+  }
+}

@@ -1,0 +1,692 @@
+{
+  "metricsSchemaVersion": 1,
+  "suiteId": "fex-de-corpus-gt-justiz-pkh-erklaerung",
+  "gt": {
+    "schemaVersion": 1,
+    "suiteId": "fex-de-corpus-gt-justiz-pkh-erklaerung",
+    "document": {
+      "family": "justiz",
+      "split": "validation",
+      "sourceSha256": "685e67ba335229b3be3060fe0c41b8fb9e8307dd6c8b807e41289b7e972d57fe",
+      "note": "converted from FEX-DE corpus GT 1.1.0; no product predictions"
+    },
+    "provenance": {
+      "kind": "vector",
+      "note": "AcroForm widgets + vector/text verification"
+    },
+    "pageCount": 9,
+    "fieldCount": 286,
+    "labelRequiredCount": 286,
+    "verification": {
+      "verified": 286,
+      "unverified": 0
+    },
+    "adaptedFrom": null
+  },
+  "predictions": {
+    "count": 277,
+    "labeled": 252,
+    "pages": 4
+  },
+  "matching": {
+    "iouThreshold": 0.5,
+    "gtFields": 286,
+    "predictions": 277,
+    "matchedPairs": 237,
+    "unmatchedGt": 49,
+    "unmatchedPredictions": 40,
+    "duplicateAssociations": {
+      "gtFieldsWithMultiplePredictions": 0,
+      "predictionsMatchingMultipleFields": 0,
+      "gtMultiplicity": [],
+      "predictionMultiplicity": []
+    }
+  },
+  "labels": {
+    "accuracy": {
+      "value": 0.5274261603375527,
+      "numerator": 125,
+      "denominator": 237
+    },
+    "coverage": {
+      "value": 0.9324894514767933,
+      "numerator": 221,
+      "denominator": 237
+    },
+    "endToEndRecall": {
+      "value": 0.4370629370629371,
+      "numerator": 125,
+      "denominator": 286
+    },
+    "precision": {
+      "value": 0.49603174603174605,
+      "numerator": 125,
+      "denominator": 252
+    },
+    "f1": 0.4646840148698885,
+    "exactMatch": {
+      "value": 0.5294117647058824,
+      "numerator": 117,
+      "denominator": 221
+    },
+    "normalizedMatch": {
+      "value": 0.5656108597285068,
+      "numerator": 125,
+      "denominator": 221
+    },
+    "ambiguousClaims": {
+      "count": 52,
+      "groups": [
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g100",
+          "label": "ja",
+          "fieldIds": [
+            "p02-check-022",
+            "p02-check-024"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g100",
+          "label": "mtl eur brutto",
+          "fieldIds": [
+            "p02-text-022",
+            "p02-text-024"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g100",
+          "label": "nein",
+          "fieldIds": [
+            "p02-check-021",
+            "p02-check-023"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g113",
+          "label": "eur brutto",
+          "fieldIds": [
+            "p02-text-029",
+            "p02-text-030"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g116",
+          "label": "ja",
+          "fieldIds": [
+            "p02-check-028",
+            "p02-check-030"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g116",
+          "label": "mtl eur brutto",
+          "fieldIds": [
+            "p02-text-032",
+            "p02-text-034"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g116",
+          "label": "nein",
+          "fieldIds": [
+            "p02-check-027",
+            "p02-check-029"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g124",
+          "label": "ja",
+          "fieldIds": [
+            "p02-check-032",
+            "p02-check-034"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g124",
+          "label": "mtl eur brutto",
+          "fieldIds": [
+            "p02-text-036",
+            "p02-text-038"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g124",
+          "label": "nein",
+          "fieldIds": [
+            "p02-check-031",
+            "p02-check-033"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g132",
+          "label": "ja",
+          "fieldIds": [
+            "p02-check-036",
+            "p02-check-038"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g132",
+          "label": "mtl eur brutto",
+          "fieldIds": [
+            "p02-text-040",
+            "p02-text-042"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g132",
+          "label": "nein",
+          "fieldIds": [
+            "p02-check-035",
+            "p02-check-037"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g140",
+          "label": "ja",
+          "fieldIds": [
+            "p02-check-040",
+            "p02-check-042"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g140",
+          "label": "mtl eur brutto",
+          "fieldIds": [
+            "p02-text-044",
+            "p02-text-046"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g140",
+          "label": "nein",
+          "fieldIds": [
+            "p02-check-039",
+            "p02-check-041"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g148",
+          "label": "ja",
+          "fieldIds": [
+            "p02-check-044",
+            "p02-check-046"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g148",
+          "label": "mtl eur brutto",
+          "fieldIds": [
+            "p02-text-048",
+            "p02-text-050"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g148",
+          "label": "nein",
+          "fieldIds": [
+            "p02-check-043",
+            "p02-check-045"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g156",
+          "label": "ja",
+          "fieldIds": [
+            "p02-check-048",
+            "p02-check-050"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g156",
+          "label": "nein",
+          "fieldIds": [
+            "p02-check-047",
+            "p02-check-049"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g60",
+          "label": "mtl eur brutto",
+          "fieldIds": [
+            "p02-text-002",
+            "p02-text-004"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g60",
+          "label": "nein",
+          "fieldIds": [
+            "p02-check-001",
+            "p02-check-003"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g68",
+          "label": "ja",
+          "fieldIds": [
+            "p02-check-006",
+            "p02-check-008"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g68",
+          "label": "mtl eur brutto",
+          "fieldIds": [
+            "p02-text-006",
+            "p02-text-008"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g68",
+          "label": "nein",
+          "fieldIds": [
+            "p02-check-005",
+            "p02-check-007"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g76",
+          "label": "ja",
+          "fieldIds": [
+            "p02-check-010",
+            "p02-check-012"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g76",
+          "label": "mtl eur brutto",
+          "fieldIds": [
+            "p02-text-010",
+            "p02-text-012"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g76",
+          "label": "nein",
+          "fieldIds": [
+            "p02-check-009",
+            "p02-check-011"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g84",
+          "label": "ja",
+          "fieldIds": [
+            "p02-check-014",
+            "p02-check-016"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g84",
+          "label": "mtl eur brutto",
+          "fieldIds": [
+            "p02-text-014",
+            "p02-text-016"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g84",
+          "label": "nein",
+          "fieldIds": [
+            "p02-check-013",
+            "p02-check-015"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g92",
+          "label": "ja",
+          "fieldIds": [
+            "p02-check-018",
+            "p02-check-020"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g92",
+          "label": "mtl eur brutto",
+          "fieldIds": [
+            "p02-text-018",
+            "p02-text-020"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g92",
+          "label": "nein",
+          "fieldIds": [
+            "p02-check-017",
+            "p02-check-019"
+          ]
+        },
+        {
+          "pageIndex": 2,
+          "rowGroup": "auto:p2:g172",
+          "label": "eur mt",
+          "fieldIds": [
+            "p03-text-003",
+            "p03-text-006"
+          ]
+        },
+        {
+          "pageIndex": 2,
+          "rowGroup": "auto:p2:g178",
+          "label": "eur mt",
+          "fieldIds": [
+            "p03-text-008",
+            "p03-text-011"
+          ]
+        },
+        {
+          "pageIndex": 2,
+          "rowGroup": "auto:p2:g178",
+          "label": "steuern solidaritaetszuschlag",
+          "fieldIds": [
+            "p03-text-007",
+            "p03-text-010"
+          ]
+        },
+        {
+          "pageIndex": 2,
+          "rowGroup": "auto:p2:g184",
+          "label": "eur mtl",
+          "fieldIds": [
+            "p03-text-014",
+            "p03-text-015",
+            "p03-text-018"
+          ]
+        },
+        {
+          "pageIndex": 2,
+          "rowGroup": "auto:p2:g184",
+          "label": "sozialversicherungsbeitraege",
+          "fieldIds": [
+            "p03-text-013",
+            "p03-text-016"
+          ]
+        },
+        {
+          "pageIndex": 2,
+          "rowGroup": "auto:p2:g190",
+          "label": "eur mtl km",
+          "fieldIds": [
+            "p03-text-021",
+            "p03-text-024"
+          ]
+        },
+        {
+          "pageIndex": 2,
+          "rowGroup": "auto:p2:g190",
+          "label": "fahrt zur arbeit kosten fuer oeffentliche verkehrsmittel oder einfache entfernung bei kfz nutzung",
+          "fieldIds": [
+            "p03-text-020",
+            "p03-text-023"
+          ]
+        },
+        {
+          "pageIndex": 2,
+          "rowGroup": "auto:p2:g190",
+          "label": "sonstige versicherungen",
+          "fieldIds": [
+            "p03-text-019",
+            "p03-text-022"
+          ]
+        },
+        {
+          "pageIndex": 2,
+          "rowGroup": "auto:p2:g196",
+          "label": "eur mtl",
+          "fieldIds": [
+            "p03-text-027",
+            "p03-text-029",
+            "p03-text-030"
+          ]
+        },
+        {
+          "pageIndex": 2,
+          "rowGroup": "auto:p2:g196",
+          "label": "fahrt zur arbeit kosten fuer oeffentliche verkehrsmittel oder einfache entfernung bei kfz nutzung",
+          "fieldIds": [
+            "p03-text-025",
+            "p03-text-028"
+          ]
+        },
+        {
+          "pageIndex": 3,
+          "rowGroup": "auto:p3:g239",
+          "label": "4 nutzen sie den raum als mieter oder in einem aehnlichen nutzungsverhaeltnis wenn ja bitte die nachfolgenden angaben in eur pro monat ergaenzen",
+          "fieldIds": [
+            "p04-text-006",
+            "p04-text-007",
+            "p04-text-008"
+          ]
+        },
+        {
+          "pageIndex": 3,
+          "rowGroup": "auto:p3:g247",
+          "label": "5 nutzen sie den raum als eigentuemer miteigentuemer oder erbbauberechtigter wenn ja bitee nachfolgenden angaben eur pro monat ergaenzen",
+          "fieldIds": [
+            "p04-text-012",
+            "p04-text-013",
+            "p04-text-014"
+          ]
+        },
+        {
+          "pageIndex": 3,
+          "rowGroup": "auto:p3:g261",
+          "label": "restschuld in eur",
+          "fieldIds": [
+            "p04-text-027",
+            "p04-text-028"
+          ]
+        }
+      ]
+    }
+  },
+  "detection": {
+    "iouThreshold": 0.5,
+    "typeAgnostic": {
+      "tp": 237,
+      "fp": 40,
+      "fn": 49,
+      "precision": {
+        "value": 0.855595667870036,
+        "numerator": 237,
+        "denominator": 277
+      },
+      "recall": {
+        "value": 0.8286713286713286,
+        "numerator": 237,
+        "denominator": 286
+      },
+      "f1": 0.841918294849023
+    },
+    "sameType": {
+      "tp": 190,
+      "fp": 87,
+      "fn": 96,
+      "precision": {
+        "value": 0.6859205776173285,
+        "numerator": 190,
+        "denominator": 277
+      },
+      "recall": {
+        "value": 0.6643356643356644,
+        "numerator": 190,
+        "denominator": 286
+      },
+      "f1": 0.674955595026643
+    }
+  },
+  "geometry": {
+    "matchedPairs": 237,
+    "iou": {
+      "samples": 237,
+      "mean": 0.8355608038707155,
+      "median": 0.8366826679424322
+    },
+    "dx": {
+      "samples": 237,
+      "mean": 0.22948312236285842,
+      "median": 0.11249999999995453
+    },
+    "dy": {
+      "samples": 237,
+      "mean": 0.5583755274261607,
+      "median": 0.11999999999989086
+    },
+    "cornerDistance": {
+      "samples": 237,
+      "mean": 3.025144593851528,
+      "median": 3.0070126371533674
+    },
+    "widthDeviation": {
+      "samples": 237,
+      "mean": 3.2195147679324947,
+      "median": 3.82000000000005
+    },
+    "heightDeviation": {
+      "samples": 237,
+      "mean": 3.171983122362862,
+      "median": 3.115000000000009
+    }
+  },
+  "types": {
+    "matchedPairs": 237,
+    "correct": 190,
+    "accuracy": {
+      "value": 0.8016877637130801,
+      "numerator": 190,
+      "denominator": 237
+    },
+    "confusionMatrix": [
+      {
+        "gtType": "text",
+        "predictedType": "text",
+        "count": 106
+      },
+      {
+        "gtType": "text",
+        "predictedType": "number",
+        "count": 9
+      },
+      {
+        "gtType": "text",
+        "predictedType": "date",
+        "count": 8
+      },
+      {
+        "gtType": "text",
+        "predictedType": "multiline",
+        "count": 30
+      },
+      {
+        "gtType": "checkbox",
+        "predictedType": "checkbox",
+        "count": 84
+      }
+    ]
+  },
+  "counts": {
+    "gtFields": 286,
+    "gtLabelRequired": 286,
+    "gtMissing": {
+      "count": 49,
+      "rate": {
+        "value": 0.17132867132867133,
+        "numerator": 49,
+        "denominator": 286
+      }
+    },
+    "gtMissingLabelRequired": {
+      "count": 49,
+      "rate": {
+        "value": 0.17132867132867133,
+        "numerator": 49,
+        "denominator": 286
+      }
+    },
+    "falsePredictions": {
+      "count": 40,
+      "rate": {
+        "value": 0.1444043321299639,
+        "numerator": 40,
+        "denominator": 277
+      }
+    },
+    "ambiguousLabelClaims": {
+      "count": 52,
+      "rate": {
+        "value": 0.23529411764705882,
+        "numerator": 52,
+        "denominator": 221
+      }
+    },
+    "fullyCorrect": {
+      "count": 109,
+      "denominator": 286,
+      "rate": {
+        "value": 0.3811188811188811,
+        "numerator": 109,
+        "denominator": 286
+      }
+    }
+  },
+  "ocr": {
+    "status": "NOT_RUN",
+    "missingInput": "gt.textLines",
+    "lines": {
+      "gt": 0,
+      "ocr": 0
+    },
+    "cer": null,
+    "wer": null,
+    "pairing": null
+  },
+  "transition": {
+    "status": "NOT_RUN",
+    "missingInput": "--baseline",
+    "baselinePredictions": null,
+    "baselineMatched": null,
+    "unmatched": {
+      "count": null,
+      "denominator": null
+    },
+    "universe": null,
+    "fields": [],
+    "cells": {}
+  }
+}
