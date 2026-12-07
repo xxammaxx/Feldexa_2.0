@@ -20,6 +20,9 @@
     "radio": 33,
     "text": 154
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 188,
    "labelAmbiguous": 43,
    "labelVerification": {
@@ -34,8 +37,8 @@
     "widget-rect+vector-confirmed": 214
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -97,6 +100,9 @@
     "multiline": 15,
     "text": 17
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 55,
    "labelAmbiguous": 13,
    "labelVerification": {
@@ -111,8 +117,8 @@
     "widget-rect+vector-confirmed": 50
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -171,6 +177,9 @@
     "radio": 20,
     "text": 36
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 87,
    "labelAmbiguous": 14,
    "labelVerification": {
@@ -185,8 +194,8 @@
     "widget-rect+vector-confirmed": 86
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0
    ],
@@ -243,6 +252,9 @@
     "radio": 18,
     "text": 72
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 127,
    "labelAmbiguous": 20,
    "labelVerification": {
@@ -257,8 +269,8 @@
     "widget-rect+vector-confirmed": 119
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -319,6 +331,9 @@
     "radio": 6,
     "text": 35
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 50,
    "labelAmbiguous": 5,
    "labelVerification": {
@@ -333,8 +348,8 @@
     "widget-rect+vector-confirmed": 46
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0
    ],
@@ -390,6 +405,9 @@
     "radio": 2,
     "text": 16
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 21,
    "labelAmbiguous": 4,
    "labelVerification": {
@@ -404,8 +422,8 @@
     "widget-rect+vector-confirmed": 19
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0
    ],
@@ -462,6 +480,9 @@
     "radio": 14,
     "text": 35
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 67,
    "labelAmbiguous": 15,
    "labelVerification": {
@@ -476,8 +497,8 @@
     "widget-rect+vector-confirmed": 62
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0
    ],
@@ -533,6 +554,9 @@
     "multiline": 13,
     "text": 63
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 83,
    "labelAmbiguous": 10,
    "labelVerification": {
@@ -547,8 +571,8 @@
     "widget-rect+vector-confirmed": 77
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -607,6 +631,9 @@
     "radio": 16,
     "text": 19
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 51,
    "labelAmbiguous": 4,
    "labelVerification": {
@@ -621,8 +648,8 @@
     "widget-rect+vector-confirmed": 49
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0
    ],
@@ -679,6 +706,9 @@
     "radio": 12,
     "text": 18
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 42,
    "labelAmbiguous": 5,
    "labelVerification": {
@@ -693,8 +723,8 @@
     "widget-rect+vector-confirmed": 36
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0
    ],
@@ -750,6 +780,9 @@
     "radio": 4,
     "text": 18
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 25,
    "labelAmbiguous": 5,
    "labelVerification": {
@@ -764,8 +797,8 @@
     "widget-rect+vector-confirmed": 18
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0
    ],
@@ -821,6 +854,9 @@
     "radio": 18,
     "text": 27
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 77,
    "labelAmbiguous": 29,
    "labelVerification": {
@@ -835,8 +871,8 @@
     "widget-rect+vector-confirmed": 27
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -893,6 +929,9 @@
     "radio": 8,
     "text": 18
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 26,
    "labelAmbiguous": 8,
    "labelVerification": {
@@ -907,8 +946,8 @@
     "widget-rect+vector-confirmed": 18
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0
    ],
@@ -964,6 +1003,9 @@
     "radio": 6,
     "text": 36
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 75,
    "labelAmbiguous": 25,
    "labelVerification": {
@@ -978,8 +1020,8 @@
     "widget-rect+vector-confirmed": 36
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0
@@ -1036,6 +1078,9 @@
     "radio": 38,
     "text": 33
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 82,
    "labelAmbiguous": 42,
    "labelVerification": {
@@ -1050,8 +1095,8 @@
     "widget-rect+vector-confirmed": 33
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -1110,6 +1155,9 @@
     "radio": 6,
     "text": 27
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 40,
    "labelAmbiguous": 9,
    "labelVerification": {
@@ -1124,8 +1172,8 @@
     "widget-rect+vector-confirmed": 27
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -1182,6 +1230,9 @@
     "checkbox": 3,
     "text": 30
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 33,
    "labelAmbiguous": 1,
    "labelVerification": {
@@ -1196,8 +1247,8 @@
     "widget-rect+vector-confirmed": 30
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0
@@ -1253,6 +1304,9 @@
     "radio": 10,
     "text": 9
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 19,
    "labelAmbiguous": 9,
    "labelVerification": {
@@ -1267,8 +1321,8 @@
     "widget-rect+vector-confirmed": 9
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0
    ],
@@ -1324,6 +1378,9 @@
     "radio": 20,
     "text": 110
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 166,
    "labelAmbiguous": 38,
    "labelVerification": {
@@ -1338,8 +1395,8 @@
     "widget-rect+vector-confirmed": 110
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -1400,6 +1457,9 @@
     "radio": 6,
     "text": 31
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 44,
    "labelAmbiguous": 10,
    "labelVerification": {
@@ -1414,8 +1474,8 @@
     "widget-rect+vector-confirmed": 31
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0
@@ -1472,6 +1532,9 @@
     "radio": 6,
     "text": 28
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 44,
    "labelAmbiguous": 11,
    "labelVerification": {
@@ -1486,8 +1549,8 @@
     "widget-rect+vector-confirmed": 28
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0
@@ -1544,6 +1607,9 @@
     "radio": 24,
     "text": 44
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 78,
    "labelAmbiguous": 28,
    "labelVerification": {
@@ -1558,8 +1624,8 @@
     "widget-rect+vector-confirmed": 44
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -1616,6 +1682,9 @@
     "radio": 10,
     "text": 10
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 20,
    "labelAmbiguous": 10,
    "labelVerification": {
@@ -1630,8 +1699,8 @@
     "widget-rect+vector-confirmed": 10
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0
    ],
@@ -1686,6 +1755,9 @@
     "radio": 32,
     "text": 180
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 211,
    "labelAmbiguous": 104,
    "labelVerification": {
@@ -1700,8 +1772,8 @@
     "widget-rect+vector-confirmed": 180
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -1761,6 +1833,9 @@
     "radio": 58,
     "text": 47
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 132,
    "labelAmbiguous": 67,
    "labelVerification": {
@@ -1775,8 +1850,8 @@
     "widget-rect+vector-confirmed": 47
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -1837,6 +1912,9 @@
     "radio": 62,
     "text": 54
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 146,
    "labelAmbiguous": 71,
    "labelVerification": {
@@ -1851,8 +1929,8 @@
     "widget-rect+vector-confirmed": 54
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -1914,6 +1992,9 @@
     "multiline": 4,
     "text": 78
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 120,
    "labelAmbiguous": 47,
    "labelVerification": {
@@ -1928,8 +2009,8 @@
     "widget-rect+vector-confirmed": 42
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -1992,6 +2073,14 @@
     "checkbox": 12,
     "text": 20
    },
+   "signatureFields": 0,
+   "excludedByReason": {
+    "calculation-helper": 5,
+    "hidden": 8
+   },
+   "excludedByType": {
+    "text": 13
+   },
    "labelAssigned": 27,
    "labelAmbiguous": 13,
    "labelVerification": {
@@ -2006,8 +2095,8 @@
     "widget-rect+vector-confirmed": 20
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0
@@ -2063,6 +2152,9 @@
     "checkbox": 5,
     "text": 43
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 48,
    "labelAmbiguous": 11,
    "labelVerification": {
@@ -2077,8 +2169,8 @@
     "widget-rect+vector-confirmed": 21
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0
@@ -2135,6 +2227,9 @@
     "signature": 2,
     "text": 200
    },
+   "signatureFields": 2,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 286,
    "labelAmbiguous": 106,
    "labelVerification": {
@@ -2149,8 +2244,8 @@
     "widget-rect+vector-confirmed": 284
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -2212,6 +2307,9 @@
     "checkbox": 156,
     "text": 194
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 318,
    "labelAmbiguous": 74,
    "labelVerification": {
@@ -2226,8 +2324,8 @@
     "widget-rect+vector-confirmed": 340
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -2288,6 +2386,9 @@
     "multiline": 148,
     "text": 130
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 495,
    "labelAmbiguous": 206,
    "labelVerification": {
@@ -2302,8 +2403,8 @@
     "widget-rect+vector-confirmed": 478
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -2379,6 +2480,9 @@
     "multiline": 116,
     "text": 92
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 380,
    "labelAmbiguous": 160,
    "labelVerification": {
@@ -2393,8 +2497,8 @@
     "widget-rect+vector-confirmed": 369
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -2466,6 +2570,9 @@
     "multiline": 31,
     "text": 63
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 156,
    "labelAmbiguous": 76,
    "labelVerification": {
@@ -2480,8 +2587,8 @@
     "widget-rect+vector-confirmed": 88
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -2542,6 +2649,13 @@
     "radio": 14,
     "text": 181
    },
+   "signatureFields": 0,
+   "excludedByReason": {
+    "pushbutton": 2
+   },
+   "excludedByType": {
+    "pushbutton": 2
+   },
    "labelAssigned": 371,
    "labelAmbiguous": 94,
    "labelVerification": {
@@ -2556,8 +2670,8 @@
     "widget-rect+vector-confirmed": 215
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -2618,6 +2732,15 @@
     "checkbox": 27,
     "text": 106
    },
+   "signatureFields": 0,
+   "excludedByReason": {
+    "calculation-helper": 5,
+    "pushbutton": 1
+   },
+   "excludedByType": {
+    "pushbutton": 1,
+    "text": 5
+   },
    "labelAssigned": 109,
    "labelAmbiguous": 47,
    "labelVerification": {
@@ -2632,8 +2755,8 @@
     "widget-rect+vector-confirmed": 19
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0
    ],
@@ -2688,6 +2811,9 @@
     "checkbox": 145,
     "text": 332
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 442,
    "labelAmbiguous": 132,
    "labelVerification": {
@@ -2702,8 +2828,8 @@
     "widget-rect+vector-confirmed": 183
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -2770,6 +2896,9 @@
     "checkbox": 139,
     "text": 295
    },
+   "signatureFields": 0,
+   "excludedByReason": {},
+   "excludedByType": {},
    "labelAssigned": 433,
    "labelAmbiguous": 137,
    "labelVerification": {
@@ -2784,8 +2913,8 @@
     "widget-rect+vector-confirmed": 177
    },
    "coordinateSpace": "page-display-points-top-left",
-   "rotations": [
-    0,
+   "formRotation": 0,
+   "pageRotations": [
     0,
     0,
     0,
@@ -2868,6 +2997,16 @@
   "fields": 5349,
   "widgets": 5370,
   "excludedWidgets": 21,
+  "excludedByReason": {
+   "calculation-helper": 10,
+   "hidden": 8,
+   "pushbutton": 3
+  },
+  "excludedByType": {
+   "pushbutton": 3,
+   "text": 18
+  },
+  "signatureFields": 2,
   "labelAssigned": 5174,
   "labelAmbiguous": 1703,
   "types": {

@@ -67,6 +67,16 @@
    "fields": 5349,
    "widgets": 5370,
    "excludedWidgets": 21,
+   "excludedByReason": {
+    "calculation-helper": 10,
+    "hidden": 8,
+    "pushbutton": 3
+   },
+   "excludedByType": {
+    "pushbutton": 3,
+    "text": 18
+   },
+   "signatureFields": 2,
    "labelAssigned": 5174,
    "labelAmbiguous": 1703,
    "types": {
@@ -88,6 +98,8 @@
     "unverified": 65
    }
   },
+  "excludedWidgetsNote": "3 pushbuttons, 8 hidden text widgets and 10 calculation-helper text widgets. All 10 calculation helpers carry the Print annotation flag; they are excluded for calculation actions without independent fill semantics, not for invisibility.",
+  "signatureNote": "2 GT signature fields in justiz-pkh-erklaerung are disclosed and unmatched; the current detector has only text and checkbox kinds.",
   "perForm": [
    {
     "id": "bafoeg-formblatt-1",
@@ -107,6 +119,9 @@
      "radio": 33,
      "text": 154
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 188,
     "labelAmbiguous": 43,
     "labelVerification": {
@@ -121,8 +136,8 @@
      "widget-rect+vector-confirmed": 214
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -184,6 +199,9 @@
      "multiline": 15,
      "text": 17
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 55,
     "labelAmbiguous": 13,
     "labelVerification": {
@@ -198,8 +216,8 @@
      "widget-rect+vector-confirmed": 50
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -258,6 +276,9 @@
      "radio": 20,
      "text": 36
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 87,
     "labelAmbiguous": 14,
     "labelVerification": {
@@ -272,8 +293,8 @@
      "widget-rect+vector-confirmed": 86
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0
     ],
@@ -330,6 +351,9 @@
      "radio": 18,
      "text": 72
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 127,
     "labelAmbiguous": 20,
     "labelVerification": {
@@ -344,8 +368,8 @@
      "widget-rect+vector-confirmed": 119
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -406,6 +430,9 @@
      "radio": 6,
      "text": 35
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 50,
     "labelAmbiguous": 5,
     "labelVerification": {
@@ -420,8 +447,8 @@
      "widget-rect+vector-confirmed": 46
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0
     ],
@@ -477,6 +504,9 @@
      "radio": 2,
      "text": 16
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 21,
     "labelAmbiguous": 4,
     "labelVerification": {
@@ -491,8 +521,8 @@
      "widget-rect+vector-confirmed": 19
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0
     ],
@@ -549,6 +579,9 @@
      "radio": 14,
      "text": 35
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 67,
     "labelAmbiguous": 15,
     "labelVerification": {
@@ -563,8 +596,8 @@
      "widget-rect+vector-confirmed": 62
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0
     ],
@@ -620,6 +653,9 @@
      "multiline": 13,
      "text": 63
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 83,
     "labelAmbiguous": 10,
     "labelVerification": {
@@ -634,8 +670,8 @@
      "widget-rect+vector-confirmed": 77
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -694,6 +730,9 @@
      "radio": 16,
      "text": 19
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 51,
     "labelAmbiguous": 4,
     "labelVerification": {
@@ -708,8 +747,8 @@
      "widget-rect+vector-confirmed": 49
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0
     ],
@@ -766,6 +805,9 @@
      "radio": 12,
      "text": 18
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 42,
     "labelAmbiguous": 5,
     "labelVerification": {
@@ -780,8 +822,8 @@
      "widget-rect+vector-confirmed": 36
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0
     ],
@@ -837,6 +879,9 @@
      "radio": 4,
      "text": 18
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 25,
     "labelAmbiguous": 5,
     "labelVerification": {
@@ -851,8 +896,8 @@
      "widget-rect+vector-confirmed": 18
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0
     ],
@@ -908,6 +953,9 @@
      "radio": 18,
      "text": 27
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 77,
     "labelAmbiguous": 29,
     "labelVerification": {
@@ -922,8 +970,8 @@
      "widget-rect+vector-confirmed": 27
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -980,6 +1028,9 @@
      "radio": 8,
      "text": 18
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 26,
     "labelAmbiguous": 8,
     "labelVerification": {
@@ -994,8 +1045,8 @@
      "widget-rect+vector-confirmed": 18
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0
     ],
@@ -1051,6 +1102,9 @@
      "radio": 6,
      "text": 36
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 75,
     "labelAmbiguous": 25,
     "labelVerification": {
@@ -1065,8 +1119,8 @@
      "widget-rect+vector-confirmed": 36
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0
@@ -1123,6 +1177,9 @@
      "radio": 38,
      "text": 33
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 82,
     "labelAmbiguous": 42,
     "labelVerification": {
@@ -1137,8 +1194,8 @@
      "widget-rect+vector-confirmed": 33
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -1197,6 +1254,9 @@
      "radio": 6,
      "text": 27
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 40,
     "labelAmbiguous": 9,
     "labelVerification": {
@@ -1211,8 +1271,8 @@
      "widget-rect+vector-confirmed": 27
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -1269,6 +1329,9 @@
      "checkbox": 3,
      "text": 30
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 33,
     "labelAmbiguous": 1,
     "labelVerification": {
@@ -1283,8 +1346,8 @@
      "widget-rect+vector-confirmed": 30
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0
@@ -1340,6 +1403,9 @@
      "radio": 10,
      "text": 9
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 19,
     "labelAmbiguous": 9,
     "labelVerification": {
@@ -1354,8 +1420,8 @@
      "widget-rect+vector-confirmed": 9
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0
     ],
@@ -1411,6 +1477,9 @@
      "radio": 20,
      "text": 110
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 166,
     "labelAmbiguous": 38,
     "labelVerification": {
@@ -1425,8 +1494,8 @@
      "widget-rect+vector-confirmed": 110
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -1487,6 +1556,9 @@
      "radio": 6,
      "text": 31
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 44,
     "labelAmbiguous": 10,
     "labelVerification": {
@@ -1501,8 +1573,8 @@
      "widget-rect+vector-confirmed": 31
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0
@@ -1559,6 +1631,9 @@
      "radio": 6,
      "text": 28
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 44,
     "labelAmbiguous": 11,
     "labelVerification": {
@@ -1573,8 +1648,8 @@
      "widget-rect+vector-confirmed": 28
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0
@@ -1631,6 +1706,9 @@
      "radio": 24,
      "text": 44
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 78,
     "labelAmbiguous": 28,
     "labelVerification": {
@@ -1645,8 +1723,8 @@
      "widget-rect+vector-confirmed": 44
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -1703,6 +1781,9 @@
      "radio": 10,
      "text": 10
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 20,
     "labelAmbiguous": 10,
     "labelVerification": {
@@ -1717,8 +1798,8 @@
      "widget-rect+vector-confirmed": 10
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0
     ],
@@ -1773,6 +1854,9 @@
      "radio": 32,
      "text": 180
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 211,
     "labelAmbiguous": 104,
     "labelVerification": {
@@ -1787,8 +1871,8 @@
      "widget-rect+vector-confirmed": 180
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -1848,6 +1932,9 @@
      "radio": 58,
      "text": 47
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 132,
     "labelAmbiguous": 67,
     "labelVerification": {
@@ -1862,8 +1949,8 @@
      "widget-rect+vector-confirmed": 47
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -1924,6 +2011,9 @@
      "radio": 62,
      "text": 54
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 146,
     "labelAmbiguous": 71,
     "labelVerification": {
@@ -1938,8 +2028,8 @@
      "widget-rect+vector-confirmed": 54
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -2001,6 +2091,9 @@
      "multiline": 4,
      "text": 78
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 120,
     "labelAmbiguous": 47,
     "labelVerification": {
@@ -2015,8 +2108,8 @@
      "widget-rect+vector-confirmed": 42
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -2079,6 +2172,14 @@
      "checkbox": 12,
      "text": 20
     },
+    "signatureFields": 0,
+    "excludedByReason": {
+     "calculation-helper": 5,
+     "hidden": 8
+    },
+    "excludedByType": {
+     "text": 13
+    },
     "labelAssigned": 27,
     "labelAmbiguous": 13,
     "labelVerification": {
@@ -2093,8 +2194,8 @@
      "widget-rect+vector-confirmed": 20
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0
@@ -2150,6 +2251,9 @@
      "checkbox": 5,
      "text": 43
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 48,
     "labelAmbiguous": 11,
     "labelVerification": {
@@ -2164,8 +2268,8 @@
      "widget-rect+vector-confirmed": 21
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0
@@ -2222,6 +2326,9 @@
      "signature": 2,
      "text": 200
     },
+    "signatureFields": 2,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 286,
     "labelAmbiguous": 106,
     "labelVerification": {
@@ -2236,8 +2343,8 @@
      "widget-rect+vector-confirmed": 284
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -2299,6 +2406,9 @@
      "checkbox": 156,
      "text": 194
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 318,
     "labelAmbiguous": 74,
     "labelVerification": {
@@ -2313,8 +2423,8 @@
      "widget-rect+vector-confirmed": 340
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -2375,6 +2485,9 @@
      "multiline": 148,
      "text": 130
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 495,
     "labelAmbiguous": 206,
     "labelVerification": {
@@ -2389,8 +2502,8 @@
      "widget-rect+vector-confirmed": 478
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -2466,6 +2579,9 @@
      "multiline": 116,
      "text": 92
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 380,
     "labelAmbiguous": 160,
     "labelVerification": {
@@ -2480,8 +2596,8 @@
      "widget-rect+vector-confirmed": 369
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -2553,6 +2669,9 @@
      "multiline": 31,
      "text": 63
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 156,
     "labelAmbiguous": 76,
     "labelVerification": {
@@ -2567,8 +2686,8 @@
      "widget-rect+vector-confirmed": 88
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -2629,6 +2748,13 @@
      "radio": 14,
      "text": 181
     },
+    "signatureFields": 0,
+    "excludedByReason": {
+     "pushbutton": 2
+    },
+    "excludedByType": {
+     "pushbutton": 2
+    },
     "labelAssigned": 371,
     "labelAmbiguous": 94,
     "labelVerification": {
@@ -2643,8 +2769,8 @@
      "widget-rect+vector-confirmed": 215
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -2705,6 +2831,15 @@
      "checkbox": 27,
      "text": 106
     },
+    "signatureFields": 0,
+    "excludedByReason": {
+     "calculation-helper": 5,
+     "pushbutton": 1
+    },
+    "excludedByType": {
+     "pushbutton": 1,
+     "text": 5
+    },
     "labelAssigned": 109,
     "labelAmbiguous": 47,
     "labelVerification": {
@@ -2719,8 +2854,8 @@
      "widget-rect+vector-confirmed": 19
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0
     ],
@@ -2775,6 +2910,9 @@
      "checkbox": 145,
      "text": 332
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 442,
     "labelAmbiguous": 132,
     "labelVerification": {
@@ -2789,8 +2927,8 @@
      "widget-rect+vector-confirmed": 183
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -2857,6 +2995,9 @@
      "checkbox": 139,
      "text": 295
     },
+    "signatureFields": 0,
+    "excludedByReason": {},
+    "excludedByType": {},
     "labelAssigned": 433,
     "labelAmbiguous": 137,
     "labelVerification": {
@@ -2871,8 +3012,8 @@
      "widget-rect+vector-confirmed": 177
     },
     "coordinateSpace": "page-display-points-top-left",
-    "rotations": [
-     0,
+    "formRotation": 0,
+    "pageRotations": [
      0,
      0,
      0,
@@ -3661,6 +3802,59 @@
      "value": 0.2929519536361937,
      "numerator": 1567,
      "denominator": 5349
+    }
+   }
+  }
+ },
+ "signatureSensitivity": {
+  "signatureFields": 2,
+  "signatureFieldsMatched": 0,
+  "note": "The current detector has no signature kind. These GT fields are unmatched in the official total; excluding them changes only denominators.",
+  "withoutSignatures": {
+   "gtFields": 5347,
+   "detectionTypeAgnostic": {
+    "tp": 3153,
+    "fp": 928,
+    "fn": 2194,
+    "precision": {
+     "value": 0.7726047537368292,
+     "numerator": 3153,
+     "denominator": 4081
+    },
+    "recall": {
+     "value": 0.5896764540864036,
+     "numerator": 3153,
+     "denominator": 5347
+    },
+    "f1": 0.6688587187102248
+   },
+   "detectionSameType": {
+    "tp": 2799,
+    "fp": 1282,
+    "fn": 2548,
+    "precision": {
+     "value": 0.6858613085028179,
+     "numerator": 2799,
+     "denominator": 4081
+    },
+    "recall": {
+     "value": 0.5234711052926875,
+     "numerator": 2799,
+     "denominator": 5347
+    },
+    "f1": 0.5937632583792958
+   },
+   "endToEndLabelRecall": {
+    "value": 0.33607630446979614,
+    "numerator": 1797,
+    "denominator": 5347
+   },
+   "fullyCorrect": {
+    "count": 1567,
+    "rate": {
+     "value": 0.2930615298298111,
+     "numerator": 1567,
+     "denominator": 5347
     }
    }
   }
@@ -10359,7 +10553,7 @@
    "weakestByEndToEnd": {
     "family": "rente",
     "value": 0.0979631425800194,
-    "cause": "Rente has high detection precision (0.921) but only 0.520 recall and 0.246 label accuracy; 337 of 403 wrong labels are unrelated text, typically question/instruction versus option word in dense checkbox tables."
+    "cause": "Rente has high detection precision (0.921) but only 0.520 recall and 0.246 label accuracy; 403 of 535 verifiable claims are wrong and 337 of those 403 share no normalized token with the GT label (token-set diagnostic, not a semantic classification)."
    },
    "weakestByTypeAccuracy": {
     "family": "justiz",
@@ -10476,8 +10670,6 @@
   "independentHoldoutExists": false,
   "statement": "All 26 development and 12 validation forms were inspected and scored. Validation is observed and therefore not a pristine holdout. No independent holdout exists for the five target families.",
   "existingCorpusHoldout": {
-   "sealed": true,
-   "scored": false,
    "forms": 17,
    "families": [
     "auslaender",
@@ -10486,32 +10678,69 @@
     "meldewesen",
     "sozialhilfe"
    ],
-   "fields": 0,
-   "note": "The corpus holdout split has no field GT and was not inspected or scored. It is not part of this benchmark."
+   "priorGtForms": 2,
+   "priorGtFields": 246,
+   "priorGt": [
+    {
+     "id": "auslaender-aa-nationales-visum",
+     "family": "auslaender",
+     "fields": 154,
+     "gtSha256": "50a6f250d63495413ed1f087730e4b4eabed1ff5714fc38065c14c3dc4a8fa26",
+     "sourcePdfSha256": "238db97a5dd507ed3ae454aac5ee58223b0aeec2fa31714ab4d1c9315031565c",
+     "artifact": "specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt",
+     "audit": "reports/fex-de/crossform-gt-2026-12-07/existing-gt-audit.json"
+    },
+    {
+     "id": "kindergeld-kg1-antrag",
+     "family": "kindergeld",
+     "fields": 92,
+     "gtSha256": "e5711c9b7f97ec1ebcc9750f6295d6a581e1f18271b545832a3a00da0fd0a60a",
+     "sourcePdfSha256": "53651bbe336039b6ca3852f1fa7288b4841349afd1978a4b91469fea15eaac43",
+     "artifact": "specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt",
+     "audit": "reports/fex-de/crossform-gt-2026-12-07/existing-gt-audit.json"
+    }
+   ],
+   "formsWithoutPriorGt": 15,
+   "sealedInProduct": true,
+   "usedInResearchEvaluation": true,
+   "audit": {
+    "priorAuditClaim": "reports/recognition-optimizer/FEX-DE-GT-AUDIT.md states that the two holdout forms were sealed and that no holdout data was used.",
+    "contradictingEvidence": [
+     "reports/recognition-optimizer/FEX-DE-GEOMETRY.md reports P/R/F1 for auslaender-aa-nationales-visum (154 fields) and kindergeld-kg1-antrag (92 fields) as part of a six-form cross-form suite.",
+     "tools/research/recognition_optimizer/recognition_optimizer/geometry/suite.py lists both holdout forms in that suite."
+    ],
+    "conclusion": "The prior holdout GT was extracted and scored in research. The blanket 'no holdout data was used' claim is not supported as written. No evidence shows that it changed product extractor, label or recognition rules; the geometry report says the rules ran unchanged. A pristine holdout still cannot be claimed for these two forms."
+   },
+   "note": "This benchmark does not score the corpus holdout. Two of its 17 forms already have extractor 1.2.0 field GT from the prior artifact and were evaluated in the geometry research report; they are contaminated for holdout purposes."
   },
   "proposal": {
    "primary": {
     "kind": "family-held-out",
-    "family": "kindergeld",
-    "forms": 8,
-    "pages": 20,
-    "acroFormFields": 518,
-    "ids": [
-     "kindergeld-anlage-kind",
-     "kindergeld-kg1-anlage-eu",
-     "kindergeld-kg1-antrag",
-     "kindergeld-kg12a-pflegekind",
-     "kindergeld-kg14-weiterleitung",
-     "kindergeld-kg1a-vollwaisen",
-     "kindergeld-kg54-arbeitgeberbescheinigung",
-     "kindergeld-kg54a-arbeitsbescheinigung"
+    "family": "meldewesen",
+    "forms": 2,
+    "pages": 4,
+    "acroFormFields": 301,
+    "formsDetail": [
+     {
+      "id": "meldewesen-berlin-anmeldung",
+      "pages": 1,
+      "acroFormFields": 53,
+      "sourcePdfSha256": "a67b61d47f2451591793e2b8d4a851ead5882200c1e9fc20ebbee56c72370b85"
+     },
+     {
+      "id": "meldewesen-hamburg-anmeldung",
+      "pages": 3,
+      "acroFormFields": 248,
+      "sourcePdfSha256": "1b726d4fb38687c9a8a5ed4c4da9453d6ec744fac3c12b6cee4141503288698c"
+     }
     ],
-    "rule": "Extract GT with extractor 1.2.0 after freezing the benchmark, keep product predictions and labels out of GT construction, and score once. The whole family is unscored, so no near-duplicate edition split exists."
+    "why": "No prior field GT in existing-gt-audit.json and no GT or recognition-report use beyond corpus metadata. The two forms are independent municipal templates (Berlin and Hamburg), and the whole family is unscored, so there is no near-duplicate edition split.",
+    "rule": "Extract GT with extractor 1.2.0 only after the benchmark and all rules are frozen; construct GT from primary document evidence without product predictions or labels; keep the family out of tuning; score once."
    },
    "secondary": {
-    "kind": "additional-editions",
+    "kind": "additional-forms-or-editions",
     "forms": 5,
-    "rule": "Add one later official edition per target family with a distinct source SHA-256 and publication date: BAföG Formblatt 1, Bürgergeld Hauptantrag, Wohngeld (a Land edition not in the corpus), Rente R0100, Justiz Beratungshilfe. Reject a candidate if it is a re-download, page-range variant or minor typo edition of an existing form; each accepted form must be a distinct edition, not a near-duplicate split.",
+    "rule": "Collect five additional official forms, one per target family, whose source SHA-256 and edition date are not in the corpus. Verify availability first; if no distinct edition exists, do not substitute a re-download, page-range variant or minor typo edition. Candidates are BAföG Formblatt 1, Bürgergeld Hauptantrag, a Wohngeld Land edition not in the corpus, Rente R0100 and Justiz Beratungshilfe. No specific later edition is asserted.",
     "noTuning": true
    },
    "doNotTune": "Do not inspect GT or score the proposed holdout until the benchmark and all rules are frozen. Report one final score; no iterative tuning on holdout."

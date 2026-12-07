@@ -35,9 +35,16 @@ PDF SHA-256 and size, extractor contract, and metric-file consistency.
 | Justiz | validation | 6 | 5 | 32 | 850 | 837 |
 | **Total** |  | **39** | **38** | **212** | **5,370** | **5,349** |
 
-The 21 excluded widgets are pushbuttons, hidden fields or calculation helpers.
-They are never scored. The GT fields cover every accepted paper field of the 38
-AcroForm forms.
+The 21 excluded widgets are 3 pushbuttons, 8 hidden text widgets and 10
+calculation-helper text widgets. All 10 calculation helpers carry the Print
+annotation flag; they are excluded because they have calculation actions
+without independent fill semantics, not because they are invisible. They remain
+unscored. The GT includes **2 signature fields** in `justiz-pkh-erklaerung`;
+the current detector has only text and checkbox kinds, so a same-type match is
+impossible and both are unmatched. They stay in the 5,349-field denominator.
+Excluding them would change overall detection recall from 0.5895 to 0.5897 and
+fully-correct from 0.2930 to 0.2931. GT covers every accepted paper field; the
+documented exclusions are unscored.
 
 ## 2. Metric definitions
 
@@ -193,11 +200,13 @@ not recognition inputs and do not use GT at run time.
 2. **Question-versus-option label selection dominates Rente.** Rente has the
    highest detection precision (0.9210) and very high label coverage
    (535/536 = 0.9981), but label accuracy is only 132/536 = 0.2463 and
-   end-to-end label recall 132/1,031 = 0.1280. 337 of its 403 wrong labels are
-   unrelated text: a checkbox under a numbered question is labelled with the
-   question or instruction instead of the option word (`ja`, `nein`,
-   `ist beigefügt`), or the reverse. `rente-r0100-versichertenrente` alone has
-   175/234 verifiable labels wrong while 197 matched pairs are checkboxes.
+   end-to-end label recall 132/1,031 = 0.1280. 403 of its 535 verifiable claims
+   are wrong; 337 of those 403 share no normalized token with the GT label
+   (token-set diagnostic, not a semantic classification). The observed error
+   pattern is a checkbox under a numbered question labelled with the question
+   or instruction instead of the option word (`ja`, `nein`, `ist beigefügt`),
+   or the reverse. `rente-r0100-versichertenrente` alone has 175/234 verifiable
+   labels wrong while 197 matched pairs are checkboxes.
 3. **Adjacent-cell merges create both false positives and misses in Justiz.**
    Justiz has P 0.7275, R 0.6284, label accuracy 248/509 = 0.4872 and type
    accuracy 442/526 = 0.8403. `justiz-mahnbescheid-nur` has 45/56 predictions
@@ -205,10 +214,11 @@ not recognition inputs and do not use GT at run time.
    11/48 GT fields match. 51 matched text fields are typed `multiline` and 16
    are typed `number`.
 4. **Dense option groups and caption corruption create wrong labels in Justiz
-   and Bürgergeld.** Justiz has 111 unrelated, 78 substring and 34
-   partial-token-overlap wrong labels; examples include `Sparkasse` ->
-   `Spakasse`, `Ich` -> `lch`, and question text captured instead of the
-   option. Bürgergeld is the strongest family (F1 0.7282, fully correct 0.4211)
+   and Bürgergeld.** Justiz has 111 wrong labels with no normalized token
+   overlap with the GT label, 78 substring and 34 partial-token-overlap wrong
+   labels (token-set diagnostic, not a semantic classification); examples
+   include `Sparkasse` -> `Spakasse`, `Ich` -> `lch`, and question text
+   captured instead of the option. Bürgergeld is the strongest family (F1 0.7282, fully correct 0.4211)
    but still has 86 text->date, 8 text->multiline and 12 text->number type
    errors and adjacent-label merges such as `11 Hausnummer 12 Postleitzahl`.
 5. **Label association, not detection, is the Wohngeld
@@ -281,6 +291,8 @@ The ordering is sensitive to denominator size. `bafoeg-formblatt-5` has only
 | GT manifest SHA-256 `3de3bbca...5d124f` | matches coverage |
 | Corpus manifest SHA-256 `b088f9db...6a89f5` | matches coverage |
 | Totals 38 forms / 212 pages / 5,349 fields / 5,370 widgets | reconciled |
+| Excluded widgets | 3 pushbutton, 8 hidden, 10 calculation-helper; all 10 calculation widgets carry the Print flag |
+| Signature GT fields | 2 disclosed in `justiz-pkh-erklaerung`; 0 same-type matches possible; sensitivity in `manifest.json` |
 
 Independent corroboration: the frozen optimizer baseline
 `main-3f87ecd-retained-crossform-evidence` (branch `fex-de-xform-opt`, commit
@@ -302,34 +314,64 @@ still produced 1,416 predictions on it; those are unscored.
 observed and is not a pristine holdout. There is **no independent holdout** for
 the five target families in this benchmark.
 
-The corpus holdout split (17 forms: Ausländer, Elterngeld, Kindergeld,
-Meldewesen, Sozialhilfe) has no field GT and was **not inspected or scored**.
-It is not part of this benchmark.
+### 8.1 The existing corpus holdout is not pristine
 
-### 8.1 Proposed holdout
+The corpus holdout split has 17 forms in five families (Ausländer, Elterngeld,
+Kindergeld, Meldewesen, Sozialhilfe). It does **not** have "no field GT". Two
+forms already have prior extractor-1.2.0 field GT:
 
-**Primary: hold out the whole Kindergeld family.** Eight forms, 20 pages, 518
-AcroForm fields:
+| Holdout form | Prior GT fields | GT SHA-256 | Source PDF SHA-256 |
+|---|---:|---|---|
+| `auslaender-aa-nationales-visum` | 154 | `50a6f250d63495413ed1f087730e4b4eabed1ff5714fc38065c14c3dc4a8fa26` | `238db97a5dd507ed3ae454aac5ee58223b0aeec2fa31714ab4d1c9315031565c` |
+| `kindergeld-kg1-antrag` | 92 | `e5711c9b7f97ec1ebcc9750f6295d6a581e1f18271b545832a3a00da0fd0a60a` | `53651bbe336039b6ca3852f1fa7288b4841349afd1978a4b91469fea15eaac43` |
 
-`kindergeld-anlage-kind`, `kindergeld-kg1-anlage-eu`, `kindergeld-kg1-antrag`,
-`kindergeld-kg12a-pflegekind`, `kindergeld-kg14-weiterleitung`,
-`kindergeld-kg1a-vollwaisen`, `kindergeld-kg54-arbeitgeberbescheinigung`,
-`kindergeld-kg54a-arbeitsbescheinigung`.
+The prior artifact is
+`specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt`; the
+audit is `crossform-gt-2026-12-07/existing-gt-audit.json`.
 
-Rules: extract GT with extractor 1.2.0 only after this benchmark and all rules
-are frozen; construct GT from primary document evidence without product
-predictions or labels; keep the family out of tuning; score once. Because the
-whole family is unscored, no near-duplicate edition split exists.
+**Audit.** `reports/recognition-optimizer/FEX-DE-GT-AUDIT.md` says the two
+holdout forms were sealed and that "No holdout data was used." That blanket
+claim is not supported: `reports/recognition-optimizer/FEX-DE-GEOMETRY.md`
+reports P/R/F1 for `auslaender-aa-nationales-visum` and
+`kindergeld-kg1-antrag` as part of a six-form cross-form suite, and
+`tools/research/recognition_optimizer/recognition_optimizer/geometry/suite.py`
+lists both forms in that suite. The prior GT was therefore extracted and
+scored in research. No evidence shows that it changed product extractor, label
+or recognition rules: the geometry report scopes itself to a Python/OpenCV
+research prototype with "No product Dart edit in this slice" and says its rules
+ran unchanged on six forms. A pristine holdout still cannot be claimed for
+these two forms. They are **excluded** from the proposal below.
 
-**Secondary: add one later edition per target family.** Five new forms:
-BAföG Formblatt 1, Bürgergeld Hauptantrag, one Wohngeld Land edition not in the
-corpus, Rente R0100, Justiz Beratungshilfe. Each must have a distinct source
-SHA-256 and publication date. Reject re-downloads, page-range variants and
-minor typo editions of an existing form: a near-duplicate edition is excluded,
-not split across development and holdout.
+The other 15 holdout forms have no prior GT in the audit. They were not
+inspected for this benchmark and remain the candidate pool.
+
+### 8.2 Proposed holdout
+
+**Primary: hold out the whole Meldewesen family.** Two forms, 4 pages, 301
+AcroForm fields, with no prior GT and no GT or recognition-report use beyond
+corpus metadata:
+
+| Form | Pages | AcroForm fields | Source PDF SHA-256 |
+|---|---:|---:|---|
+| `meldewesen-berlin-anmeldung` | 1 | 53 | `a67b61d47f2451591793e2b8d4a851ead5882200c1e9fc20ebbee56c72370b85` |
+| `meldewesen-hamburg-anmeldung` | 3 | 248 | `1b726d4fb38687c9a8a5ed4c4da9453d6ec744fac3c12b6cee4141503288698c` |
+
+The two forms are independent municipal templates (Berlin and Hamburg). The
+whole family is unscored, so there is no near-duplicate edition split. Rules:
+extract GT with extractor 1.2.0 only after this benchmark and all rules are
+frozen; construct GT from primary document evidence without product
+predictions or labels; keep the family out of tuning; score once.
+
+**Secondary: add five additional official forms or editions**, one per target
+family, whose source SHA-256 and edition date are not in the corpus. Verify
+availability first. If no distinct edition exists, do not substitute a
+re-download, page-range variant or minor typo edition. Candidate families are
+BAföG Formblatt 1, Bürgergeld Hauptantrag, a Wohngeld Land edition not in the
+corpus, Rente R0100 and Justiz Beratungshilfe. No specific later edition is
+asserted.
 
 **Do not tune on holdout.** Inspect and score the proposed set only after the
-benchmark is frozen; report one final result.
+benchmark and all rules are frozen; report one final result.
 
 ## 9. Native digital-PDF fields: production gap and counterfactual
 
@@ -430,6 +472,10 @@ and the raw probe JSON `native-fields-probe.json`.
    `pending-owner-confirmation`; the recorded basis is *amtliches Werk, § 5
    UrhG* as an assessment, not legal advice.
 8. **No holdout score.** No final-evaluation claim is made.
+9. **Holdout integrity.** Two corpus holdout forms have prior extractor-1.2.0
+   GT and were scored in the geometry research suite; they are excluded from
+   the proposal. The proposed Meldewesen family has no prior GT in the audited
+   reports, but the broader 17-form corpus split is not pristine.
 
 ## 11. Reproduction and changes
 

@@ -460,12 +460,18 @@ def check_form(
         "widgets": counts["widgetCount"],
         "excludedWidgets": len(document["excludedWidgets"]),
         "types": counts["types"],
+        "signatureFields": sum(1 for field in fields if field["type"] == "signature"),
+        "excludedByReason": dict(sorted(excluded_counter.items())),
+        "excludedByType": dict(
+            sorted(Counter(widget.get("type", "unknown") for widget in document["excludedWidgets"]).items())
+        ),
         "labelAssigned": counts["labelAssigned"],
         "labelAmbiguous": counts["labelAmbiguous"],
         "labelVerification": counts["labelVerification"],
         "verification": counts["verification"],
         "coordinateSpace": document["source"]["coordinateSpace"],
-        "rotations": [document["form"]["rotation"]] + [page["rotation"] for page in pages],
+        "formRotation": document["form"]["rotation"],
+        "pageRotations": [page["rotation"] for page in pages],
         "checks": checks,
         "checksPassed": sum(1 for passed in checks.values() if passed),
         "checksTotal": len(checks),
@@ -514,6 +520,7 @@ def main(argv: list[str] | None = None) -> int:
     manifest = load_json(gt_root / "manifest.json")
     coverage = load_json(gt_root / "coverage.json")
     metrics_summary = load_json(gt_root / "metrics-summary.json")
+    existing_gt_audit = load_json(gt_root / "existing-gt-audit.json")
     corpus_manifest_path = repo_root / "tools/corpus/fex-de/manifest.json"
     corpus_manifest = load_json(corpus_manifest_path)
     extractor = load_extractor(repo_root)
@@ -645,6 +652,56 @@ def main(argv: list[str] | None = None) -> int:
         "metrics": all_metrics,
     }
 
+    # Two GT fields are PDF signatures. The current detector has only text and
+    # checkbox kinds, so a same-type match is impossible. They are kept in the
+    # official 5,349-field denominator and reported explicitly; this block
+    # shows the small sensitivity if an evaluator excludes them.
+    signature_fields = sum(row["signatureFields"] for row in verification_rows)
+    signature_matched = sum(
+        row["count"]
+        for metric_doc in metric_docs.values()
+        for row in metric_doc["types"]["confusionMatrix"]
+        if row["gtType"] == "signature"
+    )
+
+    def _rate(num: int, den: int) -> dict[str, Any]:
+        return {"value": num / den if den else 0.0, "numerator": num, "denominator": den}
+
+    def _prf(tp: int, fp: int, fn: int) -> dict[str, Any]:
+        precision = tp / (tp + fp) if tp + fp else 0.0
+        recall = tp / (tp + fn) if tp + fn else 0.0
+        return {
+            "tp": tp,
+            "fp": fp,
+            "fn": fn,
+            "precision": _rate(tp, tp + fp),
+            "recall": _rate(tp, tp + fn),
+            "f1": 2 * precision * recall / (precision + recall) if precision + recall else 0.0,
+        }
+
+    signature_sensitivity = None
+    if signature_fields and signature_matched == 0:
+        gt_without = all_metrics["gtFields"] - signature_fields
+        ta = all_metrics["detectionTypeAgnostic"]
+        st = all_metrics["detectionSameType"]
+        e2e = all_metrics["endToEndLabelRecall"]
+        fc = all_metrics["fullyCorrect"]
+        signature_sensitivity = {
+            "signatureFields": signature_fields,
+            "signatureFieldsMatched": signature_matched,
+            "note": "The current detector has no signature kind. These GT fields are unmatched in the official total; excluding them changes only denominators.",
+            "withoutSignatures": {
+                "gtFields": gt_without,
+                "detectionTypeAgnostic": _prf(ta["tp"], ta["fp"], ta["fn"] - signature_fields),
+                "detectionSameType": _prf(st["tp"], st["fp"], st["fn"] - signature_fields),
+                "endToEndLabelRecall": _rate(e2e["numerator"], e2e["denominator"] - signature_fields),
+                "fullyCorrect": {
+                    "count": fc["count"],
+                    "rate": _rate(fc["count"], fc["rate"]["denominator"] - signature_fields),
+                },
+            },
+        }
+
     # Reconcile aggregate metrics with metrics-summary.json.
     for family, block in by_family.items():
         reference = metrics_summary["families"][family]
@@ -750,6 +807,26 @@ def main(argv: list[str] | None = None) -> int:
             "summaryJsonSha256": sha256_file(summary_path) if summary_path.is_file() else None,
         }
 
+    prior_holdout_forms = []
+    for artifact in existing_gt_audit.get("artifacts", []):
+        for prior_form in artifact.get("forms", []):
+            if prior_form.get("split") == "holdout":
+                prior_holdout_forms.append(
+                    {
+                        "id": prior_form["id"],
+                        "family": prior_form["family"],
+                        "fields": prior_form["fields"],
+                        "gtSha256": prior_form["gtSha256"],
+                        "sourcePdfSha256": prior_form["sourcePdfSha256"],
+                        "artifact": "specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt",
+                        "audit": "reports/fex-de/crossform-gt-2026-12-07/existing-gt-audit.json",
+                    }
+                )
+    prior_holdout_fields = sum(item["fields"] for item in prior_holdout_forms)
+    meldewesen_entries = [entry for entry in corpus_manifest["entries"] if entry["family"] == "meldewesen"]
+    meldewesen_pages = sum(entry["pageCount"] for entry in meldewesen_entries)
+    meldewesen_fields = sum(entry["acroForm"]["fieldCount"] for entry in meldewesen_entries)
+
     manifest_document = {
         "schemaVersion": "1.0.0",
         "kind": "fex-de-crossform-benchmark",
@@ -792,6 +869,13 @@ def main(argv: list[str] | None = None) -> int:
                 "fields": sum(row["fields"] for row in verification_rows),
                 "widgets": sum(row["widgets"] for row in verification_rows),
                 "excludedWidgets": sum(row["excludedWidgets"] for row in verification_rows),
+                "excludedByReason": dict(
+                    sorted(sum((Counter(row["excludedByReason"]) for row in verification_rows), Counter()).items())
+                ),
+                "excludedByType": dict(
+                    sorted(sum((Counter(row["excludedByType"]) for row in verification_rows), Counter()).items())
+                ),
+                "signatureFields": sum(row["signatureFields"] for row in verification_rows),
                 "labelAssigned": sum(row["labelAssigned"] for row in verification_rows),
                 "labelAmbiguous": sum(row["labelAmbiguous"] for row in verification_rows),
                 "types": dict(sorted(sum((Counter(row["types"]) for row in verification_rows), Counter()).items())),
@@ -804,12 +888,15 @@ def main(argv: list[str] | None = None) -> int:
                     for key in VERIFICATION
                 },
             },
+            "excludedWidgetsNote": "3 pushbuttons, 8 hidden text widgets and 10 calculation-helper text widgets. All 10 calculation helpers carry the Print annotation flag; they are excluded for calculation actions without independent fill semantics, not for invisibility.",
+            "signatureNote": "2 GT signature fields in justiz-pkh-erklaerung are disclosed and unmatched; the current detector has only text and checkbox kinds.",
             "perForm": verification_rows,
             "missingForm": missing,
         },
         "splits": by_split,
         "families": by_family,
         "all": all_block,
+        "signatureSensitivity": signature_sensitivity,
         "perFormMetrics": sorted(per_form_metrics, key=lambda row: (row["family"], row["id"])),
         "metricDefinition": {
             "tool": "tools/metrics/field_metrics.dart",
@@ -863,7 +950,7 @@ def main(argv: list[str] | None = None) -> int:
                 "weakestByEndToEnd": {
                     "family": min(by_family, key=lambda name: by_family[name]["metrics"]["fullyCorrect"]["rate"]["value"]),
                     "value": min(by_family[name]["metrics"]["fullyCorrect"]["rate"]["value"] for name in by_family),
-                    "cause": "Rente has high detection precision (0.921) but only 0.520 recall and 0.246 label accuracy; 337 of 403 wrong labels are unrelated text, typically question/instruction versus option word in dense checkbox tables.",
+                    "cause": "Rente has high detection precision (0.921) but only 0.520 recall and 0.246 label accuracy; 403 of 535 verifiable claims are wrong and 337 of those 403 share no normalized token with the GT label (token-set diagnostic, not a semantic classification).",
                 },
                 "weakestByTypeAccuracy": {
                     "family": min(by_family, key=lambda name: by_family[name]["metrics"]["typeAccuracy"]["value"]),
@@ -894,36 +981,47 @@ def main(argv: list[str] | None = None) -> int:
             "independentHoldoutExists": False,
             "statement": "All 26 development and 12 validation forms were inspected and scored. Validation is observed and therefore not a pristine holdout. No independent holdout exists for the five target families.",
             "existingCorpusHoldout": {
-                "sealed": True,
-                "scored": False,
                 "forms": 17,
                 "families": ["auslaender", "elterngeld", "kindergeld", "meldewesen", "sozialhilfe"],
-                "fields": 0,
-                "note": "The corpus holdout split has no field GT and was not inspected or scored. It is not part of this benchmark.",
+                "priorGtForms": len(prior_holdout_forms),
+                "priorGtFields": prior_holdout_fields,
+                "priorGt": prior_holdout_forms,
+                "formsWithoutPriorGt": 17 - len(prior_holdout_forms),
+                "sealedInProduct": True,
+                "usedInResearchEvaluation": True,
+                "audit": {
+                    "priorAuditClaim": "reports/recognition-optimizer/FEX-DE-GT-AUDIT.md states that the two holdout forms were sealed and that no holdout data was used.",
+                    "contradictingEvidence": [
+                        "reports/recognition-optimizer/FEX-DE-GEOMETRY.md reports P/R/F1 for auslaender-aa-nationales-visum (154 fields) and kindergeld-kg1-antrag (92 fields) as part of a six-form cross-form suite.",
+                        "tools/research/recognition_optimizer/recognition_optimizer/geometry/suite.py lists both holdout forms in that suite.",
+                    ],
+                    "conclusion": "The prior holdout GT was extracted and scored in research. The blanket 'no holdout data was used' claim is not supported as written. No evidence shows that it changed product extractor, label or recognition rules; the geometry report says the rules ran unchanged. A pristine holdout still cannot be claimed for these two forms.",
+                },
+                "note": "This benchmark does not score the corpus holdout. Two of its 17 forms already have extractor 1.2.0 field GT from the prior artifact and were evaluated in the geometry research report; they are contaminated for holdout purposes.",
             },
             "proposal": {
                 "primary": {
                     "kind": "family-held-out",
-                    "family": "kindergeld",
-                    "forms": 8,
-                    "pages": 20,
-                    "acroFormFields": 518,
-                    "ids": [
-                        "kindergeld-anlage-kind",
-                        "kindergeld-kg1-anlage-eu",
-                        "kindergeld-kg1-antrag",
-                        "kindergeld-kg12a-pflegekind",
-                        "kindergeld-kg14-weiterleitung",
-                        "kindergeld-kg1a-vollwaisen",
-                        "kindergeld-kg54-arbeitgeberbescheinigung",
-                        "kindergeld-kg54a-arbeitsbescheinigung",
+                    "family": "meldewesen",
+                    "forms": len(meldewesen_entries),
+                    "pages": meldewesen_pages,
+                    "acroFormFields": meldewesen_fields,
+                    "formsDetail": [
+                        {
+                            "id": entry["id"],
+                            "pages": entry["pageCount"],
+                            "acroFormFields": entry["acroForm"]["fieldCount"],
+                            "sourcePdfSha256": entry["sha256"],
+                        }
+                        for entry in meldewesen_entries
                     ],
-                    "rule": "Extract GT with extractor 1.2.0 after freezing the benchmark, keep product predictions and labels out of GT construction, and score once. The whole family is unscored, so no near-duplicate edition split exists.",
+                    "why": "No prior field GT in existing-gt-audit.json and no GT or recognition-report use beyond corpus metadata. The two forms are independent municipal templates (Berlin and Hamburg), and the whole family is unscored, so there is no near-duplicate edition split.",
+                    "rule": "Extract GT with extractor 1.2.0 only after the benchmark and all rules are frozen; construct GT from primary document evidence without product predictions or labels; keep the family out of tuning; score once.",
                 },
                 "secondary": {
-                    "kind": "additional-editions",
+                    "kind": "additional-forms-or-editions",
                     "forms": 5,
-                    "rule": "Add one later official edition per target family with a distinct source SHA-256 and publication date: BAföG Formblatt 1, Bürgergeld Hauptantrag, Wohngeld (a Land edition not in the corpus), Rente R0100, Justiz Beratungshilfe. Reject a candidate if it is a re-download, page-range variant or minor typo edition of an existing form; each accepted form must be a distinct edition, not a near-duplicate split.",
+                    "rule": "Collect five additional official forms, one per target family, whose source SHA-256 and edition date are not in the corpus. Verify availability first; if no distinct edition exists, do not substitute a re-download, page-range variant or minor typo edition. Candidates are BAföG Formblatt 1, Bürgergeld Hauptantrag, a Wohngeld Land edition not in the corpus, Rente R0100 and Justiz Beratungshilfe. No specific later edition is asserted.",
                     "noTuning": True,
                 },
                 "doNotTune": "Do not inspect GT or score the proposed holdout until the benchmark and all rules are frozen. Report one final score; no iterative tuning on holdout.",
