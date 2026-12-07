@@ -1,0 +1,96 @@
+{
+ "folds": {
+  "bafoeg": {
+   "chosenThreshold": 0.6,
+   "heldOut": {
+    "endToEndRecall": 0.6170212765957447,
+    "fullyCorrect": 174,
+    "gt": 282,
+    "labelAccuracy": 0.6170212765957447,
+    "matched": 282
+   },
+   "trainingFullyCorrect": {
+    "0.5": 355,
+    "0.55": 355,
+    "0.6": 355,
+    "0.65": 350,
+    "0.7": 342
+   }
+  },
+  "buergergeld": {
+   "chosenThreshold": 0.6,
+   "heldOut": {
+    "endToEndRecall": 0.8634361233480177,
+    "fullyCorrect": 162,
+    "gt": 227,
+    "labelAccuracy": 0.8711111111111111,
+    "matched": 227
+   },
+   "trainingFullyCorrect": {
+    "0.5": 371,
+    "0.55": 367,
+    "0.6": 367,
+    "0.65": 318,
+    "0.7": 310
+   }
+  },
+  "justiz": {
+   "chosenThreshold": 0.6,
+   "heldOut": {
+    "endToEndRecall": 0.45263157894736844,
+    "fullyCorrect": 77,
+    "gt": 190,
+    "labelAccuracy": 0.47513812154696133,
+    "matched": 185
+   },
+   "trainingFullyCorrect": {
+    "0.5": 456,
+    "0.55": 452,
+    "0.6": 452,
+    "0.65": 404,
+    "0.7": 403
+   }
+  },
+  "rente": {
+   "chosenThreshold": 0.6,
+   "heldOut": {
+    "endToEndRecall": 0.6363636363636364,
+    "fullyCorrect": 18,
+    "gt": 44,
+    "labelAccuracy": 0.6363636363636364,
+    "matched": 44
+   },
+   "trainingFullyCorrect": {
+    "0.5": 515,
+    "0.55": 511,
+    "0.6": 511,
+    "0.65": 466,
+    "0.7": 458
+   }
+  },
+  "wohngeld": {
+   "chosenThreshold": 0.6,
+   "heldOut": {
+    "endToEndRecall": 0.484304932735426,
+    "fullyCorrect": 98,
+    "gt": 223,
+    "labelAccuracy": 0.54,
+    "matched": 223
+   },
+   "trainingFullyCorrect": {
+    "0.5": 435,
+    "0.55": 431,
+    "0.6": 431,
+    "0.65": 382,
+    "0.7": 375
+   }
+  }
+ },
+ "thresholds": [
+  0.5,
+  0.55,
+  0.6,
+  0.65,
+  0.7
+ ]
+}

@@ -225,7 +225,25 @@ wrong fills are 56 unlabelled, 37 other, 20 partial caption, 18 other-field
 label, 14 prose and 12 single token. Bürgergeld has only 5 residual wrong
 fills; BAföG carries 35 unlabelled and 11 prose fills (dense checkbox rows).
 
-### 5.3 Negative result
+### 5.3 Leave-one-family-out threshold check
+
+The only tunable parameter is the fill threshold. For each held-out family the
+threshold was chosen on the other four by net correct fills
+(`correct fills - wrong fills`) and then applied unchanged to the held-out
+family. Every fold chose **0.60**.
+
+| held-out family | chosen threshold | fully correct | E2E | current mask fully correct |
+|---|---:|---:|---:|---:|
+| BAföG | 0.60 | 174/282 | 61.7 % | 79 |
+| Bürgergeld | 0.60 | 162/227 | 86.3 % | 145 |
+| Justiz | 0.60 | 77/190 | 45.3 % | 42 |
+| Rente | 0.60 | 18/44 | 63.6 % | 12 |
+| Wohngeld | 0.60 | 98/223 | 48.4 % | 87 |
+
+Every held-out family improves over the current mask inventory, so the gain is
+not a threshold tuned on one family.
+
+### 5.4 Negative result
 
 Re-ranking existing labels is harmful. On page 0 the guard mode changes 65
 existing labels: 5 fixes, 60 losses. Full re-labelling (`all`) is worse
@@ -326,5 +344,7 @@ python3 native_eval.py --gt-root <GT> --native native-widgets.json \
   --dev-run <DEV> --validation-run <VAL> --out native-path.json
 python3 evaluate_page0.py --gt-root <GT> --dev-run <DEV> \
   --validation-run <VAL> --native native-widgets.json --out page0.json
+python3 loo.py --gt-root <GT> --dev-run <DEV> --validation-run <VAL> \
+  --native native-widgets.json --out loo.json
 python3 test_fixtures.py
 ```
