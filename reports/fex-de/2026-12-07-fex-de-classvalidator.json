@@ -1,0 +1,1839 @@
+{
+ "schemaVersion": 1,
+ "task": "class-validator",
+ "date": "2026-12-07",
+ "baselineMain": "3a8b4a0",
+ "productCodeChanged": false,
+ "inputs": {
+  "run": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/run-20261206-main-e2e-501/wohngeld-run.json",
+  "runSha256": "7ec733241116917b5b59d336c874b54cc88b4dbaae4ffe081b7c1ce9169c8377",
+  "gt": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/lab-fex-de-textmissing/field-gt-v3.json",
+  "gtSha256": "2411a3b775320a17eb5ef289fccef95cc6f37ad9a05ceb6edd7f93fa8fce0994",
+  "pdf": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/run-20261206-main-e2e-501/Wohngeldantrag.pdf",
+  "pdfSha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463",
+  "inventory": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-labelinventory/reports/fex-de/2026-12-07-t403-label-inventory.json",
+  "cluster": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-cluster68/reports/fex-de/2026-12-07-cluster-page68.json",
+  "type": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-typeerr/reports/fex-de/2026-12-07-fex-de-type-errors.json",
+  "baselineAdditionsRun": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/run-20261206-main-e2e-498/wohngeld-run.json"
+ },
+ "independentRecompute": {
+  "officialDartScorer": {
+   "command": "~/flutter/bin/dart run tools/metrics/wohngeld_qualification.dart --run <run> --pdf <pdf> --checkbox-gt <checkbox-gt.json>",
+   "exitCode": 1,
+   "suggestions": 371,
+   "labeled": 359,
+   "matched": 316,
+   "mismatched": 43,
+   "noSource": 0,
+   "accuracy": 0.8802228412256268,
+   "verdict": "FAIL",
+   "perPageMismatched": {
+    "1": 5,
+    "2": 15,
+    "3": 3,
+    "4": 11,
+    "5": 0,
+    "6": 5,
+    "7": 2,
+    "8": 2
+   },
+   "strongType": {
+    "strong": 156,
+    "mismatches": 7,
+    "rate": 0.04487179487179487
+   },
+   "checkbox": {
+    "groundTruth": 202,
+    "tp": 202,
+    "fn": 0,
+    "fp": 0,
+    "recall": 1.0,
+    "precision": 1.0
+   }
+  },
+  "matching": {
+   "gtFields": 388,
+   "predictions": 371,
+   "matchedPairs": 365,
+   "unmatchedGt": 23,
+   "unmatchedPredictions": 6,
+   "duplicateAssociations": 0
+  },
+  "label": {
+   "correct": 272,
+   "denominator": 365,
+   "accuracy": 0.7452054794520548,
+   "claims": 353,
+   "normalizedMatch": 0.7705382436260623,
+   "exactMatch": 0.7648725212464589,
+   "wrongPairs": 93
+  },
+  "type": {
+   "correct": 285,
+   "denominator": 365,
+   "accuracy": 0.7808219178082192,
+   "wrongPairs": 80
+  },
+  "fullyCorrect": {
+   "count": 225,
+   "denominator": 388,
+   "rate": 0.5798969072164948
+  },
+  "perPage": {
+   "1": {
+    "gt": 50,
+    "matched": 49,
+    "wrong": 8,
+    "missing": 1,
+    "correct": 41
+   },
+   "2": {
+    "gt": 85,
+    "matched": 85,
+    "wrong": 34,
+    "missing": 0,
+    "correct": 51
+   },
+   "3": {
+    "gt": 51,
+    "matched": 51,
+    "wrong": 9,
+    "missing": 0,
+    "correct": 42
+   },
+   "4": {
+    "gt": 80,
+    "matched": 80,
+    "wrong": 25,
+    "missing": 0,
+    "correct": 55
+   },
+   "5": {
+    "gt": 55,
+    "matched": 50,
+    "wrong": 7,
+    "missing": 5,
+    "correct": 43
+   },
+   "6": {
+    "gt": 40,
+    "matched": 26,
+    "wrong": 5,
+    "missing": 14,
+    "correct": 21
+   },
+   "7": {
+    "gt": 21,
+    "matched": 20,
+    "wrong": 5,
+    "missing": 1,
+    "correct": 15
+   },
+   "8": {
+    "gt": 6,
+    "matched": 4,
+    "wrong": 0,
+    "missing": 2,
+    "correct": 4
+   }
+  },
+  "additions": {
+   "baselineSuggestions": 323,
+   "currentSuggestions": 371,
+   "geometricAdditions": 48,
+   "matchedAdditions": 48,
+   "typeWrongBefore": 9,
+   "typeCorrectBefore": 39,
+   "baselinePredictionsLost": 0,
+   "allAdditionsZeroIoUWithBaseline": true
+  },
+  "official43VsFieldGt": {
+   "officialMismatched": 43,
+   "ofThoseFieldGtWrongPairs": 38,
+   "ofThoseFieldGtCorrectPairs": [
+    "s_p5_0021"
+   ],
+   "ofThoseUnmatchedPredictions": [
+    "s_p0_0036",
+    "s_p5_0025",
+    "s_p7_0003",
+    "s_p7_0006"
+   ],
+   "fieldGtWrongPairsNotInOfficial43": 55,
+   "qualificationCorrect": 316,
+   "qualificationCorrectAndFieldGtCorrect": 271,
+   "qualificationCorrectNotFieldGtCorrect": 45,
+   "fieldGtCorrectNotQualificationCorrect": [
+    "s_p5_0021"
+   ]
+  },
+  "auditScript": {
+   "path": "reports/fex-de/2026-12-07-fex-de-classvalidator-audit.py",
+   "allChecksPass": true,
+   "checks": {
+    "matching.pairs": "PASS",
+    "label.correct": "PASS",
+    "inventory.wrong43": "PASS",
+    "inventory.unlabeled12": "PASS",
+    "inventory.causeCounts": "PASS",
+    "inventory.siblings7": "PASS",
+    "cluster.page4_6_8": "PASS",
+    "type.accuracy": "PASS",
+    "type.confusion": "PASS",
+    "type.additions": "PASS"
+   }
+  }
+ },
+ "labReruns": {
+  "inventory": {
+   "qualification": {
+    "suggestions": 371,
+    "labeled": 359,
+    "matched": 316,
+    "mismatched": 43,
+    "noSource": 0
+   },
+   "fieldGt": {
+    "matchedPairs": 365,
+    "labelCorrect": 272,
+    "labelWrong": 93
+   },
+   "guardedRule": {
+    "changed": 12,
+    "fixes": 10,
+    "losses": 0,
+    "correctBefore": 272,
+    "correctAfter": 282
+   },
+   "fullReselection": {
+    "fixes": 46,
+    "losses": 36,
+    "correct": 282,
+    "denominator": 365
+   },
+   "officialProjectedAfterGuardedRule": {
+    "matched": 317,
+    "mismatched": 42,
+    "accuracy": 0.883008,
+    "grossMatchedGained": 4,
+    "diversLost": 3
+   }
+  },
+  "clusterVariants": [
+   {
+    "name": "V0_baseline",
+    "correct": 294,
+    "fixedVsProduct": 34,
+    "regressedVsProduct": 12,
+    "page4": "56/80",
+    "page6": "25/26",
+    "page8": "3/4"
+   },
+   {
+    "name": "V1_header_stack",
+    "correct": 305,
+    "fixedVsProduct": 45,
+    "regressedVsProduct": 12,
+    "page4": "67/80",
+    "page6": "25/26",
+    "page8": "3/4"
+   },
+   {
+    "name": "V2_guidance_header",
+    "correct": 301,
+    "fixedVsProduct": 41,
+    "regressedVsProduct": 12,
+    "page4": "63/80",
+    "page6": "25/26",
+    "page8": "3/4"
+   },
+   {
+    "name": "V3_stack_guidance",
+    "correct": 312,
+    "fixedVsProduct": 52,
+    "regressedVsProduct": 12,
+    "page4": "74/80",
+    "page6": "25/26",
+    "page8": "3/4"
+   },
+   {
+    "name": "V4_stack_guidance_ownership",
+    "correct": 318,
+    "fixedVsProduct": 59,
+    "regressedVsProduct": 13,
+    "page4": "80/80",
+    "page6": "25/26",
+    "page8": "3/4"
+   },
+   {
+    "name": "V5_plus_instruction",
+    "correct": 318,
+    "fixedVsProduct": 59,
+    "regressedVsProduct": 13,
+    "page4": "80/80",
+    "page6": "25/26",
+    "page8": "3/4"
+   },
+   {
+    "name": "V6_plus_option_hygiene",
+    "correct": 318,
+    "fixedVsProduct": 59,
+    "regressedVsProduct": 13,
+    "page4": "80/80",
+    "page6": "25/26",
+    "page8": "3/4"
+   }
+  ],
+  "clusterIncrements": {
+   "H1_V1_vs_V0": {
+    "fixes": 11,
+    "regressions": 0,
+    "fixedAmountCells": [
+     "p04-numb-001..011"
+    ],
+    "p04_numb_012_fixed": false
+   },
+   "H2_V2_vs_V0": {
+    "fixes": 7,
+    "regressions": 0,
+    "fixedIncomeCells": [
+     "p04-text-001",
+     "p04-text-003",
+     "p04-text-004",
+     "p04-text-006",
+     "p04-text-007",
+     "p04-text-009",
+     "p04-text-010"
+    ]
+   },
+   "H3_V4_vs_V3": {
+    "netCorrect": 6,
+    "grossNewProductCorrectLosses": [
+     "p01-date-002",
+     "p01-text-007",
+     "p02-mult-004",
+     "p02-mult-005"
+    ],
+    "netProductRegressions": 1,
+    "page4Fixes": [
+     "p04-text-012",
+     "p04-text-013",
+     "p04-text-015",
+     "p04-text-016",
+     "p04-text-018",
+     "p04-numb-012"
+    ],
+    "page4Regressions": 0
+   }
+  },
+  "detection": {
+   "missingTotal": 23,
+   "clusterMissing": 16,
+   "clusterByCause": {
+    "prototype_found": 2,
+    "weak_geometry": 11,
+    "no_prototype": 3
+   },
+   "weakGeometryGateFailing": 9,
+   "weakGeometryGatePassButIoU_lt_0_5": [
+    "p06-numb-012",
+    "p06-numb-014"
+   ]
+  },
+  "type": {
+   "matched": 365,
+   "typeBefore": 285,
+   "typeR8": 352,
+   "typeR6": 356,
+   "typeD": 358,
+   "strongBefore": "7/156",
+   "strongR8": "6/156",
+   "strongR6": "10/156",
+   "strongD": "6/153",
+   "strongC": "2/152",
+   "fixHarmR8": {
+    "fixes": 69,
+    "harms": 2,
+    "harmIds": [
+     "p02-text-030",
+     "p03-text-004"
+    ]
+   },
+   "fixHarmD": {
+    "fixes": 74,
+    "harms": 1,
+    "harmIds": [
+     "p03-text-004"
+    ]
+   },
+   "fullyCorrect": {
+    "before": 225,
+    "r8": 264,
+    "d": 267,
+    "denominator": 388
+   },
+   "additions": {
+    "geometric": 48,
+    "matched": 48,
+    "wrongBefore": 9,
+    "correctR8": 46,
+    "correctD": 46
+   }
+  }
+ },
+ "claims": [
+  {
+   "id": "INV1",
+   "group": "inventory",
+   "claim": "Official qualification metric reproduces 371 suggestions / 359 labeled / 316 matched / 43 mismatched / 0 no-source, accuracy 0.880223, per page 5,15,3,11,0,5,2,2.",
+   "status": "PASS",
+   "evidence": "Dart scorer rerun exit 1, verdict FAIL, exact counts and per-page counts; Python lab rerun returns the same 43 ids and per-page distribution."
+  },
+  {
+   "id": "INV2",
+   "group": "inventory",
+   "claim": "All 43 official mismatches are present with correct field id, page, type, geometry, expected GT label, actual label, and the one-to-one GT pairing.",
+   "status": "PASS",
+   "evidence": "43/43 present; 39 paired to the recomputed one-to-one GT pair; 4 are unmatched false-positive suggestions with gtFieldId null by design; 0 discrepancies larger than 0.011 pt; ids match the recomputed official-mismatch order."
+  },
+  {
+   "id": "INV3",
+   "group": "inventory",
+   "claim": "All 12 unlabeled suggestions are present with correct field id, page, type, geometry, expected GT label, and pairing.",
+   "status": "PASS",
+   "evidence": "12/12 present, all have labelText null, all pair to the stated GT field; 0 discrepancies."
+  },
+  {
+   "id": "INV4",
+   "group": "inventory",
+   "claim": "Every 43/12 record has a supported cause, and the cause counts are correct.",
+   "status": "PASS_WITH_CORRECTIONS",
+   "evidence": "Cause counts recompute exactly (wrong43: ocr_glyph_error 10, table_cell_fragment 10, false_positive_duplicate 4, question_heading_borrowed 3, borrowed_caption_other_field 3, stacked_header_wrong_owner 2, stacked_header_overreach 2, prose_or_instruction 2, scorer_gt_soft_hyphen 2, option_word_borrowed 2, stacked_header_partial 1, row_heading_borrowed 1, merged_question_option 1; unlabeled12: merged_option_line 3, table_header_lost 3, short_abbreviation_suppressed 2, low_confidence_ocr 2, option_word_missing_from_ocr 1, remote_multiline_option_not_attached 1). Causes are supported by nearest text-layer/OCR lines and geometry, with wording corrections C5-C7."
+  },
+  {
+   "id": "INV5",
+   "group": "inventory",
+   "claim": "The 7 sibling swaps are the correct ids and are true swaps.",
+   "status": "PASS",
+   "evidence": "All 7 actual labels equal another near GT field's label (owner labels p02-chk-007/-012/-016, p02-chk-022, p04-chk-035, p02-mult-001, p07-text-002); all are GT-wrong before; all pair to the expected GT field; guarded rule fixes 7/7 with 0 losses."
+  },
+  {
+   "id": "INV6",
+   "group": "inventory",
+   "claim": "Structural evidence: each borrowed label sits in the same row band (overlap or <=8 pt gap); nein is the caption of p04-chk-038.",
+   "status": "FAIL",
+   "evidence": "4/7 borrowed lines are not same-row: s_p1_0050 20.77 pt below, s_p3_0067 34.68 pt above, s_p1_0051 39.49 pt below, s_p6_0018 110.01 pt above; the only same-row/near cases are the three divers at 0.0. The 'nein' borrowed by s_p3_0067 is the caption of p04-chk-035 (x452.59,y570.38), not p04-chk-038 (x511.30,y611.26).",
+   "correction": "C1, C2"
+  },
+  {
+   "id": "INV7",
+   "group": "inventory",
+   "claim": "Guarded override: 12 changed, 10 fixes, 0 losses, field-GT 272/365 -> 282/365.",
+   "status": "PASS",
+   "evidence": "Lab rerun and independent arithmetic both give 12 changed / 10 fixes / 0 losses / 282 correct; all 10 before-labels are GT-wrong, all 10 after-labels equal GT under the official normalizer; both neutral changes were already wrong."
+  },
+  {
+   "id": "INV8",
+   "group": "inventory",
+   "claim": "Two further stacked-header ownership cases (s_p1_0003, s_p1_0014) are also fixed; measured effect includes 2 stacked-header ownership fixes.",
+   "status": "FAIL",
+   "evidence": "Guarded changes include s_p1_0014 only. s_p1_0003 rule caption is 'Familienstand' but guarded_override returns False with no reasons (not in guardedChanges). The 10 fixes are 7 siblings + s_p1_0014 + s_p0_0035 + s_p6_0003. s_p1_0003 is fixed only by full reselection.",
+   "correction": "C3"
+  },
+  {
+   "id": "INV9",
+   "group": "inventory",
+   "claim": "Full reselection 46 fixes / 36 losses, 272 -> 282; it additionally fixes s_p1_0002, s_p1_0040, s_p1_0046.",
+   "status": "PASS",
+   "evidence": "Independent recomputation gives 46 fixes / 36 losses / 282 correct; p02-date-001 (s_p1_0002), p02-text-024 (s_p1_0040), p02-date-005 (s_p1_0046) are all in the 46 full fixes."
+  },
+  {
+   "id": "INV10",
+   "group": "inventory",
+   "claim": "Adopting guarded labels would move the official proximity metric 316 -> 317 (4 of 43 become source-line matches; 3 divers lose the nearest-line match).",
+   "status": "PASS",
+   "evidence": "Applying the 12 after-labels to the lab qualification matcher gives 317 matched / 42 mismatched; +4 matched (s_p3_0001, s_p3_0067, s_p0_0035, s_p6_0003) and -3 divers (s_p1_0036, s_p1_0047, s_p1_0025)."
+  },
+  {
+   "id": "INV11",
+   "group": "inventory",
+   "claim": "Field-GT matching: 365 pairs, 23 unmatched GT, 6 unmatched predictions, 0 duplicates; 272/365 label-correct, 93 wrong.",
+   "status": "PASS",
+   "evidence": "Independent greedy IoU>=0.5 matcher returns exactly 365 pairs, 272 correct, 93 wrong, 23/6 unmatched, 0 duplicates."
+  },
+  {
+   "id": "INV12",
+   "group": "inventory",
+   "claim": "The two remaining guarded changes are already-wrong page-4/table labels (s_p3_0001, s_p1_0045).",
+   "status": "FAIL",
+   "evidence": "s_p3_0001 is a page-4 table cell; s_p1_0045 is a page-2 multiline field whose product label is the prose/instruction 'erhöhen oder verringern?'. Both remain wrong, but s_p1_0045 is not a page-4/table label.",
+   "correction": "C4"
+  },
+  {
+   "id": "INV13",
+   "group": "inventory",
+   "claim": "The 10 ocr_glyph_error mechanism list includes a merged 'vereinbart?ja'.",
+   "status": "FAIL",
+   "evidence": "s_p5_0015 ('vereinbart?ja') is classified merged_question_option; the 10 ocr_glyph_error records are s_p0_0031, s_p0_0035, s_p1_0011, s_p1_0033, s_p1_0054, s_p1_0056, s_p2_0044, s_p2_0046, s_p5_0005, s_p5_0021.",
+   "correction": "C5"
+  },
+  {
+   "id": "INV14",
+   "group": "inventory",
+   "claim": "The three page-4 number cells have no label because the Euro column header is not available to production analysis.",
+   "status": "FAIL",
+   "evidence": "productionOcr labels on page 4 contain the complete header lines ('Höhe der (Brutto-)', 'Einnahmen bzw.', 'der positiven Ein-', ..., '- in Euro -'); production and control pixel input are byte-identical (differingBytes 0). The cells are empty because the header is 337-395 pt above (outside caption reach). Cause name 'table_header_lost' is a misnomer.",
+   "correction": "C6"
+  },
+  {
+   "id": "CL1",
+   "group": "cluster",
+   "claim": "Cluster counts: page-4 income table 80 GT / 80 matched / 55 correct / 25 wrong / 0 missing; page 6 40 / 26 / 21 / 5 / 14; page 8 6 / 4 / 4 / 0 / 2; total 30 wrong + 16 missing.",
+   "status": "PASS",
+   "evidence": "Independent per-page recomputation gives exactly these numbers; the wrong and missing id sets match the report's perField statuses."
+  },
+  {
+   "id": "CL2",
+   "group": "cluster",
+   "claim": "Every cluster per-field entry has the correct id, GT label, product label, prediction id, IoU and status.",
+   "status": "PASS",
+   "evidence": "All 126 perField entries have predictionId and IoU equal to the recomputed one-to-one pair (0 mismatches); all product labels equal raw run labelText; all GT labels equal raw GT; all wrong/missing statuses match."
+  },
+  {
+   "id": "CL3",
+   "group": "cluster",
+   "claim": "Variant table V0-V6 correct counts, fixed/regressed vs product and per-page counts.",
+   "status": "PASS",
+   "evidence": "Rerun gives exactly 294/305/301/312/318/318/318 correct; fixed 34/45/41/52/59/59/59; regressed 12/12/12/12/13/13/13; page4 56/67/63/74/80/80/80; page6 25/26; page8 3/4."
+  },
+  {
+   "id": "CL4",
+   "group": "cluster",
+   "claim": "H1: 11 new fixes over V0, 0 regressions; page-4 total +12 vs product; 12/12 amount cells become correct (p04-numb-001..012).",
+   "status": "PARTIAL_FAIL",
+   "evidence": "V1-V0 = +11 fixes / 0 regressions (PASS). V1 page-4 fixed vs product = 12 including the baseline-fixed p04-chk-037. Incremental amount fixes are p04-numb-001..011 (11); p04-numb-012 remains wrong under V1 (still the paragraph label) and is fixed only by V4/H3. '12/12 amount cells' and P1 'fixed 12 including p04-numb-012' are wrong.",
+   "correction": "C8"
+  },
+  {
+   "id": "CL5",
+   "group": "cluster",
+   "claim": "H2: 7 new fixes over V0, 0 regressions; 8/12 income cells standalone, 12/12 with H3 ownership.",
+   "status": "PARTIAL_FAIL",
+   "evidence": "V2-V0 = +7 fixes / 0 regressions (PASS). Standalone income fixes are 7/12: p04-text-001, -003, -004, -006, -007, -009, -010; the 8th page-4 total fix is p04-chk-037 (baseline). With H3 ownership all 12 income cells are correct. '8/12 standalone' and P2 note '8 fixed by H2 alone' are wrong.",
+   "correction": "C9"
+  },
+  {
+   "id": "CL6",
+   "group": "cluster",
+   "claim": "H3: 6 new fixes / 1 new regression; page-4 +6 income-column labels; 25/25 page-4 errors fixed with H1+H2; outside page 4 it adds one regression (p07-text-003, IBAN).",
+   "status": "PARTIAL_FAIL",
+   "evidence": "V4-V3 net = +6 correct (10 gross fixes - 4 gross regressions); page-4 fixes = 6 (5 income: p04-text-012, -013, -015, -016, -018 + 1 amount: p04-numb-012), 0 page-4 regressions; page-4 25/25 requires H1+H2+H3, not H1+H2. Gross new product-correct losses are p01-date-002, p01-text-007, p02-mult-004, p02-mult-005; p07-text-003 was already wrong in V0/V3 and is not a new H3 regression. Net product-regression count +1 (13 vs 12) because V4 also recovers p02-text-006, p02-text-012, p05-numb-010.",
+   "correction": "C10, C11"
+  },
+  {
+   "id": "CL7",
+   "group": "cluster",
+   "claim": "Detection potential: 14 page-6 missing (2 prototype_found, 11 weak_geometry, 1 no_prototype) and 2 page-8 no_prototype; 11 weak cells fail the blank-band gate.",
+   "status": "PARTIAL_FAIL",
+   "evidence": "Rerun gives exactly the same 16 cluster rows and bestIoU/gate values (PASS for counts and rows). Of the 11 weak_geometry cells, 9 fail the gate; p06-numb-012 (ratio 0.552) and p06-numb-014 (0.561) pass the gate but have IoU 0.456/0.457 < 0.5. The prose '11 fail the gate' is wrong.",
+   "correction": "C12"
+  },
+  {
+   "id": "CL8",
+   "group": "cluster",
+   "claim": "Page 8: two missing Ort/Datum writing fields caused by an oversized multiline suggestion; p08-text-001 is a date/text type mismatch with the correct label.",
+   "status": "PASS",
+   "evidence": "s_p7_0003 spans y592.9-650.1 and s_p7_0006 y698.0-755.5; the two GT fields have IoU 0.3463/0.3453 with those suggestions (report says 0.35/0.36; minor rounding); p08-text-001 is GT text, predicted date, label 'Ort, Datum' correct."
+  },
+  {
+   "id": "CL9",
+   "group": "cluster",
+   "claim": "44 of the qualification scorer's 316 'correct' claims do not survive the one-to-one pairing.",
+   "status": "FAIL",
+   "evidence": "316 qualification-correct; 271 are also field-GT label-correct; 45 are not (43 paired non-correct + 2 unpaired); 1 field-GT-correct suggestion (s_p5_0021) is qualification-mismatched. '44' is only the total difference 316-272 and is off by one as a claim count.",
+   "correction": "C7"
+  },
+  {
+   "id": "CL10",
+   "group": "cluster",
+   "claim": "Ambiguous label claims = 4.",
+   "status": "NOT_AUDITED",
+   "evidence": "Peripheral official benchmark metric; not re-derived in this audit and not used by any classification claim."
+  },
+  {
+   "id": "TY1",
+   "group": "type",
+   "claim": "Matching 365; type accuracy 285/365 = 78.08%, 80 wrong types; confusion matrix as tabled; label 272/365, 272/353, exact 270/353.",
+   "status": "PASS",
+   "evidence": "Independent recomputation gives 365 pairs, 285 same-type, 80 wrong types with the exact reported id list and confusion matrix; 272 normalized-correct and 270 exact over 353 claims."
+  },
+  {
+   "id": "TY2",
+   "group": "type",
+   "claim": "All 80 wrong types carry the stated primary cause/subcause: label ownership 36 (table fragment 21, sibling/foreign 7, stacked anchor 5, missing caption 3), geometric 33 (30 text->multiline, 3 multiline->text), date 5, number 4, semantic 2.",
+   "status": "PASS",
+   "evidence": "Cause counts and every id list recompute exactly from the 80 rows; the page-4 fragments, 5 stacked anchors, 3 missing captions, 7 sibling/foreign, 4 quantity nouns, 2 percent-context and 5 date cases match raw GT/prediction labels and geometry."
+  },
+  {
+   "id": "TY3",
+   "group": "type",
+   "claim": "48 geometric additions vs the 323-suggestion baseline, all at zero IoU, append-only; 9 wrong types before, 39 correct; R8/D each correct 46/48.",
+   "status": "PASS",
+   "evidence": "Independent geometry recomputation gives 48 additions, 0 baseline predictions lost, all 48 matched, 9 wrong types with the exact reported ids/types; R8 and D each leave p03-text-004 and p08-text-001 wrong (46/48)."
+  },
+  {
+   "id": "TY4",
+   "group": "type",
+   "claim": "Strong-type gate: current 7/156 = 4.487%; R8 6/156 = 3.846%; R6 10/156 = 6.410%; D 6/153 = 3.922%; C 2/152 = 1.316%.",
+   "status": "PASS",
+   "evidence": "Official scorer confirms 156 strong / 7 mismatches with the exact 7 ids. Rerun gives 6/156, 10/156, 6/153, 2/152 with the stated mismatch ids."
+  },
+  {
+   "id": "TY5",
+   "group": "type",
+   "claim": "R8: 74 changes, 69 fixes, 2 harms; type 352/365; fully correct 264/388. D: 78 changes, 74 fixes, 1 harm; type 358/365; fully correct 267/388. R6: 356/365.",
+   "status": "PASS",
+   "evidence": "Independent recomputation: R8 74 changes/69 fixes/2 harms (p02-text-030, p03-text-004), D 78/74/1 (p03-text-004), R6 78 changes/73 fixes/2 harms; 352/358/356 same-type; 264/267 fully correct."
+  },
+  {
+   "id": "TY6",
+   "group": "type",
+   "claim": "GT text/multiline is not separable by the height/aspect test: 52/101 matched GT text pass; 6/18 matched GT multiline fail.",
+   "status": "PASS",
+   "evidence": "Recomputed 52/101 and 6/18 with the stated height>=max(2.2*line,24), width>=80, width<8*height test."
+  },
+  {
+   "id": "TY7",
+   "group": "type",
+   "claim": "The prompt's 278/359 is not an official metric; it is (285-7)/(365-6).",
+   "status": "PASS",
+   "evidence": "Arithmetic: 278/359 = (285-7)/(365-6); the official same-type denominator is 365 and the strong list has 7 entries."
+  },
+  {
+   "id": "TY8",
+   "group": "type",
+   "claim": "D strong gate 6/153 = 3.92%.",
+   "status": "PASS_WITH_CAVEAT",
+   "evidence": "Arithmetically correct, but D uses anchored labels and 3 suggestions leave the strong set (156->153); the rate is not directly comparable to the current/R8 156 denominator. Label the denominator change when comparing gates."
+  }
+ ],
+ "corrections": [
+  {
+   "id": "C1",
+   "file": "inventory",
+   "location": "§4 structural evidence",
+   "wrong": "'nein' is the caption of p04-chk-038",
+   "correct": "'nein' is the caption of p04-chk-035 (rect x443.71,y569.98; product source line x452.59,y570.38); p04-chk-038 is x511.30,y611.26",
+   "impact": "documentation only"
+  },
+  {
+   "id": "C2",
+   "file": "inventory",
+   "location": "§4 structural evidence, row membership",
+   "wrong": "Each borrowed label sits in the same row band (vertical overlap or <=8 pt gap)",
+   "correct": "Only the three divers lines are at 0.0; s_p1_0050 is 20.77 pt below, s_p3_0067 34.68 pt above, s_p1_0051 39.49 pt below, s_p6_0018 110.01 pt above. The correct general statement is 'same column/projection band, often with a larger vertical gap'.",
+   "impact": "documentation only; swap classification unchanged"
+  },
+  {
+   "id": "C3",
+   "file": "inventory",
+   "location": "§5 last paragraph and §6 measured effect",
+   "wrong": "Two stacked-header ownership cases (s_p1_0003, s_p1_0014) are fixed; 2 stacked-header cases in the 10 guarded fixes",
+   "correct": "Only s_p1_0014 is fixed by the guarded rule; s_p1_0003 has the correct rule caption but guarded_override does not trigger. The 10 fixes = 7 sibling + s_p1_0014 + s_p0_0035 + s_p6_0003.",
+   "impact": "the 10/0 measurement is unaffected; the composition description is corrected"
+  },
+  {
+   "id": "C4",
+   "file": "inventory",
+   "location": "§5 neutral changes",
+   "wrong": "two remaining guarded changes are page-4/table labels (s_p3_0001, s_p1_0045)",
+   "correct": "s_p3_0001 is page-4 table; s_p1_0045 is a page-2 multiline field with a prose label. Both remain wrong/neutral.",
+   "impact": "documentation only"
+  },
+  {
+   "id": "C5",
+   "file": "inventory",
+   "location": "§2 ocr_glyph_error mechanism",
+   "wrong": "the 10 glyph cases include a merged 'vereinbart?ja'",
+   "correct": "s_p5_0015 ('vereinbart?ja') is cause merged_question_option; the 10 glyph cases are s_p0_0031, s_p0_0035, s_p1_0011, s_p1_0033, s_p1_0054, s_p1_0056, s_p2_0044, s_p2_0046, s_p5_0005, s_p5_0021.",
+   "impact": "documentation only"
+  },
+  {
+   "id": "C6",
+   "file": "inventory",
+   "location": "§3 unlabeled table_header_lost",
+   "wrong": "page-4 Euro column header not available to production analysis",
+   "correct": "productionOcr page 4 contains the full header lines; production and control pixels are byte-identical. The three cells are empty because the header is 337-395 pt above and outside caption reach. 'Remote header out of reach' is the accurate cause.",
+   "impact": "cause label/wording; count unchanged"
+  },
+  {
+   "id": "C7",
+   "file": "cluster",
+   "location": "§1 reconciliation",
+   "wrong": "44 of the 316 correct claims do not survive the pairing",
+   "correct": "271 of 316 are field-GT-correct; 45 are not (43 paired non-correct + 2 unpaired); 1 field-GT-correct suggestion (s_p5_0021) is qualification-mismatched. 44 is the total difference 316-272, not a claim count.",
+   "impact": "metric reconciliation only"
+  },
+  {
+   "id": "C8",
+   "file": "cluster",
+   "location": "§7 H1 detail, §8 P1",
+   "wrong": "12/12 amount cells become correct; fixed 12 including p04-numb-012",
+   "correct": "11/12 amount cells: p04-numb-001..011. p04-numb-012 remains wrong under V1 and is fixed only by V4/H3. V1 page-4 total fixed vs product is 12 including p04-chk-037.",
+   "impact": "H1/P1 measured potential corrected from 12 to 11"
+  },
+  {
+   "id": "C9",
+   "file": "cluster",
+   "location": "§7 H2 detail, §8 P2 note",
+   "wrong": "8/12 income cells standalone; 8 fixed by H2 alone",
+   "correct": "7/12 income cells: p04-text-001, -003, -004, -006, -007, -009, -010. The 8th page-4 total fix is p04-chk-037 (baseline). 12/12 with H3 ownership is correct.",
+   "impact": "H2/P2 measured potential corrected from 8 to 7"
+  },
+  {
+   "id": "C10",
+   "file": "cluster",
+   "location": "§7 H3 detail",
+   "wrong": "fixes the remaining 6 income cells",
+   "correct": "H3 fixes 5 remaining income cells (p04-text-012, -013, -015, -016, -018) plus 1 amount cell (p04-numb-012); 25/25 page-4 needs H1+H2+H3.",
+   "impact": "composition wording only"
+  },
+  {
+   "id": "C11",
+   "file": "cluster",
+   "location": "§7 H3 detail",
+   "wrong": "Outside page 4 it adds one regression (p07-text-003, IBAN)",
+   "correct": "Gross new product-correct losses are p01-date-002, p01-text-007, p02-mult-004, p02-mult-005 (4); net product-regression count +1 because V4 recovers p02-text-006, p02-text-012, p05-numb-010. p07-text-003 was already wrong in V0/V3 and is not a new H3 regression. The ruled-table-column guard recommendation stands.",
+   "impact": "risk statement corrected; net +1 is right, identity/gross count was wrong"
+  },
+  {
+   "id": "C12",
+   "file": "cluster",
+   "location": "§4 detection prose",
+   "wrong": "Eleven weak-geometry cells fail the blank-band gate",
+   "correct": "9 fail the gate; p06-numb-012 (0.552) and p06-numb-014 (0.561) pass the gate but fail IoU>=0.5 (0.456/0.457).",
+   "impact": "prose only; P6 zero-recovery conclusion unchanged"
+  },
+  {
+   "id": "C13",
+   "file": "cluster",
+   "location": "§5 page 8",
+   "wrong": "small writing fields IoU 0.35/0.36",
+   "correct": "Exact IoU 0.3463/0.3453 (0.35 at two decimals for both).",
+   "impact": "rounding only"
+  },
+  {
+   "id": "C14",
+   "file": "cluster",
+   "location": "§7 H1/H2/H3 cluster-effect column",
+   "wrong": "page4 +12 amount labels / +8 income labels standalone mix incremental and product-baseline counts",
+   "correct": "The variant-table parentheticals are vs the product baseline (V1 +12 page-4 total including p04-chk-037; V2 +8 including p04-chk-037). The H-row incremental fixes vs the previous variant are 11 (H1) and 7 (H2).",
+   "impact": "label the baseline in the H rows"
+  },
+  {
+   "id": "C15",
+   "file": "type",
+   "location": "§6 D strong gate",
+   "wrong": "D 6/153 is presented next to current 7/156 without noting the denominator change",
+   "correct": "The 3-field denominator change (156->153) comes from anchored labels leaving the strong set; the 3.92% is arithmetically correct but not directly comparable to the 4.49% current gate.",
+   "impact": "comparability caveat only"
+  },
+  {
+   "id": "C16",
+   "file": "inventory",
+   "location": "§4 sibling table Type column",
+   "wrong": "Type column is ambiguous",
+   "correct": "It shows the GT type; for s_p6_0018 GT is multiline while the product suggestion is text, and for s_p1_0050 GT is text while the product suggestion is multiline. The ownership facts are unaffected.",
+   "impact": "documentation only"
+  },
+  {
+   "id": "C17",
+   "file": "cluster",
+   "location": "§1 official metrics",
+   "wrong": "Ambiguous label claims = 4 without definition",
+   "correct": "Peripheral benchmark metric; not defined in the report and not re-derived here. It does not affect any classification claim.",
+   "impact": "none"
+  }
+ ],
+ "samples": [
+  {
+   "suggestion": "s_p0_0031",
+   "gt": "p01-chk-021",
+   "page": 1,
+   "productType": "checkbox",
+   "gtType": "checkbox",
+   "actual": "UStudent/in oder Auszubildender",
+   "gtLabel": "Student/in oder Auszubildende/r",
+   "iou": 0.8334,
+   "official43": true,
+   "official12": false,
+   "cause": "ocr_glyph_error",
+   "textLineEqualsGt": {
+    "text": "Student/in oder Auszubildende/r",
+    "distance": 0.0
+   },
+   "ocrLineContainsActual": {
+    "text": "Arbeitnehmer/in USelbständige/rBeamter/Beamtin UStudent/in oder Auszubildender",
+    "distance": 0.0
+   }
+  },
+  {
+   "suggestion": "s_p0_0035",
+   "gt": "p01-chk-024",
+   "page": 1,
+   "productType": "checkbox",
+   "gtType": "checkbox",
+   "actual": "Jaus sonstigen Gründen nicht erwerbstäig",
+   "gtLabel": "aus sonstigen Gründen nicht erwerbstätig",
+   "iou": 0.8334,
+   "official43": true,
+   "official12": false,
+   "cause": "ocr_glyph_error",
+   "textLineEqualsGt": {
+    "text": "aus sonstigen Gründen nicht erwerbstätig",
+    "distance": 4.2
+   },
+   "ocrLineContainsActual": {
+    "text": "Rentner/in oder Pensionär/in Jarbeitslos Jaus sonstigen Gründen nicht erwerbstäig",
+    "distance": 0.0
+   }
+  },
+  {
+   "suggestion": "s_p0_0037",
+   "gt": "p01-chk-025",
+   "page": 1,
+   "productType": "checkbox",
+   "gtType": "checkbox",
+   "actual": "2 Haben Sie in den letzten zwölf Monaten bereits Wohngeld beantragt oder erhalten?",
+   "gtLabel": "ja",
+   "iou": 0.8442,
+   "official43": true,
+   "official12": false,
+   "cause": "question_heading_borrowed",
+   "textLineEqualsGt": {
+    "text": "ja",
+    "distance": 0.0
+   },
+   "ocrLineContainsActual": {
+    "text": "2 Haben Sie in den letzten zwölf Monaten bereits Wohngeld beantragt oder erhalten?",
+    "distance": 19.08
+   }
+  },
+  {
+   "suggestion": "s_p1_0002",
+   "gt": "p02-date-001",
+   "page": 2,
+   "productType": "text",
+   "gtType": "date",
+   "actual": "Geburtsort",
+   "gtLabel": "Geburtsdatum,\nGeburtsort",
+   "iou": 0.9372,
+   "official43": true,
+   "official12": false,
+   "cause": "stacked_header_partial",
+   "textLineEqualsGt": null,
+   "ocrLineContainsActual": {
+    "text": "Geburtsort",
+    "distance": 21.21
+   }
+  },
+  {
+   "suggestion": "s_p1_0003",
+   "gt": "p02-text-005",
+   "page": 2,
+   "productType": "text",
+   "gtType": "text",
+   "actual": "Geschlecht",
+   "gtLabel": "Familienstand",
+   "iou": 0.8968,
+   "official43": true,
+   "official12": false,
+   "cause": "stacked_header_wrong_owner",
+   "textLineEqualsGt": {
+    "text": "Familienstand",
+    "distance": 28.9
+   },
+   "ocrLineContainsActual": {
+    "text": "Geschlecht",
+    "distance": 6.81
+   }
+  },
+  {
+   "suggestion": "s_p1_0040",
+   "gt": "p02-text-024",
+   "page": 2,
+   "productType": "date",
+   "gtType": "text",
+   "actual": "Geburtsdatum, Geburtsort",
+   "gtLabel": "Geburtsdatum,",
+   "iou": 0.9602,
+   "official43": true,
+   "official12": false,
+   "cause": "stacked_header_overreach",
+   "textLineEqualsGt": {
+    "text": "Geburtsdatum,",
+    "distance": 159.52
+   },
+   "ocrLineContainsActual": {
+    "text": "Geburtsort",
+    "distance": 151.84
+   }
+  },
+  {
+   "suggestion": "s_p1_0048",
+   "gt": "p02-text-027",
+   "page": 2,
+   "productType": "text",
+   "gtType": "text",
+   "actual": "Staatsangehörigkeit",
+   "gtLabel": "Staatsange­\nhörigkeit",
+   "iou": 0.962,
+   "official43": true,
+   "official12": false,
+   "cause": "scorer_gt_soft_hyphen",
+   "textLineEqualsGt": null,
+   "ocrLineContainsActual": {
+    "text": "hörigkeit",
+    "distance": 173.15
+   }
+  },
+  {
+   "suggestion": "s_p1_0051",
+   "gt": "p02-text-030",
+   "page": 2,
+   "productType": "text",
+   "gtType": "text",
+   "actual": "Grund für die Änderung",
+   "gtLabel": "Geburtsdatum,",
+   "iou": 0.956,
+   "official43": true,
+   "official12": false,
+   "cause": "borrowed_caption_other_field",
+   "textLineEqualsGt": {
+    "text": "Geburtsdatum,",
+    "distance": 197.77
+   },
+   "ocrLineContainsActual": {
+    "text": "Grund für die Änderung",
+    "distance": 37.84
+   }
+  },
+  {
+   "suggestion": "s_p1_0056",
+   "gt": "p02-chk-021",
+   "page": 2,
+   "productType": "checkbox",
+   "gtType": "checkbox",
+   "actual": "Dia",
+   "gtLabel": "ja",
+   "iou": 0.8334,
+   "official43": true,
+   "official12": false,
+   "cause": "ocr_glyph_error",
+   "textLineEqualsGt": {
+    "text": "ja",
+    "distance": 0.0
+   },
+   "ocrLineContainsActual": {
+    "text": "Dia",
+    "distance": 0.0
+   }
+  },
+  {
+   "suggestion": "s_p1_0076",
+   "gt": "p02-chk-031",
+   "page": 2,
+   "productType": "checkbox",
+   "gtType": "checkbox",
+   "actual": "Bei nicht nur vorübergehend getrennt lebenden Eltern oder Pflegeeltern:",
+   "gtLabel": "ja",
+   "iou": 0.8713,
+   "official43": true,
+   "official12": false,
+   "cause": "row_heading_borrowed",
+   "textLineEqualsGt": {
+    "text": "ja",
+    "distance": 0.0
+   },
+   "ocrLineContainsActual": {
+    "text": "Bei nicht nur vorübergehend getrennt lebenden Eltern oder Pflegeeltern:",
+    "distance": 63.38
+   }
+  },
+  {
+   "suggestion": "s_p2_0001",
+   "gt": "p03-chk-001",
+   "page": 3,
+   "productType": "checkbox",
+   "gtType": "checkbox",
+   "actual": "10 Ist ein Haushaltsmitglied innerhalb der letzten zwölf Monate verstorben?",
+   "gtLabel": "ja",
+   "iou": 0.8316,
+   "official43": true,
+   "official12": false,
+   "cause": "question_heading_borrowed",
+   "textLineEqualsGt": {
+    "text": "ja",
+    "distance": 0.0
+   },
+   "ocrLineContainsActual": {
+    "text": "10 Ist ein Haushaltsmitglied innerhalb der letzten zwölf Monate verstorben?",
+    "distance": 61.86
+   }
+  },
+  {
+   "suggestion": "s_p2_0046",
+   "gt": "p03-chk-036",
+   "page": 3,
+   "productType": "checkbox",
+   "gtType": "checkbox",
+   "actual": "Ausbildungsgeld (SGB II)",
+   "gtLabel": "Ausbildungsgeld (SGB III)",
+   "iou": 0.8219,
+   "official43": true,
+   "official12": false,
+   "cause": "ocr_glyph_error",
+   "textLineEqualsGt": {
+    "text": "Ausbildungsgeld (SGB III)",
+    "distance": 5.98
+   },
+   "ocrLineContainsActual": {
+    "text": "Ausbildungsgeld (SGB II)",
+    "distance": 1.43
+   }
+  },
+  {
+   "suggestion": "s_p3_0001",
+   "gt": "p04-text-001",
+   "page": 4,
+   "productType": "multiline",
+   "gtType": "text",
+   "actual": "(Name, Vorname)",
+   "gtLabel": "Art der Einnahmen, z. B.",
+   "iou": 0.9779,
+   "official43": true,
+   "official12": false,
+   "cause": "table_cell_fragment",
+   "textLineEqualsGt": {
+    "text": "Art der Einnahmen, z. B.",
+    "distance": 120.36
+   },
+   "ocrLineContainsActual": {
+    "text": "(Name, Vorname)",
+    "distance": 30.62
+   }
+  },
+  {
+   "suggestion": "s_p3_0030",
+   "gt": "p04-numb-006",
+   "page": 4,
+   "productType": "multiline",
+   "gtType": "number",
+   "actual": "- in Euro -",
+   "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+   "iou": 0.9607,
+   "official43": true,
+   "official12": false,
+   "cause": "table_cell_fragment",
+   "textLineEqualsGt": null,
+   "ocrLineContainsActual": {
+    "text": "- in Euro -",
+    "distance": 166.31
+   }
+  },
+  {
+   "suggestion": "s_p5_0005",
+   "gt": "p06-chk-005",
+   "page": 6,
+   "productType": "checkbox",
+   "gtType": "checkbox",
+   "actual": "O sonstige(r) Nutzungsberechtigte(r) (z. B. Inhaber(in) einer Genossenschaftswohnung oder eines mietähnlichen Dauervwohnrechts)",
+   "gtLabel": "sonstige(r) Nutzungsberechtigte(r) (z. B. Inhaber(in) einer Genossenschaftswohnung oder eines mietähnlichen Dauerwohnrechts)",
+   "iou": 0.7722,
+   "official43": true,
+   "official12": false,
+   "cause": "ocr_glyph_error",
+   "textLineEqualsGt": {
+    "text": "sonstige(r) Nutzungsberechtigte(r) (z. B. Inhaber(in) einer Genossenschaftswohnung oder eines mietähnlichen Dauerwohnrechts)",
+    "distance": 0.0
+   },
+   "ocrLineContainsActual": {
+    "text": "O sonstige(r) Nutzungsberechtigte(r) (z. B. Inhaber(in) einer Genossenschaftswohnung oder eines mietähnlichen Dauervwohnrechts)",
+    "distance": 2.49
+   }
+  },
+  {
+   "suggestion": "s_p5_0009",
+   "gt": "p06-numb-001",
+   "page": 6,
+   "productType": "number",
+   "gtType": "number",
+   "actual": "(Falls Sie in Untermiete wohnen, geben Sie bitte nur die Quadratmeter der Räume an, die Sie gemietet haben.)",
+   "gtLabel": "Gesamtfläche des Wohnraums",
+   "iou": 0.6092,
+   "official43": true,
+   "official12": false,
+   "cause": "prose_or_instruction",
+   "textLineEqualsGt": {
+    "text": "Gesamtfläche des Wohnraums",
+    "distance": 260.39
+   },
+   "ocrLineContainsActual": {
+    "text": "m",
+    "distance": 0.0
+   }
+  },
+  {
+   "suggestion": "s_p5_0015",
+   "gt": "p06-chk-013",
+   "page": 6,
+   "productType": "checkbox",
+   "gtType": "checkbox",
+   "actual": "vereinbart?ja",
+   "gtLabel": "ja",
+   "iou": 0.8334,
+   "official43": true,
+   "official12": false,
+   "cause": "merged_question_option",
+   "textLineEqualsGt": {
+    "text": "ja",
+    "distance": 0.0
+   },
+   "ocrLineContainsActual": {
+    "text": "26 Wurde die Miete gemindert oder mit dem Vermieter eine niedrigere Miete vereinbart?ja",
+    "distance": 0.0
+   }
+  },
+  {
+   "suggestion": "s_p5_0021",
+   "gt": "p06-chk-017",
+   "page": 6,
+   "productType": "checkbox",
+   "gtType": "checkbox",
+   "actual": "von anderen Personen entgeltlich (bitte Vertrag vorlegen)) oder unentgeltlich mitbewohnt",
+   "gtLabel": "von anderen Personen entgeltlich (bitte Vertrag vorlegen) oder unentgeltlich mitbewohnt",
+   "iou": 0.8825,
+   "official43": true,
+   "official12": false,
+   "cause": "ocr_glyph_error",
+   "textLineEqualsGt": {
+    "text": "von anderen Personen entgeltlich (bitte Vertrag vorlegen) oder unentgeltlich mitbewohnt",
+    "distance": 0.0
+   },
+   "ocrLineContainsActual": {
+    "text": "von anderen Personen entgeltlich (bitte Vertrag vorlegen)) oder unentgeltlich mitbewohnt",
+    "distance": 3.93
+   }
+  },
+  {
+   "suggestion": "s_p6_0003",
+   "gt": "p07-date-001",
+   "page": 7,
+   "productType": "text",
+   "gtType": "date",
+   "actual": "Behörde)",
+   "gtLabel": "Seit wann?",
+   "iou": 0.5073,
+   "official43": true,
+   "official12": false,
+   "cause": "borrowed_caption_other_field",
+   "textLineEqualsGt": {
+    "text": "Seit wann?",
+    "distance": 0.0
+   },
+   "ocrLineContainsActual": {
+    "text": "Hat sich eine dritte Person gegenüber der Ausländerbehörde/Auslandsvertretung nach § 68 des",
+    "distance": 112.36
+   }
+  },
+  {
+   "suggestion": "s_p6_0018",
+   "gt": "p07-mult-004",
+   "page": 7,
+   "productType": "text",
+   "gtType": "multiline",
+   "actual": "Für wen? (Name, Vorname)",
+   "gtLabel": "folgende/n Person/Leistungsträger (Name, Vorname, Anschrift)",
+   "iou": 0.9486,
+   "official43": true,
+   "official12": false,
+   "cause": "borrowed_caption_other_field",
+   "textLineEqualsGt": {
+    "text": "folgende/n Person/Leistungsträger (Name, Vorname, Anschrift)",
+    "distance": 0.0
+   },
+   "ocrLineContainsActual": {
+    "text": "Für wen? (Name, Vorname)",
+    "distance": 110.56
+   }
+  },
+  {
+   "suggestion": "s_p0_0029",
+   "gt": "p01-chk-019",
+   "page": 1,
+   "productType": "checkbox",
+   "gtType": "checkbox",
+   "actual": null,
+   "gtLabel": "Selbständige/r",
+   "iou": 0.8334,
+   "official43": false,
+   "official12": true,
+   "cause": "merged_option_line",
+   "textLineEqualsGt": {
+    "text": "Selbständige/r",
+    "distance": 0.0
+   },
+   "ocrLineContainsActual": null
+  },
+  {
+   "suggestion": "s_p1_0019",
+   "gt": "p02-chk-005",
+   "page": 2,
+   "productType": "checkbox",
+   "gtType": "checkbox",
+   "actual": null,
+   "gtLabel": "weiblich",
+   "iou": 0.9216,
+   "official43": false,
+   "official12": true,
+   "cause": "option_word_missing_from_ocr",
+   "textLineEqualsGt": {
+    "text": "weiblich",
+    "distance": 0.0
+   },
+   "ocrLineContainsActual": null
+  },
+  {
+   "suggestion": "s_p1_0070",
+   "gt": "p02-chk-029",
+   "page": 2,
+   "productType": "checkbox",
+   "gtType": "checkbox",
+   "actual": null,
+   "gtLabel": "ja",
+   "iou": 0.8334,
+   "official43": false,
+   "official12": true,
+   "cause": "low_confidence_ocr",
+   "textLineEqualsGt": {
+    "text": "ja",
+    "distance": 0.0
+   },
+   "ocrLineContainsActual": null
+  },
+  {
+   "suggestion": "s_p3_0052",
+   "gt": "p04-numb-010",
+   "page": 4,
+   "productType": "text",
+   "gtType": "number",
+   "actual": null,
+   "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+   "iou": 0.9742,
+   "official43": false,
+   "official12": true,
+   "cause": "table_header_lost",
+   "textLineEqualsGt": null,
+   "ocrLineContainsActual": null
+  },
+  {
+   "suggestion": "s_p4_0029",
+   "gt": "p05-chk-017",
+   "page": 5,
+   "productType": "checkbox",
+   "gtType": "checkbox",
+   "actual": null,
+   "gtLabel": "Verfolgung oder ihnen Gleich­\ngestellte im Sinne des Bundes­\nentschädigungsgesetzes",
+   "iou": 0.8461,
+   "official43": false,
+   "official12": true,
+   "cause": "remote_multiline_option_not_attached",
+   "textLineEqualsGt": null,
+   "ocrLineContainsActual": null
+  },
+  {
+   "suggestion": "s_p5_0006",
+   "gt": "p06-mult-001",
+   "page": 6,
+   "productType": "text",
+   "gtType": "multiline",
+   "actual": "Bitte legen Sie den Mietvertrag oder eine Mietbescheinigung vor. (Name, Vorname, ggf. Geburtsname, Anschrift)",
+   "gtLabel": "(Name, Vorname, ggf. Geburtsname, Anschrift)",
+   "iou": 0.7643,
+   "official43": false,
+   "official12": false,
+   "cause": "cluster",
+   "textLineEqualsGt": {
+    "text": "(Name, Vorname, ggf. Geburtsname, Anschrift)",
+    "distance": 0.0
+   },
+   "ocrLineContainsActual": {
+    "text": "(Name, Vorname, ggf. Geburtsname, Anschrift)",
+    "distance": 0.0
+   }
+  },
+  {
+   "suggestion": "s_p5_0019",
+   "gt": "p06-chk-015",
+   "page": 6,
+   "productType": "checkbox",
+   "gtType": "checkbox",
+   "actual": "D ausschließlich beruflich oder gewerblich genutzt",
+   "gtLabel": "ausschließlich beruflich oder gewerblich genutzt",
+   "iou": 0.8972,
+   "official43": false,
+   "official12": false,
+   "cause": "cluster",
+   "textLineEqualsGt": {
+    "text": "ausschließlich beruflich oder gewerblich genutzt",
+    "distance": 0.0
+   },
+   "ocrLineContainsActual": {
+    "text": "D ausschließlich beruflich oder gewerblich genutzt",
+    "distance": 1.41
+   }
+  },
+  {
+   "suggestion": "s_p3_0067",
+   "gt": "p04-chk-037",
+   "page": 4,
+   "productType": "checkbox",
+   "gtType": "checkbox",
+   "actual": "nein",
+   "gtLabel": "ja",
+   "iou": 0.882,
+   "official43": true,
+   "official12": false,
+   "cause": "option_word_borrowed",
+   "textLineEqualsGt": {
+    "text": "ja",
+    "distance": 0.0
+   },
+   "ocrLineContainsActual": {
+    "text": "nein",
+    "distance": 35.94
+   }
+  }
+ ],
+ "siblingCases": [
+  {
+   "suggestionId": "s_p1_0025",
+   "gtFieldId": "p02-text-017",
+   "page": 2,
+   "type": "text",
+   "geometry": {
+    "x": 255.5,
+    "y": 180.75,
+    "width": 84.62,
+    "height": 14.75
+   },
+   "expectedGtLabel": "Familienstand",
+   "actualLabel": "divers",
+   "borrowedGtOwner": {
+    "fieldId": "p02-chk-007",
+    "type": "checkbox",
+    "label": "divers",
+    "dx": 6.6,
+    "dy": 7.4
+   },
+   "borrowedLine": {
+    "text": "divers",
+    "relation": "above",
+    "distance": 0.0,
+    "projection": 1.0
+   },
+   "ownCaptionRule": "Familienstand",
+   "ownCaptionRelation": "above",
+   "ownCaptionLine": {
+    "text": "Familienstand",
+    "distance": 105.65,
+    "projection": 1.0
+   },
+   "before": "divers",
+   "afterGuard": "Familienstand",
+   "beforeCorrect": false,
+   "afterCorrect": true
+  },
+  {
+   "suggestionId": "s_p1_0036",
+   "gtFieldId": "p02-text-019",
+   "page": 2,
+   "type": "text",
+   "geometry": {
+    "x": 255.5,
+    "y": 218.88,
+    "width": 84.62,
+    "height": 15.12
+   },
+   "expectedGtLabel": "Familienstand",
+   "actualLabel": "divers",
+   "borrowedGtOwner": {
+    "fieldId": "p02-chk-012",
+    "type": "checkbox",
+    "label": "divers",
+    "dx": 6.6,
+    "dy": 7.4
+   },
+   "borrowedLine": {
+    "text": "divers",
+    "relation": "above",
+    "distance": 0.0,
+    "projection": 1.0
+   },
+   "ownCaptionRule": "Familienstand",
+   "ownCaptionRelation": "column",
+   "ownCaptionLine": {
+    "text": "Familienstand",
+    "distance": 143.77,
+    "projection": 1.0
+   },
+   "before": "divers",
+   "afterGuard": "Familienstand",
+   "beforeCorrect": false,
+   "afterCorrect": true
+  },
+  {
+   "suggestionId": "s_p1_0047",
+   "gtFieldId": "p02-text-029",
+   "page": 2,
+   "type": "text",
+   "geometry": {
+    "x": 255.5,
+    "y": 257.38,
+    "width": 84.62,
+    "height": 14.75
+   },
+   "expectedGtLabel": "Familienstand",
+   "actualLabel": "divers",
+   "borrowedGtOwner": {
+    "fieldId": "p02-chk-016",
+    "type": "checkbox",
+    "label": "divers",
+    "dx": 6.6,
+    "dy": 7.4
+   },
+   "borrowedLine": {
+    "text": "divers",
+    "relation": "above",
+    "distance": 0.0,
+    "projection": 1.0
+   },
+   "ownCaptionRule": "Familienstand",
+   "ownCaptionRelation": "column",
+   "ownCaptionLine": {
+    "text": "Familienstand",
+    "distance": 182.27,
+    "projection": 1.0
+   },
+   "before": "divers",
+   "afterGuard": "Familienstand",
+   "beforeCorrect": false,
+   "afterCorrect": true
+  },
+  {
+   "suggestionId": "s_p1_0050",
+   "gtFieldId": "p02-text-026",
+   "page": 2,
+   "type": "text",
+   "geometry": {
+    "x": 462.88,
+    "y": 257.38,
+    "width": 84.62,
+    "height": 37.38
+   },
+   "expectedGtLabel": "Derzeit ausgeübte",
+   "actualLabel": "nein",
+   "borrowedGtOwner": {
+    "fieldId": "p02-chk-022",
+    "type": "checkbox",
+    "label": "nein",
+    "dx": 49.2,
+    "dy": 56.3
+   },
+   "borrowedLine": {
+    "text": "nein",
+    "relation": "below",
+    "distance": 20.77,
+    "projection": 1.0
+   },
+   "ownCaptionRule": "Derzeit ausgeübte",
+   "ownCaptionRelation": "column",
+   "ownCaptionLine": {
+    "text": "Derzeit ausgeübte",
+    "distance": 182.27,
+    "projection": 1.0
+   },
+   "before": "nein",
+   "afterGuard": "Derzeit ausgeübte",
+   "beforeCorrect": false,
+   "afterCorrect": true
+  },
+  {
+   "suggestionId": "s_p3_0067",
+   "gtFieldId": "p04-chk-037",
+   "page": 4,
+   "type": "checkbox",
+   "geometry": {
+    "x": 459.62,
+    "y": 611.5,
+    "width": 8.62,
+    "height": 8.75
+   },
+   "expectedGtLabel": "ja",
+   "actualLabel": "nein",
+   "borrowedGtOwner": {
+    "fieldId": "p04-chk-035",
+    "type": "checkbox",
+    "label": "nein",
+    "dx": 15.7,
+    "dy": 41.3
+   },
+   "borrowedLine": {
+    "text": "nein",
+    "relation": "above",
+    "distance": 34.68,
+    "projection": 0.718
+   },
+   "ownCaptionRule": "ja",
+   "ownCaptionRelation": "right",
+   "ownCaptionLine": {
+    "text": "ja",
+    "distance": 0.0,
+    "projection": 0.0
+   },
+   "before": "nein",
+   "afterGuard": "ja",
+   "beforeCorrect": false,
+   "afterCorrect": true
+  },
+  {
+   "suggestionId": "s_p1_0051",
+   "gtFieldId": "p02-text-030",
+   "page": 2,
+   "type": "text",
+   "geometry": {
+    "x": 170.62,
+    "y": 272.88,
+    "width": 84.25,
+    "height": 21.88
+   },
+   "expectedGtLabel": "Geburtsdatum,",
+   "actualLabel": "Grund für die Änderung",
+   "borrowedGtOwner": {
+    "fieldId": "p02-mult-001",
+    "type": "multiline",
+    "label": "Grund für die Änderung",
+    "dx": 28.4,
+    "dy": 68.9
+   },
+   "borrowedLine": {
+    "text": "Grund für die Änderung",
+    "relation": "below",
+    "distance": 39.49,
+    "projection": 0.605
+   },
+   "ownCaptionRule": "Geburtsdatum,",
+   "ownCaptionRelation": "column",
+   "ownCaptionLine": {
+    "text": "Geburtsdatum,",
+    "distance": 197.77,
+    "projection": 1.0
+   },
+   "before": "Grund für die Änderung",
+   "afterGuard": "Geburtsdatum,",
+   "beforeCorrect": false,
+   "afterCorrect": true
+  },
+  {
+   "suggestionId": "s_p6_0018",
+   "gtFieldId": "p07-mult-004",
+   "page": 7,
+   "type": "multiline",
+   "geometry": {
+    "x": 57.25,
+    "y": 378.0,
+    "width": 489.88,
+    "height": 37.0
+   },
+   "expectedGtLabel": "folgende/n Person/Leistungsträger (Name, Vorname, Anschrift)",
+   "actualLabel": "Für wen? (Name, Vorname)",
+   "borrowedGtOwner": {
+    "fieldId": "p07-text-002",
+    "type": "text",
+    "label": "Für wen? (Name, Vorname)",
+    "dx": 174.9,
+    "dy": 103.2
+   },
+   "borrowedLine": {
+    "text": "Für wen? (Name, Vorname)",
+    "relation": "above",
+    "distance": 110.01,
+    "projection": 1.0
+   },
+   "ownCaptionRule": "folgende/n Person/Leistungsträger (Name, Vorname, Anschrift)",
+   "ownCaptionRelation": "above",
+   "ownCaptionLine": {
+    "text": "folgende/n Person/Leistungsträger (Name, Vorname, Anschrift)",
+    "distance": 0.0,
+    "projection": 1.0
+   },
+   "before": "Für wen? (Name, Vorname)",
+   "afterGuard": "folgende/n Person/Leistungsträger (Name, Vorname, Anschrift)",
+   "beforeCorrect": false,
+   "afterCorrect": true
+  }
+ ],
+ "addedTypeCases": [
+  {
+   "gtId": "p01-text-002",
+   "sugId": "s_p0_0008",
+   "page": 1,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.679,
+   "addition": true,
+   "labelExactNormalized": true,
+   "gtLabel": "Name",
+   "predLabel": "Name",
+   "gtRect": {
+    "x": 56.52,
+    "y": 350.52,
+    "width": 262.37,
+    "height": 29.33
+   },
+   "predRect": {
+    "x": 59.375,
+    "y": 340.5,
+    "width": 257.375,
+    "height": 37.125
+   },
+   "confidence": 0.71,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p01-text-003",
+   "sugId": "s_p0_0009",
+   "page": 1,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.8064,
+   "addition": true,
+   "labelExactNormalized": true,
+   "gtLabel": "Vorname",
+   "predLabel": "Vorname",
+   "gtRect": {
+    "x": 318.89,
+    "y": 350.52,
+    "width": 134.66,
+    "height": 29.33
+   },
+   "predRect": {
+    "x": 321.75,
+    "y": 347.375,
+    "width": 129.625,
+    "height": 30.25
+   },
+   "confidence": 0.71,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p02-mult-001",
+   "sugId": "s_p1_0059",
+   "page": 2,
+   "gtType": "multiline",
+   "predType": "text",
+   "iou": 0.7625,
+   "addition": true,
+   "labelExactNormalized": true,
+   "gtLabel": "Grund für die Änderung",
+   "predLabel": "Grund für die Änderung",
+   "gtRect": {
+    "x": 198.38,
+    "y": 341.18,
+    "width": 349.04,
+    "height": 18.6
+   },
+   "predRect": {
+    "x": 201.25,
+    "y": 340.125,
+    "width": 344.0,
+    "height": 16.25
+   },
+   "confidence": 0.59,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p02-numb-001",
+   "sugId": "s_p1_0082",
+   "page": 2,
+   "gtType": "number",
+   "predType": "text",
+   "iou": 0.6501,
+   "addition": true,
+   "labelExactNormalized": true,
+   "gtLabel": "Antragsteller(in)",
+   "predLabel": "Antragsteller(in)",
+   "gtRect": {
+    "x": 159.02,
+    "y": 752.77,
+    "width": 54.82,
+    "height": 22.19
+   },
+   "predRect": {
+    "x": 161.625,
+    "y": 753.375,
+    "width": 69.75,
+    "height": 19.375
+   },
+   "confidence": 0.59,
+   "cause": "missing_semantic_evidence",
+   "subcause": "unit_or_percent_context"
+  },
+  {
+   "gtId": "p02-numb-002",
+   "sugId": "s_p1_0084",
+   "page": 2,
+   "gtType": "number",
+   "predType": "text",
+   "iou": 0.6723,
+   "addition": true,
+   "labelExactNormalized": true,
+   "gtLabel": "Antragsteller(in)",
+   "predLabel": "Antragsteller(in)",
+   "gtRect": {
+    "x": 354.31,
+    "y": 753.21,
+    "width": 53.17,
+    "height": 21.75
+   },
+   "predRect": {
+    "x": 357.0,
+    "y": 753.375,
+    "width": 65.875,
+    "height": 19.375
+   },
+   "confidence": 0.59,
+   "cause": "missing_semantic_evidence",
+   "subcause": "unit_or_percent_context"
+  },
+  {
+   "gtId": "p06-mult-001",
+   "sugId": "s_p5_0006",
+   "page": 6,
+   "gtType": "multiline",
+   "predType": "text",
+   "iou": 0.7643,
+   "addition": true,
+   "labelExactNormalized": false,
+   "gtLabel": "(Name, Vorname, ggf. Geburtsname, Anschrift)",
+   "predLabel": "Bitte legen Sie den Mietvertrag oder eine Mietbescheinigung vor. (Name, Vorname, ggf. Geburtsname, Anschrift)",
+   "gtRect": {
+    "x": 56.4,
+    "y": 159.62,
+    "width": 491.02,
+    "height": 21.63
+   },
+   "predRect": {
+    "x": 59.0,
+    "y": 157.25,
+    "width": 486.25,
+    "height": 20.875
+   },
+   "confidence": 0.71,
+   "cause": "label_ownership",
+   "subcause": "sibling_or_foreign_caption"
+  },
+  {
+   "gtId": "p07-text-003",
+   "sugId": "s_p6_0019",
+   "page": 7,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.5253,
+   "addition": true,
+   "labelExactNormalized": true,
+   "gtLabel": "IBAN",
+   "predLabel": "IBAN",
+   "gtRect": {
+    "x": 56.52,
+    "y": 431.16,
+    "width": 318.98,
+    "height": 20.11
+   },
+   "predRect": {
+    "x": 59.375,
+    "y": 417.875,
+    "width": 313.875,
+    "height": 31.0
+   },
+   "confidence": 0.83,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p07-text-004",
+   "sugId": "s_p6_0020",
+   "page": 7,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.5224,
+   "addition": true,
+   "labelExactNormalized": true,
+   "gtLabel": "BIC",
+   "predLabel": "BIC",
+   "gtRect": {
+    "x": 376.94,
+    "y": 431.16,
+    "width": 170.51,
+    "height": 20.11
+   },
+   "predRect": {
+    "x": 378.625,
+    "y": 417.875,
+    "width": 166.25,
+    "height": 31.0
+   },
+   "confidence": 0.71,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p08-text-001",
+   "sugId": "s_p7_0002",
+   "page": 8,
+   "gtType": "text",
+   "predType": "date",
+   "iou": 0.5323,
+   "addition": true,
+   "labelExactNormalized": true,
+   "gtLabel": "Ort, Datum",
+   "predLabel": "Ort, Datum",
+   "gtRect": {
+    "x": 56.52,
+    "y": 494.83,
+    "width": 232.36,
+    "height": 22.0
+   },
+   "predRect": {
+    "x": 59.375,
+    "y": 483.0,
+    "width": 251.25,
+    "height": 37.5
+   },
+   "confidence": 0.81,
+   "cause": "insufficient_date_rule",
+   "subcause": "multi_role_enumeration"
+  }
+ ],
+ "commands": [
+  "~/flutter/bin/dart run tools/metrics/wohngeld_qualification.dart --run <run> --pdf <pdf> --checkbox-gt <checkbox-gt.json>  # exit 1, 371/359/316/43/0",
+  "python3 tools/research/recognition_optimizer/tools/label_inventory_lab.py --run <run> --gt <gt> --pdf <pdf> --out <out>  # 10 fixes, 0 losses, 272->282",
+  "venv311-fex09c/bin/python reports/fex-de/2026-12-07-cluster-page68-lab.py <run> <gt> <pdf> <out>  # V0..V6 exact",
+  "venv311-fex09c/bin/python reports/fex-de/2026-12-07-cluster-page68-detect.py <run> <gt> <pdf> <out> <raster_dir>  # detection rows exact",
+  "python3 reports/fex-de/2026-12-07-fex-de-type-errors.py --run <run> --gt <gt> --out <out>  # 285/352/356/358, strong 7/6/10/6, additions 48",
+  "python3 reports/fex-de/2026-12-07-fex-de-classvalidator-audit.py --run <run> --gt <gt> --inventory <inv.json> --cluster <cluster.json> --type <type.json> --out <audit.json>  # allChecksPass true"
+ ]
+}
