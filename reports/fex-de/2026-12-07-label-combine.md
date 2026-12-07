@@ -250,7 +250,7 @@ Raw change sets:
   `s_p3_0001` (B wins the clean column header over A's long guidance block);
   **A ∩ B ∩ C** = none; **B ∩ C** = none.
 - Within-family: B strict ⊂ B full (13 of 24); A strict ⊂ A semantic (9 of 12).
-- Precedence A → C → B leaves 36 label changes: A 6, C 17, B 13. Three of the
+- Precedence A → C → B leaves 36 label changes: A 6, C 17, B 13. Two of the
   36 are neutral in GT: `s_p1_0045` (`erhöhen oder verringern?` → `Weitere
   Haushaltsmitglieder`, still wrong) and `s_p5_0021` (already correct under the
   comparator; the doubled `))` is punctuation-collapsed, so the change is a
