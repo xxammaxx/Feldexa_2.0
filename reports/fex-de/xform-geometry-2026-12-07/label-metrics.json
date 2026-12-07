@@ -1,0 +1,431 @@
+{
+ "kind": "fex-de-crossform-label-metrics",
+ "notMeasured": {
+  "fullyCorrect": "Requires a native-enabled production run; do not read the zero label metrics of a geometry-only native simulation as a production result.",
+  "nativeAndMergedLabels": "Native-only and merged predictions in the geometry-only simulation carry no labelText; the production assembly assigns labels through OCR. Label metrics for a native-enabled run are not measured here."
+ },
+ "schemaVersion": 1,
+ "sets": {
+  "mask-current": {
+   "all": {
+    "detectionSameType": {
+     "f1": 0.593637,
+     "fn": 2550,
+     "fp": 1282,
+     "precision": 0.685861,
+     "recall": 0.523275,
+     "tp": 2799
+    },
+    "detectionTypeAgnostic": {
+     "f1": 0.668717,
+     "fn": 2196,
+     "fp": 928,
+     "precision": 0.772605,
+     "recall": 0.589456,
+     "tp": 3153
+    },
+    "fullyCorrect": {
+     "count": 1567,
+     "denominator": 5349,
+     "rate": 0.292952
+    },
+    "gtFields": 5349,
+    "labels": {
+     "accuracy": 0.583442,
+     "coverage": 0.929591,
+     "endToEndRecall": 0.335951,
+     "f1": 0.398802,
+     "normalizedMatch": 0.619655,
+     "precision": 0.490581
+    },
+    "matched": 3153,
+    "predictions": 4081
+   },
+   "families": {
+    "bafoeg": {
+     "detectionSameType": {
+      "f1": 0.405868,
+      "fn": 573,
+      "fp": 156,
+      "precision": 0.614815,
+      "recall": 0.30292,
+      "tp": 249
+     },
+     "detectionTypeAgnostic": {
+      "f1": 0.409128,
+      "fn": 571,
+      "fp": 154,
+      "precision": 0.619753,
+      "recall": 0.305353,
+      "tp": 251
+     },
+     "fullyCorrect": {
+      "count": 160,
+      "denominator": 822,
+      "rate": 0.194647
+     },
+     "gtFields": 822,
+     "labels": {
+      "accuracy": 0.63745,
+      "coverage": 0.984064,
+      "endToEndRecall": 0.194647,
+      "f1": 0.264682,
+      "normalizedMatch": 0.647773,
+      "precision": 0.413437
+     },
+     "matched": 251,
+     "predictions": 405
+    },
+    "buergergeld": {
+     "detectionSameType": {
+      "f1": 0.634103,
+      "fn": 516,
+      "fp": 308,
+      "precision": 0.69863,
+      "recall": 0.580488,
+      "tp": 714
+     },
+     "detectionTypeAgnostic": {
+      "f1": 0.728242,
+      "fn": 410,
+      "fp": 202,
+      "precision": 0.802348,
+      "recall": 0.666667,
+      "tp": 820
+     },
+     "fullyCorrect": {
+      "count": 518,
+      "denominator": 1230,
+      "rate": 0.421138
+     },
+     "gtFields": 1230,
+     "labels": {
+      "accuracy": 0.742892,
+      "coverage": 0.918293,
+      "endToEndRecall": 0.488618,
+      "f1": 0.567517,
+      "normalizedMatch": 0.802403,
+      "precision": 0.676802
+     },
+     "matched": 820,
+     "predictions": 1022
+    },
+    "justiz": {
+     "detectionSameType": {
+      "f1": 0.566667,
+      "fn": 395,
+      "fp": 281,
+      "precision": 0.611342,
+      "recall": 0.528076,
+      "tp": 442
+     },
+     "detectionTypeAgnostic": {
+      "f1": 0.674359,
+      "fn": 311,
+      "fp": 197,
+      "precision": 0.727524,
+      "recall": 0.628435,
+      "tp": 526
+     },
+     "fullyCorrect": {
+      "count": 205,
+      "denominator": 837,
+      "rate": 0.244922
+     },
+     "gtFields": 837,
+     "labels": {
+      "accuracy": 0.48723,
+      "coverage": 0.91635,
+      "endToEndRecall": 0.296296,
+      "f1": 0.342305,
+      "normalizedMatch": 0.526539,
+      "precision": 0.405229
+     },
+     "matched": 526,
+     "predictions": 723
+    },
+    "rente": {
+     "detectionSameType": {
+      "f1": 0.610043,
+      "fn": 539,
+      "fp": 90,
+      "precision": 0.845361,
+      "recall": 0.477207,
+      "tp": 492
+     },
+     "detectionTypeAgnostic": {
+      "f1": 0.6646,
+      "fn": 495,
+      "fp": 46,
+      "precision": 0.920962,
+      "recall": 0.519884,
+      "tp": 536
+     },
+     "fullyCorrect": {
+      "count": 101,
+      "denominator": 1031,
+      "rate": 0.097963
+     },
+     "gtFields": 1031,
+     "labels": {
+      "accuracy": 0.246269,
+      "coverage": 0.998134,
+      "endToEndRecall": 0.128031,
+      "f1": 0.164691,
+      "normalizedMatch": 0.246729,
+      "precision": 0.230769
+     },
+     "matched": 536,
+     "predictions": 582
+    },
+    "wohngeld": {
+     "detectionSameType": {
+      "f1": 0.649388,
+      "fn": 527,
+      "fp": 447,
+      "precision": 0.668643,
+      "recall": 0.631211,
+      "tp": 902
+     },
+     "detectionTypeAgnostic": {
+      "f1": 0.734341,
+      "fn": 409,
+      "fp": 329,
+      "precision": 0.756116,
+      "recall": 0.713786,
+      "tp": 1020
+     },
+     "fullyCorrect": {
+      "count": 583,
+      "denominator": 1429,
+      "rate": 0.407978
+     },
+     "gtFields": 1429,
+     "labels": {
+      "accuracy": 0.672821,
+      "coverage": 0.896078,
+      "endToEndRecall": 0.459062,
+      "f1": 0.498291,
+      "normalizedMatch": 0.730512,
+      "precision": 0.54485
+     },
+     "matched": 1020,
+     "predictions": 1349
+    }
+   }
+  },
+  "mask-improved": {
+   "all": {
+    "detectionSameType": {
+     "f1": 0.61699,
+     "fn": 2451,
+     "fp": 1147,
+     "precision": 0.71644,
+     "recall": 0.541784,
+     "tp": 2898
+    },
+    "detectionTypeAgnostic": {
+     "f1": 0.692357,
+     "fn": 2097,
+     "fp": 793,
+     "precision": 0.803956,
+     "recall": 0.607964,
+     "tp": 3252
+    },
+    "fullyCorrect": {
+     "count": 1644,
+     "denominator": 5349,
+     "rate": 0.307347
+    },
+    "gtFields": 5349,
+    "labels": {
+     "accuracy": 0.589865,
+     "coverage": 0.928352,
+     "endToEndRecall": 0.350346,
+     "f1": 0.417558,
+     "normalizedMatch": 0.627175,
+     "precision": 0.51668
+    },
+    "matched": 3252,
+    "predictions": 4045
+   },
+   "families": {
+    "bafoeg": {
+     "detectionSameType": {
+      "f1": 0.419512,
+      "fn": 564,
+      "fp": 150,
+      "precision": 0.632353,
+      "recall": 0.313869,
+      "tp": 258
+     },
+     "detectionTypeAgnostic": {
+      "f1": 0.422764,
+      "fn": 562,
+      "fp": 148,
+      "precision": 0.637255,
+      "recall": 0.316302,
+      "tp": 260
+     },
+     "fullyCorrect": {
+      "count": 168,
+      "denominator": 822,
+      "rate": 0.20438
+     },
+     "gtFields": 822,
+     "labels": {
+      "accuracy": 0.646154,
+      "coverage": 0.984615,
+      "endToEndRecall": 0.20438,
+      "f1": 0.277228,
+      "normalizedMatch": 0.65625,
+      "precision": 0.430769
+     },
+     "matched": 260,
+     "predictions": 408
+    },
+    "buergergeld": {
+     "detectionSameType": {
+      "f1": 0.639498,
+      "fn": 516,
+      "fp": 289,
+      "precision": 0.711864,
+      "recall": 0.580488,
+      "tp": 714
+     },
+     "detectionTypeAgnostic": {
+      "f1": 0.734438,
+      "fn": 410,
+      "fp": 183,
+      "precision": 0.817547,
+      "recall": 0.666667,
+      "tp": 820
+     },
+     "fullyCorrect": {
+      "count": 518,
+      "denominator": 1230,
+      "rate": 0.421138
+     },
+     "gtFields": 1230,
+     "labels": {
+      "accuracy": 0.742892,
+      "coverage": 0.918293,
+      "endToEndRecall": 0.488618,
+      "f1": 0.572654,
+      "normalizedMatch": 0.802403,
+      "precision": 0.6916
+     },
+     "matched": 820,
+     "predictions": 1003
+    },
+    "justiz": {
+     "detectionSameType": {
+      "f1": 0.61104,
+      "fn": 361,
+      "fp": 245,
+      "precision": 0.660194,
+      "recall": 0.568698,
+      "tp": 476
+     },
+     "detectionTypeAgnostic": {
+      "f1": 0.71887,
+      "fn": 277,
+      "fp": 161,
+      "precision": 0.776699,
+      "recall": 0.669056,
+      "tp": 560
+     },
+     "fullyCorrect": {
+      "count": 223,
+      "denominator": 837,
+      "rate": 0.266428
+     },
+     "gtFields": 837,
+     "labels": {
+      "accuracy": 0.491682,
+      "coverage": 0.907143,
+      "endToEndRecall": 0.317802,
+      "f1": 0.367657,
+      "normalizedMatch": 0.535211,
+      "precision": 0.436066
+     },
+     "matched": 560,
+     "predictions": 721
+    },
+    "rente": {
+     "detectionSameType": {
+      "f1": 0.61156,
+      "fn": 539,
+      "fp": 86,
+      "precision": 0.851211,
+      "recall": 0.477207,
+      "tp": 492
+     },
+     "detectionTypeAgnostic": {
+      "f1": 0.666252,
+      "fn": 495,
+      "fp": 42,
+      "precision": 0.927336,
+      "recall": 0.519884,
+      "tp": 536
+     },
+     "fullyCorrect": {
+      "count": 101,
+      "denominator": 1031,
+      "rate": 0.097963
+     },
+     "gtFields": 1031,
+     "labels": {
+      "accuracy": 0.246269,
+      "coverage": 0.998134,
+      "endToEndRecall": 0.128031,
+      "f1": 0.165103,
+      "normalizedMatch": 0.246729,
+      "precision": 0.232394
+     },
+     "matched": 536,
+     "predictions": 578
+    },
+    "wohngeld": {
+     "detectionSameType": {
+      "f1": 0.693198,
+      "fn": 471,
+      "fp": 377,
+      "precision": 0.717603,
+      "recall": 0.670399,
+      "tp": 958
+     },
+     "detectionTypeAgnostic": {
+      "f1": 0.778582,
+      "fn": 353,
+      "fp": 259,
+      "precision": 0.805993,
+      "recall": 0.752974,
+      "tp": 1076
+     },
+     "fullyCorrect": {
+      "count": 634,
+      "denominator": 1429,
+      "rate": 0.443667
+     },
+     "gtFields": 1429,
+     "labels": {
+      "accuracy": 0.685742,
+      "coverage": 0.898699,
+      "endToEndRecall": 0.494752,
+      "f1": 0.539901,
+      "normalizedMatch": 0.743428,
+      "precision": 0.594118
+     },
+     "matched": 1076,
+     "predictions": 1335
+    }
+   }
+  }
+ },
+ "source": {
+  "commit": "172a402",
+  "harness": "worktrees/fex-de-xform-opt tools/research/recognition_optimizer/recognition_optimizer/crossform/cli.py",
+  "note": "reproduces official field_metrics.dart per-form metrics exactly (frozen baseline crossform-optimizer/baseline.json)"
+ }
+}

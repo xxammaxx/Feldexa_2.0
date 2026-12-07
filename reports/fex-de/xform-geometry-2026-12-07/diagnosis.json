@@ -1,0 +1,1648 @@
+{
+ "baseline": {
+  "ALL": {
+   "f1": 0.6687168610816544,
+   "falseNegative": 2196,
+   "falsePositive": 928,
+   "forms": 38,
+   "gtFields": 5349,
+   "precision": 0.7726047537368292,
+   "predictions": 4081,
+   "recall": 0.5894559730790802,
+   "sameTypeF1": 0.5936373276776247,
+   "sameTypePrecision": 0.6858613085028179,
+   "sameTypeRecall": 0.5232753785754347,
+   "sameTypeTruePositive": 2799,
+   "truePositive": 3153
+  },
+  "bafoeg": {
+   "f1": 0.4091279543602282,
+   "falseNegative": 571,
+   "falsePositive": 154,
+   "forms": 10,
+   "gtFields": 822,
+   "precision": 0.6197530864197531,
+   "predictions": 405,
+   "recall": 0.305352798053528,
+   "sameTypeF1": 0.40586797066014674,
+   "sameTypePrecision": 0.6148148148148148,
+   "sameTypeRecall": 0.3029197080291971,
+   "sameTypeTruePositive": 249,
+   "truePositive": 251
+  },
+  "buergergeld": {
+   "f1": 0.7282415630550622,
+   "falseNegative": 410,
+   "falsePositive": 202,
+   "forms": 16,
+   "gtFields": 1230,
+   "precision": 0.8023483365949119,
+   "predictions": 1022,
+   "recall": 0.6666666666666666,
+   "sameTypeF1": 0.6341030195381883,
+   "sameTypePrecision": 0.6986301369863014,
+   "sameTypeRecall": 0.5804878048780487,
+   "sameTypeTruePositive": 714,
+   "truePositive": 820
+  },
+  "justiz": {
+   "f1": 0.6743589743589743,
+   "falseNegative": 311,
+   "falsePositive": 197,
+   "forms": 5,
+   "gtFields": 837,
+   "precision": 0.7275242047026279,
+   "predictions": 723,
+   "recall": 0.6284348864994026,
+   "sameTypeF1": 0.5666666666666667,
+   "sameTypePrecision": 0.6113416320885201,
+   "sameTypeRecall": 0.5280764635603346,
+   "sameTypeTruePositive": 442,
+   "truePositive": 526
+  },
+  "rente": {
+   "f1": 0.6646001239925604,
+   "falseNegative": 495,
+   "falsePositive": 46,
+   "forms": 3,
+   "gtFields": 1031,
+   "precision": 0.9209621993127147,
+   "predictions": 582,
+   "recall": 0.5198836081474297,
+   "sameTypeF1": 0.6100433973961562,
+   "sameTypePrecision": 0.845360824742268,
+   "sameTypeRecall": 0.4772065955383123,
+   "sameTypeTruePositive": 492,
+   "truePositive": 536
+  },
+  "wohngeld": {
+   "f1": 0.7343412526997841,
+   "falseNegative": 409,
+   "falsePositive": 329,
+   "forms": 4,
+   "gtFields": 1429,
+   "precision": 0.7561156412157154,
+   "predictions": 1349,
+   "recall": 0.7137858642407278,
+   "sameTypeF1": 0.6493880489560835,
+   "sameTypePrecision": 0.6686434395848777,
+   "sameTypeRecall": 0.6312106368089573,
+   "sameTypeTruePositive": 902,
+   "truePositive": 1020
+  }
+ },
+ "boundaries": {
+  "byType": {
+   "checkbox": {
+    "coverageBelow08": 1025,
+    "iouMedian": 0.6944444444444444,
+    "matched": 1545,
+    "spillAbove02": 0
+   },
+   "multiline": {
+    "coverageBelow08": 7,
+    "iouMedian": 0.6878006960606099,
+    "matched": 23,
+    "spillAbove02": 15
+   },
+   "text": {
+    "coverageBelow08": 40,
+    "iouMedian": 0.832886036189827,
+    "matched": 1585,
+    "spillAbove02": 667
+   }
+  },
+  "summary": {
+   "bafoeg": {
+    "coverageBelow08": 206,
+    "heightRatioMedian": 0.8267195767195767,
+    "iouBelow06": 3,
+    "iouMean": 0.6592438132478482,
+    "iouMedian": 0.6561266481901403,
+    "matched": 251,
+    "spillAbove02": 40,
+    "widthRatioMedian": 0.8267195767195767
+   },
+   "buergergeld": {
+    "coverageBelow08": 220,
+    "heightRatioMedian": 0.8958333333333334,
+    "iouBelow06": 0,
+    "iouMean": 0.8289239925260742,
+    "iouMedian": 0.8787037037037037,
+    "matched": 820,
+    "spillAbove02": 61,
+    "widthRatioMedian": 0.98
+   },
+   "justiz": {
+    "coverageBelow08": 173,
+    "heightRatioMedian": 0.9797297297297297,
+    "iouBelow06": 155,
+    "iouMean": 0.7371617770974475,
+    "iouMedian": 0.7815787987359577,
+    "matched": 526,
+    "spillAbove02": 102,
+    "widthRatioMedian": 0.9797297297297297
+   },
+   "rente": {
+    "coverageBelow08": 13,
+    "heightRatioMedian": 1.0272727272727273,
+    "iouBelow06": 42,
+    "iouMean": 0.8866915978283146,
+    "iouMedian": 0.9369531987883657,
+    "matched": 536,
+    "spillAbove02": 84,
+    "widthRatioMedian": 1.0149942869987076
+   },
+   "wohngeld": {
+    "coverageBelow08": 460,
+    "heightRatioMedian": 0.9977962781586679,
+    "iouBelow06": 61,
+    "iouMean": 0.7170195743812531,
+    "iouMedian": 0.6834652585313962,
+    "matched": 1020,
+    "spillAbove02": 395,
+    "widthRatioMedian": 0.9938771990341497
+   }
+  }
+ },
+ "causes": {
+  "embeddedCaption": {
+   "bafoeg": {
+    "False": {
+     "missing": 187,
+     "rate": 0.47103274559193953,
+     "total": 397
+    },
+    "True": {
+     "missing": 384,
+     "rate": 0.9035294117647059,
+     "total": 425
+    }
+   },
+   "buergergeld": {
+    "False": {
+     "missing": 410,
+     "rate": 0.3333333333333333,
+     "total": 1230
+    },
+    "True": {
+     "missing": 0,
+     "rate": 0.0,
+     "total": 0
+    }
+   },
+   "justiz": {
+    "False": {
+     "missing": 306,
+     "rate": 0.3695652173913043,
+     "total": 828
+    },
+    "True": {
+     "missing": 5,
+     "rate": 0.5555555555555556,
+     "total": 9
+    }
+   },
+   "rente": {
+    "False": {
+     "missing": 494,
+     "rate": 0.4796116504854369,
+     "total": 1030
+    },
+    "True": {
+     "missing": 1,
+     "rate": 1.0,
+     "total": 1
+    }
+   },
+   "wohngeld": {
+    "False": {
+     "missing": 409,
+     "rate": 0.28621413575927224,
+     "total": 1429
+    },
+    "True": {
+     "missing": 0,
+     "rate": 0.0,
+     "total": 0
+    }
+   }
+  },
+  "structural": {
+   "bafoeg": {
+    "fill-rect": {
+     "missing": 431,
+     "rate": 0.6356932153392331,
+     "total": 678
+    },
+    "no_vector_or_writing_line": {
+     "missing": 140,
+     "rate": 0.9722222222222222,
+     "total": 144
+    },
+    "none": {
+     "missing": 60,
+     "rate": 0.9375,
+     "total": 64
+    },
+    "strong_vector_iou_ge_0_8": {
+     "missing": 33,
+     "rate": 0.13865546218487396,
+     "total": 238
+    },
+    "weak_vector_iou_lt_0_8": {
+     "missing": 398,
+     "rate": 0.9045454545454545,
+     "total": 440
+    },
+    "writing-line": {
+     "missing": 80,
+     "rate": 1.0,
+     "total": 80
+    }
+   },
+   "buergergeld": {
+    "no_vector_or_writing_line": {
+     "missing": 410,
+     "rate": 0.5924855491329479,
+     "total": 692
+    },
+    "none": {
+     "missing": 308,
+     "rate": 0.5833333333333334,
+     "total": 528
+    },
+    "stroke-rect": {
+     "missing": 0,
+     "rate": 0.0,
+     "total": 538
+    },
+    "strong_vector_iou_ge_0_8": {
+     "missing": 0,
+     "rate": 0.0,
+     "total": 538
+    },
+    "writing-line": {
+     "missing": 102,
+     "rate": 0.6219512195121951,
+     "total": 164
+    }
+   },
+   "justiz": {
+    "fill-rect": {
+     "missing": 10,
+     "rate": 0.5555555555555556,
+     "total": 18
+    },
+    "no_vector_or_writing_line": {
+     "missing": 265,
+     "rate": 0.49074074074074076,
+     "total": 540
+    },
+    "none": {
+     "missing": 51,
+     "rate": 0.3923076923076923,
+     "total": 130
+    },
+    "stroke-rect": {
+     "missing": 36,
+     "rate": 0.12903225806451613,
+     "total": 279
+    },
+    "strong_vector_iou_ge_0_8": {
+     "missing": 11,
+     "rate": 0.0873015873015873,
+     "total": 126
+    },
+    "weak_vector_iou_lt_0_8": {
+     "missing": 35,
+     "rate": 0.2046783625730994,
+     "total": 171
+    },
+    "writing-line": {
+     "missing": 214,
+     "rate": 0.5219512195121951,
+     "total": 410
+    }
+   },
+   "rente": {
+    "no_vector_or_writing_line": {
+     "missing": 473,
+     "rate": 0.7379095163806553,
+     "total": 641
+    },
+    "none": {
+     "missing": 28,
+     "rate": 0.2916666666666667,
+     "total": 96
+    },
+    "stroke-rect": {
+     "missing": 22,
+     "rate": 0.05641025641025641,
+     "total": 390
+    },
+    "strong_vector_iou_ge_0_8": {
+     "missing": 21,
+     "rate": 0.05398457583547558,
+     "total": 389
+    },
+    "weak_vector_iou_lt_0_8": {
+     "missing": 1,
+     "rate": 1.0,
+     "total": 1
+    },
+    "writing-line": {
+     "missing": 445,
+     "rate": 0.8165137614678899,
+     "total": 545
+    }
+   },
+   "wohngeld": {
+    "fill-rect": {
+     "missing": 35,
+     "rate": 0.09162303664921466,
+     "total": 382
+    },
+    "no_vector_or_writing_line": {
+     "missing": 296,
+     "rate": 0.35449101796407184,
+     "total": 835
+    },
+    "none": {
+     "missing": 296,
+     "rate": 0.35449101796407184,
+     "total": 835
+    },
+    "stroke-rect": {
+     "missing": 78,
+     "rate": 0.36792452830188677,
+     "total": 212
+    },
+    "strong_vector_iou_ge_0_8": {
+     "missing": 51,
+     "rate": 0.100990099009901,
+     "total": 505
+    },
+    "weak_vector_iou_lt_0_8": {
+     "missing": 62,
+     "rate": 0.6966292134831461,
+     "total": 89
+    }
+   }
+  }
+ },
+ "falsePredictions": {
+  "byFamily": {
+   "bafoeg": {
+    "isolated_false": 84,
+    "near_miss_boundary": 34,
+    "partial_gt_overlap": 33,
+    "printed_label_graphic": 3
+   },
+   "buergergeld": {
+    "isolated_false": 132,
+    "near_miss_boundary": 2,
+    "printed_label_graphic": 68
+   },
+   "justiz": {
+    "extra_fragment_inside_gt": 18,
+    "isolated_false": 122,
+    "near_miss_boundary": 39,
+    "partial_gt_overlap": 2,
+    "printed_label_graphic": 16
+   },
+   "rente": {
+    "extra_fragment_inside_gt": 1,
+    "isolated_false": 21,
+    "near_miss_boundary": 16,
+    "partial_gt_overlap": 2,
+    "printed_label_graphic": 6
+   },
+   "wohngeld": {
+    "isolated_false": 115,
+    "near_miss_boundary": 195,
+    "partial_gt_overlap": 18,
+    "printed_label_graphic": 1
+   }
+  },
+  "byType": {
+   "bafoeg": {
+    "checkbox": 2,
+    "number": 3,
+    "text": 149
+   },
+   "buergergeld": {
+    "checkbox": 89,
+    "date": 1,
+    "multiline": 2,
+    "number": 1,
+    "signature": 19,
+    "text": 90
+   },
+   "justiz": {
+    "checkbox": 61,
+    "date": 5,
+    "multiline": 5,
+    "number": 1,
+    "signature": 2,
+    "text": 123
+   },
+   "rente": {
+    "checkbox": 2,
+    "date": 1,
+    "multiline": 18,
+    "signature": 3,
+    "text": 22
+   },
+   "wohngeld": {
+    "checkbox": 61,
+    "date": 39,
+    "multiline": 12,
+    "number": 82,
+    "signature": 3,
+    "text": 132
+   }
+  },
+  "total": 928
+ },
+ "families": {
+  "bafoeg": 10,
+  "buergergeld": 16,
+  "justiz": 5,
+  "rente": 3,
+  "wohngeld": 4
+ },
+ "forms": 38,
+ "inputs": {
+  "devOffRun": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/fex-de/corpus/run-20261206-crossform-fix-off",
+  "devRun": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/fex-de/corpus/run-20261206-crossform-fix-on",
+  "gtRoot": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-crossform-bench/reports/fex-de/crossform-gt-2026-12-07",
+  "validationRun": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/fex-de/corpus/run-20261207-crossform-gt-validation"
+ },
+ "kind": "fex-de-crossform-geometry-diagnosis",
+ "metricDefinition": "tools/metrics/field_metrics.dart: same page, IoU >= 0.5, greedy by IoU; official label normalizer where labels are used",
+ "missing": {
+  "byFamily": {
+   "bafoeg": {
+    "fragmented_across_predictions": 1,
+    "inner_box_too_small": 1,
+    "merged_into_matched_prediction": 7,
+    "no_candidate_near": 487,
+    "partial_overlap": 38,
+    "prediction_superset_label": 3,
+    "shifted_boundary": 34
+   },
+   "buergergeld": {
+    "no_candidate_near": 406,
+    "prediction_superset_label": 4
+   },
+   "justiz": {
+    "inner_box_too_small": 34,
+    "merged_into_matched_prediction": 7,
+    "no_candidate_near": 263,
+    "partial_overlap": 2,
+    "prediction_superset_label": 3,
+    "shifted_boundary": 2
+   },
+   "rente": {
+    "no_candidate_near": 477,
+    "partial_overlap": 2,
+    "shifted_boundary": 16
+   },
+   "wohngeld": {
+    "inner_box_too_small": 56,
+    "no_candidate_near": 155,
+    "partial_overlap": 58,
+    "prediction_superset_label": 106,
+    "shifted_boundary": 34
+   }
+  },
+  "byType": {
+   "bafoeg": {
+    "checkbox": 11,
+    "multiline": 131,
+    "text": 429
+   },
+   "buergergeld": {
+    "checkbox": 308,
+    "text": 102
+   },
+   "justiz": {
+    "checkbox": 39,
+    "signature": 2,
+    "text": 270
+   },
+   "rente": {
+    "checkbox": 23,
+    "multiline": 288,
+    "text": 184
+   },
+   "wohngeld": {
+    "checkbox": 78,
+    "text": 331
+   }
+  },
+  "byVector": {
+   "bafoeg": {
+    "None": 60,
+    "fill-rect": 431,
+    "writing-line": 80
+   },
+   "buergergeld": {
+    "None": 308,
+    "writing-line": 102
+   },
+   "justiz": {
+    "None": 51,
+    "fill-rect": 10,
+    "stroke-rect": 36,
+    "writing-line": 214
+   },
+   "rente": {
+    "None": 28,
+    "stroke-rect": 22,
+    "writing-line": 445
+   },
+   "wohngeld": {
+    "None": 296,
+    "fill-rect": 35,
+    "stroke-rect": 78
+   }
+  },
+  "total": 2196
+ },
+ "pages": 212,
+ "prototypes": {
+  "base": {
+   "ALL": {
+    "f1": 0.6687168610816544,
+    "falseNegative": 2196,
+    "falsePositive": 928,
+    "forms": 38,
+    "gtFields": 5349,
+    "precision": 0.7726047537368292,
+    "predictions": 4081,
+    "recall": 0.5894559730790802,
+    "sameTypeF1": 0.5936373276776247,
+    "sameTypePrecision": 0.6858613085028179,
+    "sameTypeRecall": 0.5232753785754347,
+    "sameTypeTruePositive": 2799,
+    "truePositive": 3153
+   },
+   "bafoeg": {
+    "f1": 0.4091279543602282,
+    "falseNegative": 571,
+    "falsePositive": 154,
+    "forms": 10,
+    "gtFields": 822,
+    "precision": 0.6197530864197531,
+    "predictions": 405,
+    "recall": 0.305352798053528,
+    "sameTypeF1": 0.40586797066014674,
+    "sameTypePrecision": 0.6148148148148148,
+    "sameTypeRecall": 0.3029197080291971,
+    "sameTypeTruePositive": 249,
+    "truePositive": 251
+   },
+   "buergergeld": {
+    "f1": 0.7282415630550622,
+    "falseNegative": 410,
+    "falsePositive": 202,
+    "forms": 16,
+    "gtFields": 1230,
+    "precision": 0.8023483365949119,
+    "predictions": 1022,
+    "recall": 0.6666666666666666,
+    "sameTypeF1": 0.6341030195381883,
+    "sameTypePrecision": 0.6986301369863014,
+    "sameTypeRecall": 0.5804878048780487,
+    "sameTypeTruePositive": 714,
+    "truePositive": 820
+   },
+   "justiz": {
+    "f1": 0.6743589743589743,
+    "falseNegative": 311,
+    "falsePositive": 197,
+    "forms": 5,
+    "gtFields": 837,
+    "precision": 0.7275242047026279,
+    "predictions": 723,
+    "recall": 0.6284348864994026,
+    "sameTypeF1": 0.5666666666666667,
+    "sameTypePrecision": 0.6113416320885201,
+    "sameTypeRecall": 0.5280764635603346,
+    "sameTypeTruePositive": 442,
+    "truePositive": 526
+   },
+   "rente": {
+    "f1": 0.6646001239925604,
+    "falseNegative": 495,
+    "falsePositive": 46,
+    "forms": 3,
+    "gtFields": 1031,
+    "precision": 0.9209621993127147,
+    "predictions": 582,
+    "recall": 0.5198836081474297,
+    "sameTypeF1": 0.6100433973961562,
+    "sameTypePrecision": 0.845360824742268,
+    "sameTypeRecall": 0.4772065955383123,
+    "sameTypeTruePositive": 492,
+    "truePositive": 536
+   },
+   "wohngeld": {
+    "f1": 0.7343412526997841,
+    "falseNegative": 409,
+    "falsePositive": 329,
+    "forms": 4,
+    "gtFields": 1429,
+    "precision": 0.7561156412157154,
+    "predictions": 1349,
+    "recall": 0.7137858642407278,
+    "sameTypeF1": 0.6493880489560835,
+    "sameTypePrecision": 0.6686434395848777,
+    "sameTypeRecall": 0.6312106368089573,
+    "sameTypeTruePositive": 902,
+    "truePositive": 1020
+   }
+  },
+  "checkbox_min_side_6": {
+   "ALL": {
+    "f1": 0.6878048780487805,
+    "falseNegative": 2106,
+    "falsePositive": 838,
+    "forms": 38,
+    "gtFields": 5349,
+    "precision": 0.7946581720166626,
+    "predictions": 4081,
+    "recall": 0.6062815479528884,
+    "sameTypeF1": 0.6127253446447508,
+    "sameTypePrecision": 0.7079147267826513,
+    "sameTypeRecall": 0.5401009534492428,
+    "sameTypeTruePositive": 2889,
+    "truePositive": 3243
+   },
+   "bafoeg": {
+    "f1": 0.4091279543602282,
+    "falseNegative": 571,
+    "falsePositive": 154,
+    "forms": 10,
+    "gtFields": 822,
+    "precision": 0.6197530864197531,
+    "predictions": 405,
+    "recall": 0.305352798053528,
+    "sameTypeF1": 0.40586797066014674,
+    "sameTypePrecision": 0.6148148148148148,
+    "sameTypeRecall": 0.3029197080291971,
+    "sameTypeTruePositive": 249,
+    "truePositive": 251
+   },
+   "buergergeld": {
+    "f1": 0.7282415630550622,
+    "falseNegative": 410,
+    "falsePositive": 202,
+    "forms": 16,
+    "gtFields": 1230,
+    "precision": 0.8023483365949119,
+    "predictions": 1022,
+    "recall": 0.6666666666666666,
+    "sameTypeF1": 0.6341030195381883,
+    "sameTypePrecision": 0.6986301369863014,
+    "sameTypeRecall": 0.5804878048780487,
+    "sameTypeTruePositive": 714,
+    "truePositive": 820
+   },
+   "justiz": {
+    "f1": 0.717948717948718,
+    "falseNegative": 277,
+    "falsePositive": 163,
+    "forms": 5,
+    "gtFields": 837,
+    "precision": 0.7745504840940526,
+    "predictions": 723,
+    "recall": 0.6690561529271206,
+    "sameTypeF1": 0.6102564102564103,
+    "sameTypePrecision": 0.6583679114799447,
+    "sameTypeRecall": 0.5686977299880526,
+    "sameTypeTruePositive": 476,
+    "truePositive": 560
+   },
+   "rente": {
+    "f1": 0.6646001239925604,
+    "falseNegative": 495,
+    "falsePositive": 46,
+    "forms": 3,
+    "gtFields": 1031,
+    "precision": 0.9209621993127147,
+    "predictions": 582,
+    "recall": 0.5198836081474297,
+    "sameTypeF1": 0.6100433973961562,
+    "sameTypePrecision": 0.845360824742268,
+    "sameTypeRecall": 0.4772065955383123,
+    "sameTypeTruePositive": 492,
+    "truePositive": 536
+   },
+   "wohngeld": {
+    "f1": 0.7746580273578114,
+    "falseNegative": 353,
+    "falsePositive": 273,
+    "forms": 4,
+    "gtFields": 1429,
+    "precision": 0.7976278724981468,
+    "predictions": 1349,
+    "recall": 0.7529741077676697,
+    "sameTypeF1": 0.6897048236141108,
+    "sameTypePrecision": 0.7101556708673091,
+    "sameTypeRecall": 0.6703988803358992,
+    "sameTypeTruePositive": 958,
+    "truePositive": 1076
+   }
+  },
+  "checkbox_scale_1_2": {
+   "ALL": {
+    "f1": 0.6878048780487805,
+    "falseNegative": 2106,
+    "falsePositive": 838,
+    "forms": 38,
+    "gtFields": 5349,
+    "precision": 0.7946581720166626,
+    "predictions": 4081,
+    "recall": 0.6062815479528884,
+    "sameTypeF1": 0.6127253446447508,
+    "sameTypePrecision": 0.7079147267826513,
+    "sameTypeRecall": 0.5401009534492428,
+    "sameTypeTruePositive": 2889,
+    "truePositive": 3243
+   },
+   "bafoeg": {
+    "f1": 0.4091279543602282,
+    "falseNegative": 571,
+    "falsePositive": 154,
+    "forms": 10,
+    "gtFields": 822,
+    "precision": 0.6197530864197531,
+    "predictions": 405,
+    "recall": 0.305352798053528,
+    "sameTypeF1": 0.40586797066014674,
+    "sameTypePrecision": 0.6148148148148148,
+    "sameTypeRecall": 0.3029197080291971,
+    "sameTypeTruePositive": 249,
+    "truePositive": 251
+   },
+   "buergergeld": {
+    "f1": 0.7282415630550622,
+    "falseNegative": 410,
+    "falsePositive": 202,
+    "forms": 16,
+    "gtFields": 1230,
+    "precision": 0.8023483365949119,
+    "predictions": 1022,
+    "recall": 0.6666666666666666,
+    "sameTypeF1": 0.6341030195381883,
+    "sameTypePrecision": 0.6986301369863014,
+    "sameTypeRecall": 0.5804878048780487,
+    "sameTypeTruePositive": 714,
+    "truePositive": 820
+   },
+   "justiz": {
+    "f1": 0.717948717948718,
+    "falseNegative": 277,
+    "falsePositive": 163,
+    "forms": 5,
+    "gtFields": 837,
+    "precision": 0.7745504840940526,
+    "predictions": 723,
+    "recall": 0.6690561529271206,
+    "sameTypeF1": 0.6102564102564103,
+    "sameTypePrecision": 0.6583679114799447,
+    "sameTypeRecall": 0.5686977299880526,
+    "sameTypeTruePositive": 476,
+    "truePositive": 560
+   },
+   "rente": {
+    "f1": 0.6646001239925604,
+    "falseNegative": 495,
+    "falsePositive": 46,
+    "forms": 3,
+    "gtFields": 1031,
+    "precision": 0.9209621993127147,
+    "predictions": 582,
+    "recall": 0.5198836081474297,
+    "sameTypeF1": 0.6100433973961562,
+    "sameTypePrecision": 0.845360824742268,
+    "sameTypeRecall": 0.4772065955383123,
+    "sameTypeTruePositive": 492,
+    "truePositive": 536
+   },
+   "wohngeld": {
+    "f1": 0.7746580273578114,
+    "falseNegative": 353,
+    "falsePositive": 273,
+    "forms": 4,
+    "gtFields": 1429,
+    "precision": 0.7976278724981468,
+    "predictions": 1349,
+    "recall": 0.7529741077676697,
+    "sameTypeF1": 0.6897048236141108,
+    "sameTypePrecision": 0.7101556708673091,
+    "sameTypeRecall": 0.6703988803358992,
+    "sameTypeTruePositive": 958,
+    "truePositive": 1076
+   }
+  },
+  "gated_band_split_0_25": {
+   "ALL": {
+    "f1": 0.669915254237288,
+    "falseNegative": 2187,
+    "falsePositive": 929,
+    "forms": 38,
+    "gtFields": 5349,
+    "precision": 0.772916157418724,
+    "predictions": 4091,
+    "recall": 0.591138530566461,
+    "sameTypeF1": 0.5949152542372882,
+    "sameTypePrecision": 0.6863847470056221,
+    "sameTypeRecall": 0.5249579360628155,
+    "sameTypeTruePositive": 2808,
+    "truePositive": 3162
+   },
+   "bafoeg": {
+    "f1": 0.42037186742118027,
+    "falseNegative": 562,
+    "falsePositive": 155,
+    "forms": 10,
+    "gtFields": 822,
+    "precision": 0.6265060240963856,
+    "predictions": 415,
+    "recall": 0.31630170316301703,
+    "sameTypeF1": 0.4171382376717866,
+    "sameTypePrecision": 0.6216867469879518,
+    "sameTypeRecall": 0.31386861313868614,
+    "sameTypeTruePositive": 258,
+    "truePositive": 260
+   },
+   "buergergeld": {
+    "f1": 0.7282415630550622,
+    "falseNegative": 410,
+    "falsePositive": 202,
+    "forms": 16,
+    "gtFields": 1230,
+    "precision": 0.8023483365949119,
+    "predictions": 1022,
+    "recall": 0.6666666666666666,
+    "sameTypeF1": 0.6341030195381883,
+    "sameTypePrecision": 0.6986301369863014,
+    "sameTypeRecall": 0.5804878048780487,
+    "sameTypeTruePositive": 714,
+    "truePositive": 820
+   },
+   "justiz": {
+    "f1": 0.6743589743589743,
+    "falseNegative": 311,
+    "falsePositive": 197,
+    "forms": 5,
+    "gtFields": 837,
+    "precision": 0.7275242047026279,
+    "predictions": 723,
+    "recall": 0.6284348864994026,
+    "sameTypeF1": 0.5666666666666667,
+    "sameTypePrecision": 0.6113416320885201,
+    "sameTypeRecall": 0.5280764635603346,
+    "sameTypeTruePositive": 442,
+    "truePositive": 526
+   },
+   "rente": {
+    "f1": 0.6646001239925604,
+    "falseNegative": 495,
+    "falsePositive": 46,
+    "forms": 3,
+    "gtFields": 1031,
+    "precision": 0.9209621993127147,
+    "predictions": 582,
+    "recall": 0.5198836081474297,
+    "sameTypeF1": 0.6100433973961562,
+    "sameTypePrecision": 0.845360824742268,
+    "sameTypeRecall": 0.4772065955383123,
+    "sameTypeTruePositive": 492,
+    "truePositive": 536
+   },
+   "wohngeld": {
+    "f1": 0.7343412526997841,
+    "falseNegative": 409,
+    "falsePositive": 329,
+    "forms": 4,
+    "gtFields": 1429,
+    "precision": 0.7561156412157154,
+    "predictions": 1349,
+    "recall": 0.7137858642407278,
+    "sameTypeF1": 0.6493880489560835,
+    "sameTypePrecision": 0.6686434395848777,
+    "sameTypeRecall": 0.6312106368089573,
+    "sameTypeTruePositive": 902,
+    "truePositive": 1020
+   }
+  },
+  "mask_improved": {
+   "ALL": {
+    "f1": 0.6923568235043646,
+    "falseNegative": 2097,
+    "falsePositive": 793,
+    "forms": 38,
+    "gtFields": 5349,
+    "precision": 0.803955500618047,
+    "predictions": 4045,
+    "recall": 0.6079641054402692,
+    "sameTypeF1": 0.61698956780924,
+    "sameTypePrecision": 0.7164400494437577,
+    "sameTypeRecall": 0.5417835109366237,
+    "sameTypeTruePositive": 2898,
+    "truePositive": 3252
+   },
+   "bafoeg": {
+    "f1": 0.4227642276422764,
+    "falseNegative": 562,
+    "falsePositive": 148,
+    "forms": 10,
+    "gtFields": 822,
+    "precision": 0.6372549019607843,
+    "predictions": 408,
+    "recall": 0.31630170316301703,
+    "sameTypeF1": 0.41951219512195126,
+    "sameTypePrecision": 0.6323529411764706,
+    "sameTypeRecall": 0.31386861313868614,
+    "sameTypeTruePositive": 258,
+    "truePositive": 260
+   },
+   "buergergeld": {
+    "f1": 0.7344379758172862,
+    "falseNegative": 410,
+    "falsePositive": 183,
+    "forms": 16,
+    "gtFields": 1230,
+    "precision": 0.8175473579262214,
+    "predictions": 1003,
+    "recall": 0.6666666666666666,
+    "sameTypeF1": 0.6394984326018808,
+    "sameTypePrecision": 0.711864406779661,
+    "sameTypeRecall": 0.5804878048780487,
+    "sameTypeTruePositive": 714,
+    "truePositive": 820
+   },
+   "justiz": {
+    "f1": 0.7188703465982028,
+    "falseNegative": 277,
+    "falsePositive": 161,
+    "forms": 5,
+    "gtFields": 837,
+    "precision": 0.7766990291262136,
+    "predictions": 721,
+    "recall": 0.6690561529271206,
+    "sameTypeF1": 0.6110397946084724,
+    "sameTypePrecision": 0.6601941747572816,
+    "sameTypeRecall": 0.5686977299880526,
+    "sameTypeTruePositive": 476,
+    "truePositive": 560
+   },
+   "rente": {
+    "f1": 0.6662523306401491,
+    "falseNegative": 495,
+    "falsePositive": 42,
+    "forms": 3,
+    "gtFields": 1031,
+    "precision": 0.9273356401384083,
+    "predictions": 578,
+    "recall": 0.5198836081474297,
+    "sameTypeF1": 0.6115599751398384,
+    "sameTypePrecision": 0.8512110726643599,
+    "sameTypeRecall": 0.4772065955383123,
+    "sameTypeTruePositive": 492,
+    "truePositive": 536
+   },
+   "wohngeld": {
+    "f1": 0.7785817655571635,
+    "falseNegative": 353,
+    "falsePositive": 259,
+    "forms": 4,
+    "gtFields": 1429,
+    "precision": 0.8059925093632959,
+    "predictions": 1335,
+    "recall": 0.7529741077676697,
+    "sameTypeF1": 0.6931982633863965,
+    "sameTypePrecision": 0.7176029962546816,
+    "sameTypeRecall": 0.6703988803358992,
+    "sameTypeTruePositive": 958,
+    "truePositive": 1076
+   }
+  },
+  "rejected_tall_text_trim": {
+   "ALL": {
+    "f1": 0.6574761399787911,
+    "falseNegative": 2249,
+    "falsePositive": 981,
+    "forms": 38,
+    "gtFields": 5349,
+    "precision": 0.7596177407498163,
+    "predictions": 4081,
+    "recall": 0.5795475789867265,
+    "sameTypeF1": 0.5832449628844115,
+    "sameTypePrecision": 0.6738544474393531,
+    "sameTypeRecall": 0.5141147878108058,
+    "sameTypeTruePositive": 2750,
+    "truePositive": 3100
+   },
+   "bafoeg": {
+    "f1": 0.4091279543602282,
+    "falseNegative": 571,
+    "falsePositive": 154,
+    "forms": 10,
+    "gtFields": 822,
+    "precision": 0.6197530864197531,
+    "predictions": 405,
+    "recall": 0.305352798053528,
+    "sameTypeF1": 0.40586797066014674,
+    "sameTypePrecision": 0.6148148148148148,
+    "sameTypeRecall": 0.3029197080291971,
+    "sameTypeTruePositive": 249,
+    "truePositive": 251
+   },
+   "buergergeld": {
+    "f1": 0.7255772646536413,
+    "falseNegative": 413,
+    "falsePositive": 205,
+    "forms": 16,
+    "gtFields": 1230,
+    "precision": 0.799412915851272,
+    "predictions": 1022,
+    "recall": 0.6642276422764227,
+    "sameTypeF1": 0.6314387211367674,
+    "sameTypePrecision": 0.6956947162426614,
+    "sameTypeRecall": 0.5780487804878048,
+    "sameTypeTruePositive": 711,
+    "truePositive": 817
+   },
+   "justiz": {
+    "f1": 0.6128205128205129,
+    "falseNegative": 359,
+    "falsePositive": 245,
+    "forms": 5,
+    "gtFields": 837,
+    "precision": 0.661134163208852,
+    "predictions": 723,
+    "recall": 0.5710872162485066,
+    "sameTypeF1": 0.5102564102564103,
+    "sameTypePrecision": 0.5504840940525588,
+    "sameTypeRecall": 0.4755077658303465,
+    "sameTypeTruePositive": 398,
+    "truePositive": 478
+   },
+   "rente": {
+    "f1": 0.6646001239925604,
+    "falseNegative": 495,
+    "falsePositive": 46,
+    "forms": 3,
+    "gtFields": 1031,
+    "precision": 0.9209621993127147,
+    "predictions": 582,
+    "recall": 0.5198836081474297,
+    "sameTypeF1": 0.6100433973961562,
+    "sameTypePrecision": 0.845360824742268,
+    "sameTypeRecall": 0.4772065955383123,
+    "sameTypeTruePositive": 492,
+    "truePositive": 536
+   },
+   "wohngeld": {
+    "f1": 0.7329013678905688,
+    "falseNegative": 411,
+    "falsePositive": 331,
+    "forms": 4,
+    "gtFields": 1429,
+    "precision": 0.7546330615270571,
+    "predictions": 1349,
+    "recall": 0.7123862841147656,
+    "sameTypeF1": 0.6479481641468683,
+    "sameTypePrecision": 0.6671608598962194,
+    "sameTypeRecall": 0.6298110566829951,
+    "sameTypeTruePositive": 900,
+    "truePositive": 1018
+   }
+  }
+ },
+ "reconstruction": {
+  "byFamily": {
+   "bafoeg": {
+    "additions": 19,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 2,
+    "lostFields": 0,
+    "trueNew": 17
+   },
+   "buergergeld": {
+    "additions": 0,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "lostFields": 0,
+    "trueNew": 0
+   }
+  },
+  "forms": {
+   "bafoeg-formblatt-1": {
+    "additionRows": [
+     {
+      "best_gt": "p01-text-001",
+      "best_iou": 0.7447413795258391,
+      "id": "s_p0_0001",
+      "kind": "true_new",
+      "second_gt_iou": 0,
+      "type": "multiline"
+     },
+     {
+      "best_gt": "p06-text-009",
+      "best_iou": 0.8884856977388398,
+      "id": "s_p5_0004",
+      "kind": "true_new",
+      "second_gt_iou": 0,
+      "type": "text"
+     },
+     {
+      "best_gt": "p06-text-010",
+      "best_iou": 0.8971621902649225,
+      "id": "s_p5_0005",
+      "kind": "true_new",
+      "second_gt_iou": 0,
+      "type": "text"
+     }
+    ],
+    "additions": 3,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "bafoeg",
+    "lostFields": 0,
+    "trueNew": 3
+   },
+   "bafoeg-formblatt-10": {
+    "additionRows": [
+     {
+      "best_gt": "p01-text-001",
+      "best_iou": 0.7978902409661562,
+      "id": "s_p0_0001",
+      "kind": "true_new",
+      "second_gt_iou": 0,
+      "type": "multiline"
+     },
+     {
+      "best_gt": "p03-text-003",
+      "best_iou": 0.6429019683442367,
+      "id": "s_p2_0002",
+      "kind": "true_new",
+      "second_gt_iou": 0,
+      "type": "text"
+     }
+    ],
+    "additions": 2,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "bafoeg",
+    "lostFields": 0,
+    "trueNew": 2
+   },
+   "bafoeg-formblatt-2": {
+    "additionRows": [
+     {
+      "best_gt": "p01-text-001",
+      "best_iou": 0.8491436096656879,
+      "id": "s_p0_0001",
+      "kind": "true_new",
+      "second_gt_iou": 0,
+      "type": "multiline"
+     }
+    ],
+    "additions": 1,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "bafoeg",
+    "lostFields": 0,
+    "trueNew": 1
+   },
+   "bafoeg-formblatt-3": {
+    "additionRows": [
+     {
+      "best_gt": "p01-text-001",
+      "best_iou": 0.7063278818469001,
+      "id": "s_p0_0001",
+      "kind": "true_new",
+      "second_gt_iou": 0,
+      "type": "multiline"
+     },
+     {
+      "best_gt": "p04-text-009",
+      "best_iou": 0.673311161796605,
+      "id": "s_p3_0004",
+      "kind": "true_new",
+      "second_gt_iou": 0,
+      "type": "text"
+     }
+    ],
+    "additions": 2,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "bafoeg",
+    "lostFields": 0,
+    "trueNew": 2
+   },
+   "bafoeg-formblatt-4": {
+    "additionRows": [
+     {
+      "best_gt": "p01-text-001",
+      "best_iou": 0.6880503604787979,
+      "id": "s_p0_0001",
+      "kind": "true_new",
+      "second_gt_iou": 0,
+      "type": "multiline"
+     },
+     {
+      "best_gt": "p02-text-003",
+      "best_iou": 0.643104216302406,
+      "id": "s_p1_0006",
+      "kind": "true_new",
+      "second_gt_iou": 0,
+      "type": "text"
+     },
+     {
+      "best_gt": "p02-text-014",
+      "best_iou": 0.6802893057295825,
+      "id": "s_p1_0008",
+      "kind": "true_new",
+      "second_gt_iou": 0,
+      "type": "text"
+     }
+    ],
+    "additions": 3,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "bafoeg",
+    "lostFields": 0,
+    "trueNew": 3
+   },
+   "bafoeg-formblatt-5": {
+    "additionRows": [
+     {
+      "best_gt": "p01-text-001",
+      "best_iou": 0.6878006960606099,
+      "id": "s_p0_0001",
+      "kind": "true_new",
+      "second_gt_iou": 0,
+      "type": "multiline"
+     }
+    ],
+    "additions": 1,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "bafoeg",
+    "lostFields": 0,
+    "trueNew": 1
+   },
+   "bafoeg-formblatt-6": {
+    "additionRows": [
+     {
+      "best_gt": "p01-text-001",
+      "best_iou": 0.6878006960606099,
+      "id": "s_p0_0001",
+      "kind": "true_new",
+      "second_gt_iou": 0,
+      "type": "multiline"
+     },
+     {
+      "best_gt": "p02-text-017",
+      "best_iou": 0.6934002221528475,
+      "id": "s_p1_0012",
+      "kind": "true_new",
+      "second_gt_iou": 0,
+      "type": "text"
+     }
+    ],
+    "additions": 2,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "bafoeg",
+    "lostFields": 0,
+    "trueNew": 2
+   },
+   "bafoeg-formblatt-7": {
+    "additionRows": [
+     {
+      "best_gt": "p01-text-011",
+      "best_iou": 0.43972524719446676,
+      "id": "s_p0_0008",
+      "kind": "false_addition",
+      "second_gt_iou": 0,
+      "type": "text"
+     },
+     {
+      "best_gt": "p04-text-004",
+      "best_iou": 0.5310168612318181,
+      "id": "s_p3_0003",
+      "kind": "true_new",
+      "second_gt_iou": 0,
+      "type": "text"
+     }
+    ],
+    "additions": 2,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 1,
+    "family": "bafoeg",
+    "lostFields": 0,
+    "trueNew": 1
+   },
+   "bafoeg-formblatt-8": {
+    "additionRows": [
+     {
+      "best_gt": "p01-text-001",
+      "best_iou": 0.6878006960606099,
+      "id": "s_p0_0001",
+      "kind": "true_new",
+      "second_gt_iou": 0,
+      "type": "multiline"
+     },
+     {
+      "best_gt": "p02-text-013",
+      "best_iou": 0.5640901401062703,
+      "id": "s_p1_0017",
+      "kind": "true_new",
+      "second_gt_iou": 0,
+      "type": "text"
+     }
+    ],
+    "additions": 2,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "bafoeg",
+    "lostFields": 0,
+    "trueNew": 2
+   },
+   "bafoeg-formblatt-9": {
+    "additionRows": [
+     {
+      "best_gt": "p02-text-007",
+      "best_iou": 0.47076818095468265,
+      "id": "s_p1_0010",
+      "kind": "false_addition",
+      "second_gt_iou": 0,
+      "type": "text"
+     }
+    ],
+    "additions": 1,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 1,
+    "family": "bafoeg",
+    "lostFields": 0,
+    "trueNew": 0
+   },
+   "buergergeld-anlage-bb": {
+    "additionRows": [],
+    "additions": 0,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "buergergeld",
+    "lostFields": 0,
+    "trueNew": 0
+   },
+   "buergergeld-anlage-ek": {
+    "additionRows": [],
+    "additions": 0,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "buergergeld",
+    "lostFields": 0,
+    "trueNew": 0
+   },
+   "buergergeld-anlage-hg": {
+    "additionRows": [],
+    "additions": 0,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "buergergeld",
+    "lostFields": 0,
+    "trueNew": 0
+   },
+   "buergergeld-anlage-kdu": {
+    "additionRows": [],
+    "additions": 0,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "buergergeld",
+    "lostFields": 0,
+    "trueNew": 0
+   },
+   "buergergeld-anlage-ki": {
+    "additionRows": [],
+    "additions": 0,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "buergergeld",
+    "lostFields": 0,
+    "trueNew": 0
+   },
+   "buergergeld-anlage-meb": {
+    "additionRows": [],
+    "additions": 0,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "buergergeld",
+    "lostFields": 0,
+    "trueNew": 0
+   },
+   "buergergeld-anlage-se": {
+    "additionRows": [],
+    "additions": 0,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "buergergeld",
+    "lostFields": 0,
+    "trueNew": 0
+   },
+   "buergergeld-anlage-sv": {
+    "additionRows": [],
+    "additions": 0,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "buergergeld",
+    "lostFields": 0,
+    "trueNew": 0
+   },
+   "buergergeld-anlage-uf": {
+    "additionRows": [],
+    "additions": 0,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "buergergeld",
+    "lostFields": 0,
+    "trueNew": 0
+   },
+   "buergergeld-anlage-uh1": {
+    "additionRows": [],
+    "additions": 0,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "buergergeld",
+    "lostFields": 0,
+    "trueNew": 0
+   },
+   "buergergeld-anlage-uh2": {
+    "additionRows": [],
+    "additions": 0,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "buergergeld",
+    "lostFields": 0,
+    "trueNew": 0
+   },
+   "buergergeld-anlage-uh3": {
+    "additionRows": [],
+    "additions": 0,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "buergergeld",
+    "lostFields": 0,
+    "trueNew": 0
+   },
+   "buergergeld-anlage-ve": {
+    "additionRows": [],
+    "additions": 0,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "buergergeld",
+    "lostFields": 0,
+    "trueNew": 0
+   },
+   "buergergeld-anlage-vm": {
+    "additionRows": [],
+    "additions": 0,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "buergergeld",
+    "lostFields": 0,
+    "trueNew": 0
+   },
+   "buergergeld-anlage-wep": {
+    "additionRows": [],
+    "additions": 0,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "buergergeld",
+    "lostFields": 0,
+    "trueNew": 0
+   },
+   "buergergeld-hauptantrag": {
+    "additionRows": [],
+    "additions": 0,
+    "duplicateOfBaselineGt": 0,
+    "falseAdditions": 0,
+    "family": "buergergeld",
+    "lostFields": 0,
+    "trueNew": 0
+   }
+  },
+  "off": {
+   "ALL": {
+    "f1": 0.6092485549132949,
+    "falseNegative": 998,
+    "falsePositive": 354,
+    "forms": 26,
+    "gtFields": 2052,
+    "precision": 0.7485795454545454,
+    "predictions": 1408,
+    "recall": 0.51364522417154,
+    "sameTypeF1": 0.5468208092485549,
+    "sameTypePrecision": 0.671875,
+    "sameTypeRecall": 0.46101364522417154,
+    "sameTypeTruePositive": 946,
+    "truePositive": 1054
+   },
+   "bafoeg": {
+    "f1": 0.38741721854304634,
+    "falseNegative": 588,
+    "falsePositive": 152,
+    "forms": 10,
+    "gtFields": 822,
+    "precision": 0.6062176165803109,
+    "predictions": 386,
+    "recall": 0.2846715328467153,
+    "sameTypeF1": 0.3841059602649007,
+    "sameTypePrecision": 0.6010362694300518,
+    "sameTypeRecall": 0.2822384428223844,
+    "sameTypeTruePositive": 232,
+    "truePositive": 234
+   },
+   "buergergeld": {
+    "f1": 0.7282415630550622,
+    "falseNegative": 410,
+    "falsePositive": 202,
+    "forms": 16,
+    "gtFields": 1230,
+    "precision": 0.8023483365949119,
+    "predictions": 1022,
+    "recall": 0.6666666666666666,
+    "sameTypeF1": 0.6341030195381883,
+    "sameTypePrecision": 0.6986301369863014,
+    "sameTypeRecall": 0.5804878048780487,
+    "sameTypeTruePositive": 714,
+    "truePositive": 820
+   }
+  },
+  "on": {
+   "ALL": {
+    "f1": 0.6156941649899396,
+    "falseNegative": 981,
+    "falsePositive": 356,
+    "forms": 26,
+    "gtFields": 2052,
+    "precision": 0.7505255781359496,
+    "predictions": 1427,
+    "recall": 0.5219298245614035,
+    "sameTypeF1": 0.5536073584363322,
+    "sameTypePrecision": 0.6748423265592152,
+    "sameTypeRecall": 0.4692982456140351,
+    "sameTypeTruePositive": 963,
+    "truePositive": 1071
+   },
+   "bafoeg": {
+    "f1": 0.4091279543602282,
+    "falseNegative": 571,
+    "falsePositive": 154,
+    "forms": 10,
+    "gtFields": 822,
+    "precision": 0.6197530864197531,
+    "predictions": 405,
+    "recall": 0.305352798053528,
+    "sameTypeF1": 0.40586797066014674,
+    "sameTypePrecision": 0.6148148148148148,
+    "sameTypeRecall": 0.3029197080291971,
+    "sameTypeTruePositive": 249,
+    "truePositive": 251
+   },
+   "buergergeld": {
+    "f1": 0.7282415630550622,
+    "falseNegative": 410,
+    "falsePositive": 202,
+    "forms": 16,
+    "gtFields": 1230,
+    "precision": 0.8023483365949119,
+    "predictions": 1022,
+    "recall": 0.6666666666666666,
+    "sameTypeF1": 0.6341030195381883,
+    "sameTypePrecision": 0.6986301369863014,
+    "sameTypeRecall": 0.5804878048780487,
+    "sameTypeTruePositive": 714,
+    "truePositive": 820
+   }
+  },
+  "totals": {
+   "additions": 19,
+   "duplicateOfBaselineGt": 0,
+   "falseAdditions": 2,
+   "lostFields": 0,
+   "trueNew": 17
+  }
+ },
+ "schemaVersion": 1,
+ "task": "xform-geometry"
+}
