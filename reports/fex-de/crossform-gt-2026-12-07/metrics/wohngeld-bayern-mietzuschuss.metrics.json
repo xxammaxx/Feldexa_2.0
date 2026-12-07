@@ -1,0 +1,351 @@
+{
+  "metricsSchemaVersion": 1,
+  "suiteId": "fex-de-corpus-gt-wohngeld-bayern-mietzuschuss",
+  "gt": {
+    "schemaVersion": 1,
+    "suiteId": "fex-de-corpus-gt-wohngeld-bayern-mietzuschuss",
+    "document": {
+      "family": "wohngeld",
+      "split": "validation",
+      "sourceSha256": "35a760c0c3b4a6ab5b97e6e1a93310b01e0400c21c23af45f243e24c6970cfb2",
+      "note": "converted from FEX-DE corpus GT 1.1.0; no product predictions"
+    },
+    "provenance": {
+      "kind": "vector",
+      "note": "AcroForm widgets + vector/text verification"
+    },
+    "pageCount": 8,
+    "fieldCount": 385,
+    "labelRequiredCount": 385,
+    "verification": {
+      "verified": 371,
+      "unverified": 14
+    },
+    "adaptedFrom": null
+  },
+  "predictions": {
+    "count": 367,
+    "labeled": 351,
+    "pages": 8
+  },
+  "matching": {
+    "iouThreshold": 0.5,
+    "gtFields": 385,
+    "predictions": 367,
+    "matchedPairs": 295,
+    "unmatchedGt": 90,
+    "unmatchedPredictions": 72,
+    "duplicateAssociations": {
+      "gtFieldsWithMultiplePredictions": 0,
+      "predictionsMatchingMultipleFields": 0,
+      "gtMultiplicity": [],
+      "predictionMultiplicity": []
+    }
+  },
+  "labels": {
+    "accuracy": {
+      "value": 0.6597222222222222,
+      "numerator": 190,
+      "denominator": 288
+    },
+    "coverage": {
+      "value": 0.9627118644067797,
+      "numerator": 284,
+      "denominator": 295
+    },
+    "endToEndRecall": {
+      "value": 0.4935064935064935,
+      "numerator": 190,
+      "denominator": 385
+    },
+    "precision": {
+      "value": 0.5413105413105413,
+      "numerator": 190,
+      "denominator": 351
+    },
+    "f1": 0.516304347826087,
+    "exactMatch": {
+      "value": 0.6392857142857142,
+      "numerator": 179,
+      "denominator": 280
+    },
+    "normalizedMatch": {
+      "value": 0.6785714285714286,
+      "numerator": 190,
+      "denominator": 280
+    },
+    "ambiguousClaims": {
+      "count": 10,
+      "groups": [
+        {
+          "pageIndex": 0,
+          "rowGroup": "auto:p0:g28",
+          "label": "aus sonstigen gruenden nicht erwerbstaeig",
+          "fieldIds": [
+            "p01-text-012",
+            "p01-radio-013"
+          ]
+        },
+        {
+          "pageIndex": 0,
+          "rowGroup": "auto:p0:g36",
+          "label": "2 haben sie in den letzten zwoelf monaten bereits wohngeld beantragt oder erhalten",
+          "fieldIds": [
+            "p01-check-011",
+            "p01-check-012"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g127",
+          "label": "name vorname geburtsdatum",
+          "fieldIds": [
+            "p02-text-046",
+            "p02-text-047"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g129",
+          "label": "name vorname anschrift",
+          "fieldIds": [
+            "p02-text-048",
+            "p02-text-049"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g131",
+          "label": "anderer eltern pflegeelternteil",
+          "fieldIds": [
+            "p02-text-051",
+            "p02-text-053"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g131",
+          "label": "antragsteller in",
+          "fieldIds": [
+            "p02-text-050",
+            "p02-text-052"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g61",
+          "label": "geburtsdatum geburtsort",
+          "fieldIds": [
+            "p02-text-009",
+            "p02-text-014"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g72",
+          "label": "geburtsdatum geburtsort",
+          "fieldIds": [
+            "p02-text-020",
+            "p02-text-021"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g83",
+          "label": "geburtsdatum geburtsort",
+          "fieldIds": [
+            "p02-text-023",
+            "p02-text-028"
+          ]
+        },
+        {
+          "pageIndex": 6,
+          "rowGroup": "auto:p6:g369",
+          "label": "o fuer einen anderen wohnraum bitte anschrift angeben",
+          "fieldIds": [
+            "p07-text-005",
+            "p07-check-006"
+          ]
+        }
+      ]
+    }
+  },
+  "detection": {
+    "iouThreshold": 0.5,
+    "typeAgnostic": {
+      "tp": 295,
+      "fp": 72,
+      "fn": 90,
+      "precision": {
+        "value": 0.8038147138964578,
+        "numerator": 295,
+        "denominator": 367
+      },
+      "recall": {
+        "value": 0.7662337662337663,
+        "numerator": 295,
+        "denominator": 385
+      },
+      "f1": 0.7845744680851064
+    },
+    "sameType": {
+      "tp": 203,
+      "fp": 164,
+      "fn": 182,
+      "precision": {
+        "value": 0.553133514986376,
+        "numerator": 203,
+        "denominator": 367
+      },
+      "recall": {
+        "value": 0.5272727272727272,
+        "numerator": 203,
+        "denominator": 385
+      },
+      "f1": 0.5398936170212766
+    }
+  },
+  "geometry": {
+    "matchedPairs": 295,
+    "iou": {
+      "samples": 295,
+      "mean": 0.7875189327112001,
+      "median": 0.7596801544307549
+    },
+    "dx": {
+      "samples": 295,
+      "mean": 0.5237796610169516,
+      "median": 0.1775000000000091
+    },
+    "dy": {
+      "samples": 295,
+      "mean": 0.7273813559321998,
+      "median": 0.3550000000000182
+    },
+    "cornerDistance": {
+      "samples": 295,
+      "mean": 2.7012287829445163,
+      "median": 1.5412413827820282
+    },
+    "widthDeviation": {
+      "samples": 295,
+      "mean": 2.460305084745759,
+      "median": 1.634999999999998
+    },
+    "heightDeviation": {
+      "samples": 295,
+      "mean": 2.1057796610169515,
+      "median": 1.3950000000000102
+    }
+  },
+  "types": {
+    "matchedPairs": 295,
+    "correct": 203,
+    "accuracy": {
+      "value": 0.688135593220339,
+      "numerator": 203,
+      "denominator": 295
+    },
+    "confusionMatrix": [
+      {
+        "gtType": "text",
+        "predictedType": "text",
+        "count": 67
+      },
+      {
+        "gtType": "text",
+        "predictedType": "number",
+        "count": 9
+      },
+      {
+        "gtType": "text",
+        "predictedType": "date",
+        "count": 19
+      },
+      {
+        "gtType": "text",
+        "predictedType": "multiline",
+        "count": 64
+      },
+      {
+        "gtType": "checkbox",
+        "predictedType": "checkbox",
+        "count": 134
+      },
+      {
+        "gtType": "multiline",
+        "predictedType": "multiline",
+        "count": 2
+      }
+    ]
+  },
+  "counts": {
+    "gtFields": 385,
+    "gtLabelRequired": 385,
+    "gtMissing": {
+      "count": 90,
+      "rate": {
+        "value": 0.23376623376623376,
+        "numerator": 90,
+        "denominator": 385
+      }
+    },
+    "gtMissingLabelRequired": {
+      "count": 90,
+      "rate": {
+        "value": 0.23376623376623376,
+        "numerator": 90,
+        "denominator": 385
+      }
+    },
+    "falsePredictions": {
+      "count": 72,
+      "rate": {
+        "value": 0.19618528610354224,
+        "numerator": 72,
+        "denominator": 367
+      }
+    },
+    "ambiguousLabelClaims": {
+      "count": 10,
+      "rate": {
+        "value": 0.035211267605633804,
+        "numerator": 10,
+        "denominator": 284
+      }
+    },
+    "fullyCorrect": {
+      "count": 133,
+      "denominator": 385,
+      "rate": {
+        "value": 0.34545454545454546,
+        "numerator": 133,
+        "denominator": 385
+      }
+    }
+  },
+  "ocr": {
+    "status": "NOT_RUN",
+    "missingInput": "gt.textLines",
+    "lines": {
+      "gt": 0,
+      "ocr": 0
+    },
+    "cer": null,
+    "wer": null,
+    "pairing": null
+  },
+  "transition": {
+    "status": "NOT_RUN",
+    "missingInput": "--baseline",
+    "baselinePredictions": null,
+    "baselineMatched": null,
+    "unmatched": {
+      "count": null,
+      "denominator": null
+    },
+    "universe": null,
+    "fields": [],
+    "cells": {}
+  }
+}

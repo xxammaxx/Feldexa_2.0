@@ -1,0 +1,2452 @@
+{
+ "schemaVersion": 1,
+ "kind": "fex-de-crossform-gt-metrics",
+ "generatedAt": "2026-12-07",
+ "baseCommit": "3a8b4a0",
+ "head": "3a8b4a08ada8102b3bf31be19bba4f3d1748f00d",
+ "gtArtifact": "reports/fex-de/crossform-gt-2026-12-07",
+ "runs": {
+  "development": {
+   "evidenceDir": "reports/fex-de/corpus/run-20261206-crossform-fix-on",
+   "head": "f0685e8",
+   "base": "10ebb5d",
+   "status": "PASS",
+   "evidenceClass": "EMULATOR",
+   "equivalence": "Recognition packages and app lib are identical between f0685e8 and 3a8b4a0 except the editor default-flag read; this run built with explicit FEX_DE_RECALL_RECONSTRUCTION=1, exactly the 3a8b4a0 default behavior.",
+   "forms": 26,
+   "pages": 99,
+   "suggestions": 1427
+  },
+  "validation": {
+   "evidenceDir": "reports/fex-de/corpus/run-20261207-crossform-gt-validation",
+   "head": "3a8b4a0",
+   "base": "3a8b4a0",
+   "status": "PASS",
+   "evidenceClass": "EMULATOR",
+   "evidenceJsonSha256": "228c26e3099ded9ed664e3375958436962e1af0c2268679b3ca2e119b6a3a515",
+   "predictionsJsonSha256": "e2b824ff94872fa887684bcbfed6a52a38f8beebfbe61741f02cab1bd90ec4dd",
+   "forms": 13,
+   "pages": 145,
+   "suggestions": 4070
+  }
+ },
+ "metricDefinition": "tools/metrics/field_metrics.dart (official FEX-DE field/label metrics, IoU >= 0.5, official normalizer). Corpus GT is converted mechanically to field GT v1: radio->checkbox, choice->text; geometry, labels and types otherwise unchanged.",
+ "gtCoverage": {
+  "wohngeld": {
+   "corpusForms": 4,
+   "gtForms": 4,
+   "corpusPages": 35,
+   "gtPages": 35,
+   "corpusAcroFormFields": 1437,
+   "gtFields": 1429,
+   "split": [
+    "validation"
+   ],
+   "priorGtForms": 1,
+   "formsWithoutGt": []
+  },
+  "buergergeld": {
+   "corpusForms": 16,
+   "gtForms": 16,
+   "corpusPages": 65,
+   "gtPages": 65,
+   "corpusAcroFormFields": 1230,
+   "gtFields": 1230,
+   "split": [
+    "development"
+   ],
+   "priorGtForms": 1,
+   "formsWithoutGt": []
+  },
+  "bafoeg": {
+   "corpusForms": 10,
+   "gtForms": 10,
+   "corpusPages": 34,
+   "gtPages": 34,
+   "corpusAcroFormFields": 822,
+   "gtFields": 822,
+   "split": [
+    "development"
+   ],
+   "priorGtForms": 1,
+   "formsWithoutGt": []
+  },
+  "rente": {
+   "corpusForms": 3,
+   "gtForms": 3,
+   "corpusPages": 46,
+   "gtPages": 46,
+   "corpusAcroFormFields": 1031,
+   "gtFields": 1031,
+   "split": [
+    "validation"
+   ],
+   "priorGtForms": 1,
+   "formsWithoutGt": []
+  },
+  "justiz": {
+   "corpusForms": 6,
+   "gtForms": 5,
+   "corpusPages": 64,
+   "gtPages": 32,
+   "corpusAcroFormFields": 850,
+   "gtFields": 837,
+   "split": [
+    "validation"
+   ],
+   "priorGtForms": 0,
+   "formsWithoutGt": [
+    "justiz-insolvenzantrag"
+   ]
+  }
+ },
+ "families": {
+  "wohngeld": {
+   "gtForms": 4,
+   "gtFields": 1429,
+   "predictions": 1349,
+   "matched": 1020,
+   "detectionTypeAgnostic": {
+    "tp": 1020,
+    "fp": 329,
+    "fn": 409,
+    "precision": 0.756116,
+    "recall": 0.713786,
+    "f1": 0.734341
+   },
+   "detectionSameType": {
+    "tp": 902,
+    "fp": 447,
+    "fn": 527,
+    "precision": 0.668643,
+    "recall": 0.631211,
+    "f1": 0.649388
+   },
+   "labelAccuracy": {
+    "value": 0.672821,
+    "numerator": 656,
+    "denominator": 975
+   },
+   "labelCoverage": {
+    "value": 0.896078,
+    "numerator": 914,
+    "denominator": 1020
+   },
+   "endToEndLabelRecall": {
+    "value": 0.459062,
+    "numerator": 656,
+    "denominator": 1429
+   },
+   "labelPrecision": {
+    "value": 0.54485,
+    "numerator": 656,
+    "denominator": 1204
+   },
+   "labelF1": 0.498291,
+   "exactLabelMatch": {
+    "value": 0.668151,
+    "numerator": 600,
+    "denominator": 898
+   },
+   "normalizedLabelMatch": {
+    "value": 0.730512,
+    "numerator": 656,
+    "denominator": 898
+   },
+   "typeAccuracy": {
+    "value": 0.884314,
+    "numerator": 902,
+    "denominator": 1020
+   },
+   "fullyCorrect": {
+    "count": 583,
+    "rate": {
+     "value": 0.407978,
+     "numerator": 583,
+     "denominator": 1429
+    }
+   }
+  },
+  "buergergeld": {
+   "gtForms": 16,
+   "gtFields": 1230,
+   "predictions": 1022,
+   "matched": 820,
+   "detectionTypeAgnostic": {
+    "tp": 820,
+    "fp": 202,
+    "fn": 410,
+    "precision": 0.802348,
+    "recall": 0.666667,
+    "f1": 0.728242
+   },
+   "detectionSameType": {
+    "tp": 714,
+    "fp": 308,
+    "fn": 516,
+    "precision": 0.69863,
+    "recall": 0.580488,
+    "f1": 0.634103
+   },
+   "labelAccuracy": {
+    "value": 0.742892,
+    "numerator": 601,
+    "denominator": 809
+   },
+   "labelCoverage": {
+    "value": 0.918293,
+    "numerator": 753,
+    "denominator": 820
+   },
+   "endToEndLabelRecall": {
+    "value": 0.488618,
+    "numerator": 601,
+    "denominator": 1230
+   },
+   "labelPrecision": {
+    "value": 0.676802,
+    "numerator": 601,
+    "denominator": 888
+   },
+   "labelF1": 0.567517,
+   "exactLabelMatch": {
+    "value": 0.795728,
+    "numerator": 596,
+    "denominator": 749
+   },
+   "normalizedLabelMatch": {
+    "value": 0.802403,
+    "numerator": 601,
+    "denominator": 749
+   },
+   "typeAccuracy": {
+    "value": 0.870732,
+    "numerator": 714,
+    "denominator": 820
+   },
+   "fullyCorrect": {
+    "count": 518,
+    "rate": {
+     "value": 0.421138,
+     "numerator": 518,
+     "denominator": 1230
+    }
+   }
+  },
+  "bafoeg": {
+   "gtForms": 10,
+   "gtFields": 822,
+   "predictions": 405,
+   "matched": 251,
+   "detectionTypeAgnostic": {
+    "tp": 251,
+    "fp": 154,
+    "fn": 571,
+    "precision": 0.619753,
+    "recall": 0.305353,
+    "f1": 0.409128
+   },
+   "detectionSameType": {
+    "tp": 249,
+    "fp": 156,
+    "fn": 573,
+    "precision": 0.614815,
+    "recall": 0.30292,
+    "f1": 0.405868
+   },
+   "labelAccuracy": {
+    "value": 0.63745,
+    "numerator": 160,
+    "denominator": 251
+   },
+   "labelCoverage": {
+    "value": 0.984064,
+    "numerator": 247,
+    "denominator": 251
+   },
+   "endToEndLabelRecall": {
+    "value": 0.194647,
+    "numerator": 160,
+    "denominator": 822
+   },
+   "labelPrecision": {
+    "value": 0.413437,
+    "numerator": 160,
+    "denominator": 387
+   },
+   "labelF1": 0.264682,
+   "exactLabelMatch": {
+    "value": 0.595142,
+    "numerator": 147,
+    "denominator": 247
+   },
+   "normalizedLabelMatch": {
+    "value": 0.647773,
+    "numerator": 160,
+    "denominator": 247
+   },
+   "typeAccuracy": {
+    "value": 0.992032,
+    "numerator": 249,
+    "denominator": 251
+   },
+   "fullyCorrect": {
+    "count": 160,
+    "rate": {
+     "value": 0.194647,
+     "numerator": 160,
+     "denominator": 822
+    }
+   }
+  },
+  "rente": {
+   "gtForms": 3,
+   "gtFields": 1031,
+   "predictions": 582,
+   "matched": 536,
+   "detectionTypeAgnostic": {
+    "tp": 536,
+    "fp": 46,
+    "fn": 495,
+    "precision": 0.920962,
+    "recall": 0.519884,
+    "f1": 0.6646
+   },
+   "detectionSameType": {
+    "tp": 492,
+    "fp": 90,
+    "fn": 539,
+    "precision": 0.845361,
+    "recall": 0.477207,
+    "f1": 0.610043
+   },
+   "labelAccuracy": {
+    "value": 0.246269,
+    "numerator": 132,
+    "denominator": 536
+   },
+   "labelCoverage": {
+    "value": 0.998134,
+    "numerator": 535,
+    "denominator": 536
+   },
+   "endToEndLabelRecall": {
+    "value": 0.128031,
+    "numerator": 132,
+    "denominator": 1031
+   },
+   "labelPrecision": {
+    "value": 0.230769,
+    "numerator": 132,
+    "denominator": 572
+   },
+   "labelF1": 0.164691,
+   "exactLabelMatch": {
+    "value": 0.22243,
+    "numerator": 119,
+    "denominator": 535
+   },
+   "normalizedLabelMatch": {
+    "value": 0.246729,
+    "numerator": 132,
+    "denominator": 535
+   },
+   "typeAccuracy": {
+    "value": 0.91791,
+    "numerator": 492,
+    "denominator": 536
+   },
+   "fullyCorrect": {
+    "count": 101,
+    "rate": {
+     "value": 0.097963,
+     "numerator": 101,
+     "denominator": 1031
+    }
+   }
+  },
+  "justiz": {
+   "gtForms": 5,
+   "gtFields": 837,
+   "predictions": 723,
+   "matched": 526,
+   "detectionTypeAgnostic": {
+    "tp": 526,
+    "fp": 197,
+    "fn": 311,
+    "precision": 0.727524,
+    "recall": 0.628435,
+    "f1": 0.674359
+   },
+   "detectionSameType": {
+    "tp": 442,
+    "fp": 281,
+    "fn": 395,
+    "precision": 0.611342,
+    "recall": 0.528076,
+    "f1": 0.566667
+   },
+   "labelAccuracy": {
+    "value": 0.48723,
+    "numerator": 248,
+    "denominator": 509
+   },
+   "labelCoverage": {
+    "value": 0.91635,
+    "numerator": 482,
+    "denominator": 526
+   },
+   "endToEndLabelRecall": {
+    "value": 0.296296,
+    "numerator": 248,
+    "denominator": 837
+   },
+   "labelPrecision": {
+    "value": 0.405229,
+    "numerator": 248,
+    "denominator": 612
+   },
+   "labelF1": 0.342305,
+   "exactLabelMatch": {
+    "value": 0.484076,
+    "numerator": 228,
+    "denominator": 471
+   },
+   "normalizedLabelMatch": {
+    "value": 0.526539,
+    "numerator": 248,
+    "denominator": 471
+   },
+   "typeAccuracy": {
+    "value": 0.840304,
+    "numerator": 442,
+    "denominator": 526
+   },
+   "fullyCorrect": {
+    "count": 205,
+    "rate": {
+     "value": 0.244922,
+     "numerator": 205,
+     "denominator": 837
+    }
+   }
+  }
+ },
+ "allGtForms": {
+  "gtForms": 38,
+  "gtFields": 5349,
+  "predictions": 4081,
+  "matched": 3153,
+  "detectionTypeAgnostic": {
+   "tp": 3153,
+   "fp": 928,
+   "fn": 2196,
+   "precision": 0.772605,
+   "recall": 0.589456,
+   "f1": 0.668717
+  },
+  "detectionSameType": {
+   "tp": 2799,
+   "fp": 1282,
+   "fn": 2550,
+   "precision": 0.685861,
+   "recall": 0.523275,
+   "f1": 0.593637
+  },
+  "labelAccuracy": {
+   "value": 0.583442,
+   "numerator": 1797,
+   "denominator": 3080
+  },
+  "labelCoverage": {
+   "value": 0.929591,
+   "numerator": 2931,
+   "denominator": 3153
+  },
+  "endToEndLabelRecall": {
+   "value": 0.335951,
+   "numerator": 1797,
+   "denominator": 5349
+  },
+  "labelPrecision": {
+   "value": 0.490581,
+   "numerator": 1797,
+   "denominator": 3663
+  },
+  "labelF1": 0.398802,
+  "exactLabelMatch": {
+   "value": 0.582759,
+   "numerator": 1690,
+   "denominator": 2900
+  },
+  "normalizedLabelMatch": {
+   "value": 0.619655,
+   "numerator": 1797,
+   "denominator": 2900
+  },
+  "typeAccuracy": {
+   "value": 0.887726,
+   "numerator": 2799,
+   "denominator": 3153
+  },
+  "fullyCorrect": {
+   "count": 1567,
+   "rate": {
+    "value": 0.292952,
+    "numerator": 1567,
+    "denominator": 5349
+   }
+  }
+ },
+ "t403V3": {
+  "artifactId": "2026-12-05-t403-gt-full-v3",
+  "fixtureSha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463",
+  "gtFields": 388,
+  "run": "reports/t403/run-20261206-main-e2e-501/wohngeld-run.json",
+  "runHead": "3a8b4a0",
+  "predictions": 371,
+  "matched": 365,
+  "detectionTypeAgnostic": {
+   "precision": 0.983827,
+   "recall": 0.940722,
+   "f1": 0.961792,
+   "tp": 365,
+   "fp": 6,
+   "fn": 23
+  },
+  "labelAccuracy": {
+   "value": 0.745205,
+   "numerator": 272,
+   "denominator": 365
+  },
+  "labelCoverage": {
+   "value": 0.967123,
+   "numerator": 353,
+   "denominator": 365
+  },
+  "endToEndLabelRecall": {
+   "value": 0.701031,
+   "numerator": 272,
+   "denominator": 388
+  },
+  "typeAccuracy": {
+   "value": 0.780822,
+   "numerator": 285,
+   "denominator": 365
+  },
+  "fullyCorrect": {
+   "count": 225,
+   "denominator": 388,
+   "value": 0.579897
+  },
+  "note": "Print edition (T403 fixture), not the corpus Wohngeld edition; reported separately and not counted in corpus family coverage."
+ },
+ "perForm": [
+  {
+   "id": "bafoeg-formblatt-1",
+   "family": "bafoeg",
+   "split": "development",
+   "gtFields": 235,
+   "predictions": 87,
+   "matched": 46,
+   "detectionTypeAgnostic": {
+    "precision": 0.528736,
+    "recall": 0.195745,
+    "f1": 0.285714,
+    "tp": 46,
+    "fp": 41,
+    "fn": 189
+   },
+   "labelAccuracy": {
+    "value": 0.5434782608695652,
+    "numerator": 25,
+    "denominator": 46
+   },
+   "labelCoverage": {
+    "value": 0.9782608695652174,
+    "numerator": 45,
+    "denominator": 46
+   },
+   "endToEndLabelRecall": {
+    "value": 0.10638297872340426,
+    "numerator": 25,
+    "denominator": 235
+   },
+   "labelPrecision": {
+    "value": 0.30120481927710846,
+    "numerator": 25,
+    "denominator": 83
+   },
+   "labelF1": 0.15723270440251574,
+   "typeAccuracy": {
+    "value": 1.0,
+    "numerator": 46,
+    "denominator": 46
+   },
+   "fullyCorrect": {
+    "count": 25,
+    "denominator": 235,
+    "value": 0.106383
+   },
+   "gtSha256": "430a39d8b275265bacc6bcfc67c8e330499d88c197e3f02124be6e770abd1a65",
+   "sourcePdfSha256": "db226f6a2357bb2095246a5291f9e91b67286775378bdfa0d4e0c008d3b8ffcf",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/bafoeg-formblatt-1.json"
+  },
+  {
+   "id": "bafoeg-formblatt-10",
+   "family": "bafoeg",
+   "split": "development",
+   "gtFields": 55,
+   "predictions": 32,
+   "matched": 27,
+   "detectionTypeAgnostic": {
+    "precision": 0.84375,
+    "recall": 0.490909,
+    "f1": 0.62069,
+    "tp": 27,
+    "fp": 5,
+    "fn": 28
+   },
+   "labelAccuracy": {
+    "value": 0.5925925925925926,
+    "numerator": 16,
+    "denominator": 27
+   },
+   "labelCoverage": {
+    "value": 1.0,
+    "numerator": 27,
+    "denominator": 27
+   },
+   "endToEndLabelRecall": {
+    "value": 0.2909090909090909,
+    "numerator": 16,
+    "denominator": 55
+   },
+   "labelPrecision": {
+    "value": 0.5161290322580645,
+    "numerator": 16,
+    "denominator": 31
+   },
+   "labelF1": 0.37209302325581395,
+   "typeAccuracy": {
+    "value": 1.0,
+    "numerator": 27,
+    "denominator": 27
+   },
+   "fullyCorrect": {
+    "count": 16,
+    "denominator": 55,
+    "value": 0.290909
+   },
+   "gtSha256": "e52e7e8ad46288399f243c21403949a23fe60c84de9e6d9f9314a93ec58f5ebb",
+   "sourcePdfSha256": "b72e9bdd96c426e79a02c4da60de742d0bfa0de041ffe2b141db4db97f9dd3f9",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/bafoeg-formblatt-10.json"
+  },
+  {
+   "id": "bafoeg-formblatt-2",
+   "family": "bafoeg",
+   "split": "development",
+   "gtFields": 90,
+   "predictions": 44,
+   "matched": 38,
+   "detectionTypeAgnostic": {
+    "precision": 0.863636,
+    "recall": 0.422222,
+    "f1": 0.567164,
+    "tp": 38,
+    "fp": 6,
+    "fn": 52
+   },
+   "labelAccuracy": {
+    "value": 0.868421052631579,
+    "numerator": 33,
+    "denominator": 38
+   },
+   "labelCoverage": {
+    "value": 1.0,
+    "numerator": 38,
+    "denominator": 38
+   },
+   "endToEndLabelRecall": {
+    "value": 0.36666666666666664,
+    "numerator": 33,
+    "denominator": 90
+   },
+   "labelPrecision": {
+    "value": 0.75,
+    "numerator": 33,
+    "denominator": 44
+   },
+   "labelF1": 0.49253731343283574,
+   "typeAccuracy": {
+    "value": 1.0,
+    "numerator": 38,
+    "denominator": 38
+   },
+   "fullyCorrect": {
+    "count": 33,
+    "denominator": 90,
+    "value": 0.366667
+   },
+   "gtSha256": "8cc5f8d56166488be4e435b3bc530e0829e17f274e21850e0a709ea18141eaa2",
+   "sourcePdfSha256": "e6257c4d5db19684c5d5a1b988873ae74f2856e3383313a9f14521cfa8726814",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/bafoeg-formblatt-2.json"
+  },
+  {
+   "id": "bafoeg-formblatt-3",
+   "family": "bafoeg",
+   "split": "development",
+   "gtFields": 127,
+   "predictions": 74,
+   "matched": 44,
+   "detectionTypeAgnostic": {
+    "precision": 0.594595,
+    "recall": 0.346457,
+    "f1": 0.437811,
+    "tp": 44,
+    "fp": 30,
+    "fn": 83
+   },
+   "labelAccuracy": {
+    "value": 0.45454545454545453,
+    "numerator": 20,
+    "denominator": 44
+   },
+   "labelCoverage": {
+    "value": 0.9772727272727273,
+    "numerator": 43,
+    "denominator": 44
+   },
+   "endToEndLabelRecall": {
+    "value": 0.15748031496062992,
+    "numerator": 20,
+    "denominator": 127
+   },
+   "labelPrecision": {
+    "value": 0.2898550724637681,
+    "numerator": 20,
+    "denominator": 69
+   },
+   "labelF1": 0.20408163265306123,
+   "typeAccuracy": {
+    "value": 1.0,
+    "numerator": 44,
+    "denominator": 44
+   },
+   "fullyCorrect": {
+    "count": 20,
+    "denominator": 127,
+    "value": 0.15748
+   },
+   "gtSha256": "838d3bd0c640831a99b0b132ee39c0a439728f5c52fdc8b06bba01233196d1c7",
+   "sourcePdfSha256": "2f15c8d2827bfa0ef84efb6d603eb3da8a6b3e9b1c19310503257344c736d4bf",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/bafoeg-formblatt-3.json"
+  },
+  {
+   "id": "bafoeg-formblatt-4",
+   "family": "bafoeg",
+   "split": "development",
+   "gtFields": 50,
+   "predictions": 25,
+   "matched": 13,
+   "detectionTypeAgnostic": {
+    "precision": 0.52,
+    "recall": 0.26,
+    "f1": 0.346667,
+    "tp": 13,
+    "fp": 12,
+    "fn": 37
+   },
+   "labelAccuracy": {
+    "value": 0.9230769230769231,
+    "numerator": 12,
+    "denominator": 13
+   },
+   "labelCoverage": {
+    "value": 1.0,
+    "numerator": 13,
+    "denominator": 13
+   },
+   "endToEndLabelRecall": {
+    "value": 0.24,
+    "numerator": 12,
+    "denominator": 50
+   },
+   "labelPrecision": {
+    "value": 0.5217391304347826,
+    "numerator": 12,
+    "denominator": 23
+   },
+   "labelF1": 0.3287671232876712,
+   "typeAccuracy": {
+    "value": 1.0,
+    "numerator": 13,
+    "denominator": 13
+   },
+   "fullyCorrect": {
+    "count": 12,
+    "denominator": 50,
+    "value": 0.24
+   },
+   "gtSha256": "e316bfe8b4409b1974739226cdd792539960e4b2cbf49884ec30d4024ee4a0a6",
+   "sourcePdfSha256": "6220f2d8be768cbe561b889bc397153847a1ab14442d94cd0a55067ad858d882",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/bafoeg-formblatt-4.json"
+  },
+  {
+   "id": "bafoeg-formblatt-5",
+   "family": "bafoeg",
+   "split": "development",
+   "gtFields": 21,
+   "predictions": 5,
+   "matched": 3,
+   "detectionTypeAgnostic": {
+    "precision": 0.6,
+    "recall": 0.142857,
+    "f1": 0.230769,
+    "tp": 3,
+    "fp": 2,
+    "fn": 18
+   },
+   "labelAccuracy": {
+    "value": 1.0,
+    "numerator": 3,
+    "denominator": 3
+   },
+   "labelCoverage": {
+    "value": 1.0,
+    "numerator": 3,
+    "denominator": 3
+   },
+   "endToEndLabelRecall": {
+    "value": 0.14285714285714285,
+    "numerator": 3,
+    "denominator": 21
+   },
+   "labelPrecision": {
+    "value": 0.6,
+    "numerator": 3,
+    "denominator": 5
+   },
+   "labelF1": 0.23076923076923073,
+   "typeAccuracy": {
+    "value": 1.0,
+    "numerator": 3,
+    "denominator": 3
+   },
+   "fullyCorrect": {
+    "count": 3,
+    "denominator": 21,
+    "value": 0.142857
+   },
+   "gtSha256": "6363ac57cbf1b8e902856a51652df870a7959e610e87580de014c5e0bac1804b",
+   "sourcePdfSha256": "3b78c31836a41c50dbf4b006dd1f1d377d616ea70621d26b5b231d2bbba2919d",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/bafoeg-formblatt-5.json"
+  },
+  {
+   "id": "bafoeg-formblatt-6",
+   "family": "bafoeg",
+   "split": "development",
+   "gtFields": 67,
+   "predictions": 32,
+   "matched": 21,
+   "detectionTypeAgnostic": {
+    "precision": 0.65625,
+    "recall": 0.313433,
+    "f1": 0.424242,
+    "tp": 21,
+    "fp": 11,
+    "fn": 46
+   },
+   "labelAccuracy": {
+    "value": 0.5714285714285714,
+    "numerator": 12,
+    "denominator": 21
+   },
+   "labelCoverage": {
+    "value": 0.9523809523809523,
+    "numerator": 20,
+    "denominator": 21
+   },
+   "endToEndLabelRecall": {
+    "value": 0.1791044776119403,
+    "numerator": 12,
+    "denominator": 67
+   },
+   "labelPrecision": {
+    "value": 0.4,
+    "numerator": 12,
+    "denominator": 30
+   },
+   "labelF1": 0.24742268041237114,
+   "typeAccuracy": {
+    "value": 1.0,
+    "numerator": 21,
+    "denominator": 21
+   },
+   "fullyCorrect": {
+    "count": 12,
+    "denominator": 67,
+    "value": 0.179104
+   },
+   "gtSha256": "533c409e3b65b038677b29e8bcede139bffe25fa2dffdea2ccec47440afdd4ff",
+   "sourcePdfSha256": "a94fdfcb9fd30027046d7549c99bdd5603b0aa54e4bfb34e7935b54bdc4d350f",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/bafoeg-formblatt-6.json"
+  },
+  {
+   "id": "bafoeg-formblatt-7",
+   "family": "bafoeg",
+   "split": "development",
+   "gtFields": 83,
+   "predictions": 31,
+   "matched": 15,
+   "detectionTypeAgnostic": {
+    "precision": 0.483871,
+    "recall": 0.180723,
+    "f1": 0.263158,
+    "tp": 15,
+    "fp": 16,
+    "fn": 68
+   },
+   "labelAccuracy": {
+    "value": 0.2,
+    "numerator": 3,
+    "denominator": 15
+   },
+   "labelCoverage": {
+    "value": 0.9333333333333333,
+    "numerator": 14,
+    "denominator": 15
+   },
+   "endToEndLabelRecall": {
+    "value": 0.03614457831325301,
+    "numerator": 3,
+    "denominator": 83
+   },
+   "labelPrecision": {
+    "value": 0.1,
+    "numerator": 3,
+    "denominator": 30
+   },
+   "labelF1": 0.05309734513274336,
+   "typeAccuracy": {
+    "value": 0.933333,
+    "numerator": 14,
+    "denominator": 15
+   },
+   "fullyCorrect": {
+    "count": 3,
+    "denominator": 83,
+    "value": 0.036145
+   },
+   "gtSha256": "bc1658b8c8da5d9c5e107e214cf034497f6fdeebb7c1bd0f2cfa8cb7b4a6f15b",
+   "sourcePdfSha256": "3967b9d16da57b0758397b60bfa23c6363d62fa8d13a88b29cf7c9a3eb1c0c38",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/bafoeg-formblatt-7.json"
+  },
+  {
+   "id": "bafoeg-formblatt-8",
+   "family": "bafoeg",
+   "split": "development",
+   "gtFields": 51,
+   "predictions": 41,
+   "matched": 26,
+   "detectionTypeAgnostic": {
+    "precision": 0.634146,
+    "recall": 0.509804,
+    "f1": 0.565217,
+    "tp": 26,
+    "fp": 15,
+    "fn": 25
+   },
+   "labelAccuracy": {
+    "value": 0.8461538461538461,
+    "numerator": 22,
+    "denominator": 26
+   },
+   "labelCoverage": {
+    "value": 1.0,
+    "numerator": 26,
+    "denominator": 26
+   },
+   "endToEndLabelRecall": {
+    "value": 0.43137254901960786,
+    "numerator": 22,
+    "denominator": 51
+   },
+   "labelPrecision": {
+    "value": 0.55,
+    "numerator": 22,
+    "denominator": 40
+   },
+   "labelF1": 0.4835164835164835,
+   "typeAccuracy": {
+    "value": 1.0,
+    "numerator": 26,
+    "denominator": 26
+   },
+   "fullyCorrect": {
+    "count": 22,
+    "denominator": 51,
+    "value": 0.431373
+   },
+   "gtSha256": "a52c2a44e729068a0626125528c4119335384a144c9a06ed5533c578bffcde0e",
+   "sourcePdfSha256": "ea8fb284da55f57d085c7455c20ccd78caa4158607095323d087195ba0c2f319",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/bafoeg-formblatt-8.json"
+  },
+  {
+   "id": "bafoeg-formblatt-9",
+   "family": "bafoeg",
+   "split": "development",
+   "gtFields": 43,
+   "predictions": 34,
+   "matched": 18,
+   "detectionTypeAgnostic": {
+    "precision": 0.529412,
+    "recall": 0.418605,
+    "f1": 0.467532,
+    "tp": 18,
+    "fp": 16,
+    "fn": 25
+   },
+   "labelAccuracy": {
+    "value": 0.7777777777777778,
+    "numerator": 14,
+    "denominator": 18
+   },
+   "labelCoverage": {
+    "value": 1.0,
+    "numerator": 18,
+    "denominator": 18
+   },
+   "endToEndLabelRecall": {
+    "value": 0.32558139534883723,
+    "numerator": 14,
+    "denominator": 43
+   },
+   "labelPrecision": {
+    "value": 0.4375,
+    "numerator": 14,
+    "denominator": 32
+   },
+   "labelF1": 0.37333333333333335,
+   "typeAccuracy": {
+    "value": 0.944444,
+    "numerator": 17,
+    "denominator": 18
+   },
+   "fullyCorrect": {
+    "count": 14,
+    "denominator": 43,
+    "value": 0.325581
+   },
+   "gtSha256": "49a2718d0bdd69e8fa68bdf369d2eec3676034b60c3fb3b8f24cb7912a246bbb",
+   "sourcePdfSha256": "1c39b12a1769493676efb37790ea56922c0b455c69bb5c511ceb2fe3bfe366f3",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/bafoeg-formblatt-9.json"
+  },
+  {
+   "id": "buergergeld-anlage-bb",
+   "family": "buergergeld",
+   "split": "development",
+   "gtFields": 27,
+   "predictions": 32,
+   "matched": 23,
+   "detectionTypeAgnostic": {
+    "precision": 0.71875,
+    "recall": 0.851852,
+    "f1": 0.779661,
+    "tp": 23,
+    "fp": 9,
+    "fn": 4
+   },
+   "labelAccuracy": {
+    "value": 0.7619047619047619,
+    "numerator": 16,
+    "denominator": 21
+   },
+   "labelCoverage": {
+    "value": 0.8695652173913043,
+    "numerator": 20,
+    "denominator": 23
+   },
+   "endToEndLabelRecall": {
+    "value": 0.5925925925925926,
+    "numerator": 16,
+    "denominator": 27
+   },
+   "labelPrecision": {
+    "value": 0.5714285714285714,
+    "numerator": 16,
+    "denominator": 28
+   },
+   "labelF1": 0.5818181818181818,
+   "typeAccuracy": {
+    "value": 0.73913,
+    "numerator": 17,
+    "denominator": 23
+   },
+   "fullyCorrect": {
+    "count": 12,
+    "denominator": 27,
+    "value": 0.444444
+   },
+   "gtSha256": "ca8f40040cbacbbc8e27045ff79491db8828c0a189462395f425106ba1683fb1",
+   "sourcePdfSha256": "7f113da78445bc9ef48cf5d0853c3aea474b169ae6aad436cc8f4edcdc6c4cc1",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/buergergeld-anlage-bb.json"
+  },
+  {
+   "id": "buergergeld-anlage-ek",
+   "family": "buergergeld",
+   "split": "development",
+   "gtFields": 77,
+   "predictions": 70,
+   "matched": 59,
+   "detectionTypeAgnostic": {
+    "precision": 0.842857,
+    "recall": 0.766234,
+    "f1": 0.802721,
+    "tp": 59,
+    "fp": 11,
+    "fn": 18
+   },
+   "labelAccuracy": {
+    "value": 0.7966101694915254,
+    "numerator": 47,
+    "denominator": 59
+   },
+   "labelCoverage": {
+    "value": 0.9152542372881356,
+    "numerator": 54,
+    "denominator": 59
+   },
+   "endToEndLabelRecall": {
+    "value": 0.6103896103896104,
+    "numerator": 47,
+    "denominator": 77
+   },
+   "labelPrecision": {
+    "value": 0.7704918032786885,
+    "numerator": 47,
+    "denominator": 61
+   },
+   "labelF1": 0.6811594202898551,
+   "typeAccuracy": {
+    "value": 0.932203,
+    "numerator": 55,
+    "denominator": 59
+   },
+   "fullyCorrect": {
+    "count": 43,
+    "denominator": 77,
+    "value": 0.558442
+   },
+   "gtSha256": "6766ab2063ab249289bd0cf41474a0a7f3ce9e00a7001dcf7ccbf7dc8b7f0793",
+   "sourcePdfSha256": "78218d99991efbfa03f75c39560e1acbbd5d8d1e1288a1f10e56e7d379a3155d",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/buergergeld-anlage-ek.json"
+  },
+  {
+   "id": "buergergeld-anlage-hg",
+   "family": "buergergeld",
+   "split": "development",
+   "gtFields": 26,
+   "predictions": 27,
+   "matched": 18,
+   "detectionTypeAgnostic": {
+    "precision": 0.666667,
+    "recall": 0.692308,
+    "f1": 0.679245,
+    "tp": 18,
+    "fp": 9,
+    "fn": 8
+   },
+   "labelAccuracy": {
+    "value": 0.9444444444444444,
+    "numerator": 17,
+    "denominator": 18
+   },
+   "labelCoverage": {
+    "value": 1.0,
+    "numerator": 18,
+    "denominator": 18
+   },
+   "endToEndLabelRecall": {
+    "value": 0.6538461538461539,
+    "numerator": 17,
+    "denominator": 26
+   },
+   "labelPrecision": {
+    "value": 0.7083333333333334,
+    "numerator": 17,
+    "denominator": 24
+   },
+   "labelF1": 0.68,
+   "typeAccuracy": {
+    "value": 0.611111,
+    "numerator": 11,
+    "denominator": 18
+   },
+   "fullyCorrect": {
+    "count": 11,
+    "denominator": 26,
+    "value": 0.423077
+   },
+   "gtSha256": "1e333a3b0947865594e9ccfd57be7a71190f845829f7535648de6af71af6308c",
+   "sourcePdfSha256": "40f602a40f07d86d9e46a3c2e73af633d6f22e876063183efe210035d7e3fbf8",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/buergergeld-anlage-hg.json"
+  },
+  {
+   "id": "buergergeld-anlage-kdu",
+   "family": "buergergeld",
+   "split": "development",
+   "gtFields": 80,
+   "predictions": 83,
+   "matched": 74,
+   "detectionTypeAgnostic": {
+    "precision": 0.891566,
+    "recall": 0.925,
+    "f1": 0.907975,
+    "tp": 74,
+    "fp": 9,
+    "fn": 6
+   },
+   "labelAccuracy": {
+    "value": 0.8115942028985508,
+    "numerator": 56,
+    "denominator": 69
+   },
+   "labelCoverage": {
+    "value": 0.8378378378378378,
+    "numerator": 62,
+    "denominator": 74
+   },
+   "endToEndLabelRecall": {
+    "value": 0.7,
+    "numerator": 56,
+    "denominator": 80
+   },
+   "labelPrecision": {
+    "value": 0.835820895522388,
+    "numerator": 56,
+    "denominator": 67
+   },
+   "labelF1": 0.7619047619047619,
+   "typeAccuracy": {
+    "value": 0.905405,
+    "numerator": 67,
+    "denominator": 74
+   },
+   "fullyCorrect": {
+    "count": 50,
+    "denominator": 80,
+    "value": 0.625
+   },
+   "gtSha256": "6730dfbafa904fc0122a345c520dc925c0258545c4c2640d252dc09241dff297",
+   "sourcePdfSha256": "c451fabb6f3110d6a2640c1fd380d203d93f9b226d2f588f3bf4ab276c90ee20",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/buergergeld-anlage-kdu.json"
+  },
+  {
+   "id": "buergergeld-anlage-ki",
+   "family": "buergergeld",
+   "split": "development",
+   "gtFields": 82,
+   "predictions": 57,
+   "matched": 44,
+   "detectionTypeAgnostic": {
+    "precision": 0.77193,
+    "recall": 0.536585,
+    "f1": 0.633094,
+    "tp": 44,
+    "fp": 13,
+    "fn": 38
+   },
+   "labelAccuracy": {
+    "value": 0.6363636363636364,
+    "numerator": 28,
+    "denominator": 44
+   },
+   "labelCoverage": {
+    "value": 0.9772727272727273,
+    "numerator": 43,
+    "denominator": 44
+   },
+   "endToEndLabelRecall": {
+    "value": 0.34146341463414637,
+    "numerator": 28,
+    "denominator": 82
+   },
+   "labelPrecision": {
+    "value": 0.5490196078431373,
+    "numerator": 28,
+    "denominator": 51
+   },
+   "labelF1": 0.42105263157894735,
+   "typeAccuracy": {
+    "value": 0.863636,
+    "numerator": 38,
+    "denominator": 44
+   },
+   "fullyCorrect": {
+    "count": 24,
+    "denominator": 82,
+    "value": 0.292683
+   },
+   "gtSha256": "cbd913376f457932f2da179f7b78f6e69c1bae0a058181dce8bb2dd161eae7a7",
+   "sourcePdfSha256": "6c7f97165fca5f8461b974e9e4b52d100dc82ab5450edd2a32edc104c2772f07",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/buergergeld-anlage-ki.json"
+  },
+  {
+   "id": "buergergeld-anlage-meb",
+   "family": "buergergeld",
+   "split": "development",
+   "gtFields": 41,
+   "predictions": 51,
+   "matched": 35,
+   "detectionTypeAgnostic": {
+    "precision": 0.686275,
+    "recall": 0.853659,
+    "f1": 0.76087,
+    "tp": 35,
+    "fp": 16,
+    "fn": 6
+   },
+   "labelAccuracy": {
+    "value": 0.9117647058823529,
+    "numerator": 31,
+    "denominator": 34
+   },
+   "labelCoverage": {
+    "value": 0.9714285714285714,
+    "numerator": 34,
+    "denominator": 35
+   },
+   "endToEndLabelRecall": {
+    "value": 0.7560975609756098,
+    "numerator": 31,
+    "denominator": 41
+   },
+   "labelPrecision": {
+    "value": 0.6888888888888889,
+    "numerator": 31,
+    "denominator": 45
+   },
+   "labelF1": 0.7209302325581395,
+   "typeAccuracy": {
+    "value": 0.828571,
+    "numerator": 29,
+    "denominator": 35
+   },
+   "fullyCorrect": {
+    "count": 26,
+    "denominator": 41,
+    "value": 0.634146
+   },
+   "gtSha256": "781f45a34afbc61b4ccc6fd4f358338a2915aedcadebcac09bc0f46ff30a09dc",
+   "sourcePdfSha256": "99f63a4bc79ed28634455eb012ab831c6dcb5ebf957afd585ca3d730378c3937",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/buergergeld-anlage-meb.json"
+  },
+  {
+   "id": "buergergeld-anlage-se",
+   "family": "buergergeld",
+   "split": "development",
+   "gtFields": 33,
+   "predictions": 44,
+   "matched": 33,
+   "detectionTypeAgnostic": {
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.857143,
+    "tp": 33,
+    "fp": 11,
+    "fn": 0
+   },
+   "labelAccuracy": {
+    "value": 0.6363636363636364,
+    "numerator": 21,
+    "denominator": 33
+   },
+   "labelCoverage": {
+    "value": 0.8484848484848485,
+    "numerator": 28,
+    "denominator": 33
+   },
+   "endToEndLabelRecall": {
+    "value": 0.6363636363636364,
+    "numerator": 21,
+    "denominator": 33
+   },
+   "labelPrecision": {
+    "value": 0.5833333333333334,
+    "numerator": 21,
+    "denominator": 36
+   },
+   "labelF1": 0.6086956521739131,
+   "typeAccuracy": {
+    "value": 0.848485,
+    "numerator": 28,
+    "denominator": 33
+   },
+   "fullyCorrect": {
+    "count": 16,
+    "denominator": 33,
+    "value": 0.484848
+   },
+   "gtSha256": "8c5fa37ebd99a25c34eca421c2bda519a8e4c987a5ced49fffdc751cab73ee35",
+   "sourcePdfSha256": "621c1240f1776efe43bdfa8edc3152c1c4973232733ee5a2964857480224f6db",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/buergergeld-anlage-se.json"
+  },
+  {
+   "id": "buergergeld-anlage-sv",
+   "family": "buergergeld",
+   "split": "development",
+   "gtFields": 19,
+   "predictions": 19,
+   "matched": 9,
+   "detectionTypeAgnostic": {
+    "precision": 0.473684,
+    "recall": 0.473684,
+    "f1": 0.473684,
+    "tp": 9,
+    "fp": 10,
+    "fn": 10
+   },
+   "labelAccuracy": {
+    "value": 0.8888888888888888,
+    "numerator": 8,
+    "denominator": 9
+   },
+   "labelCoverage": {
+    "value": 1.0,
+    "numerator": 9,
+    "denominator": 9
+   },
+   "endToEndLabelRecall": {
+    "value": 0.42105263157894735,
+    "numerator": 8,
+    "denominator": 19
+   },
+   "labelPrecision": {
+    "value": 0.47058823529411764,
+    "numerator": 8,
+    "denominator": 17
+   },
+   "labelF1": 0.4444444444444444,
+   "typeAccuracy": {
+    "value": 0.555556,
+    "numerator": 5,
+    "denominator": 9
+   },
+   "fullyCorrect": {
+    "count": 5,
+    "denominator": 19,
+    "value": 0.263158
+   },
+   "gtSha256": "5c2a135f9c14adb15fbd0d6168f19a6488796574d3c928ac8f8c0be2e3b97ccb",
+   "sourcePdfSha256": "c24b142bf60865018067a018413dbfbc39a0a009de1a48891bb3ef57364dd7ab",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/buergergeld-anlage-sv.json"
+  },
+  {
+   "id": "buergergeld-anlage-uf",
+   "family": "buergergeld",
+   "split": "development",
+   "gtFields": 167,
+   "predictions": 164,
+   "matched": 147,
+   "detectionTypeAgnostic": {
+    "precision": 0.896341,
+    "recall": 0.88024,
+    "f1": 0.888218,
+    "tp": 147,
+    "fp": 17,
+    "fn": 20
+   },
+   "labelAccuracy": {
+    "value": 0.6917808219178082,
+    "numerator": 101,
+    "denominator": 146
+   },
+   "labelCoverage": {
+    "value": 0.8435374149659864,
+    "numerator": 124,
+    "denominator": 147
+   },
+   "endToEndLabelRecall": {
+    "value": 0.6047904191616766,
+    "numerator": 101,
+    "denominator": 167
+   },
+   "labelPrecision": {
+    "value": 0.7593984962406015,
+    "numerator": 101,
+    "denominator": 133
+   },
+   "labelF1": 0.6733333333333333,
+   "typeAccuracy": {
+    "value": 0.952381,
+    "numerator": 140,
+    "denominator": 147
+   },
+   "fullyCorrect": {
+    "count": 95,
+    "denominator": 167,
+    "value": 0.568862
+   },
+   "gtSha256": "9798b7718e018fbdb1c8f8e039f9a35b512f06027b2e464516828a1e9eec7c66",
+   "sourcePdfSha256": "0a68d2af8621cc514ef24472821e394edf21bc1e1c9befe9fd9c9d2794cd261c",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/buergergeld-anlage-uf.json"
+  },
+  {
+   "id": "buergergeld-anlage-uh1",
+   "family": "buergergeld",
+   "split": "development",
+   "gtFields": 44,
+   "predictions": 52,
+   "matched": 38,
+   "detectionTypeAgnostic": {
+    "precision": 0.730769,
+    "recall": 0.863636,
+    "f1": 0.791667,
+    "tp": 38,
+    "fp": 14,
+    "fn": 6
+   },
+   "labelAccuracy": {
+    "value": 0.7105263157894737,
+    "numerator": 27,
+    "denominator": 38
+   },
+   "labelCoverage": {
+    "value": 0.8947368421052632,
+    "numerator": 34,
+    "denominator": 38
+   },
+   "endToEndLabelRecall": {
+    "value": 0.6136363636363636,
+    "numerator": 27,
+    "denominator": 44
+   },
+   "labelPrecision": {
+    "value": 0.6136363636363636,
+    "numerator": 27,
+    "denominator": 44
+   },
+   "labelF1": 0.6136363636363636,
+   "typeAccuracy": {
+    "value": 0.736842,
+    "numerator": 28,
+    "denominator": 38
+   },
+   "fullyCorrect": {
+    "count": 21,
+    "denominator": 44,
+    "value": 0.477273
+   },
+   "gtSha256": "98c449ccd7f1a8c4985e1fe184267dc0f65251890841ffab15b33ba7727b4afa",
+   "sourcePdfSha256": "3bc7d4141d154fc4d3b1b3966bb2e88387c68e9198be08d89007fe16c398feb0",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/buergergeld-anlage-uh1.json"
+  },
+  {
+   "id": "buergergeld-anlage-uh2",
+   "family": "buergergeld",
+   "split": "development",
+   "gtFields": 44,
+   "predictions": 52,
+   "matched": 38,
+   "detectionTypeAgnostic": {
+    "precision": 0.730769,
+    "recall": 0.863636,
+    "f1": 0.791667,
+    "tp": 38,
+    "fp": 14,
+    "fn": 6
+   },
+   "labelAccuracy": {
+    "value": 0.7894736842105263,
+    "numerator": 30,
+    "denominator": 38
+   },
+   "labelCoverage": {
+    "value": 0.8947368421052632,
+    "numerator": 34,
+    "denominator": 38
+   },
+   "endToEndLabelRecall": {
+    "value": 0.6818181818181818,
+    "numerator": 30,
+    "denominator": 44
+   },
+   "labelPrecision": {
+    "value": 0.6818181818181818,
+    "numerator": 30,
+    "denominator": 44
+   },
+   "labelF1": 0.6818181818181818,
+   "typeAccuracy": {
+    "value": 0.815789,
+    "numerator": 31,
+    "denominator": 38
+   },
+   "fullyCorrect": {
+    "count": 24,
+    "denominator": 44,
+    "value": 0.545455
+   },
+   "gtSha256": "095c63142801dd03aaac7d5d65317f6b310171acffbd3bac925874cb0808c09f",
+   "sourcePdfSha256": "94c26600242f8f52820a7b920a6aaac2e0344f909f8c1d3a19cb12550c026b87",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/buergergeld-anlage-uh2.json"
+  },
+  {
+   "id": "buergergeld-anlage-uh3",
+   "family": "buergergeld",
+   "split": "development",
+   "gtFields": 78,
+   "predictions": 69,
+   "matched": 54,
+   "detectionTypeAgnostic": {
+    "precision": 0.782609,
+    "recall": 0.692308,
+    "f1": 0.734694,
+    "tp": 54,
+    "fp": 15,
+    "fn": 24
+   },
+   "labelAccuracy": {
+    "value": 0.7777777777777778,
+    "numerator": 42,
+    "denominator": 54
+   },
+   "labelCoverage": {
+    "value": 0.9259259259259259,
+    "numerator": 50,
+    "denominator": 54
+   },
+   "endToEndLabelRecall": {
+    "value": 0.5384615384615384,
+    "numerator": 42,
+    "denominator": 78
+   },
+   "labelPrecision": {
+    "value": 0.6774193548387096,
+    "numerator": 42,
+    "denominator": 62
+   },
+   "labelF1": 0.6,
+   "typeAccuracy": {
+    "value": 0.87037,
+    "numerator": 47,
+    "denominator": 54
+   },
+   "fullyCorrect": {
+    "count": 35,
+    "denominator": 78,
+    "value": 0.448718
+   },
+   "gtSha256": "60371855d8bb8e897bd2d88794850a329e3e97b376c03246bf4e001aa5c6076e",
+   "sourcePdfSha256": "73b0d29ad99cf64da52ed917e8aead4c4827e903d202dc43736310985a1c5bab",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/buergergeld-anlage-uh3.json"
+  },
+  {
+   "id": "buergergeld-anlage-ve",
+   "family": "buergergeld",
+   "split": "development",
+   "gtFields": 20,
+   "predictions": 18,
+   "matched": 10,
+   "detectionTypeAgnostic": {
+    "precision": 0.555556,
+    "recall": 0.5,
+    "f1": 0.526316,
+    "tp": 10,
+    "fp": 8,
+    "fn": 10
+   },
+   "labelAccuracy": {
+    "value": 0.9,
+    "numerator": 9,
+    "denominator": 10
+   },
+   "labelCoverage": {
+    "value": 1.0,
+    "numerator": 10,
+    "denominator": 10
+   },
+   "endToEndLabelRecall": {
+    "value": 0.45,
+    "numerator": 9,
+    "denominator": 20
+   },
+   "labelPrecision": {
+    "value": 0.6,
+    "numerator": 9,
+    "denominator": 15
+   },
+   "labelF1": 0.5142857142857143,
+   "typeAccuracy": {
+    "value": 0.5,
+    "numerator": 5,
+    "denominator": 10
+   },
+   "fullyCorrect": {
+    "count": 5,
+    "denominator": 20,
+    "value": 0.25
+   },
+   "gtSha256": "6e9ae730ca1703419415dbdb213ab2fbe8b36e54b9f931e72126c7c6b8a7a5f3",
+   "sourcePdfSha256": "acd507c0efa4e563f26f79f3602c7adccaa10641f0fcf0f07124ce8648964b10",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/buergergeld-anlage-ve.json"
+  },
+  {
+   "id": "buergergeld-anlage-vm",
+   "family": "buergergeld",
+   "split": "development",
+   "gtFields": 212,
+   "predictions": 92,
+   "matched": 78,
+   "detectionTypeAgnostic": {
+    "precision": 0.847826,
+    "recall": 0.367925,
+    "f1": 0.513158,
+    "tp": 78,
+    "fp": 14,
+    "fn": 134
+   },
+   "labelAccuracy": {
+    "value": 0.7435897435897436,
+    "numerator": 58,
+    "denominator": 78
+   },
+   "labelCoverage": {
+    "value": 1.0,
+    "numerator": 78,
+    "denominator": 78
+   },
+   "endToEndLabelRecall": {
+    "value": 0.27358490566037735,
+    "numerator": 58,
+    "denominator": 212
+   },
+   "labelPrecision": {
+    "value": 0.651685393258427,
+    "numerator": 58,
+    "denominator": 89
+   },
+   "labelF1": 0.3853820598006645,
+   "typeAccuracy": {
+    "value": 0.846154,
+    "numerator": 66,
+    "denominator": 78
+   },
+   "fullyCorrect": {
+    "count": 49,
+    "denominator": 212,
+    "value": 0.231132
+   },
+   "gtSha256": "c5299d58d4d983e755bd9cfbccd0e2d7a41e5403ac34ec84b7d39ccd4c63f92a",
+   "sourcePdfSha256": "dd0f8cebc3049d4567ccb43b48e1f0634dee949697c4c01e5a2325a261382a49",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/buergergeld-anlage-vm.json"
+  },
+  {
+   "id": "buergergeld-anlage-wep",
+   "family": "buergergeld",
+   "split": "development",
+   "gtFields": 133,
+   "predictions": 92,
+   "matched": 75,
+   "detectionTypeAgnostic": {
+    "precision": 0.815217,
+    "recall": 0.56391,
+    "f1": 0.666667,
+    "tp": 75,
+    "fp": 17,
+    "fn": 58
+   },
+   "labelAccuracy": {
+    "value": 0.7027027027027027,
+    "numerator": 52,
+    "denominator": 74
+   },
+   "labelCoverage": {
+    "value": 0.9733333333333334,
+    "numerator": 73,
+    "denominator": 75
+   },
+   "endToEndLabelRecall": {
+    "value": 0.39097744360902253,
+    "numerator": 52,
+    "denominator": 133
+   },
+   "labelPrecision": {
+    "value": 0.6265060240963856,
+    "numerator": 52,
+    "denominator": 83
+   },
+   "labelF1": 0.48148148148148145,
+   "typeAccuracy": {
+    "value": 0.92,
+    "numerator": 69,
+    "denominator": 75
+   },
+   "fullyCorrect": {
+    "count": 48,
+    "denominator": 133,
+    "value": 0.360902
+   },
+   "gtSha256": "eea533bcfabbebff6c1d67be7201590cdbde7478d6705819e560a6f5ff29c1c6",
+   "sourcePdfSha256": "de9e9b6249d8827888dbd6bc712cd923002978c8fa069e02c736b0f40bc203c2",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/buergergeld-anlage-wep.json"
+  },
+  {
+   "id": "buergergeld-hauptantrag",
+   "family": "buergergeld",
+   "split": "development",
+   "gtFields": 147,
+   "predictions": 100,
+   "matched": 85,
+   "detectionTypeAgnostic": {
+    "precision": 0.85,
+    "recall": 0.578231,
+    "f1": 0.688259,
+    "tp": 85,
+    "fp": 15,
+    "fn": 62
+   },
+   "labelAccuracy": {
+    "value": 0.6904761904761905,
+    "numerator": 58,
+    "denominator": 84
+   },
+   "labelCoverage": {
+    "value": 0.9647058823529412,
+    "numerator": 82,
+    "denominator": 85
+   },
+   "endToEndLabelRecall": {
+    "value": 0.3945578231292517,
+    "numerator": 58,
+    "denominator": 147
+   },
+   "labelPrecision": {
+    "value": 0.651685393258427,
+    "numerator": 58,
+    "denominator": 89
+   },
+   "labelF1": 0.4915254237288135,
+   "typeAccuracy": {
+    "value": 0.917647,
+    "numerator": 78,
+    "denominator": 85
+   },
+   "fullyCorrect": {
+    "count": 54,
+    "denominator": 147,
+    "value": 0.367347
+   },
+   "gtSha256": "ac37f532f913d645469b8a5e57d8c0879daa842d9b424fadb14807cbd8a85588",
+   "sourcePdfSha256": "ca83914379b236b229de91f6d02a5995cc8db2e8270cbee82be5c4a414b5d99a",
+   "runFile": "reports/fex-de/corpus/run-20261206-crossform-fix-on/forms/buergergeld-hauptantrag.json"
+  },
+  {
+   "id": "justiz-beratungshilfe",
+   "family": "justiz",
+   "split": "validation",
+   "gtFields": 121,
+   "predictions": 129,
+   "matched": 99,
+   "detectionTypeAgnostic": {
+    "precision": 0.767442,
+    "recall": 0.818182,
+    "f1": 0.792,
+    "tp": 99,
+    "fp": 30,
+    "fn": 22
+   },
+   "labelAccuracy": {
+    "value": 0.5353535353535354,
+    "numerator": 53,
+    "denominator": 99
+   },
+   "labelCoverage": {
+    "value": 0.9595959595959596,
+    "numerator": 95,
+    "denominator": 99
+   },
+   "endToEndLabelRecall": {
+    "value": 0.4380165289256198,
+    "numerator": 53,
+    "denominator": 121
+   },
+   "labelPrecision": {
+    "value": 0.4774774774774775,
+    "numerator": 53,
+    "denominator": 111
+   },
+   "labelF1": 0.4568965517241379,
+   "typeAccuracy": {
+    "value": 0.707071,
+    "numerator": 70,
+    "denominator": 99
+   },
+   "fullyCorrect": {
+    "count": 31,
+    "denominator": 121,
+    "value": 0.256198
+   },
+   "gtSha256": "484d4d5faf8fb322ebbcb10c02540bb0992a4067948936292ee412974ad2d2f7",
+   "sourcePdfSha256": "887ac79ed78a70c84a81bfb14626519472f0f46bc7864bebdec098af27d3a798",
+   "runFile": "reports/fex-de/corpus/run-20261207-crossform-gt-validation/forms/justiz-beratungshilfe.json"
+  },
+  {
+   "id": "justiz-durchsuchungsanordnung",
+   "family": "justiz",
+   "split": "validation",
+   "gtFields": 32,
+   "predictions": 58,
+   "matched": 27,
+   "detectionTypeAgnostic": {
+    "precision": 0.465517,
+    "recall": 0.84375,
+    "f1": 0.6,
+    "tp": 27,
+    "fp": 31,
+    "fn": 5
+   },
+   "labelAccuracy": {
+    "value": 0.3181818181818182,
+    "numerator": 7,
+    "denominator": 22
+   },
+   "labelCoverage": {
+    "value": 0.9629629629629629,
+    "numerator": 26,
+    "denominator": 27
+   },
+   "endToEndLabelRecall": {
+    "value": 0.21875,
+    "numerator": 7,
+    "denominator": 32
+   },
+   "labelPrecision": {
+    "value": 0.1346153846153846,
+    "numerator": 7,
+    "denominator": 52
+   },
+   "labelF1": 0.16666666666666669,
+   "typeAccuracy": {
+    "value": 0.962963,
+    "numerator": 26,
+    "denominator": 27
+   },
+   "fullyCorrect": {
+    "count": 6,
+    "denominator": 32,
+    "value": 0.1875
+   },
+   "gtSha256": "feea4c554c98b4b65da5497ebcfb56525716e8dfe0b033d13eb447e1532f8d11",
+   "sourcePdfSha256": "55bd486d7e33294d24f5bcffc5ee0fa2ca4ab76402758d6b052d1e2fa1851f5b",
+   "runFile": "reports/fex-de/corpus/run-20261207-crossform-gt-validation/forms/justiz-durchsuchungsanordnung.json"
+  },
+  {
+   "id": "justiz-mahnbescheid-nur",
+   "family": "justiz",
+   "split": "validation",
+   "gtFields": 48,
+   "predictions": 56,
+   "matched": 11,
+   "detectionTypeAgnostic": {
+    "precision": 0.196429,
+    "recall": 0.229167,
+    "f1": 0.211538,
+    "tp": 11,
+    "fp": 45,
+    "fn": 37
+   },
+   "labelAccuracy": {
+    "value": 0.45454545454545453,
+    "numerator": 5,
+    "denominator": 11
+   },
+   "labelCoverage": {
+    "value": 0.9090909090909091,
+    "numerator": 10,
+    "denominator": 11
+   },
+   "endToEndLabelRecall": {
+    "value": 0.10416666666666667,
+    "numerator": 5,
+    "denominator": 48
+   },
+   "labelPrecision": {
+    "value": 0.1724137931034483,
+    "numerator": 5,
+    "denominator": 29
+   },
+   "labelF1": 0.12987012987012989,
+   "typeAccuracy": {
+    "value": 0.636364,
+    "numerator": 7,
+    "denominator": 11
+   },
+   "fullyCorrect": {
+    "count": 1,
+    "denominator": 48,
+    "value": 0.020833
+   },
+   "gtSha256": "311ac9c99e586403bcbc1317703dd84cb8c639d6267afe2bb865eccff9e2a209",
+   "sourcePdfSha256": "e8d9bf4c51590c1204145254f00f030f8f49e13f6a833c4349984670b26515ee",
+   "runFile": "reports/fex-de/corpus/run-20261207-crossform-gt-validation/forms/justiz-mahnbescheid-nur.json"
+  },
+  {
+   "id": "justiz-pkh-erklaerung",
+   "family": "justiz",
+   "split": "validation",
+   "gtFields": 286,
+   "predictions": 277,
+   "matched": 237,
+   "detectionTypeAgnostic": {
+    "precision": 0.855596,
+    "recall": 0.828671,
+    "f1": 0.841918,
+    "tp": 237,
+    "fp": 40,
+    "fn": 49
+   },
+   "labelAccuracy": {
+    "value": 0.5274261603375527,
+    "numerator": 125,
+    "denominator": 237
+   },
+   "labelCoverage": {
+    "value": 0.9324894514767933,
+    "numerator": 221,
+    "denominator": 237
+   },
+   "endToEndLabelRecall": {
+    "value": 0.4370629370629371,
+    "numerator": 125,
+    "denominator": 286
+   },
+   "labelPrecision": {
+    "value": 0.49603174603174605,
+    "numerator": 125,
+    "denominator": 252
+   },
+   "labelF1": 0.4646840148698885,
+   "typeAccuracy": {
+    "value": 0.801688,
+    "numerator": 190,
+    "denominator": 237
+   },
+   "fullyCorrect": {
+    "count": 109,
+    "denominator": 286,
+    "value": 0.381119
+   },
+   "gtSha256": "3206d1aefa835d0b4a6a8fd4e9edf176c4d694d918a3ed816d0e992133c1ce0e",
+   "sourcePdfSha256": "685e67ba335229b3be3060fe0c41b8fb9e8307dd6c8b807e41289b7e972d57fe",
+   "runFile": "reports/fex-de/corpus/run-20261207-crossform-gt-validation/forms/justiz-pkh-erklaerung.json"
+  },
+  {
+   "id": "justiz-vollstreckungsauftrag-gv",
+   "family": "justiz",
+   "split": "validation",
+   "gtFields": 350,
+   "predictions": 203,
+   "matched": 152,
+   "detectionTypeAgnostic": {
+    "precision": 0.748768,
+    "recall": 0.434286,
+    "f1": 0.549729,
+    "tp": 152,
+    "fp": 51,
+    "fn": 198
+   },
+   "labelAccuracy": {
+    "value": 0.4142857142857143,
+    "numerator": 58,
+    "denominator": 140
+   },
+   "labelCoverage": {
+    "value": 0.8552631578947368,
+    "numerator": 130,
+    "denominator": 152
+   },
+   "endToEndLabelRecall": {
+    "value": 0.1657142857142857,
+    "numerator": 58,
+    "denominator": 350
+   },
+   "labelPrecision": {
+    "value": 0.34523809523809523,
+    "numerator": 58,
+    "denominator": 168
+   },
+   "labelF1": 0.22393822393822393,
+   "typeAccuracy": {
+    "value": 0.980263,
+    "numerator": 149,
+    "denominator": 152
+   },
+   "fullyCorrect": {
+    "count": 58,
+    "denominator": 350,
+    "value": 0.165714
+   },
+   "gtSha256": "a02677591d79241d8c4ba0b3c8b843fc66a7fe4a5fdb6550a282109a20151e5e",
+   "sourcePdfSha256": "80f481580175d47f808f8ec9ad25c0cc4d81660fb4b6ea8f6035b66139899668",
+   "runFile": "reports/fex-de/corpus/run-20261207-crossform-gt-validation/forms/justiz-vollstreckungsauftrag-gv.json"
+  },
+  {
+   "id": "rente-r0100-versichertenrente",
+   "family": "rente",
+   "split": "validation",
+   "gtFields": 495,
+   "predictions": 260,
+   "matched": 235,
+   "detectionTypeAgnostic": {
+    "precision": 0.903846,
+    "recall": 0.474747,
+    "f1": 0.622517,
+    "tp": 235,
+    "fp": 25,
+    "fn": 260
+   },
+   "labelAccuracy": {
+    "value": 0.251063829787234,
+    "numerator": 59,
+    "denominator": 235
+   },
+   "labelCoverage": {
+    "value": 0.9957446808510638,
+    "numerator": 234,
+    "denominator": 235
+   },
+   "endToEndLabelRecall": {
+    "value": 0.1191919191919192,
+    "numerator": 59,
+    "denominator": 495
+   },
+   "labelPrecision": {
+    "value": 0.23412698412698413,
+    "numerator": 59,
+    "denominator": 252
+   },
+   "labelF1": 0.15796519410977244,
+   "typeAccuracy": {
+    "value": 0.957447,
+    "numerator": 225,
+    "denominator": 235
+   },
+   "fullyCorrect": {
+    "count": 50,
+    "denominator": 495,
+    "value": 0.10101
+   },
+   "gtSha256": "f1acddbe93a35f8c1a9f94729d9aec76cb0324830b5abd82b376c6d5ff11ab22",
+   "sourcePdfSha256": "3e5862da461db4faa2505a15931bae9ceaa89dd6f059fd1168122a342eec53cd",
+   "runFile": "reports/fex-de/corpus/run-20261207-crossform-gt-validation/forms/rente-r0100-versichertenrente.json"
+  },
+  {
+   "id": "rente-r0110-umwandlungsantrag",
+   "family": "rente",
+   "split": "validation",
+   "gtFields": 380,
+   "predictions": 206,
+   "matched": 190,
+   "detectionTypeAgnostic": {
+    "precision": 0.92233,
+    "recall": 0.5,
+    "f1": 0.648464,
+    "tp": 190,
+    "fp": 16,
+    "fn": 190
+   },
+   "labelAccuracy": {
+    "value": 0.24736842105263157,
+    "numerator": 47,
+    "denominator": 190
+   },
+   "labelCoverage": {
+    "value": 1.0,
+    "numerator": 190,
+    "denominator": 190
+   },
+   "endToEndLabelRecall": {
+    "value": 0.12368421052631579,
+    "numerator": 47,
+    "denominator": 380
+   },
+   "labelPrecision": {
+    "value": 0.23039215686274508,
+    "numerator": 47,
+    "denominator": 204
+   },
+   "labelF1": 0.16095890410958902,
+   "typeAccuracy": {
+    "value": 0.968421,
+    "numerator": 184,
+    "denominator": 190
+   },
+   "fullyCorrect": {
+    "count": 42,
+    "denominator": 380,
+    "value": 0.110526
+   },
+   "gtSha256": "dbbc534d1c5e29a97554971e250ceae05de94a834d5d9e468b2409ed42ee7669",
+   "sourcePdfSha256": "c0ace6a8d5ee75c37ff5da6aedd3b7692d13b7e0bec76eb2d66b837e21e9c6a9",
+   "runFile": "reports/fex-de/corpus/run-20261207-crossform-gt-validation/forms/rente-r0110-umwandlungsantrag.json"
+  },
+  {
+   "id": "rente-v0100-kontenklaerung",
+   "family": "rente",
+   "split": "validation",
+   "gtFields": 156,
+   "predictions": 116,
+   "matched": 111,
+   "detectionTypeAgnostic": {
+    "precision": 0.956897,
+    "recall": 0.711538,
+    "f1": 0.816176,
+    "tp": 111,
+    "fp": 5,
+    "fn": 45
+   },
+   "labelAccuracy": {
+    "value": 0.23423423423423423,
+    "numerator": 26,
+    "denominator": 111
+   },
+   "labelCoverage": {
+    "value": 1.0,
+    "numerator": 111,
+    "denominator": 111
+   },
+   "endToEndLabelRecall": {
+    "value": 0.16666666666666666,
+    "numerator": 26,
+    "denominator": 156
+   },
+   "labelPrecision": {
+    "value": 0.22413793103448276,
+    "numerator": 26,
+    "denominator": 116
+   },
+   "labelF1": 0.19117647058823528,
+   "typeAccuracy": {
+    "value": 0.747748,
+    "numerator": 83,
+    "denominator": 111
+   },
+   "fullyCorrect": {
+    "count": 9,
+    "denominator": 156,
+    "value": 0.057692
+   },
+   "gtSha256": "e6c6ae334ee5104220ac8a9ecf941d431a23ac112d5018f3b235a7349d75451d",
+   "sourcePdfSha256": "dc44df1b5c26ef63912c6d7e1798ef4842984a5420fcfe8d580d2715a03086af",
+   "runFile": "reports/fex-de/corpus/run-20261207-crossform-gt-validation/forms/rente-v0100-kontenklaerung.json"
+  },
+  {
+   "id": "wohngeld-bayern-mietzuschuss",
+   "family": "wohngeld",
+   "split": "validation",
+   "gtFields": 385,
+   "predictions": 367,
+   "matched": 295,
+   "detectionTypeAgnostic": {
+    "precision": 0.803815,
+    "recall": 0.766234,
+    "f1": 0.784574,
+    "tp": 295,
+    "fp": 72,
+    "fn": 90
+   },
+   "labelAccuracy": {
+    "value": 0.6597222222222222,
+    "numerator": 190,
+    "denominator": 288
+   },
+   "labelCoverage": {
+    "value": 0.9627118644067797,
+    "numerator": 284,
+    "denominator": 295
+   },
+   "endToEndLabelRecall": {
+    "value": 0.4935064935064935,
+    "numerator": 190,
+    "denominator": 385
+   },
+   "labelPrecision": {
+    "value": 0.5413105413105413,
+    "numerator": 190,
+    "denominator": 351
+   },
+   "labelF1": 0.516304347826087,
+   "typeAccuracy": {
+    "value": 0.688136,
+    "numerator": 203,
+    "denominator": 295
+   },
+   "fullyCorrect": {
+    "count": 133,
+    "denominator": 385,
+    "value": 0.345455
+   },
+   "gtSha256": "24967b4617de3b03e8d54b61b8942ea95c98f7334b6946d17199a36d332718ee",
+   "sourcePdfSha256": "35a760c0c3b4a6ab5b97e6e1a93310b01e0400c21c23af45f243e24c6970cfb2",
+   "runFile": "reports/fex-de/corpus/run-20261207-crossform-gt-validation/forms/wohngeld-bayern-mietzuschuss.json"
+  },
+  {
+   "id": "wohngeld-bayern-verdienstbescheinigung",
+   "family": "wohngeld",
+   "split": "validation",
+   "gtFields": 133,
+   "predictions": 123,
+   "matched": 109,
+   "detectionTypeAgnostic": {
+    "precision": 0.886179,
+    "recall": 0.819549,
+    "f1": 0.851562,
+    "tp": 109,
+    "fp": 14,
+    "fn": 24
+   },
+   "labelAccuracy": {
+    "value": 0.22093023255813954,
+    "numerator": 19,
+    "denominator": 86
+   },
+   "labelCoverage": {
+    "value": 0.6422018348623854,
+    "numerator": 70,
+    "denominator": 109
+   },
+   "endToEndLabelRecall": {
+    "value": 0.14285714285714285,
+    "numerator": 19,
+    "denominator": 133
+   },
+   "labelPrecision": {
+    "value": 0.2375,
+    "numerator": 19,
+    "denominator": 80
+   },
+   "labelF1": 0.1784037558685446,
+   "typeAccuracy": {
+    "value": 0.954128,
+    "numerator": 104,
+    "denominator": 109
+   },
+   "fullyCorrect": {
+    "count": 15,
+    "denominator": 133,
+    "value": 0.112782
+   },
+   "gtSha256": "a2ef8613ae8782f774294b54027f914035d3e5987cc5189fa85ccd9ae27bdbbd",
+   "sourcePdfSha256": "e3a6fa4016c9a90103f8341c92f13a025bdbf4f308b0aa484f0e67bacb10e2d1",
+   "runFile": "reports/fex-de/corpus/run-20261207-crossform-gt-validation/forms/wohngeld-bayern-verdienstbescheinigung.json"
+  },
+  {
+   "id": "wohngeld-berlin-lastenzuschuss",
+   "family": "wohngeld",
+   "split": "validation",
+   "gtFields": 477,
+   "predictions": 422,
+   "matched": 304,
+   "detectionTypeAgnostic": {
+    "precision": 0.720379,
+    "recall": 0.637317,
+    "f1": 0.676307,
+    "tp": 304,
+    "fp": 118,
+    "fn": 173
+   },
+   "labelAccuracy": {
+    "value": 0.7517241379310344,
+    "numerator": 218,
+    "denominator": 290
+   },
+   "labelCoverage": {
+    "value": 0.8980263157894737,
+    "numerator": 273,
+    "denominator": 304
+   },
+   "endToEndLabelRecall": {
+    "value": 0.4570230607966457,
+    "numerator": 218,
+    "denominator": 477
+   },
+   "labelPrecision": {
+    "value": 0.575197889182058,
+    "numerator": 218,
+    "denominator": 379
+   },
+   "labelF1": 0.5093457943925233,
+   "typeAccuracy": {
+    "value": 0.963816,
+    "numerator": 293,
+    "denominator": 304
+   },
+   "fullyCorrect": {
+    "count": 213,
+    "denominator": 477,
+    "value": 0.446541
+   },
+   "gtSha256": "57cbeafba38153f2843e69f0482da1139a487bb4db9a134e84ff963bfeb079d9",
+   "sourcePdfSha256": "4f578e74a30974f657e1227a98b1b509c7c4897e0ad4ccf01e6a866d7477e6c8",
+   "runFile": "reports/fex-de/corpus/run-20261207-crossform-gt-validation/forms/wohngeld-berlin-lastenzuschuss.json"
+  },
+  {
+   "id": "wohngeld-berlin-mietzuschuss",
+   "family": "wohngeld",
+   "split": "validation",
+   "gtFields": 434,
+   "predictions": 437,
+   "matched": 312,
+   "detectionTypeAgnostic": {
+    "precision": 0.713959,
+    "recall": 0.718894,
+    "f1": 0.716418,
+    "tp": 312,
+    "fp": 125,
+    "fn": 122
+   },
+   "labelAccuracy": {
+    "value": 0.7363344051446945,
+    "numerator": 229,
+    "denominator": 311
+   },
+   "labelCoverage": {
+    "value": 0.9198717948717948,
+    "numerator": 287,
+    "denominator": 312
+   },
+   "endToEndLabelRecall": {
+    "value": 0.5276497695852534,
+    "numerator": 229,
+    "denominator": 434
+   },
+   "labelPrecision": {
+    "value": 0.5812182741116751,
+    "numerator": 229,
+    "denominator": 394
+   },
+   "labelF1": 0.5531400966183576,
+   "typeAccuracy": {
+    "value": 0.967949,
+    "numerator": 302,
+    "denominator": 312
+   },
+   "fullyCorrect": {
+    "count": 222,
+    "denominator": 434,
+    "value": 0.511521
+   },
+   "gtSha256": "e5eefe660d6bf7a86e858e2a0d528887d550fb66baf78e421bc9f421ed8a65b9",
+   "sourcePdfSha256": "ff73f6d22575079b4c6091433b52e5baebbad1f52e50f94ffe87935adfdba744",
+   "runFile": "reports/fex-de/corpus/run-20261207-crossform-gt-validation/forms/wohngeld-berlin-mietzuschuss.json"
+  }
+ ],
+ "holdout": {
+  "used": false,
+  "targetFamilyHoldoutForms": 0,
+  "note": "No target-family form is in the holdout split; no holdout family was inspected or tuned in this task."
+ },
+ "productChanges": null
+}

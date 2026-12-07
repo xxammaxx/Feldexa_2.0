@@ -1596,5 +1596,11 @@
    "pageCount": 32,
    "reason": "Static PDF (no AcroForm). The extractor's print-only fallback emits printed tick-box squares only; it found none on this form, so the output would be an empty field set. No text/writing-line GT is emitted by the current extractor. Not scored."
   }
- ]
+ ],
+ "holdout": {
+  "used": false,
+  "targetFamilyHoldoutForms": 0,
+  "note": "No target-family form is in the holdout split; no holdout family was inspected or tuned."
+ },
+ "productChanges": null
 }

@@ -1,0 +1,319 @@
+{
+  "metricsSchemaVersion": 1,
+  "suiteId": "fex-de-corpus-gt-wohngeld-berlin-lastenzuschuss",
+  "gt": {
+    "schemaVersion": 1,
+    "suiteId": "fex-de-corpus-gt-wohngeld-berlin-lastenzuschuss",
+    "document": {
+      "family": "wohngeld",
+      "split": "validation",
+      "sourceSha256": "4f578e74a30974f657e1227a98b1b509c7c4897e0ad4ccf01e6a866d7477e6c8",
+      "note": "converted from FEX-DE corpus GT 1.1.0; no product predictions"
+    },
+    "provenance": {
+      "kind": "vector",
+      "note": "AcroForm widgets + vector/text verification"
+    },
+    "pageCount": 14,
+    "fieldCount": 477,
+    "labelRequiredCount": 477,
+    "verification": {
+      "verified": 457,
+      "unverified": 20
+    },
+    "adaptedFrom": null
+  },
+  "predictions": {
+    "count": 422,
+    "labeled": 379,
+    "pages": 14
+  },
+  "matching": {
+    "iouThreshold": 0.5,
+    "gtFields": 477,
+    "predictions": 422,
+    "matchedPairs": 304,
+    "unmatchedGt": 173,
+    "unmatchedPredictions": 118,
+    "duplicateAssociations": {
+      "gtFieldsWithMultiplePredictions": 0,
+      "predictionsMatchingMultipleFields": 0,
+      "gtMultiplicity": [],
+      "predictionMultiplicity": []
+    }
+  },
+  "labels": {
+    "accuracy": {
+      "value": 0.7517241379310344,
+      "numerator": 218,
+      "denominator": 290
+    },
+    "coverage": {
+      "value": 0.8980263157894737,
+      "numerator": 273,
+      "denominator": 304
+    },
+    "endToEndRecall": {
+      "value": 0.4570230607966457,
+      "numerator": 218,
+      "denominator": 477
+    },
+    "precision": {
+      "value": 0.575197889182058,
+      "numerator": 218,
+      "denominator": 379
+    },
+    "f1": 0.5093457943925233,
+    "exactMatch": {
+      "value": 0.7252747252747253,
+      "numerator": 198,
+      "denominator": 273
+    },
+    "normalizedMatch": {
+      "value": 0.7985347985347986,
+      "numerator": 218,
+      "denominator": 273
+    },
+    "ambiguousClaims": {
+      "count": 7,
+      "groups": [
+        {
+          "pageIndex": 12,
+          "rowGroup": "auto:p12:g400",
+          "label": "ja",
+          "fieldIds": [
+            "p13-check-004",
+            "p13-check-006"
+          ]
+        },
+        {
+          "pageIndex": 12,
+          "rowGroup": "auto:p12:g400",
+          "label": "nein",
+          "fieldIds": [
+            "p13-check-003",
+            "p13-check-005"
+          ]
+        },
+        {
+          "pageIndex": 12,
+          "rowGroup": "auto:p12:g404",
+          "label": "ja",
+          "fieldIds": [
+            "p13-check-008",
+            "p13-check-010"
+          ]
+        },
+        {
+          "pageIndex": 12,
+          "rowGroup": "auto:p12:g404",
+          "label": "nein",
+          "fieldIds": [
+            "p13-check-007",
+            "p13-check-009"
+          ]
+        },
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g56",
+          "label": "verhaeltnis zu lhnen z b ehe partner in pflege kind erwerbsstatus beispiele siehe frage 1",
+          "fieldIds": [
+            "p02-text-008",
+            "p02-text-009"
+          ]
+        },
+        {
+          "pageIndex": 6,
+          "rowGroup": "auto:p6:g245",
+          "label": "vorname n",
+          "fieldIds": [
+            "p07-text-032",
+            "p07-text-034"
+          ]
+        },
+        {
+          "pageIndex": 7,
+          "rowGroup": "auto:p7:g250",
+          "label": "vorname n",
+          "fieldIds": [
+            "p08-text-002",
+            "p08-text-003"
+          ]
+        }
+      ]
+    }
+  },
+  "detection": {
+    "iouThreshold": 0.5,
+    "typeAgnostic": {
+      "tp": 304,
+      "fp": 118,
+      "fn": 173,
+      "precision": {
+        "value": 0.7203791469194313,
+        "numerator": 304,
+        "denominator": 422
+      },
+      "recall": {
+        "value": 0.6373165618448637,
+        "numerator": 304,
+        "denominator": 477
+      },
+      "f1": 0.6763070077864294
+    },
+    "sameType": {
+      "tp": 293,
+      "fp": 129,
+      "fn": 184,
+      "precision": {
+        "value": 0.6943127962085308,
+        "numerator": 293,
+        "denominator": 422
+      },
+      "recall": {
+        "value": 0.6142557651991615,
+        "numerator": 293,
+        "denominator": 477
+      },
+      "f1": 0.6518353726362626
+    }
+  },
+  "geometry": {
+    "matchedPairs": 304,
+    "iou": {
+      "samples": 304,
+      "mean": 0.6823180012825074,
+      "median": 0.6834652585313941
+    },
+    "dx": {
+      "samples": 304,
+      "mean": 2.2214802631578965,
+      "median": 0.4549999999999841
+    },
+    "dy": {
+      "samples": 304,
+      "mean": 0.8772779605263148,
+      "median": 0.14999999999997726
+    },
+    "cornerDistance": {
+      "samples": 304,
+      "mean": 11.798843603068736,
+      "median": 1.8304234482763646
+    },
+    "widthDeviation": {
+      "samples": 304,
+      "mean": 18.47407894736841,
+      "median": 2.3400000000000034
+    },
+    "heightDeviation": {
+      "samples": 304,
+      "mean": 1.7978453947368453,
+      "median": 1.7375000000000114
+    }
+  },
+  "types": {
+    "matchedPairs": 304,
+    "correct": 293,
+    "accuracy": {
+      "value": 0.9638157894736842,
+      "numerator": 293,
+      "denominator": 304
+    },
+    "confusionMatrix": [
+      {
+        "gtType": "text",
+        "predictedType": "text",
+        "count": 149
+      },
+      {
+        "gtType": "text",
+        "predictedType": "number",
+        "count": 6
+      },
+      {
+        "gtType": "text",
+        "predictedType": "date",
+        "count": 1
+      },
+      {
+        "gtType": "text",
+        "predictedType": "multiline",
+        "count": 4
+      },
+      {
+        "gtType": "checkbox",
+        "predictedType": "checkbox",
+        "count": 144
+      }
+    ]
+  },
+  "counts": {
+    "gtFields": 477,
+    "gtLabelRequired": 477,
+    "gtMissing": {
+      "count": 173,
+      "rate": {
+        "value": 0.36268343815513626,
+        "numerator": 173,
+        "denominator": 477
+      }
+    },
+    "gtMissingLabelRequired": {
+      "count": 173,
+      "rate": {
+        "value": 0.36268343815513626,
+        "numerator": 173,
+        "denominator": 477
+      }
+    },
+    "falsePredictions": {
+      "count": 118,
+      "rate": {
+        "value": 0.2796208530805687,
+        "numerator": 118,
+        "denominator": 422
+      }
+    },
+    "ambiguousLabelClaims": {
+      "count": 7,
+      "rate": {
+        "value": 0.02564102564102564,
+        "numerator": 7,
+        "denominator": 273
+      }
+    },
+    "fullyCorrect": {
+      "count": 213,
+      "denominator": 477,
+      "rate": {
+        "value": 0.44654088050314467,
+        "numerator": 213,
+        "denominator": 477
+      }
+    }
+  },
+  "ocr": {
+    "status": "NOT_RUN",
+    "missingInput": "gt.textLines",
+    "lines": {
+      "gt": 0,
+      "ocr": 0
+    },
+    "cer": null,
+    "wer": null,
+    "pairing": null
+  },
+  "transition": {
+    "status": "NOT_RUN",
+    "missingInput": "--baseline",
+    "baselinePredictions": null,
+    "baselineMatched": null,
+    "unmatched": {
+      "count": null,
+      "denominator": null
+    },
+    "universe": null,
+    "fields": [],
+    "cells": {}
+  }
+}
