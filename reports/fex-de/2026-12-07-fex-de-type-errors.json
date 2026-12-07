@@ -1,0 +1,2897 @@
+{
+ "schemaVersion": 1,
+ "task": "type-errors",
+ "generatedAt": "2026-12-07",
+ "inputs": {
+  "run": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/run-20261206-main-e2e-501/wohngeld-run.json",
+  "runSha256": "7ec733241116917b5b59d336c874b54cc88b4dbaae4ffe081b7c1ce9169c8377",
+  "gt": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/reports/t403/lab-fex-de-textmissing/field-gt-v3.json",
+  "gtSha256": "2411a3b775320a17eb5ef289fccef95cc6f37ad9a05ceb6edd7f93fa8fce0994",
+  "suiteId": "wohngeld-mz-2023",
+  "engine": "mlkit-latin-bundled-v1",
+  "evidenceClass": "EMULATOR"
+ },
+ "matching": {
+  "gtFields": 388,
+  "predictions": 371,
+  "matchedPairs": 365,
+  "unmatchedGt": 23,
+  "unmatchedPredictions": 6,
+  "iouThreshold": 0.5
+ },
+ "labelComparison": {
+  "claims": 353,
+  "normalizedCorrect": 272,
+  "accuracy": 0.7452054794520548,
+  "normalizedMatch": 0.7705382436260623,
+  "exactMatch": 0.7648725212464589
+ },
+ "typeAccuracy": {
+  "before": {
+   "correct": 285,
+   "denominator": 365,
+   "value": 0.7808219178082192
+  },
+  "r8GateSafe": {
+   "correct": 352,
+   "denominator": 365,
+   "value": 0.9643835616438357
+  },
+  "r6AggressiveDateDemotion": {
+   "correct": 356,
+   "denominator": 365,
+   "value": 0.9753424657534246
+  },
+  "dR8PlusStackedAnchor": {
+   "correct": 358,
+   "denominator": 365,
+   "value": 0.9808219178082191
+  }
+ },
+ "fullyCorrect": {
+  "before": 225,
+  "r8": 264,
+  "d": 267,
+  "denominator": 388
+ },
+ "confusionMatrix": [
+  {
+   "gtType": "checkbox",
+   "predictedType": "checkbox",
+   "count": 202
+  },
+  {
+   "gtType": "date",
+   "predictedType": "date",
+   "count": 11
+  },
+  {
+   "gtType": "date",
+   "predictedType": "text",
+   "count": 3
+  },
+  {
+   "gtType": "multiline",
+   "predictedType": "date",
+   "count": 2
+  },
+  {
+   "gtType": "multiline",
+   "predictedType": "multiline",
+   "count": 11
+  },
+  {
+   "gtType": "multiline",
+   "predictedType": "text",
+   "count": 5
+  },
+  {
+   "gtType": "number",
+   "predictedType": "multiline",
+   "count": 9
+  },
+  {
+   "gtType": "number",
+   "predictedType": "number",
+   "count": 9
+  },
+  {
+   "gtType": "number",
+   "predictedType": "text",
+   "count": 9
+  },
+  {
+   "gtType": "signature",
+   "predictedType": "signature",
+   "count": 3
+  },
+  {
+   "gtType": "text",
+   "predictedType": "date",
+   "count": 6
+  },
+  {
+   "gtType": "text",
+   "predictedType": "multiline",
+   "count": 46
+  },
+  {
+   "gtType": "text",
+   "predictedType": "text",
+   "count": 49
+  }
+ ],
+ "wrongTypes": [
+  {
+   "gtId": "p01-text-002",
+   "sugId": "s_p0_0008",
+   "page": 1,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.679,
+   "addition": true,
+   "labelExactNormalized": true,
+   "gtLabel": "Name",
+   "predLabel": "Name",
+   "gtRect": {
+    "x": 56.52,
+    "y": 350.52,
+    "width": 262.37,
+    "height": 29.33
+   },
+   "predRect": {
+    "x": 59.375,
+    "y": 340.5,
+    "width": 257.375,
+    "height": 37.125
+   },
+   "confidence": 0.71,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p01-text-003",
+   "sugId": "s_p0_0009",
+   "page": 1,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.8064,
+   "addition": true,
+   "labelExactNormalized": true,
+   "gtLabel": "Vorname",
+   "predLabel": "Vorname",
+   "gtRect": {
+    "x": 318.89,
+    "y": 350.52,
+    "width": 134.66,
+    "height": 29.33
+   },
+   "predRect": {
+    "x": 321.75,
+    "y": 347.375,
+    "width": 129.625,
+    "height": 30.25
+   },
+   "confidence": 0.71,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p01-text-009",
+   "sugId": "s_p0_0032",
+   "page": 1,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9153,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Derzeit ausgeübte Tätigkeit",
+   "predLabel": "Derzeit ausgeübte Tätigkeit",
+   "gtRect": {
+    "x": 432.31,
+    "y": 515.52,
+    "width": 115.11,
+    "height": 29.71
+   },
+   "predRect": {
+    "x": 433.0,
+    "y": 517.625,
+    "width": 114.5,
+    "height": 27.375
+   },
+   "confidence": 0.64,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p01-date-002",
+   "sugId": "s_p0_0041",
+   "page": 1,
+   "gtType": "date",
+   "predType": "text",
+   "iou": 0.9764,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Ab wann?",
+   "predLabel": "Ab wann?",
+   "gtRect": {
+    "x": 467.71,
+    "y": 617.21,
+    "width": 79.71,
+    "height": 28.13
+   },
+   "predRect": {
+    "x": 468.25,
+    "y": 617.625,
+    "width": 79.25,
+    "height": 27.75
+   },
+   "confidence": 0.64,
+   "cause": "insufficient_date_rule",
+   "subcause": "question_word"
+  },
+  {
+   "gtId": "p01-mult-003",
+   "sugId": "s_p0_0042",
+   "page": 1,
+   "gtType": "multiline",
+   "predType": "text",
+   "iou": 0.9477,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Wenn ja, neue Anschrift (Straße, Hausnr., ggf. Wohnungsnr., Postleitzahl, Ort)",
+   "predLabel": "Wenn ja, neue Anschrift (Straße, Hausnr., ggf. Wohnungsnr., Postleitzahl, Ort)",
+   "gtRect": {
+    "x": 56.52,
+    "y": 618.17,
+    "width": 411.19,
+    "height": 27.17
+   },
+   "predRect": {
+    "x": 57.25,
+    "y": 619.5,
+    "width": 410.25,
+    "height": 25.875
+   },
+   "confidence": 0.76,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p02-text-001",
+   "sugId": "s_p1_0001",
+   "page": 2,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9786,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Name, Vorname,\nggf. Geburtsname",
+   "predLabel": "Name, Vorname, ggf. Geburtsname",
+   "gtRect": {
+    "x": 56.52,
+    "y": 103.46,
+    "width": 113.42,
+    "height": 38.4
+   },
+   "predRect": {
+    "x": 57.25,
+    "y": 104.0,
+    "width": 112.625,
+    "height": 37.875
+   },
+   "confidence": 0.76,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p02-date-001",
+   "sugId": "s_p1_0002",
+   "page": 2,
+   "gtType": "date",
+   "predType": "text",
+   "iou": 0.9372,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Geburtsdatum,\nGeburtsort",
+   "predLabel": "Geburtsort",
+   "gtRect": {
+    "x": 169.94,
+    "y": 103.46,
+    "width": 84.87,
+    "height": 15.6
+   },
+   "predRect": {
+    "x": 170.625,
+    "y": 104.0,
+    "width": 84.25,
+    "height": 14.75
+   },
+   "confidence": 0.76,
+   "cause": "label_ownership",
+   "subcause": "stacked_header_anchor"
+  },
+  {
+   "gtId": "p02-text-004",
+   "sugId": "s_p1_0006",
+   "page": 2,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9781,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Derzeit ausgeübte\nTätigkeit",
+   "predLabel": "Derzeit ausgeübte Tätigkeit",
+   "gtRect": {
+    "x": 462.31,
+    "y": 103.46,
+    "width": 85.11,
+    "height": 38.4
+   },
+   "predRect": {
+    "x": 462.875,
+    "y": 104.0,
+    "width": 84.625,
+    "height": 37.875
+   },
+   "confidence": 0.64,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p02-text-006",
+   "sugId": "s_p1_0007",
+   "page": 2,
+   "gtType": "text",
+   "predType": "date",
+   "iou": 0.9714,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Geburtsdatum,\nGeburtsort",
+   "predLabel": "Geburtsdatum, Geburtsort",
+   "gtRect": {
+    "x": 169.94,
+    "y": 119.06,
+    "width": 84.87,
+    "height": 22.8
+   },
+   "predRect": {
+    "x": 170.625,
+    "y": 119.5,
+    "width": 84.25,
+    "height": 22.375
+   },
+   "confidence": 0.86,
+   "cause": "label_ownership",
+   "subcause": "stacked_header_anchor"
+  },
+  {
+   "gtId": "p02-text-007",
+   "sugId": "s_p1_0012",
+   "page": 2,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9728,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Name, Vorname,",
+   "predLabel": "Name, Vorname, ggf. Geburtsname",
+   "gtRect": {
+    "x": 56.52,
+    "y": 141.86,
+    "width": 113.42,
+    "height": 38.28
+   },
+   "predRect": {
+    "x": 57.25,
+    "y": 142.5,
+    "width": 112.625,
+    "height": 37.5
+   },
+   "confidence": 0.76,
+   "cause": "label_ownership",
+   "subcause": "sibling_or_foreign_caption"
+  },
+  {
+   "gtId": "p02-text-010",
+   "sugId": "s_p1_0017",
+   "page": 2,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9722,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Derzeit ausgeübte",
+   "predLabel": "Derzeit ausgeübte Tätigkeit",
+   "gtRect": {
+    "x": 462.31,
+    "y": 141.86,
+    "width": 85.11,
+    "height": 38.28
+   },
+   "predRect": {
+    "x": 462.875,
+    "y": 142.5,
+    "width": 84.625,
+    "height": 37.5
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "sibling_or_foreign_caption"
+  },
+  {
+   "gtId": "p02-text-012",
+   "sugId": "s_p1_0018",
+   "page": 2,
+   "gtType": "text",
+   "predType": "date",
+   "iou": 0.9615,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Geburtsdatum,\nGeburtsort",
+   "predLabel": "Geburtsdatum, Geburtsort",
+   "gtRect": {
+    "x": 169.94,
+    "y": 157.46,
+    "width": 84.87,
+    "height": 22.68
+   },
+   "predRect": {
+    "x": 170.625,
+    "y": 158.0,
+    "width": 84.25,
+    "height": 22.0
+   },
+   "confidence": 0.86,
+   "cause": "label_ownership",
+   "subcause": "stacked_header_anchor"
+  },
+  {
+   "gtId": "p02-text-013",
+   "sugId": "s_p1_0023",
+   "page": 2,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9695,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Name, Vorname,\nggf. Geburtsname",
+   "predLabel": "Name, Vorname, ggf. Geburtsname",
+   "gtRect": {
+    "x": 56.52,
+    "y": 180.14,
+    "width": 113.42,
+    "height": 38.28
+   },
+   "predRect": {
+    "x": 57.25,
+    "y": 180.75,
+    "width": 112.625,
+    "height": 37.375
+   },
+   "confidence": 0.76,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p02-text-016",
+   "sugId": "s_p1_0028",
+   "page": 2,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.969,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Derzeit ausgeübte\nTätigkeit",
+   "predLabel": "Derzeit ausgeübte Tätigkeit",
+   "gtRect": {
+    "x": 462.31,
+    "y": 180.14,
+    "width": 85.11,
+    "height": 38.28
+   },
+   "predRect": {
+    "x": 462.875,
+    "y": 180.75,
+    "width": 84.625,
+    "height": 37.375
+   },
+   "confidence": 0.64,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p02-text-018",
+   "sugId": "s_p1_0029",
+   "page": 2,
+   "gtType": "text",
+   "predType": "date",
+   "iou": 0.9615,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Geburtsdatum,\nGeburtsort",
+   "predLabel": "Geburtsdatum, Geburtsort",
+   "gtRect": {
+    "x": 169.94,
+    "y": 195.74,
+    "width": 84.87,
+    "height": 22.68
+   },
+   "predRect": {
+    "x": 170.625,
+    "y": 196.125,
+    "width": 84.25,
+    "height": 22.0
+   },
+   "confidence": 0.86,
+   "cause": "label_ownership",
+   "subcause": "stacked_header_anchor"
+  },
+  {
+   "gtId": "p02-text-020",
+   "sugId": "s_p1_0034",
+   "page": 2,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9785,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Name, Vorname,\nggf. Geburtsname",
+   "predLabel": "Name, Vorname, ggf. Geburtsname",
+   "gtRect": {
+    "x": 56.52,
+    "y": 218.42,
+    "width": 113.42,
+    "height": 38.31
+   },
+   "predRect": {
+    "x": 57.25,
+    "y": 218.875,
+    "width": 112.625,
+    "height": 37.75
+   },
+   "confidence": 0.64,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p02-text-023",
+   "sugId": "s_p1_0039",
+   "page": 2,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9779,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Derzeit ausgeübte\nTätigkeit",
+   "predLabel": "Derzeit ausgeübte Tätigkeit",
+   "gtRect": {
+    "x": 462.31,
+    "y": 218.42,
+    "width": 85.11,
+    "height": 38.31
+   },
+   "predRect": {
+    "x": 462.875,
+    "y": 218.875,
+    "width": 84.625,
+    "height": 37.75
+   },
+   "confidence": 0.64,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p02-text-024",
+   "sugId": "s_p1_0040",
+   "page": 2,
+   "gtType": "text",
+   "predType": "date",
+   "iou": 0.9602,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Geburtsdatum,",
+   "predLabel": "Geburtsdatum, Geburtsort",
+   "gtRect": {
+    "x": 169.94,
+    "y": 234.02,
+    "width": 84.87,
+    "height": 22.71
+   },
+   "predRect": {
+    "x": 170.625,
+    "y": 234.625,
+    "width": 84.25,
+    "height": 22.0
+   },
+   "confidence": 0.86,
+   "cause": "label_ownership",
+   "subcause": "stacked_header_anchor"
+  },
+  {
+   "gtId": "p02-text-028",
+   "sugId": "s_p1_0045",
+   "page": 2,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9695,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Name, Vorname,",
+   "predLabel": "erhöhen oder verringern?",
+   "gtRect": {
+    "x": 56.52,
+    "y": 256.73,
+    "width": 113.42,
+    "height": 38.28
+   },
+   "predRect": {
+    "x": 57.25,
+    "y": 257.375,
+    "width": 112.625,
+    "height": 37.375
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "sibling_or_foreign_caption"
+  },
+  {
+   "gtId": "p02-text-026",
+   "sugId": "s_p1_0050",
+   "page": 2,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.969,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Derzeit ausgeübte",
+   "predLabel": "nein",
+   "gtRect": {
+    "x": 462.31,
+    "y": 256.73,
+    "width": 85.11,
+    "height": 38.28
+   },
+   "predRect": {
+    "x": 462.875,
+    "y": 257.375,
+    "width": 84.625,
+    "height": 37.375
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "sibling_or_foreign_caption"
+  },
+  {
+   "gtId": "p02-mult-001",
+   "sugId": "s_p1_0059",
+   "page": 2,
+   "gtType": "multiline",
+   "predType": "text",
+   "iou": 0.7625,
+   "addition": true,
+   "labelExactNormalized": true,
+   "gtLabel": "Grund für die Änderung",
+   "predLabel": "Grund für die Änderung",
+   "gtRect": {
+    "x": 198.38,
+    "y": 341.18,
+    "width": 349.04,
+    "height": 18.6
+   },
+   "predRect": {
+    "x": 201.25,
+    "y": 340.125,
+    "width": 344.0,
+    "height": 16.25
+   },
+   "confidence": 0.59,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p02-text-031",
+   "sugId": "s_p1_0063",
+   "page": 2,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9654,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Wenn ja, wer? (Name, Vorname)",
+   "predLabel": "Wenn ja, wer? (Name, Vorname)",
+   "gtRect": {
+    "x": 56.52,
+    "y": 396.26,
+    "width": 191.45,
+    "height": 38.69
+   },
+   "predRect": {
+    "x": 57.25,
+    "y": 397.375,
+    "width": 190.75,
+    "height": 37.5
+   },
+   "confidence": 0.76,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p02-text-032",
+   "sugId": "s_p1_0067",
+   "page": 2,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9588,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Wenn ja, wer? (Name, Vorname)",
+   "predLabel": "Wenn ja, wer? (Name, Vorname)",
+   "gtRect": {
+    "x": 56.52,
+    "y": 478.1,
+    "width": 141.86,
+    "height": 39.17
+   },
+   "predRect": {
+    "x": 57.25,
+    "y": 479.5,
+    "width": 141.125,
+    "height": 37.75
+   },
+   "confidence": 0.76,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p02-text-037",
+   "sugId": "s_p1_0078",
+   "page": 2,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9292,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Name, Vorname, Geburtsdatum",
+   "predLabel": "Name, Vorname, Geburtsdatum",
+   "gtRect": {
+    "x": 159.02,
+    "y": 652.81,
+    "width": 195.29,
+    "height": 40.89
+   },
+   "predRect": {
+    "x": 159.5,
+    "y": 655.5,
+    "width": 194.625,
+    "height": 38.125
+   },
+   "confidence": 0.64,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p02-text-038",
+   "sugId": "s_p1_0079",
+   "page": 2,
+   "gtType": "text",
+   "predType": "date",
+   "iou": 0.9293,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Name, Vorname, Geburtsdatum",
+   "predLabel": "Name, Vorname, Geburtsdatum",
+   "gtRect": {
+    "x": 354.31,
+    "y": 652.81,
+    "width": 193.11,
+    "height": 40.89
+   },
+   "predRect": {
+    "x": 354.875,
+    "y": 655.5,
+    "width": 192.625,
+    "height": 38.125
+   },
+   "confidence": 0.86,
+   "cause": "insufficient_date_rule",
+   "subcause": "multi_role_enumeration"
+  },
+  {
+   "gtId": "p02-numb-001",
+   "sugId": "s_p1_0082",
+   "page": 2,
+   "gtType": "number",
+   "predType": "text",
+   "iou": 0.6501,
+   "addition": true,
+   "labelExactNormalized": true,
+   "gtLabel": "Antragsteller(in)",
+   "predLabel": "Antragsteller(in)",
+   "gtRect": {
+    "x": 159.02,
+    "y": 752.77,
+    "width": 54.82,
+    "height": 22.19
+   },
+   "predRect": {
+    "x": 161.625,
+    "y": 753.375,
+    "width": 69.75,
+    "height": 19.375
+   },
+   "confidence": 0.59,
+   "cause": "missing_semantic_evidence",
+   "subcause": "unit_or_percent_context"
+  },
+  {
+   "gtId": "p02-numb-002",
+   "sugId": "s_p1_0084",
+   "page": 2,
+   "gtType": "number",
+   "predType": "text",
+   "iou": 0.6723,
+   "addition": true,
+   "labelExactNormalized": true,
+   "gtLabel": "Antragsteller(in)",
+   "predLabel": "Antragsteller(in)",
+   "gtRect": {
+    "x": 354.31,
+    "y": 753.21,
+    "width": 53.17,
+    "height": 21.75
+   },
+   "predRect": {
+    "x": 357.0,
+    "y": 753.375,
+    "width": 65.875,
+    "height": 19.375
+   },
+   "confidence": 0.59,
+   "cause": "missing_semantic_evidence",
+   "subcause": "unit_or_percent_context"
+  },
+  {
+   "gtId": "p03-text-006",
+   "sugId": "s_p2_0028",
+   "page": 3,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9719,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Genaue Bezeichnung der Leistungsart",
+   "predLabel": "Genaue Bezeichnung der Leistungsart",
+   "gtRect": {
+    "x": 347.11,
+    "y": 348.77,
+    "width": 200.31,
+    "height": 33.96
+   },
+   "predRect": {
+    "x": 347.75,
+    "y": 349.5,
+    "width": 199.75,
+    "height": 33.125
+   },
+   "confidence": 0.64,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p03-text-007",
+   "sugId": "s_p2_0030",
+   "page": 3,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9713,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Genaue Bezeichnung der Leistungsart",
+   "predLabel": "Genaue Bezeichnung der Leistungsart",
+   "gtRect": {
+    "x": 347.11,
+    "y": 382.73,
+    "width": 200.31,
+    "height": 33.98
+   },
+   "predRect": {
+    "x": 347.75,
+    "y": 383.375,
+    "width": 199.75,
+    "height": 33.125
+   },
+   "confidence": 0.64,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p03-text-010",
+   "sugId": "s_p2_0049",
+   "page": 3,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9823,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Genaue Bezeichnung der Leistungsart",
+   "predLabel": "Genaue Bezeichnung der Leistungsart",
+   "gtRect": {
+    "x": 347.11,
+    "y": 710.02,
+    "width": 200.31,
+    "height": 33.98
+   },
+   "predRect": {
+    "x": 347.75,
+    "y": 710.5,
+    "width": 199.75,
+    "height": 33.5
+   },
+   "confidence": 0.64,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p03-text-012",
+   "sugId": "s_p2_0051",
+   "page": 3,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9685,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Genaue Bezeichnung der Leistungsart",
+   "predLabel": "Genaue Bezeichnung der Leistungsart",
+   "gtRect": {
+    "x": 347.11,
+    "y": 744.0,
+    "width": 200.31,
+    "height": 34.08
+   },
+   "predRect": {
+    "x": 347.75,
+    "y": 744.75,
+    "width": 199.75,
+    "height": 33.125
+   },
+   "confidence": 0.64,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p04-text-001",
+   "sugId": "s_p3_0001",
+   "page": 4,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9779,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Art der Einnahmen, z. B.",
+   "predLabel": "(Name, Vorname)",
+   "gtRect": {
+    "x": 155.3,
+    "y": 249.29,
+    "width": 134.91,
+    "height": 28.92
+   },
+   "predRect": {
+    "x": 155.875,
+    "y": 249.75,
+    "width": 134.25,
+    "height": 28.5
+   },
+   "confidence": 0.76,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-numb-001",
+   "sugId": "s_p3_0002",
+   "page": 4,
+   "gtType": "number",
+   "predType": "multiline",
+   "iou": 0.9715,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+   "predLabel": "- in Euro -",
+   "gtRect": {
+    "x": 290.21,
+    "y": 249.29,
+    "width": 85.1,
+    "height": 28.92
+   },
+   "predRect": {
+    "x": 290.875,
+    "y": 249.75,
+    "width": 84.125,
+    "height": 28.5
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-text-003",
+   "sugId": "s_p3_0007",
+   "page": 4,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9675,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Art der Einnahmen, z. B.",
+   "predLabel": "Sachleistungen",
+   "gtRect": {
+    "x": 155.3,
+    "y": 278.21,
+    "width": 134.91,
+    "height": 28.8
+   },
+   "predRect": {
+    "x": 155.875,
+    "y": 279.0,
+    "width": 134.25,
+    "height": 28.0
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-numb-002",
+   "sugId": "s_p3_0008",
+   "page": 4,
+   "gtType": "number",
+   "predType": "multiline",
+   "iou": 0.9611,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+   "predLabel": "- in Euro -",
+   "gtRect": {
+    "x": 290.21,
+    "y": 278.21,
+    "width": 85.1,
+    "height": 28.8
+   },
+   "predRect": {
+    "x": 290.875,
+    "y": 279.0,
+    "width": 84.125,
+    "height": 28.0
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-text-004",
+   "sugId": "s_p3_0012",
+   "page": 4,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9678,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Art der Einnahmen, z. B.",
+   "predLabel": "Haushaltsmitglied",
+   "gtRect": {
+    "x": 155.3,
+    "y": 307.01,
+    "width": 134.91,
+    "height": 28.92
+   },
+   "predRect": {
+    "x": 155.875,
+    "y": 307.75,
+    "width": 134.25,
+    "height": 28.125
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-numb-003",
+   "sugId": "s_p3_0013",
+   "page": 4,
+   "gtType": "number",
+   "predType": "multiline",
+   "iou": 0.9614,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+   "predLabel": "- in Euro -",
+   "gtRect": {
+    "x": 290.21,
+    "y": 307.01,
+    "width": 85.1,
+    "height": 28.92
+   },
+   "predRect": {
+    "x": 290.875,
+    "y": 307.75,
+    "width": 84.125,
+    "height": 28.125
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-text-006",
+   "sugId": "s_p3_0018",
+   "page": 4,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9743,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Art der Einnahmen, z. B.",
+   "predLabel": "Sachleistungen",
+   "gtRect": {
+    "x": 155.3,
+    "y": 335.93,
+    "width": 134.91,
+    "height": 29.4
+   },
+   "predRect": {
+    "x": 155.875,
+    "y": 336.5,
+    "width": 134.25,
+    "height": 28.875
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-numb-004",
+   "sugId": "s_p3_0019",
+   "page": 4,
+   "gtType": "number",
+   "predType": "multiline",
+   "iou": 0.9679,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+   "predLabel": "- in Euro -",
+   "gtRect": {
+    "x": 290.21,
+    "y": 335.93,
+    "width": 85.1,
+    "height": 29.4
+   },
+   "predRect": {
+    "x": 290.875,
+    "y": 336.5,
+    "width": 84.125,
+    "height": 28.875
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-text-007",
+   "sugId": "s_p3_0023",
+   "page": 4,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9675,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Art der Einnahmen, z. B.",
+   "predLabel": "Haushaltsmitglied",
+   "gtRect": {
+    "x": 155.3,
+    "y": 365.33,
+    "width": 134.91,
+    "height": 28.8
+   },
+   "predRect": {
+    "x": 155.875,
+    "y": 366.125,
+    "width": 134.25,
+    "height": 28.0
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-numb-005",
+   "sugId": "s_p3_0024",
+   "page": 4,
+   "gtType": "number",
+   "predType": "multiline",
+   "iou": 0.9611,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+   "predLabel": "- in Euro -",
+   "gtRect": {
+    "x": 290.21,
+    "y": 365.33,
+    "width": 85.1,
+    "height": 28.8
+   },
+   "predRect": {
+    "x": 290.875,
+    "y": 366.125,
+    "width": 84.125,
+    "height": 28.0
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-text-009",
+   "sugId": "s_p3_0029",
+   "page": 4,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9671,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Art der Einnahmen, z. B.",
+   "predLabel": "Sachleistungen",
+   "gtRect": {
+    "x": 155.3,
+    "y": 394.13,
+    "width": 134.91,
+    "height": 28.94
+   },
+   "predRect": {
+    "x": 155.875,
+    "y": 394.875,
+    "width": 134.25,
+    "height": 28.125
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-numb-006",
+   "sugId": "s_p3_0030",
+   "page": 4,
+   "gtType": "number",
+   "predType": "multiline",
+   "iou": 0.9607,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+   "predLabel": "- in Euro -",
+   "gtRect": {
+    "x": 290.21,
+    "y": 394.13,
+    "width": 85.1,
+    "height": 28.94
+   },
+   "predRect": {
+    "x": 290.875,
+    "y": 394.875,
+    "width": 84.125,
+    "height": 28.125
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-text-010",
+   "sugId": "s_p3_0034",
+   "page": 4,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9718,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Art der Einnahmen, z. B.",
+   "predLabel": "Haushaltsmitglied",
+   "gtRect": {
+    "x": 155.3,
+    "y": 423.07,
+    "width": 134.91,
+    "height": 28.8
+   },
+   "predRect": {
+    "x": 155.875,
+    "y": 423.625,
+    "width": 134.25,
+    "height": 28.125
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-numb-007",
+   "sugId": "s_p3_0035",
+   "page": 4,
+   "gtType": "number",
+   "predType": "multiline",
+   "iou": 0.9654,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+   "predLabel": "- in Euro -",
+   "gtRect": {
+    "x": 290.21,
+    "y": 423.07,
+    "width": 85.1,
+    "height": 28.8
+   },
+   "predRect": {
+    "x": 290.875,
+    "y": 423.625,
+    "width": 84.125,
+    "height": 28.125
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-text-012",
+   "sugId": "s_p3_0040",
+   "page": 4,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9635,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Art der Einnahmen, z. B.",
+   "predLabel": "Sachleistungen",
+   "gtRect": {
+    "x": 155.3,
+    "y": 451.87,
+    "width": 134.91,
+    "height": 28.92
+   },
+   "predRect": {
+    "x": 155.875,
+    "y": 452.5,
+    "width": 134.25,
+    "height": 28.0
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-numb-008",
+   "sugId": "s_p3_0041",
+   "page": 4,
+   "gtType": "number",
+   "predType": "multiline",
+   "iou": 0.9571,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+   "predLabel": "- in Euro -",
+   "gtRect": {
+    "x": 290.21,
+    "y": 451.87,
+    "width": 85.1,
+    "height": 28.92
+   },
+   "predRect": {
+    "x": 290.875,
+    "y": 452.5,
+    "width": 84.125,
+    "height": 28.0
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-text-013",
+   "sugId": "s_p3_0045",
+   "page": 4,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9718,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Art der Einnahmen, z. B.",
+   "predLabel": "Haushaltsmitglied",
+   "gtRect": {
+    "x": 155.3,
+    "y": 480.79,
+    "width": 134.91,
+    "height": 28.8
+   },
+   "predRect": {
+    "x": 155.875,
+    "y": 481.25,
+    "width": 134.25,
+    "height": 28.125
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-numb-009",
+   "sugId": "s_p3_0046",
+   "page": 4,
+   "gtType": "number",
+   "predType": "multiline",
+   "iou": 0.9654,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+   "predLabel": "- in Euro -",
+   "gtRect": {
+    "x": 290.21,
+    "y": 480.79,
+    "width": 85.1,
+    "height": 28.8
+   },
+   "predRect": {
+    "x": 290.875,
+    "y": 481.25,
+    "width": 84.125,
+    "height": 28.125
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-text-015",
+   "sugId": "s_p3_0051",
+   "page": 4,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9807,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Art der Einnahmen, z. B.",
+   "predLabel": "Haben Sie oder ein anderes Haushaltsmitglied innerhalb der letzten zwölf Monate eine Ab- findung, Entschädigung oder ähnliche Leistung erhalten?",
+   "gtRect": {
+    "x": 155.3,
+    "y": 509.59,
+    "width": 134.91,
+    "height": 28.92
+   },
+   "predRect": {
+    "x": 155.875,
+    "y": 510.0,
+    "width": 134.25,
+    "height": 28.5
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-numb-010",
+   "sugId": "s_p3_0052",
+   "page": 4,
+   "gtType": "number",
+   "predType": "text",
+   "iou": 0.9742,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+   "predLabel": null,
+   "gtRect": {
+    "x": 290.21,
+    "y": 509.59,
+    "width": 85.1,
+    "height": 28.92
+   },
+   "predRect": {
+    "x": 290.875,
+    "y": 510.0,
+    "width": 84.125,
+    "height": 28.5
+   },
+   "confidence": 0.52,
+   "cause": "label_ownership",
+   "subcause": "missing_caption"
+  },
+  {
+   "gtId": "p04-text-016",
+   "sugId": "s_p3_0056",
+   "page": 4,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9665,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Art der Einnahmen, z. B.",
+   "predLabel": "Haushaltsmitglied",
+   "gtRect": {
+    "x": 155.3,
+    "y": 538.51,
+    "width": 134.91,
+    "height": 28.83
+   },
+   "predRect": {
+    "x": 155.875,
+    "y": 539.25,
+    "width": 134.25,
+    "height": 28.0
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-numb-011",
+   "sugId": "s_p3_0057",
+   "page": 4,
+   "gtType": "number",
+   "predType": "text",
+   "iou": 0.9601,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+   "predLabel": null,
+   "gtRect": {
+    "x": 290.21,
+    "y": 538.51,
+    "width": 85.1,
+    "height": 28.83
+   },
+   "predRect": {
+    "x": 290.875,
+    "y": 539.25,
+    "width": 84.125,
+    "height": 28.0
+   },
+   "confidence": 0.52,
+   "cause": "label_ownership",
+   "subcause": "missing_caption"
+  },
+  {
+   "gtId": "p04-text-018",
+   "sugId": "s_p3_0062",
+   "page": 4,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9724,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Art der Einnahmen, z. B.",
+   "predLabel": "Haben Sie oder ein anderes Haushaltsmitglied innerhalb der letzten zwölf Monate eine Ab- findung, Entschädigung oder ähnliche Leistung erhalten?",
+   "gtRect": {
+    "x": 155.3,
+    "y": 567.34,
+    "width": 134.91,
+    "height": 29.4
+   },
+   "predRect": {
+    "x": 155.875,
+    "y": 568.0,
+    "width": 134.25,
+    "height": 28.75
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "table_cell_fragment"
+  },
+  {
+   "gtId": "p04-numb-012",
+   "sugId": "s_p3_0063",
+   "page": 4,
+   "gtType": "number",
+   "predType": "text",
+   "iou": 0.966,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+   "predLabel": null,
+   "gtRect": {
+    "x": 290.21,
+    "y": 567.34,
+    "width": 85.1,
+    "height": 29.4
+   },
+   "predRect": {
+    "x": 290.875,
+    "y": 568.0,
+    "width": 84.125,
+    "height": 28.75
+   },
+   "confidence": 0.52,
+   "cause": "label_ownership",
+   "subcause": "missing_caption"
+  },
+  {
+   "gtId": "p04-text-019",
+   "sugId": "s_p3_0070",
+   "page": 4,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9601,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Wenn ja, wer? (Name, Vorname)",
+   "predLabel": "Wenn ja, wer? (Name, Vorname)",
+   "gtRect": {
+    "x": 56.4,
+    "y": 640.23,
+    "width": 169.61,
+    "height": 36.19
+   },
+   "predRect": {
+    "x": 56.875,
+    "y": 638.875,
+    "width": 169.125,
+    "height": 37.5
+   },
+   "confidence": 0.76,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p04-text-020",
+   "sugId": "s_p3_0071",
+   "page": 4,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9573,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Welche Leistung?",
+   "predLabel": "Welche Leistung?",
+   "gtRect": {
+    "x": 226.01,
+    "y": 640.23,
+    "width": 134.66,
+    "height": 36.19
+   },
+   "predRect": {
+    "x": 226.75,
+    "y": 638.875,
+    "width": 133.875,
+    "height": 37.5
+   },
+   "confidence": 0.64,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p04-text-021",
+   "sugId": "s_p3_0078",
+   "page": 4,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9138,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Wenn ja, wer? (Name, Vorname)",
+   "predLabel": "Wenn ja, wer? (Name, Vorname)",
+   "gtRect": {
+    "x": 56.4,
+    "y": 747.46,
+    "width": 169.61,
+    "height": 34.34
+   },
+   "predRect": {
+    "x": 56.875,
+    "y": 744.375,
+    "width": 169.125,
+    "height": 37.375
+   },
+   "confidence": 0.76,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p04-text-022",
+   "sugId": "s_p3_0079",
+   "page": 4,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9113,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Welche Leistung?",
+   "predLabel": "Welche Leistung?",
+   "gtRect": {
+    "x": 226.01,
+    "y": 747.46,
+    "width": 134.66,
+    "height": 34.34
+   },
+   "predRect": {
+    "x": 226.75,
+    "y": 744.375,
+    "width": 133.875,
+    "height": 37.375
+   },
+   "confidence": 0.64,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p05-mult-002",
+   "sugId": "s_p4_0016",
+   "page": 5,
+   "gtType": "multiline",
+   "predType": "text",
+   "iou": 0.9585,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Falls ja, welcher Unterhaltsanspruch und für wen?",
+   "predLabel": "Falls ja, welcher Unterhaltsanspruch und für wen?",
+   "gtRect": {
+    "x": 56.4,
+    "y": 306.59,
+    "width": 354.55,
+    "height": 27.18
+   },
+   "predRect": {
+    "x": 56.875,
+    "y": 305.625,
+    "width": 353.75,
+    "height": 28.0
+   },
+   "confidence": 0.64,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p05-text-002",
+   "sugId": "s_p4_0018",
+   "page": 5,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9746,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Name, Vorname",
+   "predLabel": "Name, Vorname",
+   "gtRect": {
+    "x": 56.4,
+    "y": 403.75,
+    "width": 156.17,
+    "height": 37.8
+   },
+   "predRect": {
+    "x": 56.875,
+    "y": 404.25,
+    "width": 155.5,
+    "height": 37.0
+   },
+   "confidence": 0.76,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p05-numb-007",
+   "sugId": "s_p4_0019",
+   "page": 5,
+   "gtType": "number",
+   "predType": "text",
+   "iou": 0.9697,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Schwerbehinderung (Grad der Behinderung)",
+   "predLabel": "Schwerbehinderung (Grad der Behinderung)",
+   "gtRect": {
+    "x": 212.57,
+    "y": 403.75,
+    "width": 62.4,
+    "height": 37.8
+   },
+   "predRect": {
+    "x": 213.125,
+    "y": 404.25,
+    "width": 61.875,
+    "height": 37.0
+   },
+   "confidence": 0.64,
+   "cause": "insufficient_number_rule",
+   "subcause": "quantity_noun"
+  },
+  {
+   "gtId": "p05-numb-008",
+   "sugId": "s_p4_0020",
+   "page": 5,
+   "gtType": "number",
+   "predType": "text",
+   "iou": 0.9609,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Pflegegrad",
+   "predLabel": "Pflegegrad",
+   "gtRect": {
+    "x": 374.23,
+    "y": 403.75,
+    "width": 39.6,
+    "height": 37.8
+   },
+   "predRect": {
+    "x": 374.625,
+    "y": 404.25,
+    "width": 38.875,
+    "height": 37.0
+   },
+   "confidence": 0.64,
+   "cause": "insufficient_number_rule",
+   "subcause": "quantity_noun"
+  },
+  {
+   "gtId": "p05-text-003",
+   "sugId": "s_p4_0025",
+   "page": 5,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9779,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Name, Vorname",
+   "predLabel": "Name, Vorname",
+   "gtRect": {
+    "x": 56.4,
+    "y": 441.55,
+    "width": 156.17,
+    "height": 37.8
+   },
+   "predRect": {
+    "x": 56.875,
+    "y": 442.0,
+    "width": 155.5,
+    "height": 37.125
+   },
+   "confidence": 0.76,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p05-numb-009",
+   "sugId": "s_p4_0026",
+   "page": 5,
+   "gtType": "number",
+   "predType": "text",
+   "iou": 0.9729,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Schwerbehinderung (Grad der Behinderung)",
+   "predLabel": "Schwerbehinderung (Grad der Behinderung)",
+   "gtRect": {
+    "x": 212.57,
+    "y": 441.55,
+    "width": 62.4,
+    "height": 37.8
+   },
+   "predRect": {
+    "x": 213.125,
+    "y": 442.0,
+    "width": 61.875,
+    "height": 37.125
+   },
+   "confidence": 0.64,
+   "cause": "insufficient_number_rule",
+   "subcause": "quantity_noun"
+  },
+  {
+   "gtId": "p05-numb-010",
+   "sugId": "s_p4_0027",
+   "page": 5,
+   "gtType": "number",
+   "predType": "text",
+   "iou": 0.9642,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Pflegegrad",
+   "predLabel": "Pflegegrad",
+   "gtRect": {
+    "x": 374.23,
+    "y": 441.55,
+    "width": 39.6,
+    "height": 37.8
+   },
+   "predRect": {
+    "x": 374.625,
+    "y": 442.0,
+    "width": 38.875,
+    "height": 37.125
+   },
+   "confidence": 0.64,
+   "cause": "insufficient_number_rule",
+   "subcause": "quantity_noun"
+  },
+  {
+   "gtId": "p05-text-004",
+   "sugId": "s_p4_0034",
+   "page": 5,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9661,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Wenn ja, für welches Kind? (Name, Vorname)",
+   "predLabel": "Wenn ja, für welches Kind? (Name, Vorname)",
+   "gtRect": {
+    "x": 56.4,
+    "y": 521.23,
+    "width": 200.09,
+    "height": 31.2
+   },
+   "predRect": {
+    "x": 56.875,
+    "y": 521.875,
+    "width": 199.375,
+    "height": 30.25
+   },
+   "confidence": 0.76,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p05-text-006",
+   "sugId": "s_p4_0036",
+   "page": 5,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9771,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Wenn ja, für welches Kind? (Name, Vorname)",
+   "predLabel": "Wenn ja, für welches Kind? (Name, Vorname)",
+   "gtRect": {
+    "x": 56.4,
+    "y": 552.43,
+    "width": 200.09,
+    "height": 31.23
+   },
+   "predRect": {
+    "x": 56.875,
+    "y": 552.875,
+    "width": 199.375,
+    "height": 30.625
+   },
+   "confidence": 0.76,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p05-text-008",
+   "sugId": "s_p4_0038",
+   "page": 5,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9741,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Wenn ja, für welches Kind? (Name, Vorname)",
+   "predLabel": "Wenn ja, für welches Kind? (Name, Vorname)",
+   "gtRect": {
+    "x": 56.4,
+    "y": 583.66,
+    "width": 200.09,
+    "height": 31.2
+   },
+   "predRect": {
+    "x": 56.875,
+    "y": 584.25,
+    "width": 199.375,
+    "height": 30.5
+   },
+   "confidence": 0.76,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p05-text-010",
+   "sugId": "s_p4_0042",
+   "page": 5,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.971,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Wenn ja, wer?\n(Name, Vorname)",
+   "predLabel": "Wenn ja, wer? (Name, Vorname)",
+   "gtRect": {
+    "x": 56.4,
+    "y": 667.78,
+    "width": 98.9,
+    "height": 35.04
+   },
+   "predRect": {
+    "x": 56.875,
+    "y": 668.375,
+    "width": 98.25,
+    "height": 34.25
+   },
+   "confidence": 0.76,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p05-mult-003",
+   "sugId": "s_p4_0043",
+   "page": 5,
+   "gtType": "multiline",
+   "predType": "date",
+   "iou": 0.9747,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "An wen? (Name, Vorname, Geburtsdatum, Anschrift)",
+   "predLabel": "An wen? (Name, Vorname, Geburtsdatum, Anschrift)",
+   "gtRect": {
+    "x": 155.3,
+    "y": 667.78,
+    "width": 234.29,
+    "height": 35.04
+   },
+   "predRect": {
+    "x": 155.875,
+    "y": 668.375,
+    "width": 233.625,
+    "height": 34.25
+   },
+   "confidence": 0.86,
+   "cause": "insufficient_date_rule",
+   "subcause": "multi_role_enumeration"
+  },
+  {
+   "gtId": "p05-text-012",
+   "sugId": "s_p4_0046",
+   "page": 5,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.9766,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Wenn ja, wer?\n(Name, Vorname)",
+   "predLabel": "Wenn ja, wer? (Name, Vorname)",
+   "gtRect": {
+    "x": 56.4,
+    "y": 702.82,
+    "width": 98.9,
+    "height": 36.62
+   },
+   "predRect": {
+    "x": 56.875,
+    "y": 703.375,
+    "width": 98.25,
+    "height": 36.0
+   },
+   "confidence": 0.76,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p05-mult-004",
+   "sugId": "s_p4_0047",
+   "page": 5,
+   "gtType": "multiline",
+   "predType": "date",
+   "iou": 0.9803,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "An wen? (Name, Vorname, Geburtsdatum, Anschrift)",
+   "predLabel": "An wen? (Name, Vorname, Geburtsdatum, Anschrift)",
+   "gtRect": {
+    "x": 155.3,
+    "y": 702.82,
+    "width": 234.29,
+    "height": 36.62
+   },
+   "predRect": {
+    "x": 155.875,
+    "y": 703.375,
+    "width": 233.625,
+    "height": 36.0
+   },
+   "confidence": 0.86,
+   "cause": "insufficient_date_rule",
+   "subcause": "multi_role_enumeration"
+  },
+  {
+   "gtId": "p06-mult-001",
+   "sugId": "s_p5_0006",
+   "page": 6,
+   "gtType": "multiline",
+   "predType": "text",
+   "iou": 0.7643,
+   "addition": true,
+   "labelExactNormalized": false,
+   "gtLabel": "(Name, Vorname, ggf. Geburtsname, Anschrift)",
+   "predLabel": "Bitte legen Sie den Mietvertrag oder eine Mietbescheinigung vor. (Name, Vorname, ggf. Geburtsname, Anschrift)",
+   "gtRect": {
+    "x": 56.4,
+    "y": 159.62,
+    "width": 491.02,
+    "height": 21.63
+   },
+   "predRect": {
+    "x": 59.0,
+    "y": 157.25,
+    "width": 486.25,
+    "height": 20.875
+   },
+   "confidence": 0.71,
+   "cause": "label_ownership",
+   "subcause": "sibling_or_foreign_caption"
+  },
+  {
+   "gtId": "p07-date-001",
+   "sugId": "s_p6_0003",
+   "page": 7,
+   "gtType": "date",
+   "predType": "text",
+   "iou": 0.5073,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "Seit wann?",
+   "predLabel": "Behörde)",
+   "gtRect": {
+    "x": 396.79,
+    "y": 81.39,
+    "width": 70.92,
+    "height": 25.32
+   },
+   "predRect": {
+    "x": 397.375,
+    "y": 65.5,
+    "width": 70.125,
+    "height": 49.625
+   },
+   "confidence": 0.64,
+   "cause": "label_ownership",
+   "subcause": "sibling_or_foreign_caption"
+  },
+  {
+   "gtId": "p07-text-002",
+   "sugId": "s_p6_0015",
+   "page": 7,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.8527,
+   "addition": false,
+   "labelExactNormalized": true,
+   "gtLabel": "Für wen? (Name, Vorname)",
+   "predLabel": "Für wen? (Name, Vorname)",
+   "gtRect": {
+    "x": 231.41,
+    "y": 276.21,
+    "width": 209.66,
+    "height": 48.92
+   },
+   "predRect": {
+    "x": 232.125,
+    "y": 268.125,
+    "width": 208.75,
+    "height": 56.875
+   },
+   "confidence": 0.76,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p07-mult-004",
+   "sugId": "s_p6_0018",
+   "page": 7,
+   "gtType": "multiline",
+   "predType": "text",
+   "iou": 0.9486,
+   "addition": false,
+   "labelExactNormalized": false,
+   "gtLabel": "folgende/n Person/Leistungsträger (Name, Vorname, Anschrift)",
+   "predLabel": "Für wen? (Name, Vorname)",
+   "gtRect": {
+    "x": 56.52,
+    "y": 379.45,
+    "width": 488.6,
+    "height": 35.82
+   },
+   "predRect": {
+    "x": 57.25,
+    "y": 378.0,
+    "width": 489.875,
+    "height": 37.0
+   },
+   "confidence": 0.76,
+   "cause": "label_ownership",
+   "subcause": "sibling_or_foreign_caption"
+  },
+  {
+   "gtId": "p07-text-003",
+   "sugId": "s_p6_0019",
+   "page": 7,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.5253,
+   "addition": true,
+   "labelExactNormalized": true,
+   "gtLabel": "IBAN",
+   "predLabel": "IBAN",
+   "gtRect": {
+    "x": 56.52,
+    "y": 431.16,
+    "width": 318.98,
+    "height": 20.11
+   },
+   "predRect": {
+    "x": 59.375,
+    "y": 417.875,
+    "width": 313.875,
+    "height": 31.0
+   },
+   "confidence": 0.83,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p07-text-004",
+   "sugId": "s_p6_0020",
+   "page": 7,
+   "gtType": "text",
+   "predType": "multiline",
+   "iou": 0.5224,
+   "addition": true,
+   "labelExactNormalized": true,
+   "gtLabel": "BIC",
+   "predLabel": "BIC",
+   "gtRect": {
+    "x": 376.94,
+    "y": 431.16,
+    "width": 170.51,
+    "height": 20.11
+   },
+   "predRect": {
+    "x": 378.625,
+    "y": 417.875,
+    "width": 166.25,
+    "height": 31.0
+   },
+   "confidence": 0.71,
+   "cause": "geometric_classification",
+   "subcause": "row_height_or_aspect"
+  },
+  {
+   "gtId": "p08-text-001",
+   "sugId": "s_p7_0002",
+   "page": 8,
+   "gtType": "text",
+   "predType": "date",
+   "iou": 0.5323,
+   "addition": true,
+   "labelExactNormalized": true,
+   "gtLabel": "Ort, Datum",
+   "predLabel": "Ort, Datum",
+   "gtRect": {
+    "x": 56.52,
+    "y": 494.83,
+    "width": 232.36,
+    "height": 22.0
+   },
+   "predRect": {
+    "x": 59.375,
+    "y": 483.0,
+    "width": 251.25,
+    "height": 37.5
+   },
+   "confidence": 0.81,
+   "cause": "insufficient_date_rule",
+   "subcause": "multi_role_enumeration"
+  }
+ ],
+ "causeSummary": {
+  "byPrimary": {
+   "geometric_classification": 33,
+   "insufficient_date_rule": 5,
+   "label_ownership": 36,
+   "missing_semantic_evidence": 2,
+   "insufficient_number_rule": 4
+  },
+  "byPrimaryAndConfusion": [
+   {
+    "cause": "geometric_classification",
+    "gtType": "multiline",
+    "predType": "text",
+    "count": 3
+   },
+   {
+    "cause": "geometric_classification",
+    "gtType": "text",
+    "predType": "multiline",
+    "count": 30
+   },
+   {
+    "cause": "insufficient_date_rule",
+    "gtType": "date",
+    "predType": "text",
+    "count": 1
+   },
+   {
+    "cause": "insufficient_date_rule",
+    "gtType": "multiline",
+    "predType": "date",
+    "count": 2
+   },
+   {
+    "cause": "insufficient_date_rule",
+    "gtType": "text",
+    "predType": "date",
+    "count": 2
+   },
+   {
+    "cause": "insufficient_number_rule",
+    "gtType": "number",
+    "predType": "text",
+    "count": 4
+   },
+   {
+    "cause": "label_ownership",
+    "gtType": "date",
+    "predType": "text",
+    "count": 2
+   },
+   {
+    "cause": "label_ownership",
+    "gtType": "multiline",
+    "predType": "text",
+    "count": 2
+   },
+   {
+    "cause": "label_ownership",
+    "gtType": "number",
+    "predType": "multiline",
+    "count": 9
+   },
+   {
+    "cause": "label_ownership",
+    "gtType": "number",
+    "predType": "text",
+    "count": 3
+   },
+   {
+    "cause": "label_ownership",
+    "gtType": "text",
+    "predType": "date",
+    "count": 4
+   },
+   {
+    "cause": "label_ownership",
+    "gtType": "text",
+    "predType": "multiline",
+    "count": 16
+   },
+   {
+    "cause": "missing_semantic_evidence",
+    "gtType": "number",
+    "predType": "text",
+    "count": 2
+   }
+  ],
+  "bySubcause": {
+   "row_height_or_aspect": 33,
+   "question_word": 1,
+   "stacked_header_anchor": 5,
+   "sibling_or_foreign_caption": 7,
+   "multi_role_enumeration": 4,
+   "unit_or_percent_context": 2,
+   "table_cell_fragment": 21,
+   "missing_caption": 3,
+   "quantity_noun": 4
+  }
+ },
+ "additions": {
+  "geometricAdditions": 48,
+  "matchedAdditions": 48,
+  "typeWrongBefore": 9,
+  "typeCorrectBefore": 39,
+  "typeCorrectR8": 46,
+  "typeCorrectD": 46,
+  "wrongRows": [
+   {
+    "gtId": "p01-text-002",
+    "sugId": "s_p0_0008",
+    "page": 1,
+    "gtType": "text",
+    "predType": "multiline",
+    "iou": 0.679,
+    "addition": true,
+    "labelExactNormalized": true,
+    "gtLabel": "Name",
+    "predLabel": "Name",
+    "gtRect": {
+     "x": 56.52,
+     "y": 350.52,
+     "width": 262.37,
+     "height": 29.33
+    },
+    "predRect": {
+     "x": 59.375,
+     "y": 340.5,
+     "width": 257.375,
+     "height": 37.125
+    },
+    "confidence": 0.71,
+    "cause": "geometric_classification",
+    "subcause": "row_height_or_aspect"
+   },
+   {
+    "gtId": "p01-text-003",
+    "sugId": "s_p0_0009",
+    "page": 1,
+    "gtType": "text",
+    "predType": "multiline",
+    "iou": 0.8064,
+    "addition": true,
+    "labelExactNormalized": true,
+    "gtLabel": "Vorname",
+    "predLabel": "Vorname",
+    "gtRect": {
+     "x": 318.89,
+     "y": 350.52,
+     "width": 134.66,
+     "height": 29.33
+    },
+    "predRect": {
+     "x": 321.75,
+     "y": 347.375,
+     "width": 129.625,
+     "height": 30.25
+    },
+    "confidence": 0.71,
+    "cause": "geometric_classification",
+    "subcause": "row_height_or_aspect"
+   },
+   {
+    "gtId": "p02-mult-001",
+    "sugId": "s_p1_0059",
+    "page": 2,
+    "gtType": "multiline",
+    "predType": "text",
+    "iou": 0.7625,
+    "addition": true,
+    "labelExactNormalized": true,
+    "gtLabel": "Grund für die Änderung",
+    "predLabel": "Grund für die Änderung",
+    "gtRect": {
+     "x": 198.38,
+     "y": 341.18,
+     "width": 349.04,
+     "height": 18.6
+    },
+    "predRect": {
+     "x": 201.25,
+     "y": 340.125,
+     "width": 344.0,
+     "height": 16.25
+    },
+    "confidence": 0.59,
+    "cause": "geometric_classification",
+    "subcause": "row_height_or_aspect"
+   },
+   {
+    "gtId": "p02-numb-001",
+    "sugId": "s_p1_0082",
+    "page": 2,
+    "gtType": "number",
+    "predType": "text",
+    "iou": 0.6501,
+    "addition": true,
+    "labelExactNormalized": true,
+    "gtLabel": "Antragsteller(in)",
+    "predLabel": "Antragsteller(in)",
+    "gtRect": {
+     "x": 159.02,
+     "y": 752.77,
+     "width": 54.82,
+     "height": 22.19
+    },
+    "predRect": {
+     "x": 161.625,
+     "y": 753.375,
+     "width": 69.75,
+     "height": 19.375
+    },
+    "confidence": 0.59,
+    "cause": "missing_semantic_evidence",
+    "subcause": "unit_or_percent_context"
+   },
+   {
+    "gtId": "p02-numb-002",
+    "sugId": "s_p1_0084",
+    "page": 2,
+    "gtType": "number",
+    "predType": "text",
+    "iou": 0.6723,
+    "addition": true,
+    "labelExactNormalized": true,
+    "gtLabel": "Antragsteller(in)",
+    "predLabel": "Antragsteller(in)",
+    "gtRect": {
+     "x": 354.31,
+     "y": 753.21,
+     "width": 53.17,
+     "height": 21.75
+    },
+    "predRect": {
+     "x": 357.0,
+     "y": 753.375,
+     "width": 65.875,
+     "height": 19.375
+    },
+    "confidence": 0.59,
+    "cause": "missing_semantic_evidence",
+    "subcause": "unit_or_percent_context"
+   },
+   {
+    "gtId": "p06-mult-001",
+    "sugId": "s_p5_0006",
+    "page": 6,
+    "gtType": "multiline",
+    "predType": "text",
+    "iou": 0.7643,
+    "addition": true,
+    "labelExactNormalized": false,
+    "gtLabel": "(Name, Vorname, ggf. Geburtsname, Anschrift)",
+    "predLabel": "Bitte legen Sie den Mietvertrag oder eine Mietbescheinigung vor. (Name, Vorname, ggf. Geburtsname, Anschrift)",
+    "gtRect": {
+     "x": 56.4,
+     "y": 159.62,
+     "width": 491.02,
+     "height": 21.63
+    },
+    "predRect": {
+     "x": 59.0,
+     "y": 157.25,
+     "width": 486.25,
+     "height": 20.875
+    },
+    "confidence": 0.71,
+    "cause": "label_ownership",
+    "subcause": "sibling_or_foreign_caption"
+   },
+   {
+    "gtId": "p07-text-003",
+    "sugId": "s_p6_0019",
+    "page": 7,
+    "gtType": "text",
+    "predType": "multiline",
+    "iou": 0.5253,
+    "addition": true,
+    "labelExactNormalized": true,
+    "gtLabel": "IBAN",
+    "predLabel": "IBAN",
+    "gtRect": {
+     "x": 56.52,
+     "y": 431.16,
+     "width": 318.98,
+     "height": 20.11
+    },
+    "predRect": {
+     "x": 59.375,
+     "y": 417.875,
+     "width": 313.875,
+     "height": 31.0
+    },
+    "confidence": 0.83,
+    "cause": "geometric_classification",
+    "subcause": "row_height_or_aspect"
+   },
+   {
+    "gtId": "p07-text-004",
+    "sugId": "s_p6_0020",
+    "page": 7,
+    "gtType": "text",
+    "predType": "multiline",
+    "iou": 0.5224,
+    "addition": true,
+    "labelExactNormalized": true,
+    "gtLabel": "BIC",
+    "predLabel": "BIC",
+    "gtRect": {
+     "x": 376.94,
+     "y": 431.16,
+     "width": 170.51,
+     "height": 20.11
+    },
+    "predRect": {
+     "x": 378.625,
+     "y": 417.875,
+     "width": 166.25,
+     "height": 31.0
+    },
+    "confidence": 0.71,
+    "cause": "geometric_classification",
+    "subcause": "row_height_or_aspect"
+   },
+   {
+    "gtId": "p08-text-001",
+    "sugId": "s_p7_0002",
+    "page": 8,
+    "gtType": "text",
+    "predType": "date",
+    "iou": 0.5323,
+    "addition": true,
+    "labelExactNormalized": true,
+    "gtLabel": "Ort, Datum",
+    "predLabel": "Ort, Datum",
+    "gtRect": {
+     "x": 56.52,
+     "y": 494.83,
+     "width": 232.36,
+     "height": 22.0
+    },
+    "predRect": {
+     "x": 59.375,
+     "y": 483.0,
+     "width": 251.25,
+     "height": 37.5
+    },
+    "confidence": 0.81,
+    "cause": "insufficient_date_rule",
+    "subcause": "multi_role_enumeration"
+   }
+  ]
+ },
+ "strongType": {
+  "gate": 0.05,
+  "definition": "T403 qualification scorer _expectedType on the product label; compatible iff equal or text->multiline",
+  "current": {
+   "strong": 156,
+   "mismatches": [
+    {
+     "sugId": "s_p0_0041",
+     "expected": "date",
+     "actual": "text",
+     "label": "Ab wann?"
+    },
+    {
+     "sugId": "s_p1_0025",
+     "expected": "checkbox",
+     "actual": "text",
+     "label": "divers"
+    },
+    {
+     "sugId": "s_p1_0036",
+     "expected": "checkbox",
+     "actual": "text",
+     "label": "divers"
+    },
+    {
+     "sugId": "s_p1_0047",
+     "expected": "checkbox",
+     "actual": "text",
+     "label": "divers"
+    },
+    {
+     "sugId": "s_p1_0050",
+     "expected": "checkbox",
+     "actual": "multiline",
+     "label": "nein"
+    },
+    {
+     "sugId": "s_p1_0078",
+     "expected": "date",
+     "actual": "multiline",
+     "label": "Name, Vorname, Geburtsdatum"
+    },
+    {
+     "sugId": "s_p2_0003",
+     "expected": "date",
+     "actual": "text",
+     "label": "Wenn ja, wer? (Name, Vorname, Geburtsdatum)"
+    }
+   ],
+   "rate": 0.04487179487179487
+  },
+  "r8": {
+   "strong": 156,
+   "mismatches": [
+    {
+     "sugId": "s_p1_0025",
+     "expected": "checkbox",
+     "actual": "text",
+     "label": "divers"
+    },
+    {
+     "sugId": "s_p1_0036",
+     "expected": "checkbox",
+     "actual": "text",
+     "label": "divers"
+    },
+    {
+     "sugId": "s_p1_0047",
+     "expected": "checkbox",
+     "actual": "text",
+     "label": "divers"
+    },
+    {
+     "sugId": "s_p1_0050",
+     "expected": "checkbox",
+     "actual": "text",
+     "label": "nein"
+    },
+    {
+     "sugId": "s_p1_0078",
+     "expected": "date",
+     "actual": "text",
+     "label": "Name, Vorname, Geburtsdatum"
+    },
+    {
+     "sugId": "s_p2_0003",
+     "expected": "date",
+     "actual": "text",
+     "label": "Wenn ja, wer? (Name, Vorname, Geburtsdatum)"
+    }
+   ],
+   "rate": 0.038461538461538464
+  },
+  "r6": {
+   "strong": 156,
+   "mismatches": [
+    {
+     "sugId": "s_p1_0025",
+     "expected": "checkbox",
+     "actual": "text",
+     "label": "divers"
+    },
+    {
+     "sugId": "s_p1_0036",
+     "expected": "checkbox",
+     "actual": "text",
+     "label": "divers"
+    },
+    {
+     "sugId": "s_p1_0047",
+     "expected": "checkbox",
+     "actual": "text",
+     "label": "divers"
+    },
+    {
+     "sugId": "s_p1_0050",
+     "expected": "checkbox",
+     "actual": "text",
+     "label": "nein"
+    },
+    {
+     "sugId": "s_p1_0078",
+     "expected": "date",
+     "actual": "text",
+     "label": "Name, Vorname, Geburtsdatum"
+    },
+    {
+     "sugId": "s_p1_0079",
+     "expected": "date",
+     "actual": "text",
+     "label": "Name, Vorname, Geburtsdatum"
+    },
+    {
+     "sugId": "s_p2_0003",
+     "expected": "date",
+     "actual": "text",
+     "label": "Wenn ja, wer? (Name, Vorname, Geburtsdatum)"
+    },
+    {
+     "sugId": "s_p4_0043",
+     "expected": "date",
+     "actual": "multiline",
+     "label": "An wen? (Name, Vorname, Geburtsdatum, Anschrift)"
+    },
+    {
+     "sugId": "s_p4_0047",
+     "expected": "date",
+     "actual": "multiline",
+     "label": "An wen? (Name, Vorname, Geburtsdatum, Anschrift)"
+    },
+    {
+     "sugId": "s_p7_0002",
+     "expected": "date",
+     "actual": "text",
+     "label": "Ort, Datum"
+    }
+   ],
+   "rate": 0.0641025641025641
+  },
+  "d": {
+   "strong": 153,
+   "mismatches": [
+    {
+     "sugId": "s_p1_0025",
+     "expected": "checkbox",
+     "actual": "text",
+     "label": "divers"
+    },
+    {
+     "sugId": "s_p1_0036",
+     "expected": "checkbox",
+     "actual": "text",
+     "label": "divers"
+    },
+    {
+     "sugId": "s_p1_0047",
+     "expected": "checkbox",
+     "actual": "text",
+     "label": "divers"
+    },
+    {
+     "sugId": "s_p1_0050",
+     "expected": "checkbox",
+     "actual": "text",
+     "label": "nein"
+    },
+    {
+     "sugId": "s_p1_0078",
+     "expected": "date",
+     "actual": "text",
+     "label": "Name, Vorname, Geburtsdatum"
+    },
+    {
+     "sugId": "s_p2_0003",
+     "expected": "date",
+     "actual": "text",
+     "label": "Wenn ja, wer? (Name, Vorname, Geburtsdatum)"
+    }
+   ],
+   "rate": 0.0392156862745098
+  },
+  "cR8PlusOwnerRelabel": {
+   "strong": 152,
+   "mismatches": [
+    {
+     "sugId": "s_p1_0078",
+     "expected": "date",
+     "actual": "text",
+     "label": "Name, Vorname, Geburtsdatum"
+    },
+    {
+     "sugId": "s_p2_0003",
+     "expected": "date",
+     "actual": "text",
+     "label": "Wenn ja, wer? (Name, Vorname, Geburtsdatum)"
+    }
+   ],
+   "rate": 0.013157894736842105
+  }
+ },
+ "fixHarm": {
+  "r8": {
+   "fixes": 69,
+   "harms": 2
+  },
+  "r6": {
+   "fixes": 73,
+   "harms": 2
+  },
+  "d": {
+   "fixes": 74,
+   "harms": 1
+  }
+ },
+ "scenarioChanges": {
+  "r8": {
+   "multiline->text": 49,
+   "text->date": 1,
+   "text->multiline": 6,
+   "text->number": 9,
+   "multiline->number": 9
+  },
+  "d": {
+   "multiline->text": 49,
+   "text->date": 2,
+   "text->multiline": 5,
+   "date->text": 4,
+   "text->number": 9,
+   "multiline->number": 9
+  }
+ },
+ "geometryEvidence": {
+  "note": "GT text/multiline is not separable by the product height/aspect test",
+  "matchedGtText": 101,
+  "matchedGtTextPassingMultilineTest": 52,
+  "matchedGtMultiline": 18,
+  "matchedGtMultilineFailingMultilineTest": 6
+ }
+}
