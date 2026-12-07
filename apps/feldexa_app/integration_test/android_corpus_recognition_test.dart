@@ -39,6 +39,7 @@ import 'package:feldexa_app/features/editor/editor_screen.dart';
 import 'package:feldexa_app/features/start/stored_items.dart';
 import 'package:feldexa_app/main.dart' as app;
 import 'package:feldexa_core/feldexa_core.dart' as core;
+import 'package:feldexa_application/src/recognition/ocr_label_debug.dart';
 import 'package:feldexa_ports/feldexa_ports.dart';
 import 'package:flutter/material.dart' hide PageView;
 import 'package:flutter/services.dart';
@@ -58,6 +59,18 @@ const String _staging = String.fromEnvironment(
 
 /// App-private output directory the host driver pulls while the test runs.
 const String _outputDirName = 'fex-corpus-output';
+
+/// Opt-in diagnostic capture of the production OCR observations.
+///
+/// Off by default, so a normal corpus run writes exactly the same record as
+/// before. With `--dart-define=FEX_CORPUS_OCR_CAPTURE=1` the test harness
+/// installs the debug-only production OCR sink and writes every page's
+/// `LabelObservation` rectangles/text/confidences and detector candidates into
+/// the per-form record under `productionOcr`. This is lab evidence, never a
+/// product path.
+const bool _captureProductionOcr = bool.fromEnvironment(
+  'FEX_CORPUS_OCR_CAPTURE',
+);
 
 const String _language = 'de';
 const int _ocrControlDpi = 200;
@@ -405,6 +418,23 @@ void main() {
     }
     _marker('OUTPUT_PATH=${output.path}');
 
+    // Opt-in capture of the exact production OCR observations per page. The
+    // sink is null in every normal run. It stores only what the production
+    // analysis already computed; it never changes a suggestion.
+    final Map<int, Map<String, Object?>> productionOcrPages =
+        <int, Map<String, Object?>>{};
+    if (_captureProductionOcr) {
+      debugOcrLabelSink = (DebugOcrLabelPage page) {
+        productionOcrPages[page.pageIndex] = <String, Object?>{
+          'pageIndex': page.pageIndex,
+          'ocrUsed': page.ocrUsed,
+          'labels': page.labels,
+          'candidates': page.candidates,
+        };
+      };
+    }
+
+    _marker('OCR_CAPTURE:${_captureProductionOcr ? 1 : 0}');
     await app.main();
     await _pumpUntil(
       tester,
@@ -421,6 +451,7 @@ void main() {
       for (int index = 0; index < forms.length; index++) {
         final _CorpusForm form = forms[index];
         _marker('FORM_START:${form.id}');
+        productionOcrPages.clear();
         final File pdfFile = File(form.sourcePath);
         if (!pdfFile.existsSync()) {
           fail('the staged source for ${form.id} is missing');
@@ -503,6 +534,16 @@ void main() {
         );
         final DateTime ocrDone = DateTime.now();
         final Map<String, Object?> memoryAfter = _processMemory();
+        _marker('OCR_PAGES:${form.id}:${productionOcrPages.length}');
+
+        final Map<String, Object?> productionOcr = <String, Object?>{
+          'source': 'production-analysis-_OcrStage',
+          'pages': <Map<String, Object?>>[
+            for (int pageIndex = 0; pageIndex < form.pageCount; pageIndex++)
+              if (productionOcrPages[pageIndex] != null)
+                productionOcrPages[pageIndex]!,
+          ],
+        };
 
         final Map<String, Object?> record = <String, Object?>{
           'schemaVersion': 1,
@@ -534,6 +575,7 @@ void main() {
           },
           'content': content.toJson(),
           'ocrControl': ocrControl,
+          if (_captureProductionOcr) 'productionOcr': productionOcr,
           'timing': <String, Object?>{
             'importMs': editorReady.difference(importStart).inMilliseconds,
             'analysisMs': analysisDone.difference(editorReady).inMilliseconds,

@@ -1,0 +1,457 @@
+{
+ "fixtures": [
+  {
+   "name": "checkbox_option_row",
+   "kind": "RED",
+   "page": {
+    "pageWidthPt": 495.0,
+    "pageHeightPt": 700.0,
+    "labels": [
+     {
+      "text": "ja nein",
+      "rect": {
+       "x": 100,
+       "y": 100,
+       "width": 80,
+       "height": 10
+      },
+      "confidence": 0.9,
+      "words": [
+       {
+        "text": "ja",
+        "rect": {
+         "x": 108,
+         "y": 100,
+         "width": 10,
+         "height": 10
+        }
+       },
+       {
+        "text": "nein",
+        "rect": {
+         "x": 148,
+         "y": 100,
+         "width": 18,
+         "height": 10
+        }
+       }
+      ]
+     }
+    ],
+    "fields": [
+     {
+      "id": "a",
+      "pageIndex": 0,
+      "rect": {
+       "x": 100,
+       "y": 101,
+       "width": 8,
+       "height": 8
+      },
+      "type": "checkbox",
+      "label": "nein"
+     },
+     {
+      "id": "b",
+      "pageIndex": 0,
+      "rect": {
+       "x": 140,
+       "y": 101,
+       "width": 8,
+       "height": 8
+      },
+      "type": "checkbox",
+      "label": "nein"
+     }
+    ]
+   },
+   "expected": {
+    "a": "ja",
+    "b": "nein"
+   }
+  },
+  {
+   "name": "far_column_header",
+   "kind": "RED",
+   "page": {
+    "pageWidthPt": 495.0,
+    "pageHeightPt": 700.0,
+    "labels": [
+     {
+      "text": "Name",
+      "rect": {
+       "x": 60,
+       "y": 270,
+       "width": 60,
+       "height": 10
+      },
+      "confidence": 0.9
+     },
+     {
+      "text": "Betrag",
+      "rect": {
+       "x": 300,
+       "y": 270,
+       "width": 60,
+       "height": 10
+      },
+      "confidence": 0.9
+     }
+    ],
+    "fields": [
+     {
+      "id": "a",
+      "pageIndex": 0,
+      "rect": {
+       "x": 60,
+       "y": 300,
+       "width": 140,
+       "height": 18
+      },
+      "type": "text",
+      "label": "Betrag"
+     },
+     {
+      "id": "b",
+      "pageIndex": 0,
+      "rect": {
+       "x": 300,
+       "y": 300,
+       "width": 140,
+       "height": 18
+      },
+      "type": "text",
+      "label": "Betrag"
+     }
+    ]
+   },
+   "expected": {
+    "a": "Name",
+    "b": "Betrag"
+   }
+  },
+  {
+   "name": "stacked_header_own_column",
+   "kind": "RED",
+   "page": {
+    "pageWidthPt": 495.0,
+    "pageHeightPt": 700.0,
+    "labels": [
+     {
+      "text": "Persönliche",
+      "rect": {
+       "x": 60,
+       "y": 258,
+       "width": 70,
+       "height": 10
+      },
+      "confidence": 0.9
+     },
+     {
+      "text": "Angaben",
+      "rect": {
+       "x": 60,
+       "y": 272,
+       "width": 60,
+       "height": 10
+      },
+      "confidence": 0.9
+     },
+     {
+      "text": "Betrag",
+      "rect": {
+       "x": 220,
+       "y": 272,
+       "width": 60,
+       "height": 10
+      },
+      "confidence": 0.9
+     }
+    ],
+    "fields": [
+     {
+      "id": "a",
+      "pageIndex": 0,
+      "rect": {
+       "x": 60,
+       "y": 300,
+       "width": 140,
+       "height": 18
+      },
+      "type": "text",
+      "label": "Betrag"
+     },
+     {
+      "id": "b",
+      "pageIndex": 0,
+      "rect": {
+       "x": 220,
+       "y": 300,
+       "width": 180,
+       "height": 18
+      },
+      "type": "text",
+      "label": "Betrag"
+     }
+    ]
+   },
+   "expected": {
+    "a": "Persönliche Angaben",
+    "b": "Betrag"
+   }
+  },
+  {
+   "name": "prose_above",
+   "kind": "RED",
+   "page": {
+    "pageWidthPt": 495.0,
+    "pageHeightPt": 700.0,
+    "labels": [
+     {
+      "text": "Bitte geben Sie hier alle Einkünfte an, die Sie im letzten Jahr erzielt haben.",
+      "rect": {
+       "x": 60,
+       "y": 260,
+       "width": 300,
+       "height": 10
+      },
+      "confidence": 0.95
+     },
+     {
+      "text": "Einkommen",
+      "rect": {
+       "x": 10,
+       "y": 296,
+       "width": 40,
+       "height": 10
+      },
+      "confidence": 0.9
+     }
+    ],
+    "fields": [
+     {
+      "id": "a",
+      "pageIndex": 0,
+      "rect": {
+       "x": 60,
+       "y": 300,
+       "width": 240,
+       "height": 18
+      },
+      "type": "text",
+      "label": "Bitte geben Sie hier alle Einkünfte an, die Sie im letzten Jahr erzielt haben."
+     }
+    ]
+   },
+   "expected": {
+    "a": "Einkommen"
+   }
+  },
+  {
+   "name": "correct_kept",
+   "kind": "GREEN",
+   "page": {
+    "pageWidthPt": 495.0,
+    "pageHeightPt": 700.0,
+    "labels": [
+     {
+      "text": "Name",
+      "rect": {
+       "x": 10,
+       "y": 296,
+       "width": 40,
+       "height": 10
+      },
+      "confidence": 0.9
+     }
+    ],
+    "fields": [
+     {
+      "id": "a",
+      "pageIndex": 0,
+      "rect": {
+       "x": 60,
+       "y": 300,
+       "width": 240,
+       "height": 18
+      },
+      "type": "text",
+      "label": "Name"
+     }
+    ]
+   },
+   "expected": {
+    "a": "Name"
+   }
+  },
+  {
+   "name": "shared_column_header",
+   "kind": "GREEN",
+   "page": {
+    "pageWidthPt": 495.0,
+    "pageHeightPt": 700.0,
+    "labels": [
+     {
+      "text": "Betrag in Euro",
+      "rect": {
+       "x": 60,
+       "y": 270,
+       "width": 380,
+       "height": 10
+      },
+      "confidence": 0.9
+     }
+    ],
+    "fields": [
+     {
+      "id": "a",
+      "pageIndex": 0,
+      "rect": {
+       "x": 60,
+       "y": 300,
+       "width": 100,
+       "height": 18
+      },
+      "type": "text",
+      "label": "Betrag in Euro"
+     },
+     {
+      "id": "b",
+      "pageIndex": 0,
+      "rect": {
+       "x": 180,
+       "y": 300,
+       "width": 100,
+       "height": 18
+      },
+      "type": "text",
+      "label": "Betrag in Euro"
+     },
+     {
+      "id": "c",
+      "pageIndex": 0,
+      "rect": {
+       "x": 300,
+       "y": 300,
+       "width": 100,
+       "height": 18
+      },
+      "type": "text",
+      "label": "Betrag in Euro"
+     }
+    ]
+   },
+   "expected": {
+    "a": "Betrag in Euro",
+    "b": "Betrag in Euro",
+    "c": "Betrag in Euro"
+   }
+  },
+  {
+   "name": "barrier_row",
+   "kind": "RED",
+   "page": {
+    "pageWidthPt": 495.0,
+    "pageHeightPt": 700.0,
+    "labels": [
+     {
+      "text": "Zeile 1",
+      "rect": {
+       "x": 60,
+       "y": 266,
+       "width": 50,
+       "height": 10
+      },
+      "confidence": 0.9
+     },
+     {
+      "text": "A",
+      "rect": {
+       "x": 10,
+       "y": 296,
+       "width": 10,
+       "height": 10
+      },
+      "confidence": 0.9
+     }
+    ],
+    "fields": [
+     {
+      "id": "a",
+      "pageIndex": 0,
+      "rect": {
+       "x": 60,
+       "y": 300,
+       "width": 140,
+       "height": 18
+      },
+      "type": "text",
+      "label": "Zeile 1"
+     },
+     {
+      "id": "b",
+      "pageIndex": 0,
+      "rect": {
+       "x": 60,
+       "y": 284,
+       "width": 140,
+       "height": 10
+      },
+      "type": "text",
+      "label": null
+     }
+    ]
+   },
+   "expected": {
+    "a": "A"
+   }
+  },
+  {
+   "name": "option_word_for_text_field",
+   "kind": "RED",
+   "page": {
+    "pageWidthPt": 495.0,
+    "pageHeightPt": 700.0,
+    "labels": [
+     {
+      "text": "ja",
+      "rect": {
+       "x": 60,
+       "y": 276,
+       "width": 18,
+       "height": 10
+      },
+      "confidence": 0.9
+     },
+     {
+      "text": "Staatsangehörigkeit",
+      "rect": {
+       "x": 10,
+       "y": 296,
+       "width": 45,
+       "height": 10
+      },
+      "confidence": 0.9
+     }
+    ],
+    "fields": [
+     {
+      "id": "a",
+      "pageIndex": 0,
+      "rect": {
+       "x": 60,
+       "y": 300,
+       "width": 240,
+       "height": 18
+      },
+      "type": "text",
+      "label": "ja"
+     }
+    ]
+   },
+   "expected": {
+    "a": "Staatsangehörigkeit"
+   }
+  }
+ ]
+}
