@@ -1,0 +1,4003 @@
+{
+  "counts": {
+    "byPage": [
+      {
+        "fields": 7,
+        "pageIndex": 0,
+        "widgets": 7
+      },
+      {
+        "fields": 20,
+        "pageIndex": 1,
+        "widgets": 20
+      },
+      {
+        "fields": 6,
+        "pageIndex": 2,
+        "widgets": 6
+      }
+    ],
+    "excluded": {
+      "calculation-helper": 0,
+      "hidden": 0,
+      "out-of-page": 0,
+      "pushbutton": 0,
+      "screen-only": 0,
+      "zero-size": 0
+    },
+    "labelAmbiguous": 1,
+    "labelAssigned": 33,
+    "labelRequired": 33,
+    "labelVerification": {
+      "ambiguous": 1,
+      "none": 0,
+      "text-confirmed": 32
+    },
+    "paperFieldCount": 33,
+    "types": {
+      "checkbox": 3,
+      "text": 30
+    },
+    "verification": {
+      "unverified": 0,
+      "vector-only": 0,
+      "widget-rect+text-confirmed": 3,
+      "widget-rect+vector-confirmed": 30
+    },
+    "widgetCount": 33
+  },
+  "excludedWidgets": [],
+  "fields": [
+    {
+      "fieldName": "txtfPersonVorname",
+      "group": "txtfPersonVorname",
+      "id": "p01-text-001",
+      "label": "1 Vorname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 377.57
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 377.57
+              },
+              "text": "1 Vorname"
+            }
+          ],
+          "text": "1 Vorname"
+        },
+        {
+          "distancePt": 14.88,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.37,
+            "widthPt": 335.7,
+            "xPt": 57.0,
+            "yPt": 357.75
+          },
+          "relation": "group-header",
+          "score": 0.48,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.37,
+                "widthPt": 335.7,
+                "xPt": 57.0,
+                "yPt": 357.75
+              },
+              "text": "A. Persönliche Daten der antragstellenden Person"
+            }
+          ],
+          "text": "A. Persönliche Daten der antragstellenden Person"
+        },
+        {
+          "distancePt": 180.94,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 21.29,
+            "widthPt": 456.31,
+            "xPt": 57.0,
+            "yPt": 184.78
+          },
+          "relation": "group-header",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 456.31,
+                "xPt": 57.0,
+                "yPt": 184.78
+              },
+              "text": "Erklärung zur Entbindung von der ärztlichen Schweigepflicht (sogenannte „Schweigepflichtentbindungserklärung“)"
+            },
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 181.8,
+                "xPt": 57.0,
+                "yPt": 196.78
+              },
+              "text": "ergänzend zum Unfallfragebogen (Anlage UF)"
+            }
+          ],
+          "text": "Erklärung zur Entbindung von der ärztlichen Schweigepflicht (sogenannte „Schweigepflichtentbindungserklärung“)\nergänzend zum Unfallfragebogen (Anlage UF)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 387.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfPersonVorname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "361 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 387.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfPersonNachname",
+      "group": "txtfPersonNachname",
+      "id": "p01-text-002",
+      "label": "2 Nachname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 377.25
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 377.25
+              },
+              "text": "2 Nachname"
+            }
+          ],
+          "text": "2 Nachname"
+        },
+        {
+          "distancePt": 218.53,
+          "lineIndex": 3,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 35.06,
+            "widthPt": 56.59,
+            "xPt": 495.45,
+            "yPt": 133.41
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 35.06,
+                "widthPt": 56.59,
+                "xPt": 495.45,
+                "yPt": 133.41
+              },
+              "text": "SE"
+            }
+          ],
+          "text": "SE"
+        },
+        {
+          "distancePt": 7.78,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 218.48,
+            "xPt": 309.0,
+            "yPt": 412.78
+          },
+          "relation": "below",
+          "score": 0.23,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 218.48,
+                "xPt": 309.0,
+                "yPt": 412.78
+              },
+              "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+            }
+          ],
+          "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 387.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfPersonNachname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "359 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 387.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "datePersonGebDatum",
+      "group": "datePersonGebDatum",
+      "id": "p01-text-003",
+      "label": "3 Geburtsdatum (TT.MM.JJJJ)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.3,
+            "xPt": 57.0,
+            "yPt": 412.78
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.3,
+                "xPt": 57.0,
+                "yPt": 412.78
+              },
+              "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+        },
+        {
+          "distancePt": 38.91,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 377.57
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 377.57
+              },
+              "text": "1 Vorname"
+            }
+          ],
+          "text": "1 Vorname"
+        },
+        {
+          "distancePt": 50.88,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.37,
+            "widthPt": 335.7,
+            "xPt": 57.0,
+            "yPt": 357.75
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.37,
+                "widthPt": 335.7,
+                "xPt": 57.0,
+                "yPt": 357.75
+              },
+              "text": "A. Persönliche Daten der antragstellenden Person"
+            }
+          ],
+          "text": "A. Persönliche Daten der antragstellenden Person"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 423.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "datePersonGebDatum",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "357 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 423.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfBGNr",
+      "group": "txtfBGNr",
+      "id": "p01-text-004",
+      "label": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 218.48,
+            "xPt": 309.0,
+            "yPt": 412.78
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 218.48,
+                "xPt": 309.0,
+                "yPt": 412.78
+              },
+              "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+            }
+          ],
+          "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+        },
+        {
+          "distancePt": 38.91,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 377.25
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 377.25
+              },
+              "text": "2 Nachname"
+            }
+          ],
+          "text": "2 Nachname"
+        },
+        {
+          "distancePt": 254.53,
+          "lineIndex": 3,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 35.06,
+            "widthPt": 56.59,
+            "xPt": 495.45,
+            "yPt": 133.41
+          },
+          "relation": "group-header",
+          "score": 0.24,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 35.06,
+                "widthPt": 56.59,
+                "xPt": 495.45,
+                "yPt": 133.41
+              },
+              "text": "SE"
+            }
+          ],
+          "text": "SE"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 423.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfBGNr",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "355 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 423.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfBGVorname",
+      "group": "txtfBGVorname",
+      "id": "p01-text-005",
+      "label": "5 Vorname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.49,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 476.6
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.49,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 476.6
+              },
+              "text": "5 Vorname"
+            }
+          ],
+          "text": "5 Vorname"
+        },
+        {
+          "distancePt": 14.88,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.37,
+            "widthPt": 313.25,
+            "xPt": 57.0,
+            "yPt": 456.75
+          },
+          "relation": "group-header",
+          "score": 0.48,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.37,
+                "widthPt": 313.25,
+                "xPt": 57.0,
+                "yPt": 456.75
+              },
+              "text": "B. Persönliche Daten der geschädigten Person"
+            }
+          ],
+          "text": "B. Persönliche Daten der geschädigten Person"
+        },
+        {
+          "distancePt": 63.93,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.3,
+            "xPt": 57.0,
+            "yPt": 412.78
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.3,
+                "xPt": 57.0,
+                "yPt": 412.78
+              },
+              "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 486.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfBGVorname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "353 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 486.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfBGNachname",
+      "group": "txtfBGNachname",
+      "id": "p01-text-006",
+      "label": "6 Nachname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 476.25
+          },
+          "relation": "above",
+          "score": 0.92,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 476.25
+              },
+              "text": "6 Nachname"
+            }
+          ],
+          "text": "6 Nachname"
+        },
+        {
+          "distancePt": 63.93,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 218.48,
+            "xPt": 309.0,
+            "yPt": 412.78
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 218.48,
+                "xPt": 309.0,
+                "yPt": 412.78
+              },
+              "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+            }
+          ],
+          "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+        },
+        {
+          "distancePt": 101.91,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 377.25
+          },
+          "relation": "group-header",
+          "score": 0.36,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 377.25
+              },
+              "text": "2 Nachname"
+            }
+          ],
+          "text": "2 Nachname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 486.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfBGNachname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "351 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 486.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "dateBGGebDatum",
+      "group": "dateBGGebDatum",
+      "id": "p01-text-007",
+      "label": "7 Geburtsdatum (TT.MM.JJJJ)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.3,
+            "xPt": 57.0,
+            "yPt": 511.78
+          },
+          "relation": "above",
+          "score": 0.97,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.3,
+                "xPt": 57.0,
+                "yPt": 511.78
+              },
+              "text": "7 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "7 Geburtsdatum (TT.MM.JJJJ)"
+        },
+        {
+          "distancePt": 99.93,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.3,
+            "xPt": 57.0,
+            "yPt": 412.78
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.3,
+                "xPt": 57.0,
+                "yPt": 412.78
+              },
+              "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+        },
+        {
+          "distancePt": 137.91,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 377.57
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 377.57
+              },
+              "text": "1 Vorname"
+            }
+          ],
+          "text": "1 Vorname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 522.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateBGGebDatum",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "349 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 522.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfArztName",
+      "group": "txtfArztName",
+      "id": "p02-text-001",
+      "label": "8 Name der ersten Ärztin/des ersten Arztes oder des ersten Krankenhauses oder der ersten Klinik",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.45,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.41,
+            "widthPt": 390.72,
+            "xPt": 57.0,
+            "yPt": 214.14
+          },
+          "relation": "group-header",
+          "score": 0.65,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.41,
+                "widthPt": 390.72,
+                "xPt": 57.0,
+                "yPt": 214.14
+              },
+              "text": "8 Name der ersten Ärztin/des ersten Arztes oder des ersten Krankenhauses oder der ersten Klinik"
+            }
+          ],
+          "text": "8 Name der ersten Ärztin/des ersten Arztes oder des ersten Krankenhauses oder der ersten Klinik"
+        },
+        {
+          "distancePt": 64.12,
+          "lineIndex": 7,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 467.99,
+            "xPt": 57.0,
+            "yPt": 152.16
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 467.99,
+                "xPt": 57.0,
+                "yPt": 152.16
+              },
+              "text": "Sie gilt nur so lange, wie sie für die Durchsetzung von Schadensersatzansprüchen erforderlich ist. Mit Abschluss des"
+            }
+          ],
+          "text": "Sie gilt nur so lange, wie sie für die Durchsetzung von Schadensersatzansprüchen erforderlich ist. Mit Abschluss des"
+        },
+        {
+          "distancePt": 22.12,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 21.74,
+            "widthPt": 488.13,
+            "xPt": 57.0,
+            "yPt": 181.14
+          },
+          "relation": "group-header",
+          "score": 0.41,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.74,
+                "widthPt": 488.13,
+                "xPt": 57.0,
+                "yPt": 181.14
+              },
+              "text": "Mir ist bekannt, dass im Falle einer nicht erteilten Schweigepflichtentbindung Untersuchungen durch den Ärztlichen Dienst"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 192.56,
+                "xPt": 57.0,
+                "yPt": 194.16
+              },
+              "text": "der Bundesagentur für Arbeit erforderlich wären."
+            }
+          ],
+          "text": "Mir ist bekannt, dass im Falle einer nicht erteilten Schweigepflichtentbindung Untersuchungen durch den Ärztlichen Dienst\nder Bundesagentur für Arbeit erforderlich wären."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 495.0,
+        "xPt": 57.0,
+        "yPt": 225.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfArztName",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "292 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 494.0,
+          "xPt": 57.5,
+          "yPt": 225.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfArztStr",
+      "group": "txtfArztStr",
+      "id": "p02-text-002",
+      "label": "9 Straße",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.92,
+            "widthPt": 36.3,
+            "xPt": 57.0,
+            "yPt": 251.17
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.92,
+                "widthPt": 36.3,
+                "xPt": 57.0,
+                "yPt": 251.17
+              },
+              "text": "9 Straße"
+            }
+          ],
+          "text": "9 Straße"
+        },
+        {
+          "distancePt": 38.45,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.41,
+            "widthPt": 390.72,
+            "xPt": 57.0,
+            "yPt": 214.14
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.41,
+                "widthPt": 390.72,
+                "xPt": 57.0,
+                "yPt": 214.14
+              },
+              "text": "8 Name der ersten Ärztin/des ersten Arztes oder des ersten Krankenhauses oder der ersten Klinik"
+            }
+          ],
+          "text": "8 Name der ersten Ärztin/des ersten Arztes oder des ersten Krankenhauses oder der ersten Klinik"
+        },
+        {
+          "distancePt": 58.12,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 21.74,
+            "widthPt": 488.13,
+            "xPt": 57.0,
+            "yPt": 181.14
+          },
+          "relation": "group-header",
+          "score": 0.25,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.74,
+                "widthPt": 488.13,
+                "xPt": 57.0,
+                "yPt": 181.14
+              },
+              "text": "Mir ist bekannt, dass im Falle einer nicht erteilten Schweigepflichtentbindung Untersuchungen durch den Ärztlichen Dienst"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 192.56,
+                "xPt": 57.0,
+                "yPt": 194.16
+              },
+              "text": "der Bundesagentur für Arbeit erforderlich wären."
+            }
+          ],
+          "text": "Mir ist bekannt, dass im Falle einer nicht erteilten Schweigepflichtentbindung Untersuchungen durch den Ärztlichen Dienst\nder Bundesagentur für Arbeit erforderlich wären."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 159.0,
+        "xPt": 57.0,
+        "yPt": 261.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfArztStr",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "290 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 158.0,
+          "xPt": 57.5,
+          "yPt": 261.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfArztHausNr",
+      "group": "txtfArztHausNr",
+      "id": "p02-text-003",
+      "label": "10 Hausnummer",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 69.62,
+            "xPt": 225.0,
+            "yPt": 251.51
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 69.62,
+                "xPt": 225.0,
+                "yPt": 251.51
+              },
+              "text": "10 Hausnummer"
+            }
+          ],
+          "text": "10 Hausnummer"
+        },
+        {
+          "distancePt": 38.45,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.41,
+            "widthPt": 390.72,
+            "xPt": 57.0,
+            "yPt": 214.14
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.41,
+                "widthPt": 390.72,
+                "xPt": 57.0,
+                "yPt": 214.14
+              },
+              "text": "8 Name der ersten Ärztin/des ersten Arztes oder des ersten Krankenhauses oder der ersten Klinik"
+            }
+          ],
+          "text": "8 Name der ersten Ärztin/des ersten Arztes oder des ersten Krankenhauses oder der ersten Klinik"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 225.0,
+        "yPt": 261.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfArztHausNr",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "288 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 225.5,
+          "yPt": 261.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfArztPlz",
+      "group": "txtfArztPlz",
+      "id": "p02-text-004",
+      "label": "11 Postleitzahl",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 62.1,
+            "xPt": 309.0,
+            "yPt": 251.25
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 62.1,
+                "xPt": 309.0,
+                "yPt": 251.25
+              },
+              "text": "11 Postleitzahl"
+            }
+          ],
+          "text": "11 Postleitzahl"
+        },
+        {
+          "distancePt": 38.45,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.41,
+            "widthPt": 390.72,
+            "xPt": 57.0,
+            "yPt": 214.14
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.41,
+                "widthPt": 390.72,
+                "xPt": 57.0,
+                "yPt": 214.14
+              },
+              "text": "8 Name der ersten Ärztin/des ersten Arztes oder des ersten Krankenhauses oder der ersten Klinik"
+            }
+          ],
+          "text": "8 Name der ersten Ärztin/des ersten Arztes oder des ersten Krankenhauses oder der ersten Klinik"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 309.0,
+        "yPt": 261.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfArztPlz",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "286 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 309.5,
+          "yPt": 261.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfArztOrt",
+      "group": "txtfArztOrt",
+      "id": "p02-text-005",
+      "label": "12 Ort",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 27.58,
+            "xPt": 393.0,
+            "yPt": 251.51
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 27.58,
+                "xPt": 393.0,
+                "yPt": 251.51
+              },
+              "text": "12 Ort"
+            }
+          ],
+          "text": "12 Ort"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 159.0,
+        "xPt": 393.0,
+        "yPt": 261.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfArztOrt",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "284 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 158.0,
+          "xPt": 393.5,
+          "yPt": 261.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfArzt2Name",
+      "group": "txtfArzt2Name",
+      "id": "p02-text-006",
+      "label": "13 Name der zweiten Ärztin/des zweiten Arztes oder des zweiten Krankenhauses oder der zweiten Klinik",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.45,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.41,
+            "widthPt": 418.66,
+            "xPt": 57.0,
+            "yPt": 292.14
+          },
+          "relation": "group-header",
+          "score": 0.65,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.41,
+                "widthPt": 418.66,
+                "xPt": 57.0,
+                "yPt": 292.14
+              },
+              "text": "13 Name der zweiten Ärztin/des zweiten Arztes oder des zweiten Krankenhauses oder der zweiten Klinik"
+            }
+          ],
+          "text": "13 Name der zweiten Ärztin/des zweiten Arztes oder des zweiten Krankenhauses oder der zweiten Klinik"
+        },
+        {
+          "distancePt": 80.45,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.41,
+            "widthPt": 390.72,
+            "xPt": 57.0,
+            "yPt": 214.14
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.41,
+                "widthPt": 390.72,
+                "xPt": 57.0,
+                "yPt": 214.14
+              },
+              "text": "8 Name der ersten Ärztin/des ersten Arztes oder des ersten Krankenhauses oder der ersten Klinik"
+            }
+          ],
+          "text": "8 Name der ersten Ärztin/des ersten Arztes oder des ersten Krankenhauses oder der ersten Klinik"
+        },
+        {
+          "distancePt": 100.12,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 21.74,
+            "widthPt": 488.13,
+            "xPt": 57.0,
+            "yPt": 181.14
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.74,
+                "widthPt": 488.13,
+                "xPt": 57.0,
+                "yPt": 181.14
+              },
+              "text": "Mir ist bekannt, dass im Falle einer nicht erteilten Schweigepflichtentbindung Untersuchungen durch den Ärztlichen Dienst"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 192.56,
+                "xPt": 57.0,
+                "yPt": 194.16
+              },
+              "text": "der Bundesagentur für Arbeit erforderlich wären."
+            }
+          ],
+          "text": "Mir ist bekannt, dass im Falle einer nicht erteilten Schweigepflichtentbindung Untersuchungen durch den Ärztlichen Dienst\nder Bundesagentur für Arbeit erforderlich wären."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 495.0,
+        "xPt": 57.0,
+        "yPt": 303.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfArzt2Name",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "282 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 494.0,
+          "xPt": 57.5,
+          "yPt": 303.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfArzt2Str",
+      "group": "txtfArzt2Str",
+      "id": "p02-text-007",
+      "label": "14 Straße",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.92,
+            "widthPt": 41.36,
+            "xPt": 57.0,
+            "yPt": 329.17
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.92,
+                "widthPt": 41.36,
+                "xPt": 57.0,
+                "yPt": 329.17
+              },
+              "text": "14 Straße"
+            }
+          ],
+          "text": "14 Straße"
+        },
+        {
+          "distancePt": 80.91,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.92,
+            "widthPt": 36.3,
+            "xPt": 57.0,
+            "yPt": 251.17
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.92,
+                "widthPt": 36.3,
+                "xPt": 57.0,
+                "yPt": 251.17
+              },
+              "text": "9 Straße"
+            }
+          ],
+          "text": "9 Straße"
+        },
+        {
+          "distancePt": 38.45,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.41,
+            "widthPt": 418.66,
+            "xPt": 57.0,
+            "yPt": 292.14
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.41,
+                "widthPt": 418.66,
+                "xPt": 57.0,
+                "yPt": 292.14
+              },
+              "text": "13 Name der zweiten Ärztin/des zweiten Arztes oder des zweiten Krankenhauses oder der zweiten Klinik"
+            }
+          ],
+          "text": "13 Name der zweiten Ärztin/des zweiten Arztes oder des zweiten Krankenhauses oder der zweiten Klinik"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 159.0,
+        "xPt": 57.0,
+        "yPt": 339.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfArzt2Str",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "280 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 158.0,
+          "xPt": 57.5,
+          "yPt": 339.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfArzt2HausNr",
+      "group": "txtfArzt2HausNr",
+      "id": "p02-text-008",
+      "label": "15 Hausnummer",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 69.62,
+            "xPt": 225.0,
+            "yPt": 329.57
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 69.62,
+                "xPt": 225.0,
+                "yPt": 329.57
+              },
+              "text": "15 Hausnummer"
+            }
+          ],
+          "text": "15 Hausnummer"
+        },
+        {
+          "distancePt": 80.91,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 69.62,
+            "xPt": 225.0,
+            "yPt": 251.51
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 69.62,
+                "xPt": 225.0,
+                "yPt": 251.51
+              },
+              "text": "10 Hausnummer"
+            }
+          ],
+          "text": "10 Hausnummer"
+        },
+        {
+          "distancePt": 38.45,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.41,
+            "widthPt": 418.66,
+            "xPt": 57.0,
+            "yPt": 292.14
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.41,
+                "widthPt": 418.66,
+                "xPt": 57.0,
+                "yPt": 292.14
+              },
+              "text": "13 Name der zweiten Ärztin/des zweiten Arztes oder des zweiten Krankenhauses oder der zweiten Klinik"
+            }
+          ],
+          "text": "13 Name der zweiten Ärztin/des zweiten Arztes oder des zweiten Krankenhauses oder der zweiten Klinik"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 225.0,
+        "yPt": 339.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfArzt2HausNr",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "278 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 225.5,
+          "yPt": 339.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfArzt2Plz",
+      "group": "txtfArzt2Plz",
+      "id": "p02-text-009",
+      "label": "16 Postleitzahl",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 62.1,
+            "xPt": 309.0,
+            "yPt": 329.25
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 62.1,
+                "xPt": 309.0,
+                "yPt": 329.25
+              },
+              "text": "16 Postleitzahl"
+            }
+          ],
+          "text": "16 Postleitzahl"
+        },
+        {
+          "distancePt": 80.91,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 62.1,
+            "xPt": 309.0,
+            "yPt": 251.25
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 62.1,
+                "xPt": 309.0,
+                "yPt": 251.25
+              },
+              "text": "11 Postleitzahl"
+            }
+          ],
+          "text": "11 Postleitzahl"
+        },
+        {
+          "distancePt": 38.45,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.41,
+            "widthPt": 418.66,
+            "xPt": 57.0,
+            "yPt": 292.14
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.41,
+                "widthPt": 418.66,
+                "xPt": 57.0,
+                "yPt": 292.14
+              },
+              "text": "13 Name der zweiten Ärztin/des zweiten Arztes oder des zweiten Krankenhauses oder der zweiten Klinik"
+            }
+          ],
+          "text": "13 Name der zweiten Ärztin/des zweiten Arztes oder des zweiten Krankenhauses oder der zweiten Klinik"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 309.0,
+        "yPt": 339.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfArzt2Plz",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "276 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 309.5,
+          "yPt": 339.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfArzt2Ort",
+      "group": "txtfArzt2Ort",
+      "id": "p02-text-010",
+      "label": "17 Ort",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 27.58,
+            "xPt": 393.0,
+            "yPt": 329.51
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 27.58,
+                "xPt": 393.0,
+                "yPt": 329.51
+              },
+              "text": "17 Ort"
+            }
+          ],
+          "text": "17 Ort"
+        },
+        {
+          "distancePt": 80.91,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 27.58,
+            "xPt": 393.0,
+            "yPt": 251.51
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 27.58,
+                "xPt": 393.0,
+                "yPt": 251.51
+              },
+              "text": "12 Ort"
+            }
+          ],
+          "text": "12 Ort"
+        },
+        {
+          "distancePt": 38.45,
+          "lineIndex": 16,
+          "overlap": 0.52,
+          "rect": {
+            "heightPt": 8.41,
+            "widthPt": 418.66,
+            "xPt": 57.0,
+            "yPt": 292.14
+          },
+          "relation": "group-header",
+          "score": 0.17,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.41,
+                "widthPt": 418.66,
+                "xPt": 57.0,
+                "yPt": 292.14
+              },
+              "text": "13 Name der zweiten Ärztin/des zweiten Arztes oder des zweiten Krankenhauses oder der zweiten Klinik"
+            }
+          ],
+          "text": "13 Name der zweiten Ärztin/des zweiten Arztes oder des zweiten Krankenhauses oder der zweiten Klinik"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 159.0,
+        "xPt": 393.0,
+        "yPt": 339.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfArzt2Ort",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "274 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 158.0,
+          "xPt": 393.5,
+          "yPt": 339.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfArzt3Name",
+      "group": "txtfArzt3Name",
+      "id": "p02-text-011",
+      "label": "18 Name der dritten Ärztin/des dritten Arztes oder des dritten Krankenhauses oder der dritten Klinik",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.45,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.41,
+            "widthPt": 398.94,
+            "xPt": 57.0,
+            "yPt": 370.14
+          },
+          "relation": "group-header",
+          "score": 0.65,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.41,
+                "widthPt": 398.94,
+                "xPt": 57.0,
+                "yPt": 370.14
+              },
+              "text": "18 Name der dritten Ärztin/des dritten Arztes oder des dritten Krankenhauses oder der dritten Klinik"
+            }
+          ],
+          "text": "18 Name der dritten Ärztin/des dritten Arztes oder des dritten Krankenhauses oder der dritten Klinik"
+        },
+        {
+          "distancePt": 80.45,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.41,
+            "widthPt": 418.66,
+            "xPt": 57.0,
+            "yPt": 292.14
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.41,
+                "widthPt": 418.66,
+                "xPt": 57.0,
+                "yPt": 292.14
+              },
+              "text": "13 Name der zweiten Ärztin/des zweiten Arztes oder des zweiten Krankenhauses oder der zweiten Klinik"
+            }
+          ],
+          "text": "13 Name der zweiten Ärztin/des zweiten Arztes oder des zweiten Krankenhauses oder der zweiten Klinik"
+        },
+        {
+          "distancePt": 122.91,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 69.62,
+            "xPt": 225.0,
+            "yPt": 251.51
+          },
+          "relation": "group-header",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 69.62,
+                "xPt": 225.0,
+                "yPt": 251.51
+              },
+              "text": "10 Hausnummer"
+            }
+          ],
+          "text": "10 Hausnummer"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 495.0,
+        "xPt": 57.0,
+        "yPt": 381.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfArzt3Name",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "272 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 494.0,
+          "xPt": 57.5,
+          "yPt": 381.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfArzt3Str",
+      "group": "txtfArzt3Str",
+      "id": "p02-text-012",
+      "label": "19 Straße",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.92,
+            "widthPt": 41.36,
+            "xPt": 57.0,
+            "yPt": 407.17
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.92,
+                "widthPt": 41.36,
+                "xPt": 57.0,
+                "yPt": 407.17
+              },
+              "text": "19 Straße"
+            }
+          ],
+          "text": "19 Straße"
+        },
+        {
+          "distancePt": 80.91,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.92,
+            "widthPt": 41.36,
+            "xPt": 57.0,
+            "yPt": 329.17
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.92,
+                "widthPt": 41.36,
+                "xPt": 57.0,
+                "yPt": 329.17
+              },
+              "text": "14 Straße"
+            }
+          ],
+          "text": "14 Straße"
+        },
+        {
+          "distancePt": 38.45,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.41,
+            "widthPt": 398.94,
+            "xPt": 57.0,
+            "yPt": 370.14
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.41,
+                "widthPt": 398.94,
+                "xPt": 57.0,
+                "yPt": 370.14
+              },
+              "text": "18 Name der dritten Ärztin/des dritten Arztes oder des dritten Krankenhauses oder der dritten Klinik"
+            }
+          ],
+          "text": "18 Name der dritten Ärztin/des dritten Arztes oder des dritten Krankenhauses oder der dritten Klinik"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 159.0,
+        "xPt": 57.0,
+        "yPt": 417.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfArzt3Str",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "270 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 158.0,
+          "xPt": 57.5,
+          "yPt": 417.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfArzt3HausNr",
+      "group": "txtfArzt3HausNr",
+      "id": "p02-text-013",
+      "label": "20 Hausnummer",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 23,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 69.62,
+            "xPt": 225.0,
+            "yPt": 407.51
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 69.62,
+                "xPt": 225.0,
+                "yPt": 407.51
+              },
+              "text": "20 Hausnummer"
+            }
+          ],
+          "text": "20 Hausnummer"
+        },
+        {
+          "distancePt": 80.91,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 69.62,
+            "xPt": 225.0,
+            "yPt": 329.57
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 69.62,
+                "xPt": 225.0,
+                "yPt": 329.57
+              },
+              "text": "15 Hausnummer"
+            }
+          ],
+          "text": "15 Hausnummer"
+        },
+        {
+          "distancePt": 38.45,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.41,
+            "widthPt": 398.94,
+            "xPt": 57.0,
+            "yPt": 370.14
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.41,
+                "widthPt": 398.94,
+                "xPt": 57.0,
+                "yPt": 370.14
+              },
+              "text": "18 Name der dritten Ärztin/des dritten Arztes oder des dritten Krankenhauses oder der dritten Klinik"
+            }
+          ],
+          "text": "18 Name der dritten Ärztin/des dritten Arztes oder des dritten Krankenhauses oder der dritten Klinik"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 225.0,
+        "yPt": 417.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfArzt3HausNr",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "268 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 225.5,
+          "yPt": 417.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfArzt3Plz",
+      "group": "txtfArzt3Plz",
+      "id": "p02-text-014",
+      "label": "21 Postleitzahl",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 24,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 62.1,
+            "xPt": 309.0,
+            "yPt": 407.25
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 62.1,
+                "xPt": 309.0,
+                "yPt": 407.25
+              },
+              "text": "21 Postleitzahl"
+            }
+          ],
+          "text": "21 Postleitzahl"
+        },
+        {
+          "distancePt": 80.91,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 62.1,
+            "xPt": 309.0,
+            "yPt": 329.25
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 62.1,
+                "xPt": 309.0,
+                "yPt": 329.25
+              },
+              "text": "16 Postleitzahl"
+            }
+          ],
+          "text": "16 Postleitzahl"
+        },
+        {
+          "distancePt": 38.45,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.41,
+            "widthPt": 398.94,
+            "xPt": 57.0,
+            "yPt": 370.14
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.41,
+                "widthPt": 398.94,
+                "xPt": 57.0,
+                "yPt": 370.14
+              },
+              "text": "18 Name der dritten Ärztin/des dritten Arztes oder des dritten Krankenhauses oder der dritten Klinik"
+            }
+          ],
+          "text": "18 Name der dritten Ärztin/des dritten Arztes oder des dritten Krankenhauses oder der dritten Klinik"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 309.0,
+        "yPt": 417.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfArzt3Plz",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "266 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 309.5,
+          "yPt": 417.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfArzt3Ort",
+      "group": "txtfArzt3Ort",
+      "id": "p02-text-015",
+      "label": "22 Ort",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 25,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 27.58,
+            "xPt": 393.0,
+            "yPt": 407.51
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 27.58,
+                "xPt": 393.0,
+                "yPt": 407.51
+              },
+              "text": "22 Ort"
+            }
+          ],
+          "text": "22 Ort"
+        },
+        {
+          "distancePt": 80.91,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 27.58,
+            "xPt": 393.0,
+            "yPt": 329.51
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 27.58,
+                "xPt": 393.0,
+                "yPt": 329.51
+              },
+              "text": "17 Ort"
+            }
+          ],
+          "text": "17 Ort"
+        },
+        {
+          "distancePt": 158.91,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 27.58,
+            "xPt": 393.0,
+            "yPt": 251.51
+          },
+          "relation": "group-header",
+          "score": 0.31,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 27.58,
+                "xPt": 393.0,
+                "yPt": 251.51
+              },
+              "text": "12 Ort"
+            }
+          ],
+          "text": "12 Ort"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 159.0,
+        "xPt": 393.0,
+        "yPt": 417.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfArzt3Ort",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "264 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 158.0,
+          "xPt": 393.5,
+          "yPt": 417.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfGegnerName",
+      "group": "txtfGegnerName",
+      "id": "p02-text-016",
+      "label": "23 Name der gegnerischen Versicherung",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.12,
+          "lineIndex": 35,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 165.33,
+            "xPt": 57.0,
+            "yPt": 593.25
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 165.33,
+                "xPt": 57.0,
+                "yPt": 593.25
+              },
+              "text": "23 Name der gegnerischen Versicherung"
+            }
+          ],
+          "text": "23 Name der gegnerischen Versicherung"
+        },
+        {
+          "distancePt": 34.12,
+          "lineIndex": 33,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.74,
+            "widthPt": 475.67,
+            "xPt": 57.0,
+            "yPt": 559.14
+          },
+          "relation": "above",
+          "score": 0.48,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.74,
+                "widthPt": 475.67,
+                "xPt": 57.0,
+                "yPt": 559.14
+              },
+              "text": "Mir ist bekannt, dass im Falle einer nicht erteilten Einverständniserklärung Untersuchungen durch den Ärztlichen Dienst"
+            }
+          ],
+          "text": "Mir ist bekannt, dass im Falle einer nicht erteilten Einverständniserklärung Untersuchungen durch den Ärztlichen Dienst"
+        },
+        {
+          "distancePt": 64.12,
+          "lineIndex": 31,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 20.72,
+            "widthPt": 480.19,
+            "xPt": 57.0,
+            "yPt": 518.16
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.76,
+                "widthPt": 480.19,
+                "xPt": 57.0,
+                "yPt": 518.16
+              },
+              "text": "Diese Einverständniserklärung ist freiwillig und kann jederzeit mit Wirkung für die Zukunft widerrufen werden. Sie gilt nur"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 467.39,
+                "xPt": 57.0,
+                "yPt": 530.16
+              },
+              "text": "so lange, wie sie für die Durchsetzung von Schadensersatzansprüchen erforderlich ist. Mit Abschluss des Verfahrens"
+            }
+          ],
+          "text": "Diese Einverständniserklärung ist freiwillig und kann jederzeit mit Wirkung für die Zukunft widerrufen werden. Sie gilt nur\nso lange, wie sie für die Durchsetzung von Schadensersatzansprüchen erforderlich ist. Mit Abschluss des Verfahrens"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 495.0,
+        "xPt": 57.0,
+        "yPt": 603.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfGegnerName",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "262 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 494.0,
+          "xPt": 57.5,
+          "yPt": 603.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfGegnerStr",
+      "group": "txtfGegnerStr",
+      "id": "p02-text-017",
+      "label": "24 Straße",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 36,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.92,
+            "widthPt": 41.36,
+            "xPt": 57.0,
+            "yPt": 629.17
+          },
+          "relation": "above",
+          "score": 0.92,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.92,
+                "widthPt": 41.36,
+                "xPt": 57.0,
+                "yPt": 629.17
+              },
+              "text": "24 Straße"
+            }
+          ],
+          "text": "24 Straße"
+        },
+        {
+          "distancePt": 37.12,
+          "lineIndex": 35,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 165.33,
+            "xPt": 57.0,
+            "yPt": 593.25
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 165.33,
+                "xPt": 57.0,
+                "yPt": 593.25
+              },
+              "text": "23 Name der gegnerischen Versicherung"
+            }
+          ],
+          "text": "23 Name der gegnerischen Versicherung"
+        },
+        {
+          "distancePt": 224.91,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.92,
+            "widthPt": 41.36,
+            "xPt": 57.0,
+            "yPt": 407.17
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.92,
+                "widthPt": 41.36,
+                "xPt": 57.0,
+                "yPt": 407.17
+              },
+              "text": "19 Straße"
+            }
+          ],
+          "text": "19 Straße"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 159.0,
+        "xPt": 57.0,
+        "yPt": 639.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfGegnerStr",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "260 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 158.0,
+          "xPt": 57.5,
+          "yPt": 639.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfGegnerHausNr",
+      "group": "txtfGegnerHausNr",
+      "id": "p02-text-018",
+      "label": "25 Hausnummer",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 37,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 69.62,
+            "xPt": 225.0,
+            "yPt": 629.51
+          },
+          "relation": "above",
+          "score": 0.92,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 69.62,
+                "xPt": 225.0,
+                "yPt": 629.51
+              },
+              "text": "25 Hausnummer"
+            }
+          ],
+          "text": "25 Hausnummer"
+        },
+        {
+          "distancePt": 224.91,
+          "lineIndex": 23,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 69.62,
+            "xPt": 225.0,
+            "yPt": 407.51
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 69.62,
+                "xPt": 225.0,
+                "yPt": 407.51
+              },
+              "text": "20 Hausnummer"
+            }
+          ],
+          "text": "20 Hausnummer"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 225.0,
+        "yPt": 639.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfGegnerHausNr",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "258 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 225.5,
+          "yPt": 639.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfGegnerPlz",
+      "group": "txtfGegnerPlz",
+      "id": "p02-text-019",
+      "label": "26 Postleitzahl",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 38,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 62.1,
+            "xPt": 309.0,
+            "yPt": 629.25
+          },
+          "relation": "above",
+          "score": 0.92,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 62.1,
+                "xPt": 309.0,
+                "yPt": 629.25
+              },
+              "text": "26 Postleitzahl"
+            }
+          ],
+          "text": "26 Postleitzahl"
+        },
+        {
+          "distancePt": 224.91,
+          "lineIndex": 24,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 62.1,
+            "xPt": 309.0,
+            "yPt": 407.25
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 62.1,
+                "xPt": 309.0,
+                "yPt": 407.25
+              },
+              "text": "21 Postleitzahl"
+            }
+          ],
+          "text": "21 Postleitzahl"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 309.0,
+        "yPt": 639.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfGegnerPlz",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "256 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 309.5,
+          "yPt": 639.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfGegnerOrt",
+      "group": "txtfGegnerOrt",
+      "id": "p02-text-020",
+      "label": "27 Ort",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 39,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 27.58,
+            "xPt": 393.0,
+            "yPt": 629.51
+          },
+          "relation": "above",
+          "score": 0.92,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 27.58,
+                "xPt": 393.0,
+                "yPt": 629.51
+              },
+              "text": "27 Ort"
+            }
+          ],
+          "text": "27 Ort"
+        },
+        {
+          "distancePt": 224.91,
+          "lineIndex": 25,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 27.58,
+            "xPt": 393.0,
+            "yPt": 407.51
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 27.58,
+                "xPt": 393.0,
+                "yPt": 407.51
+              },
+              "text": "22 Ort"
+            }
+          ],
+          "text": "22 Ort"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 159.0,
+        "xPt": 393.0,
+        "yPt": 639.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfGegnerOrt",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "254 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 158.0,
+          "xPt": 393.5,
+          "yPt": 639.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "chbxBGSchweigepflicht",
+      "group": "chbxBGSchweigepflicht",
+      "id": "p03-check-001",
+      "label": "Schweigepflichtentbindungserklärung für Ärztinnen/Ärzte, Krankenhäuser und Kliniken (Abschnitt C)",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.93,
+            "widthPt": 398.93,
+            "xPt": 75.0,
+            "yPt": 265.14
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.93,
+                "widthPt": 398.93,
+                "xPt": 75.0,
+                "yPt": 265.14
+              },
+              "text": "Schweigepflichtentbindungserklärung für Ärztinnen/Ärzte, Krankenhäuser und Kliniken (Abschnitt C)"
+            }
+          ],
+          "text": "Schweigepflichtentbindungserklärung für Ärztinnen/Ärzte, Krankenhäuser und Kliniken (Abschnitt C)"
+        },
+        {
+          "distancePt": 6.73,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 32.71,
+            "widthPt": 461.5,
+            "xPt": 57.0,
+            "yPt": 224.16
+          },
+          "relation": "group-header",
+          "score": 0.58,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 442.98,
+                "xPt": 57.0,
+                "yPt": 224.16
+              },
+              "text": "28 Bitte kreuzen Sie an, für welche Erklärung die geschädigte Person ihr Einverständnis gibt und lassen Sie die"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 461.5,
+                "xPt": 57.0,
+                "yPt": 236.15
+              },
+              "text": "geschädigte Person unterschreiben. Sofern Sie selbst die geschädigte Person sind oder Sie die geschädigte Person"
+            },
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 205.4,
+                "xPt": 57.0,
+                "yPt": 248.24
+              },
+              "text": "gesetzlich betreuen, unterschreiben Sie bitte selbst."
+            }
+          ],
+          "text": "28 Bitte kreuzen Sie an, für welche Erklärung die geschädigte Person ihr Einverständnis gibt und lassen Sie die\ngeschädigte Person unterschreiben. Sofern Sie selbst die geschädigte Person sind oder Sie die geschädigte Person\ngesetzlich betreuen, unterschreiben Sie bitte selbst."
+        },
+        {
+          "distancePt": 18.73,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 20.71,
+            "widthPt": 461.5,
+            "xPt": 57.0,
+            "yPt": 224.16
+          },
+          "relation": "group-header",
+          "score": 0.44,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 442.98,
+                "xPt": 57.0,
+                "yPt": 224.16
+              },
+              "text": "28 Bitte kreuzen Sie an, für welche Erklärung die geschädigte Person ihr Einverständnis gibt und lassen Sie die"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 461.5,
+                "xPt": 57.0,
+                "yPt": 236.15
+              },
+              "text": "geschädigte Person unterschreiben. Sofern Sie selbst die geschädigte Person sind oder Sie die geschädigte Person"
+            }
+          ],
+          "text": "28 Bitte kreuzen Sie an, für welche Erklärung die geschädigte Person ihr Einverständnis gibt und lassen Sie die\ngeschädigte Person unterschreiben. Sofern Sie selbst die geschädigte Person sind oder Sie die geschädigte Person"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 263.6
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "chbxBGSchweigepflicht",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "184 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "chbxBGEinsichtnahme",
+      "group": "chbxBGEinsichtnahme",
+      "id": "p03-check-002",
+      "label": "Einverständniserklärung zur Einsichtnahme der Gutachten bei der gegnerischen Versicherung (Abschnitt D)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 426.31,
+            "xPt": 75.0,
+            "yPt": 283.78
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 426.31,
+                "xPt": 75.0,
+                "yPt": 283.78
+              },
+              "text": "Einverständniserklärung zur Einsichtnahme der Gutachten bei der gegnerischen Versicherung (Abschnitt D)"
+            }
+          ],
+          "text": "Einverständniserklärung zur Einsichtnahme der Gutachten bei der gegnerischen Versicherung (Abschnitt D)"
+        },
+        {
+          "distancePt": 24.73,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 32.71,
+            "widthPt": 461.5,
+            "xPt": 57.0,
+            "yPt": 224.16
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 442.98,
+                "xPt": 57.0,
+                "yPt": 224.16
+              },
+              "text": "28 Bitte kreuzen Sie an, für welche Erklärung die geschädigte Person ihr Einverständnis gibt und lassen Sie die"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 461.5,
+                "xPt": 57.0,
+                "yPt": 236.15
+              },
+              "text": "geschädigte Person unterschreiben. Sofern Sie selbst die geschädigte Person sind oder Sie die geschädigte Person"
+            },
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 205.4,
+                "xPt": 57.0,
+                "yPt": 248.24
+              },
+              "text": "gesetzlich betreuen, unterschreiben Sie bitte selbst."
+            }
+          ],
+          "text": "28 Bitte kreuzen Sie an, für welche Erklärung die geschädigte Person ihr Einverständnis gibt und lassen Sie die\ngeschädigte Person unterschreiben. Sofern Sie selbst die geschädigte Person sind oder Sie die geschädigte Person\ngesetzlich betreuen, unterschreiben Sie bitte selbst."
+        },
+        {
+          "distancePt": 36.73,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 20.71,
+            "widthPt": 461.5,
+            "xPt": 57.0,
+            "yPt": 224.16
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 442.98,
+                "xPt": 57.0,
+                "yPt": 224.16
+              },
+              "text": "28 Bitte kreuzen Sie an, für welche Erklärung die geschädigte Person ihr Einverständnis gibt und lassen Sie die"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 461.5,
+                "xPt": 57.0,
+                "yPt": 236.15
+              },
+              "text": "geschädigte Person unterschreiben. Sofern Sie selbst die geschädigte Person sind oder Sie die geschädigte Person"
+            }
+          ],
+          "text": "28 Bitte kreuzen Sie an, für welche Erklärung die geschädigte Person ihr Einverständnis gibt und lassen Sie die\ngeschädigte Person unterschreiben. Sofern Sie selbst die geschädigte Person sind oder Sie die geschädigte Person"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 281.6
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "chbxBGEinsichtnahme",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "182 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "chbxBGUebersendung",
+      "group": "chbxBGUebersendung",
+      "id": "p03-check-003",
+      "label": "Einverständniserklärung zur Übersendung ärztlicher Gutachten an die gegnerische Versicherung (Abschnitt E)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.93,
+            "widthPt": 435.81,
+            "xPt": 75.0,
+            "yPt": 301.14
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.93,
+                "widthPt": 435.81,
+                "xPt": 75.0,
+                "yPt": 301.14
+              },
+              "text": "Einverständniserklärung zur Übersendung ärztlicher Gutachten an die gegnerische Versicherung (Abschnitt E)"
+            }
+          ],
+          "text": "Einverständniserklärung zur Übersendung ärztlicher Gutachten an die gegnerische Versicherung (Abschnitt E)"
+        },
+        {
+          "distancePt": 42.73,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 32.71,
+            "widthPt": 461.5,
+            "xPt": 57.0,
+            "yPt": 224.16
+          },
+          "relation": "group-header",
+          "score": 0.3,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 442.98,
+                "xPt": 57.0,
+                "yPt": 224.16
+              },
+              "text": "28 Bitte kreuzen Sie an, für welche Erklärung die geschädigte Person ihr Einverständnis gibt und lassen Sie die"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 461.5,
+                "xPt": 57.0,
+                "yPt": 236.15
+              },
+              "text": "geschädigte Person unterschreiben. Sofern Sie selbst die geschädigte Person sind oder Sie die geschädigte Person"
+            },
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 205.4,
+                "xPt": 57.0,
+                "yPt": 248.24
+              },
+              "text": "gesetzlich betreuen, unterschreiben Sie bitte selbst."
+            }
+          ],
+          "text": "28 Bitte kreuzen Sie an, für welche Erklärung die geschädigte Person ihr Einverständnis gibt und lassen Sie die\ngeschädigte Person unterschreiben. Sofern Sie selbst die geschädigte Person sind oder Sie die geschädigte Person\ngesetzlich betreuen, unterschreiben Sie bitte selbst."
+        },
+        {
+          "distancePt": 54.73,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 20.71,
+            "widthPt": 461.5,
+            "xPt": 57.0,
+            "yPt": 224.16
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 442.98,
+                "xPt": 57.0,
+                "yPt": 224.16
+              },
+              "text": "28 Bitte kreuzen Sie an, für welche Erklärung die geschädigte Person ihr Einverständnis gibt und lassen Sie die"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 461.5,
+                "xPt": 57.0,
+                "yPt": 236.15
+              },
+              "text": "geschädigte Person unterschreiben. Sofern Sie selbst die geschädigte Person sind oder Sie die geschädigte Person"
+            }
+          ],
+          "text": "28 Bitte kreuzen Sie an, für welche Erklärung die geschädigte Person ihr Einverständnis gibt und lassen Sie die\ngeschädigte Person unterschreiben. Sofern Sie selbst die geschädigte Person sind oder Sie die geschädigte Person"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 299.6
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "chbxBGUebersendung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "180 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "dateUnterschriftBG",
+      "group": "dateUnterschriftBG",
+      "id": "p03-text-001",
+      "label": "29 Datum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 41.77,
+            "xPt": 57.0,
+            "yPt": 329.51
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 41.77,
+                "xPt": 57.0,
+                "yPt": 329.51
+              },
+              "text": "29 Datum"
+            }
+          ],
+          "text": "29 Datum"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 57.0,
+        "yPt": 339.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateUnterschriftBG",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "178 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 57.5,
+          "yPt": 339.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "dateUnterschriftPerson",
+      "group": "dateUnterschriftPerson",
+      "id": "p03-text-002",
+      "label": "31 Datum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.92,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 41.77,
+            "xPt": 57.0,
+            "yPt": 494.51
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 41.77,
+                "xPt": 57.0,
+                "yPt": 494.51
+              },
+              "text": "31 Datum"
+            }
+          ],
+          "text": "31 Datum"
+        },
+        {
+          "distancePt": 31.13,
+          "lineIndex": 27,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.62,
+            "widthPt": 178.87,
+            "xPt": 57.0,
+            "yPt": 464.25
+          },
+          "relation": "above",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.62,
+                "widthPt": 178.87,
+                "xPt": 57.0,
+                "yPt": 464.25
+              },
+              "text": "Ich bestätige, dass die Angaben richtig sind."
+            }
+          ],
+          "text": "Ich bestätige, dass die Angaben richtig sind."
+        },
+        {
+          "distancePt": 49.13,
+          "lineIndex": 26,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 20.71,
+            "widthPt": 382.68,
+            "xPt": 57.0,
+            "yPt": 434.16
+          },
+          "relation": "above",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 382.68,
+                "xPt": 57.0,
+                "yPt": 434.16
+              },
+              "text": "Näheres zum Datenschutz finden Sie im Internet unter: www.arbeitsagentur.de/datenerhebung"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 341.14,
+                "xPt": 57.0,
+                "yPt": 446.15
+              },
+              "text": "Falls Sie hierzu Fragen haben, melden Sie sich bei dem für Sie zuständigen Jobcenter."
+            }
+          ],
+          "text": "Näheres zum Datenschutz finden Sie im Internet unter: www.arbeitsagentur.de/datenerhebung\nFalls Sie hierzu Fragen haben, melden Sie sich bei dem für Sie zuständigen Jobcenter."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 57.0,
+        "yPt": 504.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateUnterschriftPerson",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "176 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 57.5,
+          "yPt": 504.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "dateUnterschriftBetreuer",
+      "group": "dateUnterschriftBetreuer",
+      "id": "p03-text-003",
+      "label": "33 Datum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 31,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 41.77,
+            "xPt": 57.0,
+            "yPt": 551.51
+          },
+          "relation": "above",
+          "score": 0.92,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 41.77,
+                "xPt": 57.0,
+                "yPt": 551.51
+              },
+              "text": "33 Datum"
+            }
+          ],
+          "text": "33 Datum"
+        },
+        {
+          "distancePt": 224.91,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 41.77,
+            "xPt": 57.0,
+            "yPt": 329.51
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 41.77,
+                "xPt": 57.0,
+                "yPt": 329.51
+              },
+              "text": "29 Datum"
+            }
+          ],
+          "text": "29 Datum"
+        },
+        {
+          "distancePt": 59.92,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 41.77,
+            "xPt": 57.0,
+            "yPt": 494.51
+          },
+          "relation": "group-header",
+          "score": 0.24,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 41.77,
+                "xPt": 57.0,
+                "yPt": 494.51
+              },
+              "text": "31 Datum"
+            }
+          ],
+          "text": "31 Datum"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 2,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 57.0,
+        "yPt": 561.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateUnterschriftBetreuer",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "174 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 57.5,
+          "yPt": 561.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    }
+  ],
+  "form": {
+    "containsPersonalData": false,
+    "corpusVersion": "fex-de-0.1-pilot-2026-12-03",
+    "family": "buergergeld",
+    "holdoutSealed": false,
+    "id": "buergergeld-anlage-se",
+    "localPath": "buergergeld/buergergeld-anlage-se.pdf",
+    "manifestSchemaVersion": "1.1.0",
+    "pageCount": 3,
+    "pageSize": {
+      "heightPt": 841.89,
+      "widthPt": 595.28
+    },
+    "rotation": 0,
+    "sha256": "621c1240f1776efe43bdfa8edc3152c1c4973232733ee5a2964857480224f6db",
+    "split": "development",
+    "title": "Anlage SE – Schweigepflichtentbindung"
+  },
+  "kind": "fex-de-field-ground-truth",
+  "metricsCompatibility": {
+    "excludedWidgetPolicy": "non-paper widgets are listed in excludedWidgets with a reason and are never scored",
+    "fieldCore": "id,type,pageIndex,rect,label,labelRequired,labelVerification map directly onto tools/metrics field GT fields",
+    "labelRequiredMeaning": "true for every accepted paper field; labelVerification=none marks a missing/unproven label instead of guessing, independent of the widget-geometry verification",
+    "rect": "tools/corpus/manifest.schema.json#/$defs/rect (xPt,yPt,widthPt,heightPt, display points, top-left)",
+    "typeExtension": "radio,choice are extra types; pushbutton widgets are excluded, never fields"
+  },
+  "pages": [
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 0,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 33,
+      "vectorRectCount": 8,
+      "widthPt": 595.28,
+      "writingLineCount": 1
+    },
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 1,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 40,
+      "vectorRectCount": 20,
+      "widthPt": 595.28,
+      "writingLineCount": 0
+    },
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 2,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 30,
+      "vectorRectCount": 3,
+      "widthPt": 595.28,
+      "writingLineCount": 1
+    }
+  ],
+  "schemaVersion": "1.1.0",
+  "source": {
+    "coordinateSpace": "page-display-points-top-left",
+    "determinismScope": {
+      "byteIdenticalRuns": 2,
+      "host": "Linux x86_64",
+      "note": "Byte determinism is verified only on this host with these tool versions; sorted keys, fixed rounding and no timestamps remove run-to-run variance. Other hosts or tool versions are not claimed.",
+      "pythonVersion": "3.14.8",
+      "toolVersions": [
+        {
+          "name": "qpdf",
+          "version": "qpdf version 12.4.2"
+        },
+        {
+          "name": "mutool",
+          "version": "mutool version 1.28.5"
+        },
+        {
+          "name": "pdfinfo",
+          "version": "26.10.0"
+        }
+      ]
+    },
+    "evidence": [
+      "acroform-qpdf-json",
+      "acroform-widget-rect-qpdf-show-object",
+      "mupdf-stext-char-quads",
+      "mupdf-trace-rectangles",
+      "mupdf-trace-writing-lines",
+      "pdfinfo-page-geometry"
+    ],
+    "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
+    "extractorVersion": "1.2.0",
+    "generatedWithoutNetwork": true,
+    "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
+    "sourceBinding": {
+      "acroFormFieldCount": 33,
+      "bindingNote": "This GT is valid only for the exact source PDF edition above. Applying it to another sha256 requires a documented correspondence entry; filename, template lineage or family similarity is not sufficient.",
+      "correspondence": [],
+      "kind": "exact-source-pdf-sha256",
+      "paperFieldCount": 33,
+      "sourcePdfLocalPath": "buergergeld/buergergeld-anlage-se.pdf",
+      "sourcePdfSha256": "621c1240f1776efe43bdfa8edc3152c1c4973232733ee5a2964857480224f6db"
+    },
+    "tools": [
+      {
+        "name": "qpdf",
+        "version": "qpdf version 12.4.2"
+      },
+      {
+        "name": "mutool",
+        "version": "mutool version 1.28.5"
+      },
+      {
+        "name": "pdfinfo",
+        "version": "26.10.0"
+      }
+    ]
+  }
+}

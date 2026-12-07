@@ -1,0 +1,3248 @@
+{
+  "counts": {
+    "byPage": [
+      {
+        "fields": 15,
+        "pageIndex": 0,
+        "widgets": 15
+      },
+      {
+        "fields": 11,
+        "pageIndex": 1,
+        "widgets": 11
+      }
+    ],
+    "excluded": {
+      "calculation-helper": 0,
+      "hidden": 0,
+      "out-of-page": 0,
+      "pushbutton": 0,
+      "screen-only": 0,
+      "zero-size": 0
+    },
+    "labelAmbiguous": 8,
+    "labelAssigned": 26,
+    "labelRequired": 26,
+    "labelVerification": {
+      "ambiguous": 8,
+      "none": 0,
+      "text-confirmed": 18
+    },
+    "paperFieldCount": 26,
+    "types": {
+      "radio": 8,
+      "text": 18
+    },
+    "verification": {
+      "unverified": 0,
+      "vector-only": 0,
+      "widget-rect+text-confirmed": 8,
+      "widget-rect+vector-confirmed": 18
+    },
+    "widgetCount": 26
+  },
+  "excludedWidgets": [],
+  "fields": [
+    {
+      "fieldName": "txtfPersonVorname",
+      "group": "txtfPersonVorname",
+      "id": "p01-text-001",
+      "label": "1 Vorname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 9,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 368.57
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 368.57
+              },
+              "text": "1 Vorname"
+            }
+          ],
+          "text": "1 Vorname"
+        },
+        {
+          "distancePt": 14.88,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.37,
+            "widthPt": 335.7,
+            "xPt": 57.0,
+            "yPt": 348.75
+          },
+          "relation": "group-header",
+          "score": 0.48,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.37,
+                "widthPt": 335.7,
+                "xPt": 57.0,
+                "yPt": 348.75
+              },
+              "text": "A. Persönliche Daten der antragstellenden Person"
+            }
+          ],
+          "text": "A. Persönliche Daten der antragstellenden Person"
+        },
+        {
+          "distancePt": 184.12,
+          "lineIndex": 3,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 194.98,
+            "xPt": 57.0,
+            "yPt": 185.16
+          },
+          "relation": "group-header",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 194.98,
+                "xPt": 57.0,
+                "yPt": 185.16
+              },
+              "text": "Anlage zur Angabe einer Haushaltsgemeinschaft"
+            }
+          ],
+          "text": "Anlage zur Angabe einer Haushaltsgemeinschaft"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 378.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfPersonVorname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "302 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 378.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfPersonNachname",
+      "group": "txtfPersonNachname",
+      "id": "p01-text-002",
+      "label": "2 Nachname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 368.25
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 368.25
+              },
+              "text": "2 Nachname"
+            }
+          ],
+          "text": "2 Nachname"
+        },
+        {
+          "distancePt": 209.53,
+          "lineIndex": 2,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 35.09,
+            "widthPt": 66.62,
+            "xPt": 485.39,
+            "yPt": 133.38
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 35.09,
+                "widthPt": 66.62,
+                "xPt": 485.39,
+                "yPt": 133.38
+              },
+              "text": "HG"
+            }
+          ],
+          "text": "HG"
+        },
+        {
+          "distancePt": 7.78,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 218.48,
+            "xPt": 309.0,
+            "yPt": 403.78
+          },
+          "relation": "below",
+          "score": 0.23,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 218.48,
+                "xPt": 309.0,
+                "yPt": 403.78
+              },
+              "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+            }
+          ],
+          "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 378.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfPersonNachname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "300 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 378.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "datePersonGebDatum",
+      "group": "datePersonGebDatum",
+      "id": "p01-text-003",
+      "label": "3 Geburtsdatum (TT.MM.JJJJ)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.3,
+            "xPt": 57.0,
+            "yPt": 403.78
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.3,
+                "xPt": 57.0,
+                "yPt": 403.78
+              },
+              "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+        },
+        {
+          "distancePt": 38.91,
+          "lineIndex": 9,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 368.57
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 368.57
+              },
+              "text": "1 Vorname"
+            }
+          ],
+          "text": "1 Vorname"
+        },
+        {
+          "distancePt": 50.88,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.37,
+            "widthPt": 335.7,
+            "xPt": 57.0,
+            "yPt": 348.75
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.37,
+                "widthPt": 335.7,
+                "xPt": 57.0,
+                "yPt": 348.75
+              },
+              "text": "A. Persönliche Daten der antragstellenden Person"
+            }
+          ],
+          "text": "A. Persönliche Daten der antragstellenden Person"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 414.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "datePersonGebDatum",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "298 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 414.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfBGNr",
+      "group": "txtfBGNr",
+      "id": "p01-text-004",
+      "label": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 218.48,
+            "xPt": 309.0,
+            "yPt": 403.78
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 218.48,
+                "xPt": 309.0,
+                "yPt": 403.78
+              },
+              "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+            }
+          ],
+          "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+        },
+        {
+          "distancePt": 38.91,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 368.25
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 368.25
+              },
+              "text": "2 Nachname"
+            }
+          ],
+          "text": "2 Nachname"
+        },
+        {
+          "distancePt": 245.53,
+          "lineIndex": 2,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 35.09,
+            "widthPt": 66.62,
+            "xPt": 485.39,
+            "yPt": 133.38
+          },
+          "relation": "group-header",
+          "score": 0.25,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 35.09,
+                "widthPt": 66.62,
+                "xPt": 485.39,
+                "yPt": 133.38
+              },
+              "text": "HG"
+            }
+          ],
+          "text": "HG"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 414.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfBGNr",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "296 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 414.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfDritteVorname",
+      "group": "txtfDritteVorname",
+      "id": "p01-text-005",
+      "label": "5 Vorname der verwandten/verschwägerten Person",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.12,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 208.32,
+            "xPt": 57.0,
+            "yPt": 494.25
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 208.32,
+                "xPt": 57.0,
+                "yPt": 494.25
+              },
+              "text": "5 Vorname der verwandten/verschwägerten Person"
+            }
+          ],
+          "text": "5 Vorname der verwandten/verschwägerten Person"
+        },
+        {
+          "distancePt": 16.13,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 20.62,
+            "widthPt": 430.82,
+            "xPt": 57.0,
+            "yPt": 467.25
+          },
+          "relation": "group-header",
+          "score": 0.47,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 430.82,
+                "xPt": 57.0,
+                "yPt": 467.25
+              },
+              "text": "Bitte geben Sie die persönlichen Daten der verwandten/verschwägerten Person an, die gemeinsam mit Ihrer"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 180.08,
+                "xPt": 57.0,
+                "yPt": 479.15
+              },
+              "text": "Bedarfsgemeinschaft in einem Haushalt lebt."
+            }
+          ],
+          "text": "Bitte geben Sie die persönlichen Daten der verwandten/verschwägerten Person an, die gemeinsam mit Ihrer\nBedarfsgemeinschaft in einem Haushalt lebt."
+        },
+        {
+          "distancePt": 90.93,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.3,
+            "xPt": 57.0,
+            "yPt": 403.78
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.3,
+                "xPt": 57.0,
+                "yPt": 403.78
+              },
+              "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 504.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfDritteVorname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "294 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 504.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfDritteNachname",
+      "group": "txtfDritteNachname",
+      "id": "p01-text-006",
+      "label": "6 Nachname der verwandten/verschwägerten Person",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.12,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 215.59,
+            "xPt": 309.0,
+            "yPt": 494.25
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 215.59,
+                "xPt": 309.0,
+                "yPt": 494.25
+              },
+              "text": "6 Nachname der verwandten/verschwägerten Person"
+            }
+          ],
+          "text": "6 Nachname der verwandten/verschwägerten Person"
+        },
+        {
+          "distancePt": 90.93,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 218.48,
+            "xPt": 309.0,
+            "yPt": 403.78
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 218.48,
+                "xPt": 309.0,
+                "yPt": 403.78
+              },
+              "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+            }
+          ],
+          "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+        },
+        {
+          "distancePt": 128.91,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 368.25
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 368.25
+              },
+              "text": "2 Nachname"
+            }
+          ],
+          "text": "2 Nachname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 504.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfDritteNachname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "292 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 504.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfBGVorname",
+      "group": "txtfBGVorname",
+      "id": "p01-text-007",
+      "label": "7 Vorname der Person in der Bedarfsgemeinschaft",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.12,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 204.84,
+            "xPt": 57.0,
+            "yPt": 557.16
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 204.84,
+                "xPt": 57.0,
+                "yPt": 557.16
+              },
+              "text": "7 Vorname der Person in der Bedarfsgemeinschaft"
+            }
+          ],
+          "text": "7 Vorname der Person in der Bedarfsgemeinschaft"
+        },
+        {
+          "distancePt": 16.08,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 20.76,
+            "widthPt": 413.88,
+            "xPt": 57.0,
+            "yPt": 530.16
+          },
+          "relation": "group-header",
+          "score": 0.47,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 413.88,
+                "xPt": 57.0,
+                "yPt": 530.16
+              },
+              "text": "Mit welcher Person in der Bedarfsgemeinschaft ist die oben genannte Person verwandt/verschwägert?"
+            },
+            {
+              "rect": {
+                "heightPt": 8.67,
+                "widthPt": 252.44,
+                "xPt": 57.0,
+                "yPt": 542.25
+              },
+              "text": "Bitte geben Sie nur eine Person und das jeweilige Verhältnis an."
+            }
+          ],
+          "text": "Mit welcher Person in der Bedarfsgemeinschaft ist die oben genannte Person verwandt/verschwägert?\nBitte geben Sie nur eine Person und das jeweilige Verhältnis an."
+        },
+        {
+          "distancePt": 64.12,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 208.32,
+            "xPt": 57.0,
+            "yPt": 494.25
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 208.32,
+                "xPt": 57.0,
+                "yPt": 494.25
+              },
+              "text": "5 Vorname der verwandten/verschwägerten Person"
+            }
+          ],
+          "text": "5 Vorname der verwandten/verschwägerten Person"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 567.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfBGVorname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "290 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 567.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfBGNachname",
+      "group": "txtfBGNachname",
+      "id": "p01-text-008",
+      "label": "8 Nachname der Person in der Bedarfsgemeinschaft",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.12,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 212.11,
+            "xPt": 309.0,
+            "yPt": 557.16
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 212.11,
+                "xPt": 309.0,
+                "yPt": 557.16
+              },
+              "text": "8 Nachname der Person in der Bedarfsgemeinschaft"
+            }
+          ],
+          "text": "8 Nachname der Person in der Bedarfsgemeinschaft"
+        },
+        {
+          "distancePt": 64.12,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 215.59,
+            "xPt": 309.0,
+            "yPt": 494.25
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 215.59,
+                "xPt": 309.0,
+                "yPt": 494.25
+              },
+              "text": "6 Nachname der verwandten/verschwägerten Person"
+            }
+          ],
+          "text": "6 Nachname der verwandten/verschwägerten Person"
+        },
+        {
+          "distancePt": 153.93,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 218.48,
+            "xPt": 309.0,
+            "yPt": 403.78
+          },
+          "relation": "group-header",
+          "score": 0.31,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 218.48,
+                "xPt": 309.0,
+                "yPt": 403.78
+              },
+              "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+            }
+          ],
+          "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 567.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfBGNachname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "288 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 567.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfVerwandschaftsverhaeltnis",
+      "group": "txtfVerwandschaftsverhaeltnis",
+      "id": "p01-text-009",
+      "label": "9 Verwandtschaftsverhältnis/Schwägerschaft",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.12,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 185.58,
+            "xPt": 57.0,
+            "yPt": 593.16
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 185.58,
+                "xPt": 57.0,
+                "yPt": 593.16
+              },
+              "text": "9 Verwandtschaftsverhältnis/Schwägerschaft"
+            }
+          ],
+          "text": "9 Verwandtschaftsverhältnis/Schwägerschaft"
+        },
+        {
+          "distancePt": 100.12,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 208.32,
+            "xPt": 57.0,
+            "yPt": 494.25
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 208.32,
+                "xPt": 57.0,
+                "yPt": 494.25
+              },
+              "text": "5 Vorname der verwandten/verschwägerten Person"
+            }
+          ],
+          "text": "5 Vorname der verwandten/verschwägerten Person"
+        },
+        {
+          "distancePt": 115.13,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 20.62,
+            "widthPt": 430.82,
+            "xPt": 57.0,
+            "yPt": 467.25
+          },
+          "relation": "group-header",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 430.82,
+                "xPt": 57.0,
+                "yPt": 467.25
+              },
+              "text": "Bitte geben Sie die persönlichen Daten der verwandten/verschwägerten Person an, die gemeinsam mit Ihrer"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 180.08,
+                "xPt": 57.0,
+                "yPt": 479.15
+              },
+              "text": "Bedarfsgemeinschaft in einem Haushalt lebt."
+            }
+          ],
+          "text": "Bitte geben Sie die persönlichen Daten der verwandten/verschwägerten Person an, die gemeinsam mit Ihrer\nBedarfsgemeinschaft in einem Haushalt lebt."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 603.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfVerwandschaftsverhaeltnis",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "286 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 603.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "rbtnUnterstuetzung",
+      "group": "rbtnUnterstuetzung",
+      "id": "p01-radio-001",
+      "label": "Ja",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 26,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.49,
+            "widthPt": 9.86,
+            "xPt": 75.0,
+            "yPt": 656.6
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.49,
+                "widthPt": 9.86,
+                "xPt": 75.0,
+                "yPt": 656.6
+              },
+              "text": "Ja"
+            }
+          ],
+          "text": "Ja"
+        },
+        {
+          "distancePt": 3.73,
+          "lineIndex": 24,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 21.1,
+            "widthPt": 488.6,
+            "xPt": 57.0,
+            "yPt": 628.78
+          },
+          "relation": "group-header",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 488.6,
+                "xPt": 57.0,
+                "yPt": 628.78
+              },
+              "text": "10 Erhalten Sie oder eine Person Ihrer Bedarfsgemeinschaft finanzielle Unterstützung (beispielsweise Haushaltsgeld) von"
+            },
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 163.99,
+                "xPt": 57.0,
+                "yPt": 641.25
+              },
+              "text": "der verwandten/verschwägerten Person?"
+            }
+          ],
+          "text": "10 Erhalten Sie oder eine Person Ihrer Bedarfsgemeinschaft finanzielle Unterstützung (beispielsweise Haushaltsgeld) von\nder verwandten/verschwägerten Person?"
+        },
+        {
+          "distancePt": 15.53,
+          "lineIndex": 23,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 488.6,
+            "xPt": 57.0,
+            "yPt": 628.78
+          },
+          "relation": "group-header",
+          "score": 0.47,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 488.6,
+                "xPt": 57.0,
+                "yPt": 628.78
+              },
+              "text": "10 Erhalten Sie oder eine Person Ihrer Bedarfsgemeinschaft finanzielle Unterstützung (beispielsweise Haushaltsgeld) von"
+            }
+          ],
+          "text": "10 Erhalten Sie oder eine Person Ihrer Bedarfsgemeinschaft finanzielle Unterstützung (beispielsweise Haushaltsgeld) von"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 653.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnUnterstuetzung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "284 0 R",
+        "parentObject": "282 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnUnterstuetzung",
+      "group": "rbtnUnterstuetzung",
+      "id": "p01-radio-002",
+      "label": "Nein (weiter mit Abschnitt C)",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 115.04,
+            "xPt": 75.0,
+            "yPt": 673.78
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 115.04,
+                "xPt": 75.0,
+                "yPt": 673.78
+              },
+              "text": "Nein (weiter mit Abschnitt C)"
+            }
+          ],
+          "text": "Nein (weiter mit Abschnitt C)"
+        },
+        {
+          "distancePt": 22.13,
+          "lineIndex": 24,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 21.1,
+            "widthPt": 488.6,
+            "xPt": 57.0,
+            "yPt": 628.78
+          },
+          "relation": "group-header",
+          "score": 0.41,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 488.6,
+                "xPt": 57.0,
+                "yPt": 628.78
+              },
+              "text": "10 Erhalten Sie oder eine Person Ihrer Bedarfsgemeinschaft finanzielle Unterstützung (beispielsweise Haushaltsgeld) von"
+            },
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 163.99,
+                "xPt": 57.0,
+                "yPt": 641.25
+              },
+              "text": "der verwandten/verschwägerten Person?"
+            }
+          ],
+          "text": "10 Erhalten Sie oder eine Person Ihrer Bedarfsgemeinschaft finanzielle Unterstützung (beispielsweise Haushaltsgeld) von\nder verwandten/verschwägerten Person?"
+        },
+        {
+          "distancePt": 33.93,
+          "lineIndex": 23,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 488.6,
+            "xPt": 57.0,
+            "yPt": 628.78
+          },
+          "relation": "group-header",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 488.6,
+                "xPt": 57.0,
+                "yPt": 628.78
+              },
+              "text": "10 Erhalten Sie oder eine Person Ihrer Bedarfsgemeinschaft finanzielle Unterstützung (beispielsweise Haushaltsgeld) von"
+            }
+          ],
+          "text": "10 Erhalten Sie oder eine Person Ihrer Bedarfsgemeinschaft finanzielle Unterstützung (beispielsweise Haushaltsgeld) von"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 672.0
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnUnterstuetzung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "280 0 R",
+        "parentObject": "282 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "txtfUnterstuetzterVorname",
+      "group": "txtfUnterstuetzterVorname",
+      "id": "p01-text-010",
+      "label": "11 Vorname der Person, die finanzielle Unterstützung erhält",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.12,
+          "lineIndex": 29,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 239.72,
+            "xPt": 57.0,
+            "yPt": 692.16
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 239.72,
+                "xPt": 57.0,
+                "yPt": 692.16
+              },
+              "text": "11 Vorname der Person, die finanzielle Unterstützung erhält"
+            }
+          ],
+          "text": "11 Vorname der Person, die finanzielle Unterstützung erhält"
+        },
+        {
+          "distancePt": 100.12,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 185.58,
+            "xPt": 57.0,
+            "yPt": 593.16
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 185.58,
+                "xPt": 57.0,
+                "yPt": 593.16
+              },
+              "text": "9 Verwandtschaftsverhältnis/Schwägerschaft"
+            }
+          ],
+          "text": "9 Verwandtschaftsverhältnis/Schwägerschaft"
+        },
+        {
+          "distancePt": 136.12,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 204.84,
+            "xPt": 57.0,
+            "yPt": 557.16
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 204.84,
+                "xPt": 57.0,
+                "yPt": 557.16
+              },
+              "text": "7 Vorname der Person in der Bedarfsgemeinschaft"
+            }
+          ],
+          "text": "7 Vorname der Person in der Bedarfsgemeinschaft"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 702.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfUnterstuetzterVorname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "278 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 702.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfUnterstuetzterNachname",
+      "group": "txtfUnterstuetzterNachname",
+      "id": "p01-text-011",
+      "label": "12 Nachname der Person, die finanzielle Unterstützung erhält",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.12,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 246.99,
+            "xPt": 309.0,
+            "yPt": 692.16
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 246.99,
+                "xPt": 309.0,
+                "yPt": 692.16
+              },
+              "text": "12 Nachname der Person, die finanzielle Unterstützung erhält"
+            }
+          ],
+          "text": "12 Nachname der Person, die finanzielle Unterstützung erhält"
+        },
+        {
+          "distancePt": 136.12,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 212.11,
+            "xPt": 309.0,
+            "yPt": 557.16
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 212.11,
+                "xPt": 309.0,
+                "yPt": 557.16
+              },
+              "text": "8 Nachname der Person in der Bedarfsgemeinschaft"
+            }
+          ],
+          "text": "8 Nachname der Person in der Bedarfsgemeinschaft"
+        },
+        {
+          "distancePt": 199.12,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 215.59,
+            "xPt": 309.0,
+            "yPt": 494.25
+          },
+          "relation": "group-header",
+          "score": 0.28,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 215.59,
+                "xPt": 309.0,
+                "yPt": 494.25
+              },
+              "text": "6 Nachname der verwandten/verschwägerten Person"
+            }
+          ],
+          "text": "6 Nachname der verwandten/verschwägerten Person"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 702.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfUnterstuetzterNachname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "276 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 702.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "numfUnterstuetzung",
+      "group": "numfUnterstuetzung",
+      "id": "p01-text-012",
+      "label": "13 Höhe der Unterstützung in Euro",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.12,
+          "lineIndex": 31,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 140.06,
+            "xPt": 57.32,
+            "yPt": 728.25
+          },
+          "relation": "above",
+          "score": 0.97,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 140.06,
+                "xPt": 57.32,
+                "yPt": 728.25
+              },
+              "text": "13 Höhe der Unterstützung in Euro"
+            }
+          ],
+          "text": "13 Höhe der Unterstützung in Euro"
+        },
+        {
+          "distancePt": 88.13,
+          "lineIndex": 24,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 21.1,
+            "widthPt": 488.6,
+            "xPt": 57.0,
+            "yPt": 628.78
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 488.6,
+                "xPt": 57.0,
+                "yPt": 628.78
+              },
+              "text": "10 Erhalten Sie oder eine Person Ihrer Bedarfsgemeinschaft finanzielle Unterstützung (beispielsweise Haushaltsgeld) von"
+            },
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 163.99,
+                "xPt": 57.0,
+                "yPt": 641.25
+              },
+              "text": "der verwandten/verschwägerten Person?"
+            }
+          ],
+          "text": "10 Erhalten Sie oder eine Person Ihrer Bedarfsgemeinschaft finanzielle Unterstützung (beispielsweise Haushaltsgeld) von\nder verwandten/verschwägerten Person?"
+        },
+        {
+          "distancePt": 136.12,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 185.58,
+            "xPt": 57.0,
+            "yPt": 593.16
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 185.58,
+                "xPt": 57.0,
+                "yPt": 593.16
+              },
+              "text": "9 Verwandtschaftsverhältnis/Schwägerschaft"
+            }
+          ],
+          "text": "9 Verwandtschaftsverhältnis/Schwägerschaft"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.32,
+        "yPt": 738.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "numfUnterstuetzung",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "274 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.82,
+          "yPt": 738.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfZahlungsrhythmus",
+      "group": "txtfZahlungsrhythmus",
+      "id": "p01-text-013",
+      "label": "14 Zahlungsrhythmus (zum Beispiel monatlich, vierteljährlich)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 32,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 249.02,
+            "xPt": 309.0,
+            "yPt": 727.78
+          },
+          "relation": "above",
+          "score": 0.97,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 249.02,
+                "xPt": 309.0,
+                "yPt": 727.78
+              },
+              "text": "14 Zahlungsrhythmus (zum Beispiel monatlich, vierteljährlich)"
+            }
+          ],
+          "text": "14 Zahlungsrhythmus (zum Beispiel monatlich, vierteljährlich)"
+        },
+        {
+          "distancePt": 37.12,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 246.99,
+            "xPt": 309.0,
+            "yPt": 692.16
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 246.99,
+                "xPt": 309.0,
+                "yPt": 692.16
+              },
+              "text": "12 Nachname der Person, die finanzielle Unterstützung erhält"
+            }
+          ],
+          "text": "12 Nachname der Person, die finanzielle Unterstützung erhält"
+        },
+        {
+          "distancePt": 172.12,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 212.11,
+            "xPt": 309.0,
+            "yPt": 557.16
+          },
+          "relation": "group-header",
+          "score": 0.3,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 212.11,
+                "xPt": 309.0,
+                "yPt": 557.16
+              },
+              "text": "8 Nachname der Person in der Bedarfsgemeinschaft"
+            }
+          ],
+          "text": "8 Nachname der Person in der Bedarfsgemeinschaft"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 738.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfZahlungsrhythmus",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "272 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 738.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "rbtnUnterkunftEigentuemer",
+      "group": "rbtnUnterkunftEigentuemer",
+      "id": "p02-radio-001",
+      "label": "Ja (weiter mit 18)",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 3,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 70.39,
+            "xPt": 75.0,
+            "yPt": 112.78
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 70.39,
+                "xPt": 75.0,
+                "yPt": 112.78
+              },
+              "text": "Ja (weiter mit 18)"
+            }
+          ],
+          "text": "Ja (weiter mit 18)"
+        },
+        {
+          "distancePt": 3.72,
+          "lineIndex": 1,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 488.21,
+            "xPt": 57.0,
+            "yPt": 98.16
+          },
+          "relation": "group-header",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 488.21,
+                "xPt": 57.0,
+                "yPt": 98.16
+              },
+              "text": "15 Ist die verwandte/verschwägerte Person Eigentümerin/Eigentümer oder Mieterin/Mieter der gemeinsamen Unterkunft?"
+            }
+          ],
+          "text": "15 Ist die verwandte/verschwägerte Person Eigentümerin/Eigentümer oder Mieterin/Mieter der gemeinsamen Unterkunft?"
+        },
+        {
+          "distancePt": 17.48,
+          "lineIndex": 0,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.52,
+            "widthPt": 179.02,
+            "xPt": 57.0,
+            "yPt": 78.6
+          },
+          "relation": "group-header",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.52,
+                "widthPt": 179.02,
+                "xPt": 57.0,
+                "yPt": 78.6
+              },
+              "text": "C. Angaben zur Unterkunft"
+            }
+          ],
+          "text": "C. Angaben zur Unterkunft"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 110.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnUnterkunftEigentuemer",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "197 0 R",
+        "parentObject": "195 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnUnterkunftEigentuemer",
+      "group": "rbtnUnterkunftEigentuemer",
+      "id": "p02-radio-002",
+      "label": "Nein",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 18.34,
+            "xPt": 75.0,
+            "yPt": 131.51
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 18.34,
+                "xPt": 75.0,
+                "yPt": 131.51
+              },
+              "text": "Nein"
+            }
+          ],
+          "text": "Nein"
+        },
+        {
+          "distancePt": 21.72,
+          "lineIndex": 1,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 488.21,
+            "xPt": 57.0,
+            "yPt": 98.16
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 488.21,
+                "xPt": 57.0,
+                "yPt": 98.16
+              },
+              "text": "15 Ist die verwandte/verschwägerte Person Eigentümerin/Eigentümer oder Mieterin/Mieter der gemeinsamen Unterkunft?"
+            }
+          ],
+          "text": "15 Ist die verwandte/verschwägerte Person Eigentümerin/Eigentümer oder Mieterin/Mieter der gemeinsamen Unterkunft?"
+        },
+        {
+          "distancePt": 35.48,
+          "lineIndex": 0,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.52,
+            "widthPt": 179.02,
+            "xPt": 57.0,
+            "yPt": 78.6
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.52,
+                "widthPt": 179.02,
+                "xPt": 57.0,
+                "yPt": 78.6
+              },
+              "text": "C. Angaben zur Unterkunft"
+            }
+          ],
+          "text": "C. Angaben zur Unterkunft"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 128.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnUnterkunftEigentuemer",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "193 0 R",
+        "parentObject": "195 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnUnterkunftKostenlos",
+      "group": "rbtnUnterkunftKostenlos",
+      "id": "p02-radio-003",
+      "label": "Ja (weiter mit Abschnitt D)",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 106.69,
+            "xPt": 75.0,
+            "yPt": 163.78
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 106.69,
+                "xPt": 75.0,
+                "yPt": 163.78
+              },
+              "text": "Ja (weiter mit Abschnitt D)"
+            }
+          ],
+          "text": "Ja (weiter mit Abschnitt D)"
+        },
+        {
+          "distancePt": 3.72,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 45.1,
+            "widthPt": 365.58,
+            "xPt": 57.0,
+            "yPt": 112.78
+          },
+          "relation": "group-header",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 70.39,
+                "xPt": 75.0,
+                "yPt": 112.78
+              },
+              "text": "Ja (weiter mit 18)"
+            },
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 18.34,
+                "xPt": 75.0,
+                "yPt": 131.51
+              },
+              "text": "Nein"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 365.58,
+                "xPt": 57.0,
+                "yPt": 149.16
+              },
+              "text": "16 Wohnt die verwandte/verschwägerte Person kostenlos in der gemeinsamen Unterkunft?"
+            }
+          ],
+          "text": "Ja (weiter mit 18)\nNein\n16 Wohnt die verwandte/verschwägerte Person kostenlos in der gemeinsamen Unterkunft?"
+        },
+        {
+          "distancePt": 54.72,
+          "lineIndex": 1,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 488.21,
+            "xPt": 57.0,
+            "yPt": 98.16
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 488.21,
+                "xPt": 57.0,
+                "yPt": 98.16
+              },
+              "text": "15 Ist die verwandte/verschwägerte Person Eigentümerin/Eigentümer oder Mieterin/Mieter der gemeinsamen Unterkunft?"
+            }
+          ],
+          "text": "15 Ist die verwandte/verschwägerte Person Eigentümerin/Eigentümer oder Mieterin/Mieter der gemeinsamen Unterkunft?"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 161.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnUnterkunftKostenlos",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "191 0 R",
+        "parentObject": "189 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnUnterkunftKostenlos",
+      "group": "rbtnUnterkunftKostenlos",
+      "id": "p02-radio-004",
+      "label": "Nein, die verwandte/verschwägerte Person beteiligt sich an den Unterkunftskosten.",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 331.89,
+            "xPt": 75.0,
+            "yPt": 182.16
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 331.89,
+                "xPt": 75.0,
+                "yPt": 182.16
+              },
+              "text": "Nein, die verwandte/verschwägerte Person beteiligt sich an den Unterkunftskosten."
+            }
+          ],
+          "text": "Nein, die verwandte/verschwägerte Person beteiligt sich an den Unterkunftskosten."
+        },
+        {
+          "distancePt": 21.72,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 45.1,
+            "widthPt": 365.58,
+            "xPt": 57.0,
+            "yPt": 112.78
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 70.39,
+                "xPt": 75.0,
+                "yPt": 112.78
+              },
+              "text": "Ja (weiter mit 18)"
+            },
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 18.34,
+                "xPt": 75.0,
+                "yPt": 131.51
+              },
+              "text": "Nein"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 365.58,
+                "xPt": 57.0,
+                "yPt": 149.16
+              },
+              "text": "16 Wohnt die verwandte/verschwägerte Person kostenlos in der gemeinsamen Unterkunft?"
+            }
+          ],
+          "text": "Ja (weiter mit 18)\nNein\n16 Wohnt die verwandte/verschwägerte Person kostenlos in der gemeinsamen Unterkunft?"
+        },
+        {
+          "distancePt": 8.56,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 471.52,
+            "xPt": 57.0,
+            "yPt": 200.16
+          },
+          "relation": "below",
+          "score": 0.22,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 471.52,
+                "xPt": 57.0,
+                "yPt": 200.16
+              },
+              "text": "17 Bitte geben Sie an, in welcher Höhe sich die verwandte/verschwägerte Person an den Unterkunftskosten beteiligt."
+            }
+          ],
+          "text": "17 Bitte geben Sie an, in welcher Höhe sich die verwandte/verschwägerte Person an den Unterkunftskosten beteiligt."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 179.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnUnterkunftKostenlos",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "187 0 R",
+        "parentObject": "189 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "numfUnterkunftKostenBeteiligung",
+      "group": "numfUnterkunftKostenBeteiligung",
+      "id": "p02-text-001",
+      "label": "Monatliche Höhe der Zahlung in Euro",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.12,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 147.63,
+            "xPt": 57.0,
+            "yPt": 227.25
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 147.63,
+                "xPt": 57.0,
+                "yPt": 227.25
+              },
+              "text": "Monatliche Höhe der Zahlung in Euro"
+            }
+          ],
+          "text": "Monatliche Höhe der Zahlung in Euro"
+        },
+        {
+          "distancePt": 28.12,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 471.52,
+            "xPt": 57.0,
+            "yPt": 200.16
+          },
+          "relation": "above",
+          "score": 0.53,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 471.52,
+                "xPt": 57.0,
+                "yPt": 200.16
+              },
+              "text": "17 Bitte geben Sie an, in welcher Höhe sich die verwandte/verschwägerte Person an den Unterkunftskosten beteiligt."
+            }
+          ],
+          "text": "17 Bitte geben Sie an, in welcher Höhe sich die verwandte/verschwägerte Person an den Unterkunftskosten beteiligt."
+        },
+        {
+          "distancePt": 17.91,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 122.9,
+            "xPt": 57.0,
+            "yPt": 212.25
+          },
+          "relation": "group-header",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 122.9,
+                "xPt": 57.0,
+                "yPt": 212.25
+              },
+              "text": "Danach weiter mit Abschnitt D."
+            }
+          ],
+          "text": "Danach weiter mit Abschnitt D."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 57.0,
+        "yPt": 237.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "numfUnterkunftKostenBeteiligung",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "185 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 57.5,
+          "yPt": 237.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "rbtnBGUnterkunftKostenlos",
+      "group": "rbtnBGUnterkunftKostenlos",
+      "id": "p02-radio-005",
+      "label": "Ja (weiter mit Abschnitt D)",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 106.69,
+            "xPt": 75.0,
+            "yPt": 277.78
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 106.69,
+                "xPt": 75.0,
+                "yPt": 277.78
+              },
+              "text": "Ja (weiter mit Abschnitt D)"
+            }
+          ],
+          "text": "Ja (weiter mit Abschnitt D)"
+        },
+        {
+          "distancePt": 3.72,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 358.77,
+            "xPt": 57.0,
+            "yPt": 263.16
+          },
+          "relation": "group-header",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 358.77,
+                "xPt": 57.0,
+                "yPt": 263.16
+              },
+              "text": "18 Wohnen Sie und Ihre Bedarfsgemeinschaft kostenlos in der gemeinsamen Unterkunft?"
+            }
+          ],
+          "text": "18 Wohnen Sie und Ihre Bedarfsgemeinschaft kostenlos in der gemeinsamen Unterkunft?"
+        },
+        {
+          "distancePt": 39.72,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 147.63,
+            "xPt": 57.0,
+            "yPt": 227.25
+          },
+          "relation": "group-header",
+          "score": 0.31,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 147.63,
+                "xPt": 57.0,
+                "yPt": 227.25
+              },
+              "text": "Monatliche Höhe der Zahlung in Euro"
+            }
+          ],
+          "text": "Monatliche Höhe der Zahlung in Euro"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 275.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnBGUnterkunftKostenlos",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "183 0 R",
+        "parentObject": "181 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnBGUnterkunftKostenlos",
+      "group": "rbtnBGUnterkunftKostenlos",
+      "id": "p02-radio-006",
+      "label": "Nein, es werden Unterkunftskosten an die verwandte/verschwägerte Person gezahlt.",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 336.51,
+            "xPt": 75.0,
+            "yPt": 296.16
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 336.51,
+                "xPt": 75.0,
+                "yPt": 296.16
+              },
+              "text": "Nein, es werden Unterkunftskosten an die verwandte/verschwägerte Person gezahlt."
+            }
+          ],
+          "text": "Nein, es werden Unterkunftskosten an die verwandte/verschwägerte Person gezahlt."
+        },
+        {
+          "distancePt": 21.72,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 358.77,
+            "xPt": 57.0,
+            "yPt": 263.16
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 358.77,
+                "xPt": 57.0,
+                "yPt": 263.16
+              },
+              "text": "18 Wohnen Sie und Ihre Bedarfsgemeinschaft kostenlos in der gemeinsamen Unterkunft?"
+            }
+          ],
+          "text": "18 Wohnen Sie und Ihre Bedarfsgemeinschaft kostenlos in der gemeinsamen Unterkunft?"
+        },
+        {
+          "distancePt": 57.72,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 147.63,
+            "xPt": 57.0,
+            "yPt": 227.25
+          },
+          "relation": "group-header",
+          "score": 0.25,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 147.63,
+                "xPt": 57.0,
+                "yPt": 227.25
+              },
+              "text": "Monatliche Höhe der Zahlung in Euro"
+            }
+          ],
+          "text": "Monatliche Höhe der Zahlung in Euro"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 293.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnBGUnterkunftKostenlos",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "179 0 R",
+        "parentObject": "181 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "numfUnterkunftKosten",
+      "group": "numfUnterkunftKosten",
+      "id": "p02-text-002",
+      "label": "Monatliche Höhe der Unterkunftskosten in Euro",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.93,
+            "widthPt": 189.02,
+            "xPt": 57.0,
+            "yPt": 329.16
+          },
+          "relation": "above",
+          "score": 0.92,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 189.02,
+                "xPt": 57.0,
+                "yPt": 329.16
+              },
+              "text": "Monatliche Höhe der Unterkunftskosten in Euro"
+            }
+          ],
+          "text": "Monatliche Höhe der Unterkunftskosten in Euro"
+        },
+        {
+          "distancePt": 16.12,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 459.98,
+            "xPt": 57.0,
+            "yPt": 314.16
+          },
+          "relation": "above",
+          "score": 0.66,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 459.98,
+                "xPt": 57.0,
+                "yPt": 314.16
+              },
+              "text": "19 Bitte geben Sie an, in welcher Höhe Unterkunftskosten an die verwandte/verschwägerte Person gezahlt werden."
+            }
+          ],
+          "text": "19 Bitte geben Sie an, in welcher Höhe Unterkunftskosten an die verwandte/verschwägerte Person gezahlt werden."
+        },
+        {
+          "distancePt": 8.16,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 461.88,
+            "xPt": 57.0,
+            "yPt": 365.16
+          },
+          "relation": "below",
+          "score": 0.22,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 461.88,
+                "xPt": 57.0,
+                "yPt": 365.16
+              },
+              "text": "20 Bitte geben Sie auch die monatliche Höhe der Gesamtzahlung, die für die gesamte Unterkunft anfällt, in Euro an,"
+            }
+          ],
+          "text": "20 Bitte geben Sie auch die monatliche Höhe der Gesamtzahlung, die für die gesamte Unterkunft anfällt, in Euro an,"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 57.0,
+        "yPt": 339.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "numfUnterkunftKosten",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "177 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 57.5,
+          "yPt": 339.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "numfUnterkunftGesamtzahlung",
+      "group": "numfUnterkunftGesamtzahlung",
+      "id": "p02-text-003",
+      "label": "Monatliche Gesamtkosten für die gemeinsame Unterkunft in Euro",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.12,
+          "lineIndex": 23,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 265.44,
+            "xPt": 57.0,
+            "yPt": 392.16
+          },
+          "relation": "above",
+          "score": 0.97,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 265.44,
+                "xPt": 57.0,
+                "yPt": 392.16
+              },
+              "text": "Monatliche Gesamtkosten für die gemeinsame Unterkunft in Euro"
+            }
+          ],
+          "text": "Monatliche Gesamtkosten für die gemeinsame Unterkunft in Euro"
+        },
+        {
+          "distancePt": 17.91,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 123.24,
+            "xPt": 57.0,
+            "yPt": 377.25
+          },
+          "relation": "above",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 123.24,
+                "xPt": 57.0,
+                "yPt": 377.25
+              },
+              "text": "soweit diese Ihnen bekannt ist."
+            }
+          ],
+          "text": "soweit diese Ihnen bekannt ist."
+        },
+        {
+          "distancePt": 28.12,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 461.88,
+            "xPt": 57.0,
+            "yPt": 365.16
+          },
+          "relation": "above",
+          "score": 0.53,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 461.88,
+                "xPt": 57.0,
+                "yPt": 365.16
+              },
+              "text": "20 Bitte geben Sie auch die monatliche Höhe der Gesamtzahlung, die für die gesamte Unterkunft anfällt, in Euro an,"
+            }
+          ],
+          "text": "20 Bitte geben Sie auch die monatliche Höhe der Gesamtzahlung, die für die gesamte Unterkunft anfällt, in Euro an,"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 57.0,
+        "yPt": 402.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "numfUnterkunftGesamtzahlung",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "175 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 57.5,
+          "yPt": 402.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "dateUnterschriftPerson",
+      "group": "dateUnterschriftPerson",
+      "id": "p02-text-004",
+      "label": "21 Datum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.92,
+          "lineIndex": 31,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 41.77,
+            "xPt": 57.0,
+            "yPt": 557.51
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 41.77,
+                "xPt": 57.0,
+                "yPt": 557.51
+              },
+              "text": "21 Datum"
+            }
+          ],
+          "text": "21 Datum"
+        },
+        {
+          "distancePt": 31.13,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.62,
+            "widthPt": 178.87,
+            "xPt": 57.0,
+            "yPt": 527.25
+          },
+          "relation": "above",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.62,
+                "widthPt": 178.87,
+                "xPt": 57.0,
+                "yPt": 527.25
+              },
+              "text": "Ich bestätige, dass die Angaben richtig sind."
+            }
+          ],
+          "text": "Ich bestätige, dass die Angaben richtig sind."
+        },
+        {
+          "distancePt": 49.13,
+          "lineIndex": 29,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 20.71,
+            "widthPt": 378.21,
+            "xPt": 57.0,
+            "yPt": 497.16
+          },
+          "relation": "above",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 378.21,
+                "xPt": 57.0,
+                "yPt": 497.16
+              },
+              "text": "Näheres zum Datenschutz finden Sie im Internet unter: www.arbeitsagentur.de/datenerhebung"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 341.14,
+                "xPt": 57.0,
+                "yPt": 509.15
+              },
+              "text": "Falls Sie hierzu Fragen haben, melden Sie sich bei dem für Sie zuständigen Jobcenter."
+            }
+          ],
+          "text": "Näheres zum Datenschutz finden Sie im Internet unter: www.arbeitsagentur.de/datenerhebung\nFalls Sie hierzu Fragen haben, melden Sie sich bei dem für Sie zuständigen Jobcenter."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 57.0,
+        "yPt": 567.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateUnterschriftPerson",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "173 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 57.5,
+          "yPt": 567.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "dateUnterschriftBetreuer",
+      "group": "dateUnterschriftBetreuer",
+      "id": "p02-text-005",
+      "label": "23 Datum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 34,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 41.77,
+            "xPt": 57.0,
+            "yPt": 614.51
+          },
+          "relation": "above",
+          "score": 0.92,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 41.77,
+                "xPt": 57.0,
+                "yPt": 614.51
+              },
+              "text": "23 Datum"
+            }
+          ],
+          "text": "23 Datum"
+        },
+        {
+          "distancePt": 59.92,
+          "lineIndex": 31,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 41.77,
+            "xPt": 57.0,
+            "yPt": 557.51
+          },
+          "relation": "group-header",
+          "score": 0.24,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 41.77,
+                "xPt": 57.0,
+                "yPt": 557.51
+              },
+              "text": "21 Datum"
+            }
+          ],
+          "text": "21 Datum"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 57.0,
+        "yPt": 624.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateUnterschriftBetreuer",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "171 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 57.5,
+          "yPt": 624.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    }
+  ],
+  "form": {
+    "containsPersonalData": false,
+    "corpusVersion": "fex-de-0.1-pilot-2026-12-03",
+    "family": "buergergeld",
+    "holdoutSealed": false,
+    "id": "buergergeld-anlage-hg",
+    "localPath": "buergergeld/buergergeld-anlage-hg.pdf",
+    "manifestSchemaVersion": "1.1.0",
+    "pageCount": 2,
+    "pageSize": {
+      "heightPt": 841.89,
+      "widthPt": 595.28
+    },
+    "rotation": 0,
+    "sha256": "40f602a40f07d86d9e46a3c2e73af633d6f22e876063183efe210035d7e3fbf8",
+    "split": "development",
+    "title": "Anlage HG – Haushaltsgemeinschaft"
+  },
+  "kind": "fex-de-field-ground-truth",
+  "metricsCompatibility": {
+    "excludedWidgetPolicy": "non-paper widgets are listed in excludedWidgets with a reason and are never scored",
+    "fieldCore": "id,type,pageIndex,rect,label,labelRequired,labelVerification map directly onto tools/metrics field GT fields",
+    "labelRequiredMeaning": "true for every accepted paper field; labelVerification=none marks a missing/unproven label instead of guessing, independent of the widget-geometry verification",
+    "rect": "tools/corpus/manifest.schema.json#/$defs/rect (xPt,yPt,widthPt,heightPt, display points, top-left)",
+    "typeExtension": "radio,choice are extra types; pushbutton widgets are excluded, never fields"
+  },
+  "pages": [
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 0,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 32,
+      "vectorRectCount": 14,
+      "widthPt": 595.28,
+      "writingLineCount": 2
+    },
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 1,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 32,
+      "vectorRectCount": 5,
+      "widthPt": 595.28,
+      "writingLineCount": 1
+    }
+  ],
+  "schemaVersion": "1.1.0",
+  "source": {
+    "coordinateSpace": "page-display-points-top-left",
+    "determinismScope": {
+      "byteIdenticalRuns": 2,
+      "host": "Linux x86_64",
+      "note": "Byte determinism is verified only on this host with these tool versions; sorted keys, fixed rounding and no timestamps remove run-to-run variance. Other hosts or tool versions are not claimed.",
+      "pythonVersion": "3.14.8",
+      "toolVersions": [
+        {
+          "name": "qpdf",
+          "version": "qpdf version 12.4.2"
+        },
+        {
+          "name": "mutool",
+          "version": "mutool version 1.28.5"
+        },
+        {
+          "name": "pdfinfo",
+          "version": "26.10.0"
+        }
+      ]
+    },
+    "evidence": [
+      "acroform-qpdf-json",
+      "acroform-widget-rect-qpdf-show-object",
+      "mupdf-stext-char-quads",
+      "mupdf-trace-rectangles",
+      "mupdf-trace-writing-lines",
+      "pdfinfo-page-geometry"
+    ],
+    "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
+    "extractorVersion": "1.2.0",
+    "generatedWithoutNetwork": true,
+    "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
+    "sourceBinding": {
+      "acroFormFieldCount": 26,
+      "bindingNote": "This GT is valid only for the exact source PDF edition above. Applying it to another sha256 requires a documented correspondence entry; filename, template lineage or family similarity is not sufficient.",
+      "correspondence": [],
+      "kind": "exact-source-pdf-sha256",
+      "paperFieldCount": 26,
+      "sourcePdfLocalPath": "buergergeld/buergergeld-anlage-hg.pdf",
+      "sourcePdfSha256": "40f602a40f07d86d9e46a3c2e73af633d6f22e876063183efe210035d7e3fbf8"
+    },
+    "tools": [
+      {
+        "name": "qpdf",
+        "version": "qpdf version 12.4.2"
+      },
+      {
+        "name": "mutool",
+        "version": "mutool version 1.28.5"
+      },
+      {
+        "name": "pdfinfo",
+        "version": "26.10.0"
+      }
+    ]
+  }
+}

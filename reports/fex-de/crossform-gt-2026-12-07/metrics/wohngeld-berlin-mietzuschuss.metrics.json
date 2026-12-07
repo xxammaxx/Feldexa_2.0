@@ -1,0 +1,283 @@
+{
+  "metricsSchemaVersion": 1,
+  "suiteId": "fex-de-corpus-gt-wohngeld-berlin-mietzuschuss",
+  "gt": {
+    "schemaVersion": 1,
+    "suiteId": "fex-de-corpus-gt-wohngeld-berlin-mietzuschuss",
+    "document": {
+      "family": "wohngeld",
+      "split": "validation",
+      "sourceSha256": "ff73f6d22575079b4c6091433b52e5baebbad1f52e50f94ffe87935adfdba744",
+      "note": "converted from FEX-DE corpus GT 1.1.0; no product predictions"
+    },
+    "provenance": {
+      "kind": "vector",
+      "note": "AcroForm widgets + vector/text verification"
+    },
+    "pageCount": 11,
+    "fieldCount": 434,
+    "labelRequiredCount": 434,
+    "verification": {
+      "verified": 434,
+      "unverified": 0
+    },
+    "adaptedFrom": null
+  },
+  "predictions": {
+    "count": 437,
+    "labeled": 394,
+    "pages": 11
+  },
+  "matching": {
+    "iouThreshold": 0.5,
+    "gtFields": 434,
+    "predictions": 437,
+    "matchedPairs": 312,
+    "unmatchedGt": 122,
+    "unmatchedPredictions": 125,
+    "duplicateAssociations": {
+      "gtFieldsWithMultiplePredictions": 0,
+      "predictionsMatchingMultipleFields": 0,
+      "gtMultiplicity": [],
+      "predictionMultiplicity": []
+    }
+  },
+  "labels": {
+    "accuracy": {
+      "value": 0.7363344051446945,
+      "numerator": 229,
+      "denominator": 311
+    },
+    "coverage": {
+      "value": 0.9198717948717948,
+      "numerator": 287,
+      "denominator": 312
+    },
+    "endToEndRecall": {
+      "value": 0.5276497695852534,
+      "numerator": 229,
+      "denominator": 434
+    },
+    "precision": {
+      "value": 0.5812182741116751,
+      "numerator": 229,
+      "denominator": 394
+    },
+    "f1": 0.5531400966183576,
+    "exactMatch": {
+      "value": 0.7142857142857143,
+      "numerator": 205,
+      "denominator": 287
+    },
+    "normalizedMatch": {
+      "value": 0.7979094076655052,
+      "numerator": 229,
+      "denominator": 287
+    },
+    "ambiguousClaims": {
+      "count": 3,
+      "groups": [
+        {
+          "pageIndex": 1,
+          "rowGroup": "auto:p1:g56",
+          "label": "verhaeltnis zu ihnen z b ehe partnerlin pflege kind erwerbsstatus beispiele siehe frage 1",
+          "fieldIds": [
+            "p02-text-008",
+            "p02-text-009"
+          ]
+        },
+        {
+          "pageIndex": 6,
+          "rowGroup": "auto:p6:g242",
+          "label": "vorname n",
+          "fieldIds": [
+            "p07-text-002",
+            "p07-text-003"
+          ]
+        },
+        {
+          "pageIndex": 6,
+          "rowGroup": "auto:p6:g250",
+          "label": "vorname n",
+          "fieldIds": [
+            "p07-text-008",
+            "p07-text-009"
+          ]
+        }
+      ]
+    }
+  },
+  "detection": {
+    "iouThreshold": 0.5,
+    "typeAgnostic": {
+      "tp": 312,
+      "fp": 125,
+      "fn": 122,
+      "precision": {
+        "value": 0.7139588100686499,
+        "numerator": 312,
+        "denominator": 437
+      },
+      "recall": {
+        "value": 0.7188940092165899,
+        "numerator": 312,
+        "denominator": 434
+      },
+      "f1": 0.7164179104477613
+    },
+    "sameType": {
+      "tp": 302,
+      "fp": 135,
+      "fn": 132,
+      "precision": {
+        "value": 0.6910755148741419,
+        "numerator": 302,
+        "denominator": 437
+      },
+      "recall": {
+        "value": 0.695852534562212,
+        "numerator": 302,
+        "denominator": 434
+      },
+      "f1": 0.6934557979334098
+    }
+  },
+  "geometry": {
+    "matchedPairs": 312,
+    "iou": {
+      "samples": 312,
+      "mean": 0.6803357249290476,
+      "median": 0.6834652585313957
+    },
+    "dx": {
+      "samples": 312,
+      "mean": 2.2439823717948726,
+      "median": 0.8025000000000091
+    },
+    "dy": {
+      "samples": 312,
+      "mean": 1.0119711538461544,
+      "median": 0.20249999999987267
+    },
+    "cornerDistance": {
+      "samples": 312,
+      "mean": 11.945237866899124,
+      "median": 2.0356939848611817
+    },
+    "widthDeviation": {
+      "samples": 312,
+      "mean": 18.761810897435883,
+      "median": 2.384999999999998
+    },
+    "heightDeviation": {
+      "samples": 312,
+      "mean": 1.6437820512820502,
+      "median": 1.4099999999999824
+    }
+  },
+  "types": {
+    "matchedPairs": 312,
+    "correct": 302,
+    "accuracy": {
+      "value": 0.967948717948718,
+      "numerator": 302,
+      "denominator": 312
+    },
+    "confusionMatrix": [
+      {
+        "gtType": "text",
+        "predictedType": "text",
+        "count": 163
+      },
+      {
+        "gtType": "text",
+        "predictedType": "number",
+        "count": 6
+      },
+      {
+        "gtType": "text",
+        "predictedType": "date",
+        "count": 1
+      },
+      {
+        "gtType": "text",
+        "predictedType": "multiline",
+        "count": 3
+      },
+      {
+        "gtType": "checkbox",
+        "predictedType": "checkbox",
+        "count": 139
+      }
+    ]
+  },
+  "counts": {
+    "gtFields": 434,
+    "gtLabelRequired": 434,
+    "gtMissing": {
+      "count": 122,
+      "rate": {
+        "value": 0.28110599078341014,
+        "numerator": 122,
+        "denominator": 434
+      }
+    },
+    "gtMissingLabelRequired": {
+      "count": 122,
+      "rate": {
+        "value": 0.28110599078341014,
+        "numerator": 122,
+        "denominator": 434
+      }
+    },
+    "falsePredictions": {
+      "count": 125,
+      "rate": {
+        "value": 0.28604118993135014,
+        "numerator": 125,
+        "denominator": 437
+      }
+    },
+    "ambiguousLabelClaims": {
+      "count": 3,
+      "rate": {
+        "value": 0.010452961672473868,
+        "numerator": 3,
+        "denominator": 287
+      }
+    },
+    "fullyCorrect": {
+      "count": 222,
+      "denominator": 434,
+      "rate": {
+        "value": 0.511520737327189,
+        "numerator": 222,
+        "denominator": 434
+      }
+    }
+  },
+  "ocr": {
+    "status": "NOT_RUN",
+    "missingInput": "gt.textLines",
+    "lines": {
+      "gt": 0,
+      "ocr": 0
+    },
+    "cer": null,
+    "wer": null,
+    "pairing": null
+  },
+  "transition": {
+    "status": "NOT_RUN",
+    "missingInput": "--baseline",
+    "baselinePredictions": null,
+    "baselineMatched": null,
+    "unmatched": {
+      "count": null,
+      "denominator": null
+    },
+    "universe": null,
+    "fields": [],
+    "cells": {}
+  }
+}

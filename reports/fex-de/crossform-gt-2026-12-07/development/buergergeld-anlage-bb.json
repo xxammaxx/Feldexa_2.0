@@ -1,0 +1,2817 @@
+{
+  "counts": {
+    "byPage": [
+      {
+        "fields": 18,
+        "pageIndex": 0,
+        "widgets": 18
+      },
+      {
+        "fields": 9,
+        "pageIndex": 1,
+        "widgets": 9
+      }
+    ],
+    "excluded": {
+      "calculation-helper": 0,
+      "hidden": 0,
+      "out-of-page": 0,
+      "pushbutton": 0,
+      "screen-only": 0,
+      "zero-size": 0
+    },
+    "labelAmbiguous": 5,
+    "labelAssigned": 25,
+    "labelRequired": 27,
+    "labelVerification": {
+      "ambiguous": 5,
+      "none": 2,
+      "text-confirmed": 20
+    },
+    "paperFieldCount": 27,
+    "types": {
+      "checkbox": 5,
+      "radio": 4,
+      "text": 18
+    },
+    "verification": {
+      "unverified": 0,
+      "vector-only": 0,
+      "widget-rect+text-confirmed": 9,
+      "widget-rect+vector-confirmed": 18
+    },
+    "widgetCount": 27
+  },
+  "excludedWidgets": [],
+  "fields": [
+    {
+      "fieldName": "txtfPersonVorname",
+      "group": "txtfPersonVorname",
+      "id": "p01-text-001",
+      "label": "1 Vorname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 380.57
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 380.57
+              },
+              "text": "1 Vorname"
+            }
+          ],
+          "text": "1 Vorname"
+        },
+        {
+          "distancePt": 14.88,
+          "lineIndex": 9,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.37,
+            "widthPt": 335.7,
+            "xPt": 57.0,
+            "yPt": 360.75
+          },
+          "relation": "group-header",
+          "score": 0.48,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.37,
+                "widthPt": 335.7,
+                "xPt": 57.0,
+                "yPt": 360.75
+              },
+              "text": "A. Persönliche Daten der antragstellenden Person"
+            }
+          ],
+          "text": "A. Persönliche Daten der antragstellenden Person"
+        },
+        {
+          "distancePt": 98.91,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 18.92,
+            "widthPt": 401.33,
+            "xPt": 75.0,
+            "yPt": 272.16
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 401.33,
+                "xPt": 75.0,
+                "yPt": 272.16
+              },
+              "text": "Füllen Sie dieses Formular bitte aus, wenn Ihnen oder einer Person in Ihrer Bedarfsgemeinschaft ein"
+            },
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 175.03,
+                "xPt": 75.0,
+                "yPt": 284.15
+              },
+              "text": "unabweisbarer besonderer Bedarf entsteht."
+            }
+          ],
+          "text": "Füllen Sie dieses Formular bitte aus, wenn Ihnen oder einer Person in Ihrer Bedarfsgemeinschaft ein\nunabweisbarer besonderer Bedarf entsteht."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 390.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfPersonVorname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "274 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 390.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfPersonNachname",
+      "group": "txtfPersonNachname",
+      "id": "p01-text-002",
+      "label": "2 Nachname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 380.25
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 380.25
+              },
+              "text": "2 Nachname"
+            }
+          ],
+          "text": "2 Nachname"
+        },
+        {
+          "distancePt": 222.0,
+          "lineIndex": 2,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 34.12,
+            "widthPt": 61.25,
+            "xPt": 490.73,
+            "yPt": 133.88
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 34.12,
+                "widthPt": 61.25,
+                "xPt": 490.73,
+                "yPt": 133.88
+              },
+              "text": "BB"
+            }
+          ],
+          "text": "BB"
+        },
+        {
+          "distancePt": 7.78,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 218.48,
+            "xPt": 309.0,
+            "yPt": 415.78
+          },
+          "relation": "below",
+          "score": 0.23,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 218.48,
+                "xPt": 309.0,
+                "yPt": 415.78
+              },
+              "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+            }
+          ],
+          "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 390.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfPersonNachname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "272 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 390.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "datePersonGebDatum",
+      "group": "datePersonGebDatum",
+      "id": "p01-text-003",
+      "label": "3 Geburtsdatum (TT.MM.JJJJ)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.3,
+            "xPt": 57.0,
+            "yPt": 415.78
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.3,
+                "xPt": 57.0,
+                "yPt": 415.78
+              },
+              "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+        },
+        {
+          "distancePt": 134.91,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 18.92,
+            "widthPt": 401.33,
+            "xPt": 75.0,
+            "yPt": 272.16
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 401.33,
+                "xPt": 75.0,
+                "yPt": 272.16
+              },
+              "text": "Füllen Sie dieses Formular bitte aus, wenn Ihnen oder einer Person in Ihrer Bedarfsgemeinschaft ein"
+            },
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 175.03,
+                "xPt": 75.0,
+                "yPt": 284.15
+              },
+              "text": "unabweisbarer besonderer Bedarf entsteht."
+            }
+          ],
+          "text": "Füllen Sie dieses Formular bitte aus, wenn Ihnen oder einer Person in Ihrer Bedarfsgemeinschaft ein\nunabweisbarer besonderer Bedarf entsteht."
+        },
+        {
+          "distancePt": 38.91,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 380.57
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 380.57
+              },
+              "text": "1 Vorname"
+            }
+          ],
+          "text": "1 Vorname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 426.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "datePersonGebDatum",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "270 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 426.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfBGNr",
+      "group": "txtfBGNr",
+      "id": "p01-text-004",
+      "label": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 218.48,
+            "xPt": 309.0,
+            "yPt": 415.78
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 218.48,
+                "xPt": 309.0,
+                "yPt": 415.78
+              },
+              "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+            }
+          ],
+          "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+        },
+        {
+          "distancePt": 38.91,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 380.25
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 380.25
+              },
+              "text": "2 Nachname"
+            }
+          ],
+          "text": "2 Nachname"
+        },
+        {
+          "distancePt": 258.0,
+          "lineIndex": 2,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 34.12,
+            "widthPt": 61.25,
+            "xPt": 490.73,
+            "yPt": 133.88
+          },
+          "relation": "group-header",
+          "score": 0.24,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 34.12,
+                "widthPt": 61.25,
+                "xPt": 490.73,
+                "yPt": 133.88
+              },
+              "text": "BB"
+            }
+          ],
+          "text": "BB"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 426.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfBGNr",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "268 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 426.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfBGVorname",
+      "group": "txtfBGVorname",
+      "id": "p01-text-005",
+      "label": "5 Vorname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.49,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 479.6
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.49,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 479.6
+              },
+              "text": "5 Vorname"
+            }
+          ],
+          "text": "5 Vorname"
+        },
+        {
+          "distancePt": 14.88,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.52,
+            "widthPt": 463.77,
+            "xPt": 57.0,
+            "yPt": 459.6
+          },
+          "relation": "group-header",
+          "score": 0.48,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.52,
+                "widthPt": 463.77,
+                "xPt": 57.0,
+                "yPt": 459.6
+              },
+              "text": "B. Persönliche Daten der Person, für die diese Anlage ausgefüllt wird"
+            }
+          ],
+          "text": "B. Persönliche Daten der Person, für die diese Anlage ausgefüllt wird"
+        },
+        {
+          "distancePt": 63.93,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.3,
+            "xPt": 57.0,
+            "yPt": 415.78
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.3,
+                "xPt": 57.0,
+                "yPt": 415.78
+              },
+              "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 489.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfBGVorname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "266 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 489.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtfBGNachname",
+      "group": "txtfBGNachname",
+      "id": "p01-text-006",
+      "label": "6 Nachname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 479.25
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 479.25
+              },
+              "text": "6 Nachname"
+            }
+          ],
+          "text": "6 Nachname"
+        },
+        {
+          "distancePt": 63.93,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 218.48,
+            "xPt": 309.0,
+            "yPt": 415.78
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 218.48,
+                "xPt": 309.0,
+                "yPt": 415.78
+              },
+              "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+            }
+          ],
+          "text": "4 Nummer der Bedarfsgemeinschaft (falls vorhanden)"
+        },
+        {
+          "distancePt": 14.88,
+          "lineIndex": 14,
+          "overlap": 0.87,
+          "rect": {
+            "heightPt": 14.52,
+            "widthPt": 463.77,
+            "xPt": 57.0,
+            "yPt": 459.6
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.52,
+                "widthPt": 463.77,
+                "xPt": 57.0,
+                "yPt": 459.6
+              },
+              "text": "B. Persönliche Daten der Person, für die diese Anlage ausgefüllt wird"
+            }
+          ],
+          "text": "B. Persönliche Daten der Person, für die diese Anlage ausgefüllt wird"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 309.0,
+        "yPt": 489.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfBGNachname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "264 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 309.5,
+          "yPt": 489.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "dateBGGebDatum",
+      "group": "dateBGGebDatum",
+      "id": "p01-text-007",
+      "label": "7 Geburtsdatum (TT.MM.JJJJ)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.3,
+            "xPt": 57.0,
+            "yPt": 514.78
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.3,
+                "xPt": 57.0,
+                "yPt": 514.78
+              },
+              "text": "7 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "7 Geburtsdatum (TT.MM.JJJJ)"
+        },
+        {
+          "distancePt": 99.93,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.3,
+            "xPt": 57.0,
+            "yPt": 415.78
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.3,
+                "xPt": 57.0,
+                "yPt": 415.78
+              },
+              "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "3 Geburtsdatum (TT.MM.JJJJ)"
+        },
+        {
+          "distancePt": 137.91,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 46.35,
+            "xPt": 57.0,
+            "yPt": 380.57
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 46.35,
+                "xPt": 57.0,
+                "yPt": 380.57
+              },
+              "text": "1 Vorname"
+            }
+          ],
+          "text": "1 Vorname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 243.0,
+        "xPt": 57.0,
+        "yPt": 525.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateBGGebDatum",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "262 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 242.0,
+          "xPt": 57.5,
+          "yPt": 525.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "txtAreaBGBedarf",
+      "group": "txtAreaBGBedarf",
+      "id": "p01-text-008",
+      "label": "8 Welchen unabweisbaren besonderen Bedarf möchten Sie beantragen? (Hinweis Unabweisbarer besonderer Bedarf)",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 0.93,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 468.35,
+            "xPt": 57.0,
+            "yPt": 577.78
+          },
+          "relation": "group-header",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 468.35,
+                "xPt": 57.0,
+                "yPt": 577.78
+              },
+              "text": "8 Welchen unabweisbaren besonderen Bedarf möchten Sie beantragen? (Hinweis Unabweisbarer besonderer Bedarf)"
+            }
+          ],
+          "text": "8 Welchen unabweisbaren besonderen Bedarf möchten Sie beantragen? (Hinweis Unabweisbarer besonderer Bedarf)"
+        },
+        {
+          "distancePt": 14.88,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 14.52,
+            "widthPt": 348.78,
+            "xPt": 57.0,
+            "yPt": 558.6
+          },
+          "relation": "above",
+          "score": 0.68,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 14.52,
+                "widthPt": 348.78,
+                "xPt": 57.0,
+                "yPt": 558.6
+              },
+              "text": "C. Angaben zum unabweisbaren besonderen Bedarf"
+            }
+          ],
+          "text": "C. Angaben zum unabweisbaren besonderen Bedarf"
+        },
+        {
+          "distancePt": 63.93,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 126.3,
+            "xPt": 57.0,
+            "yPt": 514.78
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 126.3,
+                "xPt": 57.0,
+                "yPt": 514.78
+              },
+              "text": "7 Geburtsdatum (TT.MM.JJJJ)"
+            }
+          ],
+          "text": "7 Geburtsdatum (TT.MM.JJJJ)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 36.0,
+        "widthPt": 495.0,
+        "xPt": 57.0,
+        "yPt": 588.0
+      },
+      "source": {
+        "fieldFlags": 8392704,
+        "fieldName": "txtAreaBGBedarf",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "260 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.97,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 35.0,
+          "widthPt": 494.0,
+          "xPt": 57.5,
+          "yPt": 588.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "dateBedarfEinmalig",
+      "group": "dateBedarfEinmalig",
+      "id": "p01-text-009",
+      "label": "9 Wann entsteht der unabweisbare besondere Bedarf?",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 5.91,
+          "lineIndex": 20,
+          "overlap": 0.68,
+          "rect": {
+            "heightPt": 6.93,
+            "widthPt": 218.76,
+            "xPt": 57.0,
+            "yPt": 632.16
+          },
+          "relation": "group-header",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 218.76,
+                "xPt": 57.0,
+                "yPt": 632.16
+              },
+              "text": "9 Wann entsteht der unabweisbare besondere Bedarf?"
+            }
+          ],
+          "text": "9 Wann entsteht der unabweisbare besondere Bedarf?"
+        },
+        {
+          "distancePt": 57.93,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 468.35,
+            "xPt": 57.0,
+            "yPt": 577.78
+          },
+          "relation": "group-header",
+          "score": 0.25,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 468.35,
+                "xPt": 57.0,
+                "yPt": 577.78
+              },
+              "text": "8 Welchen unabweisbaren besonderen Bedarf möchten Sie beantragen? (Hinweis Unabweisbarer besonderer Bedarf)"
+            }
+          ],
+          "text": "8 Welchen unabweisbaren besonderen Bedarf möchten Sie beantragen? (Hinweis Unabweisbarer besonderer Bedarf)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 225.0,
+        "yPt": 645.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateBedarfEinmalig",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "256 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 225.5,
+          "yPt": 645.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "chbxBedarfEinmalig",
+      "group": "chbxBedarfEinmalig",
+      "id": "p01-check-001",
+      "label": "Einmalig (MM.JJJJ)",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 80.89,
+            "xPt": 75.0,
+            "yPt": 649.78
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 80.89,
+                "xPt": 75.0,
+                "yPt": 649.78
+              },
+              "text": "Einmalig (MM.JJJJ)"
+            }
+          ],
+          "text": "Einmalig (MM.JJJJ)"
+        },
+        {
+          "distancePt": 8.51,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.93,
+            "widthPt": 218.76,
+            "xPt": 57.0,
+            "yPt": 632.16
+          },
+          "relation": "group-header",
+          "score": 0.55,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 218.76,
+                "xPt": 57.0,
+                "yPt": 632.16
+              },
+              "text": "9 Wann entsteht der unabweisbare besondere Bedarf?"
+            }
+          ],
+          "text": "9 Wann entsteht der unabweisbare besondere Bedarf?"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 647.6
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "chbxBedarfEinmalig",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "258 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "dateBedarfMonatlich",
+      "group": "dateBedarfMonatlich",
+      "id": "p01-text-010",
+      "label": "9 Wann entsteht der unabweisbare besondere Bedarf?",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 26.91,
+          "lineIndex": 20,
+          "overlap": 0.68,
+          "rect": {
+            "heightPt": 6.93,
+            "widthPt": 218.76,
+            "xPt": 57.0,
+            "yPt": 632.16
+          },
+          "relation": "group-header",
+          "score": 0.26,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 218.76,
+                "xPt": 57.0,
+                "yPt": 632.16
+              },
+              "text": "9 Wann entsteht der unabweisbare besondere Bedarf?"
+            }
+          ],
+          "text": "9 Wann entsteht der unabweisbare besondere Bedarf?"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 225.0,
+        "yPt": 666.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateBedarfMonatlich",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "252 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 225.5,
+          "yPt": 666.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "chbxBedarfMonatlich",
+      "group": "chbxBedarfMonatlich",
+      "id": "p01-check-002",
+      "label": "Monatlich, jeweils zum (TT.MM)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 24,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 127.27,
+            "xPt": 75.0,
+            "yPt": 670.78
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 127.27,
+                "xPt": 75.0,
+                "yPt": 670.78
+              },
+              "text": "Monatlich, jeweils zum (TT.MM)"
+            }
+          ],
+          "text": "Monatlich, jeweils zum (TT.MM)"
+        },
+        {
+          "distancePt": 29.51,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.93,
+            "widthPt": 218.76,
+            "xPt": 57.0,
+            "yPt": 632.16
+          },
+          "relation": "group-header",
+          "score": 0.36,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 218.76,
+                "xPt": 57.0,
+                "yPt": 632.16
+              },
+              "text": "9 Wann entsteht der unabweisbare besondere Bedarf?"
+            }
+          ],
+          "text": "9 Wann entsteht der unabweisbare besondere Bedarf?"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 668.6
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "chbxBedarfMonatlich",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "254 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "dateBedarfVierteljaehrlich",
+      "group": "dateBedarfVierteljaehrlich",
+      "id": "p01-text-011",
+      "label": null,
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "none",
+      "labels": [
+        {
+          "distancePt": 47.91,
+          "lineIndex": 20,
+          "overlap": 0.68,
+          "rect": {
+            "heightPt": 6.93,
+            "widthPt": 218.76,
+            "xPt": 57.0,
+            "yPt": 632.16
+          },
+          "relation": "group-header",
+          "score": 0.19,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 218.76,
+                "xPt": 57.0,
+                "yPt": 632.16
+              },
+              "text": "9 Wann entsteht der unabweisbare besondere Bedarf?"
+            }
+          ],
+          "text": "9 Wann entsteht der unabweisbare besondere Bedarf?"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 225.0,
+        "yPt": 687.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateBedarfVierteljaehrlich",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "248 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 225.5,
+          "yPt": 687.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "chbxBedarfVierteljaehrlich",
+      "group": "chbxBedarfVierteljaehrlich",
+      "id": "p01-check-003",
+      "label": "Vierteljährlich, zum (TT.MM)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 26,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 112.68,
+            "xPt": 75.0,
+            "yPt": 691.78
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 112.68,
+                "xPt": 75.0,
+                "yPt": 691.78
+              },
+              "text": "Vierteljährlich, zum (TT.MM)"
+            }
+          ],
+          "text": "Vierteljährlich, zum (TT.MM)"
+        },
+        {
+          "distancePt": 50.51,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.93,
+            "widthPt": 218.76,
+            "xPt": 57.0,
+            "yPt": 632.16
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 218.76,
+                "xPt": 57.0,
+                "yPt": 632.16
+              },
+              "text": "9 Wann entsteht der unabweisbare besondere Bedarf?"
+            }
+          ],
+          "text": "9 Wann entsteht der unabweisbare besondere Bedarf?"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 689.6
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "chbxBedarfVierteljaehrlich",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "250 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "dateBedarfHalbjaehrlich",
+      "group": "dateBedarfHalbjaehrlich",
+      "id": "p01-text-012",
+      "label": null,
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "none",
+      "labels": [],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 225.0,
+        "yPt": 708.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateBedarfHalbjaehrlich",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "244 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 225.5,
+          "yPt": 708.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "chbxBedarfHalbjaehrlich",
+      "group": "chbxBedarfHalbjaehrlich",
+      "id": "p01-check-004",
+      "label": "Halbjährlich, zum (TT.MM)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 9.29,
+            "widthPt": 105.36,
+            "xPt": 75.0,
+            "yPt": 712.78
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 9.29,
+                "widthPt": 105.36,
+                "xPt": 75.0,
+                "yPt": 712.78
+              },
+              "text": "Halbjährlich, zum (TT.MM)"
+            }
+          ],
+          "text": "Halbjährlich, zum (TT.MM)"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 710.6
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "chbxBedarfHalbjaehrlich",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "246 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "txtfBedarfZahlungsrhythmus",
+      "group": "txtfBedarfZahlungsrhythmus",
+      "id": "p01-text-013",
+      "label": "6 Nachname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 242.91,
+          "lineIndex": 16,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 53.62,
+            "xPt": 309.0,
+            "yPt": 479.25
+          },
+          "relation": "group-header",
+          "score": 0.25,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 53.62,
+                "xPt": 309.0,
+                "yPt": 479.25
+              },
+              "text": "6 Nachname"
+            }
+          ],
+          "text": "6 Nachname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 327.0,
+        "xPt": 225.0,
+        "yPt": 729.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfBedarfZahlungsrhythmus",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "240 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.94,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 326.0,
+          "xPt": 225.5,
+          "yPt": 729.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "chbxBedarfZahlungsrhythmus",
+      "group": "chbxBedarfZahlungsrhythmus",
+      "id": "p01-check-005",
+      "label": "Sonstiger Zahlungsrhythmus",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.67,
+            "widthPt": 115.06,
+            "xPt": 75.0,
+            "yPt": 734.25
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.67,
+                "widthPt": 115.06,
+                "xPt": 75.0,
+                "yPt": 734.25
+              },
+              "text": "Sonstiger Zahlungsrhythmus"
+            }
+          ],
+          "text": "Sonstiger Zahlungsrhythmus"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 731.6
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "chbxBedarfZahlungsrhythmus",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "242 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "txtAreaBedarfGrund",
+      "group": "txtAreaBedarfGrund",
+      "id": "p02-text-001",
+      "label": "10 Bitte geben Sie an, weshalb der unabweisbare besondere Bedarf entsteht. Falls der Bedarf nur einmal entsteht,\nerläutern Sie bitte zusätzlich, weshalb die Aufnahme eines Darlehens über das Jobcenter nicht möglich ist.",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.13,
+          "lineIndex": 2,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 20.71,
+            "widthPt": 456.93,
+            "xPt": 57.0,
+            "yPt": 80.16
+          },
+          "relation": "above",
+          "score": 0.97,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 456.93,
+                "xPt": 57.0,
+                "yPt": 80.16
+              },
+              "text": "10 Bitte geben Sie an, weshalb der unabweisbare besondere Bedarf entsteht. Falls der Bedarf nur einmal entsteht,"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 424.31,
+                "xPt": 57.0,
+                "yPt": 92.15
+              },
+              "text": "erläutern Sie bitte zusätzlich, weshalb die Aufnahme eines Darlehens über das Jobcenter nicht möglich ist."
+            }
+          ],
+          "text": "10 Bitte geben Sie an, weshalb der unabweisbare besondere Bedarf entsteht. Falls der Bedarf nur einmal entsteht,\nerläutern Sie bitte zusätzlich, weshalb die Aufnahme eines Darlehens über das Jobcenter nicht möglich ist."
+        },
+        {
+          "distancePt": 13.12,
+          "lineIndex": 1,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 456.93,
+            "xPt": 57.0,
+            "yPt": 80.16
+          },
+          "relation": "above",
+          "score": 0.71,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 456.93,
+                "xPt": 57.0,
+                "yPt": 80.16
+              },
+              "text": "10 Bitte geben Sie an, weshalb der unabweisbare besondere Bedarf entsteht. Falls der Bedarf nur einmal entsteht,"
+            }
+          ],
+          "text": "10 Bitte geben Sie an, weshalb der unabweisbare besondere Bedarf entsteht. Falls der Bedarf nur einmal entsteht,"
+        },
+        {
+          "distancePt": 8.15,
+          "lineIndex": 3,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.93,
+            "widthPt": 288.07,
+            "xPt": 57.0,
+            "yPt": 227.15
+          },
+          "relation": "below",
+          "score": 0.22,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 288.07,
+                "xPt": 57.0,
+                "yPt": 227.15
+              },
+              "text": "11 Steht die Höhe des unabweisbaren besonderen Bedarfs bereits fest?"
+            }
+          ],
+          "text": "11 Steht die Höhe des unabweisbaren besonderen Bedarfs bereits fest?"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 117.0,
+        "widthPt": 495.0,
+        "xPt": 57.0,
+        "yPt": 102.0
+      },
+      "source": {
+        "fieldFlags": 8392704,
+        "fieldName": "txtAreaBedarfGrund",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "238 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.99,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 116.0,
+          "widthPt": 494.0,
+          "xPt": 57.5,
+          "yPt": 102.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "rbtnBedarfHoeheFest",
+      "group": "rbtnBedarfHoeheFest",
+      "id": "p02-radio-001",
+      "label": "Ja",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.49,
+            "widthPt": 9.86,
+            "xPt": 75.0,
+            "yPt": 242.6
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.49,
+                "widthPt": 9.86,
+                "xPt": 75.0,
+                "yPt": 242.6
+              },
+              "text": "Ja"
+            }
+          ],
+          "text": "Ja"
+        },
+        {
+          "distancePt": 5.51,
+          "lineIndex": 3,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.93,
+            "widthPt": 288.07,
+            "xPt": 57.0,
+            "yPt": 227.15
+          },
+          "relation": "group-header",
+          "score": 0.6,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 288.07,
+                "xPt": 57.0,
+                "yPt": 227.15
+              },
+              "text": "11 Steht die Höhe des unabweisbaren besonderen Bedarfs bereits fest?"
+            }
+          ],
+          "text": "11 Steht die Höhe des unabweisbaren besonderen Bedarfs bereits fest?"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 239.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnBedarfHoeheFest",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "236 0 R",
+        "parentObject": "234 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnBedarfHoeheFest",
+      "group": "rbtnBedarfHoeheFest",
+      "id": "p02-radio-002",
+      "label": "Nein",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 7,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 18.34,
+            "xPt": 75.0,
+            "yPt": 260.51
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 18.34,
+                "xPt": 75.0,
+                "yPt": 260.51
+              },
+              "text": "Nein"
+            }
+          ],
+          "text": "Nein"
+        },
+        {
+          "distancePt": 23.51,
+          "lineIndex": 3,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.93,
+            "widthPt": 288.07,
+            "xPt": 57.0,
+            "yPt": 227.15
+          },
+          "relation": "group-header",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.93,
+                "widthPt": 288.07,
+                "xPt": 57.0,
+                "yPt": 227.15
+              },
+              "text": "11 Steht die Höhe des unabweisbaren besonderen Bedarfs bereits fest?"
+            }
+          ],
+          "text": "11 Steht die Höhe des unabweisbaren besonderen Bedarfs bereits fest?"
+        },
+        {
+          "distancePt": 8.56,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 479.2,
+            "xPt": 57.0,
+            "yPt": 278.16
+          },
+          "relation": "below",
+          "score": 0.22,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 479.2,
+                "xPt": 57.0,
+                "yPt": 278.16
+              },
+              "text": "12 Bitte geben Sie die Höhe des unabweisbaren besonderen Bedarfs in Euro an und fügen Sie einen Kostenvoranschlag"
+            }
+          ],
+          "text": "12 Bitte geben Sie die Höhe des unabweisbaren besonderen Bedarfs in Euro an und fügen Sie einen Kostenvoranschlag"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 257.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnBedarfHoeheFest",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "232 0 R",
+        "parentObject": "234 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "txtfBedarfHoehe",
+      "group": "txtfBedarfHoehe",
+      "id": "p02-text-002",
+      "label": "oder ähnliche Nachweise bei.",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 9,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 116.86,
+            "xPt": 57.0,
+            "yPt": 290.25
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 116.86,
+                "xPt": 57.0,
+                "yPt": 290.25
+              },
+              "text": "oder ähnliche Nachweise bei."
+            }
+          ],
+          "text": "oder ähnliche Nachweise bei."
+        },
+        {
+          "distancePt": 13.12,
+          "lineIndex": 8,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 479.2,
+            "xPt": 57.0,
+            "yPt": 278.16
+          },
+          "relation": "group-header",
+          "score": 0.5,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 479.2,
+                "xPt": 57.0,
+                "yPt": 278.16
+              },
+              "text": "12 Bitte geben Sie die Höhe des unabweisbaren besonderen Bedarfs in Euro an und fügen Sie einen Kostenvoranschlag"
+            }
+          ],
+          "text": "12 Bitte geben Sie die Höhe des unabweisbaren besonderen Bedarfs in Euro an und fügen Sie einen Kostenvoranschlag"
+        },
+        {
+          "distancePt": 8.16,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 314.55,
+            "xPt": 57.0,
+            "yPt": 326.16
+          },
+          "relation": "below",
+          "score": 0.22,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 314.55,
+                "xPt": 57.0,
+                "yPt": 326.16
+              },
+              "text": "13 Benötigen Sie einen Vorschuss für den unabweisbaren besonderen Bedarf?"
+            }
+          ],
+          "text": "13 Benötigen Sie einen Vorschuss für den unabweisbaren besonderen Bedarf?"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 57.0,
+        "yPt": 300.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfBedarfHoehe",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "230 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 57.5,
+          "yPt": 300.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "rbtnBedarfVorschuss",
+      "group": "rbtnBedarfVorschuss",
+      "id": "p02-radio-003",
+      "label": "Ja",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.49,
+            "widthPt": 9.86,
+            "xPt": 75.0,
+            "yPt": 341.6
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.49,
+                "widthPt": 9.86,
+                "xPt": 75.0,
+                "yPt": 341.6
+              },
+              "text": "Ja"
+            }
+          ],
+          "text": "Ja"
+        },
+        {
+          "distancePt": 3.73,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 314.55,
+            "xPt": 57.0,
+            "yPt": 326.16
+          },
+          "relation": "group-header",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 314.55,
+                "xPt": 57.0,
+                "yPt": 326.16
+              },
+              "text": "13 Benötigen Sie einen Vorschuss für den unabweisbaren besonderen Bedarf?"
+            }
+          ],
+          "text": "13 Benötigen Sie einen Vorschuss für den unabweisbaren besonderen Bedarf?"
+        },
+        {
+          "distancePt": 41.51,
+          "lineIndex": 9,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 116.86,
+            "xPt": 57.0,
+            "yPt": 290.25
+          },
+          "relation": "group-header",
+          "score": 0.3,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 116.86,
+                "xPt": 57.0,
+                "yPt": 290.25
+              },
+              "text": "oder ähnliche Nachweise bei."
+            }
+          ],
+          "text": "oder ähnliche Nachweise bei."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 338.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnBedarfVorschuss",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "228 0 R",
+        "parentObject": "226 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "rbtnBedarfVorschuss",
+      "group": "rbtnBedarfVorschuss",
+      "id": "p02-radio-004",
+      "label": "Nein",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 6.0,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.57,
+            "widthPt": 18.34,
+            "xPt": 75.0,
+            "yPt": 359.51
+          },
+          "relation": "right",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.57,
+                "widthPt": 18.34,
+                "xPt": 75.0,
+                "yPt": 359.51
+              },
+              "text": "Nein"
+            }
+          ],
+          "text": "Nein"
+        },
+        {
+          "distancePt": 21.73,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 314.55,
+            "xPt": 57.0,
+            "yPt": 326.16
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 314.55,
+                "xPt": 57.0,
+                "yPt": 326.16
+              },
+              "text": "13 Benötigen Sie einen Vorschuss für den unabweisbaren besonderen Bedarf?"
+            }
+          ],
+          "text": "13 Benötigen Sie einen Vorschuss für den unabweisbaren besonderen Bedarf?"
+        },
+        {
+          "distancePt": 59.51,
+          "lineIndex": 9,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.84,
+            "widthPt": 116.86,
+            "xPt": 57.0,
+            "yPt": 290.25
+          },
+          "relation": "group-header",
+          "score": 0.24,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.84,
+                "widthPt": 116.86,
+                "xPt": 57.0,
+                "yPt": 290.25
+              },
+              "text": "oder ähnliche Nachweise bei."
+            }
+          ],
+          "text": "oder ähnliche Nachweise bei."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 12.0,
+        "widthPt": 12.0,
+        "xPt": 57.0,
+        "yPt": 356.6
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "rbtnBedarfVorschuss",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "224 0 R",
+        "parentObject": "226 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "txtfBedarfVorschussHoehe",
+      "group": "txtfBedarfVorschussHoehe",
+      "id": "p02-text-003",
+      "label": "14 Wie hoch soll der Vorschuss sein? Bitte geben Sie die Höhe des Vorschusses in Euro an.",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.12,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.63,
+            "widthPt": 368.14,
+            "xPt": 57.0,
+            "yPt": 377.25
+          },
+          "relation": "above",
+          "score": 0.97,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.63,
+                "widthPt": 368.14,
+                "xPt": 57.0,
+                "yPt": 377.25
+              },
+              "text": "14 Wie hoch soll der Vorschuss sein? Bitte geben Sie die Höhe des Vorschusses in Euro an."
+            }
+          ],
+          "text": "14 Wie hoch soll der Vorschuss sein? Bitte geben Sie die Höhe des Vorschusses in Euro an."
+        },
+        {
+          "distancePt": 52.13,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.72,
+            "widthPt": 314.55,
+            "xPt": 57.0,
+            "yPt": 326.16
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 314.55,
+                "xPt": 57.0,
+                "yPt": 326.16
+              },
+              "text": "13 Benötigen Sie einen Vorschuss für den unabweisbaren besonderen Bedarf?"
+            }
+          ],
+          "text": "13 Benötigen Sie einen Vorschuss für den unabweisbaren besonderen Bedarf?"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 57.0,
+        "yPt": 387.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "txtfBedarfVorschussHoehe",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "222 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 57.5,
+          "yPt": 387.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "dateUnterschriftPerson",
+      "group": "dateUnterschriftPerson",
+      "id": "p02-text-004",
+      "label": "15 Datum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.92,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 41.77,
+            "xPt": 57.0,
+            "yPt": 614.56
+          },
+          "relation": "group-header",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 41.77,
+                "xPt": 57.0,
+                "yPt": 614.56
+              },
+              "text": "15 Datum"
+            }
+          ],
+          "text": "15 Datum"
+        },
+        {
+          "distancePt": 31.13,
+          "lineIndex": 27,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.62,
+            "widthPt": 178.87,
+            "xPt": 57.0,
+            "yPt": 584.25
+          },
+          "relation": "above",
+          "score": 0.51,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.62,
+                "widthPt": 178.87,
+                "xPt": 57.0,
+                "yPt": 584.25
+              },
+              "text": "Ich bestätige, dass die Angaben richtig sind."
+            }
+          ],
+          "text": "Ich bestätige, dass die Angaben richtig sind."
+        },
+        {
+          "distancePt": 49.13,
+          "lineIndex": 26,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 20.71,
+            "widthPt": 380.44,
+            "xPt": 57.0,
+            "yPt": 554.16
+          },
+          "relation": "above",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 380.44,
+                "xPt": 57.0,
+                "yPt": 554.16
+              },
+              "text": "Näheres zum Datenschutz finden Sie im Internet unter: www.arbeitsagentur.de/datenerhebung"
+            },
+            {
+              "rect": {
+                "heightPt": 8.72,
+                "widthPt": 341.14,
+                "xPt": 57.0,
+                "yPt": 566.15
+              },
+              "text": "Falls Sie hierzu Fragen haben, melden Sie sich bei dem für Sie zuständigen Jobcenter."
+            }
+          ],
+          "text": "Näheres zum Datenschutz finden Sie im Internet unter: www.arbeitsagentur.de/datenerhebung\nFalls Sie hierzu Fragen haben, melden Sie sich bei dem für Sie zuständigen Jobcenter."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 57.0,
+        "yPt": 624.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateUnterschriftPerson",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "220 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 57.5,
+          "yPt": 624.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "dateUnterschriftBetreuer",
+      "group": "dateUnterschriftBetreuer",
+      "id": "p02-text-005",
+      "label": "17 Datum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 2.91,
+          "lineIndex": 31,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 41.77,
+            "xPt": 57.0,
+            "yPt": 671.57
+          },
+          "relation": "above",
+          "score": 0.92,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 41.77,
+                "xPt": 57.0,
+                "yPt": 671.57
+              },
+              "text": "17 Datum"
+            }
+          ],
+          "text": "17 Datum"
+        },
+        {
+          "distancePt": 59.92,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.52,
+            "widthPt": 41.77,
+            "xPt": 57.0,
+            "yPt": 614.56
+          },
+          "relation": "group-header",
+          "score": 0.24,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.52,
+                "widthPt": 41.77,
+                "xPt": 57.0,
+                "yPt": 614.56
+              },
+              "text": "15 Datum"
+            }
+          ],
+          "text": "15 Datum"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.0,
+        "widthPt": 75.0,
+        "xPt": 57.0,
+        "yPt": 681.0
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "dateUnterschriftBetreuer",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "218 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 0.93,
+        "kind": "stroke-rect",
+        "lineWidth": 1.0,
+        "rect": {
+          "heightPt": 17.0,
+          "widthPt": 74.0,
+          "xPt": 57.5,
+          "yPt": 681.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    }
+  ],
+  "form": {
+    "containsPersonalData": false,
+    "corpusVersion": "fex-de-0.1-pilot-2026-12-03",
+    "family": "buergergeld",
+    "holdoutSealed": false,
+    "id": "buergergeld-anlage-bb",
+    "localPath": "buergergeld/buergergeld-anlage-bb.pdf",
+    "manifestSchemaVersion": "1.1.0",
+    "pageCount": 2,
+    "pageSize": {
+      "heightPt": 841.89,
+      "widthPt": 595.28
+    },
+    "rotation": 0,
+    "sha256": "7f113da78445bc9ef48cf5d0853c3aea474b169ae6aad436cc8f4edcdc6c4cc1",
+    "split": "development",
+    "title": "Anlage BB – besonderer Bedarf"
+  },
+  "kind": "fex-de-field-ground-truth",
+  "metricsCompatibility": {
+    "excludedWidgetPolicy": "non-paper widgets are listed in excludedWidgets with a reason and are never scored",
+    "fieldCore": "id,type,pageIndex,rect,label,labelRequired,labelVerification map directly onto tools/metrics field GT fields",
+    "labelRequiredMeaning": "true for every accepted paper field; labelVerification=none marks a missing/unproven label instead of guessing, independent of the widget-geometry verification",
+    "rect": "tools/corpus/manifest.schema.json#/$defs/rect (xPt,yPt,widthPt,heightPt, display points, top-left)",
+    "typeExtension": "radio,choice are extra types; pushbutton widgets are excluded, never fields"
+  },
+  "pages": [
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 0,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 27,
+      "vectorRectCount": 14,
+      "widthPt": 595.28,
+      "writingLineCount": 3
+    },
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 1,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 30,
+      "vectorRectCount": 5,
+      "widthPt": 595.28,
+      "writingLineCount": 1
+    }
+  ],
+  "schemaVersion": "1.1.0",
+  "source": {
+    "coordinateSpace": "page-display-points-top-left",
+    "determinismScope": {
+      "byteIdenticalRuns": 2,
+      "host": "Linux x86_64",
+      "note": "Byte determinism is verified only on this host with these tool versions; sorted keys, fixed rounding and no timestamps remove run-to-run variance. Other hosts or tool versions are not claimed.",
+      "pythonVersion": "3.14.8",
+      "toolVersions": [
+        {
+          "name": "qpdf",
+          "version": "qpdf version 12.4.2"
+        },
+        {
+          "name": "mutool",
+          "version": "mutool version 1.28.5"
+        },
+        {
+          "name": "pdfinfo",
+          "version": "26.10.0"
+        }
+      ]
+    },
+    "evidence": [
+      "acroform-qpdf-json",
+      "acroform-widget-rect-qpdf-show-object",
+      "mupdf-stext-char-quads",
+      "mupdf-trace-rectangles",
+      "mupdf-trace-writing-lines",
+      "pdfinfo-page-geometry"
+    ],
+    "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
+    "extractorVersion": "1.2.0",
+    "generatedWithoutNetwork": true,
+    "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
+    "sourceBinding": {
+      "acroFormFieldCount": 27,
+      "bindingNote": "This GT is valid only for the exact source PDF edition above. Applying it to another sha256 requires a documented correspondence entry; filename, template lineage or family similarity is not sufficient.",
+      "correspondence": [],
+      "kind": "exact-source-pdf-sha256",
+      "paperFieldCount": 27,
+      "sourcePdfLocalPath": "buergergeld/buergergeld-anlage-bb.pdf",
+      "sourcePdfSha256": "7f113da78445bc9ef48cf5d0853c3aea474b169ae6aad436cc8f4edcdc6c4cc1"
+    },
+    "tools": [
+      {
+        "name": "qpdf",
+        "version": "qpdf version 12.4.2"
+      },
+      {
+        "name": "mutool",
+        "version": "mutool version 1.28.5"
+      },
+      {
+        "name": "pdfinfo",
+        "version": "26.10.0"
+      }
+    ]
+  }
+}

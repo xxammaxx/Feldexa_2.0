@@ -1,0 +1,11 @@
+{
+ "artifactId": "2026-12-05-t403-gt-full-v3",
+ "sourcePath": "worktrees/fex-de-t403-gt-full/specs/001-scanned-form-workflow/reports/artifacts/2026-12-05-t403-gt-full-v3",
+ "fieldGtSha256": "2411a3b775320a17eb5ef289fccef95cc6f37ad9a05ceb6edd7f93fa8fce0994",
+ "manifestSha256": "387a3a595dba49e82f62e5a096486d01fae3e5eebdc89e4e4a08985c779fb9a1",
+ "fixtureSha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463",
+ "fields": 388,
+ "run": "reports/t403/run-20261206-main-e2e-501/wohngeld-run.json",
+ "runHead": "3a8b4a0",
+ "note": "Independent print-edition reference for the T403 fixture, not the corpus Wohngeld edition. Metrics recomputed with the official Dart field_metrics after dropping optional labelRect/labelSpans (xPt) keys that field GT v1 rejects; geometry, labels and types unchanged."
+}

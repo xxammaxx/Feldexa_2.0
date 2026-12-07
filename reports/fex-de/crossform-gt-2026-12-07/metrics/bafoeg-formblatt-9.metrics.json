@@ -1,0 +1,245 @@
+{
+  "metricsSchemaVersion": 1,
+  "suiteId": "fex-de-corpus-gt-bafoeg-formblatt-9",
+  "gt": {
+    "schemaVersion": 1,
+    "suiteId": "fex-de-corpus-gt-bafoeg-formblatt-9",
+    "document": {
+      "family": "bafoeg",
+      "split": "development",
+      "sourceSha256": "1c39b12a1769493676efb37790ea56922c0b455c69bb5c511ceb2fe3bfe366f3",
+      "note": "converted from FEX-DE corpus GT 1.1.0; no product predictions"
+    },
+    "provenance": {
+      "kind": "vector",
+      "note": "AcroForm widgets + vector/text verification"
+    },
+    "pageCount": 2,
+    "fieldCount": 43,
+    "labelRequiredCount": 43,
+    "verification": {
+      "verified": 43,
+      "unverified": 0
+    },
+    "adaptedFrom": null
+  },
+  "predictions": {
+    "count": 34,
+    "labeled": 32,
+    "pages": 2
+  },
+  "matching": {
+    "iouThreshold": 0.5,
+    "gtFields": 43,
+    "predictions": 34,
+    "matchedPairs": 18,
+    "unmatchedGt": 25,
+    "unmatchedPredictions": 16,
+    "duplicateAssociations": {
+      "gtFieldsWithMultiplePredictions": 0,
+      "predictionsMatchingMultipleFields": 0,
+      "gtMultiplicity": [],
+      "predictionMultiplicity": []
+    }
+  },
+  "labels": {
+    "accuracy": {
+      "value": 0.7777777777777778,
+      "numerator": 14,
+      "denominator": 18
+    },
+    "coverage": {
+      "value": 1.0,
+      "numerator": 18,
+      "denominator": 18
+    },
+    "endToEndRecall": {
+      "value": 0.32558139534883723,
+      "numerator": 14,
+      "denominator": 43
+    },
+    "precision": {
+      "value": 0.4375,
+      "numerator": 14,
+      "denominator": 32
+    },
+    "f1": 0.37333333333333335,
+    "exactMatch": {
+      "value": 0.6666666666666666,
+      "numerator": 12,
+      "denominator": 18
+    },
+    "normalizedMatch": {
+      "value": 0.7777777777777778,
+      "numerator": 14,
+      "denominator": 18
+    },
+    "ambiguousClaims": {
+      "count": 0,
+      "groups": []
+    }
+  },
+  "detection": {
+    "iouThreshold": 0.5,
+    "typeAgnostic": {
+      "tp": 18,
+      "fp": 16,
+      "fn": 25,
+      "precision": {
+        "value": 0.5294117647058824,
+        "numerator": 18,
+        "denominator": 34
+      },
+      "recall": {
+        "value": 0.4186046511627907,
+        "numerator": 18,
+        "denominator": 43
+      },
+      "f1": 0.4675324675324676
+    },
+    "sameType": {
+      "tp": 17,
+      "fp": 17,
+      "fn": 26,
+      "precision": {
+        "value": 0.5,
+        "numerator": 17,
+        "denominator": 34
+      },
+      "recall": {
+        "value": 0.3953488372093023,
+        "numerator": 17,
+        "denominator": 43
+      },
+      "f1": 0.44155844155844154
+    }
+  },
+  "geometry": {
+    "matchedPairs": 18,
+    "iou": {
+      "samples": 18,
+      "mean": 0.6589474914015011,
+      "median": 0.6561266481901399
+    },
+    "dx": {
+      "samples": 18,
+      "mean": 0.0694444444444476,
+      "median": 0.05375000000003638
+    },
+    "dy": {
+      "samples": 18,
+      "mean": 0.6591666666666605,
+      "median": 0.07499999999996021
+    },
+    "cornerDistance": {
+      "samples": 18,
+      "mean": 2.4879455777157196,
+      "median": 1.5918081632032717
+    },
+    "widthDeviation": {
+      "samples": 18,
+      "mean": 1.9177777777777603,
+      "median": 1.964999999999975
+    },
+    "heightDeviation": {
+      "samples": 18,
+      "mean": 2.843888888888907,
+      "median": 1.9650000000000318
+    }
+  },
+  "types": {
+    "matchedPairs": 18,
+    "correct": 17,
+    "accuracy": {
+      "value": 0.9444444444444444,
+      "numerator": 17,
+      "denominator": 18
+    },
+    "confusionMatrix": [
+      {
+        "gtType": "text",
+        "predictedType": "text",
+        "count": 1
+      },
+      {
+        "gtType": "checkbox",
+        "predictedType": "checkbox",
+        "count": 16
+      },
+      {
+        "gtType": "multiline",
+        "predictedType": "text",
+        "count": 1
+      }
+    ]
+  },
+  "counts": {
+    "gtFields": 43,
+    "gtLabelRequired": 43,
+    "gtMissing": {
+      "count": 25,
+      "rate": {
+        "value": 0.5813953488372093,
+        "numerator": 25,
+        "denominator": 43
+      }
+    },
+    "gtMissingLabelRequired": {
+      "count": 25,
+      "rate": {
+        "value": 0.5813953488372093,
+        "numerator": 25,
+        "denominator": 43
+      }
+    },
+    "falsePredictions": {
+      "count": 16,
+      "rate": {
+        "value": 0.47058823529411764,
+        "numerator": 16,
+        "denominator": 34
+      }
+    },
+    "ambiguousLabelClaims": {
+      "count": 0,
+      "rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 18
+      }
+    },
+    "fullyCorrect": {
+      "count": 14,
+      "denominator": 43,
+      "rate": {
+        "value": 0.32558139534883723,
+        "numerator": 14,
+        "denominator": 43
+      }
+    }
+  },
+  "ocr": {
+    "status": "NOT_RUN",
+    "missingInput": "gt.textLines",
+    "lines": {
+      "gt": 0,
+      "ocr": 0
+    },
+    "cer": null,
+    "wer": null,
+    "pairing": null
+  },
+  "transition": {
+    "status": "NOT_RUN",
+    "missingInput": "--baseline",
+    "baselinePredictions": null,
+    "baselineMatched": null,
+    "unmatched": {
+      "count": null,
+      "denominator": null
+    },
+    "universe": null,
+    "fields": [],
+    "cells": {}
+  }
+}

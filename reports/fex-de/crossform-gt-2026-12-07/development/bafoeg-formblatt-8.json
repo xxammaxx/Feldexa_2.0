@@ -1,0 +1,5373 @@
+{
+  "counts": {
+    "byPage": [
+      {
+        "fields": 29,
+        "pageIndex": 0,
+        "widgets": 29
+      },
+      {
+        "fields": 22,
+        "pageIndex": 1,
+        "widgets": 22
+      }
+    ],
+    "excluded": {
+      "calculation-helper": 0,
+      "hidden": 0,
+      "out-of-page": 0,
+      "pushbutton": 0,
+      "screen-only": 0,
+      "zero-size": 0
+    },
+    "labelAmbiguous": 4,
+    "labelAssigned": 51,
+    "labelRequired": 51,
+    "labelVerification": {
+      "ambiguous": 4,
+      "none": 0,
+      "text-confirmed": 47
+    },
+    "paperFieldCount": 51,
+    "types": {
+      "checkbox": 7,
+      "multiline": 9,
+      "radio": 16,
+      "text": 19
+    },
+    "verification": {
+      "unverified": 0,
+      "vector-only": 0,
+      "widget-rect+text-confirmed": 2,
+      "widget-rect+vector-confirmed": 49
+    },
+    "widgetCount": 51
+  },
+  "excludedWidgets": [],
+  "fields": [
+    {
+      "fieldName": "Förderungsnummer",
+      "group": "Förderungsnummer",
+      "id": "p01-text-001",
+      "label": "Förderungsnummer (falls vorhanden)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.97,
+          "lineIndex": 1,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 99.03,
+            "xPt": 160.38,
+            "yPt": 30.7
+          },
+          "relation": "above",
+          "score": 0.89,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 99.03,
+                "xPt": 160.38,
+                "yPt": 30.7
+              },
+              "text": "Förderungsnummer (falls vorhanden)"
+            }
+          ],
+          "text": "Förderungsnummer (falls vorhanden)"
+        },
+        {
+          "distancePt": 11.27,
+          "lineIndex": 0,
+          "overlap": 0.63,
+          "rect": {
+            "heightPt": 18.77,
+            "widthPt": 272.4,
+            "xPt": 56.69,
+            "yPt": 72.99
+          },
+          "relation": "below",
+          "score": 0.12,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 18.77,
+                "widthPt": 272.4,
+                "xPt": 56.69,
+                "yPt": 72.99
+              },
+              "text": "08 – Antrag auf Vorausleistung"
+            }
+          ],
+          "text": "08 – Antrag auf Vorausleistung"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 21.42,
+        "widthPt": 280.04,
+        "xPt": 156.72,
+        "yPt": 40.3
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Förderungsnummer",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "439 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.99,
+        "distancePt": 6.39,
+        "iou": 0.62,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 33.79,
+          "widthPt": 280.4,
+          "xPt": 156.02,
+          "yPt": 27.75
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Name Zeile 1",
+      "group": "Name Zeile 1",
+      "id": "p01-text-002",
+      "label": "Name",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 16.0,
+            "xPt": 60.38,
+            "yPt": 253.85
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 16.0,
+                "xPt": 60.38,
+                "yPt": 253.85
+              },
+              "text": "Name"
+            }
+          ],
+          "text": "Name"
+        },
+        {
+          "distancePt": 20.59,
+          "lineIndex": 10,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.15,
+            "widthPt": 166.86,
+            "xPt": 56.69,
+            "yPt": 228.82
+          },
+          "relation": "group-header",
+          "score": 0.43,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.15,
+                "widthPt": 166.86,
+                "xPt": 56.69,
+                "yPt": 228.82
+              },
+              "text": "ANGABEN ZU MEINER PERSON"
+            }
+          ],
+          "text": "ANGABEN ZU MEINER PERSON"
+        },
+        {
+          "distancePt": 62.92,
+          "lineIndex": 9,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 40.91,
+            "xPt": 57.4,
+            "yPt": 187.23
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 40.91,
+                "xPt": 57.4,
+                "yPt": 187.23
+              },
+              "text": "notwendig."
+            }
+          ],
+          "text": "notwendig."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 184.14,
+        "xPt": 56.89,
+        "yPt": 257.56
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Name Zeile 1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "440 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.96,
+        "distancePt": 4.04,
+        "iou": 0.65,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 184.25,
+          "xPt": 56.69,
+          "yPt": 250.09
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Vorname Zeile 1",
+      "group": "Vorname Zeile 1",
+      "id": "p01-text-003",
+      "label": "Vorname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 24.01,
+            "xPt": 253.13,
+            "yPt": 253.85
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 24.01,
+                "xPt": 253.13,
+                "yPt": 253.85
+              },
+              "text": "Vorname"
+            }
+          ],
+          "text": "Vorname"
+        },
+        {
+          "distancePt": 48.77,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 382.05,
+            "xPt": 56.69,
+            "yPt": 201.28
+          },
+          "relation": "group-header",
+          "score": 0.28,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 382.05,
+                "xPt": 56.69,
+                "yPt": 201.28
+              },
+              "text": "Hinweise zu Ihren datenschutzrechtlichen Informationsrechten nach Art. 13 Datenschutz-Grundverordnung"
+            }
+          ],
+          "text": "Hinweise zu Ihren datenschutzrechtlichen Informationsrechten nach Art. 13 Datenschutz-Grundverordnung"
+        },
+        {
+          "distancePt": 38.77,
+          "lineIndex": 5,
+          "overlap": 0.72,
+          "rect": {
+            "heightPt": 17.51,
+            "widthPt": 382.05,
+            "xPt": 56.69,
+            "yPt": 201.28
+          },
+          "relation": "group-header",
+          "score": 0.23,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 382.05,
+                "xPt": 56.69,
+                "yPt": 201.28
+              },
+              "text": "Hinweise zu Ihren datenschutzrechtlichen Informationsrechten nach Art. 13 Datenschutz-Grundverordnung"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 328.16,
+                "xPt": 56.69,
+                "yPt": 211.28
+              },
+              "text": "(DSGVO) erhalten Sie beim Amt für Ausbildungsförderung oder unter www.bafög.de/hinweis."
+            }
+          ],
+          "text": "Hinweise zu Ihren datenschutzrechtlichen Informationsrechten nach Art. 13 Datenschutz-Grundverordnung\n(DSGVO) erhalten Sie beim Amt für Ausbildungsförderung oder unter www.bafög.de/hinweis."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 186.69,
+        "xPt": 249.71,
+        "yPt": 257.56
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Vorname Zeile 1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "441 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.96,
+        "distancePt": 4.04,
+        "iou": 0.65,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 187.09,
+          "xPt": 249.45,
+          "yPt": 250.09
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Geburtsdatum",
+      "group": "Geburtsdatum",
+      "id": "p01-text-004",
+      "label": "Geburtsdatum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 38.02,
+            "xPt": 60.38,
+            "yPt": 283.54
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 38.02,
+                "xPt": 60.38,
+                "yPt": 283.54
+              },
+              "text": "Geburtsdatum"
+            }
+          ],
+          "text": "Geburtsdatum"
+        },
+        {
+          "distancePt": 92.45,
+          "lineIndex": 9,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 40.91,
+            "xPt": 57.4,
+            "yPt": 187.23
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 40.91,
+                "xPt": 57.4,
+                "yPt": 187.23
+              },
+              "text": "notwendig."
+            }
+          ],
+          "text": "notwendig."
+        },
+        {
+          "distancePt": 28.88,
+          "lineIndex": 11,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 16.0,
+            "xPt": 60.38,
+            "yPt": 253.85
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 16.0,
+                "xPt": 60.38,
+                "yPt": 253.85
+              },
+              "text": "Name"
+            }
+          ],
+          "text": "Name"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 90.8,
+        "xPt": 56.89,
+        "yPt": 287.09
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Geburtsdatum",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "444 0 R",
+        "parentObject": "549 0 R",
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.97,
+        "distancePt": 3.81,
+        "iou": 0.67,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 90.71,
+          "xPt": 56.69,
+          "yPt": 279.85
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Geburtsort",
+      "group": "Geburtsort",
+      "id": "p01-text-005",
+      "label": "Geburtsort",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.13,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 28.34,
+            "xPt": 253.13,
+            "yPt": 283.54
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 28.34,
+                "xPt": 253.13,
+                "yPt": 283.54
+              },
+              "text": "Geburtsort"
+            }
+          ],
+          "text": "Geburtsort"
+        },
+        {
+          "distancePt": 29.9,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 24.01,
+            "xPt": 253.13,
+            "yPt": 253.85
+          },
+          "relation": "group-header",
+          "score": 0.36,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 24.01,
+                "xPt": 253.13,
+                "yPt": 253.85
+              },
+              "text": "Vorname"
+            }
+          ],
+          "text": "Vorname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 186.69,
+        "xPt": 249.71,
+        "yPt": 288.11
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Geburtsort",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "445 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.91,
+        "distancePt": 4.83,
+        "iou": 0.6,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 187.09,
+          "xPt": 249.45,
+          "yPt": 279.85
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "beide Elternteile",
+      "group": "beide Elternteile",
+      "id": "p01-check-001",
+      "label": "beide Elternteile",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.63,
+          "lineIndex": 17,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 68.0,
+            "xPt": 264.47,
+            "yPt": 335.29
+          },
+          "relation": "right",
+          "score": 0.62,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 68.0,
+                "xPt": 264.47,
+                "yPt": 335.29
+              },
+              "text": "beide Elternteile"
+            }
+          ],
+          "text": "beide Elternteile"
+        },
+        {
+          "distancePt": 44.46,
+          "lineIndex": 13,
+          "overlap": 0.68,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 28.34,
+            "xPt": 253.13,
+            "yPt": 283.54
+          },
+          "relation": "group-header",
+          "score": 0.2,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 28.34,
+                "xPt": 253.13,
+                "yPt": 283.54
+              },
+              "text": "Geburtsort"
+            }
+          ],
+          "text": "Geburtsort"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 249.53,
+        "yPt": 332.44
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "beide Elternteile",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "448 0 R",
+        "parentObject": "517 0 R",
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.31,
+          "xPt": 249.53,
+          "yPt": 332.44
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "einen Elternteil, und zwar",
+      "group": "einen Elternteil, und zwar",
+      "id": "p01-check-002",
+      "label": "einen Elternteil, und zwar",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.63,
+          "lineIndex": 76,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.86,
+            "widthPt": 89.82,
+            "xPt": 264.47,
+            "yPt": 354.43
+          },
+          "relation": "right",
+          "score": 0.62,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.86,
+                "widthPt": 89.82,
+                "xPt": 264.47,
+                "yPt": 354.43
+              },
+              "text": "einen Elternteil, und zwar"
+            }
+          ],
+          "text": "einen Elternteil, und zwar"
+        },
+        {
+          "distancePt": 11.11,
+          "lineIndex": 75,
+          "overlap": 0.68,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 24.01,
+            "xPt": 253.13,
+            "yPt": 374.07
+          },
+          "relation": "below",
+          "score": 0.13,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 24.01,
+                "xPt": 253.13,
+                "yPt": 374.07
+              },
+              "text": "Vorname"
+            }
+          ],
+          "text": "Vorname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 249.53,
+        "yPt": 351.25
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "einen Elternteil, und zwar",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "518 0 R",
+        "parentObject": "560 0 R",
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.31,
+          "xPt": 249.53,
+          "yPt": 351.25
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Name",
+      "group": "Name",
+      "id": "p01-text-006",
+      "label": "Name",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 74,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 16.0,
+            "xPt": 60.38,
+            "yPt": 374.07
+          },
+          "relation": "above",
+          "score": 1.0,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 16.0,
+                "xPt": 60.38,
+                "yPt": 374.07
+              },
+              "text": "Name"
+            }
+          ],
+          "text": "Name"
+        },
+        {
+          "distancePt": 34.64,
+          "lineIndex": 15,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 164.09,
+            "xPt": 56.69,
+            "yPt": 335.2
+          },
+          "relation": "above",
+          "score": 0.48,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 164.09,
+                "xPt": 56.69,
+                "yPt": 335.2
+              },
+              "text": "Der Antrag auf Vorausleistung bezieht sich auf"
+            }
+          ],
+          "text": "Der Antrag auf Vorausleistung bezieht sich auf"
+        },
+        {
+          "distancePt": 89.36,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 38.02,
+            "xPt": 60.38,
+            "yPt": 283.54
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 38.02,
+                "xPt": 60.38,
+                "yPt": 283.54
+              },
+              "text": "Geburtsdatum"
+            }
+          ],
+          "text": "Geburtsdatum"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 184.14,
+        "xPt": 56.89,
+        "yPt": 377.34
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Name",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "519 0 R",
+        "parentObject": "520 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.99,
+        "distancePt": 3.6,
+        "iou": 0.68,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 184.25,
+          "xPt": 56.69,
+          "yPt": 370.31
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Vorname",
+      "group": "Vorname",
+      "id": "p01-text-007",
+      "label": "Vorname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 75,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 24.01,
+            "xPt": 253.13,
+            "yPt": 374.07
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 24.01,
+                "xPt": 253.13,
+                "yPt": 374.07
+              },
+              "text": "Vorname"
+            }
+          ],
+          "text": "Vorname"
+        },
+        {
+          "distancePt": 89.36,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 28.34,
+            "xPt": 253.13,
+            "yPt": 283.54
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 28.34,
+                "xPt": 253.13,
+                "yPt": 283.54
+              },
+              "text": "Geburtsort"
+            }
+          ],
+          "text": "Geburtsort"
+        },
+        {
+          "distancePt": 119.13,
+          "lineIndex": 12,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 24.01,
+            "xPt": 253.13,
+            "yPt": 253.85
+          },
+          "relation": "group-header",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 24.01,
+                "xPt": 253.13,
+                "yPt": 253.85
+              },
+              "text": "Vorname"
+            }
+          ],
+          "text": "Vorname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 186.69,
+        "xPt": 249.71,
+        "yPt": 377.34
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Vorname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "521 0 R",
+        "parentObject": "522 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.99,
+        "distancePt": 3.6,
+        "iou": 0.68,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 187.09,
+          "xPt": 249.45,
+          "yPt": 370.31
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "von",
+      "group": "von",
+      "id": "p01-text-008",
+      "label": "von",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 3.25,
+            "widthPt": 9.67,
+            "xPt": 253.13,
+            "yPt": 404.56
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 3.25,
+                "widthPt": 9.67,
+                "xPt": 253.13,
+                "yPt": 404.56
+              },
+              "text": "von"
+            }
+          ],
+          "text": "von"
+        },
+        {
+          "distancePt": 28.32,
+          "lineIndex": 75,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 24.01,
+            "xPt": 253.13,
+            "yPt": 374.07
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 24.01,
+                "xPt": 253.13,
+                "yPt": 374.07
+              },
+              "text": "Vorname"
+            }
+          ],
+          "text": "Vorname"
+        },
+        {
+          "distancePt": 118.77,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 28.34,
+            "xPt": 253.13,
+            "yPt": 283.54
+          },
+          "relation": "group-header",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 28.34,
+                "xPt": 253.13,
+                "yPt": 283.54
+              },
+              "text": "Geburtsort"
+            }
+          ],
+          "text": "Geburtsort"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 59.65,
+        "xPt": 249.56,
+        "yPt": 406.75
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "von",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "523 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.98,
+        "distancePt": 3.63,
+        "iou": 0.68,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 59.53,
+          "xPt": 249.45,
+          "yPt": 399.69
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "bis",
+      "group": "bis",
+      "id": "p01-text-009",
+      "label": "bis",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 7.67,
+            "xPt": 338.17,
+            "yPt": 403.44
+          },
+          "relation": "above",
+          "score": 1.0,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 7.67,
+                "xPt": 338.17,
+                "yPt": 403.44
+              },
+              "text": "bis"
+            }
+          ],
+          "text": "bis"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 58.15,
+        "xPt": 334.74,
+        "yPt": 406.75
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "bis",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "524 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.98,
+        "distancePt": 3.65,
+        "iou": 0.67,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 57.82,
+          "xPt": 334.49,
+          "yPt": 399.69
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Bescheiddatum",
+      "group": "Bescheiddatum",
+      "id": "p01-text-010",
+      "label": "Bescheiddatum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 41,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 41.35,
+            "xPt": 253.84,
+            "yPt": 447.38
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 41.35,
+                "xPt": 253.84,
+                "yPt": 447.38
+              },
+              "text": "Bescheiddatum"
+            }
+          ],
+          "text": "Bescheiddatum"
+        },
+        {
+          "distancePt": 72.83,
+          "lineIndex": 75,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 24.01,
+            "xPt": 253.13,
+            "yPt": 374.07
+          },
+          "relation": "group-header",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 24.01,
+                "xPt": 253.13,
+                "yPt": 374.07
+              },
+              "text": "Vorname"
+            }
+          ],
+          "text": "Vorname"
+        },
+        {
+          "distancePt": 163.28,
+          "lineIndex": 13,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 28.34,
+            "xPt": 253.13,
+            "yPt": 283.54
+          },
+          "relation": "group-header",
+          "score": 0.3,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 28.34,
+                "xPt": 253.13,
+                "yPt": 283.54
+              },
+              "text": "Geburtsort"
+            }
+          ],
+          "text": "Geburtsort"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 90.8,
+        "xPt": 250.13,
+        "yPt": 451.26
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Bescheiddatum",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "550 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.95,
+        "distancePt": 4.21,
+        "iou": 0.64,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 90.71,
+          "xPt": 250.16,
+          "yPt": 443.62
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Euro Zeile 8",
+      "group": "Euro Zeile 8",
+      "id": "p01-text-011",
+      "label": "Euro",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 44,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 479.98
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 479.98
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        },
+        {
+          "distancePt": 75.57,
+          "lineIndex": 18,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 3.25,
+            "widthPt": 9.67,
+            "xPt": 253.13,
+            "yPt": 404.56
+          },
+          "relation": "group-header",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 3.25,
+                "widthPt": 9.67,
+                "xPt": 253.13,
+                "yPt": 404.56
+              },
+              "text": "von"
+            }
+          ],
+          "text": "von"
+        },
+        {
+          "distancePt": 104.95,
+          "lineIndex": 75,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 24.01,
+            "xPt": 253.13,
+            "yPt": 374.07
+          },
+          "relation": "group-header",
+          "score": 0.36,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 24.01,
+                "xPt": 253.13,
+                "yPt": 374.07
+              },
+              "text": "Vorname"
+            }
+          ],
+          "text": "Vorname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 77.6,
+        "xPt": 249.71,
+        "yPt": 483.38
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Euro Zeile 8",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "553 0 R",
+        "parentObject": "556 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.98,
+        "distancePt": 3.73,
+        "iou": 0.67,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 77.95,
+          "xPt": 249.45,
+          "yPt": 476.22
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Leistung Eltern Unterhaltsbetrag",
+      "group": "Leistung Eltern Unterhaltsbetrag",
+      "id": "p01-radio-001",
+      "label": "nicht",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.86,
+          "lineIndex": 49,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 16.9,
+            "xPt": 264.33,
+            "yPt": 507.68
+          },
+          "relation": "right",
+          "score": 0.61,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 16.9,
+                "xPt": 264.33,
+                "yPt": 507.68
+              },
+              "text": "nicht"
+            }
+          ],
+          "text": "nicht"
+        },
+        {
+          "distancePt": 12.0,
+          "lineIndex": 46,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.92,
+            "widthPt": 180.44,
+            "xPt": 56.69,
+            "yPt": 507.58
+          },
+          "relation": "left",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.92,
+                "widthPt": 180.44,
+                "xPt": 56.69,
+                "yPt": 507.58
+              },
+              "text": "Davon leisten meine Eltern/leistet mein Elternteil"
+            }
+          ],
+          "text": "Davon leisten meine Eltern/leistet mein Elternteil"
+        },
+        {
+          "distancePt": 20.32,
+          "lineIndex": 44,
+          "overlap": 0.65,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 479.98
+          },
+          "relation": "group-header",
+          "score": 0.28,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 479.98
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 249.13,
+        "yPt": 504.66
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Leistung Eltern Unterhaltsbetrag",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "561 0 R",
+        "parentObject": "571 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 249.13,
+          "yPt": 504.66
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Leistung Eltern Unterhaltsbetrag",
+      "group": "Leistung Eltern Unterhaltsbetrag",
+      "id": "p01-radio-002",
+      "label": "nur in Höhe von",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.45,
+          "lineIndex": 50,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.86,
+            "widthPt": 56.47,
+            "xPt": 301.89,
+            "yPt": 507.64
+          },
+          "relation": "right",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.86,
+                "widthPt": 56.47,
+                "xPt": 301.89,
+                "yPt": 507.64
+              },
+              "text": "nur in Höhe von"
+            }
+          ],
+          "text": "nur in Höhe von"
+        },
+        {
+          "distancePt": 52.91,
+          "lineIndex": 41,
+          "overlap": 0.71,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 41.35,
+            "xPt": 253.84,
+            "yPt": 447.38
+          },
+          "relation": "group-header",
+          "score": 0.19,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 41.35,
+                "xPt": 253.84,
+                "yPt": 447.38
+              },
+              "text": "Bescheiddatum"
+            }
+          ],
+          "text": "Bescheiddatum"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 287.1,
+        "yPt": 504.66
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Leistung Eltern Unterhaltsbetrag",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "563 0 R",
+        "parentObject": "571 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 287.1,
+          "yPt": 504.66
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Euro Zeile 9",
+      "group": "Euro Zeile 9",
+      "id": "p01-text-012",
+      "label": "Euro",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 45,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 14.34,
+            "xPt": 369.35,
+            "yPt": 508.94
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 14.34,
+                "xPt": 369.35,
+                "yPt": 508.94
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 70.62,
+        "xPt": 365.57,
+        "yPt": 511.31
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Euro Zeile 9",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "557 0 R",
+        "parentObject": "607 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 3.3,
+        "iou": 0.69,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 70.87,
+          "xPt": 365.67,
+          "yPt": 504.58
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Leistung Eltern erfolglos",
+      "group": "Leistung Eltern erfolglos",
+      "id": "p01-radio-003",
+      "label": "ja",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.86,
+          "lineIndex": 38,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 6.22,
+            "xPt": 264.33,
+            "yPt": 565.75
+          },
+          "relation": "right",
+          "score": 0.61,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 6.22,
+                "xPt": 264.33,
+                "yPt": 565.75
+              },
+              "text": "ja"
+            }
+          ],
+          "text": "ja"
+        },
+        {
+          "distancePt": 8.81,
+          "lineIndex": 35,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 183.63,
+            "xPt": 56.69,
+            "yPt": 563.39
+          },
+          "relation": "left",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 183.63,
+                "xPt": 56.69,
+                "yPt": 563.39
+              },
+              "text": "Ich habe meine Eltern/meinen Elternteil erfolglos"
+            }
+          ],
+          "text": "Ich habe meine Eltern/meinen Elternteil erfolglos"
+        },
+        {
+          "distancePt": 8.56,
+          "lineIndex": 51,
+          "overlap": 0.75,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 200.94,
+            "xPt": 56.69,
+            "yPt": 547.72
+          },
+          "relation": "group-header",
+          "score": 0.41,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 200.94,
+                "xPt": 56.69,
+                "yPt": 547.72
+              },
+              "text": "Erklärung, wenn noch kein BAföG-Bescheid vorliegt"
+            }
+          ],
+          "text": "Erklärung, wenn noch kein BAföG-Bescheid vorliegt"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 249.13,
+        "yPt": 563.79
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Leistung Eltern erfolglos",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "608 0 R",
+        "parentObject": "609 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.01,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.33,
+          "widthPt": 11.34,
+          "xPt": 249.13,
+          "yPt": 563.79
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Leistung Eltern erfolglos",
+      "group": "Leistung Eltern erfolglos",
+      "id": "p01-radio-004",
+      "label": "nein",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.45,
+          "lineIndex": 39,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 15.12,
+            "xPt": 301.89,
+            "yPt": 565.75
+          },
+          "relation": "right",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 15.12,
+                "xPt": 301.89,
+                "yPt": 565.75
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 287.1,
+        "yPt": 563.79
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Leistung Eltern erfolglos",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "610 0 R",
+        "parentObject": "609 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.01,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.33,
+          "widthPt": 11.34,
+          "xPt": 287.1,
+          "yPt": 563.79
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Leistung Eltern trotz Aufforderung",
+      "group": "Leistung Eltern trotz Aufforderung",
+      "id": "p01-radio-005",
+      "label": "nicht",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.86,
+          "lineIndex": 34,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 16.9,
+            "xPt": 264.33,
+            "yPt": 600.5
+          },
+          "relation": "right",
+          "score": 0.61,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 16.9,
+                "xPt": 264.33,
+                "yPt": 600.5
+              },
+              "text": "nicht"
+            }
+          ],
+          "text": "nicht"
+        },
+        {
+          "distancePt": 8.82,
+          "lineIndex": 31,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.92,
+            "widthPt": 183.62,
+            "xPt": 56.69,
+            "yPt": 597.57
+          },
+          "relation": "left",
+          "score": 0.45,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.92,
+                "widthPt": 183.62,
+                "xPt": 56.69,
+                "yPt": 597.57
+              },
+              "text": "Meine Eltern leisten/Mein Elternteil leistet mir trotz"
+            }
+          ],
+          "text": "Meine Eltern leisten/Mein Elternteil leistet mir trotz"
+        },
+        {
+          "distancePt": 41.94,
+          "lineIndex": 51,
+          "overlap": 0.75,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 200.94,
+            "xPt": 56.69,
+            "yPt": 547.72
+          },
+          "relation": "group-header",
+          "score": 0.23,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 200.94,
+                "xPt": 56.69,
+                "yPt": 547.72
+              },
+              "text": "Erklärung, wenn noch kein BAföG-Bescheid vorliegt"
+            }
+          ],
+          "text": "Erklärung, wenn noch kein BAföG-Bescheid vorliegt"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 249.13,
+        "yPt": 597.17
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Leistung Eltern trotz Aufforderung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "611 0 R",
+        "parentObject": "612 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 249.13,
+          "yPt": 597.17
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Leistung Eltern trotz Aufforderung",
+      "group": "Leistung Eltern trotz Aufforderung",
+      "id": "p01-radio-006",
+      "label": "nur in Höhe von",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.45,
+          "lineIndex": 83,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.86,
+            "widthPt": 56.47,
+            "xPt": 301.89,
+            "yPt": 600.63
+          },
+          "relation": "right",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.86,
+                "widthPt": 56.47,
+                "xPt": 301.89,
+                "yPt": 600.63
+              },
+              "text": "nur in Höhe von"
+            }
+          ],
+          "text": "nur in Höhe von"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 287.1,
+        "yPt": 597.17
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Leistung Eltern trotz Aufforderung",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "613 0 R",
+        "parentObject": "612 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 287.1,
+          "yPt": 597.17
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Euro Zeile 11",
+      "group": "Euro Zeile 11",
+      "id": "p01-text-013",
+      "label": "Euro",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 82,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 14.34,
+            "xPt": 369.35,
+            "yPt": 601.93
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 14.34,
+                "xPt": 369.35,
+                "yPt": 601.93
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        },
+        {
+          "distancePt": 90.94,
+          "lineIndex": 45,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 14.34,
+            "xPt": 369.35,
+            "yPt": 508.94
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 14.34,
+                "xPt": 369.35,
+                "yPt": 508.94
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 70.62,
+        "xPt": 365.57,
+        "yPt": 604.25
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Euro Zeile 11",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "614 0 R",
+        "parentObject": "620 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 3.25,
+        "iou": 0.69,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 70.87,
+          "xPt": 365.67,
+          "yPt": 597.57
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Personen Antrag Bezug",
+      "group": "Personen Antrag Bezug",
+      "id": "p01-radio-007",
+      "label": "nein",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 3.86,
+          "lineIndex": 91,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 15.12,
+            "xPt": 264.33,
+            "yPt": 655.55
+          },
+          "relation": "right",
+          "score": 0.61,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 15.12,
+                "xPt": 264.33,
+                "yPt": 655.55
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        },
+        {
+          "distancePt": 5.99,
+          "lineIndex": 85,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 186.45,
+            "xPt": 56.69,
+            "yPt": 652.62
+          },
+          "relation": "left",
+          "score": 0.54,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 186.45,
+                "xPt": 56.69,
+                "yPt": 652.62
+              },
+              "text": "Die Person/Personen, auf die sich dieser  Antrag"
+            }
+          ],
+          "text": "Die Person/Personen, auf die sich dieser  Antrag"
+        },
+        {
+          "distancePt": 168.46,
+          "lineIndex": 44,
+          "overlap": 0.65,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 479.98
+          },
+          "relation": "group-header",
+          "score": 0.19,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 479.98
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 249.13,
+        "yPt": 652.8
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Personen Antrag Bezug",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "615 0 R",
+        "parentObject": "616 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 249.13,
+          "yPt": 652.8
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Personen Antrag Bezug",
+      "group": "Personen Antrag Bezug",
+      "id": "p01-radio-008",
+      "label": "ja, und zwar",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.45,
+          "lineIndex": 92,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 43.13,
+            "xPt": 301.89,
+            "yPt": 655.55
+          },
+          "relation": "right",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 43.13,
+                "xPt": 301.89,
+                "yPt": 655.55
+              },
+              "text": "ja, und zwar"
+            }
+          ],
+          "text": "ja, und zwar"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 287.1,
+        "yPt": 652.8
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Personen Antrag Bezug",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "617 0 R",
+        "parentObject": "616 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 287.1,
+          "yPt": 652.8
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Art der angebotenen Sachleistungen",
+      "group": "Art der angebotenen Sachleistungen",
+      "id": "p01-text-014",
+      "label": "Art der angebotenen Sachleistungen",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 84,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 97.39,
+            "xPt": 60.38,
+            "yPt": 687.48
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 97.39,
+                "xPt": 60.38,
+                "yPt": 687.48
+              },
+              "text": "Art der angebotenen Sachleistungen"
+            }
+          ],
+          "text": "Art der angebotenen Sachleistungen"
+        },
+        {
+          "distancePt": 13.08,
+          "lineIndex": 87,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 17.1,
+            "widthPt": 184.25,
+            "xPt": 56.69,
+            "yPt": 662.22
+          },
+          "relation": "group-header",
+          "score": 0.5,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.96,
+                "widthPt": 184.25,
+                "xPt": 56.69,
+                "yPt": 662.22
+              },
+              "text": "bezieht, hat/haben mir Unterhalt durch Sachleistun­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 65.05,
+                "xPt": 56.69,
+                "yPt": 671.91
+              },
+              "text": "gen  angeboten."
+            }
+          ],
+          "text": "bezieht, hat/haben mir Unterhalt durch Sachleistun­\ngen  angeboten."
+        },
+        {
+          "distancePt": 23.23,
+          "lineIndex": 86,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 17.1,
+            "widthPt": 184.25,
+            "xPt": 56.69,
+            "yPt": 662.22
+          },
+          "relation": "group-header",
+          "score": 0.41,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.96,
+                "widthPt": 184.25,
+                "xPt": 56.69,
+                "yPt": 662.22
+              },
+              "text": "bezieht, hat/haben mir Unterhalt durch Sachleistun­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 65.05,
+                "xPt": 56.69,
+                "yPt": 671.91
+              },
+              "text": "gen  angeboten."
+            }
+          ],
+          "text": "bezieht, hat/haben mir Unterhalt durch Sachleistun­\ngen  angeboten."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 14.07,
+        "widthPt": 379.57,
+        "xPt": 56.62,
+        "yPt": 692.4
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Art der angebotenen Sachleistungen",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "621 0 R",
+        "parentObject": "626 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 4.31,
+        "iou": 0.62,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 379.85,
+          "xPt": 56.69,
+          "yPt": 683.8
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Von dem Angebot habe ich gebrauch gemacht",
+      "group": "Von dem Angebot habe ich gebrauch gemacht",
+      "id": "p01-radio-009",
+      "label": "ja",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 3.86,
+          "lineIndex": 93,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 6.22,
+            "xPt": 264.33,
+            "yPt": 715.0
+          },
+          "relation": "right",
+          "score": 0.61,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 6.22,
+                "xPt": 264.33,
+                "yPt": 715.0
+              },
+              "text": "ja"
+            }
+          ],
+          "text": "ja"
+        },
+        {
+          "distancePt": 5.97,
+          "lineIndex": 88,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 186.47,
+            "xPt": 56.69,
+            "yPt": 712.14
+          },
+          "relation": "left",
+          "score": 0.54,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 186.47,
+                "xPt": 56.69,
+                "yPt": 712.14
+              },
+              "text": "Von dem Angebot (Unterhaltsbestimmung) habe ich"
+            }
+          ],
+          "text": "Von dem Angebot (Unterhaltsbestimmung) habe ich"
+        },
+        {
+          "distancePt": 227.81,
+          "lineIndex": 44,
+          "overlap": 0.65,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 479.98
+          },
+          "relation": "group-header",
+          "score": 0.17,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 479.98
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 249.13,
+        "yPt": 712.15
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Von dem Angebot habe ich gebrauch gemacht",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "627 0 R",
+        "parentObject": "628 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 249.13,
+          "yPt": 712.15
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Von dem Angebot habe ich gebrauch gemacht",
+      "group": "Von dem Angebot habe ich gebrauch gemacht",
+      "id": "p01-radio-010",
+      "label": "nein, weil",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.45,
+          "lineIndex": 94,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 6.86,
+            "widthPt": 33.34,
+            "xPt": 301.89,
+            "yPt": 715.0
+          },
+          "relation": "right",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.86,
+                "widthPt": 33.34,
+                "xPt": 301.89,
+                "yPt": 715.0
+              },
+              "text": "nein, weil"
+            }
+          ],
+          "text": "nein, weil"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 287.1,
+        "yPt": 712.15
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Von dem Angebot habe ich gebrauch gemacht",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "629 0 R",
+        "parentObject": "628 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 287.1,
+          "yPt": 712.15
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Gründe",
+      "group": "Gründe",
+      "id": "p01-text-015",
+      "label": "Gründe",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.39,
+          "lineIndex": 90,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 20.01,
+            "xPt": 60.38,
+            "yPt": 737.09
+          },
+          "relation": "above",
+          "score": 0.99,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 20.01,
+                "xPt": 60.38,
+                "yPt": 737.09
+              },
+              "text": "Gründe"
+            }
+          ],
+          "text": "Gründe"
+        },
+        {
+          "distancePt": 12.67,
+          "lineIndex": 89,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 68.03,
+            "xPt": 56.69,
+            "yPt": 721.74
+          },
+          "relation": "above",
+          "score": 0.72,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 68.03,
+                "xPt": 56.69,
+                "yPt": 721.74
+              },
+              "text": "Gebrauch gemacht"
+            }
+          ],
+          "text": "Gebrauch gemacht"
+        },
+        {
+          "distancePt": 62.6,
+          "lineIndex": 87,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 17.1,
+            "widthPt": 184.25,
+            "xPt": 56.69,
+            "yPt": 662.22
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 6.96,
+                "widthPt": 184.25,
+                "xPt": 56.69,
+                "yPt": 662.22
+              },
+              "text": "bezieht, hat/haben mir Unterhalt durch Sachleistun­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 65.05,
+                "xPt": 56.69,
+                "yPt": 671.91
+              },
+              "text": "gen  angeboten."
+            }
+          ],
+          "text": "bezieht, hat/haben mir Unterhalt durch Sachleistun­\ngen  angeboten."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 14.07,
+        "widthPt": 379.57,
+        "xPt": 56.62,
+        "yPt": 741.92
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Gründe",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "630 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 4.22,
+        "iou": 0.62,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 379.85,
+          "xPt": 56.69,
+          "yPt": 733.4
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Unterhaltsbestimmung gerichtlich abgeändert",
+      "group": "Unterhaltsbestimmung gerichtlich abgeändert",
+      "id": "p01-radio-011",
+      "label": "nein",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.45,
+          "lineIndex": 98,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 15.12,
+            "xPt": 301.89,
+            "yPt": 768.23
+          },
+          "relation": "right",
+          "score": 0.63,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 15.12,
+                "xPt": 301.89,
+                "yPt": 768.23
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 287.1,
+        "yPt": 764.95
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Unterhaltsbestimmung gerichtlich abgeändert",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "632 0 R",
+        "parentObject": "701 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 287.1,
+          "yPt": 764.95
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Unterhaltsbestimmung gerichtlich abgeändert",
+      "group": "Unterhaltsbestimmung gerichtlich abgeändert",
+      "id": "p01-radio-012",
+      "label": "ja",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.86,
+          "lineIndex": 97,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 6.22,
+            "xPt": 264.33,
+            "yPt": 768.23
+          },
+          "relation": "right",
+          "score": 0.61,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 6.22,
+                "xPt": 264.33,
+                "yPt": 768.23
+              },
+              "text": "ja"
+            }
+          ],
+          "text": "ja"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 249.13,
+        "yPt": 765.17
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Unterhaltsbestimmung gerichtlich abgeändert",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "631 0 R",
+        "parentObject": "701 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 249.13,
+          "yPt": 765.17
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "auszubildende Person",
+      "group": "auszubildende Person",
+      "id": "p02-text-001",
+      "label": "auszubildende Person",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 2,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 59.36,
+            "xPt": 61.09,
+            "yPt": 31.18
+          },
+          "relation": "above",
+          "score": 1.0,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 59.36,
+                "xPt": 61.09,
+                "yPt": 31.18
+              },
+              "text": "auszubildende Person"
+            }
+          ],
+          "text": "auszubildende Person"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 379.43,
+        "xPt": 56.62,
+        "yPt": 34.2
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "auszubildende Person",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "636 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.96,
+        "distancePt": 4.07,
+        "iou": 0.65,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 378.43,
+          "xPt": 56.69,
+          "yPt": 26.72
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "eigene Kinder ja",
+      "group": "eigene Kinder ja",
+      "id": "p02-check-001",
+      "label": "ja, und zwar",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.79,
+          "lineIndex": 27,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 43.13,
+            "xPt": 264.33,
+            "yPt": 91.16
+          },
+          "relation": "right",
+          "score": 0.61,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 43.13,
+                "xPt": 264.33,
+                "yPt": 91.16
+              },
+              "text": "ja, und zwar"
+            }
+          ],
+          "text": "ja, und zwar"
+        },
+        {
+          "distancePt": 18.23,
+          "lineIndex": 25,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 174.31,
+            "xPt": 56.69,
+            "yPt": 90.0
+          },
+          "relation": "left",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 174.31,
+                "xPt": 56.69,
+                "yPt": 90.0
+              },
+              "text": "Ich erhalte regelmäßige Leistungen von anderen"
+            }
+          ],
+          "text": "Ich erhalte regelmäßige Leistungen von anderen"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 249.23,
+        "yPt": 88.12
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "eigene Kinder ja",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "640 0 R",
+        "parentObject": "770 0 R",
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.72,
+          "widthPt": 11.31,
+          "xPt": 249.23,
+          "yPt": 88.12
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Person",
+      "group": "Person",
+      "id": "p02-text-002",
+      "label": "Person",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 107,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 19.01,
+            "xPt": 318.33,
+            "yPt": 91.99
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 19.01,
+                "xPt": 318.33,
+                "yPt": 91.99
+              },
+              "text": "Person"
+            }
+          ],
+          "text": "Person"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 122.21,
+        "xPt": 314.69,
+        "yPt": 94.77
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Person",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "686 0 R",
+        "parentObject": "752 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 3.11,
+        "iou": 0.7,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 121.89,
+          "xPt": 314.65,
+          "yPt": 88.23
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Euro Zeile 18",
+      "group": "Euro Zeile 18",
+      "id": "p02-text-003",
+      "label": "Euro",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 131.26
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 131.26
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        },
+        {
+          "distancePt": 38.26,
+          "lineIndex": 107,
+          "overlap": 0.49,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 19.01,
+            "xPt": 318.33,
+            "yPt": 91.99
+          },
+          "relation": "group-header",
+          "score": 0.16,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 19.01,
+                "xPt": 318.33,
+                "yPt": 91.99
+              },
+              "text": "Person"
+            }
+          ],
+          "text": "Person"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 78.36,
+        "xPt": 249.24,
+        "yPt": 134.62
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Euro Zeile 18",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "753 0 R",
+        "parentObject": "771 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.98,
+        "distancePt": 3.69,
+        "iou": 0.68,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 77.95,
+          "xPt": 249.45,
+          "yPt": 127.5
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "seit Zeile 18",
+      "group": "seit Zeile 18",
+      "id": "p02-text-004",
+      "label": "seit",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 35,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 9.34,
+            "xPt": 340.3,
+            "yPt": 131.32
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 9.34,
+                "xPt": 340.3,
+                "yPt": 131.32
+              },
+              "text": "seit"
+            }
+          ],
+          "text": "seit"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 91.38,
+        "xPt": 336.75,
+        "yPt": 134.96
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "seit Zeile 18",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "757 0 R",
+        "parentObject": "764 0 R",
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.96,
+        "distancePt": 3.99,
+        "iou": 0.65,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 90.71,
+          "xPt": 336.61,
+          "yPt": 127.56
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Unterkunft",
+      "group": "Unterkunft",
+      "id": "p02-check-002",
+      "label": "Unterkunft",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.79,
+          "lineIndex": 19,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.92,
+            "widthPt": 36.9,
+            "xPt": 264.33,
+            "yPt": 159.59
+          },
+          "relation": "right",
+          "score": 0.61,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.92,
+                "widthPt": 36.9,
+                "xPt": 264.33,
+                "yPt": 159.59
+              },
+              "text": "Unterkunft"
+            }
+          ],
+          "text": "Unterkunft"
+        },
+        {
+          "distancePt": 20.13,
+          "lineIndex": 30,
+          "overlap": 0.65,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 131.26
+          },
+          "relation": "group-header",
+          "score": 0.28,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 131.26
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 249.23,
+        "yPt": 155.76
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Unterkunft",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "772 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.31,
+          "xPt": 249.23,
+          "yPt": 155.76
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Frühstück",
+      "group": "Frühstück",
+      "id": "p02-check-003",
+      "label": "Frühstück",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.96,
+          "lineIndex": 20,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.86,
+            "widthPt": 35.12,
+            "xPt": 264.5,
+            "yPt": 174.18
+          },
+          "relation": "right",
+          "score": 0.6,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.86,
+                "widthPt": 35.12,
+                "xPt": 264.5,
+                "yPt": 174.18
+              },
+              "text": "Frühstück"
+            }
+          ],
+          "text": "Frühstück"
+        },
+        {
+          "distancePt": 35.18,
+          "lineIndex": 30,
+          "overlap": 0.65,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 131.26
+          },
+          "relation": "group-header",
+          "score": 0.22,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 131.26
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 249.23,
+        "yPt": 170.81
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Frühstück",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "773 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.72,
+          "widthPt": 11.31,
+          "xPt": 249.23,
+          "yPt": 170.81
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "seit Zeile 19",
+      "group": "seit Zeile 19",
+      "id": "p02-text-005",
+      "label": "seit",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 40,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 9.34,
+            "xPt": 340.3,
+            "yPt": 177.6
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 9.34,
+                "xPt": 340.3,
+                "yPt": 177.6
+              },
+              "text": "seit"
+            }
+          ],
+          "text": "seit"
+        },
+        {
+          "distancePt": 45.09,
+          "lineIndex": 35,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 9.34,
+            "xPt": 340.3,
+            "yPt": 131.32
+          },
+          "relation": "group-header",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 9.34,
+                "xPt": 340.3,
+                "yPt": 131.32
+              },
+              "text": "seit"
+            }
+          ],
+          "text": "seit"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 91.38,
+        "xPt": 336.75,
+        "yPt": 180.77
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "seit Zeile 19",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "765 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.99,
+        "distancePt": 3.52,
+        "iou": 0.69,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 90.71,
+          "xPt": 336.61,
+          "yPt": 173.85
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Mittagessen",
+      "group": "Mittagessen",
+      "id": "p02-check-004",
+      "label": "Mittagessen",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.96,
+          "lineIndex": 23,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 43.13,
+            "xPt": 264.5,
+            "yPt": 189.81
+          },
+          "relation": "right",
+          "score": 0.6,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 43.13,
+                "xPt": 264.5,
+                "yPt": 189.81
+              },
+              "text": "Mittagessen"
+            }
+          ],
+          "text": "Mittagessen"
+        },
+        {
+          "distancePt": 50.89,
+          "lineIndex": 30,
+          "overlap": 0.65,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 131.26
+          },
+          "relation": "group-header",
+          "score": 0.18,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 131.26
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 249.23,
+        "yPt": 186.52
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Mittagessen",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "774 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.71,
+          "widthPt": 11.31,
+          "xPt": 249.23,
+          "yPt": 186.52
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Abendessen",
+      "group": "Abendessen",
+      "id": "p02-check-005",
+      "label": "Abendessen",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.96,
+          "lineIndex": 24,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 44.47,
+            "xPt": 264.5,
+            "yPt": 204.69
+          },
+          "relation": "right",
+          "score": 0.6,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 44.47,
+                "xPt": 264.5,
+                "yPt": 204.69
+              },
+              "text": "Abendessen"
+            }
+          ],
+          "text": "Abendessen"
+        },
+        {
+          "distancePt": 65.29,
+          "lineIndex": 30,
+          "overlap": 0.65,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 131.26
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 131.26
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        },
+        {
+          "distancePt": 10.11,
+          "lineIndex": 14,
+          "overlap": 0.65,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 222.74
+          },
+          "relation": "below",
+          "score": 0.13,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 222.74
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.71,
+        "widthPt": 11.31,
+        "xPt": 249.23,
+        "yPt": 200.92
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Abendessen",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "775 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "checkbox",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.72,
+          "widthPt": 11.31,
+          "xPt": 249.23,
+          "yPt": 200.92
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Euro Zeile 23",
+      "group": "Euro Zeile 23",
+      "id": "p02-text-006",
+      "label": "Euro",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 222.74
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 222.74
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        },
+        {
+          "distancePt": 89.98,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 131.26
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 131.26
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 75.3,
+        "xPt": 249.24,
+        "yPt": 225.61
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Euro Zeile 23",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "776 0 R",
+        "parentObject": "821 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 3.2,
+        "iou": 0.7,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 75.12,
+          "xPt": 249.45,
+          "yPt": 218.98
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "seit Zeile 23",
+      "group": "seit Zeile 23",
+      "id": "p02-text-007",
+      "label": "seit",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 9.34,
+            "xPt": 340.3,
+            "yPt": 222.74
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 9.34,
+                "xPt": 340.3,
+                "yPt": 222.74
+              },
+              "text": "seit"
+            }
+          ],
+          "text": "seit"
+        },
+        {
+          "distancePt": 90.48,
+          "lineIndex": 35,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 9.34,
+            "xPt": 340.3,
+            "yPt": 131.32
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 9.34,
+                "xPt": 340.3,
+                "yPt": 131.32
+              },
+              "text": "seit"
+            }
+          ],
+          "text": "seit"
+        },
+        {
+          "distancePt": 44.19,
+          "lineIndex": 40,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 9.34,
+            "xPt": 340.3,
+            "yPt": 177.6
+          },
+          "relation": "group-header",
+          "score": 0.29,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 9.34,
+                "xPt": 340.3,
+                "yPt": 177.6
+              },
+              "text": "seit"
+            }
+          ],
+          "text": "seit"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 91.38,
+        "xPt": 336.75,
+        "yPt": 226.16
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "seit Zeile 23",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "766 0 R",
+        "parentObject": "780 0 R",
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.97,
+        "distancePt": 3.78,
+        "iou": 0.67,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 90.71,
+          "xPt": 336.61,
+          "yPt": 218.98
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "liegt vor",
+      "group": "liegt vor",
+      "id": "p02-radio-001",
+      "label": "liegt vor",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.82,
+          "lineIndex": 95,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 28.01,
+            "xPt": 264.33,
+            "yPt": 277.7
+          },
+          "relation": "right",
+          "score": 0.61,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 28.01,
+                "xPt": 264.33,
+                "yPt": 277.7
+              },
+              "text": "liegt vor"
+            }
+          ],
+          "text": "liegt vor"
+        },
+        {
+          "distancePt": 139.28,
+          "lineIndex": 30,
+          "overlap": 0.65,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 131.26
+          },
+          "relation": "group-header",
+          "score": 0.21,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 131.26
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        },
+        {
+          "distancePt": 47.81,
+          "lineIndex": 14,
+          "overlap": 0.65,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 222.74
+          },
+          "relation": "group-header",
+          "score": 0.18,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 222.74
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 249.17,
+        "yPt": 274.91
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "liegt vor",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "784 0 R",
+        "parentObject": "801 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 249.17,
+          "yPt": 274.91
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "vom",
+      "group": "vom",
+      "id": "p02-text-008",
+      "label": "vom",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 103,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 3.25,
+            "widthPt": 11.33,
+            "xPt": 340.3,
+            "yPt": 277.49
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 3.25,
+                "widthPt": 11.33,
+                "xPt": 340.3,
+                "yPt": 277.49
+              },
+              "text": "vom"
+            }
+          ],
+          "text": "vom"
+        },
+        {
+          "distancePt": 97.64,
+          "lineIndex": 40,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 9.34,
+            "xPt": 340.3,
+            "yPt": 177.6
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 9.34,
+                "xPt": 340.3,
+                "yPt": 177.6
+              },
+              "text": "seit"
+            }
+          ],
+          "text": "seit"
+        },
+        {
+          "distancePt": 143.93,
+          "lineIndex": 35,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 9.34,
+            "xPt": 340.3,
+            "yPt": 131.32
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 9.34,
+                "xPt": 340.3,
+                "yPt": 131.32
+              },
+              "text": "seit"
+            }
+          ],
+          "text": "seit"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 91.38,
+        "xPt": 336.75,
+        "yPt": 279.61
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "vom",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "781 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.98,
+        "distancePt": 3.59,
+        "iou": 0.68,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 90.71,
+          "xPt": 336.61,
+          "yPt": 272.62
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "liegt vor",
+      "group": "liegt vor",
+      "id": "p02-radio-002",
+      "label": "liegt nicht vor",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 4.53,
+          "lineIndex": 96,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 47.13,
+            "xPt": 265.04,
+            "yPt": 295.25
+          },
+          "relation": "right",
+          "score": 0.57,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 47.13,
+                "xPt": 265.04,
+                "yPt": 295.25
+              },
+              "text": "liegt nicht vor"
+            }
+          ],
+          "text": "liegt nicht vor"
+        },
+        {
+          "distancePt": 65.22,
+          "lineIndex": 14,
+          "overlap": 0.65,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 222.74
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 222.74
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        },
+        {
+          "distancePt": 156.69,
+          "lineIndex": 30,
+          "overlap": 0.65,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 131.26
+          },
+          "relation": "group-header",
+          "score": 0.2,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 131.26
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 249.17,
+        "yPt": 292.32
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "liegt vor",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "782 0 R",
+        "parentObject": "801 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 249.17,
+          "yPt": 292.32
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "laufendes Unterhaltsverfahren",
+      "group": "laufendes Unterhaltsverfahren",
+      "id": "p02-radio-003",
+      "label": "nein",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.11,
+          "lineIndex": 105,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 15.12,
+            "xPt": 263.62,
+            "yPt": 318.29
+          },
+          "relation": "right",
+          "score": 0.65,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 15.12,
+                "xPt": 263.62,
+                "yPt": 318.29
+              },
+              "text": "nein"
+            }
+          ],
+          "text": "nein"
+        },
+        {
+          "distancePt": 88.39,
+          "lineIndex": 14,
+          "overlap": 0.65,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 222.74
+          },
+          "relation": "group-header",
+          "score": 0.25,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 222.74
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        },
+        {
+          "distancePt": 179.86,
+          "lineIndex": 30,
+          "overlap": 0.65,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 131.26
+          },
+          "relation": "group-header",
+          "score": 0.19,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 131.26
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 249.17,
+        "yPt": 315.49
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "laufendes Unterhaltsverfahren",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "802 0 R",
+        "parentObject": "813 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 249.17,
+          "yPt": 315.49
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "laufendes Unterhaltsverfahren",
+      "group": "laufendes Unterhaltsverfahren",
+      "id": "p02-radio-004",
+      "label": "ja",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.59,
+          "lineIndex": 106,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 6.22,
+            "xPt": 351.49,
+            "yPt": 318.29
+          },
+          "relation": "right",
+          "score": 0.62,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 6.22,
+                "xPt": 351.49,
+                "yPt": 318.29
+              },
+              "text": "ja"
+            }
+          ],
+          "text": "ja"
+        },
+        {
+          "distancePt": 88.39,
+          "lineIndex": 22,
+          "overlap": 0.81,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 9.34,
+            "xPt": 340.3,
+            "yPt": 222.74
+          },
+          "relation": "group-header",
+          "score": 0.31,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 9.34,
+                "xPt": 340.3,
+                "yPt": 222.74
+              },
+              "text": "seit"
+            }
+          ],
+          "text": "seit"
+        },
+        {
+          "distancePt": 133.52,
+          "lineIndex": 40,
+          "overlap": 0.81,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 9.34,
+            "xPt": 340.3,
+            "yPt": 177.6
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 9.34,
+                "xPt": 340.3,
+                "yPt": 177.6
+              },
+              "text": "seit"
+            }
+          ],
+          "text": "seit"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 336.56,
+        "yPt": 315.49
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "laufendes Unterhaltsverfahren",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "803 0 R",
+        "parentObject": "813 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.33,
+          "xPt": 336.56,
+          "yPt": 315.49
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Name/Adresse der beauftragten Kanzlei",
+      "group": "Name/Adresse der beauftragten Kanzlei",
+      "id": "p02-text-009",
+      "label": "Name/Adresse der beauftragten Kanzlei",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 106.72,
+            "xPt": 60.38,
+            "yPt": 335.34
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 106.72,
+                "xPt": 60.38,
+                "yPt": 335.34
+              },
+              "text": "Name/Adresse der beauftragten Kanzlei"
+            }
+          ],
+          "text": "Name/Adresse der beauftragten Kanzlei"
+        },
+        {
+          "distancePt": 15.41,
+          "lineIndex": 104,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.92,
+            "widthPt": 160.08,
+            "xPt": 56.69,
+            "yPt": 317.48
+          },
+          "relation": "group-header",
+          "score": 0.47,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.92,
+                "widthPt": 160.08,
+                "xPt": 56.69,
+                "yPt": 317.48
+              },
+              "text": "Es besteht ein laufendes Unterhaltsverfahren"
+            }
+          ],
+          "text": "Es besteht ein laufendes Unterhaltsverfahren"
+        },
+        {
+          "distancePt": 79.09,
+          "lineIndex": 3,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.14,
+            "widthPt": 106.35,
+            "xPt": 56.69,
+            "yPt": 251.58
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.14,
+                "widthPt": 106.35,
+                "xPt": 56.69,
+                "yPt": 251.58
+              },
+              "text": "WEITERE ANGABEN"
+            }
+          ],
+          "text": "WEITERE ANGABEN"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 379.79,
+        "xPt": 57.12,
+        "yPt": 338.81
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Name/Adresse der beauftragten Kanzlei",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "817 0 R",
+        "parentObject": "826 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.98,
+        "distancePt": 3.75,
+        "iou": 0.67,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 379.85,
+          "xPt": 56.69,
+          "yPt": 331.65
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Euro Zeile 28",
+      "group": "Euro Zeile 28",
+      "id": "p02-text-010",
+      "label": "Euro",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 4,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 380.67
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 380.67
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        },
+        {
+          "distancePt": 8.3,
+          "lineIndex": 9,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 17.05,
+            "widthPt": 184.25,
+            "xPt": 56.69,
+            "yPt": 383.51
+          },
+          "relation": "left",
+          "score": 0.47,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 184.25,
+                "xPt": 56.69,
+                "yPt": 383.51
+              },
+              "text": "nen Lebenspartners beträgt in dem genannten Be­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 65.34,
+                "xPt": 56.69,
+                "yPt": 393.15
+              },
+              "text": "willigungszeitraum"
+            }
+          ],
+          "text": "nen Lebenspartners beträgt in dem genannten Be­\nwilligungszeitraum"
+        },
+        {
+          "distancePt": 156.56,
+          "lineIndex": 14,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 12.67,
+            "xPt": 253.13,
+            "yPt": 222.74
+          },
+          "relation": "group-header",
+          "score": 0.31,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 12.67,
+                "xPt": 253.13,
+                "yPt": 222.74
+              },
+              "text": "Euro"
+            }
+          ],
+          "text": "Euro"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 78.59,
+        "xPt": 249.24,
+        "yPt": 383.66
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Euro Zeile 28",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "822 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.99,
+        "distancePt": 3.32,
+        "iou": 0.69,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 77.95,
+          "xPt": 249.45,
+          "yPt": 376.91
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Art des Einkommens",
+      "group": "Art des Einkommens",
+      "id": "p02-text-011",
+      "label": "Art des Einkommens",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 55.35,
+            "xPt": 60.38,
+            "yPt": 408.4
+          },
+          "relation": "above",
+          "score": 1.0,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 55.35,
+                "xPt": 60.38,
+                "yPt": 408.4
+              },
+              "text": "Art des Einkommens"
+            }
+          ],
+          "text": "Art des Einkommens"
+        },
+        {
+          "distancePt": 11.42,
+          "lineIndex": 10,
+          "overlap": 0.99,
+          "rect": {
+            "heightPt": 26.71,
+            "widthPt": 184.25,
+            "xPt": 56.69,
+            "yPt": 373.85
+          },
+          "relation": "above",
+          "score": 0.73,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 184.25,
+                "xPt": 56.69,
+                "yPt": 373.85
+              },
+              "text": "eingetragenen Lebenspartnerin/meines eingetrage­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 184.25,
+                "xPt": 56.69,
+                "yPt": 383.51
+              },
+              "text": "nen Lebenspartners beträgt in dem genannten Be­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 65.34,
+                "xPt": 56.69,
+                "yPt": 393.15
+              },
+              "text": "willigungszeitraum"
+            }
+          ],
+          "text": "eingetragenen Lebenspartnerin/meines eingetrage­\nnen Lebenspartners beträgt in dem genannten Be­\nwilligungszeitraum"
+        },
+        {
+          "distancePt": 21.02,
+          "lineIndex": 9,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 36.31,
+            "widthPt": 186.47,
+            "xPt": 56.69,
+            "yPt": 364.25
+          },
+          "relation": "above",
+          "score": 0.6,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 186.47,
+                "xPt": 56.69,
+                "yPt": 364.25
+              },
+              "text": "Das aktuelle Einkommen meines Ehegatten/meiner"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 184.25,
+                "xPt": 56.69,
+                "yPt": 373.85
+              },
+              "text": "eingetragenen Lebenspartnerin/meines eingetrage­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 184.25,
+                "xPt": 56.69,
+                "yPt": 383.51
+              },
+              "text": "nen Lebenspartners beträgt in dem genannten Be­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 65.34,
+                "xPt": 56.69,
+                "yPt": 393.15
+              },
+              "text": "willigungszeitraum"
+            }
+          ],
+          "text": "Das aktuelle Einkommen meines Ehegatten/meiner\neingetragenen Lebenspartnerin/meines eingetrage­\nnen Lebenspartners beträgt in dem genannten Be­\nwilligungszeitraum"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 15.81,
+        "widthPt": 379.79,
+        "xPt": 57.12,
+        "yPt": 411.98
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Art des Einkommens",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "827 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.97,
+        "distancePt": 3.92,
+        "iou": 0.66,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 379.85,
+          "xPt": 56.69,
+          "yPt": 404.65
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Datum Zeile",
+      "group": "Datum Zeile",
+      "id": "p02-text-012",
+      "label": "Datum, Unterschrift/Namensangabe durch die auszubildende Person",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 2.5,
+          "lineIndex": 61,
+          "overlap": 0.96,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 183.08,
+            "xPt": 61.8,
+            "yPt": 692.65
+          },
+          "relation": "group-header",
+          "score": 0.62,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 183.08,
+                "xPt": 61.8,
+                "yPt": 692.65
+              },
+              "text": "Datum, Unterschrift/Namensangabe durch die auszubildende Person"
+            }
+          ],
+          "text": "Datum, Unterschrift/Namensangabe durch die auszubildende Person"
+        },
+        {
+          "distancePt": 27.18,
+          "lineIndex": 60,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.41,
+            "widthPt": 114.27,
+            "xPt": 56.69,
+            "yPt": 666.19
+          },
+          "relation": "above",
+          "score": 0.54,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 114.27,
+                "xPt": 56.69,
+                "yPt": 666.19
+              },
+              "text": "gen vorgenommen worden sind."
+            }
+          ],
+          "text": "gen vorgenommen worden sind."
+        },
+        {
+          "distancePt": 76.89,
+          "lineIndex": 55,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 40.47,
+            "xPt": 65.2,
+            "yPt": 616.45
+          },
+          "relation": "group-header",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 40.47,
+                "xPt": 65.2,
+                "yPt": 616.45
+              },
+              "text": "übergehen"
+            }
+          ],
+          "text": "übergehen"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 19.39,
+        "widthPt": 84.23,
+        "xPt": 58.36,
+        "yPt": 700.78
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Datum Zeile",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "828 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Unterschrift/Namensgabe Zeile",
+      "group": "Unterschrift/Namensgabe Zeile",
+      "id": "p02-text-013",
+      "label": "Datum, Unterschrift/Namensangabe durch die auszubildende Person",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 3.48,
+          "lineIndex": 61,
+          "overlap": 0.53,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 183.08,
+            "xPt": 61.8,
+            "yPt": 692.65
+          },
+          "relation": "group-header",
+          "score": 0.33,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 183.08,
+                "xPt": 61.8,
+                "yPt": 692.65
+              },
+              "text": "Datum, Unterschrift/Namensangabe durch die auszubildende Person"
+            }
+          ],
+          "text": "Datum, Unterschrift/Namensangabe durch die auszubildende Person"
+        },
+        {
+          "distancePt": 37.76,
+          "lineIndex": 59,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 18.16,
+            "widthPt": 379.84,
+            "xPt": 56.69,
+            "yPt": 655.44
+          },
+          "relation": "group-header",
+          "score": 0.32,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.56,
+                "widthPt": 379.84,
+                "xPt": 56.69,
+                "yPt": 655.44
+              },
+              "text": "Ich versichere, dass meine Angaben richtig und vollständig sind und im amtlichen Formblatt keine Änderun­"
+            },
+            {
+              "rect": {
+                "heightPt": 7.41,
+                "widthPt": 114.27,
+                "xPt": 56.69,
+                "yPt": 666.19
+              },
+              "text": "gen vorgenommen worden sind."
+            }
+          ],
+          "text": "Ich versichere, dass meine Angaben richtig und vollständig sind und im amtlichen Formblatt keine Änderun­\ngen vorgenommen worden sind."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 1,
+      "rect": {
+        "heightPt": 18.4,
+        "widthPt": 287.73,
+        "xPt": 147.81,
+        "yPt": 701.76
+      },
+      "source": {
+        "fieldFlags": 0,
+        "fieldName": "Unterschrift/Namensgabe Zeile",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "829 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    }
+  ],
+  "form": {
+    "containsPersonalData": false,
+    "corpusVersion": "fex-de-0.1-pilot-2026-12-03",
+    "family": "bafoeg",
+    "holdoutSealed": false,
+    "id": "bafoeg-formblatt-8",
+    "localPath": "bafoeg/bafoeg-formblatt-8.pdf",
+    "manifestSchemaVersion": "1.1.0",
+    "pageCount": 2,
+    "pageSize": {
+      "heightPt": 841.89,
+      "widthPt": 595.28
+    },
+    "rotation": 0,
+    "sha256": "ea8fb284da55f57d085c7455c20ccd78caa4158607095323d087195ba0c2f319",
+    "split": "development",
+    "title": "BAföG Formblatt 08 – Antrag auf Vorausleistung"
+  },
+  "kind": "fex-de-field-ground-truth",
+  "metricsCompatibility": {
+    "excludedWidgetPolicy": "non-paper widgets are listed in excludedWidgets with a reason and are never scored",
+    "fieldCore": "id,type,pageIndex,rect,label,labelRequired,labelVerification map directly onto tools/metrics field GT fields",
+    "labelRequiredMeaning": "true for every accepted paper field; labelVerification=none marks a missing/unproven label instead of guessing, independent of the widget-geometry verification",
+    "rect": "tools/corpus/manifest.schema.json#/$defs/rect (xPt,yPt,widthPt,heightPt, display points, top-left)",
+    "typeExtension": "radio,choice are extra types; pushbutton widgets are excluded, never fields"
+  },
+  "pages": [
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 0,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 132,
+      "vectorRectCount": 188,
+      "widthPt": 595.28,
+      "writingLineCount": 0
+    },
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 1,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 123,
+      "vectorRectCount": 42,
+      "widthPt": 595.28,
+      "writingLineCount": 0
+    }
+  ],
+  "schemaVersion": "1.1.0",
+  "source": {
+    "coordinateSpace": "page-display-points-top-left",
+    "determinismScope": {
+      "byteIdenticalRuns": 2,
+      "host": "Linux x86_64",
+      "note": "Byte determinism is verified only on this host with these tool versions; sorted keys, fixed rounding and no timestamps remove run-to-run variance. Other hosts or tool versions are not claimed.",
+      "pythonVersion": "3.14.8",
+      "toolVersions": [
+        {
+          "name": "qpdf",
+          "version": "qpdf version 12.4.2"
+        },
+        {
+          "name": "mutool",
+          "version": "mutool version 1.28.5"
+        },
+        {
+          "name": "pdfinfo",
+          "version": "26.10.0"
+        }
+      ]
+    },
+    "evidence": [
+      "acroform-qpdf-json",
+      "acroform-widget-rect-qpdf-show-object",
+      "mupdf-stext-char-quads",
+      "mupdf-trace-rectangles",
+      "mupdf-trace-writing-lines",
+      "pdfinfo-page-geometry"
+    ],
+    "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
+    "extractorVersion": "1.2.0",
+    "generatedWithoutNetwork": true,
+    "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
+    "sourceBinding": {
+      "acroFormFieldCount": 51,
+      "bindingNote": "This GT is valid only for the exact source PDF edition above. Applying it to another sha256 requires a documented correspondence entry; filename, template lineage or family similarity is not sufficient.",
+      "correspondence": [],
+      "kind": "exact-source-pdf-sha256",
+      "paperFieldCount": 51,
+      "sourcePdfLocalPath": "bafoeg/bafoeg-formblatt-8.pdf",
+      "sourcePdfSha256": "ea8fb284da55f57d085c7455c20ccd78caa4158607095323d087195ba0c2f319"
+    },
+    "tools": [
+      {
+        "name": "qpdf",
+        "version": "qpdf version 12.4.2"
+      },
+      {
+        "name": "mutool",
+        "version": "mutool version 1.28.5"
+      },
+      {
+        "name": "pdfinfo",
+        "version": "26.10.0"
+      }
+    ]
+  }
+}

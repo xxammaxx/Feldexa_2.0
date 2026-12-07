@@ -1,0 +1,98 @@
+{
+ "schemaVersion": 1,
+ "kind": "fex-de-existing-gt-audit",
+ "artifacts": [
+  {
+   "artifactId": "2026-12-04-fex-de-gt",
+   "sourcePath": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-t403-gt-full/specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt",
+   "manifestSha256": "fed34780e2327a7bf469e4fd3c35c148fc673ad44e194c687f1eb4576b85a2d9",
+   "forms": [
+    {
+     "id": "bafoeg-formblatt-1",
+     "family": "bafoeg",
+     "split": "development",
+     "fields": 235,
+     "extractorVersion": "1.2.0",
+     "gtSha256": "430a39d8b275265bacc6bcfc67c8e330499d88c197e3f02124be6e770abd1a65",
+     "sourcePdfSha256": "db226f6a2357bb2095246a5291f9e91b67286775378bdfa0d4e0c008d3b8ffcf",
+     "path": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-t403-gt-full/specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt/development/bafoeg-formblatt-1.json"
+    },
+    {
+     "id": "buergergeld-anlage-uh1",
+     "family": "buergergeld",
+     "split": "development",
+     "fields": 44,
+     "extractorVersion": "1.2.0",
+     "gtSha256": "98c449ccd7f1a8c4985e1fe184267dc0f65251890841ffab15b33ba7727b4afa",
+     "sourcePdfSha256": "3bc7d4141d154fc4d3b1b3966bb2e88387c68e9198be08d89007fe16c398feb0",
+     "path": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-t403-gt-full/specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt/development/buergergeld-anlage-uh1.json"
+    },
+    {
+     "id": "auslaender-aa-nationales-visum",
+     "family": "auslaender",
+     "split": "holdout",
+     "fields": 154,
+     "extractorVersion": "1.2.0",
+     "gtSha256": "50a6f250d63495413ed1f087730e4b4eabed1ff5714fc38065c14c3dc4a8fa26",
+     "sourcePdfSha256": "238db97a5dd507ed3ae454aac5ee58223b0aeec2fa31714ab4d1c9315031565c",
+     "path": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-t403-gt-full/specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt/holdout/auslaender-aa-nationales-visum.json"
+    },
+    {
+     "id": "kindergeld-kg1-antrag",
+     "family": "kindergeld",
+     "split": "holdout",
+     "fields": 92,
+     "extractorVersion": "1.2.0",
+     "gtSha256": "e5711c9b7f97ec1ebcc9750f6295d6a581e1f18271b545832a3a00da0fd0a60a",
+     "sourcePdfSha256": "53651bbe336039b6ca3852f1fa7288b4841349afd1978a4b91469fea15eaac43",
+     "path": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-t403-gt-full/specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt/holdout/kindergeld-kg1-antrag.json"
+    },
+    {
+     "id": "rente-v0100-kontenklaerung",
+     "family": "rente",
+     "split": "validation",
+     "fields": 156,
+     "extractorVersion": "1.2.0",
+     "gtSha256": "e6c6ae334ee5104220ac8a9ecf941d431a23ac112d5018f3b235a7349d75451d",
+     "sourcePdfSha256": "dc44df1b5c26ef63912c6d7e1798ef4842984a5420fcfe8d580d2715a03086af",
+     "path": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-t403-gt-full/specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt/validation/rente-v0100-kontenklaerung.json"
+    },
+    {
+     "id": "wohngeld-bayern-mietzuschuss",
+     "family": "wohngeld",
+     "split": "validation",
+     "fields": 385,
+     "extractorVersion": "1.2.0",
+     "gtSha256": "24967b4617de3b03e8d54b61b8942ea95c98f7334b6946d17199a36d332718ee",
+     "sourcePdfSha256": "35a760c0c3b4a6ab5b97e6e1a93310b01e0400c21c23af45f243e24c6970cfb2",
+     "path": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-t403-gt-full/specs/001-scanned-form-workflow/reports/artifacts/2026-12-04-fex-de-gt/wohngeld/wohngeld-bayern-mietzuschuss.json"
+    }
+   ],
+   "note": "Newer 1.2.0 edition (also present in fex-de-gt-corrections); the copy in fex-de-corpus-gt is stale 1.1.0. Four target-family forms were re-extracted byte-identically in this artifact."
+  },
+  {
+   "artifactId": "2026-12-05-t403-gt-full-v3",
+   "sourcePath": "/home/xxammaxx/Schreibtisch/Feldexa_2.0_Arbeitsbereich/run-tscn02hu/worktrees/fex-de-t403-gt-full/specs/001-scanned-form-workflow/reports/artifacts/2026-12-05-t403-gt-full-v3",
+   "manifestSha256": "387a3a595dba49e82f62e5a096486d01fae3e5eebdc89e4e4a08985c779fb9a1",
+   "fieldGtSha256": "2411a3b775320a17eb5ef289fccef95cc6f37ad9a05ceb6edd7f93fa8fce0994",
+   "fields": 388,
+   "fixtureSha256": "57f4f3f98671a3c659f131cfd6d58abf5eb80a0a2c585ddd575761fe60c21463",
+   "note": "Wohngeld print-edition reference for T403 fixture 57f4f3f9; independent text-layer/vector GT, includes all 388 fields."
+  }
+ ],
+ "targetFamilyPriorCoverage": {
+  "wohngeld": [
+   "wohngeld-bayern-mietzuschuss"
+  ],
+  "buergergeld": [
+   "buergergeld-anlage-uh1"
+  ],
+  "bafoeg": [
+   "bafoeg-formblatt-1"
+  ],
+  "rente": [
+   "rente-v0100-kontenklaerung"
+  ],
+  "justiz": []
+ }
+}

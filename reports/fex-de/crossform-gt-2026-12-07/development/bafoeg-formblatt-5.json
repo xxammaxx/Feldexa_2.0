@@ -1,0 +1,2494 @@
+{
+  "counts": {
+    "byPage": [
+      {
+        "fields": 21,
+        "pageIndex": 0,
+        "widgets": 21
+      },
+      {
+        "fields": 0,
+        "pageIndex": 1,
+        "widgets": 0
+      }
+    ],
+    "excluded": {
+      "calculation-helper": 0,
+      "hidden": 0,
+      "out-of-page": 0,
+      "pushbutton": 0,
+      "screen-only": 0,
+      "zero-size": 0
+    },
+    "labelAmbiguous": 4,
+    "labelAssigned": 21,
+    "labelRequired": 21,
+    "labelVerification": {
+      "ambiguous": 4,
+      "none": 0,
+      "text-confirmed": 17
+    },
+    "paperFieldCount": 21,
+    "types": {
+      "multiline": 3,
+      "radio": 2,
+      "text": 16
+    },
+    "verification": {
+      "unverified": 0,
+      "vector-only": 0,
+      "widget-rect+text-confirmed": 2,
+      "widget-rect+vector-confirmed": 19
+    },
+    "widgetCount": 21
+  },
+  "excludedWidgets": [],
+  "fields": [
+    {
+      "fieldName": "Förderungsnummer",
+      "group": "Förderungsnummer",
+      "id": "p01-text-001",
+      "label": "Förderungsnummer (falls vorhanden)",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.97,
+          "lineIndex": 23,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 99.03,
+            "xPt": 200.07,
+            "yPt": 30.7
+          },
+          "relation": "above",
+          "score": 0.89,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 99.03,
+                "xPt": 200.07,
+                "yPt": 30.7
+              },
+              "text": "Förderungsnummer (falls vorhanden)"
+            }
+          ],
+          "text": "Förderungsnummer (falls vorhanden)"
+        },
+        {
+          "distancePt": 11.98,
+          "lineIndex": 15,
+          "overlap": 0.99,
+          "rect": {
+            "heightPt": 18.77,
+            "widthPt": 416.92,
+            "xPt": 56.69,
+            "yPt": 73.7
+          },
+          "relation": "below",
+          "score": 0.18,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 18.77,
+                "widthPt": 416.92,
+                "xPt": 56.69,
+                "yPt": 73.7
+              },
+              "text": "05 – Leistungsbescheinigung nach § 48 BAföG"
+            }
+          ],
+          "text": "05 – Leistungsbescheinigung nach § 48 BAföG"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 21.42,
+        "widthPt": 280.04,
+        "xPt": 195.77,
+        "yPt": 40.3
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Förderungsnummer",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "355 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.99,
+        "distancePt": 6.37,
+        "iou": 0.62,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 33.79,
+          "widthPt": 280.41,
+          "xPt": 195.7,
+          "yPt": 27.75
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Name",
+      "group": "Name",
+      "id": "p01-text-002",
+      "label": "Name",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.25,
+          "lineIndex": 25,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 16.0,
+            "xPt": 60.38,
+            "yPt": 211.4
+          },
+          "relation": "group-header",
+          "score": 0.67,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 16.0,
+                "xPt": 60.38,
+                "yPt": 211.4
+              },
+              "text": "Name"
+            }
+          ],
+          "text": "Name"
+        },
+        {
+          "distancePt": 22.49,
+          "lineIndex": 24,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.15,
+            "widthPt": 231.65,
+            "xPt": 56.69,
+            "yPt": 186.37
+          },
+          "relation": "group-header",
+          "score": 0.41,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.15,
+                "widthPt": 231.65,
+                "xPt": 56.69,
+                "yPt": 186.37
+              },
+              "text": "ANGABEN ZUR AUSZUBILDENDEN PERSON"
+            }
+          ],
+          "text": "ANGABEN ZUR AUSZUBILDENDEN PERSON"
+        },
+        {
+          "distancePt": 9.11,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 38.02,
+            "xPt": 60.38,
+            "yPt": 241.09
+          },
+          "relation": "below",
+          "score": 0.21,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 38.02,
+                "xPt": 60.38,
+                "yPt": 241.09
+              },
+              "text": "Geburtsdatum"
+            }
+          ],
+          "text": "Geburtsdatum"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 14.97,
+        "widthPt": 206.59,
+        "xPt": 56.53,
+        "yPt": 217.01
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Name",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "356 0 R",
+        "parentObject": "23 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.89,
+        "distancePt": 5.53,
+        "iou": 0.54,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 206.93,
+          "xPt": 56.69,
+          "yPt": 207.64
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Vorname",
+      "group": "Vorname",
+      "id": "p01-text-003",
+      "label": "Vorname",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 1.25,
+          "lineIndex": 26,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 25.68,
+            "xPt": 272.98,
+            "yPt": 211.4
+          },
+          "relation": "group-header",
+          "score": 0.67,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 25.68,
+                "xPt": 272.98,
+                "yPt": 211.4
+              },
+              "text": "Vorname"
+            }
+          ],
+          "text": "Vorname"
+        },
+        {
+          "distancePt": 9.11,
+          "lineIndex": 27,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 28.34,
+            "xPt": 272.98,
+            "yPt": 241.09
+          },
+          "relation": "below",
+          "score": 0.21,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 28.34,
+                "xPt": 272.98,
+                "yPt": 241.09
+              },
+              "text": "Geburtsort"
+            }
+          ],
+          "text": "Geburtsort"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 14.97,
+        "widthPt": 206.59,
+        "xPt": 270.17,
+        "yPt": 217.01
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Vorname",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "357 0 R",
+        "parentObject": "24 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.89,
+        "distancePt": 5.57,
+        "iou": 0.54,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 206.93,
+          "xPt": 269.29,
+          "yPt": 207.64
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Geburtsort",
+      "group": "Geburtsort",
+      "id": "p01-text-004",
+      "label": "Geburtsort",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 27,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 28.34,
+            "xPt": 272.98,
+            "yPt": 241.09
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 28.34,
+                "xPt": 272.98,
+                "yPt": 241.09
+              },
+              "text": "Geburtsort"
+            }
+          ],
+          "text": "Geburtsort"
+        },
+        {
+          "distancePt": 28.87,
+          "lineIndex": 26,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 25.68,
+            "xPt": 272.98,
+            "yPt": 211.4
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 25.68,
+                "xPt": 272.98,
+                "yPt": 211.4
+              },
+              "text": "Vorname"
+            }
+          ],
+          "text": "Vorname"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 14.97,
+        "widthPt": 206.59,
+        "xPt": 270.17,
+        "yPt": 244.63
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Geburtsort",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "359 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 3.45,
+        "iou": 0.66,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 206.93,
+          "xPt": 269.29,
+          "yPt": 237.4
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Geburtsdatum",
+      "group": "Geburtsdatum",
+      "id": "p01-text-005",
+      "label": "Geburtsdatum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.06,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 38.02,
+            "xPt": 60.38,
+            "yPt": 241.09
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 38.02,
+                "xPt": 60.38,
+                "yPt": 241.09
+              },
+              "text": "Geburtsdatum"
+            }
+          ],
+          "text": "Geburtsdatum"
+        },
+        {
+          "distancePt": 29.83,
+          "lineIndex": 25,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 16.0,
+            "xPt": 60.38,
+            "yPt": 211.4
+          },
+          "relation": "group-header",
+          "score": 0.36,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 16.0,
+                "xPt": 60.38,
+                "yPt": 211.4
+              },
+              "text": "Name"
+            }
+          ],
+          "text": "Name"
+        },
+        {
+          "distancePt": 51.07,
+          "lineIndex": 24,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 8.15,
+            "widthPt": 231.65,
+            "xPt": 56.69,
+            "yPt": 186.37
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 8.15,
+                "widthPt": 231.65,
+                "xPt": 56.69,
+                "yPt": 186.37
+              },
+              "text": "ANGABEN ZUR AUSZUBILDENDEN PERSON"
+            }
+          ],
+          "text": "ANGABEN ZUR AUSZUBILDENDEN PERSON"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 14.97,
+        "widthPt": 91.39,
+        "xPt": 56.55,
+        "yPt": 245.59
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Geburtsdatum",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "358 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.96,
+        "distancePt": 4.34,
+        "iou": 0.62,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 90.71,
+          "xPt": 56.69,
+          "yPt": 237.4
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Name der Ausbildungsstelle",
+      "group": "Name der Ausbildungsstelle",
+      "id": "p01-text-006",
+      "label": "Name der Ausbildungsstätte",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.58,
+            "widthPt": 75.04,
+            "xPt": 60.38,
+            "yPt": 305.62
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.58,
+                "widthPt": 75.04,
+                "xPt": 60.38,
+                "yPt": 305.62
+              },
+              "text": "Name der Ausbildungsstätte"
+            }
+          ],
+          "text": "Name der Ausbildungsstätte"
+        },
+        {
+          "distancePt": 64.46,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 38.02,
+            "xPt": 60.38,
+            "yPt": 241.09
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 38.02,
+                "xPt": 60.38,
+                "yPt": 241.09
+              },
+              "text": "Geburtsdatum"
+            }
+          ],
+          "text": "Geburtsdatum"
+        },
+        {
+          "distancePt": 64.46,
+          "lineIndex": 27,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 28.34,
+            "xPt": 272.98,
+            "yPt": 241.09
+          },
+          "relation": "group-header",
+          "score": 0.42,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 28.34,
+                "xPt": 272.98,
+                "yPt": 241.09
+              },
+              "text": "Geburtsort"
+            }
+          ],
+          "text": "Geburtsort"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 14.97,
+        "widthPt": 419.18,
+        "xPt": 56.55,
+        "yPt": 309.99
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Name der Ausbildungsstelle",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "360 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.97,
+        "distancePt": 4.26,
+        "iou": 0.63,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 419.53,
+          "xPt": 56.69,
+          "yPt": 301.89
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Anschrift der Ausbildungsstelle",
+      "group": "Anschrift der Ausbildungsstelle",
+      "id": "p01-text-007",
+      "label": "Anschrift der Ausbildungsstätte",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 82.37,
+            "xPt": 60.38,
+            "yPt": 335.34
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 82.37,
+                "xPt": 60.38,
+                "yPt": 335.34
+              },
+              "text": "Anschrift der Ausbildungsstätte"
+            }
+          ],
+          "text": "Anschrift der Ausbildungsstätte"
+        },
+        {
+          "distancePt": 93.78,
+          "lineIndex": 28,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 38.02,
+            "xPt": 60.38,
+            "yPt": 241.09
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 38.02,
+                "xPt": 60.38,
+                "yPt": 241.09
+              },
+              "text": "Geburtsdatum"
+            }
+          ],
+          "text": "Geburtsdatum"
+        },
+        {
+          "distancePt": 93.78,
+          "lineIndex": 27,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.44,
+            "widthPt": 28.34,
+            "xPt": 272.98,
+            "yPt": 241.09
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.44,
+                "widthPt": 28.34,
+                "xPt": 272.98,
+                "yPt": 241.09
+              },
+              "text": "Geburtsort"
+            }
+          ],
+          "text": "Geburtsort"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 14.97,
+        "widthPt": 419.18,
+        "xPt": 56.55,
+        "yPt": 339.31
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Anschrift der Ausbildungsstelle",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "361 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 3.82,
+        "iou": 0.66,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 419.53,
+          "xPt": 56.69,
+          "yPt": 331.65
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Fachrichtung/Fachbereich",
+      "group": "Fachrichtung/Fachbereich",
+      "id": "p01-text-008",
+      "label": "Fachrichtung/Fachbereich",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 2,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 69.36,
+            "xPt": 60.38,
+            "yPt": 379.98
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 69.36,
+                "xPt": 60.38,
+                "yPt": 379.98
+              },
+              "text": "Fachrichtung/Fachbereich"
+            }
+          ],
+          "text": "Fachrichtung/Fachbereich"
+        },
+        {
+          "distancePt": 14.72,
+          "lineIndex": 9,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 168.53,
+            "xPt": 56.69,
+            "yPt": 362.13
+          },
+          "relation": "group-header",
+          "score": 0.48,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 168.53,
+                "xPt": 56.69,
+                "yPt": 362.13
+              },
+              "text": "Diese Leistungsbescheinigung bezieht sich auf:"
+            }
+          ],
+          "text": "Diese Leistungsbescheinigung bezieht sich auf:"
+        },
+        {
+          "distancePt": 73.14,
+          "lineIndex": 21,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.58,
+            "widthPt": 75.04,
+            "xPt": 60.38,
+            "yPt": 305.62
+          },
+          "relation": "group-header",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.58,
+                "widthPt": 75.04,
+                "xPt": 60.38,
+                "yPt": 305.62
+              },
+              "text": "Name der Ausbildungsstätte"
+            }
+          ],
+          "text": "Name der Ausbildungsstätte"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 14.97,
+        "widthPt": 419.18,
+        "xPt": 56.55,
+        "yPt": 384.35
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Fachrichtung/Fachbereich",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "362 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.98,
+        "distancePt": 4.21,
+        "iou": 0.63,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 419.53,
+          "xPt": 56.69,
+          "yPt": 376.3
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "1. Fach",
+      "group": null,
+      "id": "p01-text-009",
+      "label": "1. Fach",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.23,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.38,
+            "widthPt": 21.68,
+            "xPt": 60.38,
+            "yPt": 406.97
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.38,
+                "widthPt": 21.68,
+                "xPt": 60.38,
+                "yPt": 406.97
+              },
+              "text": "1. Fach"
+            }
+          ],
+          "text": "1. Fach"
+        },
+        {
+          "distancePt": 70.61,
+          "lineIndex": 22,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 82.37,
+            "xPt": 60.38,
+            "yPt": 335.34
+          },
+          "relation": "group-header",
+          "score": 0.41,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 82.37,
+                "xPt": 60.38,
+                "yPt": 335.34
+              },
+              "text": "Anschrift der Ausbildungsstätte"
+            }
+          ],
+          "text": "Anschrift der Ausbildungsstätte"
+        },
+        {
+          "distancePt": 25.96,
+          "lineIndex": 2,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 69.36,
+            "xPt": 60.38,
+            "yPt": 379.98
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 69.36,
+                "xPt": 60.38,
+                "yPt": 379.98
+              },
+              "text": "Fachrichtung/Fachbereich"
+            }
+          ],
+          "text": "Fachrichtung/Fachbereich"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 14.97,
+        "widthPt": 419.18,
+        "xPt": 56.55,
+        "yPt": 411.58
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "1. Fach",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "363 0 R",
+        "parentObject": "25 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.96,
+        "distancePt": 4.51,
+        "iou": 0.61,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 419.53,
+          "xPt": 56.69,
+          "yPt": 403.23
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "2. Fach",
+      "group": null,
+      "id": "p01-text-010",
+      "label": "2. Fach",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.38,
+            "widthPt": 20.01,
+            "xPt": 60.38,
+            "yPt": 433.9
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.38,
+                "widthPt": 20.01,
+                "xPt": 60.38,
+                "yPt": 433.9
+              },
+              "text": "2. Fach"
+            }
+          ],
+          "text": "2. Fach"
+        },
+        {
+          "distancePt": 67.61,
+          "lineIndex": 9,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 168.53,
+            "xPt": 56.69,
+            "yPt": 362.13
+          },
+          "relation": "group-header",
+          "score": 0.41,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 168.53,
+                "xPt": 56.69,
+                "yPt": 362.13
+              },
+              "text": "Diese Leistungsbescheinigung bezieht sich auf:"
+            }
+          ],
+          "text": "Diese Leistungsbescheinigung bezieht sich auf:"
+        },
+        {
+          "distancePt": 25.89,
+          "lineIndex": 5,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.38,
+            "widthPt": 21.68,
+            "xPt": 60.38,
+            "yPt": 406.97
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.38,
+                "widthPt": 21.68,
+                "xPt": 60.38,
+                "yPt": 406.97
+              },
+              "text": "1. Fach"
+            }
+          ],
+          "text": "1. Fach"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 14.97,
+        "widthPt": 419.18,
+        "xPt": 56.55,
+        "yPt": 437.24
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "2. Fach",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "364 0 R",
+        "parentObject": "26 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 3.25,
+        "iou": 0.66,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 419.53,
+          "xPt": 56.69,
+          "yPt": 430.16
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "3. Fach",
+      "group": null,
+      "id": "p01-text-011",
+      "label": "3. Fach",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.0,
+          "lineIndex": 7,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.39,
+            "widthPt": 20.01,
+            "xPt": 60.38,
+            "yPt": 460.83
+          },
+          "relation": "group-header",
+          "score": 0.7,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.39,
+                "widthPt": 20.01,
+                "xPt": 60.38,
+                "yPt": 460.83
+              },
+              "text": "3. Fach"
+            }
+          ],
+          "text": "3. Fach"
+        },
+        {
+          "distancePt": 79.37,
+          "lineIndex": 2,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 69.36,
+            "xPt": 60.38,
+            "yPt": 379.98
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 69.36,
+                "xPt": 60.38,
+                "yPt": 379.98
+              },
+              "text": "Fachrichtung/Fachbereich"
+            }
+          ],
+          "text": "Fachrichtung/Fachbereich"
+        },
+        {
+          "distancePt": 26.71,
+          "lineIndex": 6,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.38,
+            "widthPt": 20.01,
+            "xPt": 60.38,
+            "yPt": 433.9
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.38,
+                "widthPt": 20.01,
+                "xPt": 60.38,
+                "yPt": 433.9
+              },
+              "text": "2. Fach"
+            }
+          ],
+          "text": "2. Fach"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 14.97,
+        "widthPt": 419.18,
+        "xPt": 56.55,
+        "yPt": 464.99
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "3. Fach",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "365 0 R",
+        "parentObject": "27 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.99,
+        "distancePt": 4.06,
+        "iou": 0.64,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.67,
+          "widthPt": 419.53,
+          "xPt": 56.69,
+          "yPt": 457.09
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Fachsemester",
+      "group": "Fachsemester",
+      "id": "p01-text-012",
+      "label": "Die auszubildende Person hat die bei geordnetem Verlauf der Ausbildung bis zum Ende des",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 4.11,
+          "lineIndex": 1,
+          "overlap": 0.97,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 327.76,
+            "xPt": 56.69,
+            "yPt": 576.85
+          },
+          "relation": "group-header",
+          "score": 0.6,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 327.76,
+                "xPt": 56.69,
+                "yPt": 576.85
+              },
+              "text": "Die auszubildende Person hat die bei geordnetem Verlauf der Ausbildung bis zum Ende des"
+            }
+          ],
+          "text": "Die auszubildende Person hat die bei geordnetem Verlauf der Ausbildung bis zum Ende des"
+        },
+        {
+          "distancePt": 5.26,
+          "lineIndex": 29,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 141.39,
+            "xPt": 96.38,
+            "yPt": 597.81
+          },
+          "relation": "right",
+          "score": 0.54,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 141.39,
+                "xPt": 96.38,
+                "yPt": 597.81
+              },
+              "text": "Fachsemesters üblichen Leistungen am"
+            }
+          ],
+          "text": "Fachsemesters üblichen Leistungen am"
+        },
+        {
+          "distancePt": 25.36,
+          "lineIndex": 12,
+          "overlap": 0.97,
+          "rect": {
+            "heightPt": 27.51,
+            "widthPt": 421.75,
+            "xPt": 56.69,
+            "yPt": 535.61
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 421.75,
+                "xPt": 56.69,
+                "yPt": 535.61
+              },
+              "text": "Zur Erteilung der Leistungsbescheinigung sind die Ausbildungsstätten im Sinne von § 2 Abs. 1 Nr. 5 und 6 BAföG"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 421.73,
+                "xPt": 56.69,
+                "yPt": 545.61
+              },
+              "text": "gemäß § 47 BAföG verpflichtet. Für die Beurteilung, welche Leistungen am Ende eines bestimmten Semesters  gefordert"
+            },
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 176.1,
+                "xPt": 56.69,
+                "yPt": 555.67
+              },
+              "text": "werden, ist allein die Ausbildungsstätte zuständig."
+            }
+          ],
+          "text": "Zur Erteilung der Leistungsbescheinigung sind die Ausbildungsstätten im Sinne von § 2 Abs. 1 Nr. 5 und 6 BAföG\ngemäß § 47 BAföG verpflichtet. Für die Beurteilung, welche Leistungen am Ende eines bestimmten Semesters  gefordert\nwerden, ist allein die Ausbildungsstätte zuständig."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 23.04,
+        "widthPt": 35.61,
+        "xPt": 55.51,
+        "yPt": 588.47
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Fachsemester",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "366 0 R",
+        "parentObject": "29 0 R",
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.35,
+        "iou": 0.93,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 33.73,
+          "xPt": 56.69,
+          "yPt": 588.9
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Datum",
+      "group": "Datum",
+      "id": "p01-text-013",
+      "label": "Datum",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 0.36,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 17.67,
+            "xPt": 250.44,
+            "yPt": 593.22
+          },
+          "relation": "group-header",
+          "score": 0.69,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 17.67,
+                "xPt": 250.44,
+                "yPt": 593.22
+              },
+              "text": "Datum"
+            }
+          ],
+          "text": "Datum"
+        },
+        {
+          "distancePt": 13.59,
+          "lineIndex": 1,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 327.76,
+            "xPt": 56.69,
+            "yPt": 576.85
+          },
+          "relation": "group-header",
+          "score": 0.49,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 327.76,
+                "xPt": 56.69,
+                "yPt": 576.85
+              },
+              "text": "Die auszubildende Person hat die bei geordnetem Verlauf der Ausbildung bis zum Ende des"
+            }
+          ],
+          "text": "Die auszubildende Person hat die bei geordnetem Verlauf der Ausbildung bis zum Ende des"
+        },
+        {
+          "distancePt": 7.86,
+          "lineIndex": 29,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 141.39,
+            "xPt": 96.38,
+            "yPt": 597.81
+          },
+          "relation": "left",
+          "score": 0.48,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 141.39,
+                "xPt": 96.38,
+                "yPt": 597.81
+              },
+              "text": "Fachsemesters üblichen Leistungen am"
+            }
+          ],
+          "text": "Fachsemesters üblichen Leistungen am"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 14.97,
+        "widthPt": 80.39,
+        "xPt": 245.63,
+        "yPt": 597.95
+      },
+      "source": {
+        "fieldFlags": 29360128,
+        "fieldName": "Datum",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "367 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "multiline",
+      "vectorEvidence": {
+        "containment": 0.91,
+        "distancePt": 4.94,
+        "iou": 0.58,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.4,
+          "widthPt": 79.37,
+          "xPt": 246.61,
+          "yPt": 589.32
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Leistungen",
+      "group": "Leistungen",
+      "id": "p01-radio-001",
+      "label": "erbracht.",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.19,
+          "lineIndex": 31,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 31.57,
+            "xPt": 70.87,
+            "yPt": 619.47
+          },
+          "relation": "right",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 31.57,
+                "xPt": 70.87,
+                "yPt": 619.47
+              },
+              "text": "erbracht."
+            }
+          ],
+          "text": "erbracht."
+        },
+        {
+          "distancePt": 31.95,
+          "lineIndex": 1,
+          "overlap": 0.97,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 327.76,
+            "xPt": 56.69,
+            "yPt": 576.85
+          },
+          "relation": "group-header",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 327.76,
+                "xPt": 56.69,
+                "yPt": 576.85
+              },
+              "text": "Die auszubildende Person hat die bei geordnetem Verlauf der Ausbildung bis zum Ende des"
+            }
+          ],
+          "text": "Die auszubildende Person hat die bei geordnetem Verlauf der Ausbildung bis zum Ende des"
+        },
+        {
+          "distancePt": 53.2,
+          "lineIndex": 12,
+          "overlap": 0.97,
+          "rect": {
+            "heightPt": 27.51,
+            "widthPt": 421.75,
+            "xPt": 56.69,
+            "yPt": 535.61
+          },
+          "relation": "group-header",
+          "score": 0.25,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 421.75,
+                "xPt": 56.69,
+                "yPt": 535.61
+              },
+              "text": "Zur Erteilung der Leistungsbescheinigung sind die Ausbildungsstätten im Sinne von § 2 Abs. 1 Nr. 5 und 6 BAföG"
+            },
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 421.73,
+                "xPt": 56.69,
+                "yPt": 545.61
+              },
+              "text": "gemäß § 47 BAföG verpflichtet. Für die Beurteilung, welche Leistungen am Ende eines bestimmten Semesters  gefordert"
+            },
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 176.1,
+                "xPt": 56.69,
+                "yPt": 555.67
+              },
+              "text": "werden, ist allein die Ausbildungsstätte zuständig."
+            }
+          ],
+          "text": "Zur Erteilung der Leistungsbescheinigung sind die Ausbildungsstätten im Sinne von § 2 Abs. 1 Nr. 5 und 6 BAföG\ngemäß § 47 BAföG verpflichtet. Für die Beurteilung, welche Leistungen am Ende eines bestimmten Semesters  gefordert\nwerden, ist allein die Ausbildungsstätte zuständig."
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 56.34,
+        "yPt": 616.31
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Leistungen",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "368 0 R",
+        "parentObject": "28 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 56.34,
+          "yPt": 616.31
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Fachsemester Zeile 11",
+      "group": "Fachsemester Zeile 11",
+      "id": "p01-text-014",
+      "label": "Fachsemester.",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 5.01,
+          "lineIndex": 33,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 54.69,
+            "xPt": 367.76,
+            "yPt": 634.92
+          },
+          "relation": "right",
+          "score": 0.55,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 54.69,
+                "xPt": 367.76,
+                "yPt": 634.92
+              },
+              "text": "Fachsemester."
+            }
+          ],
+          "text": "Fachsemester."
+        },
+        {
+          "distancePt": 42.56,
+          "lineIndex": 1,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 327.76,
+            "xPt": 56.69,
+            "yPt": 576.85
+          },
+          "relation": "group-header",
+          "score": 0.3,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 327.76,
+                "xPt": 56.69,
+                "yPt": 576.85
+              },
+              "text": "Die auszubildende Person hat die bei geordnetem Verlauf der Ausbildung bis zum Ende des"
+            }
+          ],
+          "text": "Die auszubildende Person hat die bei geordnetem Verlauf der Ausbildung bis zum Ende des"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 24.35,
+        "widthPt": 33.64,
+        "xPt": 329.11,
+        "yPt": 626.92
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Fachsemester Zeile 11",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "370 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.03,
+        "iou": 0.93,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 33.73,
+          "xPt": 329.07,
+          "yPt": 627.73
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Leistungen",
+      "group": "Leistungen",
+      "id": "p01-radio-002",
+      "label": "nicht erbracht. Der tatsächlich erreichte Leistungsstand entspricht dem",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.19,
+          "lineIndex": 32,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 254.33,
+            "xPt": 70.87,
+            "yPt": 634.88
+          },
+          "relation": "right",
+          "score": 0.64,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 254.33,
+                "xPt": 70.87,
+                "yPt": 634.88
+              },
+              "text": "nicht erbracht. Der tatsächlich erreichte Leistungsstand entspricht dem"
+            }
+          ],
+          "text": "nicht erbracht. Der tatsächlich erreichte Leistungsstand entspricht dem"
+        },
+        {
+          "distancePt": 47.33,
+          "lineIndex": 1,
+          "overlap": 0.97,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 327.76,
+            "xPt": 56.69,
+            "yPt": 576.85
+          },
+          "relation": "group-header",
+          "score": 0.27,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 327.76,
+                "xPt": 56.69,
+                "yPt": 576.85
+              },
+              "text": "Die auszubildende Person hat die bei geordnetem Verlauf der Ausbildung bis zum Ende des"
+            }
+          ],
+          "text": "Die auszubildende Person hat die bei geordnetem Verlauf der Ausbildung bis zum Ende des"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 11.34,
+        "widthPt": 11.34,
+        "xPt": 56.34,
+        "yPt": 631.69
+      },
+      "source": {
+        "fieldFlags": 49152,
+        "fieldName": "Leistungen",
+        "fieldType": "/Btn",
+        "kind": "acroform-widget",
+        "object": "369 0 R",
+        "parentObject": "28 0 R",
+        "widgetFlags": 4
+      },
+      "type": "radio",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.0,
+        "iou": 1.0,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 11.34,
+          "widthPt": 11.34,
+          "xPt": 56.34,
+          "yPt": 631.69
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Bemerkungen 1",
+      "group": "Bemerkungen 1",
+      "id": "p01-text-015",
+      "label": "Fachsemesters üblichen Leistungen am",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 66.79,
+          "lineIndex": 29,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 141.39,
+            "xPt": 96.38,
+            "yPt": 597.81
+          },
+          "relation": "group-header",
+          "score": 0.41,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 141.39,
+                "xPt": 96.38,
+                "yPt": 597.81
+              },
+              "text": "Fachsemesters üblichen Leistungen am"
+            }
+          ],
+          "text": "Fachsemesters üblichen Leistungen am"
+        },
+        {
+          "distancePt": 74.46,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 17.67,
+            "xPt": 250.44,
+            "yPt": 593.22
+          },
+          "relation": "group-header",
+          "score": 0.4,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 17.67,
+                "xPt": 250.44,
+                "yPt": 593.22
+              },
+              "text": "Datum"
+            }
+          ],
+          "text": "Datum"
+        },
+        {
+          "distancePt": 87.69,
+          "lineIndex": 1,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.51,
+            "widthPt": 327.76,
+            "xPt": 56.69,
+            "yPt": 576.85
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.51,
+                "widthPt": 327.76,
+                "xPt": 56.69,
+                "yPt": 576.85
+              },
+              "text": "Die auszubildende Person hat die bei geordnetem Verlauf der Ausbildung bis zum Ende des"
+            }
+          ],
+          "text": "Die auszubildende Person hat die bei geordnetem Verlauf der Ausbildung bis zum Ende des"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 14.97,
+        "widthPt": 419.18,
+        "xPt": 56.55,
+        "yPt": 672.05
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Bemerkungen 1",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "371 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 3.49,
+        "iou": 0.66,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 419.53,
+          "xPt": 56.69,
+          "yPt": 664.72
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Bemerkungen 2",
+      "group": "Bemerkungen 2",
+      "id": "p01-text-016",
+      "label": "Bemerkungen",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 20.18,
+          "lineIndex": 3,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.56,
+            "widthPt": 39.02,
+            "xPt": 60.38,
+            "yPt": 669.09
+          },
+          "relation": "group-header",
+          "score": 0.43,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.56,
+                "widthPt": 39.02,
+                "xPt": 60.38,
+                "yPt": 669.09
+              },
+              "text": "Bemerkungen"
+            }
+          ],
+          "text": "Bemerkungen"
+        },
+        {
+          "distancePt": 89.57,
+          "lineIndex": 29,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 141.39,
+            "xPt": 96.38,
+            "yPt": 597.81
+          },
+          "relation": "group-header",
+          "score": 0.38,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 141.39,
+                "xPt": 96.38,
+                "yPt": 597.81
+              },
+              "text": "Fachsemesters üblichen Leistungen am"
+            }
+          ],
+          "text": "Fachsemesters üblichen Leistungen am"
+        },
+        {
+          "distancePt": 97.24,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 17.67,
+            "xPt": 250.44,
+            "yPt": 593.22
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 17.67,
+                "xPt": 250.44,
+                "yPt": 593.22
+              },
+              "text": "Datum"
+            }
+          ],
+          "text": "Datum"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 22.82,
+        "widthPt": 419.18,
+        "xPt": 56.55,
+        "yPt": 694.83
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Bemerkungen 2",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "372 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 0.98,
+        "distancePt": 0.52,
+        "iou": 0.96,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 419.53,
+          "xPt": 56.69,
+          "yPt": 694.49
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Bemerkungen 3",
+      "group": "Bemerkungen 3",
+      "id": "p01-text-017",
+      "label": "Fachsemester.",
+      "labelAmbiguous": true,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "ambiguous",
+      "labels": [
+        {
+          "distancePt": 83.33,
+          "lineIndex": 33,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.82,
+            "widthPt": 54.69,
+            "xPt": 367.76,
+            "yPt": 634.92
+          },
+          "relation": "group-header",
+          "score": 0.39,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.82,
+                "widthPt": 54.69,
+                "xPt": 367.76,
+                "yPt": 634.92
+              },
+              "text": "Fachsemester."
+            }
+          ],
+          "text": "Fachsemester."
+        },
+        {
+          "distancePt": 118.81,
+          "lineIndex": 29,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 7.45,
+            "widthPt": 141.39,
+            "xPt": 96.38,
+            "yPt": 597.81
+          },
+          "relation": "group-header",
+          "score": 0.35,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 7.45,
+                "widthPt": 141.39,
+                "xPt": 96.38,
+                "yPt": 597.81
+              },
+              "text": "Fachsemesters üblichen Leistungen am"
+            }
+          ],
+          "text": "Fachsemesters üblichen Leistungen am"
+        },
+        {
+          "distancePt": 126.48,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 17.67,
+            "xPt": 250.44,
+            "yPt": 593.22
+          },
+          "relation": "group-header",
+          "score": 0.34,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 17.67,
+                "xPt": 250.44,
+                "yPt": 593.22
+              },
+              "text": "Datum"
+            }
+          ],
+          "text": "Datum"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 22.82,
+        "widthPt": 419.18,
+        "xPt": 56.55,
+        "yPt": 724.07
+      },
+      "source": {
+        "fieldFlags": 8388608,
+        "fieldName": "Bemerkungen 3",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "373 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": {
+        "containment": 1.0,
+        "distancePt": 0.33,
+        "iou": 0.99,
+        "kind": "fill-rect",
+        "rect": {
+          "heightPt": 22.68,
+          "widthPt": 419.53,
+          "xPt": 56.69,
+          "yPt": 724.25
+        }
+      },
+      "verification": "widget-rect+vector-confirmed"
+    },
+    {
+      "fieldName": "Datum Unterschrift",
+      "group": "Datum Unterschrift",
+      "id": "p01-text-018",
+      "label": "Datum, Unterschrift/Namensangabe durch das zuständige hauptamtliche Mitglied des Lehrkörpers der Ausbildungsstätte",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.6,
+          "lineIndex": 13,
+          "overlap": 0.99,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 309.89,
+            "xPt": 60.94,
+            "yPt": 760.11
+          },
+          "relation": "group-header",
+          "score": 0.62,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 309.89,
+                "xPt": 60.94,
+                "yPt": 760.11
+              },
+              "text": "Datum, Unterschrift/Namensangabe durch das zuständige hauptamtliche Mitglied des Lehrkörpers der Ausbildungsstätte"
+            }
+          ],
+          "text": "Datum, Unterschrift/Namensangabe durch das zuständige hauptamtliche Mitglied des Lehrkörpers der Ausbildungsstätte"
+        },
+        {
+          "distancePt": 94.69,
+          "lineIndex": 3,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 5.56,
+            "widthPt": 39.02,
+            "xPt": 60.38,
+            "yPt": 669.09
+          },
+          "relation": "group-header",
+          "score": 0.37,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.56,
+                "widthPt": 39.02,
+                "xPt": 60.38,
+                "yPt": 669.09
+              },
+              "text": "Bemerkungen"
+            }
+          ],
+          "text": "Bemerkungen"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 19.32,
+        "widthPt": 80.39,
+        "xPt": 60.23,
+        "yPt": 769.34
+      },
+      "source": {
+        "fieldFlags": 12582912,
+        "fieldName": "Datum Unterschrift",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "374 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    },
+    {
+      "fieldName": "Unterschrift/Namensgabe",
+      "group": "Unterschrift/Namensgabe",
+      "id": "p01-text-019",
+      "label": "Datum, Unterschrift/Namensangabe durch das zuständige hauptamtliche Mitglied des Lehrkörpers der Ausbildungsstätte",
+      "labelAmbiguous": false,
+      "labelRequired": true,
+      "labelRequiredBasis": "paper-field-rule",
+      "labelVerification": "text-confirmed",
+      "labels": [
+        {
+          "distancePt": 3.6,
+          "lineIndex": 13,
+          "overlap": 0.97,
+          "rect": {
+            "heightPt": 5.63,
+            "widthPt": 309.89,
+            "xPt": 60.94,
+            "yPt": 760.11
+          },
+          "relation": "group-header",
+          "score": 0.61,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 5.63,
+                "widthPt": 309.89,
+                "xPt": 60.94,
+                "yPt": 760.11
+              },
+              "text": "Datum, Unterschrift/Namensangabe durch das zuständige hauptamtliche Mitglied des Lehrkörpers der Ausbildungsstätte"
+            }
+          ],
+          "text": "Datum, Unterschrift/Namensangabe durch das zuständige hauptamtliche Mitglied des Lehrkörpers der Ausbildungsstätte"
+        },
+        {
+          "distancePt": 171.75,
+          "lineIndex": 30,
+          "overlap": 1.0,
+          "rect": {
+            "heightPt": 4.37,
+            "widthPt": 17.67,
+            "xPt": 250.44,
+            "yPt": 593.22
+          },
+          "relation": "group-header",
+          "score": 0.3,
+          "spans": [
+            {
+              "rect": {
+                "heightPt": 4.37,
+                "widthPt": 17.67,
+                "xPt": 250.44,
+                "yPt": 593.22
+              },
+              "text": "Datum"
+            }
+          ],
+          "text": "Datum"
+        }
+      ],
+      "notes": null,
+      "pageIndex": 0,
+      "rect": {
+        "heightPt": 19.32,
+        "widthPt": 231.84,
+        "xPt": 144.92,
+        "yPt": 769.34
+      },
+      "source": {
+        "fieldFlags": 12582912,
+        "fieldName": "Unterschrift/Namensgabe",
+        "fieldType": "/Tx",
+        "kind": "acroform-widget",
+        "object": "375 0 R",
+        "parentObject": null,
+        "widgetFlags": 4
+      },
+      "type": "text",
+      "vectorEvidence": null,
+      "verification": "widget-rect+text-confirmed"
+    }
+  ],
+  "form": {
+    "containsPersonalData": false,
+    "corpusVersion": "fex-de-0.1-pilot-2026-12-03",
+    "family": "bafoeg",
+    "holdoutSealed": false,
+    "id": "bafoeg-formblatt-5",
+    "localPath": "bafoeg/bafoeg-formblatt-5.pdf",
+    "manifestSchemaVersion": "1.1.0",
+    "pageCount": 2,
+    "pageSize": {
+      "heightPt": 841.89,
+      "widthPt": 595.28
+    },
+    "rotation": 0,
+    "sha256": "3b78c31836a41c50dbf4b006dd1f1d377d616ea70621d26b5b231d2bbba2919d",
+    "split": "development",
+    "title": "BAföG Formblatt 05 – Leistungsbescheinigung"
+  },
+  "kind": "fex-de-field-ground-truth",
+  "metricsCompatibility": {
+    "excludedWidgetPolicy": "non-paper widgets are listed in excludedWidgets with a reason and are never scored",
+    "fieldCore": "id,type,pageIndex,rect,label,labelRequired,labelVerification map directly onto tools/metrics field GT fields",
+    "labelRequiredMeaning": "true for every accepted paper field; labelVerification=none marks a missing/unproven label instead of guessing, independent of the widget-geometry verification",
+    "rect": "tools/corpus/manifest.schema.json#/$defs/rect (xPt,yPt,widthPt,heightPt, display points, top-left)",
+    "typeExtension": "radio,choice are extra types; pushbutton widgets are excluded, never fields"
+  },
+  "pages": [
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 0,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 59,
+      "vectorRectCount": 150,
+      "widthPt": 595.28,
+      "writingLineCount": 0
+    },
+    {
+      "cropBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "heightPt": 841.89,
+      "index": 1,
+      "mediaBox": [
+        0.0,
+        0.0,
+        595.28,
+        841.89
+      ],
+      "rotation": 0,
+      "textRunCount": 76,
+      "vectorRectCount": 1,
+      "widthPt": 595.28,
+      "writingLineCount": 0
+    }
+  ],
+  "schemaVersion": "1.1.0",
+  "source": {
+    "coordinateSpace": "page-display-points-top-left",
+    "determinismScope": {
+      "byteIdenticalRuns": 2,
+      "host": "Linux x86_64",
+      "note": "Byte determinism is verified only on this host with these tool versions; sorted keys, fixed rounding and no timestamps remove run-to-run variance. Other hosts or tool versions are not claimed.",
+      "pythonVersion": "3.14.8",
+      "toolVersions": [
+        {
+          "name": "qpdf",
+          "version": "qpdf version 12.4.2"
+        },
+        {
+          "name": "mutool",
+          "version": "mutool version 1.28.5"
+        },
+        {
+          "name": "pdfinfo",
+          "version": "26.10.0"
+        }
+      ]
+    },
+    "evidence": [
+      "acroform-qpdf-json",
+      "acroform-widget-rect-qpdf-show-object",
+      "mupdf-stext-char-quads",
+      "mupdf-trace-rectangles",
+      "mupdf-trace-writing-lines",
+      "pdfinfo-page-geometry"
+    ],
+    "extractor": "tools/corpus/fex-de/extract_ground_truth.py",
+    "extractorVersion": "1.2.0",
+    "generatedWithoutNetwork": true,
+    "rotationTransform": "crop-relative user space (u,v), crop width W, crop height H; display (x,y), top-left: rot0=(u, H-v); rot90=(v, u) with display WxH -> HxW; rot180=(W-u, v); rot270=(H-v, W-u) with display WxH -> HxW",
+    "sourceBinding": {
+      "acroFormFieldCount": 21,
+      "bindingNote": "This GT is valid only for the exact source PDF edition above. Applying it to another sha256 requires a documented correspondence entry; filename, template lineage or family similarity is not sufficient.",
+      "correspondence": [],
+      "kind": "exact-source-pdf-sha256",
+      "paperFieldCount": 21,
+      "sourcePdfLocalPath": "bafoeg/bafoeg-formblatt-5.pdf",
+      "sourcePdfSha256": "3b78c31836a41c50dbf4b006dd1f1d377d616ea70621d26b5b231d2bbba2919d"
+    },
+    "tools": [
+      {
+        "name": "qpdf",
+        "version": "qpdf version 12.4.2"
+      },
+      {
+        "name": "mutool",
+        "version": "mutool version 1.28.5"
+      },
+      {
+        "name": "pdfinfo",
+        "version": "26.10.0"
+      }
+    ]
+  }
+}
