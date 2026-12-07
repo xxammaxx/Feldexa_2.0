@@ -141,6 +141,25 @@ Global gaps: 2196 GT fields are unmatched,
 claim, 1283 matched fields with GT labels carry a
 wrong claim, and 354 matched pairs have a wrong type.
 
+The largest gap per family locates the first cause to attack:
+
+| Family | Largest gap | Count | Share of GT fields |
+|---|---|---:|---:|
+| bafoeg | unmatched GT | 571 | 0.6946 |
+| buergergeld | unmatched GT | 410 | 0.3333 |
+| justiz | unmatched GT | 311 | 0.3716 |
+| rente | unmatched GT | 495 | 0.4801 |
+| wohngeld | unmatched GT | 409 | 0.2862 |
+
+Unmatched GT is the largest single gap in every family. It is the binding
+constraint in BAföG (571/822 = 0.6946 of GT fields) and Rente
+(495/1031 = 0.4801). In Bürgergeld and Justiz wrong label claims are the
+second-largest gap (208 and 261 fields); in Wohngeld false predictions are
+second (329) with wrong label claims close behind (319). Label association
+and normalization therefore still bound fully-correct output in those
+families. Type errors are secondary in BAföG (2/822) and larger in
+Bürgergeld (106/1230) and Wohngeld (118/1429).
+
 ## 6. Validation against official output
 
 Command result: **PASS**. Checked:
