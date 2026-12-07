@@ -1,0 +1,4453 @@
+{
+ "schemaVersion": 1,
+ "kind": "fex-de-label-inventory-and-sibling-ownership-lab",
+ "generatedAtUtc": "2026-12-07T04:53:24Z",
+ "baselineMain": "3a8b4a0",
+ "run": {
+  "path": "reports/t403/run-20261206-main-e2e-501/wohngeld-run.json",
+  "suggestions": 371,
+  "labeled": 359,
+  "unlabeled": 12,
+  "productionOcr": true,
+  "ocrDiagnostics": true
+ },
+ "groundTruth": {
+  "path": "reports/t403/lab-fex-de-textmissing/field-gt-v3.json",
+  "suiteId": "t403-wohngeld-print-v3-full",
+  "fields": 388
+ },
+ "matching": {
+  "method": "greedy one-to-one same-page IoU>=0.5, highest IoU first, ties by GT index then prediction index",
+  "matchedPairs": 365,
+  "unmatchedGt": 23,
+  "unmatchedPredictions": 6,
+  "duplicateAssociations": 0
+ },
+ "officialQualificationLabelMetric": {
+  "scorer": "tools/metrics/wohngeld_qualification.dart",
+  "command": "~/flutter/bin/dart run tools/metrics/wohngeld_qualification.dart --run <run> --pdf <Wohngeldantrag.pdf> --checkbox-gt <checkbox-gt.json>",
+  "suggestions": 371,
+  "labeled": 359,
+  "matched": 316,
+  "mismatched": 43,
+  "noSource": 0,
+  "accuracy": 0.880223,
+  "verdict": "FAIL",
+  "perPageMismatched": {
+   "1": 5,
+   "2": 15,
+   "3": 3,
+   "4": 11,
+   "5": 0,
+   "6": 5,
+   "7": 2,
+   "8": 2
+  },
+  "independentPythonReproduction": "exact (371/359/316/43/0); see tools/research/recognition_optimizer/tools/label_inventory_lab.py",
+  "projectedAfterGuardedRule": {
+   "matched": 317,
+   "mismatched": 42,
+   "accuracy": 0.883008,
+   "note": "4 of 43 fixed; 3 official-matched 'divers' labels become semantically correct but no longer match the nearest line"
+  }
+ },
+ "fieldGtLabelMetric": {
+  "comparator": "tools/metrics/field_metrics.dart / recognition_optimizer.normalization.normalize_label",
+  "labelAccuracy": {
+   "numerator": 272,
+   "denominator": 365,
+   "value": 0.745205
+  },
+  "labelWrong": 93,
+  "note": "The official 43-mismatch metric is a local text-line proximity check, not a GT semantic label check. The field-GT comparison is the semantic inventory used below."
+ },
+ "inventory": {
+  "wrong43": {
+   "count": 43,
+   "causeCounts": {
+    "ocr_glyph_error": 10,
+    "false_positive_duplicate": 4,
+    "question_heading_borrowed": 3,
+    "stacked_header_partial": 1,
+    "stacked_header_wrong_owner": 2,
+    "stacked_header_overreach": 2,
+    "prose_or_instruction": 2,
+    "scorer_gt_soft_hyphen": 2,
+    "option_word_borrowed": 2,
+    "borrowed_caption_other_field": 3,
+    "row_heading_borrowed": 1,
+    "table_cell_fragment": 10,
+    "merged_question_option": 1
+   },
+   "fields": [
+    {
+     "fieldId": "s_p0_0031",
+     "page": 1,
+     "proposedType": "checkbox",
+     "gtFieldId": "p01-chk-021",
+     "gtType": "checkbox",
+     "gtLabel": "Student/in oder Auszubildende/r",
+     "actualLabel": "UStudent/in oder Auszubildender",
+     "geometry": {
+      "x": 299.5,
+      "y": 512.25,
+      "width": 8.62,
+      "height": 8.25
+     },
+     "gtGeometry": {
+      "x": 299.09,
+      "y": 511.75,
+      "width": 9.24,
+      "height": 9.24
+     },
+     "gtIou": 0.8334,
+     "cause": "ocr_glyph_error",
+     "structuralContext": {
+      "gtRowGroup": "Tätigkeit",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "Student/in oder Auszubildende/r",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 311.81,
+        "y0": 514.26,
+        "x1": 425.75,
+        "y1": 521.69
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Arbeitnehmer/in USelbständige/rBeamter/Beamtin UStudent/in oder Auszubildender",
+       "distance": 0.0,
+       "confidence": 0.798,
+       "rect": {
+        "x": 62.63,
+        "y": 512.21,
+        "width": 364.61,
+        "height": 9.72
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p01-chk-020",
+        "type": "checkbox",
+        "label": "Beamter/Beamtin",
+        "dx": 86.45,
+        "dy": 0.5
+       },
+       {
+        "id": "p01-text-009",
+        "type": "text",
+        "label": "Derzeit ausgeübte Tätigkeit",
+        "dx": 132.81,
+        "dy": 3.27
+       },
+       {
+        "id": "p01-chk-024",
+        "type": "checkbox",
+        "label": "aus sonstigen Gründen nicht erwerbstätig",
+        "dx": 49.37,
+        "dy": 15.7
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p0_0035",
+     "page": 1,
+     "proposedType": "checkbox",
+     "gtFieldId": "p01-chk-024",
+     "gtType": "checkbox",
+     "gtLabel": "aus sonstigen Gründen nicht erwerbstätig",
+     "actualLabel": "Jaus sonstigen Gründen nicht erwerbstäig",
+     "geometry": {
+      "x": 250.5,
+      "y": 528.38,
+      "width": 8.62,
+      "height": 8.25
+     },
+     "gtGeometry": {
+      "x": 250.13,
+      "y": 527.95,
+      "width": 9.24,
+      "height": 9.24
+     },
+     "gtIou": 0.8334,
+     "cause": "ocr_glyph_error",
+     "structuralContext": {
+      "gtRowGroup": "Tätigkeit",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "aus sonstigen Gründen nicht erwerbstätig",
+       "distance": 4.2,
+       "relation": "same_row",
+       "rect": {
+        "x0": 263.33,
+        "y0": 530.46,
+        "x1": 411.06,
+        "y1": 537.89
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Rentner/in oder Pensionär/in Jarbeitslos Jaus sonstigen Gründen nicht erwerbstäig",
+       "distance": 0.0,
+       "confidence": 0.809,
+       "rect": {
+        "x": 77.02,
+        "y": 527.68,
+        "width": 333.65,
+        "height": 10.08
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p01-chk-023",
+        "type": "checkbox",
+        "label": "arbeitslos",
+        "dx": 59.92,
+        "dy": 0.42
+       },
+       {
+        "id": "p01-chk-020",
+        "type": "checkbox",
+        "label": "Beamter/Beamtin",
+        "dx": 37.45,
+        "dy": 16.62
+       },
+       {
+        "id": "p01-chk-021",
+        "type": "checkbox",
+        "label": "Student/in oder Auszubildende/r",
+        "dx": 48.59,
+        "dy": 16.62
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p0_0036",
+     "page": 1,
+     "proposedType": "text",
+     "gtFieldId": null,
+     "gtType": null,
+     "gtLabel": null,
+     "actualLabel": "Derzeit ausgeübte Tätigkeit",
+     "geometry": {
+      "x": 468.25,
+      "y": 551.12,
+      "width": 79.25,
+      "height": 16.88
+     },
+     "gtGeometry": null,
+     "gtIou": 0.064,
+     "cause": "false_positive_duplicate",
+     "structuralContext": {
+      "gtRowGroup": null,
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "ja",
+       "distance": 0.0,
+       "relation": "inline",
+       "rect": {
+        "x0": 487.06,
+        "y0": 557.13,
+        "x1": 493.33,
+        "y1": 564.56
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "nein",
+       "distance": 0.0,
+       "confidence": 0.796,
+       "rect": {
+        "x": 522.61,
+        "y": 556.48,
+        "width": 14.4,
+        "height": 6.84
+       }
+      },
+      "neighborGtFields": []
+     },
+     "nearestGtField": {
+      "id": "p01-chk-025",
+      "label": "ja",
+      "iou": 0.064
+     }
+    },
+    {
+     "fieldId": "s_p0_0037",
+     "page": 1,
+     "proposedType": "checkbox",
+     "gtFieldId": "p01-chk-025",
+     "gtType": "checkbox",
+     "gtLabel": "ja",
+     "actualLabel": "2 Haben Sie in den letzten zwölf Monaten bereits Wohngeld beantragt oder erhalten?",
+     "geometry": {
+      "x": 474.75,
+      "y": 555.0,
+      "width": 8.62,
+      "height": 8.38
+     },
+     "gtGeometry": {
+      "x": 474.34,
+      "y": 554.6,
+      "width": 9.24,
+      "height": 9.26
+     },
+     "gtIou": 0.8442,
+     "cause": "question_heading_borrowed",
+     "structuralContext": {
+      "gtRowGroup": "janein-2",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "ja",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 487.06,
+        "y0": 557.13,
+        "x1": 493.33,
+        "y1": 564.56
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "ja",
+       "distance": 0.0,
+       "confidence": 0.725,
+       "rect": {
+        "x": 487.34,
+        "y": 557.2,
+        "width": 5.76,
+        "height": 6.48
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p01-chk-026",
+        "type": "checkbox",
+        "label": "nein",
+        "dx": 35.11,
+        "dy": 0.4
+       },
+       {
+        "id": "p01-text-009",
+        "type": "text",
+        "label": "Derzeit ausgeübte Tätigkeit",
+        "dx": 42.44,
+        "dy": 39.48
+       },
+       {
+        "id": "p01-chk-027",
+        "type": "checkbox",
+        "label": "ja",
+        "dx": 0.41,
+        "dy": 39.7
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p0_0038",
+     "page": 1,
+     "proposedType": "checkbox",
+     "gtFieldId": "p01-chk-026",
+     "gtType": "checkbox",
+     "gtLabel": "nein",
+     "actualLabel": "2 Haben Sie in den letzten zwölf Monaten bereits Wohngeld beantragt oder erhalten?",
+     "geometry": {
+      "x": 510.38,
+      "y": 555.0,
+      "width": 8.25,
+      "height": 8.38
+     },
+     "gtGeometry": {
+      "x": 509.86,
+      "y": 554.6,
+      "width": 9.24,
+      "height": 9.26
+     },
+     "gtIou": 0.8075,
+     "cause": "question_heading_borrowed",
+     "structuralContext": {
+      "gtRowGroup": "janein-2",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "nein",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 522.58,
+        "y0": 557.13,
+        "x1": 537.71,
+        "y1": 564.56
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "nein",
+       "distance": 0.0,
+       "confidence": 0.796,
+       "rect": {
+        "x": 522.61,
+        "y": 556.48,
+        "width": 14.4,
+        "height": 6.84
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p01-chk-025",
+        "type": "checkbox",
+        "label": "ja",
+        "dx": 36.04,
+        "dy": 0.4
+       },
+       {
+        "id": "p01-text-009",
+        "type": "text",
+        "label": "Derzeit ausgeübte Tätigkeit",
+        "dx": 78.06,
+        "dy": 39.48
+       },
+       {
+        "id": "p01-chk-028",
+        "type": "checkbox",
+        "label": "nein",
+        "dx": 0.51,
+        "dy": 39.7
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p1_0002",
+     "page": 2,
+     "proposedType": "text",
+     "gtFieldId": "p02-date-001",
+     "gtType": "date",
+     "gtLabel": "Geburtsdatum,\nGeburtsort",
+     "actualLabel": "Geburtsort",
+     "geometry": {
+      "x": 170.62,
+      "y": 104.0,
+      "width": 84.25,
+      "height": 14.75
+     },
+     "gtGeometry": {
+      "x": 169.94,
+      "y": 103.46,
+      "width": 84.87,
+      "height": 15.6
+     },
+     "gtIou": 0.9372,
+     "cause": "stacked_header_partial",
+     "structuralContext": {
+      "gtRowGroup": "GeburtsdatumRow1",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "Geschlecht",
+       "distance": 6.84,
+       "relation": "above",
+       "rect": {
+        "x0": 260.33,
+        "y0": 91.09,
+        "x1": 300.44,
+        "y1": 98.52
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Geschlecht",
+       "distance": 8.15,
+       "confidence": 0.888,
+       "rect": {
+        "x": 260.23,
+        "y": 90.35,
+        "width": 39.59,
+        "height": 6.84
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p02-text-005",
+        "type": "text",
+        "label": "Familienstand",
+        "dx": 84.19,
+        "dy": 0.54
+       },
+       {
+        "id": "p02-text-001",
+        "type": "text",
+        "label": "Name, Vorname,\nggf. Geburtsname",
+        "dx": 114.1,
+        "dy": 0.54
+       },
+       {
+        "id": "p02-text-006",
+        "type": "text",
+        "label": "Geburtsdatum,\nGeburtsort",
+        "dx": 0.69,
+        "dy": 15.06
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p1_0003",
+     "page": 2,
+     "proposedType": "text",
+     "gtFieldId": "p02-text-005",
+     "gtType": "text",
+     "gtLabel": "Familienstand",
+     "actualLabel": "Geschlecht",
+     "geometry": {
+      "x": 255.5,
+      "y": 104.0,
+      "width": 84.62,
+      "height": 14.75
+     },
+     "gtGeometry": {
+      "x": 254.81,
+      "y": 103.46,
+      "width": 85.34,
+      "height": 16.31
+     },
+     "gtIou": 0.8968,
+     "cause": "stacked_header_wrong_owner",
+     "structuralContext": {
+      "gtRowGroup": "FamilienstandRow1",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "männlich",
+       "distance": 4.16,
+       "relation": "below",
+       "rect": {
+        "x0": 301.41,
+        "y0": 122.91,
+        "x1": 325.48,
+        "y1": 128.46
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "weiblich",
+       "distance": 0.0,
+       "confidence": 0.827,
+       "rect": {
+        "x": 268.51,
+        "y": 122.02,
+        "width": 22.68,
+        "height": 5.76
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p02-date-001",
+        "type": "date",
+        "label": "Geburtsdatum,\nGeburtsort",
+        "dx": 85.56,
+        "dy": 0.54
+       },
+       {
+        "id": "p02-text-002",
+        "type": "text",
+        "label": "Staatsange­\nhörigkeit",
+        "dx": 84.65,
+        "dy": 0.54
+       },
+       {
+        "id": "p02-text-006",
+        "type": "text",
+        "label": "Geburtsdatum,\nGeburtsort",
+        "dx": 85.56,
+        "dy": 15.06
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p1_0011",
+     "page": 2,
+     "proposedType": "checkbox",
+     "gtFieldId": "p02-chk-004",
+     "gtType": "checkbox",
+     "gtLabel": "k.A.",
+     "actualLabel": "kA.",
+     "geometry": {
+      "x": 293.75,
+      "y": 135.0,
+      "width": 4.62,
+      "height": 4.25
+     },
+     "gtGeometry": {
+      "x": 293.65,
+      "y": 134.85,
+      "width": 4.56,
+      "height": 4.56
+     },
+     "gtIou": 0.8818,
+     "cause": "ocr_glyph_error",
+     "structuralContext": {
+      "gtRowGroup": "Geschlecht4-1",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "k.A.",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 300.94,
+        "y0": 133.05,
+        "x1": 311.28,
+        "y1": 141.24
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "divers D kA.",
+       "distance": 0.0,
+       "confidence": 0.72,
+       "rect": {
+        "x": 267.07,
+        "y": 133.54,
+        "width": 42.47,
+        "height": 6.84
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p02-chk-003",
+        "type": "checkbox",
+        "label": "divers",
+        "dx": 32.34,
+        "dy": 0.58
+       },
+       {
+        "id": "p02-text-011",
+        "type": "text",
+        "label": "Familienstand",
+        "dx": 38.94,
+        "dy": 6.86
+       },
+       {
+        "id": "p02-text-008",
+        "type": "text",
+        "label": "Staatsange­\nhörigkeit",
+        "dx": 46.4,
+        "dy": 6.86
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p1_0014",
+     "page": 2,
+     "proposedType": "text",
+     "gtFieldId": "p02-text-011",
+     "gtType": "text",
+     "gtLabel": "Familienstand",
+     "actualLabel": "Geschlecht",
+     "geometry": {
+      "x": 255.5,
+      "y": 142.5,
+      "width": 84.62,
+      "height": 14.75
+     },
+     "gtGeometry": {
+      "x": 254.81,
+      "y": 141.86,
+      "width": 85.34,
+      "height": 16.31
+     },
+     "gtIou": 0.8968,
+     "cause": "stacked_header_wrong_owner",
+     "structuralContext": {
+      "gtRowGroup": "FamilienstandRow2",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "k.A.",
+       "distance": 0.0,
+       "relation": "above",
+       "rect": {
+        "x0": 300.94,
+        "y0": 133.05,
+        "x1": 311.28,
+        "y1": 141.24
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "divers D kA.",
+       "distance": 0.0,
+       "confidence": 0.72,
+       "rect": {
+        "x": 267.07,
+        "y": 133.54,
+        "width": 42.47,
+        "height": 6.84
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p02-date-002",
+        "type": "date",
+        "label": "Geburtsdatum,\nGeburtsort",
+        "dx": 85.56,
+        "dy": 0.64
+       },
+       {
+        "id": "p02-text-008",
+        "type": "text",
+        "label": "Staatsange­\nhörigkeit",
+        "dx": 84.65,
+        "dy": 0.64
+       },
+       {
+        "id": "p02-chk-004",
+        "type": "checkbox",
+        "label": "k.A.",
+        "dx": 38.15,
+        "dy": 7.65
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p1_0033",
+     "page": 2,
+     "proposedType": "checkbox",
+     "gtFieldId": "p02-chk-011",
+     "gtType": "checkbox",
+     "gtLabel": "k.A.",
+     "actualLabel": "kA.",
+     "geometry": {
+      "x": 293.75,
+      "y": 210.88,
+      "width": 4.62,
+      "height": 4.75
+     },
+     "gtGeometry": {
+      "x": 293.7,
+      "y": 210.88,
+      "width": 4.56,
+      "height": 4.56
+     },
+     "gtIou": 0.9265,
+     "cause": "ocr_glyph_error",
+     "structuralContext": {
+      "gtRowGroup": "Geschlecht4-4",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "k.A.",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 300.99,
+        "y0": 209.08,
+        "x1": 311.33,
+        "y1": 217.27
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "kA.",
+       "distance": 0.0,
+       "confidence": 0.512,
+       "rect": {
+        "x": 299.46,
+        "y": 209.85,
+        "width": 10.08,
+        "height": 6.48
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p02-chk-012",
+        "type": "checkbox",
+        "label": "divers",
+        "dx": 32.34,
+        "dy": 0.1
+       },
+       {
+        "id": "p02-text-019",
+        "type": "text",
+        "label": "Familienstand",
+        "dx": 38.94,
+        "dy": 7.54
+       },
+       {
+        "id": "p02-text-021",
+        "type": "text",
+        "label": "Staatsange­\nhörigkeit",
+        "dx": 46.4,
+        "dy": 7.54
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p1_0040",
+     "page": 2,
+     "proposedType": "date",
+     "gtFieldId": "p02-text-024",
+     "gtType": "text",
+     "gtLabel": "Geburtsdatum,",
+     "actualLabel": "Geburtsdatum, Geburtsort",
+     "geometry": {
+      "x": 170.62,
+      "y": 234.62,
+      "width": 84.25,
+      "height": 22.0
+     },
+     "gtGeometry": {
+      "x": 169.94,
+      "y": 234.02,
+      "width": 84.87,
+      "height": 22.71
+     },
+     "gtIou": 0.9602,
+     "cause": "stacked_header_overreach",
+     "structuralContext": {
+      "gtRowGroup": "GeburtsortRow4",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "divers",
+       "distance": 13.06,
+       "relation": "same_row",
+       "rect": {
+        "x0": 267.94,
+        "y0": 247.31,
+        "x1": 283.94,
+        "y1": 255.3
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "divers",
+       "distance": 6.07,
+       "confidence": 0.774,
+       "rect": {
+        "x": 260.95,
+        "y": 246.56,
+        "width": 21.96,
+        "height": 8.28
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p02-chk-013",
+        "type": "checkbox",
+        "label": "weiblich",
+        "dx": 90.79,
+        "dy": 3.0
+       },
+       {
+        "id": "p02-chk-014",
+        "type": "checkbox",
+        "label": "männlich",
+        "dx": 122.35,
+        "dy": 3.0
+       },
+       {
+        "id": "p02-chk-015",
+        "type": "checkbox",
+        "label": "k.A.",
+        "dx": 123.3,
+        "dy": 13.56
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p1_0045",
+     "page": 2,
+     "proposedType": "multiline",
+     "gtFieldId": "p02-text-028",
+     "gtType": "text",
+     "gtLabel": "Name, Vorname,",
+     "actualLabel": "erhöhen oder verringern?",
+     "geometry": {
+      "x": 57.25,
+      "y": 257.38,
+      "width": 112.62,
+      "height": 37.38
+     },
+     "gtGeometry": {
+      "x": 56.52,
+      "y": 256.73,
+      "width": 113.42,
+      "height": 38.28
+     },
+     "gtIou": 0.9695,
+     "cause": "prose_or_instruction",
+     "structuralContext": {
+      "gtRowGroup": "Name Vorname ggf GeburtsnameRow5",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "5",
+       "distance": 10.45,
+       "relation": "below",
+       "rect": {
+        "x0": 45.72,
+        "y0": 312.58,
+        "x1": 51.26,
+        "y1": 321.79
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "5",
+       "distance": 10.92,
+       "confidence": 0.926,
+       "rect": {
+        "x": 46.07,
+        "y": 312.44,
+        "width": 4.68,
+        "height": 7.56
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p02-date-005",
+        "type": "date",
+        "label": "Geburtsdatum,",
+        "dx": 112.69,
+        "dy": 0.64
+       },
+       {
+        "id": "p02-text-030",
+        "type": "text",
+        "label": "Geburtsdatum,",
+        "dx": 112.69,
+        "dy": 14.95
+       },
+       {
+        "id": "p02-text-024",
+        "type": "text",
+        "label": "Geburtsdatum,",
+        "dx": 112.69,
+        "dy": 23.35
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p1_0046",
+     "page": 2,
+     "proposedType": "date",
+     "gtFieldId": "p02-date-005",
+     "gtType": "date",
+     "gtLabel": "Geburtsdatum,",
+     "actualLabel": "Geburtsdatum, Geburtsort",
+     "geometry": {
+      "x": 170.62,
+      "y": 257.38,
+      "width": 84.25,
+      "height": 14.75
+     },
+     "gtGeometry": {
+      "x": 169.94,
+      "y": 256.73,
+      "width": 84.87,
+      "height": 15.6
+     },
+     "gtIou": 0.9372,
+     "cause": "stacked_header_overreach",
+     "structuralContext": {
+      "gtRowGroup": "GeburtsdatumRow5",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "divers",
+       "distance": 5.34,
+       "relation": "above",
+       "rect": {
+        "x0": 267.94,
+        "y0": 247.31,
+        "x1": 283.94,
+        "y1": 255.3
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "divers",
+       "distance": 4.05,
+       "confidence": 0.774,
+       "rect": {
+        "x": 260.95,
+        "y": 246.56,
+        "width": 21.96,
+        "height": 8.28
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p02-text-029",
+        "type": "text",
+        "label": "Familienstand",
+        "dx": 84.19,
+        "dy": 0.64
+       },
+       {
+        "id": "p02-text-028",
+        "type": "text",
+        "label": "Name, Vorname,",
+        "dx": 114.1,
+        "dy": 0.64
+       },
+       {
+        "id": "p02-chk-016",
+        "type": "checkbox",
+        "label": "divers",
+        "dx": 90.79,
+        "dy": 8.09
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p1_0048",
+     "page": 2,
+     "proposedType": "text",
+     "gtFieldId": "p02-text-027",
+     "gtType": "text",
+     "gtLabel": "Staatsange­\nhörigkeit",
+     "actualLabel": "Staatsangehörigkeit",
+     "geometry": {
+      "x": 340.88,
+      "y": 257.38,
+      "width": 54.62,
+      "height": 37.38
+     },
+     "gtGeometry": {
+      "x": 340.15,
+      "y": 256.73,
+      "width": 55.44,
+      "height": 38.28
+     },
+     "gtIou": 0.962,
+     "cause": "scorer_gt_soft_hyphen",
+     "structuralContext": {
+      "gtRowGroup": "StaatsangehörigkeitRow5",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "k.A.",
+       "distance": 10.13,
+       "relation": "above",
+       "rect": {
+        "x0": 301.21,
+        "y0": 246.39,
+        "x1": 311.55,
+        "y1": 254.58
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "kA.",
+       "distance": 11.36,
+       "confidence": 0.468,
+       "rect": {
+        "x": 297.3,
+        "y": 246.2,
+        "width": 12.6,
+        "height": 7.56
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p02-text-025",
+        "type": "text",
+        "label": "Verhältnis zur\nantragstellen­\nden Person",
+        "dx": 54.71,
+        "dy": 0.64
+       },
+       {
+        "id": "p02-text-029",
+        "type": "text",
+        "label": "Familienstand",
+        "dx": 86.06,
+        "dy": 0.64
+       },
+       {
+        "id": "p02-text-026",
+        "type": "text",
+        "label": "Derzeit ausgeübte",
+        "dx": 121.44,
+        "dy": 0.64
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p1_0049",
+     "page": 2,
+     "proposedType": "text",
+     "gtFieldId": "p02-text-025",
+     "gtType": "text",
+     "gtLabel": "Verhältnis zur\nantragstellen­\nden Person",
+     "actualLabel": "Verhältnis zur antragstellenden Person",
+     "geometry": {
+      "x": 396.25,
+      "y": 257.38,
+      "width": 65.88,
+      "height": 37.38
+     },
+     "gtGeometry": {
+      "x": 395.59,
+      "y": 256.73,
+      "width": 66.72,
+      "height": 38.28
+     },
+     "gtIou": 0.964,
+     "cause": "scorer_gt_soft_hyphen",
+     "structuralContext": {
+      "gtRowGroup": "Verhältnis zur antragstellenden PersonRow5",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "Wird sich in den kommenden Monaten die Zahl der Haushaltsmitglieder auf Dauer",
+       "distance": 13.51,
+       "relation": "below",
+       "rect": {
+        "x0": 62.04,
+        "y0": 308.26,
+        "x1": 450.62,
+        "y1": 317.47
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Wird sich in den kommenden Monaten die Zahl der Haushaltsmitglieder auf Dauer",
+       "distance": 13.37,
+       "confidence": 0.894,
+       "rect": {
+        "x": 62.27,
+        "y": 308.12,
+        "width": 387.28,
+        "height": 9.0
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p02-text-027",
+        "type": "text",
+        "label": "Staatsange­\nhörigkeit",
+        "dx": 56.1,
+        "dy": 0.64
+       },
+       {
+        "id": "p02-text-026",
+        "type": "text",
+        "label": "Derzeit ausgeübte",
+        "dx": 66.06,
+        "dy": 0.64
+       },
+       {
+        "id": "p02-chk-016",
+        "type": "checkbox",
+        "label": "divers",
+        "dx": 134.84,
+        "dy": 8.09
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p1_0050",
+     "page": 2,
+     "proposedType": "multiline",
+     "gtFieldId": "p02-text-026",
+     "gtType": "text",
+     "gtLabel": "Derzeit ausgeübte",
+     "actualLabel": "nein",
+     "geometry": {
+      "x": 462.88,
+      "y": 257.38,
+      "width": 84.62,
+      "height": 37.38
+     },
+     "gtGeometry": {
+      "x": 462.31,
+      "y": 256.73,
+      "width": 85.11,
+      "height": 38.28
+     },
+     "gtIou": 0.969,
+     "cause": "option_word_borrowed",
+     "structuralContext": {
+      "gtRowGroup": "Derzeit ausgeübte TätigkeitRow5",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "Wird sich in den kommenden Monaten die Zahl der Haushaltsmitglieder auf Dauer",
+       "distance": 15.63,
+       "relation": "below",
+       "rect": {
+        "x0": 62.04,
+        "y0": 308.26,
+        "x1": 450.62,
+        "y1": 317.47
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Wird sich in den kommenden Monaten die Zahl der Haushaltsmitglieder auf Dauer",
+       "distance": 16.67,
+       "confidence": 0.894,
+       "rect": {
+        "x": 62.27,
+        "y": 308.12,
+        "width": 387.28,
+        "height": 9.0
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p02-text-025",
+        "type": "text",
+        "label": "Verhältnis zur\nantragstellen­\nden Person",
+        "dx": 67.29,
+        "dy": 0.64
+       },
+       {
+        "id": "p02-text-027",
+        "type": "text",
+        "label": "Staatsange­\nhörigkeit",
+        "dx": 122.73,
+        "dy": 0.64
+       },
+       {
+        "id": "p02-text-023",
+        "type": "text",
+        "label": "Derzeit ausgeübte\nTätigkeit",
+        "dx": 0.56,
+        "dy": 38.96
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p1_0051",
+     "page": 2,
+     "proposedType": "text",
+     "gtFieldId": "p02-text-030",
+     "gtType": "text",
+     "gtLabel": "Geburtsdatum,",
+     "actualLabel": "Grund für die Änderung",
+     "geometry": {
+      "x": 170.62,
+      "y": 272.88,
+      "width": 84.25,
+      "height": 21.88
+     },
+     "gtGeometry": {
+      "x": 169.94,
+      "y": 272.33,
+      "width": 84.87,
+      "height": 22.68
+     },
+     "gtIou": 0.956,
+     "cause": "borrowed_caption_other_field",
+     "structuralContext": {
+      "gtRowGroup": "GeburtsortRow5",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "Wird sich in den kommenden Monaten die Zahl der Haushaltsmitglieder auf Dauer",
+       "distance": 13.51,
+       "relation": "below",
+       "rect": {
+        "x0": 62.04,
+        "y0": 308.26,
+        "x1": 450.62,
+        "y1": 317.47
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "weiblich männlich",
+       "distance": 12.19,
+       "confidence": 0.758,
+       "rect": {
+        "x": 267.07,
+        "y": 275.0,
+        "width": 56.87,
+        "height": 5.4
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p02-chk-017",
+        "type": "checkbox",
+        "label": "weiblich",
+        "dx": 90.79,
+        "dy": 3.06
+       },
+       {
+        "id": "p02-chk-018",
+        "type": "checkbox",
+        "label": "männlich",
+        "dx": 122.35,
+        "dy": 3.06
+       },
+       {
+        "id": "p02-chk-019",
+        "type": "checkbox",
+        "label": "k.A.",
+        "dx": 122.43,
+        "dy": 14.38
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p1_0054",
+     "page": 2,
+     "proposedType": "checkbox",
+     "gtFieldId": "p02-chk-019",
+     "gtType": "checkbox",
+     "gtLabel": "k.A.",
+     "actualLabel": "kA",
+     "geometry": {
+      "x": 293.0,
+      "y": 287.25,
+      "width": 4.62,
+      "height": 4.62
+     },
+     "gtGeometry": {
+      "x": 293.05,
+      "y": 287.25,
+      "width": 4.56,
+      "height": 4.56
+     },
+     "gtIou": 0.9721,
+     "cause": "ocr_glyph_error",
+     "structuralContext": {
+      "gtRowGroup": "p02-Geschlecht-row14",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "k.A.",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 300.34,
+        "y0": 285.45,
+        "x1": 310.68,
+        "y1": 293.64
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "divers DkA",
+       "distance": 0.0,
+       "confidence": 0.656,
+       "rect": {
+        "x": 267.43,
+        "y": 286.88,
+        "width": 40.67,
+        "height": 5.4
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p02-chk-020",
+        "type": "checkbox",
+        "label": "divers",
+        "dx": 31.59,
+        "dy": 0.32
+       },
+       {
+        "id": "p02-chk-018",
+        "type": "checkbox",
+        "label": "männlich",
+        "dx": 0.03,
+        "dy": 11.32
+       },
+       {
+        "id": "p02-chk-017",
+        "type": "checkbox",
+        "label": "weiblich",
+        "dx": 31.59,
+        "dy": 11.32
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p1_0056",
+     "page": 2,
+     "proposedType": "checkbox",
+     "gtFieldId": "p02-chk-021",
+     "gtType": "checkbox",
+     "gtLabel": "ja",
+     "actualLabel": "Dia",
+     "geometry": {
+      "x": 469.38,
+      "y": 313.5,
+      "width": 8.62,
+      "height": 8.25
+     },
+     "gtGeometry": {
+      "x": 468.94,
+      "y": 313.01,
+      "width": 9.24,
+      "height": 9.24
+     },
+     "gtIou": 0.8334,
+     "cause": "ocr_glyph_error",
+     "structuralContext": {
+      "gtRowGroup": "janein-5-1",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "ja",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 481.66,
+        "y0": 315.52,
+        "x1": 487.93,
+        "y1": 322.95
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Dia",
+       "distance": 0.0,
+       "confidence": 0.508,
+       "rect": {
+        "x": 468.63,
+        "y": 312.8,
+        "width": 18.72,
+        "height": 10.44
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p02-chk-022",
+        "type": "checkbox",
+        "label": "nein",
+        "dx": 42.17,
+        "dy": 0.49
+       },
+       {
+        "id": "p02-text-026",
+        "type": "text",
+        "label": "Derzeit ausgeübte",
+        "dx": 7.06,
+        "dy": 56.77
+       },
+       {
+        "id": "p02-text-025",
+        "type": "text",
+        "label": "Verhältnis zur\nantragstellen­\nden Person",
+        "dx": 73.79,
+        "dy": 56.77
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p1_0076",
+     "page": 2,
+     "proposedType": "checkbox",
+     "gtFieldId": "p02-chk-031",
+     "gtType": "checkbox",
+     "gtLabel": "ja",
+     "actualLabel": "Bei nicht nur vorübergehend getrennt lebenden Eltern oder Pflegeeltern:",
+     "geometry": {
+      "x": 469.38,
+      "y": 627.38,
+      "width": 8.62,
+      "height": 8.62
+     },
+     "gtGeometry": {
+      "x": 468.94,
+      "y": 627.1,
+      "width": 9.24,
+      "height": 9.24
+     },
+     "gtIou": 0.8713,
+     "cause": "row_heading_borrowed",
+     "structuralContext": {
+      "gtRowGroup": "janein-9",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "ja",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 481.66,
+        "y0": 629.61,
+        "x1": 487.93,
+        "y1": 637.04
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Oa",
+       "distance": 0.0,
+       "confidence": 0.355,
+       "rect": {
+        "x": 468.63,
+        "y": 626.67,
+        "width": 18.36,
+        "height": 10.44
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p02-chk-032",
+        "type": "checkbox",
+        "label": "nein",
+        "dx": 42.17,
+        "dy": 0.27
+       },
+       {
+        "id": "p02-text-038",
+        "type": "text",
+        "label": "Name, Vorname, Geburtsdatum",
+        "dx": 115.06,
+        "dy": 25.43
+       },
+       {
+        "id": "p02-text-036",
+        "type": "text",
+        "label": "Verhältnis zur antragstellenden Person?",
+        "dx": 136.32,
+        "dy": 36.27
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p2_0001",
+     "page": 3,
+     "proposedType": "checkbox",
+     "gtFieldId": "p03-chk-001",
+     "gtType": "checkbox",
+     "gtLabel": "ja",
+     "actualLabel": "10 Ist ein Haushaltsmitglied innerhalb der letzten zwölf Monate verstorben?",
+     "geometry": {
+      "x": 467.5,
+      "y": 32.38,
+      "width": 8.62,
+      "height": 8.25
+     },
+     "gtGeometry": {
+      "x": 467.35,
+      "y": 31.92,
+      "width": 9.26,
+      "height": 9.24
+     },
+     "gtIou": 0.8316,
+     "cause": "question_heading_borrowed",
+     "structuralContext": {
+      "gtRowGroup": "janein-10",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "ja",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 480.1,
+        "y0": 34.43,
+        "x1": 486.37,
+        "y1": 41.86
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Dia",
+       "distance": 0.0,
+       "confidence": 0.462,
+       "rect": {
+        "x": 466.83,
+        "y": 32.04,
+        "width": 19.08,
+        "height": 10.08
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p03-chk-002",
+        "type": "checkbox",
+        "label": "nein",
+        "dx": 42.36,
+        "dy": 0.45
+       },
+       {
+        "id": "p03-date-001",
+        "type": "date",
+        "label": "Wann? (Sterbedatum)",
+        "dx": 21.03,
+        "dy": 22.45
+       },
+       {
+        "id": "p03-chk-003",
+        "type": "checkbox",
+        "label": "ja",
+        "dx": 0.15,
+        "dy": 44.06
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p2_0044",
+     "page": 3,
+     "proposedType": "checkbox",
+     "gtFieldId": "p03-chk-034",
+     "gtType": "checkbox",
+     "gtLabel": "hilfe nach SGB VIII*",
+     "actualLabel": "Leistungen der Kinder- und Jugend- hilfe nach SGB VI",
+     "geometry": {
+      "x": 392.0,
+      "y": 625.25,
+      "width": 6.5,
+      "height": 6.5
+     },
+     "gtGeometry": {
+      "x": 391.7,
+      "y": 624.99,
+      "width": 6.96,
+      "height": 6.96
+     },
+     "gtIou": 0.8722,
+     "cause": "ocr_glyph_error",
+     "structuralContext": {
+      "gtRowGroup": "p03-option-row-624",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "Verletztengeld nach dem SGB VII*",
+       "distance": 8.56,
+       "relation": "above",
+       "rect": {
+        "x0": 407.2,
+        "y0": 611.43,
+        "x1": 530.53,
+        "y1": 618.87
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Leistungen der Kinder- und Jugend-",
+       "distance": 0.0,
+       "confidence": 0.852,
+       "rect": {
+        "x": 400.24,
+        "y": 624.15,
+        "width": 136.05,
+        "height": 8.64
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p03-chk-032",
+        "type": "checkbox",
+        "label": "Verletztengeld nach dem SGB VII*",
+        "dx": 0.55,
+        "dy": 13.8
+       },
+       {
+        "id": "p03-chk-029",
+        "type": "checkbox",
+        "label": "Übergangsgeld nach SGB VI*",
+        "dx": 0.48,
+        "dy": 28.39
+       },
+       {
+        "id": "p03-chk-026",
+        "type": "checkbox",
+        "label": "ja",
+        "dx": 75.11,
+        "dy": 52.51
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p2_0046",
+     "page": 3,
+     "proposedType": "checkbox",
+     "gtFieldId": "p03-chk-036",
+     "gtType": "checkbox",
+     "gtLabel": "Ausbildungsgeld (SGB III)",
+     "actualLabel": "Ausbildungsgeld (SGB II)",
+     "geometry": {
+      "x": 191.12,
+      "y": 639.62,
+      "width": 6.12,
+      "height": 6.5
+     },
+     "gtGeometry": {
+      "x": 190.82,
+      "y": 639.36,
+      "width": 6.96,
+      "height": 6.96
+     },
+     "gtIou": 0.8219,
+     "cause": "ocr_glyph_error",
+     "structuralContext": {
+      "gtRowGroup": "Ausbildungsgeld SGB III",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "Ausbildungsgeld (SGB III)",
+       "distance": 5.98,
+       "relation": "same_row",
+       "rect": {
+        "x0": 203.23,
+        "y0": 639.75,
+        "x1": 295.71,
+        "y1": 647.19
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Ausbildungsgeld (SGB II)",
+       "distance": 0.0,
+       "confidence": 0.766,
+       "rect": {
+        "x": 198.68,
+        "y": 637.83,
+        "width": 96.46,
+        "height": 9.0
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p03-chk-035",
+        "type": "checkbox",
+        "label": "Wohngeld",
+        "dx": 128.12,
+        "dy": 0.75
+       },
+       {
+        "id": "p03-chk-037",
+        "type": "checkbox",
+        "label": "Leistungen aus dem MobiPro-EU-Programm",
+        "dx": 0.31,
+        "dy": 13.97
+       },
+       {
+        "id": "p03-chk-033",
+        "type": "checkbox",
+        "label": "Kinderzuschlag nach BKGG",
+        "dx": 128.0,
+        "dy": 14.68
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p3_0001",
+     "page": 4,
+     "proposedType": "multiline",
+     "gtFieldId": "p04-text-001",
+     "gtType": "text",
+     "gtLabel": "Art der Einnahmen, z. B.",
+     "actualLabel": "(Name, Vorname)",
+     "geometry": {
+      "x": 155.88,
+      "y": 249.75,
+      "width": 134.25,
+      "height": 28.5
+     },
+     "gtGeometry": {
+      "x": 155.3,
+      "y": 249.29,
+      "width": 134.91,
+      "height": 28.92
+     },
+     "gtIou": 0.9779,
+     "cause": "table_cell_fragment",
+     "structuralContext": {
+      "gtRowGroup": "13-1-1",
+      "tableLike": "page-4 earnings table",
+      "nearestTextLayer": {
+       "text": "- Sachleistungen",
+       "distance": 0.0,
+       "relation": "above",
+       "rect": {
+        "x0": 160.94,
+        "y0": 241.72,
+        "x1": 222.6,
+        "y1": 249.15
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Sachleistungen",
+       "distance": 0.0,
+       "confidence": 0.879,
+       "rect": {
+        "x": 167.73,
+        "y": 240.81,
+        "width": 54.35,
+        "height": 8.28
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p04-numb-001",
+        "type": "number",
+        "label": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+        "dx": 134.33,
+        "dy": 0.46
+       },
+       {
+        "id": "p04-text-002",
+        "type": "text",
+        "label": "Antragsteller(in)\n(Name, Vorname)",
+        "dx": 92.58,
+        "dy": 22.63
+       },
+       {
+        "id": "p04-text-003",
+        "type": "text",
+        "label": "Art der Einnahmen, z. B.",
+        "dx": 0.57,
+        "dy": 28.46
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p3_0007",
+     "page": 4,
+     "proposedType": "multiline",
+     "gtFieldId": "p04-text-003",
+     "gtType": "text",
+     "gtLabel": "Art der Einnahmen, z. B.",
+     "actualLabel": "Sachleistungen",
+     "geometry": {
+      "x": 155.88,
+      "y": 279.0,
+      "width": 134.25,
+      "height": 28.0
+     },
+     "gtGeometry": {
+      "x": 155.3,
+      "y": 278.21,
+      "width": 134.91,
+      "height": 28.8
+     },
+     "gtIou": 0.9675,
+     "cause": "table_cell_fragment",
+     "structuralContext": {
+      "gtRowGroup": "13-1-3",
+      "tableLike": "page-4 earnings table",
+      "nearestTextLayer": {
+       "text": "(Name, Vorname)",
+       "distance": 16.49,
+       "relation": "above",
+       "rect": {
+        "x0": 62.04,
+        "y0": 262.6,
+        "x1": 125.76,
+        "y1": 270.03
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "(Name, Vorname)",
+       "distance": 16.33,
+       "confidence": 0.843,
+       "rect": {
+        "x": 62.63,
+        "y": 262.76,
+        "width": 62.63,
+        "height": 7.56
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p04-numb-002",
+        "type": "number",
+        "label": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+        "dx": 134.33,
+        "dy": 0.79
+       },
+       {
+        "id": "p04-text-002",
+        "type": "text",
+        "label": "Antragsteller(in)\n(Name, Vorname)",
+        "dx": 92.58,
+        "dy": 6.62
+       },
+       {
+        "id": "p04-text-004",
+        "type": "text",
+        "label": "Art der Einnahmen, z. B.",
+        "dx": 0.57,
+        "dy": 28.01
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p3_0018",
+     "page": 4,
+     "proposedType": "multiline",
+     "gtFieldId": "p04-text-006",
+     "gtType": "text",
+     "gtLabel": "Art der Einnahmen, z. B.",
+     "actualLabel": "Sachleistungen",
+     "geometry": {
+      "x": 155.88,
+      "y": 336.5,
+      "width": 134.25,
+      "height": 28.88
+     },
+     "gtGeometry": {
+      "x": 155.3,
+      "y": 335.93,
+      "width": 134.91,
+      "height": 29.4
+     },
+     "gtIou": 0.9743,
+     "cause": "table_cell_fragment",
+     "structuralContext": {
+      "gtRowGroup": "13-2-3",
+      "tableLike": "page-4 earnings table",
+      "nearestTextLayer": {
+       "text": "(Name, Vorname)",
+       "distance": 16.27,
+       "relation": "above",
+       "rect": {
+        "x0": 62.04,
+        "y0": 320.32,
+        "x1": 125.76,
+        "y1": 327.75
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "(Name, Vorname)",
+       "distance": 16.33,
+       "confidence": 0.825,
+       "rect": {
+        "x": 62.27,
+        "y": 319.27,
+        "width": 62.63,
+        "height": 8.64
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p04-numb-004",
+        "type": "number",
+        "label": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+        "dx": 134.33,
+        "dy": 0.57
+       },
+       {
+        "id": "p04-text-005",
+        "type": "text",
+        "label": "Haushaltsmitglied\n(Name, Vorname)",
+        "dx": 92.9,
+        "dy": 6.0
+       },
+       {
+        "id": "p04-text-004",
+        "type": "text",
+        "label": "Art der Einnahmen, z. B.",
+        "dx": 0.57,
+        "dy": 29.49
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p3_0029",
+     "page": 4,
+     "proposedType": "multiline",
+     "gtFieldId": "p04-text-009",
+     "gtType": "text",
+     "gtLabel": "Art der Einnahmen, z. B.",
+     "actualLabel": "Sachleistungen",
+     "geometry": {
+      "x": 155.88,
+      "y": 394.88,
+      "width": 134.25,
+      "height": 28.12
+     },
+     "gtGeometry": {
+      "x": 155.3,
+      "y": 394.13,
+      "width": 134.91,
+      "height": 28.94
+     },
+     "gtIou": 0.9671,
+     "cause": "table_cell_fragment",
+     "structuralContext": {
+      "gtRowGroup": "13-3-3",
+      "tableLike": "page-4 earnings table",
+      "nearestTextLayer": {
+       "text": "(Name, Vorname)",
+       "distance": 16.33,
+       "relation": "above",
+       "rect": {
+        "x0": 62.04,
+        "y0": 378.64,
+        "x1": 125.76,
+        "y1": 386.07
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "(Name, Vorname)",
+       "distance": 16.31,
+       "confidence": 0.86,
+       "rect": {
+        "x": 62.63,
+        "y": 378.67,
+        "width": 62.63,
+        "height": 7.56
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p04-numb-006",
+        "type": "number",
+        "label": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+        "dx": 134.33,
+        "dy": 0.75
+       },
+       {
+        "id": "p04-text-008",
+        "type": "text",
+        "label": "Haushaltsmitglied\n(Name, Vorname)",
+        "dx": 92.9,
+        "dy": 7.19
+       },
+       {
+        "id": "p04-text-007",
+        "type": "text",
+        "label": "Art der Einnahmen, z. B.",
+        "dx": 0.57,
+        "dy": 29.55
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p3_0030",
+     "page": 4,
+     "proposedType": "multiline",
+     "gtFieldId": "p04-numb-006",
+     "gtType": "number",
+     "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+     "actualLabel": "- in Euro -",
+     "geometry": {
+      "x": 290.88,
+      "y": 394.88,
+      "width": 84.12,
+      "height": 28.12
+     },
+     "gtGeometry": {
+      "x": 290.21,
+      "y": 394.13,
+      "width": 85.1,
+      "height": 28.94
+     },
+     "gtIou": 0.9607,
+     "cause": "table_cell_fragment",
+     "structuralContext": {
+      "gtRowGroup": "13-3-4",
+      "tableLike": "page-4 earnings table",
+      "nearestTextLayer": {
+       "text": "ja",
+       "distance": 11.56,
+       "relation": "above",
+       "rect": {
+        "x0": 403.39,
+        "y0": 383.97,
+        "x1": 408.82,
+        "y1": 390.41
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "ja",
+       "distance": 10.55,
+       "confidence": 0.659,
+       "rect": {
+        "x": 401.32,
+        "y": 382.63,
+        "width": 7.2,
+        "height": 8.28
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p04-text-009",
+        "type": "text",
+        "label": "Art der Einnahmen, z. B.",
+        "dx": 135.57,
+        "dy": 0.75
+       },
+       {
+        "id": "p04-chk-016",
+        "type": "checkbox",
+        "label": "nein",
+        "dx": 103.63,
+        "dy": 1.68
+       },
+       {
+        "id": "p04-chk-013",
+        "type": "checkbox",
+        "label": "ja",
+        "dx": 103.63,
+        "dy": 11.31
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p3_0035",
+     "page": 4,
+     "proposedType": "multiline",
+     "gtFieldId": "p04-numb-007",
+     "gtType": "number",
+     "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+     "actualLabel": "- in Euro -",
+     "geometry": {
+      "x": 290.88,
+      "y": 423.62,
+      "width": 84.12,
+      "height": 28.12
+     },
+     "gtGeometry": {
+      "x": 290.21,
+      "y": 423.07,
+      "width": 85.1,
+      "height": 28.8
+     },
+     "gtIou": 0.9654,
+     "cause": "table_cell_fragment",
+     "structuralContext": {
+      "gtRowGroup": "13-4-2",
+      "tableLike": "page-4 earnings table",
+      "nearestTextLayer": {
+       "text": "nein",
+       "distance": 27.33,
+       "relation": "above",
+       "rect": {
+        "x0": 403.39,
+        "y0": 396.95,
+        "x1": 416.61,
+        "y1": 403.39
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "ja",
+       "distance": 19.12,
+       "confidence": 0.616,
+       "rect": {
+        "x": 394.12,
+        "y": 440.94,
+        "width": 14.04,
+        "height": 6.84
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p04-text-010",
+        "type": "text",
+        "label": "Art der Einnahmen, z. B.",
+        "dx": 135.57,
+        "dy": 0.56
+       },
+       {
+        "id": "p04-chk-019",
+        "type": "checkbox",
+        "label": "ja",
+        "dx": 103.63,
+        "dy": 17.69
+       },
+       {
+        "id": "p04-chk-016",
+        "type": "checkbox",
+        "label": "nein",
+        "dx": 103.63,
+        "dy": 27.07
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p3_0040",
+     "page": 4,
+     "proposedType": "multiline",
+     "gtFieldId": "p04-text-012",
+     "gtType": "text",
+     "gtLabel": "Art der Einnahmen, z. B.",
+     "actualLabel": "Sachleistungen",
+     "geometry": {
+      "x": 155.88,
+      "y": 452.5,
+      "width": 134.25,
+      "height": 28.0
+     },
+     "gtGeometry": {
+      "x": 155.3,
+      "y": 451.87,
+      "width": 134.91,
+      "height": 28.92
+     },
+     "gtIou": 0.9635,
+     "cause": "table_cell_fragment",
+     "structuralContext": {
+      "gtRowGroup": "13-4-3",
+      "tableLike": "page-4 earnings table",
+      "nearestTextLayer": {
+       "text": "(Name, Vorname)",
+       "distance": 16.33,
+       "relation": "above",
+       "rect": {
+        "x0": 62.04,
+        "y0": 436.26,
+        "x1": 125.76,
+        "y1": 443.69
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "(Name, Vorname)",
+       "distance": 17.24,
+       "confidence": 0.865,
+       "rect": {
+        "x": 62.27,
+        "y": 434.82,
+        "width": 62.27,
+        "height": 8.28
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p04-numb-008",
+        "type": "number",
+        "label": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+        "dx": 134.33,
+        "dy": 0.63
+       },
+       {
+        "id": "p04-text-011",
+        "type": "text",
+        "label": "Haushaltsmitglied\n(Name, Vorname)",
+        "dx": 93.34,
+        "dy": 7.57
+       },
+       {
+        "id": "p04-text-010",
+        "type": "text",
+        "label": "Art der Einnahmen, z. B.",
+        "dx": 0.57,
+        "dy": 29.43
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p3_0041",
+     "page": 4,
+     "proposedType": "multiline",
+     "gtFieldId": "p04-numb-008",
+     "gtType": "number",
+     "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+     "actualLabel": "- in Euro -",
+     "geometry": {
+      "x": 290.88,
+      "y": 452.5,
+      "width": 84.12,
+      "height": 28.0
+     },
+     "gtGeometry": {
+      "x": 290.21,
+      "y": 451.87,
+      "width": 85.1,
+      "height": 28.92
+     },
+     "gtIou": 0.9571,
+     "cause": "table_cell_fragment",
+     "structuralContext": {
+      "gtRowGroup": "13-4-4",
+      "tableLike": "page-4 earnings table",
+      "nearestTextLayer": {
+       "text": "ja",
+       "distance": 11.45,
+       "relation": "above",
+       "rect": {
+        "x0": 403.39,
+        "y0": 441.71,
+        "x1": 408.82,
+        "y1": 448.15
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "ja",
+       "distance": 9.5,
+       "confidence": 0.616,
+       "rect": {
+        "x": 394.12,
+        "y": 440.94,
+        "width": 14.04,
+        "height": 6.84
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p04-text-012",
+        "type": "text",
+        "label": "Art der Einnahmen, z. B.",
+        "dx": 135.57,
+        "dy": 0.63
+       },
+       {
+        "id": "p04-chk-022",
+        "type": "checkbox",
+        "label": "nein",
+        "dx": 103.63,
+        "dy": 1.77
+       },
+       {
+        "id": "p04-chk-019",
+        "type": "checkbox",
+        "label": "ja",
+        "dx": 103.63,
+        "dy": 11.19
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p3_0046",
+     "page": 4,
+     "proposedType": "multiline",
+     "gtFieldId": "p04-numb-009",
+     "gtType": "number",
+     "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+     "actualLabel": "- in Euro -",
+     "geometry": {
+      "x": 290.88,
+      "y": 481.25,
+      "width": 84.12,
+      "height": 28.12
+     },
+     "gtGeometry": {
+      "x": 290.21,
+      "y": 480.79,
+      "width": 85.1,
+      "height": 28.8
+     },
+     "gtIou": 0.9654,
+     "cause": "table_cell_fragment",
+     "structuralContext": {
+      "gtRowGroup": "13-5-2",
+      "tableLike": "page-4 earnings table",
+      "nearestTextLayer": {
+       "text": "nein",
+       "distance": 27.24,
+       "relation": "above",
+       "rect": {
+        "x0": 403.39,
+        "y0": 454.67,
+        "x1": 416.61,
+        "y1": 461.11
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "ja",
+       "distance": 19.12,
+       "confidence": 0.616,
+       "rect": {
+        "x": 394.12,
+        "y": 498.53,
+        "width": 14.4,
+        "height": 6.84
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p04-text-013",
+        "type": "text",
+        "label": "Art der Einnahmen, z. B.",
+        "dx": 135.57,
+        "dy": 0.46
+       },
+       {
+        "id": "p04-chk-025",
+        "type": "checkbox",
+        "label": "ja",
+        "dx": 103.63,
+        "dy": 17.78
+       },
+       {
+        "id": "p04-chk-022",
+        "type": "checkbox",
+        "label": "nein",
+        "dx": 103.63,
+        "dy": 26.98
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p3_0051",
+     "page": 4,
+     "proposedType": "multiline",
+     "gtFieldId": "p04-text-015",
+     "gtType": "text",
+     "gtLabel": "Art der Einnahmen, z. B.",
+     "actualLabel": "Haben Sie oder ein anderes Haushaltsmitglied innerhalb der letzten zwölf Monate eine Ab- findung, Entschädigung oder ähnliche Leistung erhalten?",
+     "geometry": {
+      "x": 155.88,
+      "y": 510.0,
+      "width": 134.25,
+      "height": 28.5
+     },
+     "gtGeometry": {
+      "x": 155.3,
+      "y": 509.59,
+      "width": 134.91,
+      "height": 28.92
+     },
+     "gtIou": 0.9807,
+     "cause": "table_cell_fragment",
+     "structuralContext": {
+      "gtRowGroup": "13-5-3",
+      "tableLike": "page-4 earnings table",
+      "nearestTextLayer": {
+       "text": "(Name, Vorname)",
+       "distance": 16.11,
+       "relation": "above",
+       "rect": {
+        "x0": 62.04,
+        "y0": 493.98,
+        "x1": 125.76,
+        "y1": 501.41
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "(Name, Vorname)",
+       "distance": 16.25,
+       "confidence": 0.875,
+       "rect": {
+        "x": 62.63,
+        "y": 492.05,
+        "width": 62.63,
+        "height": 9.36
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p04-numb-010",
+        "type": "number",
+        "label": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+        "dx": 134.33,
+        "dy": 0.41
+       },
+       {
+        "id": "p04-text-014",
+        "type": "text",
+        "label": "Haushaltsmitglied\n(Name, Vorname)",
+        "dx": 92.47,
+        "dy": 6.41
+       },
+       {
+        "id": "p04-text-013",
+        "type": "text",
+        "label": "Art der Einnahmen, z. B.",
+        "dx": 0.57,
+        "dy": 29.21
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p3_0067",
+     "page": 4,
+     "proposedType": "checkbox",
+     "gtFieldId": "p04-chk-037",
+     "gtType": "checkbox",
+     "gtLabel": "ja",
+     "actualLabel": "nein",
+     "geometry": {
+      "x": 459.62,
+      "y": 611.5,
+      "width": 8.62,
+      "height": 8.75
+     },
+     "gtGeometry": {
+      "x": 459.43,
+      "y": 611.26,
+      "width": 9.26,
+      "height": 9.24
+     },
+     "gtIou": 0.882,
+     "cause": "option_word_borrowed",
+     "structuralContext": {
+      "gtRowGroup": "janein-14",
+      "tableLike": "page-4 earnings table",
+      "nearestTextLayer": {
+       "text": "ja",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 472.18,
+        "y0": 613.77,
+        "x1": 478.45,
+        "y1": 621.2
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "ja",
+       "distance": 0.0,
+       "confidence": 0.465,
+       "rect": {
+        "x": 458.91,
+        "y": 610.83,
+        "width": 19.08,
+        "height": 10.44
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p04-chk-038",
+        "type": "checkbox",
+        "label": "nein",
+        "dx": 51.68,
+        "dy": 0.24
+       },
+       {
+        "id": "p04-numb-013",
+        "type": "number",
+        "label": "Gesamtbetrag in Euro",
+        "dx": 6.8,
+        "dy": 28.73
+       },
+       {
+        "id": "p04-date-001",
+        "type": "date",
+        "label": "Wann?",
+        "dx": 98.95,
+        "dy": 28.73
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p5_0005",
+     "page": 6,
+     "proposedType": "checkbox",
+     "gtFieldId": "p06-chk-005",
+     "gtType": "checkbox",
+     "gtLabel": "sonstige(r) Nutzungsberechtigte(r) (z. B. Inhaber(in) einer Genossenschaftswohnung oder eines mietähnlichen Dauerwohnrechts)",
+     "actualLabel": "O sonstige(r) Nutzungsberechtigte(r) (z. B. Inhaber(in) einer Genossenschaftswohnung oder eines mietähnlichen Dauervwohnrechts)",
+     "geometry": {
+      "x": 63.38,
+      "y": 99.38,
+      "width": 6.12,
+      "height": 6.12
+     },
+     "gtGeometry": {
+      "x": 63.0,
+      "y": 98.9,
+      "width": 6.98,
+      "height": 6.96
+     },
+     "gtIou": 0.7722,
+     "cause": "ocr_glyph_error",
+     "structuralContext": {
+      "gtRowGroup": "sonstiger Nutzungsberechtigter z B Inhaberin einer Genossenschaftswohnung oder eines mietähnlichen Dauerwohnrechts",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "sonstige(r) Nutzungsberechtigte(r) (z. B. Inhaber(in) einer Genossenschaftswohnung oder eines mietähnlichen Dauerwohnrechts)",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 73.46,
+        "y0": 99.49,
+        "x1": 531.71,
+        "y1": 106.92
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "O sonstige(r) Nutzungsberechtigte(r) (z. B. Inhaber(in) einer Genossenschaftswohnung oder eines mietähnlichen Dauervwohnrechts)",
+       "distance": 0.0,
+       "confidence": 0.831,
+       "rect": {
+        "x": 71.99,
+        "y": 97.55,
+        "width": 459.27,
+        "height": 8.64
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p06-chk-004",
+        "type": "checkbox",
+        "label": "Bewohner(in) von Wohnraum im eigenen Mehrfamilienhaus (Haus mit mehr als zwei Wohnungen)",
+        "dx": 0.38,
+        "dy": 13.67
+       },
+       {
+        "id": "p06-chk-001",
+        "type": "checkbox",
+        "label": "Hauptmieter(in)",
+        "dx": 0.38,
+        "dy": 26.89
+       },
+       {
+        "id": "p06-chk-002",
+        "type": "checkbox",
+        "label": "Untermieter(in)",
+        "dx": 78.0,
+        "dy": 26.89
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p5_0009",
+     "page": 6,
+     "proposedType": "number",
+     "gtFieldId": "p06-numb-001",
+     "gtType": "number",
+     "gtLabel": "Gesamtfläche des Wohnraums",
+     "actualLabel": "(Falls Sie in Untermiete wohnen, geben Sie bitte nur die Quadratmeter der Räume an, die Sie gemietet haben.)",
+     "geometry": {
+      "x": 468.25,
+      "y": 207.75,
+      "width": 79.25,
+      "height": 30.5
+     },
+     "gtGeometry": {
+      "x": 467.14,
+      "y": 214.69,
+      "width": 64.69,
+      "height": 23.8
+     },
+     "gtIou": 0.6092,
+     "cause": "prose_or_instruction",
+     "structuralContext": {
+      "gtRowGroup": "Gesamtfläche des Wohnraums24",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "m 2",
+       "distance": 0.0,
+       "relation": "inline",
+       "rect": {
+        "x0": 532.66,
+        "y0": 216.84,
+        "x1": 542.3,
+        "y1": 226.08
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "m",
+       "distance": 0.0,
+       "confidence": 0.848,
+       "rect": {
+        "x": 537.73,
+        "y": 217.77,
+        "width": 1.44,
+        "height": 5.4
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p06-chk-006",
+        "type": "checkbox",
+        "label": "ja",
+        "dx": 6.09,
+        "dy": 23.89
+       },
+       {
+        "id": "p06-chk-007",
+        "type": "checkbox",
+        "label": "nein",
+        "dx": 41.61,
+        "dy": 23.89
+       },
+       {
+        "id": "p06-numb-002",
+        "type": "number",
+        "label": "Die Miete / das Nutzungsentgelt / der Mietwert beträgt einschließlich der Nebenkosten monatlich (sog. \"Warmmiete\")",
+        "dx": 1.11,
+        "dy": 63.27
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p5_0015",
+     "page": 6,
+     "proposedType": "checkbox",
+     "gtFieldId": "p06-chk-013",
+     "gtType": "checkbox",
+     "gtLabel": "ja",
+     "actualLabel": "vereinbart?ja",
+     "geometry": {
+      "x": 474.75,
+      "y": 461.5,
+      "width": 8.62,
+      "height": 8.25
+     },
+     "gtGeometry": {
+      "x": 474.47,
+      "y": 460.97,
+      "width": 9.24,
+      "height": 9.24
+     },
+     "gtIou": 0.8334,
+     "cause": "merged_question_option",
+     "structuralContext": {
+      "gtRowGroup": "janein_26",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "ja",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 487.19,
+        "y0": 463.48,
+        "x1": 493.46,
+        "y1": 470.92
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "26 Wurde die Miete gemindert oder mit dem Vermieter eine niedrigere Miete vereinbart?ja",
+       "distance": 0.0,
+       "confidence": 0.904,
+       "rect": {
+        "x": 38.87,
+        "y": 460.37,
+        "width": 455.67,
+        "height": 10.8
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p06-chk-014",
+        "type": "checkbox",
+        "label": "nein",
+        "dx": 35.24,
+        "dy": 0.53
+       },
+       {
+        "id": "p06-numb-007",
+        "type": "number",
+        "label": "sonstige Kosten (z. B. Servicepauschale):",
+        "dx": 28.28,
+        "dy": 43.71
+       },
+       {
+        "id": "p06-numb-006",
+        "type": "number",
+        "label": "Garage/Stellplatz/Carport",
+        "dx": 28.28,
+        "dy": 64.83
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p5_0021",
+     "page": 6,
+     "proposedType": "checkbox",
+     "gtFieldId": "p06-chk-017",
+     "gtType": "checkbox",
+     "gtLabel": "von anderen Personen entgeltlich (bitte Vertrag vorlegen) oder unentgeltlich mitbewohnt",
+     "actualLabel": "von anderen Personen entgeltlich (bitte Vertrag vorlegen)) oder unentgeltlich mitbewohnt",
+     "geometry": {
+      "x": 61.88,
+      "y": 595.38,
+      "width": 7.62,
+      "height": 7.5
+     },
+     "gtGeometry": {
+      "x": 61.69,
+      "y": 595.16,
+      "width": 8.06,
+      "height": 8.04
+     },
+     "gtIou": 0.8825,
+     "cause": "ocr_glyph_error",
+     "structuralContext": {
+      "gtRowGroup": "von anderen Personen entgeltlich bitte Vertrag vorlegen oder unentgeltlich mitbewohnt",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "von anderen Personen entgeltlich (bitte Vertrag vorlegen) oder unentgeltlich mitbewohnt",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 73.47,
+        "y0": 596.02,
+        "x1": 423.95,
+        "y1": 604.35
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "von anderen Personen entgeltlich (bitte Vertrag vorlegen)) oder unentgeltlich mitbewohnt",
+       "distance": 0.0,
+       "confidence": 0.851,
+       "rect": {
+        "x": 73.43,
+        "y": 594.64,
+        "width": 350.21,
+        "height": 9.72
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p06-chk-016",
+        "type": "checkbox",
+        "label": "anderen Personen entgeltlich (bitte Untermietvertrag vorlegen) oder unentgeltlich überlassen",
+        "dx": 0.19,
+        "dy": 21.25
+       },
+       {
+        "id": "p06-chk-015",
+        "type": "checkbox",
+        "label": "ausschließlich beruflich oder gewerblich genutzt",
+        "dx": 0.19,
+        "dy": 42.73
+       },
+       {
+        "id": "p06-chk-018",
+        "type": "checkbox",
+        "label": "Kosten für Heizung und Warmwasser",
+        "dx": 0.66,
+        "dy": 70.11
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p5_0025",
+     "page": 6,
+     "proposedType": "text",
+     "gtFieldId": null,
+     "gtType": null,
+     "gtLabel": null,
+     "actualLabel": "Wurde der Wohnraum mit öffentlichen Mitteln gefördert und unterliegt deshalb der",
+     "geometry": {
+      "x": 466.88,
+      "y": 734.25,
+      "width": 78.75,
+      "height": 26.62
+     },
+     "gtGeometry": null,
+     "gtIou": 0.0407,
+     "cause": "false_positive_duplicate",
+     "structuralContext": {
+      "gtRowGroup": null,
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "ja",
+       "distance": 0.0,
+       "relation": "inline",
+       "rect": {
+        "x0": 485.51,
+        "y0": 745.41,
+        "x1": 491.78,
+        "y1": 752.85
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "ja",
+       "distance": 0.0,
+       "confidence": 0.533,
+       "rect": {
+        "x": 472.22,
+        "y": 742.57,
+        "width": 19.08,
+        "height": 10.44
+       }
+      },
+      "neighborGtFields": []
+     },
+     "nearestGtField": {
+      "id": "p06-chk-021",
+      "label": "ja",
+      "iou": 0.0407
+     }
+    },
+    {
+     "fieldId": "s_p6_0003",
+     "page": 7,
+     "proposedType": "text",
+     "gtFieldId": "p07-date-001",
+     "gtType": "date",
+     "gtLabel": "Seit wann?",
+     "actualLabel": "Behörde)",
+     "geometry": {
+      "x": 397.38,
+      "y": 65.5,
+      "width": 70.12,
+      "height": 49.62
+     },
+     "gtGeometry": {
+      "x": 396.79,
+      "y": 81.39,
+      "width": 70.92,
+      "height": 25.32
+     },
+     "gtIou": 0.5073,
+     "cause": "borrowed_caption_other_field",
+     "structuralContext": {
+      "gtRowGroup": "Seit wann29",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "Seit wann?",
+       "distance": 0.0,
+       "relation": "above",
+       "rect": {
+        "x0": 402.43,
+        "y0": 59.75,
+        "x1": 444.74,
+        "y1": 67.18
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Seit wann?",
+       "distance": 0.0,
+       "confidence": 0.859,
+       "rect": {
+        "x": 402.76,
+        "y": 59.39,
+        "width": 41.39,
+        "height": 6.48
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p07-numb-001",
+        "type": "number",
+        "label": "In welcher Höhe? (Angabe in Euro)",
+        "dx": 70.33,
+        "dy": 15.42
+       },
+       {
+        "id": "p07-chk-001",
+        "type": "checkbox",
+        "label": "ja",
+        "dx": 76.96,
+        "dy": 27.94
+       },
+       {
+        "id": "p07-chk-002",
+        "type": "checkbox",
+        "label": "nein",
+        "dx": 114.17,
+        "dy": 27.94
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p6_0018",
+     "page": 7,
+     "proposedType": "text",
+     "gtFieldId": "p07-mult-004",
+     "gtType": "multiline",
+     "gtLabel": "folgende/n Person/Leistungsträger (Name, Vorname, Anschrift)",
+     "actualLabel": "Für wen? (Name, Vorname)",
+     "geometry": {
+      "x": 57.25,
+      "y": 378.0,
+      "width": 489.88,
+      "height": 37.0
+     },
+     "gtGeometry": {
+      "x": 56.52,
+      "y": 379.45,
+      "width": 488.6,
+      "height": 35.82
+     },
+     "gtIou": 0.9486,
+     "cause": "borrowed_caption_other_field",
+     "structuralContext": {
+      "gtRowGroup": "Wohngeldüberweisung32",
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "mich",
+       "distance": 0.0,
+       "relation": "above",
+       "rect": {
+        "x0": 73.58,
+        "y0": 370.24,
+        "x1": 90.64,
+        "y1": 377.67
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Omich",
+       "distance": 0.0,
+       "confidence": 0.685,
+       "rect": {
+        "x": 62.63,
+        "y": 368.59,
+        "width": 26.27,
+        "height": 8.28
+       }
+      },
+      "neighborGtFields": [
+       {
+        "id": "p07-chk-009",
+        "type": "checkbox",
+        "label": "mich",
+        "dx": 5.99,
+        "dy": 8.35
+       },
+       {
+        "id": "p07-chk-010",
+        "type": "checkbox",
+        "label": "folgende/n Person/Leistungsträger (Name, Vorname, Anschrift)",
+        "dx": 62.65,
+        "dy": 8.35
+       },
+       {
+        "id": "p07-text-003",
+        "type": "text",
+        "label": "IBAN",
+        "dx": 0.73,
+        "dy": 53.16
+       }
+      ]
+     }
+    },
+    {
+     "fieldId": "s_p7_0003",
+     "page": 8,
+     "proposedType": "multiline",
+     "gtFieldId": null,
+     "gtType": null,
+     "gtLabel": null,
+     "actualLabel": "Änderungen oder Ergänzungen unter Nummer(n)",
+     "geometry": {
+      "x": 57.25,
+      "y": 592.88,
+      "width": 255.5,
+      "height": 57.25
+     },
+     "gtGeometry": null,
+     "gtIou": 0.3463,
+     "cause": "false_positive_duplicate",
+     "structuralContext": {
+      "gtRowGroup": null,
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "Ort, Datum",
+       "distance": 0.0,
+       "relation": "inline",
+       "rect": {
+        "x0": 62.16,
+        "y0": 596.25,
+        "x1": 101.23,
+        "y1": 603.68
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Ort, Datum",
+       "distance": 0.0,
+       "confidence": 0.82,
+       "rect": {
+        "x": 62.27,
+        "y": 596.08,
+        "width": 38.51,
+        "height": 6.84
+       }
+      },
+      "neighborGtFields": []
+     },
+     "nearestGtField": {
+      "id": "p08-text-002",
+      "label": "Ort, Datum",
+      "iou": 0.3463
+     }
+    },
+    {
+     "fieldId": "s_p7_0006",
+     "page": 8,
+     "proposedType": "multiline",
+     "gtFieldId": null,
+     "gtType": null,
+     "gtLabel": null,
+     "actualLabel": "Die Fragen, die Hinweise und die Erklärung in deutscher Sprache habe ich verstanden bzw. wurden mir übersetzt.",
+     "geometry": {
+      "x": 57.25,
+      "y": 698.0,
+      "width": 255.5,
+      "height": 57.5
+     },
+     "gtGeometry": null,
+     "gtIou": 0.3453,
+     "cause": "false_positive_duplicate",
+     "structuralContext": {
+      "gtRowGroup": null,
+      "tableLike": null,
+      "nearestTextLayer": {
+       "text": "Ort, Datum",
+       "distance": 0.0,
+       "relation": "inline",
+       "rect": {
+        "x0": 62.16,
+        "y0": 701.49,
+        "x1": 101.23,
+        "y1": 708.92
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Ort. Datum",
+       "distance": 0.0,
+       "confidence": 0.816,
+       "rect": {
+        "x": 62.27,
+        "y": 701.18,
+        "width": 38.51,
+        "height": 6.48
+       }
+      },
+      "neighborGtFields": []
+     },
+     "nearestGtField": {
+      "id": "p08-text-003",
+      "label": "Ort, Datum",
+      "iou": 0.3453
+     }
+    }
+   ]
+  },
+  "unlabeled12": {
+   "count": 12,
+   "causeCounts": {
+    "merged_option_line": 3,
+    "option_word_missing_from_ocr": 1,
+    "short_abbreviation_suppressed": 2,
+    "low_confidence_ocr": 2,
+    "table_header_lost": 3,
+    "remote_multiline_option_not_attached": 1
+   },
+   "fields": [
+    {
+     "fieldId": "s_p0_0029",
+     "page": 1,
+     "proposedType": "checkbox",
+     "gtFieldId": "p01-chk-019",
+     "gtType": "checkbox",
+     "gtLabel": "Selbständige/r",
+     "actualLabel": null,
+     "geometry": {
+      "x": 140.38,
+      "y": 512.25,
+      "width": 8.62,
+      "height": 8.25
+     },
+     "gtGeometry": {
+      "x": 140.18,
+      "y": 511.75,
+      "width": 9.24,
+      "height": 9.24
+     },
+     "gtIou": 0.8334,
+     "cause": "merged_option_line",
+     "causeDetail": "production OCR merged four option labels into one line without separators; box-to-label attachment found no isolated option word",
+     "structuralContext": {
+      "gtRowGroup": "Tätigkeit",
+      "nearestTextLayer": {
+       "text": "Selbständige/r",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 152.9,
+        "y0": 514.26,
+        "x1": 204.14,
+        "y1": 521.69
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Arbeitnehmer/in USelbständige/rBeamter/Beamtin UStudent/in oder Auszubildender",
+       "distance": 0.0,
+       "confidence": 0.798,
+       "rect": {
+        "x": 62.63,
+        "y": 512.21,
+        "width": 364.61,
+        "height": 9.72
+       }
+      }
+     }
+    },
+    {
+     "fieldId": "s_p1_0019",
+     "page": 2,
+     "proposedType": "checkbox",
+     "gtFieldId": "p02-chk-005",
+     "gtType": "checkbox",
+     "gtLabel": "weiblich",
+     "actualLabel": null,
+     "geometry": {
+      "x": 261.25,
+      "y": 160.88,
+      "width": 4.75,
+      "height": 4.75
+     },
+     "gtGeometry": {
+      "x": 261.41,
+      "y": 161.06,
+      "width": 4.56,
+      "height": 4.56
+     },
+     "gtIou": 0.9216,
+     "cause": "option_word_missing_from_ocr",
+     "causeDetail": "text layer has 'weiblich' at distance 0; production OCR nearest is 'divers'; the weiblich OCR line was not produced/associated",
+     "structuralContext": {
+      "gtRowGroup": "Geschlecht4-2",
+      "nearestTextLayer": {
+       "text": "weiblich",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 268.85,
+        "y0": 161.19,
+        "x1": 290.28,
+        "y1": 166.74
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "divers",
+       "distance": 6.33,
+       "confidence": 0.747,
+       "rect": {
+        "x": 267.79,
+        "y": 171.7,
+        "width": 16.56,
+        "height": 5.76
+       }
+      }
+     }
+    },
+    {
+     "fieldId": "s_p1_0022",
+     "page": 2,
+     "proposedType": "checkbox",
+     "gtFieldId": "p02-chk-008",
+     "gtType": "checkbox",
+     "gtLabel": "k.A.",
+     "actualLabel": null,
+     "geometry": {
+      "x": 294.38,
+      "y": 172.75,
+      "width": 4.75,
+      "height": 4.75
+     },
+     "gtGeometry": {
+      "x": 294.57,
+      "y": 172.92,
+      "width": 4.56,
+      "height": 4.56
+     },
+     "gtIou": 0.9197,
+     "cause": "short_abbreviation_suppressed",
+     "causeDetail": "'k.A.' present in text layer at distance 0; label left empty (short abbreviation not attached)",
+     "structuralContext": {
+      "gtRowGroup": "Geschlecht4-3",
+      "nearestTextLayer": {
+       "text": "k.A.",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 301.87,
+        "y0": 171.12,
+        "x1": 312.2,
+        "y1": 179.31
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "k.A.",
+       "distance": 0.0,
+       "confidence": 0.427,
+       "rect": {
+        "x": 294.06,
+        "y": 172.42,
+        "width": 16.56,
+        "height": 5.4
+       }
+      }
+     }
+    },
+    {
+     "fieldId": "s_p1_0043",
+     "page": 2,
+     "proposedType": "checkbox",
+     "gtFieldId": "p02-chk-015",
+     "gtType": "checkbox",
+     "gtLabel": "k.A.",
+     "actualLabel": null,
+     "geometry": {
+      "x": 294.0,
+      "y": 248.38,
+      "width": 4.38,
+      "height": 4.25
+     },
+     "gtGeometry": {
+      "x": 293.92,
+      "y": 248.19,
+      "width": 4.56,
+      "height": 4.56
+     },
+     "gtIou": 0.8942,
+     "cause": "short_abbreviation_suppressed",
+     "causeDetail": "'k.A.' present in text layer at distance 0; label left empty (short abbreviation not attached)",
+     "structuralContext": {
+      "gtRowGroup": "Geschlecht4-5",
+      "nearestTextLayer": {
+       "text": "k.A.",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 301.21,
+        "y0": 246.39,
+        "x1": 311.55,
+        "y1": 254.58
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "kA.",
+       "distance": 0.0,
+       "confidence": 0.468,
+       "rect": {
+        "x": 297.3,
+        "y": 246.2,
+        "width": 12.6,
+        "height": 7.56
+       }
+      }
+     }
+    },
+    {
+     "fieldId": "s_p1_0064",
+     "page": 2,
+     "proposedType": "checkbox",
+     "gtFieldId": "p02-chk-025",
+     "gtType": "checkbox",
+     "gtLabel": "ja",
+     "actualLabel": null,
+     "geometry": {
+      "x": 469.38,
+      "y": 452.12,
+      "width": 8.62,
+      "height": 8.62
+     },
+     "gtGeometry": {
+      "x": 468.94,
+      "y": 451.87,
+      "width": 9.24,
+      "height": 9.24
+     },
+     "gtIou": 0.8713,
+     "cause": "merged_option_line",
+     "causeDetail": "production OCR merged ja/nein as 'Dia Onein' at 0.49 confidence; no single option word attached",
+     "structuralContext": {
+      "gtRowGroup": "janein-7",
+      "nearestTextLayer": {
+       "text": "ja",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 481.66,
+        "y0": 454.38,
+        "x1": 487.93,
+        "y1": 461.81
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Dia Onein",
+       "distance": 0.0,
+       "confidence": 0.491,
+       "rect": {
+        "x": 468.63,
+        "y": 451.38,
+        "width": 70.19,
+        "height": 10.44
+       }
+      }
+     }
+    },
+    {
+     "fieldId": "s_p1_0065",
+     "page": 2,
+     "proposedType": "checkbox",
+     "gtFieldId": "p02-chk-026",
+     "gtType": "checkbox",
+     "gtLabel": "nein",
+     "actualLabel": null,
+     "geometry": {
+      "x": 511.88,
+      "y": 452.12,
+      "width": 8.62,
+      "height": 8.62
+     },
+     "gtGeometry": {
+      "x": 511.54,
+      "y": 451.87,
+      "width": 9.24,
+      "height": 9.24
+     },
+     "gtIou": 0.8713,
+     "cause": "merged_option_line",
+     "causeDetail": "production OCR merged ja/nein as 'Dia Onein' at 0.49 confidence; no single option word attached",
+     "structuralContext": {
+      "gtRowGroup": "janein-7",
+      "nearestTextLayer": {
+       "text": "nein",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 524.26,
+        "y0": 454.38,
+        "x1": 539.39,
+        "y1": 461.81
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Dia Onein",
+       "distance": 0.0,
+       "confidence": 0.491,
+       "rect": {
+        "x": 468.63,
+        "y": 451.38,
+        "width": 70.19,
+        "height": 10.44
+       }
+      }
+     }
+    },
+    {
+     "fieldId": "s_p1_0070",
+     "page": 2,
+     "proposedType": "checkbox",
+     "gtFieldId": "p02-chk-029",
+     "gtType": "checkbox",
+     "gtLabel": "ja",
+     "actualLabel": null,
+     "geometry": {
+      "x": 469.38,
+      "y": 535.62,
+      "width": 8.62,
+      "height": 8.25
+     },
+     "gtGeometry": {
+      "x": 468.94,
+      "y": 535.15,
+      "width": 9.24,
+      "height": 9.24
+     },
+     "gtIou": 0.8334,
+     "cause": "low_confidence_ocr",
+     "causeDetail": "production OCR read the option as 'Da' at 0.37 confidence; label rejected",
+     "structuralContext": {
+      "gtRowGroup": "janein-8",
+      "nearestTextLayer": {
+       "text": "ja",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 481.66,
+        "y0": 537.66,
+        "x1": 487.93,
+        "y1": 545.09
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Da",
+       "distance": 0.0,
+       "confidence": 0.373,
+       "rect": {
+        "x": 468.63,
+        "y": 534.88,
+        "width": 18.72,
+        "height": 10.44
+       }
+      }
+     }
+    },
+    {
+     "fieldId": "s_p2_0033",
+     "page": 3,
+     "proposedType": "checkbox",
+     "gtFieldId": "p03-chk-023",
+     "gtType": "checkbox",
+     "gtLabel": "ja",
+     "actualLabel": null,
+     "geometry": {
+      "x": 467.5,
+      "y": 539.62,
+      "width": 8.62,
+      "height": 8.62
+     },
+     "gtGeometry": {
+      "x": 467.35,
+      "y": 539.23,
+      "width": 9.26,
+      "height": 9.24
+     },
+     "gtIou": 0.8694,
+     "cause": "low_confidence_ocr",
+     "causeDetail": "production OCR read the option as 'ja' at 0.48 confidence; label rejected",
+     "structuralContext": {
+      "gtRowGroup": "janein-11-2",
+      "nearestTextLayer": {
+       "text": "ja",
+       "distance": 0.0,
+       "relation": "same_row",
+       "rect": {
+        "x0": 480.1,
+        "y0": 541.74,
+        "x1": 486.37,
+        "y1": 549.17
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "ja",
+       "distance": 0.0,
+       "confidence": 0.479,
+       "rect": {
+        "x": 466.83,
+        "y": 538.84,
+        "width": 19.08,
+        "height": 10.44
+       }
+      }
+     }
+    },
+    {
+     "fieldId": "s_p3_0052",
+     "page": 4,
+     "proposedType": "text",
+     "gtFieldId": "p04-numb-010",
+     "gtType": "number",
+     "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+     "actualLabel": null,
+     "geometry": {
+      "x": 290.88,
+      "y": 510.0,
+      "width": 84.12,
+      "height": 28.5
+     },
+     "gtGeometry": {
+      "x": 290.21,
+      "y": 509.59,
+      "width": 85.1,
+      "height": 28.92
+     },
+     "gtIou": 0.9742,
+     "cause": "table_header_lost",
+     "causeDetail": "page-4 Euro column header not available to production analysis; number cell has no in-cell caption",
+     "structuralContext": {
+      "gtRowGroup": "13-5-4",
+      "nearestTextLayer": {
+       "text": "ja",
+       "distance": 11.23,
+       "relation": "above",
+       "rect": {
+        "x0": 403.39,
+        "y0": 499.43,
+        "x1": 408.82,
+        "y1": 505.87
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "ja",
+       "distance": 9.41,
+       "confidence": 0.616,
+       "rect": {
+        "x": 394.12,
+        "y": 498.53,
+        "width": 14.4,
+        "height": 6.84
+       }
+      }
+     }
+    },
+    {
+     "fieldId": "s_p3_0057",
+     "page": 4,
+     "proposedType": "text",
+     "gtFieldId": "p04-numb-011",
+     "gtType": "number",
+     "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+     "actualLabel": null,
+     "geometry": {
+      "x": 290.88,
+      "y": 539.25,
+      "width": 84.12,
+      "height": 28.0
+     },
+     "gtGeometry": {
+      "x": 290.21,
+      "y": 538.51,
+      "width": 85.1,
+      "height": 28.83
+     },
+     "gtIou": 0.9601,
+     "cause": "table_header_lost",
+     "causeDetail": "page-4 Euro column header not available to production analysis; number cell has no in-cell caption",
+     "structuralContext": {
+      "gtRowGroup": "13-6-2",
+      "nearestTextLayer": {
+       "text": "nein",
+       "distance": 27.52,
+       "relation": "above",
+       "rect": {
+        "x0": 403.39,
+        "y0": 512.39,
+        "x1": 416.61,
+        "y1": 518.83
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "ja",
+       "distance": 19.12,
+       "confidence": 0.663,
+       "rect": {
+        "x": 394.12,
+        "y": 556.48,
+        "width": 14.04,
+        "height": 7.2
+       }
+      }
+     }
+    },
+    {
+     "fieldId": "s_p3_0063",
+     "page": 4,
+     "proposedType": "text",
+     "gtFieldId": "p04-numb-012",
+     "gtType": "number",
+     "gtLabel": "Höhe der (Brutto-) Einnahmen bzw. der positiven Einkünfte (erhöhte Werbungskosten und Kinderbetreuungskosten ggf. bitte auf gesondertem Blatt) - in Euro -",
+     "actualLabel": null,
+     "geometry": {
+      "x": 290.88,
+      "y": 568.0,
+      "width": 84.12,
+      "height": 28.75
+     },
+     "gtGeometry": {
+      "x": 290.21,
+      "y": 567.34,
+      "width": 85.1,
+      "height": 29.4
+     },
+     "gtIou": 0.966,
+     "cause": "table_header_lost",
+     "causeDetail": "page-4 Euro column header not available to production analysis; number cell has no in-cell caption",
+     "structuralContext": {
+      "gtRowGroup": "13-6-4",
+      "nearestTextLayer": {
+       "text": "Haben Sie oder ein anderes Haushaltsmitglied innerhalb der letzten zwölf Monate eine Ab-",
+       "distance": 7.53,
+       "relation": "below",
+       "rect": {
+        "x0": 61.92,
+        "y0": 604.28,
+        "x1": 447.75,
+        "y1": 617.16
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "Haben Sie oder ein anderes Haushaltsmitglied innerhalb der letzten zwölf Monate eine Ab-",
+       "distance": 9.04,
+       "confidence": 0.877,
+       "rect": {
+        "x": 62.63,
+        "y": 605.79,
+        "width": 384.4,
+        "height": 9.0
+       }
+      }
+     }
+    },
+    {
+     "fieldId": "s_p4_0029",
+     "page": 5,
+     "proposedType": "checkbox",
+     "gtFieldId": "p05-chk-017",
+     "gtType": "checkbox",
+     "gtLabel": "Verfolgung oder ihnen Gleich­\ngestellte im Sinne des Bundes­\nentschädigungsgesetzes",
+     "actualLabel": null,
+     "geometry": {
+      "x": 476.5,
+      "y": 456.38,
+      "width": 8.62,
+      "height": 8.38
+     },
+     "gtGeometry": {
+      "x": 476.14,
+      "y": 455.95,
+      "width": 9.24,
+      "height": 9.24
+     },
+     "gtIou": 0.8461,
+     "cause": "remote_multiline_option_not_attached",
+     "causeDetail": "three-line option caption sits 58-84 pt above the box; production attached no label",
+     "structuralContext": {
+      "gtRowGroup": "p05-option-row-456",
+      "nearestTextLayer": {
+       "text": "ja",
+       "distance": 29.18,
+       "relation": "below",
+       "rect": {
+        "x0": 488.5,
+        "y0": 493.74,
+        "x1": 494.77,
+        "y1": 501.17
+       }
+      },
+      "nearestProductionOcr": {
+       "text": "ja nein",
+       "distance": 26.22,
+       "confidence": 0.629,
+       "rect": {
+        "x": 475.46,
+        "y": 490.97,
+        "width": 62.63,
+        "height": 10.44
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "siblingOwnership": {
+  "knownSiblingSwaps": 7,
+  "method": "GT-label sibling equality + spatial ownership audit; independent of prior counts",
+  "cases": [
+   {
+    "suggestionId": "s_p1_0025",
+    "gtFieldId": "p02-text-017",
+    "page": 2,
+    "type": "text",
+    "geometry": {
+     "x": 255.5,
+     "y": 180.75,
+     "width": 84.62,
+     "height": 14.75
+    },
+    "expectedGtLabel": "Familienstand",
+    "actualLabel": "divers",
+    "borrowedGtOwner": {
+     "fieldId": "p02-chk-007",
+     "type": "checkbox",
+     "label": "divers",
+     "dx": 6.6,
+     "dy": 7.4
+    },
+    "borrowedLine": {
+     "text": "divers",
+     "relation": "above",
+     "distance": 0.0,
+     "projection": 1.0
+    },
+    "ownCaptionRule": "Familienstand",
+    "ownCaptionRelation": "above",
+    "ownCaptionLine": {
+     "text": "Familienstand",
+     "distance": 105.65,
+     "projection": 1.0
+    },
+    "before": "divers",
+    "afterGuard": "Familienstand",
+    "beforeCorrect": false,
+    "afterCorrect": true
+   },
+   {
+    "suggestionId": "s_p1_0036",
+    "gtFieldId": "p02-text-019",
+    "page": 2,
+    "type": "text",
+    "geometry": {
+     "x": 255.5,
+     "y": 218.88,
+     "width": 84.62,
+     "height": 15.12
+    },
+    "expectedGtLabel": "Familienstand",
+    "actualLabel": "divers",
+    "borrowedGtOwner": {
+     "fieldId": "p02-chk-012",
+     "type": "checkbox",
+     "label": "divers",
+     "dx": 6.6,
+     "dy": 7.4
+    },
+    "borrowedLine": {
+     "text": "divers",
+     "relation": "above",
+     "distance": 0.0,
+     "projection": 1.0
+    },
+    "ownCaptionRule": "Familienstand",
+    "ownCaptionRelation": "column",
+    "ownCaptionLine": {
+     "text": "Familienstand",
+     "distance": 143.77,
+     "projection": 1.0
+    },
+    "before": "divers",
+    "afterGuard": "Familienstand",
+    "beforeCorrect": false,
+    "afterCorrect": true
+   },
+   {
+    "suggestionId": "s_p1_0047",
+    "gtFieldId": "p02-text-029",
+    "page": 2,
+    "type": "text",
+    "geometry": {
+     "x": 255.5,
+     "y": 257.38,
+     "width": 84.62,
+     "height": 14.75
+    },
+    "expectedGtLabel": "Familienstand",
+    "actualLabel": "divers",
+    "borrowedGtOwner": {
+     "fieldId": "p02-chk-016",
+     "type": "checkbox",
+     "label": "divers",
+     "dx": 6.6,
+     "dy": 7.4
+    },
+    "borrowedLine": {
+     "text": "divers",
+     "relation": "above",
+     "distance": 0.0,
+     "projection": 1.0
+    },
+    "ownCaptionRule": "Familienstand",
+    "ownCaptionRelation": "column",
+    "ownCaptionLine": {
+     "text": "Familienstand",
+     "distance": 182.27,
+     "projection": 1.0
+    },
+    "before": "divers",
+    "afterGuard": "Familienstand",
+    "beforeCorrect": false,
+    "afterCorrect": true
+   },
+   {
+    "suggestionId": "s_p1_0050",
+    "gtFieldId": "p02-text-026",
+    "page": 2,
+    "type": "text",
+    "geometry": {
+     "x": 462.88,
+     "y": 257.38,
+     "width": 84.62,
+     "height": 37.38
+    },
+    "expectedGtLabel": "Derzeit ausgeübte",
+    "actualLabel": "nein",
+    "borrowedGtOwner": {
+     "fieldId": "p02-chk-022",
+     "type": "checkbox",
+     "label": "nein",
+     "dx": 49.2,
+     "dy": 56.3
+    },
+    "borrowedLine": {
+     "text": "nein",
+     "relation": "below",
+     "distance": 20.77,
+     "projection": 1.0
+    },
+    "ownCaptionRule": "Derzeit ausgeübte",
+    "ownCaptionRelation": "column",
+    "ownCaptionLine": {
+     "text": "Derzeit ausgeübte",
+     "distance": 182.27,
+     "projection": 1.0
+    },
+    "before": "nein",
+    "afterGuard": "Derzeit ausgeübte",
+    "beforeCorrect": false,
+    "afterCorrect": true
+   },
+   {
+    "suggestionId": "s_p3_0067",
+    "gtFieldId": "p04-chk-037",
+    "page": 4,
+    "type": "checkbox",
+    "geometry": {
+     "x": 459.62,
+     "y": 611.5,
+     "width": 8.62,
+     "height": 8.75
+    },
+    "expectedGtLabel": "ja",
+    "actualLabel": "nein",
+    "borrowedGtOwner": {
+     "fieldId": "p04-chk-035",
+     "type": "checkbox",
+     "label": "nein",
+     "dx": 15.7,
+     "dy": 41.3
+    },
+    "borrowedLine": {
+     "text": "nein",
+     "relation": "above",
+     "distance": 34.68,
+     "projection": 0.718
+    },
+    "ownCaptionRule": "ja",
+    "ownCaptionRelation": "right",
+    "ownCaptionLine": {
+     "text": "ja",
+     "distance": 0.0,
+     "projection": 0.0
+    },
+    "before": "nein",
+    "afterGuard": "ja",
+    "beforeCorrect": false,
+    "afterCorrect": true
+   },
+   {
+    "suggestionId": "s_p1_0051",
+    "gtFieldId": "p02-text-030",
+    "page": 2,
+    "type": "text",
+    "geometry": {
+     "x": 170.62,
+     "y": 272.88,
+     "width": 84.25,
+     "height": 21.88
+    },
+    "expectedGtLabel": "Geburtsdatum,",
+    "actualLabel": "Grund für die Änderung",
+    "borrowedGtOwner": {
+     "fieldId": "p02-mult-001",
+     "type": "multiline",
+     "label": "Grund für die Änderung",
+     "dx": 28.4,
+     "dy": 68.9
+    },
+    "borrowedLine": {
+     "text": "Grund für die Änderung",
+     "relation": "below",
+     "distance": 39.49,
+     "projection": 0.605
+    },
+    "ownCaptionRule": "Geburtsdatum,",
+    "ownCaptionRelation": "column",
+    "ownCaptionLine": {
+     "text": "Geburtsdatum,",
+     "distance": 197.77,
+     "projection": 1.0
+    },
+    "before": "Grund für die Änderung",
+    "afterGuard": "Geburtsdatum,",
+    "beforeCorrect": false,
+    "afterCorrect": true
+   },
+   {
+    "suggestionId": "s_p6_0018",
+    "gtFieldId": "p07-mult-004",
+    "page": 7,
+    "type": "multiline",
+    "geometry": {
+     "x": 57.25,
+     "y": 378.0,
+     "width": 489.88,
+     "height": 37.0
+    },
+    "expectedGtLabel": "folgende/n Person/Leistungsträger (Name, Vorname, Anschrift)",
+    "actualLabel": "Für wen? (Name, Vorname)",
+    "borrowedGtOwner": {
+     "fieldId": "p07-text-002",
+     "type": "text",
+     "label": "Für wen? (Name, Vorname)",
+     "dx": 174.9,
+     "dy": 103.2
+    },
+    "borrowedLine": {
+     "text": "Für wen? (Name, Vorname)",
+     "relation": "above",
+     "distance": 110.01,
+     "projection": 1.0
+    },
+    "ownCaptionRule": "folgende/n Person/Leistungsträger (Name, Vorname, Anschrift)",
+    "ownCaptionRelation": "above",
+    "ownCaptionLine": {
+     "text": "folgende/n Person/Leistungsträger (Name, Vorname, Anschrift)",
+     "distance": 0.0,
+     "projection": 1.0
+    },
+    "before": "Für wen? (Name, Vorname)",
+    "afterGuard": "folgende/n Person/Leistungsträger (Name, Vorname, Anschrift)",
+    "beforeCorrect": false,
+    "afterCorrect": true
+   }
+  ],
+  "measured": {
+   "total": 7,
+   "fixedByGuardedRule": 7,
+   "lostByGuardedRule": 0,
+   "beforeCorrect": 0,
+   "afterCorrect": 7
+  },
+  "otherOwnershipFixes": [
+   "s_p1_0003",
+   "s_p1_0014"
+  ]
+ },
+ "prototypeOwnershipRule": {
+  "rawFieldGt": {
+   "matchedPairs": 365,
+   "labelCorrectOfficial": 272,
+   "labelDenominator": 365,
+   "labelWrong": 93
+  },
+  "fullReselection": {
+   "changed": 99,
+   "fixes": 46,
+   "losses": 26,
+   "net": 20,
+   "correctBefore": 272,
+   "correctAfter": 282
+  },
+  "guardedOverride": {
+   "flagged": 12,
+   "changed": 12,
+   "fixes": 10,
+   "losses": 0,
+   "stillWrong": 2,
+   "correctBeforeCanonical": 272,
+   "correctAfterCanonical": 282,
+   "correctBeforeOfficial": 272,
+   "correctAfterOfficial": 282
+  },
+  "guardedChanges": [
+   {
+    "fieldId": "s_p3_0001",
+    "page": 4,
+    "type": "multiline",
+    "before": "(Name, Vorname)",
+    "after": "Art der Einnahmen, z. B. - Gehalt/Lohn (auch bei Nebentätigkeit oder geringfügiger Beschäftigung, Minijob) - Renten, Pensionen - Arbeitslosengeld - Krankengeld - Zinsen aus Kapital - Unterhalt - Vermietung und Verpachtung - Elterngeld - ausländische Einkünfte / Einnahmen - Sachleistungen",
+    "gt": "Art der Einnahmen, z. B.",
+    "beforeCorrect": false,
+    "afterCorrect": false,
+    "ruleReason": [
+     "owned_by_other_field"
+    ]
+   },
+   {
+    "fieldId": "s_p1_0045",
+    "page": 2,
+    "type": "multiline",
+    "before": "erhöhen oder verringern?",
+    "after": "Weitere Haushaltsmitglieder",
+    "gt": "Name, Vorname,",
+    "beforeCorrect": false,
+    "afterCorrect": false,
+    "ruleReason": [
+     "from_below"
+    ]
+   },
+   {
+    "fieldId": "s_p1_0050",
+    "page": 2,
+    "type": "multiline",
+    "before": "nein",
+    "after": "Derzeit ausgeübte",
+    "gt": "Derzeit ausgeübte",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "from_below",
+     "owned_by_other_field"
+    ]
+   },
+   {
+    "fieldId": "s_p1_0036",
+    "page": 2,
+    "type": "text",
+    "before": "divers",
+    "after": "Familienstand",
+    "gt": "Familienstand",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "borrowed_option"
+    ]
+   },
+   {
+    "fieldId": "s_p1_0051",
+    "page": 2,
+    "type": "text",
+    "before": "Grund für die Änderung",
+    "after": "Geburtsdatum,",
+    "gt": "Geburtsdatum,",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "from_below",
+     "owned_by_other_field"
+    ]
+   },
+   {
+    "fieldId": "s_p6_0018",
+    "page": 7,
+    "type": "text",
+    "before": "Für wen? (Name, Vorname)",
+    "after": "folgende/n Person/Leistungsträger (Name, Vorname, Anschrift)",
+    "gt": "folgende/n Person/Leistungsträger (Name, Vorname, Anschrift)",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "owned_by_other_field"
+    ]
+   },
+   {
+    "fieldId": "s_p1_0047",
+    "page": 2,
+    "type": "text",
+    "before": "divers",
+    "after": "Familienstand",
+    "gt": "Familienstand",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "borrowed_option"
+    ]
+   },
+   {
+    "fieldId": "s_p1_0014",
+    "page": 2,
+    "type": "text",
+    "before": "Geschlecht",
+    "after": "Familienstand",
+    "gt": "Familienstand",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "group_header",
+     "owned_by_other_field"
+    ]
+   },
+   {
+    "fieldId": "s_p1_0025",
+    "page": 2,
+    "type": "text",
+    "before": "divers",
+    "after": "Familienstand",
+    "gt": "Familienstand",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "borrowed_option"
+    ]
+   },
+   {
+    "fieldId": "s_p3_0067",
+    "page": 4,
+    "type": "checkbox",
+    "before": "nein",
+    "after": "ja",
+    "gt": "ja",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "owned_by_other_field"
+    ]
+   },
+   {
+    "fieldId": "s_p0_0035",
+    "page": 1,
+    "type": "checkbox",
+    "before": "Jaus sonstigen Gründen nicht erwerbstäig",
+    "after": "aus sonstigen Gründen nicht erwerbstätig",
+    "gt": "aus sonstigen Gründen nicht erwerbstätig",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "from_below",
+     "owned_by_other_field"
+    ]
+   },
+   {
+    "fieldId": "s_p6_0003",
+    "page": 7,
+    "type": "text",
+    "before": "Behörde)",
+    "after": "Seit wann?",
+    "gt": "Seit wann?",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "from_below"
+    ]
+   }
+  ],
+  "guardedFixes": [
+   {
+    "fieldId": "s_p1_0050",
+    "page": 2,
+    "type": "multiline",
+    "before": "nein",
+    "after": "Derzeit ausgeübte",
+    "gt": "Derzeit ausgeübte",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "from_below",
+     "owned_by_other_field"
+    ]
+   },
+   {
+    "fieldId": "s_p1_0036",
+    "page": 2,
+    "type": "text",
+    "before": "divers",
+    "after": "Familienstand",
+    "gt": "Familienstand",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "borrowed_option"
+    ]
+   },
+   {
+    "fieldId": "s_p1_0051",
+    "page": 2,
+    "type": "text",
+    "before": "Grund für die Änderung",
+    "after": "Geburtsdatum,",
+    "gt": "Geburtsdatum,",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "from_below",
+     "owned_by_other_field"
+    ]
+   },
+   {
+    "fieldId": "s_p6_0018",
+    "page": 7,
+    "type": "text",
+    "before": "Für wen? (Name, Vorname)",
+    "after": "folgende/n Person/Leistungsträger (Name, Vorname, Anschrift)",
+    "gt": "folgende/n Person/Leistungsträger (Name, Vorname, Anschrift)",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "owned_by_other_field"
+    ]
+   },
+   {
+    "fieldId": "s_p1_0047",
+    "page": 2,
+    "type": "text",
+    "before": "divers",
+    "after": "Familienstand",
+    "gt": "Familienstand",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "borrowed_option"
+    ]
+   },
+   {
+    "fieldId": "s_p1_0014",
+    "page": 2,
+    "type": "text",
+    "before": "Geschlecht",
+    "after": "Familienstand",
+    "gt": "Familienstand",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "group_header",
+     "owned_by_other_field"
+    ]
+   },
+   {
+    "fieldId": "s_p1_0025",
+    "page": 2,
+    "type": "text",
+    "before": "divers",
+    "after": "Familienstand",
+    "gt": "Familienstand",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "borrowed_option"
+    ]
+   },
+   {
+    "fieldId": "s_p3_0067",
+    "page": 4,
+    "type": "checkbox",
+    "before": "nein",
+    "after": "ja",
+    "gt": "ja",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "owned_by_other_field"
+    ]
+   },
+   {
+    "fieldId": "s_p0_0035",
+    "page": 1,
+    "type": "checkbox",
+    "before": "Jaus sonstigen Gründen nicht erwerbstäig",
+    "after": "aus sonstigen Gründen nicht erwerbstätig",
+    "gt": "aus sonstigen Gründen nicht erwerbstätig",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "from_below",
+     "owned_by_other_field"
+    ]
+   },
+   {
+    "fieldId": "s_p6_0003",
+    "page": 7,
+    "type": "text",
+    "before": "Behörde)",
+    "after": "Seit wann?",
+    "gt": "Seit wann?",
+    "beforeCorrect": false,
+    "afterCorrect": true,
+    "ruleReason": [
+     "from_below"
+    ]
+   }
+  ],
+  "guardedLosses": [],
+  "fullFixes": 46,
+  "fullLosses": 26
+ },
+ "portSpec": {
+  "target": "Dart recognition field-assembly / label ownership stage (post-OCR, lab-only until reviewed)",
+  "algorithm": [
+   "Build caption candidates from the page text layer: exclude numeric/unit value lines, group headings wider than 0.4 page width, parenthetical helper lines, and (for non-checkbox fields) lines that are the nearest right caption of another checkbox.",
+   "Non-checkbox ownership: prefer a near header line above the field (gap <= 140 pt, x-projection >= 0.45 of the narrower box); break near-ties by projection and line width; compose the full caption block by stacking contiguous lines with >= 0.6 x-overlap and <= 12 pt vertical gap, joining a trailing hyphen.",
+   "If no near header exists, use the widest aligned column-header line above the field (remote table header) instead of stacking one-off subheaders.",
+   "If no header exists, use an inline line inside the field, then a same-row left caption within 15 pt.",
+   "Checkbox ownership: choose the nearest same-row line to the right within 60 pt, excluding numbers/units/group headings/prose; join one continuation line after a trailing hyphen; fall back to a same-row left line within 40 pt.",
+   "Guard the override: replace the product label only when the current label's best source line is (a) the nearest right caption of a different checkbox, (b) an option-group header for >=2 checkboxes, (c) below the field (not for signatures), or (d) inside/owned by another field and more than 15 pt closer to that field. Do not override when the rule caption and the current label contain one another or the rule caption is a punctuation fragment."
+  ],
+  "parameters": {
+   "nearHeaderMaxGapPt": 140,
+   "minProjection": 0.45,
+   "stackMinOverlap": 0.6,
+   "stackMaxGapPt": 12,
+   "checkboxRightMaxGapPt": 60,
+   "checkboxLeftMaxGapPt": 40,
+   "groupHeadingWidthFraction": 0.4,
+   "optionGroupLookaheadPt": 35,
+   "ownerDistanceMarginPt": 15
+  },
+  "expectedEffectMeasured": {
+   "siblingSwapsFixed": "7/7",
+   "additionalStackedHeaderOwnershipFixes": 2,
+   "totalGuardedFixes": 10,
+   "losses": 0,
+   "fieldGtLabelCorrect": "272/365 -> 282/365",
+   "officialQualificationLabelMatched": "316/359 -> 317/359 projected if adopted (4 of the 43 fixed, 3 formerly proximity-matched divers labels become semantically correct but lose the nearest-line match); the official proximity check cannot reward a correct remote header",
+   "productActivation": false
+  },
+  "risks": [
+   "Page-4 earnings table needs column/row role reconstruction; the guarded rule is neutral there (2 remaining wrong changes).",
+   "Remote column headers are only a partial substitute when a table header is lost from the production analysis path.",
+   "GT v3 has inconsistent repeated-header labels on page 2 (e.g. 'Derzeit ausgeübte' vs 'Derzeit ausgeübte Tätigkeit'); canonical and official comparators disagree on soft-hyphen labels.",
+   "No form-specific vocabulary or page ids are used; all thresholds are geometric."
+  ]
+ },
+ "limitations": [
+  "Official qualification mismatches include scorer-only artifacts: two labels are semantically correct but GT v3 carries soft hyphens ('Staatsange\\xadhörigkeit', 'Verhältnis zur antragstellen\\xadden Person').",
+  "Four suggestions have no GT field at IoU>=0.5: two are false positives over ja/nein checkbox pairs, two duplicate 'Ort, Datum' text fields at IoU 0.345.",
+  "The three page-4 number cells are unlabeled because the Euro column header is absent from production analysis, not because of a checkbox-style ownership error.",
+  "The full reselection rule fixes 46 and loses 36 (net +10); the guarded rule is the recommended port because it fixes 10 with 0 losses on this run. A future table-role stage should handle the page-4 cluster."
+ ],
+ "labRecompute": {
+  "qualification": {
+   "suggestions": 371,
+   "labeled": 359,
+   "matched": 316,
+   "mismatched": 43,
+   "noSource": 0,
+   "mismatchedIds": [
+    "s_p0_0031",
+    "s_p0_0035",
+    "s_p0_0036",
+    "s_p0_0037",
+    "s_p0_0038",
+    "s_p1_0002",
+    "s_p1_0003",
+    "s_p1_0011",
+    "s_p1_0014",
+    "s_p1_0033",
+    "s_p1_0040",
+    "s_p1_0045",
+    "s_p1_0046",
+    "s_p1_0048",
+    "s_p1_0049",
+    "s_p1_0050",
+    "s_p1_0051",
+    "s_p1_0054",
+    "s_p1_0056",
+    "s_p1_0076",
+    "s_p2_0001",
+    "s_p2_0044",
+    "s_p2_0046",
+    "s_p3_0001",
+    "s_p3_0007",
+    "s_p3_0018",
+    "s_p3_0029",
+    "s_p3_0030",
+    "s_p3_0035",
+    "s_p3_0040",
+    "s_p3_0041",
+    "s_p3_0046",
+    "s_p3_0051",
+    "s_p3_0067",
+    "s_p5_0005",
+    "s_p5_0009",
+    "s_p5_0015",
+    "s_p5_0021",
+    "s_p5_0025",
+    "s_p6_0003",
+    "s_p6_0018",
+    "s_p7_0003",
+    "s_p7_0006"
+   ],
+   "notLabeledIds": [
+    "s_p0_0029",
+    "s_p1_0019",
+    "s_p1_0022",
+    "s_p1_0043",
+    "s_p1_0064",
+    "s_p1_0065",
+    "s_p1_0070",
+    "s_p2_0033",
+    "s_p3_0052",
+    "s_p3_0057",
+    "s_p3_0063",
+    "s_p4_0029"
+   ]
+  },
+  "fieldGt": {
+   "matchedPairs": 365,
+   "labelCorrect": 272,
+   "labelWrong": 93
+  },
+  "guardedRule": {
+   "changed": [
+    "s_p3_0001",
+    "s_p1_0045",
+    "s_p1_0050",
+    "s_p1_0036",
+    "s_p1_0051",
+    "s_p6_0018",
+    "s_p1_0047",
+    "s_p1_0014",
+    "s_p1_0025",
+    "s_p3_0067",
+    "s_p0_0035",
+    "s_p6_0003"
+   ],
+   "fixes": [
+    "s_p1_0050",
+    "s_p1_0036",
+    "s_p1_0051",
+    "s_p6_0018",
+    "s_p1_0047",
+    "s_p1_0014",
+    "s_p1_0025",
+    "s_p3_0067",
+    "s_p0_0035",
+    "s_p6_0003"
+   ],
+   "losses": [],
+   "correctBefore": 272,
+   "correctAfter": 282
+  }
+ }
+}
