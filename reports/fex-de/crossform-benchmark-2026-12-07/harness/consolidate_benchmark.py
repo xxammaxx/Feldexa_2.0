@@ -622,6 +622,26 @@ def main(argv: list[str] | None = None) -> int:
         )
         per_form_metrics.append({"id": form_id, **form_meta[form_id], **projections})
 
+    def label_budget(rows: list[dict[str, Any]]) -> dict[str, Any]:
+        split = Counter()
+        for row in rows:
+            split.update(row["labelErrorSplit"])
+        return {
+            "matchedLabeled": split["matchedLabeled"],
+            "correct": split["correct"],
+            "wrongNormalizedClaim": split["wrongText"],
+            "missingLabeledClaim": split["noClaim"],
+            "totalIncorrect": split["matchedLabeled"] - split["correct"],
+        }
+
+    label_error_budget = {
+        "all": label_budget(per_form_metrics),
+        "families": {
+            family: label_budget([row for row in per_form_metrics if row["family"] == family])
+            for family in sorted({row["family"] for row in per_form_metrics})
+        },
+    }
+
     by_split: dict[str, dict[str, Any]] = {}
     by_family: dict[str, dict[str, Any]] = {}
     for split in ("development", "validation"):
@@ -896,6 +916,7 @@ def main(argv: list[str] | None = None) -> int:
         "splits": by_split,
         "families": by_family,
         "all": all_block,
+        "labelErrorBudget": label_error_budget,
         "signatureSensitivity": signature_sensitivity,
         "perFormMetrics": sorted(per_form_metrics, key=lambda row: (row["family"], row["id"])),
         "metricDefinition": {

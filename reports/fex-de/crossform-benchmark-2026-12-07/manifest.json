@@ -3806,6 +3806,52 @@
    }
   }
  },
+ "labelErrorBudget": {
+  "all": {
+   "matchedLabeled": 3080,
+   "correct": 1797,
+   "wrongNormalizedClaim": 1103,
+   "missingLabeledClaim": 180,
+   "totalIncorrect": 1283
+  },
+  "families": {
+   "bafoeg": {
+    "matchedLabeled": 251,
+    "correct": 160,
+    "wrongNormalizedClaim": 87,
+    "missingLabeledClaim": 4,
+    "totalIncorrect": 91
+   },
+   "buergergeld": {
+    "matchedLabeled": 809,
+    "correct": 601,
+    "wrongNormalizedClaim": 148,
+    "missingLabeledClaim": 60,
+    "totalIncorrect": 208
+   },
+   "justiz": {
+    "matchedLabeled": 509,
+    "correct": 248,
+    "wrongNormalizedClaim": 223,
+    "missingLabeledClaim": 38,
+    "totalIncorrect": 261
+   },
+   "rente": {
+    "matchedLabeled": 536,
+    "correct": 132,
+    "wrongNormalizedClaim": 403,
+    "missingLabeledClaim": 1,
+    "totalIncorrect": 404
+   },
+   "wohngeld": {
+    "matchedLabeled": 975,
+    "correct": 656,
+    "wrongNormalizedClaim": 242,
+    "missingLabeledClaim": 77,
+    "totalIncorrect": 319
+   }
+  }
+ },
  "signatureSensitivity": {
   "signatureFields": 2,
   "signatureFieldsMatched": 0,

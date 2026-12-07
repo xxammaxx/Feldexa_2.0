@@ -166,10 +166,23 @@ Against 5,349 GT fields and 4,081 scored predictions:
 | Matched labeled GT fields with wrong normalized label | 1,103 | 3,080 | 0.3581 |
 | Fully correct fields | 1,567 | 5,349 | 0.2930 |
 
-Label accuracy is 1,797 / 3,080 = 0.5834. The dominant label loss is **wrong
-text**, not silence: 1,103 wrong claims against 180 missing claims. The
-dominant detection loss is **missing proposals**: 2,196 of 5,349 GT fields
-(41.1 %) have no prediction at IoU >= 0.5.
+Label accuracy is 1,797 / 3,080 = 0.5834. The optimizer gap
+`matchedWrongClaim = 1,283` is not a disjoint wrong-text count: it includes
+the 180 matched labeled fields that make no claim. The disjoint split is
+**1,103 wrong normalized claims + 180 missing labeled claims**:
+
+| Family | Wrong normalized claims | Missing labeled claims | Total incorrect matched labeled fields |
+|---|---:|---:|---:|
+| BAföG | 87 | 4 | 91 |
+| Bürgergeld | 148 | 60 | 208 |
+| Justiz | 223 | 38 | 261 |
+| Rente | 403 | 1 | 404 |
+| Wohngeld | 242 | 77 | 319 |
+| **All 38** | **1,103** | **180** | **1,283** |
+
+The dominant label loss is **wrong text**, not silence. The dominant detection
+loss is **missing proposals**: 2,196 of 5,349 GT fields (41.1 %) have no
+prediction at IoU >= 0.5.
 
 Type confusion on matched pairs:
 
